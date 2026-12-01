@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>InputAutomationToolsLiveScript</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>InputAutomationToolsLiveScript</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <!--
+        <module>../AllBinaryCoreJavaLibraryLiveScriptM</module>        
+        -->
+
+        <module>../../replace_these_stub_projects/osgi/YourOSGIComponentLibraryLiveScriptM</module>
+        <module>../../allbinary_src/AllBinaryOSGIJavaLibraryLiveScriptM</module>
+
+        <module>../../graphics/ColorJavaLibraryLiveScriptM</module>
+        <module>../../graphics/ImageJavaLibraryLiveScriptM</module>
+        <module>../../graphics/ImageComparisonJavaLibraryLiveScriptM</module>
+        <module>../../graphics/AdvancedImageJ2SEJavaLibraryLiveScriptM</module>
+        
+        <module>../InputAutomationModuleJavaLibraryLiveScriptM</module>
+        
+        <module>../InputAutomationActionScriptJavaLibraryLiveScriptM</module>
+        <module>../InputAutomationGenericModuleJavaLibraryLiveScriptM</module>
+        <module>../InputAutomationGeneric2ModuleJavaLibraryLiveScriptM</module>
+
+        <module>../../allbinary_src/HelpJavaLibraryLiveScriptM</module>
+        <module>../InputAutomationJavaLibraryLiveScriptM</module>
+
+        <module>../InputAutomationJavaApplicationLiveScriptM</module>
+        
+        <module>../../game/InputAutomationGameModulesJavaLibraryLiveScriptM</module>
+        
+        <module>../AllBinaryCoreJavaLibraryLiveScriptM</module>
+    </modules>
+
+</project>
+

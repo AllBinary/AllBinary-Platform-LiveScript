@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPLiveScript</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPLiveScript</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibraryLiveScriptM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibraryLiveScriptM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibraryLiveScriptM</module>
+
+        <module>../../graphics/VectorJavaLibraryLiveScriptM</module>
+
+        <module>../../graphics/BoundsJavaLibraryLiveScriptM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibraryLiveScriptM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibraryLiveScriptM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibraryLiveScriptM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryLiveScriptM</module>
+
+        <!--
+        ../../
+        <module>../../../../../worklivescript/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryLiveScriptM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../worklivescript/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibraryLiveScriptM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibraryLiveScriptM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibraryLiveScriptM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibraryLiveScriptM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibraryLiveScriptM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibraryLiveScriptM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../worklivescript/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryLiveScriptM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibraryLiveScriptM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibraryLiveScriptM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibraryLiveScriptM</module>
+
+    </modules>
+
+</project>
+

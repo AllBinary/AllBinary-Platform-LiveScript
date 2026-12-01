@@ -1,0 +1,142 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>CombatGameJavaLibraryPOMLiveScript</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>CombatGameJavaLibraryPOMLiveScript</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+
+        -->
+
+        <module>../../games/TickableJavaLibraryLiveScriptM</module>
+
+        <module>../../games/CommonHeadsUpDisplayLibraryLiveScriptM</module>
+
+        <module>../../../physics/MovementJavaLibraryLiveScriptM</module>
+        <!--        -->
+        <module>../../games/PartsJavaLibraryLiveScriptM</module>
+        <module>../../games/PickupGameJavaLibraryLiveScriptM</module>
+
+        <module>../../../allbinary_src/licensing/HardCodedLicenseInitInfoJavaLibraryLiveScriptM</module>
+        <module>../../../allbinary_src/licensing/FileLicenseInitInfoJavaLibraryLiveScriptM</module>
+        <module>../../../allbinary_src/licensing/ClientInfoLicensingJavaLibraryLiveScriptM</module>
+
+        <module>../../games/licensing/PartnerJ2MEJavaLibraryLiveScriptM</module>
+        <!--<module>../../games/licensing/PartnerHTMLJavaLibraryLiveScriptM</module>-->
+        <!--<module>../../games/licensing/PartnerAndroidJavaLibraryLiveScriptM</module>-->
+        <module>../../games/licensing/NoGameLicensingJavaLibraryLiveScriptM</module>
+        <module>../../games/licensing/GameLicensingOnlyDemoJavaLibraryLiveScriptM</module>
+        <!--<module>../../games/licensing/GameLicensingOnlyNormalJavaLibraryLiveScriptM</module>-->
+        <module>../../games/licensing/GameLicensingBaseJavaLibraryLiveScriptM</module>
+
+        <!--
+        <module>../../games/GameScoresBaseLibraryLiveScriptM</module>
+        <module>../../games/GameScoresBaseHTMLLibraryLiveScriptM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryLiveScriptM</module>
+        -->
+        <module>../../games/GameScoresLocalJavaLibraryLiveScriptM</module>
+        <!--<module>../../games/GameScoresRemoteAndLocalJavaLibraryLiveScriptM</module>-->
+
+        <module>../../../store/ThirdPartyStoreJavaLibraryLiveScriptM</module>
+        <module>../../../store/NoThirdPartyStoreJavaLibraryLiveScriptM</module>
+
+        <module>../../media/graphics/layer/CollisionLayerJavaLibraryLiveScriptM</module>
+        <module>../../games/CollisionLibraryLiveScriptM</module>
+
+        <module>../../games/multiplayer/AllBinaryGameClientBaseNullJavaLibraryLiveScriptM</module>
+
+        <module>../../games/PickupLayerJavaLibraryLiveScriptM</module>
+
+        <module>../../games/DamageGameJavaLibraryLiveScriptM</module>
+        <module>../../games/DropJavaLibraryLiveScriptM</module>
+        <module>../../games/WeaponLayerJavaLibraryLiveScriptM</module>
+
+        <module>../../games/CombatGameJavaLibraryLiveScriptM</module>
+        <module>../../games/LifeJavaLibraryLiveScriptM</module>
+
+        <module>../../games/CommonHeadsUpDisplayCombatGameLibraryLiveScriptM</module>
+        <module>../../games/LifeOrDeathDataJavaLibraryLiveScriptM</module>
+
+        <module>../../games/BasicWeaponPartsJavaLibraryLiveScriptM</module>
+        <module>../../games/weapon/WeaponPropertiesJavaLibraryLiveScriptM</module>
+
+        <module>../../games/weapon/WeaponMineJavaLibraryLiveScriptM</module>
+
+        <!--
+        <module>../../media/graphics/effects/fireworks/FireworksJavaLibraryLiveScriptM</module>
+        -->
+
+        <module>../../media/graphics/geography/map/TerrainEventJavaLibraryLiveScriptM</module>
+
+<!--
+        <module>../../media/graphics/geography/map/BasicPlatformGeographicMapJavaLibraryLiveScriptM</module>
+        -->
+
+        <!--
+        <module>../../media/graphics/geography/map/RaceTrackLiveScriptP</module>
+        -->
+
+        <!--
+        XmlRpcJavaLibrary
+        RemoteXmlRpcJavaLibrary
+
+        Since POMs are built before the other libs is it best to handle this differently
+        ../../
+        <module>../../../../worklivescript/j2me/games/strategy/rts/RTSGameJavaLibraryLiveScriptP</module>
+        -->
+
+        <module>../../media/graphics/OtherGraphicsMediaLibraryLiveScriptP</module>
+
+        <module>../../input/NoTouchButtonResourceAnimationJavaLibraryLiveScriptM</module>
+        <module>../../input/TouchButtonResourceAnimationJavaLibraryLiveScriptM</module>
+        <module>../../input/TouchButtonResourceOpenGLESAnimationJavaLibraryLiveScriptM</module>
+
+        <module>../../input/TrackingEventJavaLibraryLiveScriptM</module>
+        <module>../../../game/behavior/BehaviorLibraryLiveScriptP</module>
+
+        <module>../../media/sound/OtherSoundMediaLibraryLiveScriptP</module>
+
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryLiveScriptM</module>
+        <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryLiveScriptM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryLiveScriptM</module>-->
+        <!--<module>../../android/VirtualKeyboardJavaLibraryLiveScriptM</module>-->
+
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

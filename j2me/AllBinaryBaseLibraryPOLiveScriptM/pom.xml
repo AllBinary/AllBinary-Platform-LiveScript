@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMLiveScript</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMLiveScript</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryLiveScriptM</module>
+        <module>../TempBaseJavaLibraryLiveScriptM</module>
+        
+        <module>../../allbinary_src/LogLiveScriptM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcLiveScriptM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryLiveScriptM</module>
+
+        <module>../ExceptionHTMLJavaLibraryLiveScriptM</module>
+        <module>../J2MEExceptionLibraryLiveScriptM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryLiveScriptM</module>
+        <module>../J2MEUtilJavaLibraryLiveScriptM</module>
+        <module>../J2MEColorJavaLibraryLiveScriptM</module>
+        <module>../EventJ2MELibraryLiveScriptM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryLiveScriptM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryLiveScriptM</module>-->
+        <module>../logging/LoggingNoneLiveScriptM</module>
+        <module>../logging/LoggingJ2MEAllLiveScriptM</module>
+        <module>../logging/LoggingJ2MEExceptionLiveScriptM</module>
+        <!--<module>../logging/LoggingAndroidAllLiveScriptM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionLiveScriptM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryLiveScriptM</module>
+        
+        <module>../lib/BaseMathLibraryLiveScriptM</module>
+        <module>../lib/BasicMathLibraryLiveScriptM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryLiveScriptM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryLiveScriptM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryLiveScriptM</module>
+        <module>../time/TimeJavaLibraryLiveScriptM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryLiveScriptM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryLiveScriptM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryLiveScriptM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryLiveScriptM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryLiveScriptM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOLiveScriptM</module>
+
+        <module>../lib/TrigBaseLibraryLiveScriptM</module>
+
+    </modules>
+
+</project>
+
