@@ -28,21 +28,22 @@ LicenseInitInfoUtil__sset_instance = (v) ->
     return v
     0
 LicenseInitInfoUtil__clinit = ->
+    if (LicenseInitInfoUtil__sinit == 2) then return jr_clinitErroneous(jcid_LicenseInitInfoUtil)
     if (LicenseInitInfoUtil__sinit != 0) then return 0
     LicenseInitInfoUtil__sinit := 1
-    Object__clinit()
-    LicenseInitInfoUtil__sv_instance := LicenseInitInfoUtil__new_0()
+    try
+        Object__clinit()
+        LicenseInitInfoUtil__sv_instance := LicenseInitInfoUtil__new_0()
+    catch jx_clinit
+        LicenseInitInfoUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseInitInfoUtil__initFields = (this_v) ->
     LicenseInitInfoUtil__uset_INITFILENAME(this_v, jr_str(jr_lit("jls_3b95509bd048e3c6")))
-    if (jexc != 0) then return 0
     LicenseInitInfoUtil__uset_ABOUT(this_v, jr_str(jr_lit("jls_5a0e5f9d8f84a8b8")))
-    if (jexc != 0) then return 0
     LicenseInitInfoUtil__uset_PRIVACY_POLICY(this_v, jr_str(jr_lit("jls_bc33e99a05de7855")))
-    if (jexc != 0) then return 0
     LicenseInitInfoUtil__uset_OFFICIAL_ALLBINARY_SERVICES_SERVER(this_v, jr_str(jr_lit("jls_c18c00fe40331623")))
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseInitInfoUtil__s_getInstance_0 = ->
@@ -56,7 +57,6 @@ LicenseInitInfoUtil__m_setFilePath_1__pS = (this_v, p_filePath) ->
     0
 LicenseInitInfoUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LicenseInitInfoUtil__initFields(this_v)
     return 0
     0
@@ -64,10 +64,9 @@ LicenseInitInfoUtil__new_0 = ->
     LicenseInitInfoUtil__clinit()
     this_v = jnew(jcid_LicenseInitInfoUtil, jsize_LicenseInitInfoUtil)
     LicenseInitInfoUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LicenseInitInfoUtil__m_write_1__pO = (this_v, p_initData) ->
+LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = (this_v, p_initData) ->
     l_initData = p_initData
     return 0
     0
@@ -78,11 +77,8 @@ LicenseInitInfoUtil__m_read_0 = (this_v) ->
 LicenseInitInfoUtil__m_readAgain_1__pI = (this_v, p_initializeCounter) ->
     l_initializeCounter = p_initializeCounter
     l_licenseInitInfo = LicenseInitInfo__new_0()
-    if (jexc != 0) then return 0
     jm_clearServers_0(l_licenseInitInfo)
-    if (jexc != 0) then return 0
     jm_addServer_1__hS(l_licenseInitInfo, LicenseInitInfoUtil__uget_OFFICIAL_ALLBINARY_SERVICES_SERVER(this_v))
-    if (jexc != 0) then return 0
     return l_licenseInitInfo
     return 0
     0

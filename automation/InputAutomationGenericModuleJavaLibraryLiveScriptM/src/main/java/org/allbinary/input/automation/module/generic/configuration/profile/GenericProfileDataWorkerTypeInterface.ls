@@ -21,8 +21,14 @@
 # jabstract GenericProfileDataWorkerTypeInterface toXmlNode_1
 GenericProfileDataWorkerTypeInterface__sinit = 0
 GenericProfileDataWorkerTypeInterface__clinit = ->
+    if (GenericProfileDataWorkerTypeInterface__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileDataWorkerTypeInterface)
     if (GenericProfileDataWorkerTypeInterface__sinit != 0) then return 0
     GenericProfileDataWorkerTypeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GenericProfileDataWorkerTypeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

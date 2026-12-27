@@ -3,9 +3,14 @@
 # jclass Collision2DProcessor extends CollisionProcessor
 Collision2DProcessor__sinit = 0
 Collision2DProcessor__clinit = ->
+    if (Collision2DProcessor__sinit == 2) then return jr_clinitErroneous(jcid_Collision2DProcessor)
     if (Collision2DProcessor__sinit != 0) then return 0
     Collision2DProcessor__sinit := 1
-    CollisionProcessor__clinit()
+    try
+        CollisionProcessor__clinit()
+    catch jx_clinit
+        Collision2DProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Collision2DProcessor__initFields = (this_v) ->
@@ -13,17 +18,15 @@ Collision2DProcessor__initFields = (this_v) ->
     0
 Collision2DProcessor__init_0 = (this_v) ->
     CollisionProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return Collision2DProcessor__initFields(this_v)
     0
 Collision2DProcessor__new_0 = ->
     Collision2DProcessor__clinit()
     this_v = jnew(jcid_Collision2DProcessor, jsize_Collision2DProcessor)
     Collision2DProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Collision2DProcessor__m_isCollision_2__pOO = (this_v, p_myLayer, p_myLayer2) ->
+Collision2DProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = (this_v, p_myLayer, p_myLayer2) ->
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
     if ((if (((if (((if (((if (jm_getXP_0(l_myLayer2) >= jm_getX2_0(l_myLayer)) then 1 else 0) != 0) || ((if (jm_getYP_0(l_myLayer2) >= jm_getY2_0(l_myLayer)) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_getX2_0(l_myLayer2) <= jm_getXP_0(l_myLayer)) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_getY2_0(l_myLayer2) <= jm_getYP_0(l_myLayer)) then 1 else 0) != 0)) then 1 else 0) != 0)

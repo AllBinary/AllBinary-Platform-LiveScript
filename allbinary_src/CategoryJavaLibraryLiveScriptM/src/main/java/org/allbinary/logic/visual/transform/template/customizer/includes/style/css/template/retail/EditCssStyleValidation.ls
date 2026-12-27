@@ -17,9 +17,14 @@
 # jclass EditCssStyleValidation extends CssStyleValidation implements ValidationInterface DomNodeInterface
 EditCssStyleValidation__sinit = 0
 EditCssStyleValidation__clinit = ->
+    if (EditCssStyleValidation__sinit == 2) then return jr_clinitErroneous(jcid_EditCssStyleValidation)
     if (EditCssStyleValidation__sinit != 0) then return 0
     EditCssStyleValidation__sinit := 1
-    CssStyleValidation__clinit()
+    try
+        CssStyleValidation__clinit()
+    catch jx_clinit
+        EditCssStyleValidation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EditCssStyleValidation__initFields = (this_v) ->
@@ -27,7 +32,6 @@ EditCssStyleValidation__initFields = (this_v) ->
     0
 EditCssStyleValidation__init_0 = (this_v) ->
     CssStyleValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     EditCssStyleValidation__initFields(this_v)
     return 0
     0
@@ -35,13 +39,11 @@ EditCssStyleValidation__new_0 = ->
     EditCssStyleValidation__clinit()
     this_v = jnew(jcid_EditCssStyleValidation, jsize_EditCssStyleValidation)
     EditCssStyleValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditCssStyleValidation__init_1 = (this_v, p_document) ->
     l_document = p_document
     CssStyleValidation__init_1(this_v, l_document)
-    if (jexc != 0) then return 0
     EditCssStyleValidation__initFields(this_v)
     return 0
     0
@@ -49,13 +51,11 @@ EditCssStyleValidation__new_1 = (p_document) ->
     EditCssStyleValidation__clinit()
     this_v = jnew(jcid_EditCssStyleValidation, jsize_EditCssStyleValidation)
     EditCssStyleValidation__init_1(this_v, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditCssStyleValidation__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     CssStyleValidation__init_1(this_v, l_hashMap)
-    if (jexc != 0) then return 0
     EditCssStyleValidation__initFields(this_v)
     return 0
     0
@@ -63,7 +63,6 @@ EditCssStyleValidation__new_b_1 = (p_hashMap) ->
     EditCssStyleValidation__clinit()
     this_v = jnew(jcid_EditCssStyleValidation, jsize_EditCssStyleValidation)
     EditCssStyleValidation__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditCssStyleValidation__m_isValid_0 = (this_v) ->
@@ -78,34 +77,26 @@ EditCssStyleValidation__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-EditCssStyleValidation__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+EditCssStyleValidation__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
-EditCssStyleValidation__m_toXmlNode_1__pO = (this_v, p_document) ->
+EditCssStyleValidation__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, jgetf_NAME(StylesData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_styleNode = jm_createElement_1__hS(l_document, jgetf_NAME(StyleData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_node, l_styleNode)
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_styleNode, jm_toXmlNode_1__hO(ColorsView__new_0(), l_document))
-    if (jexc != 0) then return 0
+    jm_appendChild_1__hO__xNode(l_node, l_styleNode)
+    jm_appendChild_1__hO__xNode(l_styleNode, jm_toXmlNode_1__hO__xDocument(ColorsView__new_0(), l_document))
     l_size = jm_size_0(EditCssStyleValidation__uget_cssStyleElementVector(this_v))
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N68596 = 1
+    jfirst_N69863 = 1
     loop
-        if (!(jfirst_N68596 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N68596 = 0
+        if (!(jfirst_N69863 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N69863 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_styleDomNodeInterface = jm_get_1__hI(EditCssStyleValidation__uget_cssStyleElementVector(this_v), l_i)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_styleNode, jm_toXmlNode_1__hO(l_styleDomNodeInterface, l_document))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_styleNode, jm_toXmlNode_1__hO__xDocument(l_styleDomNodeInterface, l_document))
     return l_node
     return 0
     0

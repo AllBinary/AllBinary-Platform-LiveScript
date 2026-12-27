@@ -28,27 +28,29 @@ BasicTouchButtonsBuilder__sset_SINGLETON = (v) ->
     return v
     0
 BasicTouchButtonsBuilder__clinit = ->
+    if (BasicTouchButtonsBuilder__sinit == 2) then return jr_clinitErroneous(jcid_BasicTouchButtonsBuilder)
     if (BasicTouchButtonsBuilder__sinit != 0) then return 0
     BasicTouchButtonsBuilder__sinit := 1
-    BaseTouchInput__clinit()
-    BasicTouchButtonsBuilder__sv_SINGLETON := BasicTouchButtonsBuilder__new_0()
+    try
+        BaseTouchInput__clinit()
+        BasicTouchButtonsBuilder__sv_SINGLETON := BasicTouchButtonsBuilder__new_0()
+    catch jx_clinit
+        BasicTouchButtonsBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTouchButtonsBuilder__initFields = (this_v) ->
     BasicTouchButtonsBuilder__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTouchButtonsBuilder__init_0 = (this_v) ->
     BaseTouchInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicTouchButtonsBuilder__initFields(this_v)
     0
 BasicTouchButtonsBuilder__new_0 = ->
     BasicTouchButtonsBuilder__clinit()
     this_v = jnew(jcid_BasicTouchButtonsBuilder, jsize_BasicTouchButtonsBuilder)
     BasicTouchButtonsBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTouchButtonsBuilder__s_getInstance_0 = ->
@@ -57,20 +59,20 @@ BasicTouchButtonsBuilder__s_getInstance_0 = ->
     return 0
     0
 BasicTouchButtonsBuilder__m_getList_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(BasicTouchButtonsBuilder__uget_logUtil(this_v), jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        l_list = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        return l_list
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_BasicTouchButtonsBuilder_String(BasicTouchButtonsBuilder__uget_logUtil(this_v), jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this_v)))
+            l_list = BasicArrayListD__new_0()
+            return l_list
+            break
+    catch jx_N68040
+        jr_caught(jx_N68040)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(BasicTouchButtonsBuilder__uget_logUtil(this_v), jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_BasicTouchButtonsBuilder_String_Exception(BasicTouchButtonsBuilder__uget_logUtil(this_v), jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this_v)), l_e)
         return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

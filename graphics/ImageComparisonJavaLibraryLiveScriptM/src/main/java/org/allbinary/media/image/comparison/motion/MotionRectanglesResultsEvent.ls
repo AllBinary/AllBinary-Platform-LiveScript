@@ -18,9 +18,14 @@
 # jfield MotionRectanglesResultsEvent frame motionRectangles
 MotionRectanglesResultsEvent__sinit = 0
 MotionRectanglesResultsEvent__clinit = ->
+    if (MotionRectanglesResultsEvent__sinit == 2) then return jr_clinitErroneous(jcid_MotionRectanglesResultsEvent)
     if (MotionRectanglesResultsEvent__sinit != 0) then return 0
     MotionRectanglesResultsEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        MotionRectanglesResultsEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRectanglesResultsEvent__initFields = (this_v) ->
@@ -31,25 +36,22 @@ MotionRectanglesResultsEvent__init_3 = (this_v, p_anyType, p_frame, p_motionRect
     l_frame = p_frame
     l_motionRectangles = p_motionRectangles
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     MotionRectanglesResultsEvent__initFields(this_v)
     MotionRectanglesResultsEvent__uset_frame(this_v, l_frame)
-    jm_setMotionRectangles_1__hO(this_v, l_motionRectangles)
-    if (jexc != 0) then return 0
+    jm_setMotionRectangles_1__hO__xMotionRectangles(this_v, l_motionRectangles)
     return 0
     0
 MotionRectanglesResultsEvent__new_3 = (p_anyType, p_frame, p_motionRectangles) ->
     MotionRectanglesResultsEvent__clinit()
     this_v = jnew(jcid_MotionRectanglesResultsEvent, jsize_MotionRectanglesResultsEvent)
     MotionRectanglesResultsEvent__init_3(this_v, p_anyType, p_frame, p_motionRectangles)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRectanglesResultsEvent__m_getMotionRectangles_0 = (this_v) ->
     return MotionRectanglesResultsEvent__uget_motionRectangles(this_v)
     return 0
     0
-MotionRectanglesResultsEvent__m_setMotionRectangles_1__pO = (this_v, p_motionRectangles) ->
+MotionRectanglesResultsEvent__m_setMotionRectangles_1__pO__xMotionRectangles = (this_v, p_motionRectangles) ->
     l_motionRectangles = p_motionRectangles
     MotionRectanglesResultsEvent__uset_motionRectangles(this_v, l_motionRectangles)
     return 0

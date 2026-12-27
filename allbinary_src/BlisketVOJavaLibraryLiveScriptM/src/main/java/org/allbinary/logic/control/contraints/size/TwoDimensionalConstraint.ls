@@ -18,9 +18,14 @@
 # jfield TwoDimensionalConstraint widthSizeConstraintInterface heightSizeConstraintInterface
 TwoDimensionalConstraint__sinit = 0
 TwoDimensionalConstraint__clinit = ->
+    if (TwoDimensionalConstraint__sinit == 2) then return jr_clinitErroneous(jcid_TwoDimensionalConstraint)
     if (TwoDimensionalConstraint__sinit != 0) then return 0
     TwoDimensionalConstraint__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TwoDimensionalConstraint__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TwoDimensionalConstraint__initFields = (this_v) ->
@@ -29,7 +34,6 @@ TwoDimensionalConstraint__initFields = (this_v) ->
 TwoDimensionalConstraint__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TwoDimensionalConstraint__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ TwoDimensionalConstraint__new_1 = (p_node) ->
     TwoDimensionalConstraint__clinit()
     this_v = jnew(jcid_TwoDimensionalConstraint, jsize_TwoDimensionalConstraint)
     TwoDimensionalConstraint__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 TwoDimensionalConstraint__m_getHeight_0 = (this_v) ->
@@ -48,12 +51,12 @@ TwoDimensionalConstraint__m_getWidth_0 = (this_v) ->
     return TwoDimensionalConstraint__uget_widthSizeConstraintInterface(this_v)
     return 0
     0
-TwoDimensionalConstraint__m_setHeight_1__pO = (this_v, p_heightSizeConstraintInterface) ->
+TwoDimensionalConstraint__m_setHeight_1__pO__xSizeConstraintInterface = (this_v, p_heightSizeConstraintInterface) ->
     l_heightSizeConstraintInterface = p_heightSizeConstraintInterface
     TwoDimensionalConstraint__uset_heightSizeConstraintInterface(this_v, l_heightSizeConstraintInterface)
     return 0
     0
-TwoDimensionalConstraint__m_setWidth_1__pO = (this_v, p_widthSizeConstraintInterface) ->
+TwoDimensionalConstraint__m_setWidth_1__pO__xSizeConstraintInterface = (this_v, p_widthSizeConstraintInterface) ->
     l_widthSizeConstraintInterface = p_widthSizeConstraintInterface
     TwoDimensionalConstraint__uset_widthSizeConstraintInterface(this_v, l_widthSizeConstraintInterface)
     return 0

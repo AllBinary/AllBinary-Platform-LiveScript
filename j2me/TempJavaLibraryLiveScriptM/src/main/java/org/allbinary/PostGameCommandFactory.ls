@@ -27,10 +27,15 @@ PostGameCommandFactory__sset_instance = (v) ->
     return v
     0
 PostGameCommandFactory__clinit = ->
+    if (PostGameCommandFactory__sinit == 2) then return jr_clinitErroneous(jcid_PostGameCommandFactory)
     if (PostGameCommandFactory__sinit != 0) then return 0
     PostGameCommandFactory__sinit := 1
-    Object__clinit()
-    PostGameCommandFactory__sv_instance := PostGameCommandFactory__new_0()
+    try
+        Object__clinit()
+        PostGameCommandFactory__sv_instance := PostGameCommandFactory__new_0()
+    catch jx_clinit
+        PostGameCommandFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PostGameCommandFactory__initFields = (this_v) ->
@@ -38,23 +43,20 @@ PostGameCommandFactory__initFields = (this_v) ->
     0
 PostGameCommandFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PostGameCommandFactory__initFields(this_v)
     0
 PostGameCommandFactory__new_0 = ->
     PostGameCommandFactory__clinit()
     this_v = jnew(jcid_PostGameCommandFactory, jsize_PostGameCommandFactory)
     PostGameCommandFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PostGameCommandFactory__s_getInstance_0 = ->
     PostGameCommandFactory__clinit()
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-PostGameCommandFactory__m_addCommands_1__pO = (this_v, p_canvas) ->
+PostGameCommandFactory__m_addCommands_1__pO__xCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     return 0
     0

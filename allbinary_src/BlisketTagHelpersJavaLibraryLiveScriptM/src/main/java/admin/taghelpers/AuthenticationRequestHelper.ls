@@ -18,45 +18,42 @@
 # jfield AuthenticationRequestHelper logUtil abeClientInformation weblisketSession request
 AuthenticationRequestHelper__sinit = 0
 AuthenticationRequestHelper__clinit = ->
+    if (AuthenticationRequestHelper__sinit == 2) then return jr_clinitErroneous(jcid_AuthenticationRequestHelper)
     if (AuthenticationRequestHelper__sinit != 0) then return 0
     AuthenticationRequestHelper__sinit := 1
-    TagHelper__clinit()
+    try
+        TagHelper__clinit()
+    catch jx_clinit
+        AuthenticationRequestHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthenticationRequestHelper__initFields = (this_v) ->
     AuthenticationRequestHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AuthenticationRequestHelper__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AuthenticationRequestHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthenticationRequestHelper__initFields(this_v)
     AuthenticationRequestHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
     AuthenticationRequestHelper__uset_request(this_v, jm_getRequest_0(l_pageContext))
-    if (jexc != 0) then return 0
     return 0
     0
 AuthenticationRequestHelper__new_2 = (p_hashMap, p_pageContext) ->
     AuthenticationRequestHelper__clinit()
     this_v = jnew(jcid_AuthenticationRequestHelper, jsize_AuthenticationRequestHelper)
     AuthenticationRequestHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 AuthenticationRequestHelper__init_b_2 = (this_v, p_hashMap, p_httpServletRequest) ->
     l_hashMap = p_hashMap
     l_httpServletRequest = p_httpServletRequest
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthenticationRequestHelper__initFields(this_v)
-    AuthenticationRequestHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_httpServletRequest))
-    if (jexc != 0) then return 0
+    AuthenticationRequestHelper__uset_weblisketSession(this_v, WeblisketSession__new_b_2(l_hashMap, l_httpServletRequest))
     AuthenticationRequestHelper__uset_request(this_v, l_httpServletRequest)
     return 0
     0
@@ -64,183 +61,129 @@ AuthenticationRequestHelper__new_b_2 = (p_hashMap, p_httpServletRequest) ->
     AuthenticationRequestHelper__clinit()
     this_v = jnew(jcid_AuthenticationRequestHelper, jsize_AuthenticationRequestHelper)
     AuthenticationRequestHelper__init_b_2(this_v, p_hashMap, p_httpServletRequest)
-    if (jexc != 0) then return 0
     return this_v
     0
 AuthenticationRequestHelper__m_generateNewPassword_0 = (this_v) ->
     if ((if (((if (AuthenticationRequestHelper__uget_weblisketSession(this_v) != 0) then 1 else 0) != 0) && ((if (jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this_v)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
         l_startIndex = jm_length_0(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then return 0
         if ((if (l_startIndex >= 8) then 1 else 0) != 0)
             return jm_substring_1__hI(jm_getId_0(AuthenticationRequestHelper__uget_weblisketSession(this_v)), ji((l_startIndex - 8)))
         else
             jthrow(Exception__new_1(jr_str(jr_lit("jls_13ea1d4e6854cf23"))))
-            if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_b8f8f576437a5464"))))
-        if (jexc != 0) then return 0
     return 0
     0
 AuthenticationRequestHelper__m_newPassword_0 = (this_v) ->
-    loop
-        l_userName = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
-        if (jexc != 0) then break
-        l_email = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), UserData__sget_MAINEMAIL())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_07a02cefbb46799f")), l_userName), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
-            if (jexc != 0) then break
-        l_userEntityInterface = UserEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_1__hS(jm_getMainEmail_0(l_userInterface), l_email) != 0) then 1 else 0) != 0)
-            if ((if (((if (jm_getSecondaryEmail_0(l_userInterface) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getSecondaryEmail_0(l_userInterface), l_email) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_94afdc665b91e637")), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
-                    if (jexc != 0) then break
-                return 0
-        l_newPassword = jm_generateNewPassword_0(this_v)
-        if (jexc != 0) then break
-        jm_setPassword_1__hS(l_userInterface, l_newPassword)
-        if (jexc != 0) then break
-        l_newPasswordHashMap = jm_toPasswordHashMap_0(l_userInterface)
-        if (jexc != 0) then break
-        jm_update_2__hSO(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap)
-        if (jexc != 0) then break
-        jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this_v), l_userInterface, l_newPassword))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_13f5bd848638caa6")), l_userName), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
-            if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_userName = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
+            l_email = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), UserData__sget_MAINEMAIL())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_07a02cefbb46799f")), l_userName), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
+            l_userEntityInterface = UserEntityFactory__s_getInstance_0()
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
+            if ((if (jm_compareTo_1__hS(jm_getMainEmail_0(l_userInterface), l_email) != 0) then 1 else 0) != 0)
+                if ((if (((if (jm_getSecondaryEmail_0(l_userInterface) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getSecondaryEmail_0(l_userInterface), l_email) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_94afdc665b91e637")), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
+                    return 0
+            l_newPassword = jm_generateNewPassword_0(this_v)
+            jm_setPassword_1__hS(l_userInterface, l_newPassword)
+            l_newPasswordHashMap = jm_toPasswordHashMap_0(l_userInterface)
+            jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap)
+            jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this_v), l_userInterface, l_newPassword))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_13f5bd848638caa6")), l_userName), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")))
+            return 1
+            break
+    catch jx_N73462
+        jr_caught(jx_N73462)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AuthenticationRequestHelper_String_Exception(AuthenticationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4fcb36a6b49e3a51")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AuthenticationRequestHelper__m_changePassword_0 = (this_v) ->
-    loop
-        l_userName = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
-        if (jexc != 0) then break
-        l_passwordString = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
-        if (jexc != 0) then break
-        l_newPassword = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLENEWPASSWORD())
-        if (jexc != 0) then break
-        l_newReenteredPassword = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7f20498a185cc80a")), l_userName), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
-            if (jexc != 0) then break
-        l_password = Password__new_1(l_newPassword)
-        if (jexc != 0) then break
-        if (jnot(jm_booleanValue_0(jm_isValid_0(l_password))) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_be486d19d11abdd3")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
-                if (jexc != 0) then break
+    try
+        loop
+            l_userName = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
+            l_passwordString = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
+            l_newPassword = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLENEWPASSWORD())
+            l_newReenteredPassword = jm_getParameter_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7f20498a185cc80a")), l_userName), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
+            l_password = Password__new_1(l_newPassword)
+            if (jnot(jm_booleanValue_0(jm_isValid_0(l_password))) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_be486d19d11abdd3")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
+                return 0
+            if ((if (jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_24c7a59309a51af7")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
+                return 0
+            l_sessionPassword = jm_getPassword_0(AuthenticationRequestHelper__uget_weblisketSession(this_v))
+            l_userEntityInterface = UserEntityFactory__s_getInstance_0()
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
+            l_login = jm_login_2__hSS(l_userEntityInterface, l_userName, l_passwordString)
+            if ((if (jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_85ee1ca15fa9d06b")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
+                l_newPasswordHashMap = jm_toHashMap_1__hN(l_password, 0)
+                jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap)
+                jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this_v), l_userInterface, l_newPassword))
+                return 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_a407e6961d725076")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
             return 0
-        if ((if (jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_24c7a59309a51af7")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
-                if (jexc != 0) then break
-            return 0
-        l_sessionPassword = jm_getPassword_0(AuthenticationRequestHelper__uget_weblisketSession(this_v))
-        if (jexc != 0) then break
-        l_userEntityInterface = UserEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
-        if (jexc != 0) then break
-        l_login = jm_login_2__hSS(l_userEntityInterface, l_userName, l_passwordString)
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_85ee1ca15fa9d06b")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
-                if (jexc != 0) then break
-            l_newPasswordHashMap = jm_toHashMap_1__hN(l_password, 0)
-            if (jexc != 0) then break
-            jm_update_2__hSO(UserEntityFactory__s_getInstance_0(), l_userName, l_newPasswordHashMap)
-            if (jexc != 0) then break
-            jm_process_0(NewPasswordEmail__new_3(AuthenticationRequestHelper__uget_abeClientInformation(this_v), l_userInterface, l_newPassword))
-            if (jexc != 0) then break
-            return 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_a407e6961d725076")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")))
-            if (jexc != 0) then break
-        return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            break
+    catch jx_N74630
+        jr_caught(jx_N74630)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_a407e6961d725076")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AuthenticationRequestHelper_String_Exception(AuthenticationRequestHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_a407e6961d725076")), this_v, jr_str(jr_lit("jls_08a3640265ae5109")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-AuthenticationRequestHelper__m_isRoleValid_3__pSSO = (this_v, p_userName, p_password, p_roles) ->
+AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = (this_v, p_userName, p_password, p_roles) ->
     l_userName = p_userName
     l_password = p_password
     l_roles = p_roles
-    loop
-        l_userEntityInterface = UserEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
-        if (jexc != 0) then break
-        if ((if (jm_getRole_0(l_userInterface) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fbf94c0db4625cc3")), jr_strOf(jm_getRole_0(l_userInterface))), jr_str(jr_lit("jls_f0a5bbdc47bf3fea"))), jm_toString_0(l_roles)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")))
-                if (jexc != 0) then break
-            return 0
-        l_basicUserRoleArray = jm_toArray_0(l_roles)
-        if (jexc != 0) then break
-        l_size = jr_alen(l_basicUserRoleArray)
-        l_index = 0
-        jfirst_N76388 = 1
+    try
         loop
-            if (!(jfirst_N76388 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N76388 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_nextRole = jr_aget(l_basicUserRoleArray, l_index)
-            if (jexc != 0) then break
-            if (jm_equals_1__hO(jm_getBasicUserRole_0(jm_getRole_0(l_userInterface)), l_nextRole) != 0)
-                jm_validateSession_1__hO(l_userInterface, AuthenticationRequestHelper__uget_weblisketSession(this_v))
-                if (jexc != 0) then break
-                jm_removeAttribute_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
-                if (jexc != 0) then break
-                jm_removeAttribute_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
-                if (jexc != 0) then break
-                return 1
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_89522df88aaedfc5")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getRole_0(l_userInterface)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f0a5bbdc47bf3fea")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_roles))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(AuthenticationRequestHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")))
-            if (jexc != 0) then break
-        return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_userEntityInterface = UserEntityFactory__s_getInstance_0()
+            l_userInterface = jm_getUser_1__hS(l_userEntityInterface, l_userName)
+            if ((if (jm_getRole_0(l_userInterface) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fbf94c0db4625cc3")), jr_strOf(jm_getRole_0(l_userInterface))), jr_str(jr_lit("jls_f0a5bbdc47bf3fea"))), jm_toString_0(l_roles)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")))
+                return 0
+            l_basicUserRoleArray = jm_toArray_0(l_roles)
+            l_size = jr_alen(l_basicUserRoleArray)
+            l_index = 0
+            jfirst_N76643 = 1
+            loop
+                if (!(jfirst_N76643 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N76643 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_nextRole = jr_aget(l_basicUserRoleArray, l_index)
+                if (jm_equals_1__hO__xBasicUserRole(jm_getBasicUserRole_0(jm_getRole_0(l_userInterface)), l_nextRole) != 0)
+                    jm_validateSession_1__hO__xWeblisketSessionInterface(l_userInterface, AuthenticationRequestHelper__uget_weblisketSession(this_v))
+                    jm_removeAttribute_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
+                    jm_removeAttribute_1__hS(AuthenticationRequestHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
+                    return 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_89522df88aaedfc5")))
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getRole_0(l_userInterface)))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f0a5bbdc47bf3fea")))
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_roles))
+                jm_putF_3__hSOS__xString_AuthenticationRequestHelper_String(AuthenticationRequestHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")))
+            return 0
+            break
+    catch jx_N76232
+        jr_caught(jx_N76232)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AuthenticationRequestHelper_String_Exception(AuthenticationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

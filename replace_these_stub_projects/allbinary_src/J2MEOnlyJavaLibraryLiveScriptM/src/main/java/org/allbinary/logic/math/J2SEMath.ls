@@ -27,10 +27,15 @@ J2SEMath__sset_instance = (v) ->
     return v
     0
 J2SEMath__clinit = ->
+    if (J2SEMath__sinit == 2) then return jr_clinitErroneous(jcid_J2SEMath)
     if (J2SEMath__sinit != 0) then return 0
     J2SEMath__sinit := 1
-    Object__clinit()
-    J2SEMath__sv_instance := J2SEMath__new_0()
+    try
+        Object__clinit()
+        J2SEMath__sv_instance := J2SEMath__new_0()
+    catch jx_clinit
+        J2SEMath__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 J2SEMath__initFields = (this_v) ->
@@ -38,14 +43,12 @@ J2SEMath__initFields = (this_v) ->
     0
 J2SEMath__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return J2SEMath__initFields(this_v)
     0
 J2SEMath__new_0 = ->
     J2SEMath__clinit()
     this_v = jnew(jcid_J2SEMath, jsize_J2SEMath)
     J2SEMath__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 J2SEMath__s_getInstance_0 = ->

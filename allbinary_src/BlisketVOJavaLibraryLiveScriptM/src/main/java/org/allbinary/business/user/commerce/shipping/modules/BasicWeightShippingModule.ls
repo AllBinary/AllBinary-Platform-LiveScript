@@ -18,23 +18,24 @@
 # jfield BasicWeightShippingModule commonStrings name description
 BasicWeightShippingModule__sinit = 0
 BasicWeightShippingModule__clinit = ->
+    if (BasicWeightShippingModule__sinit == 2) then return jr_clinitErroneous(jcid_BasicWeightShippingModule)
     if (BasicWeightShippingModule__sinit != 0) then return 0
     BasicWeightShippingModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicWeightShippingModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicWeightShippingModule__initFields = (this_v) ->
     BasicWeightShippingModule__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicWeightShippingModule__uset_name(this_v, jr_str(jr_lit("jls_842e3f109b460d0f")))
-    if (jexc != 0) then return 0
     BasicWeightShippingModule__uset_description(this_v, jr_str(jr_lit("jls_564c041900688128")))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicWeightShippingModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicWeightShippingModule__initFields(this_v)
     return 0
     0
@@ -42,21 +43,15 @@ BasicWeightShippingModule__new_0 = ->
     BasicWeightShippingModule__clinit()
     this_v = jnew(jcid_BasicWeightShippingModule, jsize_BasicWeightShippingModule)
     BasicWeightShippingModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicWeightShippingModule__m_getCost_1__pO = (this_v, p_order) ->
+BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = (this_v, p_order) ->
     l_order = p_order
     l_basket = jm_getBasket_0(l_order)
-    if (jexc != 0) then return 0
     l_money = Money__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_money, jm_getTotalWeight_0(l_basket))
-    if (jexc != 0) then return 0
     jm_multiply_1__hI(l_money, 1)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_money, jr_str(jr_lit("jls_b676888a2b8329cd")))
-    if (jexc != 0) then return 0
     return l_money
     return 0
     0

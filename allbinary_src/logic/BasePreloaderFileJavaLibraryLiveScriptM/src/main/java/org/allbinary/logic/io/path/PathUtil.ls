@@ -28,17 +28,20 @@ PathUtil__sset_instance = (v) ->
     return v
     0
 PathUtil__clinit = ->
+    if (PathUtil__sinit == 2) then return jr_clinitErroneous(jcid_PathUtil)
     if (PathUtil__sinit != 0) then return 0
     PathUtil__sinit := 1
-    Object__clinit()
-    PathUtil__sv_instance := PathUtil__new_0()
+    try
+        Object__clinit()
+        PathUtil__sv_instance := PathUtil__new_0()
+    catch jx_clinit
+        PathUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathUtil__initFields = (this_v) ->
     PathUtil__uset_abPathData(this_v, AbPathData__s_getInstance_0())
-    if (jexc != 0) then return 0
     PathUtil__uset_filePathData(this_v, FilePathData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PathUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ PathUtil__s_getInstance_0 = ->
     0
 PathUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PathUtil__initFields(this_v)
     return 0
     0
@@ -56,25 +58,24 @@ PathUtil__new_0 = ->
     PathUtil__clinit()
     this_v = jnew(jcid_PathUtil, jsize_PathUtil)
     PathUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathUtil__m_getExtensionWithAbFilePath_1__pO = (this_v, p_abFilePath) ->
+PathUtil__m_getExtensionWithAbFilePath_1__pO__xAbFilePath = (this_v, p_abFilePath) ->
     l_abFilePath = p_abFilePath
     return jm_getExtension_1__hS(PathUtil__uget_abPathData(this_v), jm_toString_0(l_abFilePath))
     return 0
     0
-PathUtil__m_getExtensionWithAbPath_1__pO = (this_v, p_abPath) ->
+PathUtil__m_getExtensionWithAbPath_1__pO__xAbPath = (this_v, p_abPath) ->
     l_abPath = p_abPath
     return jm_getExtension_1__hS(PathUtil__uget_abPathData(this_v), jm_toString_0(l_abPath))
     return 0
     0
-PathUtil__m_getWithoutExtensionWithAbFilePath_1__pO = (this_v, p_abFilePath) ->
+PathUtil__m_getWithoutExtensionWithAbFilePath_1__pO__xAbFilePath = (this_v, p_abFilePath) ->
     l_abFilePath = p_abFilePath
     return jm_getWithoutExtension_1__hS(this_v, jm_toString_0(l_abFilePath))
     return 0
     0
-PathUtil__m_getWithoutExtensionWithAbPath_1__pO = (this_v, p_abPath) ->
+PathUtil__m_getWithoutExtensionWithAbPath_1__pO__xAbPath = (this_v, p_abPath) ->
     l_abPath = p_abPath
     return jm_getWithoutExtension_1__hS(this_v, jm_toString_0(l_abPath))
     return 0
@@ -82,11 +83,8 @@ PathUtil__m_getWithoutExtensionWithAbPath_1__pO = (this_v, p_abPath) ->
 PathUtil__m_getWithoutExtension_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
     l_indexOfFileExtensionDelmiter = jm_getExtensionIndex_1__hS(PathUtil__uget_abPathData(this_v), l_filePath)
-    if (jexc != 0) then return 0
     l_pathWithoutExtension = l_filePath
-    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0)
-        l_pathWithoutExtension = jm_substring_2__hII(l_filePath, 0, l_indexOfFileExtensionDelmiter)
-        if (jexc != 0) then return 0
+    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0) then l_pathWithoutExtension = jm_substring_2__hII(l_filePath, 0, l_indexOfFileExtensionDelmiter)
     return l_pathWithoutExtension
     return 0
     0
@@ -108,7 +106,6 @@ PathUtil__m_isValidStart_1__pS = (this_v, p_path) ->
 PathUtil__m_isValidEnd_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0) then return 0
     if ((if (jm_charAt_1__hI(l_path, ji((jm_length_0(l_path) - 1))) == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v))) then 1 else 0) != 0)
         return 1
@@ -131,27 +128,20 @@ PathUtil__m_adjustEnd_1__pS = (this_v, p_path) ->
 PathUtil__m_adjust_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(l_stringValidationUtil, l_path) != 0) then return jgetf_SEPARATOR(PathUtil__uget_abPathData(this_v))
-    if ((if (jm_indexOf_1__hS(l_path, jr_str(jr_lit("jls_d646a899ef00959c"))) >= 0) then 1 else 0) != 0)
-        l_path = String__m_replaceChar_2(l_path, 92, jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v)))
-        if (jexc != 0) then return 0
+    if ((if (jm_indexOf_1__hS(l_path, jr_str(jr_lit("jls_d646a899ef00959c"))) >= 0) then 1 else 0) != 0) then l_path = String__m_replaceChar_2(l_path, 92, jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this_v)))
     return l_path
     return 0
     0
 PathUtil__m_removeNameFromPath_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_endIndex = jm_lastIndexOf_1__hS(l_path, jgetf_SEPARATOR(PathUtil__uget_abPathData(this_v)))
-    if (jexc != 0) then return 0
-    if ((if (l_endIndex < 0) then 1 else 0) != 0)
-        l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(PathUtil__uget_filePathData(this_v)))
-        if (jexc != 0) then return 0
+    if ((if (l_endIndex < 0) then 1 else 0) != 0) then l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(PathUtil__uget_filePathData(this_v)))
     if ((if (l_endIndex < 0) then 1 else 0) != 0) then return AbPath__s_createAbPath_0()
     if ((if (jm_length_0(l_path) == ji((l_endIndex + 1))) then 1 else 0) != 0)
         return jm_removeNameFromPath_1__hS(this_v, jm_substring_2__hII(l_path, 0, ji((l_endIndex - 1))))
     else
         l_pathWithoutName = jm_substring_2__hII(l_path, 0, l_endIndex)
-        if (jexc != 0) then return 0
         return AbPath__new_2(l_pathWithoutName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     return 0
     0

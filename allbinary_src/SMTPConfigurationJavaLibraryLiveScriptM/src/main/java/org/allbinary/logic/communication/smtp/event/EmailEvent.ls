@@ -18,9 +18,14 @@
 # jfield EmailEvent emailInfo userEmailEventNameData attempts
 EmailEvent__sinit = 0
 EmailEvent__clinit = ->
+    if (EmailEvent__sinit == 2) then return jr_clinitErroneous(jcid_EmailEvent)
     if (EmailEvent__sinit != 0) then return 0
     EmailEvent__sinit := 1
-    EventObject__clinit()
+    try
+        EventObject__clinit()
+    catch jx_clinit
+        EmailEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailEvent__initFields = (this_v) ->
@@ -32,7 +37,6 @@ EmailEvent__init_4 = (this_v, p_emailEventHandler, p_userEmailEventNameData, p_e
     l_emailInfo = p_emailInfo
     l_attempts = p_attempts
     EventObject__init_1(this_v, l_emailEventHandler)
-    if (jexc != 0) then return 0
     EmailEvent__initFields(this_v)
     EmailEvent__uset_userEmailEventNameData(this_v, l_userEmailEventNameData)
     EmailEvent__uset_emailInfo(this_v, l_emailInfo)
@@ -42,7 +46,6 @@ EmailEvent__new_4 = (p_emailEventHandler, p_userEmailEventNameData, p_emailInfo,
     EmailEvent__clinit()
     this_v = jnew(jcid_EmailEvent, jsize_EmailEvent)
     EmailEvent__init_4(this_v, p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailEvent__m_getEmailInfo_0 = (this_v) ->
@@ -60,19 +63,12 @@ EmailEvent__m_setAttempts_1__pI = (this_v, p_attempts) ->
     0
 EmailEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_dda2241035201de9")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9b60ddc52e1e70c7")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(EmailEvent__uget_userEmailEventNameData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailInfo_0(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_daa9c7837feb6a1a")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getAttempts_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

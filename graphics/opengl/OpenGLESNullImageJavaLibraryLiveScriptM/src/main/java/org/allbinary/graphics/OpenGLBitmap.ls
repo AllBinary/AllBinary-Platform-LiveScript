@@ -4,9 +4,14 @@
 # jfield OpenGLBitmap bitmap
 OpenGLBitmap__sinit = 0
 OpenGLBitmap__clinit = ->
+    if (OpenGLBitmap__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLBitmap)
     if (OpenGLBitmap__sinit != 0) then return 0
     OpenGLBitmap__sinit := 1
-    PlatformBitmapBase__clinit()
+    try
+        PlatformBitmapBase__clinit()
+    catch jx_clinit
+        OpenGLBitmap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLBitmap__initFields = (this_v) ->
@@ -15,7 +20,6 @@ OpenGLBitmap__initFields = (this_v) ->
 OpenGLBitmap__init_1 = (this_v, p_bitmap) ->
     l_bitmap = p_bitmap
     PlatformBitmapBase__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLBitmap__initFields(this_v)
     OpenGLBitmap__uset_bitmap(this_v, l_bitmap)
     return 0
@@ -24,10 +28,9 @@ OpenGLBitmap__new_1 = (p_bitmap) ->
     OpenGLBitmap__clinit()
     this_v = jnew(jcid_OpenGLBitmap, jsize_OpenGLBitmap)
     OpenGLBitmap__init_1(this_v, p_bitmap)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLBitmap__m_getPixels_7__pAIIIIII = (this_v, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) ->
+OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = (this_v, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) ->
     l_pixels = p_pixels
     l_offset = p_offset
     l_stride = p_stride
@@ -37,7 +40,7 @@ OpenGLBitmap__m_getPixels_7__pAIIIIII = (this_v, p_pixels, p_offset, p_stride, p
     l_height = p_height
     return 0
     0
-OpenGLBitmap__m_setPixels_7__pAIIIIII = (this_v, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) ->
+OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = (this_v, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) ->
     l_pixels = p_pixels
     l_offset = p_offset
     l_stride = p_stride

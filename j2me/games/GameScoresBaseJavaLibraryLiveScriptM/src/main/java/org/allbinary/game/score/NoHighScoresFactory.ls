@@ -28,17 +28,20 @@ NoHighScoresFactory__sset_instance = (v) ->
     return v
     0
 NoHighScoresFactory__clinit = ->
+    if (NoHighScoresFactory__sinit == 2) then return jr_clinitErroneous(jcid_NoHighScoresFactory)
     if (NoHighScoresFactory__sinit != 0) then return 0
     NoHighScoresFactory__sinit := 1
-    HighScoresBase__clinit()
-    NoHighScoresFactory__sv_instance := NoHighScoresFactory__new_0()
+    try
+        HighScoresBase__clinit()
+        NoHighScoresFactory__sv_instance := NoHighScoresFactory__new_0()
+    catch jx_clinit
+        NoHighScoresFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoHighScoresFactory__initFields = (this_v) ->
     NoHighScoresFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     NoHighScoresFactory__uset_NO_HIGH_SCORES(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 NoHighScoresFactory__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ NoHighScoresFactory__s_getInstance_0 = ->
     0
 NoHighScoresFactory__init_0 = (this_v) ->
     HighScoresBase__init_0(this_v)
-    if (jexc != 0) then return 0
     NoHighScoresFactory__initFields(this_v)
     return 0
     0
@@ -56,16 +58,13 @@ NoHighScoresFactory__new_0 = ->
     NoHighScoresFactory__clinit()
     this_v = jnew(jcid_NoHighScoresFactory, jsize_NoHighScoresFactory)
     NoHighScoresFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoHighScoresFactory__m_fetchHighScores_2__pOO = (this_v, p_gameInfo, p_highScoresResultsListener) ->
+NoHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = (this_v, p_gameInfo, p_highScoresResultsListener) ->
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
-    jm_putF_3__hSOS(NoHighScoresFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_59273918628ccec7")), this_v, jr_str(jr_lit("jls_62ed59126a358993")))
-    if (jexc != 0) then return 0
-    jm_setHighScoresArray_1__hA(l_highScoresResultsListener, NoHighScoresFactory__uget_NO_HIGH_SCORES(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_NoHighScoresFactory_String(NoHighScoresFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_59273918628ccec7")), this_v, jr_str(jr_lit("jls_62ed59126a358993")))
+    jm_setHighScoresArray_1__hA__xHighScoresA(l_highScoresResultsListener, NoHighScoresFactory__uget_NO_HIGH_SCORES(this_v))
     return 0
     0
 NoHighScoresFactory__m_createHighScoresHelper_0 = (this_v) ->

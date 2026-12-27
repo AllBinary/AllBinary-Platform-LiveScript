@@ -28,10 +28,15 @@ LayerCollisionUtil__sset_instance = (v) ->
     return v
     0
 LayerCollisionUtil__clinit = ->
+    if (LayerCollisionUtil__sinit == 2) then return jr_clinitErroneous(jcid_LayerCollisionUtil)
     if (LayerCollisionUtil__sinit != 0) then return 0
     LayerCollisionUtil__sinit := 1
-    Object__clinit()
-    LayerCollisionUtil__sv_instance := LayerCollisionUtil__new_0()
+    try
+        Object__clinit()
+        LayerCollisionUtil__sv_instance := LayerCollisionUtil__new_0()
+    catch jx_clinit
+        LayerCollisionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerCollisionUtil__initFields = (this_v) ->
@@ -44,31 +49,25 @@ LayerCollisionUtil__s_getInstance_0 = ->
     0
 LayerCollisionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LayerCollisionUtil__initFields(this_v)
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if ((if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0) && (jnot(jm_isFeature_1__hU(l_features, jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL(l_gameFeatureFactory))) != 0)) then 1 else 0) != 0)
+    if ((if ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0) && (jnot(jm_isFeature_1__hO__xGameFeature(l_features, jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL(l_gameFeatureFactory))) != 0)) then 1 else 0) != 0)
         LayerCollisionUtil__uset_collisionProcessor(this_v, CollisionThreedProcessor__new_0())
-        if (jexc != 0) then return 0
     else
         LayerCollisionUtil__uset_collisionProcessor(this_v, Collision2DProcessor__new_0())
-        if (jexc != 0) then return 0
     return 0
     0
 LayerCollisionUtil__new_0 = ->
     LayerCollisionUtil__clinit()
     this_v = jnew(jcid_LayerCollisionUtil, jsize_LayerCollisionUtil)
     LayerCollisionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LayerCollisionUtil__m_isCollision_2__pOO = (this_v, p_myLayer, p_myLayer2) ->
+LayerCollisionUtil__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = (this_v, p_myLayer, p_myLayer2) ->
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-    return jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor(this_v), l_myLayer, l_myLayer2)
+    return jm_isCollision_2__hOO__xAllBinaryLayer_AllBinaryLayer(LayerCollisionUtil__uget_collisionProcessor(this_v), l_myLayer, l_myLayer2)
     return 0
     0
 

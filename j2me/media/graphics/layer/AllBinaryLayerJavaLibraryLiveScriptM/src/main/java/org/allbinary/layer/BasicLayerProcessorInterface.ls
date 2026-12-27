@@ -18,8 +18,14 @@
 # jabstract BasicLayerProcessorInterface process_1
 BasicLayerProcessorInterface__sinit = 0
 BasicLayerProcessorInterface__clinit = ->
+    if (BasicLayerProcessorInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicLayerProcessorInterface)
     if (BasicLayerProcessorInterface__sinit != 0) then return 0
     BasicLayerProcessorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicLayerProcessorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,77 +18,67 @@
 # jfield UserEmailEventsConfiguration logUtil commonStrings emailEventHashMap
 UserEmailEventsConfiguration__sinit = 0
 UserEmailEventsConfiguration__clinit = ->
+    if (UserEmailEventsConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventsConfiguration)
     if (UserEmailEventsConfiguration__sinit != 0) then return 0
     UserEmailEventsConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserEmailEventsConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventsConfiguration__initFields = (this_v) ->
     UserEmailEventsConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserEmailEventsConfiguration__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 UserEmailEventsConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventsConfiguration__initFields(this_v)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 UserEmailEventsConfiguration__new_0 = ->
     UserEmailEventsConfiguration__clinit()
     this_v = jnew(jcid_UserEmailEventsConfiguration, jsize_UserEmailEventsConfiguration)
     UserEmailEventsConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventsConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventsConfiguration__initFields(this_v)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 UserEmailEventsConfiguration__new_1 = (p_hashMap) ->
     UserEmailEventsConfiguration__clinit()
     this_v = jnew(jcid_UserEmailEventsConfiguration, jsize_UserEmailEventsConfiguration)
     UserEmailEventsConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventsConfiguration__m_init_0 = (this_v) ->
     UserEmailEventsConfiguration__uset_emailEventHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(this_v), jgetf_CONSTRUCTOR(UserEmailEventsConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventsConfiguration_String(UserEmailEventsConfiguration__uget_logUtil(this_v), jgetf_CONSTRUCTOR(UserEmailEventsConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
     return 0
     0
 UserEmailEventsConfiguration__m_getEventConfigurationHashMap_0 = (this_v) ->
     return UserEmailEventsConfiguration__uget_emailEventHashMap(this_v)
     return 0
     0
-UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO = (this_v, p_userEmailEventConfigurationInterface) ->
+UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO__xUserEmailEventConfigurationInterface = (this_v, p_userEmailEventConfigurationInterface) ->
     l_userEmailEventConfigurationInterface = p_userEmailEventConfigurationInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4532221ac64acce7")), jm_log_0(l_userEmailEventConfigurationInterface)), this_v, jr_str(jr_lit("jls_bd9a012a335c99b0")))
-        if (jexc != 0) then return 0
-    jm_put_2__hSO(UserEmailEventsConfiguration__uget_emailEventHashMap(this_v), jm_getName_0(l_userEmailEventConfigurationInterface), l_userEmailEventConfigurationInterface)
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventsConfiguration_String(UserEmailEventsConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4532221ac64acce7")), jm_log_0(l_userEmailEventConfigurationInterface)), this_v, jr_str(jr_lit("jls_bd9a012a335c99b0")))
+    jm_put_2__hSO__xString_UserEmailEventConfigurationInterface(UserEmailEventsConfiguration__uget_emailEventHashMap(this_v), jm_getName_0(l_userEmailEventConfigurationInterface), l_userEmailEventConfigurationInterface)
     return 0
     0
-UserEmailEventsConfiguration__m_getEventListener_3__pOOO = (this_v, p_abeClientInformation, p_userEmailEventNameData, p_userInterface) ->
+UserEmailEventsConfiguration__m_getEventListener_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface = (this_v, p_abeClientInformation, p_userEmailEventNameData, p_userInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_userEmailEventNameData = p_userEmailEventNameData
     l_userInterface = p_userInterface
     l_userEmailEventConfigurationInterface = jm_get_1__hS(UserEmailEventsConfiguration__uget_emailEventHashMap(this_v), jm_toString_0(l_userEmailEventNameData))
-    if (jexc != 0) then return 0
-    return UserEmailEventListenerFactory__s_getInstance_3__hOOO(l_abeClientInformation, l_userEmailEventConfigurationInterface, l_userInterface)
+    return UserEmailEventListenerFactory__s_getInstance_3__hOOO__xAbeClientInformationInterface_UserEmailEventConfigurationInterface_UserInterface(l_abeClientInformation, l_userEmailEventConfigurationInterface, l_userInterface)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

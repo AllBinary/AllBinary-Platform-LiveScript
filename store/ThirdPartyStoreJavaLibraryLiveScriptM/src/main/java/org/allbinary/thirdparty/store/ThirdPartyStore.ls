@@ -18,9 +18,14 @@
 # jfield ThirdPartyStore authorized name
 ThirdPartyStore__sinit = 0
 ThirdPartyStore__clinit = ->
+    if (ThirdPartyStore__sinit == 2) then return jr_clinitErroneous(jcid_ThirdPartyStore)
     if (ThirdPartyStore__sinit != 0) then return 0
     ThirdPartyStore__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ThirdPartyStore__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThirdPartyStore__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ThirdPartyStore__initFields = (this_v) ->
 ThirdPartyStore__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ThirdPartyStore__initFields(this_v)
     ThirdPartyStore__uset_name(this_v, l_name)
     return 0
@@ -38,10 +42,9 @@ ThirdPartyStore__new_1 = (p_name) ->
     ThirdPartyStore__clinit()
     this_v = jnew(jcid_ThirdPartyStore, jsize_ThirdPartyStore)
     ThirdPartyStore__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
-ThirdPartyStore__m_authorize_1__pO = (this_v, p_clientInformationInterface) ->
+ThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface = (this_v, p_clientInformationInterface) ->
     l_clientInformationInterface = p_clientInformationInterface
     return 0
     0

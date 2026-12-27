@@ -27,10 +27,15 @@ ThirdPartyStoreFactory__sset_instance = (v) ->
     return v
     0
 ThirdPartyStoreFactory__clinit = ->
+    if (ThirdPartyStoreFactory__sinit == 2) then return jr_clinitErroneous(jcid_ThirdPartyStoreFactory)
     if (ThirdPartyStoreFactory__sinit != 0) then return 0
     ThirdPartyStoreFactory__sinit := 1
-    Object__clinit()
-    ThirdPartyStoreFactory__sv_instance := NoThirdPartyStore__new_0()
+    try
+        Object__clinit()
+        ThirdPartyStoreFactory__sv_instance := NoThirdPartyStore__new_0()
+    catch jx_clinit
+        ThirdPartyStoreFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThirdPartyStoreFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ThirdPartyStoreFactory__s_getInstance_0 = ->
     0
 ThirdPartyStoreFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ThirdPartyStoreFactory__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ ThirdPartyStoreFactory__new_0 = ->
     ThirdPartyStoreFactory__clinit()
     this_v = jnew(jcid_ThirdPartyStoreFactory, jsize_ThirdPartyStoreFactory)
     ThirdPartyStoreFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

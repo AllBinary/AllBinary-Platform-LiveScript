@@ -19,8 +19,14 @@
 # jabstract GameInputInterface initInputProcessors_0
 GameInputInterface__sinit = 0
 GameInputInterface__clinit = ->
+    if (GameInputInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameInputInterface)
     if (GameInputInterface__sinit != 0) then return 0
     GameInputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameInputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

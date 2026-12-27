@@ -28,15 +28,19 @@ CssPropertyValueData__sset_instance = (v) ->
     return v
     0
 CssPropertyValueData__clinit = ->
+    if (CssPropertyValueData__sinit == 2) then return jr_clinitErroneous(jcid_CssPropertyValueData)
     if (CssPropertyValueData__sinit != 0) then return 0
     CssPropertyValueData__sinit := 1
-    Object__clinit()
-    CssPropertyValueData__sv_instance := CssPropertyValueData__new_0()
+    try
+        Object__clinit()
+        CssPropertyValueData__sv_instance := CssPropertyValueData__new_0()
+    catch jx_clinit
+        CssPropertyValueData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssPropertyValueData__initFields = (this_v) ->
     CssPropertyValueData__uset_NAME(this_v, jr_str(jr_lit("jls_89afa416e071e0c9")))
-    if (jexc != 0) then return 0
     return 0
     0
 CssPropertyValueData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ CssPropertyValueData__s_getInstance_0 = ->
     0
 CssPropertyValueData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssPropertyValueData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ CssPropertyValueData__new_0 = ->
     CssPropertyValueData__clinit()
     this_v = jnew(jcid_CssPropertyValueData, jsize_CssPropertyValueData)
     CssPropertyValueData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

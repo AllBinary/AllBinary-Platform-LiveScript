@@ -37,11 +37,16 @@ AllBinaryMediaManager__sset_CREATE_PLAYER = (v) ->
     return v
     0
 AllBinaryMediaManager__clinit = ->
+    if (AllBinaryMediaManager__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryMediaManager)
     if (AllBinaryMediaManager__sinit != 0) then return 0
     AllBinaryMediaManager__sinit := 1
-    Object__clinit()
-    AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_5754207a68de9cb3"))
-    AllBinaryMediaManager__sv_CREATE_PLAYER := jr_str(jr_lit("jls_ddeabf4d307a47a1"))
+    try
+        Object__clinit()
+        AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_5754207a68de9cb3"))
+        AllBinaryMediaManager__sv_CREATE_PLAYER := jr_str(jr_lit("jls_ddeabf4d307a47a1"))
+    catch jx_clinit
+        AllBinaryMediaManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryMediaManager__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AllBinaryMediaManager__initFields = (this_v) ->
     0
 AllBinaryMediaManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryMediaManager__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ AllBinaryMediaManager__new_0 = ->
     AllBinaryMediaManager__clinit()
     this_v = jnew(jcid_AllBinaryMediaManager, jsize_AllBinaryMediaManager)
     AllBinaryMediaManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryMediaManager__s_isMuted_0 = ->
@@ -79,52 +82,42 @@ AllBinaryMediaManager__s_init_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonString = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
-    if (jexc != 0) then return 0
     jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str(jr_lit("jls_3621519a98122eba")))
-    if (jexc != 0) then return 0
     jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_shutdown_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     jm_gc_0(TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_createPlayer_1__pS = (p_resource) ->
     AllBinaryMediaManager__clinit()
     l_resource = p_resource
-    if (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0)
-        return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())))
-    else if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
-        loop
-            l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
-            if (jexc != 0) then break
-            l_bufferedInputStream = BufferedInputStream__new_1(l_inputStream)
-            if (jexc != 0) then break
-            return PCClipWavPlayer__new_1(l_bufferedInputStream)
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    if ((if (((if (((if (l_resource != 0) then 1 else 0) != 0) && ((if (Manager__sget_TONE_DEVICE_LOCATOR() != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) != 0)) then 1 else 0) != 0)
+        return AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())))
+    else if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
+        try
+            loop
+                l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
+                l_bufferedInputStream = BufferedInputStream__new_1(l_inputStream)
+                return PCClipWavPlayer__new_1(l_bufferedInputStream)
+                break
+        catch jx_N88404
+            jr_caught(jx_N88404)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
             l_logUtil = LogUtil__s_getInstance_0()
-            if (jexc != 0) then return 0
             l_commonString = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonString), AllBinaryMediaManager__sget_THIS(), AllBinaryMediaManager__uget_CREATE_PLAYER(0), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonString), AllBinaryMediaManager__sget_THIS(), AllBinaryMediaManager__uget_CREATE_PLAYER(0), l_e)
             return NoPlayer__sget_NO_PLAYER()
-        if (jexc != 0) then return 0
+        if (jexc != 0) then jr_rethrow()
     else
         return NoPlayer__sget_NO_PLAYER()
     return 0
@@ -134,7 +127,6 @@ AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS = (p_stream, p_type)
     l_stream = p_stream
     l_type = p_type
     jthrow(MediaException__new_1(jr_str(jr_lit("jls_4b06de761085c947"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_playTone_3__pIII = (p_frequency, p_time, p_volume) ->
@@ -143,7 +135,6 @@ AllBinaryMediaManager__s_playTone_3__pIII = (p_frequency, p_time, p_volume) ->
     l_time = p_time
     l_volume = p_volume
     jthrow(MediaException__new_1(jr_str(jr_lit("jls_4b06de761085c947"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_isInitialized_0 = ->

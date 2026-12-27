@@ -17,9 +17,14 @@
 # jclass UniformTextureOpenGLProcessor extends OpenGLObject3dProcessor
 UniformTextureOpenGLProcessor__sinit = 0
 UniformTextureOpenGLProcessor__clinit = ->
+    if (UniformTextureOpenGLProcessor__sinit == 2) then return jr_clinitErroneous(jcid_UniformTextureOpenGLProcessor)
     if (UniformTextureOpenGLProcessor__sinit != 0) then return 0
     UniformTextureOpenGLProcessor__sinit := 1
-    OpenGLObject3dProcessor__clinit()
+    try
+        OpenGLObject3dProcessor__clinit()
+    catch jx_clinit
+        UniformTextureOpenGLProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UniformTextureOpenGLProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ UniformTextureOpenGLProcessor__init_2 = (this_v, p_shaderComposite, p_handleInde
     l_shaderComposite = p_shaderComposite
     l_handleIndex = p_handleIndex
     OpenGLObject3dProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     UniformTextureOpenGLProcessor__initFields(this_v)
     return 0
     0
@@ -37,10 +41,9 @@ UniformTextureOpenGLProcessor__new_2 = (p_shaderComposite, p_handleIndex) ->
     UniformTextureOpenGLProcessor__clinit()
     this_v = jnew(jcid_UniformTextureOpenGLProcessor, jsize_UniformTextureOpenGLProcessor)
     UniformTextureOpenGLProcessor__init_2(this_v, p_shaderComposite, p_handleIndex)
-    if (jexc != 0) then return 0
     return this_v
     0
-UniformTextureOpenGLProcessor__m_process_3__pOOI = (this_v, p_gl, p_unused, p_index) ->
+UniformTextureOpenGLProcessor__m_process_3__pOOI__xGL10_Any_int = (this_v, p_gl, p_unused, p_index) ->
     l_gl = p_gl
     l_unused = p_unused
     l_index = p_index

@@ -27,10 +27,15 @@ GenericModuleFactory__sset_NAME = (v) ->
     return v
     0
 GenericModuleFactory__clinit = ->
+    if (GenericModuleFactory__sinit == 2) then return jr_clinitErroneous(jcid_GenericModuleFactory)
     if (GenericModuleFactory__sinit != 0) then return 0
     GenericModuleFactory__sinit := 1
-    AbstractInputAutomationFactory__clinit()
-    GenericModuleFactory__sv_NAME := jr_concat(jr_str(jr_lit("jls_d66959f867f37e7f")), InputAutomationModuleData__sget_MODULE_NAME_END())
+    try
+        AbstractInputAutomationFactory__clinit()
+        GenericModuleFactory__sv_NAME := jr_concat(jr_str(jr_lit("jls_d66959f867f37e7f")), InputAutomationModuleData__sget_MODULE_NAME_END())
+    catch jx_clinit
+        GenericModuleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericModuleFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GenericModuleFactory__initFields = (this_v) ->
     0
 GenericModuleFactory__init_0 = (this_v) ->
     AbstractInputAutomationFactory__init_2(this_v, GenericModuleFactory__uget_NAME(this_v), GenericModuleConfigurationJPanel__new_0())
-    if (jexc != 0) then return 0
     GenericModuleFactory__initFields(this_v)
     return 0
     0
@@ -46,14 +50,11 @@ GenericModuleFactory__new_0 = ->
     GenericModuleFactory__clinit()
     this_v = jnew(jcid_GenericModuleFactory, jsize_GenericModuleFactory)
     GenericModuleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericModuleFactory__m_getInstance_0 = (this_v) ->
     l_genericProfile = jm_getSelectedGenericProfile_0((jm_getConfigurationJPanel_0(this_v)))
-    if (jexc != 0) then return 0
     l_inputAutomationActionInterface = GenericInputAutomationAction__new_0()
-    if (jexc != 0) then return 0
     return GenericInputAutomationWorker__new_4(l_inputAutomationActionInterface, l_genericProfile, NoMotionRectangleConstraints__new_0(), NoImageComparatorConstraints__new_0())
     return 0
     0

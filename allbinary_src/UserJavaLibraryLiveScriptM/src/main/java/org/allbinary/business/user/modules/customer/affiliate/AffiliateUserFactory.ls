@@ -17,9 +17,14 @@
 # jclass AffiliateUserFactory extends Object implements UserFactoryInterface
 AffiliateUserFactory__sinit = 0
 AffiliateUserFactory__clinit = ->
+    if (AffiliateUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_AffiliateUserFactory)
     if (AffiliateUserFactory__sinit != 0) then return 0
     AffiliateUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AffiliateUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AffiliateUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AffiliateUserFactory__initFields = (this_v) ->
     0
 AffiliateUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AffiliateUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ AffiliateUserFactory__new_0 = ->
     AffiliateUserFactory__clinit()
     this_v = jnew(jcid_AffiliateUserFactory, jsize_AffiliateUserFactory)
     AffiliateUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AffiliateUserFactory__m_getInstance_0 = (this_v) ->
     return AffiliateUser__new_0()
     return 0
     0
-AffiliateUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+AffiliateUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return AffiliateUser__new_1(l_hashMap)
     return 0

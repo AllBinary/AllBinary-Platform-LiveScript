@@ -28,15 +28,19 @@ PathFindingInfo__sset_NULL_PATH_FINDING_INFO = (v) ->
     return v
     0
 PathFindingInfo__clinit = ->
+    if (PathFindingInfo__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingInfo)
     if (PathFindingInfo__sinit != 0) then return 0
     PathFindingInfo__sinit := 1
-    Object__clinit()
-    PathFindingInfo__sv_NULL_PATH_FINDING_INFO := PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__sget_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        PathFindingInfo__sv_NULL_PATH_FINDING_INFO := PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__sget_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+    catch jx_clinit
+        PathFindingInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingInfo__initFields = (this_v) ->
     PathFindingInfo__uset_pathFinder(this_v, GeographicPathFinderBase__sget_NULL_GEOGRAPHIC_PATH_FINDER_BASE())
-    if (jexc != 0) then return 0
     return 0
     0
 PathFindingInfo__init_3 = (this_v, p_pathFindingNodeCostInfoFactoryInterface, p_startPathFindingNodeList, p_endPathFindingNodeList) ->
@@ -44,7 +48,6 @@ PathFindingInfo__init_3 = (this_v, p_pathFindingNodeCostInfoFactoryInterface, p_
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PathFindingInfo__initFields(this_v)
     PathFindingInfo__uset_pathFindingNodeCostInfoFactoryInterface(this_v, l_pathFindingNodeCostInfoFactoryInterface)
     PathFindingInfo__uset_startPathFindingNodeList(this_v, l_startPathFindingNodeList)
@@ -55,7 +58,6 @@ PathFindingInfo__new_3 = (p_pathFindingNodeCostInfoFactoryInterface, p_startPath
     PathFindingInfo__clinit()
     this_v = jnew(jcid_PathFindingInfo, jsize_PathFindingInfo)
     PathFindingInfo__init_3(this_v, p_pathFindingNodeCostInfoFactoryInterface, p_startPathFindingNodeList, p_endPathFindingNodeList)
-    if (jexc != 0) then return 0
     return this_v
     0
 PathFindingInfo__m_getStartPathFindingNodeList_0 = (this_v) ->
@@ -70,19 +72,17 @@ PathFindingInfo__m_getPathFinder_0 = (this_v) ->
     return PathFindingInfo__uget_pathFinder(this_v)
     return 0
     0
-PathFindingInfo__m_addStartPathFindingNode_1__pO = (this_v, p_startPathFindingNode) ->
+PathFindingInfo__m_addStartPathFindingNode_1__pO__xPathFindingNode = (this_v, p_startPathFindingNode) ->
     l_startPathFindingNode = p_startPathFindingNode
-    jm_add_1__hO(PathFindingInfo__uget_startPathFindingNodeList(this_v), l_startPathFindingNode)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPathFindingNode(PathFindingInfo__uget_startPathFindingNodeList(this_v), l_startPathFindingNode)
     return 0
     0
-PathFindingInfo__m_addEndPathFindingNode_1__pO = (this_v, p_endPathFindingNode) ->
+PathFindingInfo__m_addEndPathFindingNode_1__pO__xPathFindingNode = (this_v, p_endPathFindingNode) ->
     l_endPathFindingNode = p_endPathFindingNode
-    jm_add_1__hO(PathFindingInfo__uget_endPathFindingNodeList(this_v), l_endPathFindingNode)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPathFindingNode(PathFindingInfo__uget_endPathFindingNodeList(this_v), l_endPathFindingNode)
     return 0
     0
-PathFindingInfo__m_setPathFinder_1__pO = (this_v, p_pathFinder) ->
+PathFindingInfo__m_setPathFinder_1__pO__xGeographicPathFinderBase = (this_v, p_pathFinder) ->
     l_pathFinder = p_pathFinder
     PathFindingInfo__uset_pathFinder(this_v, l_pathFinder)
     return 0

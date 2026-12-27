@@ -17,9 +17,14 @@
 # jclass HealthBarAnimationInterfaceFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 HealthBarAnimationInterfaceFactory__sinit = 0
 HealthBarAnimationInterfaceFactory__clinit = ->
+    if (HealthBarAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_HealthBarAnimationInterfaceFactory)
     if (HealthBarAnimationInterfaceFactory__sinit != 0) then return 0
     HealthBarAnimationInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HealthBarAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthBarAnimationInterfaceFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ HealthBarAnimationInterfaceFactory__initFields = (this_v) ->
     0
 HealthBarAnimationInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HealthBarAnimationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ HealthBarAnimationInterfaceFactory__new_0 = ->
     HealthBarAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_HealthBarAnimationInterfaceFactory, jsize_HealthBarAnimationInterfaceFactory)
     HealthBarAnimationInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = (this_v, p_layerInterface, p_location) ->
+HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI__xAllBinaryLayer_int = (this_v, p_layerInterface, p_location) ->
     l_layerInterface = p_layerInterface
     l_location = p_location
     return HealthBarThreedAnimation__new_2(l_layerInterface, l_location)
@@ -49,12 +52,12 @@ HealthBarAnimationInterfaceFactory__m_getInstance_1__pI = (this_v, p_instanceId)
     return 0
     return 0
     0
-HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return 0
     return 0
     0
-HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

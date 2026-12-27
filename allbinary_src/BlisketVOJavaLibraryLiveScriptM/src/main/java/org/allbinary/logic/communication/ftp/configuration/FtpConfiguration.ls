@@ -18,9 +18,14 @@
 # jfield FtpConfiguration ftpServer ftpPath ftpUserName ftpPassword
 FtpConfiguration__sinit = 0
 FtpConfiguration__clinit = ->
+    if (FtpConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_FtpConfiguration)
     if (FtpConfiguration__sinit != 0) then return 0
     FtpConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FtpConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FtpConfiguration__initFields = (this_v) ->
@@ -28,7 +33,6 @@ FtpConfiguration__initFields = (this_v) ->
     0
 FtpConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FtpConfiguration__initFields(this_v)
     return 0
     0
@@ -36,29 +40,22 @@ FtpConfiguration__new_0 = ->
     FtpConfiguration__clinit()
     this_v = jnew(jcid_FtpConfiguration, jsize_FtpConfiguration)
     FtpConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FtpConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FtpConfiguration__initFields(this_v)
     FtpConfiguration__uset_ftpServer(this_v, jm_get_1__hS(l_hashMap, FtpConfigurationData__sget_SERVER()))
-    if (jexc != 0) then return 0
     FtpConfiguration__uset_ftpPath(this_v, jm_get_1__hS(l_hashMap, FtpConfigurationData__sget_PATH()))
-    if (jexc != 0) then return 0
     FtpConfiguration__uset_ftpUserName(this_v, jm_get_1__hS(l_hashMap, FtpConfigurationData__sget_USERNAME()))
-    if (jexc != 0) then return 0
     FtpConfiguration__uset_ftpPassword(this_v, jm_get_1__hS(l_hashMap, FtpConfigurationData__sget_PASSWORD()))
-    if (jexc != 0) then return 0
     return 0
     0
 FtpConfiguration__new_1 = (p_hashMap) ->
     FtpConfiguration__clinit()
     this_v = jnew(jcid_FtpConfiguration, jsize_FtpConfiguration)
     FtpConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 FtpConfiguration__m_getServer_0 = (this_v) ->

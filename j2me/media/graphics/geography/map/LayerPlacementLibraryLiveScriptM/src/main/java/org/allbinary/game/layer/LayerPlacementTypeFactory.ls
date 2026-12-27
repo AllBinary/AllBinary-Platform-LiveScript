@@ -28,35 +28,33 @@ LayerPlacementTypeFactory__sset_instance = (v) ->
     return v
     0
 LayerPlacementTypeFactory__clinit = ->
+    if (LayerPlacementTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_LayerPlacementTypeFactory)
     if (LayerPlacementTypeFactory__sinit != 0) then return 0
     LayerPlacementTypeFactory__sinit := 1
-    Object__clinit()
-    LayerPlacementTypeFactory__sv_instance := LayerPlacementTypeFactory__new_0()
+    try
+        Object__clinit()
+        LayerPlacementTypeFactory__sv_instance := LayerPlacementTypeFactory__new_0()
+    catch jx_clinit
+        LayerPlacementTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerPlacementTypeFactory__initFields = (this_v) ->
     LayerPlacementTypeFactory__uset_MAP(this_v, LayerPlacementType__new_1(Integer__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
     LayerPlacementTypeFactory__uset_LEFT(this_v, LayerPlacementType__new_1(jm_getValue_0(jgetf_LEFT(DirectionFactory__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     LayerPlacementTypeFactory__uset_DOWN(this_v, LayerPlacementType__new_1(jm_getValue_0(jgetf_DOWN(DirectionFactory__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     LayerPlacementTypeFactory__uset_UP(this_v, LayerPlacementType__new_1(jm_getValue_0(jgetf_UP(DirectionFactory__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     LayerPlacementTypeFactory__uset_RIGHT(this_v, LayerPlacementType__new_1(jm_getValue_0(jgetf_RIGHT(DirectionFactory__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     return 0
     0
 LayerPlacementTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LayerPlacementTypeFactory__initFields(this_v)
     0
 LayerPlacementTypeFactory__new_0 = ->
     LayerPlacementTypeFactory__clinit()
     this_v = jnew(jcid_LayerPlacementTypeFactory, jsize_LayerPlacementTypeFactory)
     LayerPlacementTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LayerPlacementTypeFactory__s_getInstance_0 = ->

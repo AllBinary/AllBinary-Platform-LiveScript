@@ -18,20 +18,23 @@
 # jfield InputMappingEvent inputToGameKeyMapping
 InputMappingEvent__sinit = 0
 InputMappingEvent__clinit = ->
+    if (InputMappingEvent__sinit == 2) then return jr_clinitErroneous(jcid_InputMappingEvent)
     if (InputMappingEvent__sinit != 0) then return 0
     InputMappingEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        InputMappingEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputMappingEvent__initFields = (this_v) ->
     InputMappingEvent__uset_inputToGameKeyMapping(this_v, InputToGameKeyMapping__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputMappingEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     InputMappingEvent__initFields(this_v)
     return 0
     0
@@ -39,10 +42,9 @@ InputMappingEvent__new_1 = (p_anyType) ->
     InputMappingEvent__clinit()
     this_v = jnew(jcid_InputMappingEvent, jsize_InputMappingEvent)
     InputMappingEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
-InputMappingEvent__m_setInputToGameKeyMapping_1__pO = (this_v, p_inputToGameKeyMapping) ->
+InputMappingEvent__m_setInputToGameKeyMapping_1__pO__xInputToGameKeyMapping = (this_v, p_inputToGameKeyMapping) ->
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
     InputMappingEvent__uset_inputToGameKeyMapping(this_v, l_inputToGameKeyMapping)
     return 0

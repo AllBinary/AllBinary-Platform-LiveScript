@@ -20,8 +20,14 @@
 # jabstract MovementInterface stop_0
 MovementInterface__sinit = 0
 MovementInterface__clinit = ->
+    if (MovementInterface__sinit == 2) then return jr_clinitErroneous(jcid_MovementInterface)
     if (MovementInterface__sinit != 0) then return 0
     MovementInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MovementInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

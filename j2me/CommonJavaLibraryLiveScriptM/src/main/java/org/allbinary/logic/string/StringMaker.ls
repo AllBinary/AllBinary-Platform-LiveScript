@@ -4,9 +4,14 @@
 # jfield StringMaker charArray currentLength
 StringMaker__sinit = 0
 StringMaker__clinit = ->
+    if (StringMaker__sinit == 2) then return jr_clinitErroneous(jcid_StringMaker)
     if (StringMaker__sinit != 0) then return 0
     StringMaker__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StringMaker__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StringMaker__initFields = (this_v) ->
@@ -14,27 +19,21 @@ StringMaker__initFields = (this_v) ->
     0
 StringMaker__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StringMaker__initFields(this_v)
     StringMaker__uset_charArray(this_v, jr_newArray(20))
-    if (jexc != 0) then return 0
     return 0
     0
 StringMaker__new_0 = ->
     StringMaker__clinit()
     this_v = jnew(jcid_StringMaker, jsize_StringMaker)
     StringMaker__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StringMaker__m_append_1__pS = (this_v, p_string) ->
     l_string = p_string
     l_stringLength = jm_length_0(l_string)
-    if (jexc != 0) then return 0
     jm_ensureCapacity_1__hI(this_v, ji((StringMaker__uget_currentLength(this_v) + l_stringLength)))
-    if (jexc != 0) then return 0
-    jm_getChars_4__hIIAI(l_string, 0, l_stringLength, StringMaker__uget_charArray(this_v), StringMaker__uget_currentLength(this_v))
-    if (jexc != 0) then return 0
+    jm_getChars_4__hIIAI__xint_int_charA_int(l_string, 0, l_stringLength, StringMaker__uget_charArray(this_v), StringMaker__uget_currentLength(this_v))
     StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + l_stringLength)))
     return this_v
     return 0
@@ -42,18 +41,15 @@ StringMaker__m_append_1__pS = (this_v, p_string) ->
 StringMaker__m_appendchar_1__pC = (this_v, p_c) ->
     l_c = p_c
     jm_ensureCapacity_1__hI(this_v, ji((StringMaker__uget_currentLength(this_v) + 1)))
-    if (jexc != 0) then return 0
     jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), l_c)
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
-StringMaker__m_appendCharArray_3__pAII = (this_v, p_charArray, p_start, p_end) ->
+StringMaker__m_appendCharArray_3__pAII__xcharA_int_int = (this_v, p_charArray, p_start, p_end) ->
     l_charArray = p_charArray
     l_start = p_start
     l_end = p_end
     jm_ensureCapacity_1__hI(this_v, ji((StringMaker__uget_currentLength(this_v) + (ji((l_end - l_start))))))
-    if (jexc != 0) then return 0
     l_index = l_start
     jfirst_N67312 = 1
     loop
@@ -61,43 +57,36 @@ StringMaker__m_appendCharArray_3__pAII = (this_v, p_charArray, p_start, p_end) -
         jfirst_N67312 = 0
         if (!((if (l_index < l_end) then 1 else 0) != 0)) then break
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), jr_aget(l_charArray, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
 StringMaker__m_appendbyte_1__pI = (this_v, p_b) ->
     l_b = p_b
     jm_append_1__hS(this_v, jr_strOfLong(l_b))
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
 StringMaker__m_appendshort_1__pI = (this_v, p_b) ->
     l_b = p_b
     jm_append_1__hS(this_v, jr_strOfLong(l_b))
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
 StringMaker__m_appendint_1__pI = (this_v, p_i) ->
     l_i = p_i
     jm_append_1__hS(this_v, jr_strOfLong(l_i))
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
 StringMaker__m_appendlong_1__pL = (this_v, p_l) ->
     l_l = p_l
     jm_append_1__hS(this_v, jr_strOfLong(l_l))
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
 StringMaker__m_appendfloat_1__pD = (this_v, p_f) ->
     l_f = p_f
     jm_append_1__hS(this_v, jr_strOfFloat(l_f))
-    if (jexc != 0) then return 0
     return this_v
     return 0
     0
@@ -105,28 +94,17 @@ StringMaker__m_appendboolean_1__pZ = (this_v, p_bool) ->
     l_bool = p_bool
     if (l_bool != 0)
         jm_ensureCapacity_1__hI(this_v, ji((StringMaker__uget_currentLength(this_v) + 4)))
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 116)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 114)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 117)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 101)
-        if (jexc != 0) then return 0
     else
         jm_ensureCapacity_1__hI(this_v, ji((StringMaker__uget_currentLength(this_v) + 5)))
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 102)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 97)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 108)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 115)
-        if (jexc != 0) then return 0
         jr_aset(StringMaker__uget_charArray(this_v), ji((StringMaker__uset_currentLength(this_v, ji((StringMaker__uget_currentLength(this_v) + 1))) - 1)), 101)
-        if (jexc != 0) then return 0
     return this_v
     return 0
     0
@@ -137,11 +115,8 @@ StringMaker__m_ensureCapacity_1__pI = (this_v, p_minSize) ->
         l_newCapacity = ji(jr_imul(l_oldCapacity, 3))
         if ((if (l_newCapacity < l_minSize) then 1 else 0) != 0) then l_newCapacity = l_minSize
         l_copy = jr_newArray(l_newCapacity)
-        if (jexc != 0) then return 0
         l_min = jm_min_2__hII(this_v, jr_alen(StringMaker__uget_charArray(this_v)), l_newCapacity)
-        if (jexc != 0) then return 0
         jr_arraycopy(StringMaker__uget_charArray(this_v), 0, l_copy, 0, l_min)
-        if (jexc != 0) then return 0
         StringMaker__uset_charArray(this_v, l_copy)
     return 0
     0

@@ -27,10 +27,15 @@ NoSound__sset_instance = (v) ->
     return v
     0
 NoSound__clinit = ->
+    if (NoSound__sinit == 2) then return jr_clinitErroneous(jcid_NoSound)
     if (NoSound__sinit != 0) then return 0
     NoSound__sinit := 1
-    Sound__clinit()
-    NoSound__sv_instance := NoSound__new_0()
+    try
+        Sound__clinit()
+        NoSound__sv_instance := NoSound__new_0()
+    catch jx_clinit
+        NoSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoSound__initFields = (this_v) ->
@@ -43,17 +48,14 @@ NoSound__s_getInstance_0 = ->
     0
 NoSound__init_0 = (this_v) ->
     Sound__init_1(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     NoSound__initFields(this_v)
-    jm_setPlayerP_1__hU(this_v, NoPlayer__sget_NO_PLAYER())
-    if (jexc != 0) then return 0
+    jm_setPlayerP_1__hO__xNoPlayer(this_v, NoPlayer__sget_NO_PLAYER())
     return 0
     0
 NoSound__new_0 = ->
     NoSound__clinit()
     this_v = jnew(jcid_NoSound, jsize_NoSound)
     NoSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

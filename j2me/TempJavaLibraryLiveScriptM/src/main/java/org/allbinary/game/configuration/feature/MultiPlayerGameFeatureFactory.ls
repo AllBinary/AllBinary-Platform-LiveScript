@@ -13,10 +13,15 @@ MultiPlayerGameFeatureFactory__sset_instance = (v) ->
     return v
     0
 MultiPlayerGameFeatureFactory__clinit = ->
+    if (MultiPlayerGameFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_MultiPlayerGameFeatureFactory)
     if (MultiPlayerGameFeatureFactory__sinit != 0) then return 0
     MultiPlayerGameFeatureFactory__sinit := 1
-    Object__clinit()
-    MultiPlayerGameFeatureFactory__sv_instance := MultiPlayerGameFeatureFactory__new_0()
+    try
+        Object__clinit()
+        MultiPlayerGameFeatureFactory__sv_instance := MultiPlayerGameFeatureFactory__new_0()
+    catch jx_clinit
+        MultiPlayerGameFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultiPlayerGameFeatureFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ MultiPlayerGameFeatureFactory__s_getInstance_0 = ->
     0
 MultiPlayerGameFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MultiPlayerGameFeatureFactory__initFields(this_v)
     return 0
     0
@@ -37,10 +41,9 @@ MultiPlayerGameFeatureFactory__new_0 = ->
     MultiPlayerGameFeatureFactory__clinit()
     this_v = jnew(jcid_MultiPlayerGameFeatureFactory, jsize_MultiPlayerGameFeatureFactory)
     MultiPlayerGameFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MultiPlayerGameFeatureFactory__m_addCommands_1__pO = (this_v, p_anyType) ->
+MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0

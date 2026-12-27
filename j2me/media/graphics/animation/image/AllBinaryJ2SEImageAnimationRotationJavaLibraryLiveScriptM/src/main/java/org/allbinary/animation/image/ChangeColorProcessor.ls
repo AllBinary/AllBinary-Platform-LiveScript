@@ -27,10 +27,15 @@ ChangeColorProcessor__sset_instanceC = (v) ->
     return v
     0
 ChangeColorProcessor__clinit = ->
+    if (ChangeColorProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ChangeColorProcessor)
     if (ChangeColorProcessor__sinit != 0) then return 0
     ChangeColorProcessor__sinit := 1
-    ModifierBaseProcessor__clinit()
-    ChangeColorProcessor__sv_instanceC := ChangeColorProcessor__new_0()
+    try
+        ModifierBaseProcessor__clinit()
+        ChangeColorProcessor__sv_instanceC := ChangeColorProcessor__new_0()
+    catch jx_clinit
+        ChangeColorProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ChangeColorProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ChangeColorProcessor__initFields = (this_v) ->
     0
 ChangeColorProcessor__init_0 = (this_v) ->
     ModifierBaseProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return ChangeColorProcessor__initFields(this_v)
     0
 ChangeColorProcessor__new_0 = ->
     ChangeColorProcessor__clinit()
     this_v = jnew(jcid_ChangeColorProcessor, jsize_ChangeColorProcessor)
     ChangeColorProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ChangeColorProcessor__s_getInstance_0 = ->
@@ -53,14 +56,13 @@ ChangeColorProcessor__s_getInstance_0 = ->
     return ChangeColorProcessor__sget_instanceC()
     return 0
     0
-ChangeColorProcessor__m_updateColor_5__pOOOIO = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_basicColor) ->
+ChangeColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_basicColor) ->
     l_imageModifierUtil = p_imageModifierUtil
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_basicColor = p_basicColor
-    jm_changeColor_4__hOOIO(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_changeColor_4__hOOIO__xImage_Image_int_BasicColor(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_basicColor)
     return 0
     0
 

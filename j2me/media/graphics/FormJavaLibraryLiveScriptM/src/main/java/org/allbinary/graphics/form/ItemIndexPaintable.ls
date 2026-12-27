@@ -27,10 +27,15 @@ ItemIndexPaintable__sset_instance = (v) ->
     return v
     0
 ItemIndexPaintable__clinit = ->
+    if (ItemIndexPaintable__sinit == 2) then return jr_clinitErroneous(jcid_ItemIndexPaintable)
     if (ItemIndexPaintable__sinit != 0) then return 0
     ItemIndexPaintable__sinit := 1
-    Object__clinit()
-    ItemIndexPaintable__sv_instance := ItemIndexPaintable__new_0()
+    try
+        Object__clinit()
+        ItemIndexPaintable__sv_instance := ItemIndexPaintable__new_0()
+    catch jx_clinit
+        ItemIndexPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemIndexPaintable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ItemIndexPaintable__initFields = (this_v) ->
     0
 ItemIndexPaintable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ItemIndexPaintable__initFields(this_v)
     0
 ItemIndexPaintable__new_0 = ->
     ItemIndexPaintable__clinit()
     this_v = jnew(jcid_ItemIndexPaintable, jsize_ItemIndexPaintable)
     ItemIndexPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ItemIndexPaintable__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ItemIndexPaintable__s_getInstance_0 = ->
     return ItemIndexPaintable__sget_instance()
     return 0
     0
-ItemIndexPaintable__m_paint_5__pOIOII = (this_v, p_graphics, p_index, p_item, p_dx, p_dy) ->
+ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = (this_v, p_graphics, p_index, p_item, p_dx, p_dy) ->
     l_graphics = p_graphics
     l_index = p_index
     l_item = p_item

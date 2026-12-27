@@ -29,11 +29,16 @@ RemoteInfo__sset_REMOTE_INFO = (v) ->
     return v
     0
 RemoteInfo__clinit = ->
+    if (RemoteInfo__sinit == 2) then return jr_clinitErroneous(jcid_RemoteInfo)
     if (RemoteInfo__sinit != 0) then return 0
     RemoteInfo__sinit := 1
-    Object__clinit()
-    RemoteInfo__sv_NEW_PLAYER_ID := 0
-    RemoteInfo__sv_REMOTE_INFO := RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ((0 - 1)), ((0 - 1)), RemoteInfo__sget_NEW_PLAYER_ID())
+    try
+        Object__clinit()
+        RemoteInfo__sv_NEW_PLAYER_ID := 0
+        RemoteInfo__sv_REMOTE_INFO := RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (0 - 1), (0 - 1), RemoteInfo__sget_NEW_PLAYER_ID())
+    catch jx_clinit
+        RemoteInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RemoteInfo__initFields = (this_v) ->
@@ -45,7 +50,6 @@ RemoteInfo__init_4 = (this_v, p_username, p_actorSessionId, p_playerInputId, p_i
     l_playerInputId = p_playerInputId
     l_id = p_id
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RemoteInfo__initFields(this_v)
     return 0
     0
@@ -53,7 +57,6 @@ RemoteInfo__new_4 = (p_username, p_actorSessionId, p_playerInputId, p_id) ->
     RemoteInfo__clinit()
     this_v = jnew(jcid_RemoteInfo, jsize_RemoteInfo)
     RemoteInfo__init_4(this_v, p_username, p_actorSessionId, p_playerInputId, p_id)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield Capital value
 Capital__sinit = 0
 Capital__clinit = ->
+    if (Capital__sinit == 2) then return jr_clinitErroneous(jcid_Capital)
     if (Capital__sinit != 0) then return 0
     Capital__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Capital__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Capital__initFields = (this_v) ->
@@ -28,7 +33,6 @@ Capital__initFields = (this_v) ->
     0
 Capital__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Capital__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ Capital__new_0 = ->
     Capital__clinit()
     this_v = jnew(jcid_Capital, jsize_Capital)
     Capital__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Capital__m_getTotalMoney_0 = (this_v) ->

@@ -18,32 +18,27 @@
 # jfield HtmlSelect END STARTSELECT ENDSELECT SIZE NAME STARTOPTION SELETED ENDOPTION before name after size selected options multiple isMultipleSelect
 HtmlSelect__sinit = 0
 HtmlSelect__clinit = ->
+    if (HtmlSelect__sinit == 2) then return jr_clinitErroneous(jcid_HtmlSelect)
     if (HtmlSelect__sinit != 0) then return 0
     HtmlSelect__sinit := 1
-    HtmlTag__clinit()
+    try
+        HtmlTag__clinit()
+    catch jx_clinit
+        HtmlSelect__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlSelect__initFields = (this_v) ->
     HtmlSelect__uset_END(this_v, jr_str(jr_lit("jls_60f0933a262c16b7")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_STARTSELECT(this_v, jr_str(jr_lit("jls_45f12456ea9d5994")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_ENDSELECT(this_v, jr_str(jr_lit("jls_1380fbbe630846fb")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_SIZE(this_v, jr_str(jr_lit("jls_b1b111b8a2892c8f")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_NAME(this_v, jr_str(jr_lit("jls_7317348a7a2e145a")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_STARTOPTION(this_v, jr_str(jr_lit("jls_d9da197e434536ac")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_SELETED(this_v, jr_str(jr_lit("jls_a9a45763c17feda4")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_ENDOPTION(this_v, jr_str(jr_lit("jls_185a4880a008cc3e")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_multiple(this_v, jr_str(jr_lit("jls_3648728e503c616e")))
-    if (jexc != 0) then return 0
     HtmlSelect__uset_isMultipleSelect(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlSelect__init_4 = (this_v, p_before, p_size, p_name, p_after) ->
@@ -52,47 +47,41 @@ HtmlSelect__init_4 = (this_v, p_before, p_size, p_name, p_after) ->
     l_name = p_name
     l_after = p_after
     HtmlTag__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlSelect__initFields(this_v)
     HtmlSelect__uset_before(this_v, l_before)
     HtmlSelect__uset_size(this_v, l_size)
     HtmlSelect__uset_name(this_v, l_name)
     HtmlSelect__uset_after(this_v, l_after)
     HtmlSelect__uset_options(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlSelect__new_4 = (p_before, p_size, p_name, p_after) ->
     HtmlSelect__clinit()
     this_v = jnew(jcid_HtmlSelect, jsize_HtmlSelect)
     HtmlSelect__init_4(this_v, p_before, p_size, p_name, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlSelect__m_addOption_1__pS = (this_v, p_key) ->
     l_key = p_key
     jm_add_1__hS(HtmlSelect__uget_options(this_v), l_key)
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlSelect__m_addOptions_1__pS = (this_v, p_fileName) ->
     l_fileName = p_fileName
-    loop
-        l_lineReader = LineReader__new_1(l_fileName)
-        if (jexc != 0) then break
-        while (jm_hasNext_0(l_lineReader) != 0)
-            l_option = jm_next_0(l_lineReader)
-            if (jexc != 0) then break
-            jm_addOption_1__hS(this_v, l_option)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_lineReader = LineReader__new_1(l_fileName)
+            while (jm_hasNext_0(l_lineReader) != 0)
+                l_option = jm_next_0(l_lineReader)
+                jm_addOption_1__hS(this_v, l_option)
+            break
+    catch jx_N69765
+        jr_caught(jx_N69765)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jm_addOption_1__hS(this_v, jr_str(jr_lit("jls_af57223e36cdc7bf")))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 HtmlSelect__m_setSelected_1__pS = (this_v, p_selected) ->
@@ -111,34 +100,28 @@ HtmlSelect__m_setMultiple_1__pZ = (this_v, p_value) ->
     0
 HtmlSelect__m_getOptions_0 = (this_v) ->
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_result = jgetf_EMPTY_STRING(l_stringUtil)
     l_optionsArray = jm_toArray_0(HtmlSelect__uget_options(this_v))
-    if (jexc != 0) then return 0
     l_optionsSize = jr_alen(l_optionsArray)
     l_i = 0
-    jfirst_N70350 = 1
+    jfirst_N70386 = 1
     loop
-        if (!(jfirst_N70350 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N70350 = 0
+        if (!(jfirst_N70386 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N70386 = 0
         if (!((if (l_i < l_optionsSize) then 1 else 0) != 0)) then break
         l_value = jr_aget(l_optionsArray, l_i)
-        if (jexc != 0) then break
         if ((if (((if (l_value != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
             l_result = jr_concat(l_result, HtmlSelect__uget_STARTOPTION(this_v))
             l_result = jr_concat(l_result, HtmlSelect__uget_END(this_v))
             l_result = jr_concat(l_result, l_value)
             l_result = jr_concat(l_result, HtmlSelect__uget_ENDOPTION(this_v))
-    if (jexc != 0) then return 0
     return l_result
     return 0
     0
 HtmlSelect__m_toString_0 = (this_v) ->
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_result = jgetf_EMPTY_STRING(l_stringUtil)
     l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes(this_v)))
-    if (jexc != 0) then return 0
     l_attributeSize = jr_alen(l_attributeKeys)
     l_result = HtmlSelect__uget_before(this_v)
     l_result = jr_concat(l_result, HtmlSelect__uget_STARTSELECT(this_v))
@@ -149,25 +132,21 @@ HtmlSelect__m_toString_0 = (this_v) ->
     l_result = jr_concat(l_result, HtmlSelect__uget_size(this_v))
     l_result = jr_concat(l_result, jr_str(jr_lit("jls_e40cccceb7367cbb")))
     l_i = 0
-    jfirst_N71111 = 1
+    jfirst_N71147 = 1
     loop
-        if (!(jfirst_N71111 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N71111 = 0
+        if (!(jfirst_N71147 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N71147 = 0
         if (!((if (l_i < l_attributeSize) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_attributeKeys, l_i)
-        if (jexc != 0) then break
         l_value = jm_get_1__hS(HtmlSelect__uget_otherAttributes(this_v), l_key)
-        if (jexc != 0) then break
         if ((if (((if (l_value != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
             l_result = jr_concat(l_result, l_key)
             l_result = jr_concat(l_result, jr_str(jr_lit("jls_0477fc9d21efa2ec")))
             l_result = jr_concat(l_result, l_value)
             l_result = jr_concat(l_result, jr_str(jr_lit("jls_e40cccceb7367cbb")))
-    if (jexc != 0) then return 0
     if (jm_isMultiple_0(this_v) != 0) then l_result = jr_concat(l_result, jr_concat(jr_concat(jr_str(jr_lit("jls_9286618fe0b2c104")), HtmlSelect__uget_multiple(this_v)), jr_str(jr_lit("jls_9286618fe0b2c104"))))
     l_result = jr_concat(l_result, HtmlSelect__uget_END(this_v))
-    l_result = jr_concat(l_result, jr_strOf(jm_getOptions_0(this_v)))
-    if (jexc != 0) then return 0
+    l_result = jr_concat(l_result, jm_getOptions_0(this_v))
     l_result = jr_concat(l_result, HtmlSelect__uget_ENDSELECT(this_v))
     l_result = jr_concat(l_result, HtmlSelect__uget_after(this_v))
     return l_result

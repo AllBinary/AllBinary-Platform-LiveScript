@@ -28,34 +28,33 @@ BasicPlayer__sset_CONTROL_TYPE = (v) ->
     return v
     0
 BasicPlayer__clinit = ->
+    if (BasicPlayer__sinit == 2) then return jr_clinitErroneous(jcid_BasicPlayer)
     if (BasicPlayer__sinit != 0) then return 0
     BasicPlayer__sinit := 1
-    Object__clinit()
-    BasicPlayer__sv_CONTROL_TYPE := jr_str(jr_lit("jls_762016233c566244"))
+    try
+        Object__clinit()
+        BasicPlayer__sv_CONTROL_TYPE := jr_str(jr_lit("jls_762016233c566244"))
+    catch jx_clinit
+        BasicPlayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicPlayer__initFields = (this_v) ->
     BasicPlayer__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicPlayer__uset_listenersList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicPlayer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicPlayer__initFields(this_v)
     jm_setLoopCount_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     jm_setState_1__hI(this_v, Player__sget_UNREALIZED())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicPlayer__new_0 = ->
     BasicPlayer__clinit()
     this_v = jnew(jcid_BasicPlayer, jsize_BasicPlayer)
     BasicPlayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicPlayer__m_getContentType_0 = (this_v) ->
@@ -74,17 +73,14 @@ BasicPlayer__m_getControls_0 = (this_v) ->
 BasicPlayer__m_close_0 = (this_v) ->
     return 0
     0
-BasicPlayer__m_addPlayerListener_1__pO = (this_v, p_playerListener) ->
+BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = (this_v, p_playerListener) ->
     l_playerListener = p_playerListener
-    if (jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener)) != 0)
-        jm_add_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this_v), l_playerListener)) != 0) then jm_add_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this_v), l_playerListener)
     return 0
     0
-BasicPlayer__m_removePlayerListener_1__pO = (this_v, p_playerListener) ->
+BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener = (this_v, p_playerListener) ->
     l_playerListener = p_playerListener
-    jm_remove_1__hO(BasicPlayer__uget_listenersList(this_v), l_playerListener)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xPlayerListener(BasicPlayer__uget_listenersList(this_v), l_playerListener)
     return 0
     0
 BasicPlayer__m_getState_0 = (this_v) ->
@@ -128,13 +124,11 @@ BasicPlayer__m_setMediaTime_1__pL = (this_v, p_now) ->
     return 0
     0
 BasicPlayer__m_start_0 = (this_v) ->
-    jm_setState_1__hU(this_v, Player__sget_STARTED())
-    if (jexc != 0) then return 0
+    jm_setState_1__hI(this_v, Player__sget_STARTED())
     return 0
     0
 BasicPlayer__m_stop_0 = (this_v) ->
     jm_setState_1__hI(this_v, Player__sget_PREFETCHED())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicPlayer__m_setVolume_2__pII = (this_v, p_leftVolume, p_rightVolume) ->

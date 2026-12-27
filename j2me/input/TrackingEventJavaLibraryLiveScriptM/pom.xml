@@ -92,7 +92,7 @@
         </dependency>
         -->
 
-        <!-- LiveScript: AndroidUtil of J2MEForJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: AndroidUtil of J2MEForJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>J2MEForJ2MEJavaLibraryLiveScript</artifactId>
@@ -101,7 +101,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: Features of GameConfigurationJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: Features of GameConfigurationJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>GameConfigurationJavaLibraryLiveScript</artifactId>
@@ -110,7 +110,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: HardwareFactory of NoHardwareJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: HardwareFactory of NoHardwareJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoHardwareJavaLibraryLiveScript</artifactId>
@@ -119,7 +119,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: LogFormatUtil of LogJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: LogFormatUtil of LogJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>LogJ2MEJavaLibraryLiveScript</artifactId>
@@ -128,7 +128,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: Memory of ApplicationStatisticsJ2MELibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: Memory of ApplicationStatisticsJ2MELibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ApplicationStatisticsJ2MELibraryLiveScript</artifactId>
@@ -137,7 +137,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: OpenGLFeatureUtil of OpenGLNoneOtherJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: OpenGLFeatureUtil of OpenGLNoneOtherJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>OpenGLNoneOtherJavaLibraryLiveScript</artifactId>
@@ -146,7 +146,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: OperatingSystemFactory of NoSystemJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: OperatingSystemFactory of NoSystemJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoSystemJavaLibraryLiveScript</artifactId>
@@ -155,7 +155,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: ThreadObjectUtil of ThreadJ2MELibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: ThreadObjectUtil of ThreadJ2MELibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ThreadJ2MELibraryLiveScript</artifactId>
@@ -164,7 +164,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: ABCustomGaugeItem of NullCustomUIPreJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: ABCustomGaugeItem of NullCustomUIPreJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NullCustomUIPreJavaLibraryLiveScript</artifactId>
@@ -173,7 +173,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: ImageCache of ImageCacheJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: ImageCache of ImageCacheJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>ImageCacheJ2MEJavaLibraryLiveScript</artifactId>
@@ -182,7 +182,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: KeyValuePersistance of GameConfigurationJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: KeyValuePersistance of GameConfigurationJ2MEJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>GameConfigurationJ2MEJavaLibraryLiveScript</artifactId>
@@ -191,7 +191,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: MIDPUtil of J2MEOnlyJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: MIDPUtil of J2MEOnlyJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>J2MEOnlyJavaLibraryLiveScript</artifactId>
@@ -200,7 +200,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: MultiPlayerGameFeatureFactory of TempJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: MultiPlayerGameFeatureFactory of TempJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>TempJavaLibraryLiveScript</artifactId>
@@ -209,7 +209,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: TouchJ2ME of TouchJ2MENoneJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: TouchJ2ME of TouchJ2MENoneJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>TouchJ2MENoneJavaLibraryLiveScript</artifactId>
@@ -218,7 +218,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: GDResources of GameResourceNoneJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: GDResources of GameResourceNoneJavaLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary.game</groupId>
             <artifactId>GameResourceNoneJavaLibraryLiveScript</artifactId>
@@ -227,7 +227,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- LiveScript: ResourceUtil of PCResourceLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the LiveScript check of a module requires every file of its dependencies) -->
+        <!-- F*: ResourceUtil of PCResourceLibraryLiveScript is used by a dependency (an optional dependency of a dependency is not transitive, and the F* check of a module requires every file of its dependencies) -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>PCResourceLibraryLiveScript</artifactId>

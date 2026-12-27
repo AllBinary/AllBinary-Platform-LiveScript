@@ -28,10 +28,15 @@ Life__sset_NO_LIFE = (v) ->
     return v
     0
 Life__clinit = ->
+    if (Life__sinit == 2) then return jr_clinitErroneous(jcid_Life)
     if (Life__sinit != 0) then return 0
     Life__sinit := 1
-    Object__clinit()
-    Life__sv_NO_LIFE := Life__s_createLife_0()
+    try
+        Object__clinit()
+        Life__sv_NO_LIFE := Life__s_createLife_0()
+    catch jx_clinit
+        Life__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Life__initFields = (this_v) ->
@@ -39,27 +44,26 @@ Life__initFields = (this_v) ->
     0
 Life__s_createLife_0 = ->
     Life__clinit()
-    loop
-        return Life__new_2(jr_i16(0), jr_i16(0))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return Life__new_2(jr_i16(0), jr_i16(0))
+            break
+    catch jx_N66081
+        jr_caught(jx_N66081)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(RuntimeException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 Life__init_2 = (this_v, p_lives, p_maxlives) ->
     l_lives = p_lives
     l_maxlives = p_maxlives
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Life__initFields(this_v)
     Life__uset_maxlives(this_v, l_maxlives)
-    if ((if (l_lives > Life__uget_maxlives(this_v)) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_712764a25af0dff2"))))
-        if (jexc != 0) then return 0
+    if ((if (l_lives > Life__uget_maxlives(this_v)) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_712764a25af0dff2"))))
     Life__uset_lives(this_v, l_lives)
     Life__uset_startLives(this_v, l_lives)
     return 0
@@ -68,7 +72,6 @@ Life__new_2 = (p_lives, p_maxlives) ->
     Life__clinit()
     this_v = jnew(jcid_Life, jsize_Life)
     Life__init_2(this_v, p_lives, p_maxlives)
-    if (jexc != 0) then return 0
     return this_v
     0
 Life__m_get_0 = (this_v) ->
@@ -91,7 +94,6 @@ Life__m_add_1__pI = (this_v, p_lives) ->
             Life__uset_lives(this_v, jr_i16((ji((Life__uget_lives(this_v) + l_lives)))))
         else
             Life__uset_lives(this_v, jm_getMaxlives_0(this_v))
-            if (jexc != 0) then return 0
     return 0
     0
 Life__m_isAlive_0 = (this_v) ->

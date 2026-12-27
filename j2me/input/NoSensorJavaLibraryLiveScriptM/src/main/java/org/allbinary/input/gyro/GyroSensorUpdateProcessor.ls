@@ -17,9 +17,14 @@
 # jclass GyroSensorUpdateProcessor extends Processor
 GyroSensorUpdateProcessor__sinit = 0
 GyroSensorUpdateProcessor__clinit = ->
+    if (GyroSensorUpdateProcessor__sinit == 2) then return jr_clinitErroneous(jcid_GyroSensorUpdateProcessor)
     if (GyroSensorUpdateProcessor__sinit != 0) then return 0
     GyroSensorUpdateProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        GyroSensorUpdateProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GyroSensorUpdateProcessor__initFields = (this_v) ->
@@ -27,14 +32,12 @@ GyroSensorUpdateProcessor__initFields = (this_v) ->
     0
 GyroSensorUpdateProcessor__init_0 = (this_v) ->
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     return GyroSensorUpdateProcessor__initFields(this_v)
     0
 GyroSensorUpdateProcessor__new_0 = ->
     GyroSensorUpdateProcessor__clinit()
     this_v = jnew(jcid_GyroSensorUpdateProcessor, jsize_GyroSensorUpdateProcessor)
     GyroSensorUpdateProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GyroSensorUpdateProcessor__m_process_0 = (this_v) ->

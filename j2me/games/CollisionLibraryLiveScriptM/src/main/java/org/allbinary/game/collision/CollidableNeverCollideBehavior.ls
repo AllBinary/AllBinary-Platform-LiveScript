@@ -17,9 +17,14 @@
 # jclass CollidableNeverCollideBehavior extends CollidableBaseBehavior
 CollidableNeverCollideBehavior__sinit = 0
 CollidableNeverCollideBehavior__clinit = ->
+    if (CollidableNeverCollideBehavior__sinit == 2) then return jr_clinitErroneous(jcid_CollidableNeverCollideBehavior)
     if (CollidableNeverCollideBehavior__sinit != 0) then return 0
     CollidableNeverCollideBehavior__sinit := 1
-    CollidableBaseBehavior__clinit()
+    try
+        CollidableBaseBehavior__clinit()
+    catch jx_clinit
+        CollidableNeverCollideBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableNeverCollideBehavior__initFields = (this_v) ->
@@ -28,7 +33,6 @@ CollidableNeverCollideBehavior__initFields = (this_v) ->
 CollidableNeverCollideBehavior__init_1 = (this_v, p_isCollidable) ->
     l_isCollidable = p_isCollidable
     CollidableBaseBehavior__init_1(this_v, l_isCollidable)
-    if (jexc != 0) then return 0
     CollidableNeverCollideBehavior__initFields(this_v)
     return 0
     0
@@ -36,26 +40,25 @@ CollidableNeverCollideBehavior__new_1 = (p_isCollidable) ->
     CollidableNeverCollideBehavior__clinit()
     this_v = jnew(jcid_CollidableNeverCollideBehavior, jsize_CollidableNeverCollideBehavior)
     CollidableNeverCollideBehavior__init_1(this_v, p_isCollidable)
-    if (jexc != 0) then return 0
     return this_v
     0
-CollidableNeverCollideBehavior__m_isCollision_2__pOO = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
+CollidableNeverCollideBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
     return 0
     return 0
     0
-CollidableNeverCollideBehavior__m_collide_2__pOO = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
+CollidableNeverCollideBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
     return 0
     0
-CollidableNeverCollideBehavior__m_collideInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableNeverCollideBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     return 0
     0
-CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     return 0

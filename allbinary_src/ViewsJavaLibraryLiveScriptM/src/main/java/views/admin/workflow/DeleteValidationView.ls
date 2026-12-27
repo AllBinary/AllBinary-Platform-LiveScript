@@ -18,85 +18,78 @@
 # jfield DeleteValidationView logUtil workFlowName
 DeleteValidationView__sinit = 0
 DeleteValidationView__clinit = ->
+    if (DeleteValidationView__sinit == 2) then return jr_clinitErroneous(jcid_DeleteValidationView)
     if (DeleteValidationView__sinit != 0) then return 0
     DeleteValidationView__sinit := 1
-    WorkFlowView__clinit()
+    try
+        WorkFlowView__clinit()
+    catch jx_clinit
+        DeleteValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DeleteValidationView__initFields = (this_v) ->
     DeleteValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DeleteValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     WorkFlowView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     DeleteValidationView__initFields(this_v)
     DeleteValidationView__uset_workFlowName(this_v, jm_getParameter_1__hS(jm_getRequest_0(jm_getPageContext_0(this_v)), jgetf_NAME(WorkFlowData__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(DeleteValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), DeleteValidationView__uget_workFlowName(this_v)), this_v, jgetf_CONSTRUCTOR(DeleteValidationView__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DeleteValidationView_String(DeleteValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), DeleteValidationView__uget_workFlowName(this_v)), this_v, jgetf_CONSTRUCTOR(DeleteValidationView__uget_commonStrings(this_v)))
     return 0
     0
 DeleteValidationView__new_1 = (p_transformInfoInterface) ->
     DeleteValidationView__clinit()
     this_v = jnew(jcid_DeleteValidationView, jsize_DeleteValidationView)
     DeleteValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 DeleteValidationView__m_isValid_0 = (this_v) ->
-    loop
-        if ((if (DeleteValidationView__uget_workFlowName(this_v) == 0) then 1 else 0) != 0) then return 0
-        if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), DeleteValidationView__uget_workFlowName(this_v), jm_getStoreName_0(jm_getWeblisketSession_0(this_v))) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_655f315ed55cbc27")), this_v, jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-            return 0
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (DeleteValidationView__uget_workFlowName(this_v) == 0) then 1 else 0) != 0) then return 0
+            if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), DeleteValidationView__uget_workFlowName(this_v), jm_getStoreName_0(jm_getWeblisketSession_0(this_v))) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DeleteValidationView_String(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_655f315ed55cbc27")), this_v, jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this_v)))
+                return 0
+            return 1
+            break
+    catch jx_N72309
+        jr_caught(jx_N72309)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DeleteValidationView_String_Exception(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(DeleteValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DeleteValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (DeleteValidationView__uget_workFlowName(this_v) == 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1e2e02d405b3f465")))
-            if (jexc != 0) then break
-        if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), DeleteValidationView__uget_workFlowName(this_v), jm_getStoreName_0(jm_getWeblisketSession_0(this_v))) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_655f315ed55cbc27")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
-                if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_8d930d97b3f202cf")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (DeleteValidationView__uget_workFlowName(this_v) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1e2e02d405b3f465")))
+            if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), DeleteValidationView__uget_workFlowName(this_v), jm_getStoreName_0(jm_getWeblisketSession_0(this_v))) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DeleteValidationView_String(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_655f315ed55cbc27")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_8d930d97b3f202cf")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72811
+        jr_caught(jx_N72811)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DeleteValidationView_String_Exception(DeleteValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DeleteValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-DeleteValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+DeleteValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

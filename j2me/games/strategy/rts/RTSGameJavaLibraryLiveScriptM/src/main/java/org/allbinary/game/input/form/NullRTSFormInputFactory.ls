@@ -27,10 +27,15 @@ NullRTSFormInputFactory__sset_SINGLETON = (v) ->
     return v
     0
 NullRTSFormInputFactory__clinit = ->
+    if (NullRTSFormInputFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullRTSFormInputFactory)
     if (NullRTSFormInputFactory__sinit != 0) then return 0
     NullRTSFormInputFactory__sinit := 1
-    Object__clinit()
-    NullRTSFormInputFactory__sv_SINGLETON := RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()))
+    try
+        Object__clinit()
+        NullRTSFormInputFactory__sv_SINGLETON := RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()))
+    catch jx_clinit
+        NullRTSFormInputFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRTSFormInputFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullRTSFormInputFactory__initFields = (this_v) ->
     0
 NullRTSFormInputFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullRTSFormInputFactory__initFields(this_v)
     0
 NullRTSFormInputFactory__new_0 = ->
     NullRTSFormInputFactory__clinit()
     this_v = jnew(jcid_NullRTSFormInputFactory, jsize_NullRTSFormInputFactory)
     NullRTSFormInputFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullRTSFormInputFactory__s_getInstance_0 = ->

@@ -18,72 +18,55 @@
 # jfield SelectionHudPaintable y primitiveLongUtil updateMyFontProcessor myFontProcessor x textX imageX basicColor color width height name animationInterface backgroundColor
 SelectionHudPaintable__sinit = 0
 SelectionHudPaintable__clinit = ->
+    if (SelectionHudPaintable__sinit == 2) then return jr_clinitErroneous(jcid_SelectionHudPaintable)
     if (SelectionHudPaintable__sinit != 0) then return 0
     SelectionHudPaintable__sinit := 1
-    InitUpdatePaintable__clinit()
+    try
+        InitUpdatePaintable__clinit()
+    catch jx_clinit
+        SelectionHudPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectionHudPaintable__initFields = (this_v) ->
     SelectionHudPaintable__uset_y(this_v, ji((jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) + 17)))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_myFontProcessor(this_v, SelectionHudPaintable__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_basicColor(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_animationInterface(this_v, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_backgroundColor(this_v, jm_intValue_0(jgetf_GREY(BasicColorFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 SelectionHudPaintable__init_0 = (this_v) ->
     InitUpdatePaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     SelectionHudPaintable__initFields(this_v)
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_primitiveLongUtil(this_v, PrimitiveLongUtil__s_createPowerOfTen_1__hI(10000))
-    if (jexc != 0) then return 0
     return 0
     0
 SelectionHudPaintable__new_0 = ->
     SelectionHudPaintable__clinit()
     this_v = jnew(jcid_SelectionHudPaintable, jsize_SelectionHudPaintable)
     SelectionHudPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SelectionHudPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+SelectionHudPaintable__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_commonButtons = CommonButtons__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
-    jm_setHeight_1__hU(this_v, ji((jgetf_STANDARD_BUTTON_SIZE(l_commonButtons) + jm_getHeight_0(l_font))))
-    if (jexc != 0) then return 0
+    jm_setHeight_1__hI(this_v, ji((jgetf_STANDARD_BUTTON_SIZE(l_commonButtons) + jm_getHeight_0(l_font))))
     SelectionHudPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SelectionHudPaintable__m_update_0 = (this_v) ->
     l_commonButtons = CommonButtons__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_touchButtonLocationHelper = TouchButtonLocationHelper__new_0()
-    if (jexc != 0) then return 0
     l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_x(this_v, ji((jgetf_STANDARD_BUTTON_SIZE(l_commonButtons) + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper))))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_textX(this_v, ji((jm_getX_0(this_v) + 4)))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_width(this_v, ji((jm_getLastWidth_0(l_displayInfoSingleton) - ji(jr_imul(jm_getX_0(this_v), 2)))))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_imageX(this_v, ji((ji((jm_getWidth_0(this_v) + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper))) - 10)))
-    if (jexc != 0) then return 0
     SelectionHudPaintable__uset_myFontProcessor(this_v, SelectionHudPaintable__uget_updateMyFontProcessor(this_v))
     return 0
     0
@@ -97,7 +80,7 @@ SelectionHudPaintable__m_getPrimitiveLongUtil_0 = (this_v) ->
     return SelectionHudPaintable__uget_primitiveLongUtil(this_v)
     return 0
     0
-SelectionHudPaintable__m_setAnimationInterface_1__pO = (this_v, p_animationInterface) ->
+SelectionHudPaintable__m_setAnimationInterface_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     SelectionHudPaintable__uset_animationInterface(this_v, l_animationInterface)
     return 0
@@ -115,11 +98,10 @@ SelectionHudPaintable__m_getName_0 = (this_v) ->
     return SelectionHudPaintable__uget_name(this_v)
     return 0
     0
-SelectionHudPaintable__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+SelectionHudPaintable__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     SelectionHudPaintable__uset_basicColor(this_v, l_basicColor)
     jm_setColor_1__hI(this_v, jm_intValue_0(l_basicColor))
-    if (jexc != 0) then return 0
     return 0
     0
 SelectionHudPaintable__m_getBasicColorP_0 = (this_v) ->
@@ -152,18 +134,13 @@ SelectionHudPaintable__m_getX_0 = (this_v) ->
     return SelectionHudPaintable__uget_x(this_v)
     return 0
     0
-SelectionHudPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+SelectionHudPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_process_1__hO(SelectionHudPaintable__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(SelectionHudPaintable__uget_myFontProcessor(this_v), l_graphics)
     jm_setColor_1__hI(l_graphics, SelectionHudPaintable__uget_backgroundColor(this_v))
-    if (jexc != 0) then return 0
     jm_drawRect_4__hIIII(l_graphics, jm_getX_0(this_v), SelectionHudPaintable__uget_y(this_v), jm_getWidth_0(this_v), jm_getHeight_0(this_v))
-    if (jexc != 0) then return 0
     jm_setColor_1__hI(l_graphics, jm_getColor_0(this_v))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, jm_getName_0(this_v), SelectionHudPaintable__uget_textX(this_v), SelectionHudPaintable__uget_y(this_v), 0)
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -18,103 +18,87 @@
 # jfield DownloadItemsEntity logUtil basicItemData tableName
 DownloadItemsEntity__sinit = 0
 DownloadItemsEntity__clinit = ->
+    if (DownloadItemsEntity__sinit == 2) then return jr_clinitErroneous(jcid_DownloadItemsEntity)
     if (DownloadItemsEntity__sinit != 0) then return 0
     DownloadItemsEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        DownloadItemsEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadItemsEntity__initFields = (this_v) ->
     DownloadItemsEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadItemsEntity__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadItemsEntity__uset_tableName(this_v, jr_str(jr_lit("jls_de107f6914d29465")))
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadItemsEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, InventoryDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     DownloadItemsEntity__initFields(this_v)
     jm_setTableName_1__hS(this_v, DownloadItemsEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadItemsEntity__new_0 = ->
     DownloadItemsEntity__clinit()
     this_v = jnew(jcid_DownloadItemsEntity, jsize_DownloadItemsEntity)
     DownloadItemsEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DownloadItemsEntity__m_insert_1__pO = (this_v, p_values) ->
+DownloadItemsEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    loop
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOU(DownloadItemsEntity__uget_logUtil(this_v), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, DownloadItemsEntity__uget_INSERT(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DownloadItemsEntity_String(DownloadItemsEntity__uget_logUtil(this_v), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, DownloadItemsEntity__uget_INSERT(this_v))
+            break
+    catch jx_N74967
+        jr_caught(jx_N74967)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOUU(DownloadItemsEntity__uget_logUtil(this_v), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, DownloadItemsEntity__uget_INSERT(this_v), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DownloadItemsEntity_String_Exception(DownloadItemsEntity__uget_logUtil(this_v), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, DownloadItemsEntity__uget_INSERT(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DownloadItemsEntity__m_delete_1__pS = (this_v, p_value) ->
     l_value = p_value
-    loop
-        AbSqlBean__m_deleteWhere_2__hSS(this_v, DownloadItemData__sget_ID(), l_value)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil(this_v), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(DownloadItemsEntity__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_deleteWhere_2__hSS(this_v, DownloadItemData__sget_ID(), l_value)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DownloadItemsEntity_String(DownloadItemsEntity__uget_logUtil(this_v), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(DownloadItemsEntity__uget_commonStrings(this_v)))
+            break
+    catch jx_N75324
+        jr_caught(jx_N75324)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DownloadItemsEntity__uget_logUtil(this_v), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(DownloadItemsEntity__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DownloadItemsEntity_String_Exception(DownloadItemsEntity__uget_logUtil(this_v), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(DownloadItemsEntity__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-DownloadItemsEntity__m_update_1__pO = (this_v, p_updatedValues) ->
+DownloadItemsEntity__m_update_1__pO__xHashMap = (this_v, p_updatedValues) ->
     l_updatedValues = p_updatedValues
-    AbSqlBean__m_updateWhere_3__hSOO(this_v, DownloadItemData__sget_ID(), jm_get_1__hS(l_updatedValues, DownloadItemData__sget_ID()), l_updatedValues)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this_v, DownloadItemData__sget_ID(), jm_get_1__hS(l_updatedValues, DownloadItemData__sget_ID()), l_updatedValues)
     return 0
     0
 DownloadItemsEntity__m_getForItem_1__pS = (this_v, p_id) ->
     l_id = p_id
     l_returnVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jgetf_ID(DownloadItemsEntity__uget_basicItemData(this_v)), l_id)
-    if (jexc != 0) then return 0
-    l_vector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_vector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N74605 = 1
+    jfirst_N76085 = 1
     loop
-        if (!(jfirst_N74605 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74605 = 0
+        if (!(jfirst_N76085 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76085 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_hashMap = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hO(l_returnVector, DownloadableItem__new_1(l_hashMap))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_089e7c0568e13fd5")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_873d5101919b2555")))
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xDownloadableItem(l_returnVector, DownloadableItem__new_b_1(l_hashMap))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DownloadItemsEntity_String(DownloadItemsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_089e7c0568e13fd5")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_873d5101919b2555")))
     return l_returnVector
     return 0
     0
@@ -122,46 +106,32 @@ DownloadItemsEntity__m_getForItem_2__pSS = (this_v, p_id, p_downloadItemId) ->
     l_id = p_id
     l_downloadItemId = p_downloadItemId
     l_returnVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jgetf_ID(DownloadItemsEntity__uget_basicItemData(this_v)), l_id)
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, DownloadItemData__sget_ID(), l_downloadItemId)
-    if (jexc != 0) then return 0
-    l_vector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_vector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N75244 = 1
+    jfirst_N76724 = 1
     loop
-        if (!(jfirst_N75244 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75244 = 0
+        if (!(jfirst_N76724 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76724 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_hashMap = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hO(l_returnVector, DownloadableItem__new_1(l_hashMap))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_089e7c0568e13fd5")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_873d5101919b2555")))
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xDownloadableItem(l_returnVector, DownloadableItem__new_b_1(l_hashMap))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DownloadItemsEntity_String(DownloadItemsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_089e7c0568e13fd5")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_873d5101919b2555")))
     return l_returnVector
     return 0
     0
 DownloadItemsEntity__m_createTableStatement_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(DownloadItemsEntity__uget_sqlStrings(this_v))), DownloadItemsEntity__uget_tableName(this_v)), jgetf_START(DownloadItemsEntity__uget_sqlStrings(this_v))), DownloadItemData__sget_ID()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_ID(DownloadItemsEntity__uget_basicItemData(this_v))), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_ENABLE(EntryData__s_getInstance_0())), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_SPECIAL_NAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_VERSION()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_CHANGES()), jgetf_BLOB_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_SYSTEM()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_PLATFORM()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_LICENSE_FILE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hU(l_stringBuffer, DownloadItemData__sget_FILE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_SIZE()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_VALID_TIME()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_RETRIES()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_LASTMODIFIED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(DownloadItemsEntity__uget_sqlStrings(this_v))), DownloadItemData__sget_ID()), jgetf_END(DownloadItemsEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, DownloadItemData__sget_FILE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_SIZE()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_VALID_TIME()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), DownloadItemData__sget_RETRIES()), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_LASTMODIFIED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(DownloadItemsEntity__uget_sqlStrings(this_v))), DownloadItemData__sget_ID()), jgetf_END(DownloadItemsEntity__uget_sqlStrings(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 DownloadItemsEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
 DownloadItemsEntity__m_dropTable_0 = (this_v) ->

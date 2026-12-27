@@ -18,19 +18,22 @@
 # jfield BasicQueue queueVector
 BasicQueue__sinit = 0
 BasicQueue__clinit = ->
+    if (BasicQueue__sinit == 2) then return jr_clinitErroneous(jcid_BasicQueue)
     if (BasicQueue__sinit != 0) then return 0
     BasicQueue__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicQueue__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicQueue__initFields = (this_v) ->
     BasicQueue__uset_queueVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicQueue__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicQueue__initFields(this_v)
     return 0
     0
@@ -38,27 +41,22 @@ BasicQueue__new_0 = ->
     BasicQueue__clinit()
     this_v = jnew(jcid_BasicQueue, jsize_BasicQueue)
     BasicQueue__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicQueue__m_offer_1__pO = (this_v, p_anyType) ->
+BasicQueue__m_offer_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_add_1__hO(BasicQueue__uget_queueVector(this_v), l_anyType)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xAny(BasicQueue__uget_queueVector(this_v), l_anyType)
     return 1
     return 0
     0
-BasicQueue__m_remove_1__pO = (this_v, p_anyType) ->
+BasicQueue__m_remove_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_remove_1__hO(BasicQueue__uget_queueVector(this_v), l_anyType)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xAny(BasicQueue__uget_queueVector(this_v), l_anyType)
     return 0
     0
 BasicQueue__m_removeLast_0 = (this_v) ->
     l_anyType = jm_get_1__hI(BasicQueue__uget_queueVector(this_v), ji((jm_size_0(BasicQueue__uget_queueVector(this_v)) - 1)))
-    if (jexc != 0) then return 0
-    jm_remove_1__hO(BasicQueue__uget_queueVector(this_v), l_anyType)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xAny(BasicQueue__uget_queueVector(this_v), l_anyType)
     return l_anyType
     return 0
     0

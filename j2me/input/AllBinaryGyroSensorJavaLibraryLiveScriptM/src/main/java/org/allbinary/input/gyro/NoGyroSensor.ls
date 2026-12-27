@@ -17,9 +17,14 @@
 # jclass NoGyroSensor extends AllBinaryOrientationSensor implements AllBinarySensorListener
 NoGyroSensor__sinit = 0
 NoGyroSensor__clinit = ->
+    if (NoGyroSensor__sinit == 2) then return jr_clinitErroneous(jcid_NoGyroSensor)
     if (NoGyroSensor__sinit != 0) then return 0
     NoGyroSensor__sinit := 1
-    AllBinaryOrientationSensor__clinit()
+    try
+        AllBinaryOrientationSensor__clinit()
+    catch jx_clinit
+        NoGyroSensor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoGyroSensor__initFields = (this_v) ->
@@ -27,17 +32,14 @@ NoGyroSensor__initFields = (this_v) ->
     0
 NoGyroSensor__init_0 = (this_v) ->
     AllBinaryOrientationSensor__init_0(this_v)
-    if (jexc != 0) then return 0
     NoGyroSensor__initFields(this_v)
-    jm_putF_3__hSOS(NoGyroSensor__uget_logUtil(this_v), jgetf_START(NoGyroSensor__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(NoGyroSensor__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_NoGyroSensor_String(NoGyroSensor__uget_logUtil(this_v), jgetf_START(NoGyroSensor__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(NoGyroSensor__uget_commonStrings(this_v)))
     return 0
     0
 NoGyroSensor__new_0 = ->
     NoGyroSensor__clinit()
     this_v = jnew(jcid_NoGyroSensor, jsize_NoGyroSensor)
     NoGyroSensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoGyroSensor__m_getOrientation_0 = (this_v) ->

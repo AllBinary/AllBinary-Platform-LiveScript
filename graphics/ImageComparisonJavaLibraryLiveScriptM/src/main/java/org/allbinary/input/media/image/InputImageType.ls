@@ -68,14 +68,19 @@ InputImageType__sset_MOTION = (v) ->
     return v
     0
 InputImageType__clinit = ->
+    if (InputImageType__sinit == 2) then return jr_clinitErroneous(jcid_InputImageType)
     if (InputImageType__sinit != 0) then return 0
     InputImageType__sinit := 1
-    Object__clinit()
-    InputImageType__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
-    InputImageType__sv_TYPE_VECTOR := BasicArrayListD__new_0()
-    InputImageType__sv_CAPTURE := InputImageType__new_2(jr_str(jr_lit("jls_275d6fa32cfa413c")), 0)
-    InputImageType__sv_COMPARISON := InputImageType__new_2(jr_str(jr_lit("jls_1fdba9291a6d77f0")), 1)
-    InputImageType__sv_MOTION := InputImageType__new_2(jr_str(jr_lit("jls_9da27af74116bd33")), 2)
+    try
+        Object__clinit()
+        InputImageType__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+        InputImageType__sv_TYPE_VECTOR := BasicArrayListD__new_0()
+        InputImageType__sv_CAPTURE := InputImageType__new_2(jr_str(jr_lit("jls_275d6fa32cfa413c")), 0)
+        InputImageType__sv_COMPARISON := InputImageType__new_2(jr_str(jr_lit("jls_1fdba9291a6d77f0")), 1)
+        InputImageType__sv_MOTION := InputImageType__new_2(jr_str(jr_lit("jls_9da27af74116bd33")), 2)
+    catch jx_clinit
+        InputImageType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputImageType__initFields = (this_v) ->
@@ -85,21 +90,17 @@ InputImageType__init_2 = (this_v, p_name, p_index) ->
     l_name = p_name
     l_index = p_index
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputImageType__initFields(this_v)
     InputImageType__uset_name(this_v, l_name)
     InputImageType__uset_index(this_v, l_index)
-    jm_add_1__hO(InputImageType__sget_TYPE_VECTOR(), this_v)
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(InputImageType__sget_hashMap(), jm_getName_0(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xInputImageType(InputImageType__sget_TYPE_VECTOR(), this_v)
+    jm_put_2__hSO__xString_InputImageType(InputImageType__sget_hashMap(), jm_getName_0(this_v), this_v)
     return 0
     0
 InputImageType__new_2 = (p_name, p_index) ->
     InputImageType__clinit()
     this_v = jnew(jcid_InputImageType, jsize_InputImageType)
     InputImageType__init_2(this_v, p_name, p_index)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputImageType__m_toString_0 = (this_v) ->

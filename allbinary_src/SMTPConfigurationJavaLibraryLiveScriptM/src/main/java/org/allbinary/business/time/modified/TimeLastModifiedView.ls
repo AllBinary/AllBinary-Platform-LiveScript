@@ -18,9 +18,14 @@
 # jfield TimeLastModifiedView timeLastModified
 TimeLastModifiedView__sinit = 0
 TimeLastModifiedView__clinit = ->
+    if (TimeLastModifiedView__sinit == 2) then return jr_clinitErroneous(jcid_TimeLastModifiedView)
     if (TimeLastModifiedView__sinit != 0) then return 0
     TimeLastModifiedView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TimeLastModifiedView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeLastModifiedView__initFields = (this_v) ->
@@ -29,45 +34,39 @@ TimeLastModifiedView__initFields = (this_v) ->
 TimeLastModifiedView__init_1 = (this_v, p_timeLastModified) ->
     l_timeLastModified = p_timeLastModified
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeLastModifiedView__initFields(this_v)
-    jm_setTimeLastModified_1__hO(this_v, l_timeLastModified)
-    if (jexc != 0) then return 0
+    jm_setTimeLastModified_1__hO__xTimeLastModified(this_v, l_timeLastModified)
     return 0
     0
 TimeLastModifiedView__new_1 = (p_timeLastModified) ->
     TimeLastModifiedView__clinit()
     this_v = jnew(jcid_TimeLastModifiedView, jsize_TimeLastModifiedView)
     TimeLastModifiedView__init_1(this_v, p_timeLastModified)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeLastModifiedView__init_b_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeLastModifiedView__initFields(this_v)
-    jm_setTimeLastModified_1__hO(this_v, TimeLastModified__new_1(DomNodeHelper__s_getTextNodeValue_1__hO(l_node)))
-    if (jexc != 0) then return 0
+    jm_setTimeLastModified_1__hO__xTimeLastModified(this_v, TimeLastModified__new_1(DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_node)))
     return 0
     0
 TimeLastModifiedView__new_b_1 = (p_node) ->
     TimeLastModifiedView__clinit()
     this_v = jnew(jcid_TimeLastModifiedView, jsize_TimeLastModifiedView)
     TimeLastModifiedView__init_b_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
-TimeLastModifiedView__m_toXmlNode_1__pO = (this_v, p_document) ->
+TimeLastModifiedView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createTextNode_3__hOSS(l_document, jgetf_TIMECREATED(EntryData__s_getInstance_0()), jm_toString_0(jm_getTimeLastModified_0(this_v)))
+    return ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, jgetf_TIMECREATED(EntryData__s_getInstance_0()), jm_toString_0(jm_getTimeLastModified_0(this_v)))
     return 0
     0
 TimeLastModifiedView__m_getTimeLastModified_0 = (this_v) ->
     return TimeLastModifiedView__uget_timeLastModified(this_v)
     return 0
     0
-TimeLastModifiedView__m_setTimeLastModified_1__pO = (this_v, p_timeLastModified) ->
+TimeLastModifiedView__m_setTimeLastModified_1__pO__xTimeLastModified = (this_v, p_timeLastModified) ->
     l_timeLastModified = p_timeLastModified
     TimeLastModifiedView__uset_timeLastModified(this_v, l_timeLastModified)
     return 0

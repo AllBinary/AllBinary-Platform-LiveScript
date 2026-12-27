@@ -17,9 +17,14 @@
 # jclass SynchObject extends Object
 SynchObject__sinit = 0
 SynchObject__clinit = ->
+    if (SynchObject__sinit == 2) then return jr_clinitErroneous(jcid_SynchObject)
     if (SynchObject__sinit != 0) then return 0
     SynchObject__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SynchObject__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SynchObject__initFields = (this_v) ->
@@ -27,14 +32,12 @@ SynchObject__initFields = (this_v) ->
     0
 SynchObject__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SynchObject__initFields(this_v)
     0
 SynchObject__new_0 = ->
     SynchObject__clinit()
     this_v = jnew(jcid_SynchObject, jsize_SynchObject)
     SynchObject__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

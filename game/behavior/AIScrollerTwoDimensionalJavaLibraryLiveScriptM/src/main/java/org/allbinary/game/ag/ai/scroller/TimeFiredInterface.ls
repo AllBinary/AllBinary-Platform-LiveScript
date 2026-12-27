@@ -18,8 +18,14 @@
 # jabstract TimeFiredInterface getLastFireTime_0
 TimeFiredInterface__sinit = 0
 TimeFiredInterface__clinit = ->
+    if (TimeFiredInterface__sinit == 2) then return jr_clinitErroneous(jcid_TimeFiredInterface)
     if (TimeFiredInterface__sinit != 0) then return 0
     TimeFiredInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TimeFiredInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

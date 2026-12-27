@@ -18,95 +18,87 @@
 # jfield EditValidationUserView logUtil userName
 EditValidationUserView__sinit = 0
 EditValidationUserView__clinit = ->
+    if (EditValidationUserView__sinit == 2) then return jr_clinitErroneous(jcid_EditValidationUserView)
     if (EditValidationUserView__sinit != 0) then return 0
     EditValidationUserView__sinit := 1
-    UserView__clinit()
+    try
+        UserView__clinit()
+    catch jx_clinit
+        EditValidationUserView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EditValidationUserView__initFields = (this_v) ->
     EditValidationUserView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 EditValidationUserView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     UserView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     EditValidationUserView__initFields(this_v)
     EditValidationUserView__uset_userName(this_v, jm_getUserName_0(jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 EditValidationUserView__new_1 = (p_transformInfoInterface) ->
     EditValidationUserView__clinit()
     this_v = jnew(jcid_EditValidationUserView, jsize_EditValidationUserView)
     EditValidationUserView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditValidationUserView__m_isValid_0 = (this_v) ->
-    loop
-        if ((if (jm_isValid_1__hS(UserName__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)) == 1) then 1 else 0) != 0)
-            EditValidationUserView__uset_user(this_v, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)))
-            if (jexc != 0) then break
-            if ((if (EditValidationUserView__uget_user(this_v) == 0) then 1 else 0) != 0) then return 0
-        else
-            return 0
-        return jm_isValid_0(EditValidationUserView__uget_user(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (jm_isValid_1__hS(UserName__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)) == 1) then 1 else 0) != 0)
+                EditValidationUserView__uset_user(this_v, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)))
+                if ((if (EditValidationUserView__uget_user(this_v) == 0) then 1 else 0) != 0) then return 0
+            else
+                return 0
+            return jm_isValid_0(EditValidationUserView__uget_user(this_v))
+            break
+    catch jx_N72503
+        jr_caught(jx_N72503)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(EditValidationUserView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_EditValidationUserView_String_Exception(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(EditValidationUserView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 EditValidationUserView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if (jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0(), EditValidationUserView__uget_userName(this_v))) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_6a12e27a7054f25c")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
-                if (jexc != 0) then break
-            EditValidationUserView__uset_user(this_v, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)))
-            if (jexc != 0) then break
-            if ((if (EditValidationUserView__uget_user(this_v) == 0) then 1 else 0) != 0)
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f7f9d5aac2e10ef9")))
-                if (jexc != 0) then break
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if (jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0(), EditValidationUserView__uget_userName(this_v))) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_EditValidationUserView_String(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_6a12e27a7054f25c")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
+                EditValidationUserView__uset_user(this_v, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), EditValidationUserView__uget_userName(this_v)))
+                if ((if (EditValidationUserView__uget_user(this_v) == 0) then 1 else 0) != 0)
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f7f9d5aac2e10ef9")))
+                    return jm_toString_0(l_stringBuffer)
+            else
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_68c97895958206f2")))
                 return jm_toString_0(l_stringBuffer)
-        else
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_68c97895958206f2")))
-            if (jexc != 0) then break
+            if ((if (jm_isValid_0(EditValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_EditValidationUserView_String(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_3c0c079b2330f9b6")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0aa29de1a6c746a5")))
+                jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(EditValidationUserView__uget_user(this_v)))
             return jm_toString_0(l_stringBuffer)
-        if ((if (jm_isValid_0(EditValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_3c0c079b2330f9b6")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
-                if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0aa29de1a6c746a5")))
-            if (jexc != 0) then break
-            jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(EditValidationUserView__uget_user(this_v)))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            break
+    catch jx_N72938
+        jr_caught(jx_N72938)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_EditValidationUserView_String_Exception(EditValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 EditValidationUserView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-EditValidationUserView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+EditValidationUserView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

@@ -18,9 +18,14 @@
 # jfield GameCanvasNonBotPaintable gameCanvas
 GameCanvasNonBotPaintable__sinit = 0
 GameCanvasNonBotPaintable__clinit = ->
+    if (GameCanvasNonBotPaintable__sinit == 2) then return jr_clinitErroneous(jcid_GameCanvasNonBotPaintable)
     if (GameCanvasNonBotPaintable__sinit != 0) then return 0
     GameCanvasNonBotPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        GameCanvasNonBotPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameCanvasNonBotPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ GameCanvasNonBotPaintable__initFields = (this_v) ->
 GameCanvasNonBotPaintable__init_1 = (this_v, p_gameCanvas) ->
     l_gameCanvas = p_gameCanvas
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     GameCanvasNonBotPaintable__initFields(this_v)
     GameCanvasNonBotPaintable__uset_gameCanvas(this_v, l_gameCanvas)
     return 0
@@ -38,13 +42,11 @@ GameCanvasNonBotPaintable__new_1 = (p_gameCanvas) ->
     GameCanvasNonBotPaintable__clinit()
     this_v = jnew(jcid_GameCanvasNonBotPaintable, jsize_GameCanvasNonBotPaintable)
     GameCanvasNonBotPaintable__init_1(this_v, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameCanvasNonBotPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+GameCanvasNonBotPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_nonBotPaint_1__hO(GameCanvasNonBotPaintable__uget_gameCanvas(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_nonBotPaint_1__hO__xGraphics(GameCanvasNonBotPaintable__uget_gameCanvas(this_v), l_graphics)
     return 0
     0
 

@@ -38,44 +38,41 @@ GeographicMapCellType__sset_NULL_GEOGRAPHIC_MAP_CELL_TYPE = (v) ->
     return v
     0
 GeographicMapCellType__clinit = ->
+    if (GeographicMapCellType__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellType)
     if (GeographicMapCellType__sinit != 0) then return 0
     GeographicMapCellType__sinit := 1
-    Object__clinit()
-    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY := jr_newArray(0)
-    GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE := GeographicMapCellType__new_2(Integer__sget_MIN_VALUE(), 0)
+    try
+        Object__clinit()
+        GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY := jr_newArray(0)
+        GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE := GeographicMapCellType__new_2(Integer__sget_MIN_VALUE(), 0)
+    catch jx_clinit
+        GeographicMapCellType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellType__initFields = (this_v) ->
     GeographicMapCellType__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellType__init_2 = (this_v, p_type, p_reset) ->
     l_type = p_type
     l_reset = p_reset
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GeographicMapCellType__initFields(this_v)
     GeographicMapCellType__uset_type(this_v, l_type)
     if ((if (l_type != Integer__sget_MIN_VALUE()) then 1 else 0) != 0)
         l_geographicMapCellTypeFactory = GeographicMapCellTypeFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_geographicMapCellTypeArray = jm_getGeographicMapCellTypeArray_0(l_geographicMapCellTypeFactory)
-        if (jexc != 0) then return 0
         if ((if (((if (jr_aget(l_geographicMapCellTypeArray, l_type) == 0) then 1 else 0) != 0) || ((if (l_reset == 1) then 1 else 0) != 0)) then 1 else 0) != 0)
             jr_aset(l_geographicMapCellTypeArray, l_type, this_v)
-            if (jexc != 0) then return 0
         else
-            if ((if (l_reset != ((0 - 1))) then 1 else 0) != 0)
-                jthrow(RuntimeException__new_0())
-                if (jexc != 0) then return 0
+            if ((if (l_reset != (0 - 1)) then 1 else 0) != 0) then jthrow(RuntimeException__new_0())
     return 0
     0
 GeographicMapCellType__new_2 = (p_type, p_reset) ->
     GeographicMapCellType__clinit()
     this_v = jnew(jcid_GeographicMapCellType, jsize_GeographicMapCellType)
     GeographicMapCellType__init_2(this_v, p_type, p_reset)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeographicMapCellType__m_getType_0 = (this_v) ->

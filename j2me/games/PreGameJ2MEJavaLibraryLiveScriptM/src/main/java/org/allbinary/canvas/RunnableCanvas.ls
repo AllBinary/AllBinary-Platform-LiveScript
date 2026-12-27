@@ -18,52 +18,37 @@
 # jfield RunnableCanvas nullUtil stdUtil systemWrapper tsUtil thread currentThread running loopTimeHelper runnableCanvasRefreshHelper commonLabels threadObjectUtil SET_RUNNING IS_RUNNING THREAD NOT_EQUAL PAUSE_SLEEP START_PAUSE END_PAUSE PROCESS_LOOP_SLEEP pauseWait notified
 RunnableCanvas__sinit = 0
 RunnableCanvas__clinit = ->
+    if (RunnableCanvas__sinit == 2) then return jr_clinitErroneous(jcid_RunnableCanvas)
     if (RunnableCanvas__sinit != 0) then return 0
     RunnableCanvas__sinit := 1
-    MyCanvas__clinit()
+    try
+        MyCanvas__clinit()
+    catch jx_clinit
+        RunnableCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RunnableCanvas__initFields = (this_v) ->
     RunnableCanvas__uset_nullUtil(this_v, NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_stdUtil(this_v, StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_systemWrapper(this_v, ABSystemWrapper__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_tsUtil(this_v, TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_thread(this_v, NullThread__sget_NULL_THREAD())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_currentThread(this_v, NullThread__sget_NULL_THREAD())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_loopTimeHelper(this_v, TimeDelayHelper__new_1(jgetf_WAIT(NullWaitGameRunnable__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_runnableCanvasRefreshHelper(this_v, Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_commonLabels(this_v, CommonLabels__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_threadObjectUtil(this_v, ThreadObjectUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_SET_RUNNING(this_v, jr_str(jr_lit("jls_c0640468d72e3bb3")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_IS_RUNNING(this_v, jr_str(jr_lit("jls_3a9a7700c75e1e13")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_THREAD(this_v, jr_str(jr_lit("jls_b2869d44e4822952")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_NOT_EQUAL(this_v, jr_str(jr_lit("jls_c41912f75657b271")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_PAUSE_SLEEP(this_v, jr_str(jr_lit("jls_f11de9849e6c42dc")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_START_PAUSE(this_v, jr_str(jr_lit("jls_052769114f1d7f30")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_END_PAUSE(this_v, jr_str(jr_lit("jls_9694209445343554")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_PROCESS_LOOP_SLEEP(this_v, jr_str(jr_lit("jls_fb5802e80d85da44")))
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_pauseWait(this_v, 0)
-    if (jexc != 0) then return 0
     RunnableCanvas__uset_notified(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__init_3 = (this_v, p_commandListener, p_childNameList, p_hasParam) ->
@@ -71,31 +56,24 @@ RunnableCanvas__init_3 = (this_v, p_commandListener, p_childNameList, p_hasParam
     l_childNameList = p_childNameList
     l_hasParam = p_hasParam
     MyCanvas__init_2(this_v, jgetf_UNKNOWN(CommonStrings__s_getInstance_0()), l_childNameList)
-    if (jexc != 0) then return 0
     RunnableCanvas__initFields(this_v)
-    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_9add8fc5e9f73123"))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v)))), this_v, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_9add8fc5e9f73123"))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v)))), this_v, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this_v)))
     RunnableCanvas__uset_runnableCanvasRefreshHelper(this_v, RunnableCanvasRefreshHelper__new_1(this_v))
-    if (jexc != 0) then return 0
     if ((if (l_commandListener != 0) then 1 else 0) != 0)
-        jm_initCommands_1__hO(this_v, l_commandListener)
-        if (jexc != 0) then return 0
+        jm_initCommands_1__hO__xCommandListener(this_v, l_commandListener)
     else if (l_hasParam != 0)
-        jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_baec6b471c8e0507")), this_v, jr_str(jr_lit("jls_355158911b094b50")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_baec6b471c8e0507")), this_v, jr_str(jr_lit("jls_355158911b094b50")))
     return 0
     0
 RunnableCanvas__new_3 = (p_commandListener, p_childNameList, p_hasParam) ->
     RunnableCanvas__clinit()
     this_v = jnew(jcid_RunnableCanvas, jsize_RunnableCanvas)
     RunnableCanvas__init_3(this_v, p_commandListener, p_childNameList, p_hasParam)
-    if (jexc != 0) then return 0
     return this_v
     0
-RunnableCanvas__m_initCommands_1__pO = (this_v, p_cmdListener) ->
+RunnableCanvas__m_initCommands_1__pO__xCommandListener = (this_v, p_cmdListener) ->
     l_cmdListener = p_cmdListener
-    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(RunnableCanvas__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_355158911b094b50")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(RunnableCanvas__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_355158911b094b50")))
     return 0
     0
 RunnableCanvas__m_isMainCanvas_0 = (this_v) ->
@@ -105,7 +83,7 @@ RunnableCanvas__m_isMainCanvas_0 = (this_v) ->
         return 0
     return 0
     0
-RunnableCanvas__m_setThread_1__pO = (this_v, p_thread) ->
+RunnableCanvas__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     RunnableCanvas__uset_thread(this_v, l_thread)
     return 0
@@ -115,10 +93,8 @@ RunnableCanvas__m_setRunning_1__pZ = (this_v, p_running) ->
     RunnableCanvas__uset_running(this_v, l_running)
     if (jnot(RunnableCanvas__uget_running(this_v)) != 0)
         RunnableCanvas__uset_thread(this_v, NullThread__sget_NULL_THREAD())
-        jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
-        if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), RunnableCanvas__uget_IS_RUNNING(this_v)), RunnableCanvas__uget_running(this_v))), this_v, RunnableCanvas__uget_SET_RUNNING(this_v))
-    if (jexc != 0) then return 0
+        jm_notifyObject_1__hO__xRunnableCanvas(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
+    jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), RunnableCanvas__uget_IS_RUNNING(this_v)), RunnableCanvas__uget_running(this_v))), this_v, RunnableCanvas__uget_SET_RUNNING(this_v))
     return 0
     0
 RunnableCanvas__m_isRunning_0 = (this_v) ->
@@ -126,19 +102,11 @@ RunnableCanvas__m_isRunning_0 = (this_v) ->
         return RunnableCanvas__uget_running(this_v)
     else
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_THREAD(this_v))
-        if (jexc != 0) then return 0
-        if ((if (RunnableCanvas__uget_thread(this_v) != 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(this_v)))
-            if (jexc != 0) then return 0
+        if ((if (RunnableCanvas__uget_thread(this_v) != 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jm_toString_0(RunnableCanvas__uget_thread(this_v)))
         jm_append_1__hS(l_stringBuffer, RunnableCanvas__uget_NOT_EQUAL(this_v))
-        if (jexc != 0) then return 0
-        if ((if (RunnableCanvas__uget_currentThread(this_v) != 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(this_v)))
-            if (jexc != 0) then return 0
-        jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, RunnableCanvas__uget_IS_RUNNING(this_v))
-        if (jexc != 0) then return 0
+        if ((if (RunnableCanvas__uget_currentThread(this_v) != 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xThread(StringUtil__s_getInstance_0(), RunnableCanvas__uget_currentThread(this_v)))
+        jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, RunnableCanvas__uget_IS_RUNNING(this_v))
         return 0
     return 0
     0
@@ -150,8 +118,7 @@ RunnableCanvas__m_setWait_1__pI = (this_v, p_wait) ->
     l_wait = p_wait
     jsetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v), l_wait)
     RunnableCanvas__uset_pauseWait(this_v, jlmul(l_wait, 3))
-    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_deebb63d4c8eab3e"))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v)))), this_v, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_deebb63d4c8eab3e"))), jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v)))), this_v, jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings(this_v)))
     return 0
     0
 RunnableCanvas__m_getWait_0 = (this_v) ->
@@ -160,7 +127,6 @@ RunnableCanvas__m_getWait_0 = (this_v) ->
     0
 RunnableCanvas__m_setCurrentThread_0 = (this_v) ->
     RunnableCanvas__uset_currentThread(this_v, Thread__s_currentThread_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_setCurrentThreadFake_0 = (this_v) ->
@@ -168,40 +134,36 @@ RunnableCanvas__m_setCurrentThreadFake_0 = (this_v) ->
     return 0
     0
 RunnableCanvas__m_showNotify_0 = (this_v) ->
-    loop
-        jm_stopWaiting_0(this_v)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_stopWaiting_0(this_v)
+            break
+    catch jx_N80337
+        jr_caught(jx_N80337)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(RunnableCanvas__uget_logUtil(this_v), jgetf_EXCEPTION(RunnableCanvas__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b83d285d472bf39c")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_RunnableCanvas_String_Exception(RunnableCanvas__uget_logUtil(this_v), jgetf_EXCEPTION(RunnableCanvas__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b83d285d472bf39c")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 RunnableCanvas__m_stopWaiting_0 = (this_v) ->
     RunnableCanvas__uset_notified(this_v, 1)
-    jm_notifyObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_notifyObject_1__hO__xRunnableCanvas(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
     jm_repaint_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_waitOnNotify_1__pL = (this_v, p_wait) ->
     l_wait = p_wait
     if (jnot(RunnableCanvas__uget_notified(this_v)) != 0)
         if ((if (l_wait > 0) then 1 else 0) != 0)
-            jm_waitObjectFor_2__hOL(RunnableCanvas__uget_threadObjectUtil(this_v), this_v, l_wait)
-            if (jexc != 0) then return 0
+            jm_waitObjectFor_2__hOL__xRunnableCanvas_long(RunnableCanvas__uget_threadObjectUtil(this_v), this_v, l_wait)
         else
-            jm_waitObject_1__hO(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
-            if (jexc != 0) then return 0
+            jm_waitObject_1__hO__xRunnableCanvas(RunnableCanvas__uget_threadObjectUtil(this_v), this_v)
     return 0
     0
 RunnableCanvas__m_processSleep_0 = (this_v) ->
     Thread__s_sleep_1__hL(RunnableCanvas__uget_pauseWait(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_isPausable_0 = (this_v) ->
@@ -211,40 +173,28 @@ RunnableCanvas__m_isPausable_0 = (this_v) ->
 RunnableCanvas__m_processGameSleep_1__pL = (this_v, p_sleep) ->
     l_sleep = p_sleep
     Thread__s_sleep_1__hL(l_sleep)
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_processLoopSleep_0 = (this_v) ->
     jm_process_0(RunnableCanvas__uget_runnableCanvasRefreshHelper(this_v))
-    if (jexc != 0) then return 0
     if (jm_isPaused_0(this_v) != 0)
         l_stringMaker = StringMaker__new_0()
-        if (jexc != 0) then return 0
         if ((if ((jm_isRunning_0(this_v) != 0) && (jnot(jm_isSingleThread_0(this_v)) != 0)) then 1 else 0) != 0)
             jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-            if (jexc != 0) then return 0
             l_currentTimeMillis = jm_currentTimeMillis_0(RunnableCanvas__uget_systemWrapper(this_v))
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_START_PAUSE(this_v)), l_currentTimeMillis), RunnableCanvas__uget_PAUSE_SLEEP(this_v)), RunnableCanvas__uget_pauseWait(this_v))), this_v, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(this_v))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_START_PAUSE(this_v)), l_currentTimeMillis), RunnableCanvas__uget_PAUSE_SLEEP(this_v)), RunnableCanvas__uget_pauseWait(this_v))), this_v, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(this_v))
             while ((if (((if ((jm_isPaused_0(this_v) != 0) && (jm_isRunning_0(this_v) != 0)) then 1 else 0) != 0) && (jnot(jm_isSingleThread_0(this_v)) != 0)) then 1 else 0) != 0)
                 jm_processSleep_0(this_v)
-                if (jexc != 0) then break
                 if (jnot(jm_isPausable_0(this_v)) != 0)
                     jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-                    if (jexc != 0) then break
-                    jm_putF_3__hSOS(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_END_PAUSE(this_v)), l_currentTimeMillis)), this_v, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(this_v))
-                    if (jexc != 0) then break
+                    jm_putF_3__hSOS__xString_RunnableCanvas_String(RunnableCanvas__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, RunnableCanvas__uget_END_PAUSE(this_v)), l_currentTimeMillis)), this_v, RunnableCanvas__uget_PROCESS_LOOP_SLEEP(this_v))
                     return 0
-            if (jexc != 0) then return 0
     l_elapsedTime = jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper(this_v))
-    if (jexc != 0) then return 0
     l_wait = jgetf_delay(RunnableCanvas__uget_loopTimeHelper(this_v))
     if ((if (l_elapsedTime > l_wait) then 1 else 0) != 0)
         l_elapsedTime = l_wait
     else
         jm_processGameSleep_1__hL(this_v, jlsub(l_wait, l_elapsedTime))
-        if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_isSingleThread_0 = (this_v) ->
@@ -253,14 +203,13 @@ RunnableCanvas__m_isSingleThread_0 = (this_v) ->
     0
 RunnableCanvas__m_run_0 = (this_v) ->
     jm_setCurrentThread_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RunnableCanvas__m_end2_0 = (this_v) ->
     return 0
     0
 RunnableCanvas__m_getType_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

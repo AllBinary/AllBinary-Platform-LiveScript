@@ -18,9 +18,14 @@
 # jfield ReloadTechnology level maxLevel
 ReloadTechnology__sinit = 0
 ReloadTechnology__clinit = ->
+    if (ReloadTechnology__sinit == 2) then return jr_clinitErroneous(jcid_ReloadTechnology)
     if (ReloadTechnology__sinit != 0) then return 0
     ReloadTechnology__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ReloadTechnology__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ReloadTechnology__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ReloadTechnology__initFields = (this_v) ->
 ReloadTechnology__init_1 = (this_v, p_maxLevel) ->
     l_maxLevel = p_maxLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ReloadTechnology__initFields(this_v)
     ReloadTechnology__uset_maxLevel(this_v, l_maxLevel)
     return 0
@@ -38,7 +42,6 @@ ReloadTechnology__new_1 = (p_maxLevel) ->
     ReloadTechnology__clinit()
     this_v = jnew(jcid_ReloadTechnology, jsize_ReloadTechnology)
     ReloadTechnology__init_1(this_v, p_maxLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 ReloadTechnology__m_isCompleted_0 = (this_v) ->
@@ -86,9 +89,7 @@ ReloadTechnology__m_isUpgradeable_0 = (this_v) ->
 ReloadTechnology__m_upgrade_0 = (this_v) ->
     ReloadTechnology__uset_level(this_v, ji((ReloadTechnology__uget_level(this_v) + 1)))
     l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setReload_1__hI(l_unitTechnologySingletonFactory, ji((jm_getReload_0(l_unitTechnologySingletonFactory) + (ji(jr_imul(jm_getLevel_0(this_v), 10))))))
-    if (jexc != 0) then return 0
     return 0
     0
 ReloadTechnology__m_isSelfUpgradeable_0 = (this_v) ->

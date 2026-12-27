@@ -17,9 +17,14 @@
 # jclass Special1GameInputInterfaceProcessor extends SpecialGameInputInterfaceProcessor
 Special1GameInputInterfaceProcessor__sinit = 0
 Special1GameInputInterfaceProcessor__clinit = ->
+    if (Special1GameInputInterfaceProcessor__sinit == 2) then return jr_clinitErroneous(jcid_Special1GameInputInterfaceProcessor)
     if (Special1GameInputInterfaceProcessor__sinit != 0) then return 0
     Special1GameInputInterfaceProcessor__sinit := 1
-    SpecialGameInputInterfaceProcessor__clinit()
+    try
+        SpecialGameInputInterfaceProcessor__clinit()
+    catch jx_clinit
+        Special1GameInputInterfaceProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Special1GameInputInterfaceProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ Special1GameInputInterfaceProcessor__initFields = (this_v) ->
 Special1GameInputInterfaceProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputInterfaceProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     Special1GameInputInterfaceProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ Special1GameInputInterfaceProcessor__new_1 = (p_collidableDestroyableDamageableL
     Special1GameInputInterfaceProcessor__clinit()
     this_v = jnew(jcid_Special1GameInputInterfaceProcessor, jsize_Special1GameInputInterfaceProcessor)
     Special1GameInputInterfaceProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-Special1GameInputInterfaceProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+Special1GameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jm_special1_2__hOO(Special1GameInputInterfaceProcessor__uget_specialGameInputInterface(this_v), l_allbinaryLayerManager, l_gameKeyEvent)
-    if (jexc != 0) then return 0
+    jm_special1_2__hOO__xAllBinaryLayerManager_GameKeyEvent(Special1GameInputInterfaceProcessor__uget_specialGameInputInterface(this_v), l_allbinaryLayerManager, l_gameKeyEvent)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield RepairTechnology level maxLevel
 RepairTechnology__sinit = 0
 RepairTechnology__clinit = ->
+    if (RepairTechnology__sinit == 2) then return jr_clinitErroneous(jcid_RepairTechnology)
     if (RepairTechnology__sinit != 0) then return 0
     RepairTechnology__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RepairTechnology__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RepairTechnology__initFields = (this_v) ->
@@ -29,7 +34,6 @@ RepairTechnology__initFields = (this_v) ->
 RepairTechnology__init_1 = (this_v, p_maxLevel) ->
     l_maxLevel = p_maxLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RepairTechnology__initFields(this_v)
     RepairTechnology__uset_maxLevel(this_v, l_maxLevel)
     return 0
@@ -38,7 +42,6 @@ RepairTechnology__new_1 = (p_maxLevel) ->
     RepairTechnology__clinit()
     this_v = jnew(jcid_RepairTechnology, jsize_RepairTechnology)
     RepairTechnology__init_1(this_v, p_maxLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 RepairTechnology__m_isCompleted_0 = (this_v) ->
@@ -86,9 +89,7 @@ RepairTechnology__m_isUpgradeable_0 = (this_v) ->
 RepairTechnology__m_upgrade_0 = (this_v) ->
     RepairTechnology__uset_level(this_v, ji((RepairTechnology__uget_level(this_v) + 1)))
     l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setRepair_1__hI(l_unitTechnologySingletonFactory, ji((jm_getRepair_0(l_unitTechnologySingletonFactory) + (ji(jr_imul(jm_getLevel_0(this_v), 10))))))
-    if (jexc != 0) then return 0
     return 0
     0
 RepairTechnology__m_isSelfUpgradeable_0 = (this_v) ->

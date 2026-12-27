@@ -18,8 +18,14 @@
 # jabstract TagHelperFactoryInterface getInstance_2
 TagHelperFactoryInterface__sinit = 0
 TagHelperFactoryInterface__clinit = ->
+    if (TagHelperFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_TagHelperFactoryInterface)
     if (TagHelperFactoryInterface__sinit != 0) then return 0
     TagHelperFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TagHelperFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

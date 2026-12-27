@@ -28,26 +28,28 @@ Points20kPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterf
     return v
     0
 Points20kPickedUpLayerInterfaceFactory__clinit = ->
+    if (Points20kPickedUpLayerInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_Points20kPickedUpLayerInterfaceFactory)
     if (Points20kPickedUpLayerInterfaceFactory__sinit != 0) then return 0
     Points20kPickedUpLayerInterfaceFactory__sinit := 1
-    PickedUpLayerInterfaceFactory__clinit()
-    Points20kPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface := CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    try
+        PickedUpLayerInterfaceFactory__clinit()
+        Points20kPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface := CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    catch jx_clinit
+        Points20kPickedUpLayerInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Points20kPickedUpLayerInterfaceFactory__initFields = (this_v) ->
     Points20kPickedUpLayerInterfaceFactory__uset_pool(this_v, PointsLayerCircularStaticPool__new_2(PointsLayerFactory__new_1(ji(jr_imul(jm_getCompetitionValue_0(GameConfigurationUtil__s_getInstance_0()), 20000))), 1))
-    if (jexc != 0) then return 0
     return 0
     0
 Points20kPickedUpLayerInterfaceFactory__s_init_0 = ->
     Points20kPickedUpLayerInterfaceFactory__clinit()
     Points20kPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(Points20kPickedUpLayerInterfaceFactory__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Points20kPickedUpLayerInterfaceFactory__init_0 = (this_v) ->
-    PickedUpLayerInterfaceFactory__init_3(this_v, jgetf_POINTS(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE_2(PointsResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE_2(PointsResources__s_getInstance_0())), 0))
-    if (jexc != 0) then return 0
+    PickedUpLayerInterfaceFactory__init_3(this_v, jgetf_POINTS(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hOII__xAnimation_int_int(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE_2(PointsResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE_2(PointsResources__s_getInstance_0())), 0))
     Points20kPickedUpLayerInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -55,7 +57,6 @@ Points20kPickedUpLayerInterfaceFactory__new_0 = ->
     Points20kPickedUpLayerInterfaceFactory__clinit()
     this_v = jnew(jcid_Points20kPickedUpLayerInterfaceFactory, jsize_Points20kPickedUpLayerInterfaceFactory)
     Points20kPickedUpLayerInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Points20kPickedUpLayerInterfaceFactory__m_getTotal_0 = (this_v) ->
@@ -67,10 +68,9 @@ Points20kPickedUpLayerInterfaceFactory__s_getInstance_0 = ->
     return Points20kPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface()
     return 0
     0
-Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = (this_v, p_sourceLayerInterface) ->
+Points20kPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = (this_v, p_sourceLayerInterface) ->
     l_sourceLayerInterface = p_sourceLayerInterface
-    jm_visit_1__hO(Points20kPickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
-    if (jexc != 0) then return 0
+    jm_visit_1__hO__xAllBinaryLayer(Points20kPickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
     return 0
     0
 

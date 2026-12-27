@@ -28,17 +28,20 @@ SensorActionFactory__sset_instance = (v) ->
     return v
     0
 SensorActionFactory__clinit = ->
+    if (SensorActionFactory__sinit == 2) then return jr_clinitErroneous(jcid_SensorActionFactory)
     if (SensorActionFactory__sinit != 0) then return 0
     SensorActionFactory__sinit := 1
-    Object__clinit()
-    SensorActionFactory__sv_instance := SensorActionFactory__new_0()
+    try
+        Object__clinit()
+        SensorActionFactory__sv_instance := SensorActionFactory__new_0()
+    catch jx_clinit
+        SensorActionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SensorActionFactory__initFields = (this_v) ->
     SensorActionFactory__uset_ATTACK(this_v, SensorAction__new_1(jr_str(jr_lit("jls_643afbe16b822e0b"))))
-    if (jexc != 0) then return 0
     SensorActionFactory__uset_EVADE(this_v, SensorAction__new_1(jr_str(jr_lit("jls_93159d3d73657f26"))))
-    if (jexc != 0) then return 0
     return 0
     0
 SensorActionFactory__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ SensorActionFactory__s_getInstance_0 = ->
     0
 SensorActionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SensorActionFactory__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ SensorActionFactory__new_0 = ->
     SensorActionFactory__clinit()
     this_v = jnew(jcid_SensorActionFactory, jsize_SensorActionFactory)
     SensorActionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

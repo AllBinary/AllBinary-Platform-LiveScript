@@ -17,9 +17,14 @@
 # jclass ImageFileFilter extends FileFilter
 ImageFileFilter__sinit = 0
 ImageFileFilter__clinit = ->
+    if (ImageFileFilter__sinit == 2) then return jr_clinitErroneous(jcid_ImageFileFilter)
     if (ImageFileFilter__sinit != 0) then return 0
     ImageFileFilter__sinit := 1
-    FileFilter__clinit()
+    try
+        FileFilter__clinit()
+    catch jx_clinit
+        ImageFileFilter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageFileFilter__initFields = (this_v) ->
@@ -27,26 +32,21 @@ ImageFileFilter__initFields = (this_v) ->
     0
 ImageFileFilter__init_0 = (this_v) ->
     FileFilter__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageFileFilter__initFields(this_v)
     0
 ImageFileFilter__new_0 = ->
     ImageFileFilter__clinit()
     this_v = jnew(jcid_ImageFileFilter, jsize_ImageFileFilter)
     ImageFileFilter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageFileFilter__m_accept_1__pO = (this_v, p_f) ->
+ImageFileFilter__m_accept_1__pO__xFile = (this_v, p_f) ->
     l_f = p_f
     if (jm_isDirectory_0(l_f) != 0) then return 1
     l_s = jm_getName_0(l_f)
-    if (jexc != 0) then return 0
     l_i = String__m_lastIndexOfChar_1(l_s, 46)
-    if (jexc != 0) then return 0
     if ((if (((if (l_i > 0) then 1 else 0) != 0) && ((if (l_i < ji((jm_length_0(l_s) - 1))) then 1 else 0) != 0)) then 1 else 0) != 0)
         l_ext = jm_toLowerCase_0(jm_substring_1__hI(l_s, ji((l_i + 1))))
-        if (jexc != 0) then return 0
         if ((if ((jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_57da9b83d5fc90e4"))) != 0) || (jm_equals_1__hS(l_ext, jr_str(jr_lit("jls_056c0063afdc5546"))) != 0)) then 1 else 0) != 0) then return 1
     return 0
     return 0

@@ -17,9 +17,14 @@
 # jclass HealLayer extends AllBinaryLayer implements HealthVisitorInterface
 HealLayer__sinit = 0
 HealLayer__clinit = ->
+    if (HealLayer__sinit == 2) then return jr_clinitErroneous(jcid_HealLayer)
     if (HealLayer__sinit != 0) then return 0
     HealLayer__sinit := 1
-    AllBinaryLayer__clinit()
+    try
+        AllBinaryLayer__clinit()
+    catch jx_clinit
+        HealLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealLayer__initFields = (this_v) ->
@@ -27,7 +32,6 @@ HealLayer__initFields = (this_v) ->
     0
 HealLayer__init_0 = (this_v) ->
     AllBinaryLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0), ViewPosition__s_getInstanceD_0())
-    if (jexc != 0) then return 0
     HealLayer__initFields(this_v)
     return 0
     0
@@ -35,21 +39,18 @@ HealLayer__new_0 = ->
     HealLayer__clinit()
     this_v = jnew(jcid_HealLayer, jsize_HealLayer)
     HealLayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HealLayer__m_paint_1__pO = (this_v, p_graphics) ->
+HealLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-HealLayer__m_visit_1__pO = (this_v, p_healthInterface) ->
+HealLayer__m_visit_1__pO__xHealthInterface = (this_v, p_healthInterface) ->
     l_healthInterface = p_healthInterface
     if (jm_isAlive_0(l_healthInterface) != 0)
         jm_healMax_0(l_healthInterface)
-        if (jexc != 0) then return 0
     else
-        jm_putF_3__hSOS(HealLayer__uget_logUtil(this_v), jr_str(jr_lit("jls_3aadde9aa20f07e2")), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_HealLayer_String(HealLayer__uget_logUtil(this_v), jr_str(jr_lit("jls_3aadde9aa20f07e2")), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

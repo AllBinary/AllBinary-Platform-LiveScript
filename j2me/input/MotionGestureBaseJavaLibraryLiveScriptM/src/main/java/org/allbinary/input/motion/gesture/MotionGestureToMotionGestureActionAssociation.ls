@@ -18,9 +18,14 @@
 # jfield MotionGestureToMotionGestureActionAssociation list motionGestureAction
 MotionGestureToMotionGestureActionAssociation__sinit = 0
 MotionGestureToMotionGestureActionAssociation__clinit = ->
+    if (MotionGestureToMotionGestureActionAssociation__sinit == 2) then return jr_clinitErroneous(jcid_MotionGestureToMotionGestureActionAssociation)
     if (MotionGestureToMotionGestureActionAssociation__sinit != 0) then return 0
     MotionGestureToMotionGestureActionAssociation__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionGestureToMotionGestureActionAssociation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionGestureToMotionGestureActionAssociation__initFields = (this_v) ->
@@ -30,7 +35,6 @@ MotionGestureToMotionGestureActionAssociation__init_2 = (this_v, p_list, p_comma
     l_list = p_list
     l_commandAction = p_commandAction
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionGestureToMotionGestureActionAssociation__initFields(this_v)
     MotionGestureToMotionGestureActionAssociation__uset_list(this_v, l_list)
     MotionGestureToMotionGestureActionAssociation__uset_motionGestureAction(this_v, l_commandAction)
@@ -40,14 +44,13 @@ MotionGestureToMotionGestureActionAssociation__new_2 = (p_list, p_commandAction)
     MotionGestureToMotionGestureActionAssociation__clinit()
     this_v = jnew(jcid_MotionGestureToMotionGestureActionAssociation, jsize_MotionGestureToMotionGestureActionAssociation)
     MotionGestureToMotionGestureActionAssociation__init_2(this_v, p_list, p_commandAction)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionGestureToMotionGestureActionAssociation__m_getMotionGesture_0 = (this_v) ->
     return MotionGestureToMotionGestureActionAssociation__uget_list(this_v)
     return 0
     0
-MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO = (this_v, p_list) ->
+MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
     MotionGestureToMotionGestureActionAssociation__uset_list(this_v, l_list)
     return 0
@@ -56,15 +59,14 @@ MotionGestureToMotionGestureActionAssociation__m_getCommandAction_0 = (this_v) -
     return MotionGestureToMotionGestureActionAssociation__uget_motionGestureAction(this_v)
     return 0
     0
-MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO = (this_v, p_commandAction) ->
+MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO__xCompleteMotionGestureInputEvent = (this_v, p_commandAction) ->
     l_commandAction = p_commandAction
     MotionGestureToMotionGestureActionAssociation__uset_motionGestureAction(this_v, l_commandAction)
     return 0
     0
-MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = (this_v, p_aList) ->
+MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = (this_v, p_aList) ->
     l_aList = p_aList
     l_size = jm_size_0(l_aList)
-    if (jexc != 0) then return 0
     if ((if (jm_size_0(MotionGestureToMotionGestureActionAssociation__uget_list(this_v)) != l_size) then 1 else 0) != 0) then return 0
     l_i = ji((l_size - 1))
     jfirst_N67100 = 1
@@ -73,7 +75,6 @@ MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__p
         jfirst_N67100 = 0
         if (!((if (l_i >= 0) then 1 else 0) != 0)) then break
         if ((if (jr_aget(jgetf_objectArray(l_aList), l_i) != jr_aget(jgetf_objectArray(MotionGestureToMotionGestureActionAssociation__uget_list(this_v)), l_i)) then 1 else 0) != 0) then return 0
-    if (jexc != 0) then return 0
     return 1
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass SpinnerAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 SpinnerAIFactory__sinit = 0
 SpinnerAIFactory__clinit = ->
+    if (SpinnerAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_SpinnerAIFactory)
     if (SpinnerAIFactory__sinit != 0) then return 0
     SpinnerAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SpinnerAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpinnerAIFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ SpinnerAIFactory__initFields = (this_v) ->
     0
 SpinnerAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpinnerAIFactory__initFields(this_v)
     0
 SpinnerAIFactory__new_0 = ->
     SpinnerAIFactory__clinit()
     this_v = jnew(jcid_SpinnerAIFactory, jsize_SpinnerAIFactory)
     SpinnerAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpinnerAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+SpinnerAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput

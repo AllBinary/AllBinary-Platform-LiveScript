@@ -67,14 +67,19 @@ DisplayInBrowserContraintsData__sset_MOUNTABLELINK = (v) ->
     return v
     0
 DisplayInBrowserContraintsData__clinit = ->
+    if (DisplayInBrowserContraintsData__sinit == 2) then return jr_clinitErroneous(jcid_DisplayInBrowserContraintsData)
     if (DisplayInBrowserContraintsData__sinit != 0) then return 0
     DisplayInBrowserContraintsData__sinit := 1
-    Object__clinit()
-    DisplayInBrowserContraintsData__sv_NAME := jr_str(jr_lit("jls_4ddf917e376f3ff0"))
-    DisplayInBrowserContraintsData__sv_FRAMEABLE := jr_str(jr_lit("jls_a290883f32015ba3"))
-    DisplayInBrowserContraintsData__sv_MOUNTABLE := jr_str(jr_lit("jls_11a8078a511465f4"))
-    DisplayInBrowserContraintsData__sv_QUICKFRAMEABLE := jr_str(jr_lit("jls_7605e9dfd0338135"))
-    DisplayInBrowserContraintsData__sv_MOUNTABLELINK := jr_str(jr_lit("jls_05337ff3d4803744"))
+    try
+        Object__clinit()
+        DisplayInBrowserContraintsData__sv_NAME := jr_str(jr_lit("jls_4ddf917e376f3ff0"))
+        DisplayInBrowserContraintsData__sv_FRAMEABLE := jr_str(jr_lit("jls_a290883f32015ba3"))
+        DisplayInBrowserContraintsData__sv_MOUNTABLE := jr_str(jr_lit("jls_11a8078a511465f4"))
+        DisplayInBrowserContraintsData__sv_QUICKFRAMEABLE := jr_str(jr_lit("jls_7605e9dfd0338135"))
+        DisplayInBrowserContraintsData__sv_MOUNTABLELINK := jr_str(jr_lit("jls_05337ff3d4803744"))
+    catch jx_clinit
+        DisplayInBrowserContraintsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DisplayInBrowserContraintsData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ DisplayInBrowserContraintsData__initFields = (this_v) ->
     0
 DisplayInBrowserContraintsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DisplayInBrowserContraintsData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ DisplayInBrowserContraintsData__new_0 = ->
     DisplayInBrowserContraintsData__clinit()
     this_v = jnew(jcid_DisplayInBrowserContraintsData, jsize_DisplayInBrowserContraintsData)
     DisplayInBrowserContraintsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

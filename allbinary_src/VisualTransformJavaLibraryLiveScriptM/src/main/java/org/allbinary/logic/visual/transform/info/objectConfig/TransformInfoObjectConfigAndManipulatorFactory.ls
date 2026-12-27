@@ -28,15 +28,19 @@ TransformInfoObjectConfigAndManipulatorFactory__sset_instance = (v) ->
     return v
     0
 TransformInfoObjectConfigAndManipulatorFactory__clinit = ->
+    if (TransformInfoObjectConfigAndManipulatorFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigAndManipulatorFactory)
     if (TransformInfoObjectConfigAndManipulatorFactory__sinit != 0) then return 0
     TransformInfoObjectConfigAndManipulatorFactory__sinit := 1
-    TransformInfoObjectConfigAndManipulatorFactoryBase__clinit()
-    TransformInfoObjectConfigAndManipulatorFactory__sv_instance := TransformInfoObjectConfigAndManipulatorFactory__new_0()
+    try
+        TransformInfoObjectConfigAndManipulatorFactoryBase__clinit()
+        TransformInfoObjectConfigAndManipulatorFactory__sv_instance := TransformInfoObjectConfigAndManipulatorFactory__new_0()
+    catch jx_clinit
+        TransformInfoObjectConfigAndManipulatorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoObjectConfigAndManipulatorFactory__initFields = (this_v) ->
     TransformInfoObjectConfigAndManipulatorFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0 = ->
     0
 TransformInfoObjectConfigAndManipulatorFactory__init_0 = (this_v) ->
     TransformInfoObjectConfigAndManipulatorFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoObjectConfigAndManipulatorFactory__initFields(this_v)
     return 0
     0
@@ -54,80 +57,72 @@ TransformInfoObjectConfigAndManipulatorFactory__new_0 = ->
     TransformInfoObjectConfigAndManipulatorFactory__clinit()
     this_v = jnew(jcid_TransformInfoObjectConfigAndManipulatorFactory, jsize_TransformInfoObjectConfigAndManipulatorFactory)
     TransformInfoObjectConfigAndManipulatorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_transformInfoInterface, p_objectConfigFileAbPath) ->
+TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = (this_v, p_abeClientInformation, p_transformInfoInterface, p_objectConfigFileAbPath) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_objectConfigFileAbPath = p_objectConfigFileAbPath
-    loop
-        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_objectConfigFileAbPath)
-        if (jexc != 0) then break
-        return jm_getInstance_3__hOOU(this_v, l_abeClientInformation, l_transformInfoInterface, DomDocumentHelper__s_create_1__hS(l_data))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_objectConfigFileAbPath)
+            return jm_getInstance_3__hOOO__xAbeClientInformationInterface_TransformInfoInterface_Document(this_v, l_abeClientInformation, l_transformInfoInterface, DomDocumentHelper__s_create_1__hS(l_data))
+            break
+    catch jx_N72571
+        jr_caught(jx_N72571)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_c7c4f18e2a2be1a7")), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoObjectConfigAndManipulatorFactory_String_Exception(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_c7c4f18e2a2be1a7")), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO = (this_v, p_abeClientInformation, p_transformInfoInterface) ->
+TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = (this_v, p_abeClientInformation, p_transformInfoInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    loop
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        if ((if (((if (l_transformInfoInterface != 0) then 1 else 0) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface))) != 0)) then 1 else 0) != 0)
-            return GenericStoreTransformInfoObjectConfig__new_2(l_abeClientInformation, l_transformInfoInterface)
-        else
-            return TransformInfoObjectConfig__new_1(l_transformInfoInterface)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+            if ((if (((if (l_transformInfoInterface != 0) then 1 else 0) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface))) != 0)) then 1 else 0) != 0)
+                return GenericStoreTransformInfoObjectConfig__new_2(l_abeClientInformation, l_transformInfoInterface)
+            else
+                return TransformInfoObjectConfig__new_1(l_transformInfoInterface)
+            break
+    catch jx_N73038
+        jr_caught(jx_N73038)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_7f2f4d2e94904c14"))
-        if ((if (l_transformInfoInterface != 0) then 1 else 0) != 0)
-            l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
-            if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if ((if (l_transformInfoInterface != 0) then 1 else 0) != 0) then l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoObjectConfigAndManipulatorFactory_String_Exception(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
+TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
-    loop
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        if ((if (((if (l_transformInfoInterface != 0) then 1 else 0) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface))) != 0)) then 1 else 0) != 0)
-            return GenericStoreTransformInfoObjectConfig__new_3(l_abeClientInformation, l_transformInfoInterface, l_document)
-        else
-            return TransformInfoObjectConfig__new_2(l_transformInfoInterface, l_document)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+            if ((if (((if (l_transformInfoInterface != 0) then 1 else 0) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getStoreName_0(l_transformInfoInterface))) != 0)) then 1 else 0) != 0)
+                return GenericStoreTransformInfoObjectConfig__new_3(l_abeClientInformation, l_transformInfoInterface, l_document)
+            else
+                return TransformInfoObjectConfig__new_2(l_transformInfoInterface, l_document)
+            break
+    catch jx_N73633
+        jr_caught(jx_N73633)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_7f2f4d2e94904c14"))
-        if ((if (l_transformInfoInterface != 0) then 1 else 0) != 0)
-            l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
-            if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jr_str(jr_lit("jls_3fdd6f496e07a619")), l_e)
-            if (jexc != 0) then return 0
+        if ((if (l_transformInfoInterface != 0) then 1 else 0) != 0) then l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoObjectConfigAndManipulatorFactory_String_Exception(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings(this_v)), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), jr_str(jr_lit("jls_3fdd6f496e07a619")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

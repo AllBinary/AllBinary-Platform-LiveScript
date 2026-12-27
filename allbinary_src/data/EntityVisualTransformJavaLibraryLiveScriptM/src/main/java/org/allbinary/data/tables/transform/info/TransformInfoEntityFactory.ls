@@ -17,9 +17,14 @@
 # jclass TransformInfoEntityFactory extends Object
 TransformInfoEntityFactory__sinit = 0
 TransformInfoEntityFactory__clinit = ->
+    if (TransformInfoEntityFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoEntityFactory)
     if (TransformInfoEntityFactory__sinit != 0) then return 0
     TransformInfoEntityFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoEntityFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoEntityFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TransformInfoEntityFactory__initFields = (this_v) ->
     0
 TransformInfoEntityFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoEntityFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TransformInfoEntityFactory__new_0 = ->
     TransformInfoEntityFactory__clinit()
     this_v = jnew(jcid_TransformInfoEntityFactory, jsize_TransformInfoEntityFactory)
     TransformInfoEntityFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoEntityFactory__s_getInstance_3__pOOO = (p_transformInfoObjectConfigGeneratorFactoryInterface, p_transformInfoObjectConfigAndManipulatorFactoryInterface, p_transformInfoFactoryInterface) ->
@@ -44,20 +47,19 @@ TransformInfoEntityFactory__s_getInstance_3__pOOO = (p_transformInfoObjectConfig
     l_transformInfoObjectConfigAndManipulatorFactoryInterface = p_transformInfoObjectConfigAndManipulatorFactoryInterface
     l_transformInfoFactoryInterface = p_transformInfoFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        return TransformInfoEntity__new_3(l_transformInfoObjectConfigGeneratorFactoryInterface, l_transformInfoObjectConfigAndManipulatorFactoryInterface, l_transformInfoFactoryInterface)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return TransformInfoEntity__new_3(l_transformInfoObjectConfigGeneratorFactoryInterface, l_transformInfoObjectConfigAndManipulatorFactoryInterface, l_transformInfoFactoryInterface)
+            break
+    catch jx_N72762
+        jr_caught(jx_N72762)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_8471fda63ed016b3")), jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_8471fda63ed016b3")), jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

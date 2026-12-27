@@ -18,95 +18,83 @@
 # jfield StaticPagesEntity logUtil basicItemData TABLENAME
 StaticPagesEntity__sinit = 0
 StaticPagesEntity__clinit = ->
+    if (StaticPagesEntity__sinit == 2) then return jr_clinitErroneous(jcid_StaticPagesEntity)
     if (StaticPagesEntity__sinit != 0) then return 0
     StaticPagesEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        StaticPagesEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StaticPagesEntity__initFields = (this_v) ->
     StaticPagesEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StaticPagesEntity__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     StaticPagesEntity__uset_TABLENAME(this_v, jr_str(jr_lit("jls_3749bb355bdd55a0")))
-    if (jexc != 0) then return 0
     return 0
     0
 StaticPagesEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, StaticPagesDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     StaticPagesEntity__initFields(this_v)
     jm_setTableName_1__hS(this_v, StaticPagesEntity__uget_TABLENAME(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 StaticPagesEntity__new_0 = ->
     StaticPagesEntity__clinit()
     this_v = jnew(jcid_StaticPagesEntity, jsize_StaticPagesEntity)
     StaticPagesEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StaticPagesEntity__m_insert_1__pO = (this_v, p_values) ->
+StaticPagesEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    loop
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOU(StaticPagesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings(this_v)), this_v, StaticPagesEntity__uget_INSERT(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StaticPagesEntity_String(StaticPagesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings(this_v)), this_v, StaticPagesEntity__uget_INSERT(this_v))
+            break
+    catch jx_N74758
+        jr_caught(jx_N74758)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOUU(StaticPagesEntity__uget_logUtil(this_v), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings(this_v)), this_v, StaticPagesEntity__uget_INSERT(this_v), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StaticPagesEntity_String_Exception(StaticPagesEntity__uget_logUtil(this_v), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings(this_v)), this_v, StaticPagesEntity__uget_INSERT(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StaticPagesEntity__m_getFile_2__pSS = (this_v, p_store, p_keywords) ->
     l_store = p_store
     l_keywords = p_keywords
     l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_whereHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_store)
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_whereHashMap, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v)), l_keywords)
-    if (jexc != 0) then return 0
-    l_file = AbSqlBean__m_getField_2__hOS(this_v, l_whereHashMap, SearchData__sget_PAGE())
-    if (jexc != 0) then return 0
+    l_file = AbSqlBean__m_getField_2__hOS__xHashMap_String(this_v, l_whereHashMap, SearchData__sget_PAGE())
     return l_file
     return 0
     0
 StaticPagesEntity__m_delete_1__pS = (this_v, p_keywords) ->
     l_keywords = p_keywords
     AbSqlBean__m_deleteWhere_2__hSS(this_v, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v)), l_keywords)
-    if (jexc != 0) then return 0
     return 0
     0
 StaticPagesEntity__m_dropTable_0 = (this_v) ->
     l_returnStr = AbSqlBean__m_dropTable_0(this_v)
-    if (jexc != 0) then return 0
     return l_returnStr
     return 0
     0
-StaticPagesEntity__m_update_1__pO = (this_v, p_updatedValues) ->
+StaticPagesEntity__m_update_1__pO__xHashMap = (this_v, p_updatedValues) ->
     l_updatedValues = p_updatedValues
-    AbSqlBean__m_updateWhere_3__hSOO(this_v, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v)), jm_get_1__hS(l_updatedValues, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v))), l_updatedValues)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this_v, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v)), jm_get_1__hS(l_updatedValues, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v))), l_updatedValues)
     return 0
     0
 StaticPagesEntity__m_createTableStatement_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StaticPagesEntity__uget_sqlStrings(this_v))), StaticPagesEntity__uget_TABLENAME(this_v)), jgetf_START(StaticPagesEntity__uget_sqlStrings(this_v))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_SIXTY_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this_v))), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this_v))), SearchData__sget_PAGE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(StaticPagesEntity__uget_sqlStrings(this_v))), jgetf_NAME(StoreFrontData__s_getInstance_0())), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0())), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this_v))), jgetf_END(StaticPagesEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 StaticPagesEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

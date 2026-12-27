@@ -25,8 +25,14 @@
 # jabstract VelocityInterface setMaxReverseVelocity_1
 VelocityInterface__sinit = 0
 VelocityInterface__clinit = ->
+    if (VelocityInterface__sinit == 2) then return jr_clinitErroneous(jcid_VelocityInterface)
     if (VelocityInterface__sinit != 0) then return 0
     VelocityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        VelocityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

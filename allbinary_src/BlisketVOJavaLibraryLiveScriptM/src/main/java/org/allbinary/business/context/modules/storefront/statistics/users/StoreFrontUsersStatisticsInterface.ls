@@ -19,8 +19,14 @@
 # jabstract StoreFrontUsersStatisticsInterface getNumberOfUsersByRole_1
 StoreFrontUsersStatisticsInterface__sinit = 0
 StoreFrontUsersStatisticsInterface__clinit = ->
+    if (StoreFrontUsersStatisticsInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontUsersStatisticsInterface)
     if (StoreFrontUsersStatisticsInterface__sinit != 0) then return 0
     StoreFrontUsersStatisticsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreFrontUsersStatisticsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

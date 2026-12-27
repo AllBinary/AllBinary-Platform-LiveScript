@@ -38,29 +38,29 @@ BasicAI__sset_ID = (v) ->
     return v
     0
 BasicAI__clinit = ->
+    if (BasicAI__sinit == 2) then return jr_clinitErroneous(jcid_BasicAI)
     if (BasicAI__sinit != 0) then return 0
     BasicAI__sinit := 1
-    ArtificialIntelligence__clinit()
-    BasicAI__sv_AI_VISITOR := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
-    BasicAI__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+    try
+        ArtificialIntelligence__clinit()
+        BasicAI__sv_AI_VISITOR := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
+        BasicAI__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+    catch jx_clinit
+        BasicAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicAI__initFields = (this_v) ->
     BasicAI__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicAI__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicAI__uset_gameKeyEventFactory(this_v, GameKeyEventFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    BasicAI__uset_lastKey(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
+    BasicAI__uset_lastKey(this_v, (0 - 1))
     return 0
     0
 BasicAI__init_2 = (this_v, p_ownerLayerInterface, p_gameInput) ->
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     ArtificialIntelligence__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicAI__initFields(this_v)
     BasicAI__uset_ownerLayerInterface(this_v, l_ownerLayerInterface)
     BasicAI__uset_gameInput(this_v, l_gameInput)
@@ -70,20 +70,16 @@ BasicAI__new_2 = (p_ownerLayerInterface, p_gameInput) ->
     BasicAI__clinit()
     this_v = jnew(jcid_BasicAI, jsize_BasicAI)
     BasicAI__init_2(this_v, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+BasicAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicAI__m_processKeyAI_1__pI = (this_v, p_key) ->
     l_key = p_key
-    if ((if (l_key != ((0 - 1))) then 1 else 0) != 0)
-        jm_add_1__hU(BasicAI__uget_gameInput(this_v), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory(this_v), this_v, l_key))
-        if (jexc != 0) then return 0
+    if ((if (l_key != (0 - 1)) then 1 else 0) != 0) then jm_add_1__hO__xGameKeyEvent(BasicAI__uget_gameInput(this_v), jm_getInstanceForKey_2__hOI__xBasicAI_int(BasicAI__uget_gameKeyEventFactory(this_v), this_v, l_key))
     return 0
     0
 BasicAI__m_setLastKey_1__pI = (this_v, p_lastKey) ->
@@ -109,15 +105,10 @@ BasicAI__m_getName_0 = (this_v) ->
     0
 BasicAI__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_79dbd2bf5bf0cc57")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

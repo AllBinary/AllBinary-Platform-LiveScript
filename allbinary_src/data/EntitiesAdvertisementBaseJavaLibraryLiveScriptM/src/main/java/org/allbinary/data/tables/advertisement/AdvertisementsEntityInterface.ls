@@ -20,8 +20,14 @@
 # jabstract AdvertisementsEntityInterface update_1
 AdvertisementsEntityInterface__sinit = 0
 AdvertisementsEntityInterface__clinit = ->
+    if (AdvertisementsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementsEntityInterface)
     if (AdvertisementsEntityInterface__sinit != 0) then return 0
     AdvertisementsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

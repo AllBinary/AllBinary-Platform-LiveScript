@@ -18,9 +18,14 @@
 # jfield HealthTechnology level maxLevel
 HealthTechnology__sinit = 0
 HealthTechnology__clinit = ->
+    if (HealthTechnology__sinit == 2) then return jr_clinitErroneous(jcid_HealthTechnology)
     if (HealthTechnology__sinit != 0) then return 0
     HealthTechnology__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HealthTechnology__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthTechnology__initFields = (this_v) ->
@@ -29,7 +34,6 @@ HealthTechnology__initFields = (this_v) ->
 HealthTechnology__init_1 = (this_v, p_maxLevel) ->
     l_maxLevel = p_maxLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HealthTechnology__initFields(this_v)
     HealthTechnology__uset_maxLevel(this_v, l_maxLevel)
     return 0
@@ -38,7 +42,6 @@ HealthTechnology__new_1 = (p_maxLevel) ->
     HealthTechnology__clinit()
     this_v = jnew(jcid_HealthTechnology, jsize_HealthTechnology)
     HealthTechnology__init_1(this_v, p_maxLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 HealthTechnology__m_isCompleted_0 = (this_v) ->
@@ -86,9 +89,7 @@ HealthTechnology__m_isUpgradeable_0 = (this_v) ->
 HealthTechnology__m_upgrade_0 = (this_v) ->
     HealthTechnology__uset_level(this_v, ji((HealthTechnology__uget_level(this_v) + 1)))
     l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setHealth_1__hI(l_unitTechnologySingletonFactory, ji((jm_getHealth_0(l_unitTechnologySingletonFactory) + (ji(jr_imul(jm_getLevel_0(this_v), 100))))))
-    if (jexc != 0) then return 0
     return 0
     0
 HealthTechnology__m_isSelfUpgradeable_0 = (this_v) ->

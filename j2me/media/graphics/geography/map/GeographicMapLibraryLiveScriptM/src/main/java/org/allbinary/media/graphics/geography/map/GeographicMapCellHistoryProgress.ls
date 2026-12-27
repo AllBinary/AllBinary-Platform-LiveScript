@@ -18,38 +18,37 @@
 # jfield GeographicMapCellHistoryProgress totalVisitedArray geographicMapCellHistoryArray
 GeographicMapCellHistoryProgress__sinit = 0
 GeographicMapCellHistoryProgress__clinit = ->
+    if (GeographicMapCellHistoryProgress__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellHistoryProgress)
     if (GeographicMapCellHistoryProgress__sinit != 0) then return 0
     GeographicMapCellHistoryProgress__sinit := 1
-    GeographicMapCellHistoryProgressBase__clinit()
+    try
+        GeographicMapCellHistoryProgressBase__clinit()
+    catch jx_clinit
+        GeographicMapCellHistoryProgress__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellHistoryProgress__initFields = (this_v) ->
     GeographicMapCellHistoryProgress__uset_totalVisitedArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this_v, GeographicMapCellHistory__sget_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellHistoryProgress__init_1 = (this_v, p_geographicMapCellHistoryArray) ->
     l_geographicMapCellHistoryArray = p_geographicMapCellHistoryArray
     GeographicMapCellHistoryProgressBase__init_0(this_v)
-    if (jexc != 0) then return 0
     GeographicMapCellHistoryProgress__initFields(this_v)
     GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this_v, l_geographicMapCellHistoryArray)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellHistoryProgress__new_1 = (p_geographicMapCellHistoryArray) ->
     GeographicMapCellHistoryProgress__clinit()
     this_v = jnew(jcid_GeographicMapCellHistoryProgress, jsize_GeographicMapCellHistoryProgress)
     GeographicMapCellHistoryProgress__init_1(this_v, p_geographicMapCellHistoryArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeographicMapCellHistoryProgress__m_init_0 = (this_v) ->
     GeographicMapCellHistoryProgress__uset_totalVisitedArray(this_v, jr_newArray(jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellHistoryProgress__m_isAnyProgress_0 = (this_v) ->
@@ -64,14 +63,10 @@ GeographicMapCellHistoryProgress__m_isAnyProgress_0 = (this_v) ->
         jfirst_N67496 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_totalVisited = jm_getTotalVisited_0(jr_aget(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this_v), l_index))
-        if (jexc != 0) then break
         l_currentTotalVisited = jr_aget(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this_v), l_index)
-        if (jexc != 0) then break
         if ((if (l_currentTotalVisited < l_totalVisited) then 1 else 0) != 0)
             l_isProgressing = 1
             jr_aset(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this_v), l_index, l_totalVisited)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return l_isProgressing
     return 0
     0

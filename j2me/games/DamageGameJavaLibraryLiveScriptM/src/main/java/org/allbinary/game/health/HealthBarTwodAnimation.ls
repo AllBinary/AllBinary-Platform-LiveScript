@@ -17,9 +17,14 @@
 # jclass HealthBarTwodAnimation extends HealthBarAnimation
 HealthBarTwodAnimation__sinit = 0
 HealthBarTwodAnimation__clinit = ->
+    if (HealthBarTwodAnimation__sinit == 2) then return jr_clinitErroneous(jcid_HealthBarTwodAnimation)
     if (HealthBarTwodAnimation__sinit != 0) then return 0
     HealthBarTwodAnimation__sinit := 1
-    HealthBarAnimation__clinit()
+    try
+        HealthBarAnimation__clinit()
+    catch jx_clinit
+        HealthBarTwodAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthBarTwodAnimation__initFields = (this_v) ->
@@ -29,7 +34,6 @@ HealthBarTwodAnimation__init_2 = (this_v, p_layerInterface, p_location) ->
     l_layerInterface = p_layerInterface
     l_location = p_location
     HealthBarAnimation__init_2(this_v, l_layerInterface, l_location)
-    if (jexc != 0) then return 0
     HealthBarTwodAnimation__initFields(this_v)
     return 0
     0
@@ -37,19 +41,15 @@ HealthBarTwodAnimation__new_2 = (p_layerInterface, p_location) ->
     HealthBarTwodAnimation__clinit()
     this_v = jnew(jcid_HealthBarTwodAnimation, jsize_HealthBarTwodAnimation)
     HealthBarTwodAnimation__init_2(this_v, p_layerInterface, p_location)
-    if (jexc != 0) then return 0
     return this_v
     0
-HealthBarTwodAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+HealthBarTwodAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     l_ax = jm_getX_0(jm_getViewPosition_0(HealthBarTwodAnimation__uget_allbinaryLayer(this_v)))
-    if (jexc != 0) then return 0
-    jm_setBasicColorP3_3__hOUU(HealthBarTwodAnimation__uget_basicSetColorUtil(this_v), l_graphics, HealthBarTwodAnimation__uget_basicColor(this_v), HealthBarTwodAnimation__uget_colorP(this_v))
-    if (jexc != 0) then return 0
-    jm_fillRect_4__hIIUU(l_graphics, l_ax, ji((jm_getY_0(this_v) - 1)), HealthBarTwodAnimation__uget_x2(this_v), HealthBarTwodAnimation__uget_thickness(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(HealthBarTwodAnimation__uget_basicSetColorUtil(this_v), l_graphics, HealthBarTwodAnimation__uget_basicColor(this_v), HealthBarTwodAnimation__uget_colorP(this_v))
+    jm_fillRect_4__hIIII(l_graphics, l_ax, ji((jm_getY_0(this_v) - 1)), HealthBarTwodAnimation__uget_x2(this_v), HealthBarTwodAnimation__uget_thickness(this_v))
     return 0
     0
 

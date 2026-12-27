@@ -29,8 +29,14 @@
 # jabstract TransformInfoObjectConfigInterface toString_0
 TransformInfoObjectConfigInterface__sinit = 0
 TransformInfoObjectConfigInterface__clinit = ->
+    if (TransformInfoObjectConfigInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigInterface)
     if (TransformInfoObjectConfigInterface__sinit != 0) then return 0
     TransformInfoObjectConfigInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoObjectConfigInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

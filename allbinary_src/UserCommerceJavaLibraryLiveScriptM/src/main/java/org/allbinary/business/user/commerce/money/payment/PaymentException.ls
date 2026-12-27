@@ -17,9 +17,14 @@
 # jclass PaymentException extends Exception
 PaymentException__sinit = 0
 PaymentException__clinit = ->
+    if (PaymentException__sinit == 2) then return jr_clinitErroneous(jcid_PaymentException)
     if (PaymentException__sinit != 0) then return 0
     PaymentException__sinit := 1
-    Exception__clinit()
+    try
+        Exception__clinit()
+    catch jx_clinit
+        PaymentException__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentException__initFields = (this_v) ->
@@ -28,7 +33,6 @@ PaymentException__initFields = (this_v) ->
 PaymentException__init_1 = (this_v, p_error) ->
     l_error = p_error
     Exception__init_1(this_v, l_error)
-    if (jexc != 0) then return 0
     PaymentException__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ PaymentException__new_1 = (p_error) ->
     PaymentException__clinit()
     this_v = jnew(jcid_PaymentException, jsize_PaymentException)
     PaymentException__init_1(this_v, p_error)
-    if (jexc != 0) then return 0
     return this_v
     0
 

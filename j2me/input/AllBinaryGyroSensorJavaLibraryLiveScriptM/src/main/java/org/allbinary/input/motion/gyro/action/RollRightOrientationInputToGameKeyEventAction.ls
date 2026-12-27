@@ -27,10 +27,15 @@ RollRightOrientationInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 RollRightOrientationInputToGameKeyEventAction__clinit = ->
+    if (RollRightOrientationInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_RollRightOrientationInputToGameKeyEventAction)
     if (RollRightOrientationInputToGameKeyEventAction__sinit != 0) then return 0
     RollRightOrientationInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    RollRightOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        RollRightOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        RollRightOrientationInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RollRightOrientationInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ RollRightOrientationInputToGameKeyEventAction__initFields = (this_v) ->
     0
 RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = ->
     RollRightOrientationInputToGameKeyEventAction__clinit()
-    if ((if (RollRightOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        RollRightOrientationInputToGameKeyEventAction__sset_instance(RollRightOrientationInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (RollRightOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then RollRightOrientationInputToGameKeyEventAction__sset_instance(RollRightOrientationInputToGameKeyEventAction__new_0())
     return RollRightOrientationInputToGameKeyEventAction__sget_instance()
     return 0
     0
 RollRightOrientationInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_01226c5b8447501b")), jgetf_ROLL_RIGHT(OrientationMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RollRightOrientationInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ RollRightOrientationInputToGameKeyEventAction__new_0 = ->
     RollRightOrientationInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_RollRightOrientationInputToGameKeyEventAction, jsize_RollRightOrientationInputToGameKeyEventAction)
     RollRightOrientationInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass LifeLayerFactory extends Object implements AllBinaryLayerFactoryInterface
 LifeLayerFactory__sinit = 0
 LifeLayerFactory__clinit = ->
+    if (LifeLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_LifeLayerFactory)
     if (LifeLayerFactory__sinit != 0) then return 0
     LifeLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LifeLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LifeLayerFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ LifeLayerFactory__initFields = (this_v) ->
     0
 LifeLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LifeLayerFactory__initFields(this_v)
     0
 LifeLayerFactory__new_0 = ->
     LifeLayerFactory__clinit()
     this_v = jnew(jcid_LifeLayerFactory, jsize_LifeLayerFactory)
     LifeLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LifeLayerFactory__m_getInstance_0 = (this_v) ->

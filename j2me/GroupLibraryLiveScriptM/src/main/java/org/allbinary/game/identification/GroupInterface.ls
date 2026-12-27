@@ -19,8 +19,14 @@
 # jabstract GroupInterface getGroupId_0
 GroupInterface__sinit = 0
 GroupInterface__clinit = ->
+    if (GroupInterface__sinit == 2) then return jr_clinitErroneous(jcid_GroupInterface)
     if (GroupInterface__sinit != 0) then return 0
     GroupInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GroupInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

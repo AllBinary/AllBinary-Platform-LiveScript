@@ -18,24 +18,25 @@
 # jfield StartIntermissionProcessor logUtil commonStrings gameCanvas WAIT
 StartIntermissionProcessor__sinit = 0
 StartIntermissionProcessor__clinit = ->
+    if (StartIntermissionProcessor__sinit == 2) then return jr_clinitErroneous(jcid_StartIntermissionProcessor)
     if (StartIntermissionProcessor__sinit != 0) then return 0
     StartIntermissionProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        StartIntermissionProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StartIntermissionProcessor__initFields = (this_v) ->
     StartIntermissionProcessor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StartIntermissionProcessor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     StartIntermissionProcessor__uset_WAIT(this_v, 5000)
-    if (jexc != 0) then return 0
     return 0
     0
 StartIntermissionProcessor__init_1 = (this_v, p_gameCanvas) ->
     l_gameCanvas = p_gameCanvas
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     StartIntermissionProcessor__initFields(this_v)
     StartIntermissionProcessor__uset_gameCanvas(this_v, l_gameCanvas)
     return 0
@@ -44,15 +45,12 @@ StartIntermissionProcessor__new_1 = (p_gameCanvas) ->
     StartIntermissionProcessor__clinit()
     this_v = jnew(jcid_StartIntermissionProcessor, jsize_StartIntermissionProcessor)
     StartIntermissionProcessor__init_1(this_v, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 StartIntermissionProcessor__m_process_0 = (this_v) ->
     if (jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this_v))), StartIntermissionProcessor__uget_WAIT(this_v)) != 0)
-        jm_putF_3__hSOS(StartIntermissionProcessor__uget_logUtil(this_v), jr_str(jr_lit("jls_2c1c1b752fb89f06")), this_v, jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_StartIntermissionProcessor_String(StartIntermissionProcessor__uget_logUtil(this_v), jr_str(jr_lit("jls_2c1c1b752fb89f06")), this_v, jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings(this_v)))
         jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this_v)), 0)
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

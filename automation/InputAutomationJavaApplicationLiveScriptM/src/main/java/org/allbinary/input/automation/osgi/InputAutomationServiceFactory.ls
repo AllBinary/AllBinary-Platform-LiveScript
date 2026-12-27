@@ -28,22 +28,24 @@ InputAutomationServiceFactory__sset_inputAutomationServiceFactory = (v) ->
     return v
     0
 InputAutomationServiceFactory__clinit = ->
+    if (InputAutomationServiceFactory__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationServiceFactory)
     if (InputAutomationServiceFactory__sinit != 0) then return 0
     InputAutomationServiceFactory__sinit := 1
-    Object__clinit()
-    InputAutomationServiceFactory__sv_inputAutomationServiceFactory := InputAutomationServiceFactory__new_0()
+    try
+        Object__clinit()
+        InputAutomationServiceFactory__sv_inputAutomationServiceFactory := InputAutomationServiceFactory__new_0()
+    catch jx_clinit
+        InputAutomationServiceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationServiceFactory__initFields = (this_v) ->
     InputAutomationServiceFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationServiceFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationServiceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationServiceFactory__initFields(this_v)
     return 0
     0
@@ -51,7 +53,6 @@ InputAutomationServiceFactory__new_0 = ->
     InputAutomationServiceFactory__clinit()
     this_v = jnew(jcid_InputAutomationServiceFactory, jsize_InputAutomationServiceFactory)
     InputAutomationServiceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationServiceFactory__s_getInstance_0 = ->
@@ -59,15 +60,14 @@ InputAutomationServiceFactory__s_getInstance_0 = ->
     return InputAutomationServiceFactory__sget_inputAutomationServiceFactory()
     return 0
     0
-InputAutomationServiceFactory__m_getService_2__pOO = (this_v, p_bundle, p_registration) ->
+InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = (this_v, p_bundle, p_registration) ->
     l_bundle = p_bundle
     l_registration = p_registration
-    jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil(this_v), jgetf_START(InputAutomationServiceFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b2fafe0bcd56c223")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationServiceFactory_String(InputAutomationServiceFactory__uget_logUtil(this_v), jgetf_START(InputAutomationServiceFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b2fafe0bcd56c223")))
     return InputAutomationJFrame__s_getInstance_0()
     return 0
     0
-InputAutomationServiceFactory__m_ungetService_3__pOOO = (this_v, p_bundle, p_registration, p_service) ->
+InputAutomationServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any = (this_v, p_bundle, p_registration, p_service) ->
     l_bundle = p_bundle
     l_registration = p_registration
     l_service = p_service

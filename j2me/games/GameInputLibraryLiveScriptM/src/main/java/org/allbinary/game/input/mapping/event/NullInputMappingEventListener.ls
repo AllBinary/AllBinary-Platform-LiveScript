@@ -27,10 +27,15 @@ NullInputMappingEventListener__sset_NULL_INPUT_MAPPING_EVENT_LISTENER = (v) ->
     return v
     0
 NullInputMappingEventListener__clinit = ->
+    if (NullInputMappingEventListener__sinit == 2) then return jr_clinitErroneous(jcid_NullInputMappingEventListener)
     if (NullInputMappingEventListener__sinit != 0) then return 0
     NullInputMappingEventListener__sinit := 1
-    Object__clinit()
-    NullInputMappingEventListener__sv_NULL_INPUT_MAPPING_EVENT_LISTENER := NullInputMappingEventListener__new_0()
+    try
+        Object__clinit()
+        NullInputMappingEventListener__sv_NULL_INPUT_MAPPING_EVENT_LISTENER := NullInputMappingEventListener__new_0()
+    catch jx_clinit
+        NullInputMappingEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullInputMappingEventListener__initFields = (this_v) ->
@@ -38,21 +43,19 @@ NullInputMappingEventListener__initFields = (this_v) ->
     0
 NullInputMappingEventListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullInputMappingEventListener__initFields(this_v)
     0
 NullInputMappingEventListener__new_0 = ->
     NullInputMappingEventListener__clinit()
     this_v = jnew(jcid_NullInputMappingEventListener, jsize_NullInputMappingEventListener)
     NullInputMappingEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullInputMappingEventListener__m_onInputMappingEvent_1__pO = (this_v, p_inputMappingEvent) ->
+NullInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = (this_v, p_inputMappingEvent) ->
     l_inputMappingEvent = p_inputMappingEvent
     return 0
     0
-NullInputMappingEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+NullInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
     return 0
     0

@@ -27,10 +27,15 @@ EchoResponseTypeTwoData__sset_NAME = (v) ->
     return v
     0
 EchoResponseTypeTwoData__clinit = ->
+    if (EchoResponseTypeTwoData__sinit == 2) then return jr_clinitErroneous(jcid_EchoResponseTypeTwoData)
     if (EchoResponseTypeTwoData__sinit != 0) then return 0
     EchoResponseTypeTwoData__sinit := 1
-    Object__clinit()
-    EchoResponseTypeTwoData__sv_NAME := jr_str(jr_lit("jls_5da2c613468a7dbb"))
+    try
+        Object__clinit()
+        EchoResponseTypeTwoData__sv_NAME := jr_str(jr_lit("jls_5da2c613468a7dbb"))
+    catch jx_clinit
+        EchoResponseTypeTwoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EchoResponseTypeTwoData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ EchoResponseTypeTwoData__initFields = (this_v) ->
     0
 EchoResponseTypeTwoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EchoResponseTypeTwoData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ EchoResponseTypeTwoData__new_0 = ->
     EchoResponseTypeTwoData__clinit()
     this_v = jnew(jcid_EchoResponseTypeTwoData, jsize_EchoResponseTypeTwoData)
     EchoResponseTypeTwoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

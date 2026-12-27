@@ -18,8 +18,14 @@
 # jabstract VectorAnimationFactoryInterface getInstance_2
 VectorAnimationFactoryInterface__sinit = 0
 VectorAnimationFactoryInterface__clinit = ->
+    if (VectorAnimationFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_VectorAnimationFactoryInterface)
     if (VectorAnimationFactoryInterface__sinit != 0) then return 0
     VectorAnimationFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        VectorAnimationFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -29,8 +29,14 @@
 # jabstract OrderItemInterface getSpecial_0
 OrderItemInterface__sinit = 0
 OrderItemInterface__clinit = ->
+    if (OrderItemInterface__sinit == 2) then return jr_clinitErroneous(jcid_OrderItemInterface)
     if (OrderItemInterface__sinit != 0) then return 0
     OrderItemInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OrderItemInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

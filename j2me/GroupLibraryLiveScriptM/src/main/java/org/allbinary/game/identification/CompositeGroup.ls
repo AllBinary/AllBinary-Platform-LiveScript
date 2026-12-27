@@ -18,22 +18,24 @@
 # jfield CompositeGroup logUtil groupInterface list
 CompositeGroup__sinit = 0
 CompositeGroup__clinit = ->
+    if (CompositeGroup__sinit == 2) then return jr_clinitErroneous(jcid_CompositeGroup)
     if (CompositeGroup__sinit != 0) then return 0
     CompositeGroup__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CompositeGroup__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompositeGroup__initFields = (this_v) ->
     CompositeGroup__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CompositeGroup__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CompositeGroup__init_1 = (this_v, p_groupInterface) ->
     l_groupInterface = p_groupInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CompositeGroup__initFields(this_v)
     CompositeGroup__uset_groupInterface(this_v, l_groupInterface)
     return 0
@@ -42,39 +44,28 @@ CompositeGroup__new_1 = (p_groupInterface) ->
     CompositeGroup__clinit()
     this_v = jnew(jcid_CompositeGroup, jsize_CompositeGroup)
     CompositeGroup__init_1(this_v, p_groupInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompositeGroup__m_clear_0 = (this_v) ->
     jm_clear_0(CompositeGroup__uget_list(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
-CompositeGroup__m_add_1__pO = (this_v, p_groupInterface) ->
+CompositeGroup__m_add_1__pO__xGroup = (this_v, p_groupInterface) ->
     l_groupInterface = p_groupInterface
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_groupCommonFactory = GroupCommonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_ADDING_LABEL(l_groupCommonFactory))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(l_groupInterface))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_TO_LABEL(l_groupCommonFactory))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), CompositeGroup__uget_groupInterface(this_v)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(CompositeGroup__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_ADD(l_commonStrings))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(CompositeGroup__uget_list(this_v), l_groupInterface)
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGroup(StringUtil__s_getInstance_0(), CompositeGroup__uget_groupInterface(this_v)))
+    jm_putF_3__hSOS__xString_CompositeGroup_String(CompositeGroup__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_ADD(l_commonStrings))
+    jm_add_1__hO__xGroup(CompositeGroup__uget_list(this_v), l_groupInterface)
     return 0
     0
-CompositeGroup__m_isInGroup_1__pO = (this_v, p_groupInterface) ->
+CompositeGroup__m_isInGroup_1__pO__xGroup = (this_v, p_groupInterface) ->
     l_groupInterface = p_groupInterface
-    if (jm_contains_1__hO(CompositeGroup__uget_list(this_v), l_groupInterface) != 0)
+    if (jm_contains_1__hO__xGroup(CompositeGroup__uget_list(this_v), l_groupInterface) != 0)
         return 1
     else
         return 0

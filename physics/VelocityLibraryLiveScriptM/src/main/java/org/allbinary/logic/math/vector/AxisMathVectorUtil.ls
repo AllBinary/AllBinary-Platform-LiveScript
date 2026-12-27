@@ -28,27 +28,29 @@ AxisMathVectorUtil__sset_instance = (v) ->
     return v
     0
 AxisMathVectorUtil__clinit = ->
+    if (AxisMathVectorUtil__sinit == 2) then return jr_clinitErroneous(jcid_AxisMathVectorUtil)
     if (AxisMathVectorUtil__sinit != 0) then return 0
     AxisMathVectorUtil__sinit := 1
-    Object__clinit()
-    AxisMathVectorUtil__sv_instance := AxisMathVectorUtil__new_0()
+    try
+        Object__clinit()
+        AxisMathVectorUtil__sv_instance := AxisMathVectorUtil__new_0()
+    catch jx_clinit
+        AxisMathVectorUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AxisMathVectorUtil__initFields = (this_v) ->
     AxisMathVectorUtil__uset_noDecimalTrigTable(this_v, NoDecimalTrigTable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AxisMathVectorUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AxisMathVectorUtil__initFields(this_v)
     0
 AxisMathVectorUtil__new_0 = ->
     AxisMathVectorUtil__clinit()
     this_v = jnew(jcid_AxisMathVectorUtil, jsize_AxisMathVectorUtil)
     AxisMathVectorUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AxisMathVectorUtil__s_getInstance_0 = ->

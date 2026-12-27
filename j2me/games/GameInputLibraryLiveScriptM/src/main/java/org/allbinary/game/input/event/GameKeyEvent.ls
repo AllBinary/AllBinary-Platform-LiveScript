@@ -28,10 +28,15 @@ GameKeyEvent__sset_NONE = (v) ->
     return v
     0
 GameKeyEvent__clinit = ->
+    if (GameKeyEvent__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyEvent)
     if (GameKeyEvent__sinit != 0) then return 0
     GameKeyEvent__sinit := 1
-    AllBinaryEventObject__clinit()
-    GameKeyEvent__sv_NONE := GameKeyEvent__new_6(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), ((0 - 1)), ((0 - 1)), ((0 - 1)), ((0 - 1)), 0)
+    try
+        AllBinaryEventObject__clinit()
+        GameKeyEvent__sv_NONE := GameKeyEvent__new_6(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), (0 - 1), (0 - 1), (0 - 1), (0 - 1), 0)
+    catch jx_clinit
+        GameKeyEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyEvent__initFields = (this_v) ->
@@ -53,29 +58,23 @@ GameKeyEvent__init_6 = (this_v, p_anyType, p_sourceId, p_originalKey, p_gameActi
     l_key = p_key
     l_repeated = p_repeated
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     GameKeyEvent__initFields(this_v)
     GameKeyEvent__uset_sourceId(this_v, l_sourceId)
     jm_setOriginalKey_1__hI(this_v, l_originalKey)
-    if (jexc != 0) then return 0
     GameKeyEvent__uset_key(this_v, l_key)
     jm_setGameActionKey_1__hI(this_v, l_gameActionKey)
-    if (jexc != 0) then return 0
     jm_setRepeatEvents_1__hZ(this_v, l_repeated)
-    if (jexc != 0) then return 0
     return 0
     0
 GameKeyEvent__new_6 = (p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated) ->
     GameKeyEvent__clinit()
     this_v = jnew(jcid_GameKeyEvent, jsize_GameKeyEvent)
     GameKeyEvent__init_6(this_v, p_anyType, p_sourceId, p_originalKey, p_gameActionKey, p_key, p_repeated)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameKeyEvent__m_init_1__pO = (this_v, p_anyType) ->
+GameKeyEvent__m_init_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_setSource_1__hO(this_v, l_anyType)
-    if (jexc != 0) then return 0
+    jm_setSource_1__hO__xAny(this_v, l_anyType)
     return 0
     0
 GameKeyEvent__m_setRepeatEvents_1__pZ = (this_v, p_repeated) ->
@@ -93,11 +92,8 @@ GameKeyEvent__m_getKey_0 = (this_v) ->
     0
 GameKeyEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d5ae3986e4529aec")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getKey_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

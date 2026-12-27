@@ -27,10 +27,15 @@ ParentInventoryTagHelper__sset_instance = (v) ->
     return v
     0
 ParentInventoryTagHelper__clinit = ->
+    if (ParentInventoryTagHelper__sinit == 2) then return jr_clinitErroneous(jcid_ParentInventoryTagHelper)
     if (ParentInventoryTagHelper__sinit != 0) then return 0
     ParentInventoryTagHelper__sinit := 1
-    Object__clinit()
-    ParentInventoryTagHelper__sv_instance := ParentInventoryTagHelper__new_0()
+    try
+        Object__clinit()
+        ParentInventoryTagHelper__sv_instance := ParentInventoryTagHelper__new_0()
+    catch jx_clinit
+        ParentInventoryTagHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ParentInventoryTagHelper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ParentInventoryTagHelper__initFields = (this_v) ->
     0
 ParentInventoryTagHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ParentInventoryTagHelper__initFields(this_v)
     0
 ParentInventoryTagHelper__new_0 = ->
     ParentInventoryTagHelper__clinit()
     this_v = jnew(jcid_ParentInventoryTagHelper, jsize_ParentInventoryTagHelper)
     ParentInventoryTagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ParentInventoryTagHelper__s_getInstance_0 = ->
@@ -53,27 +56,19 @@ ParentInventoryTagHelper__s_getInstance_0 = ->
     return ParentInventoryTagHelper__sget_instance()
     return 0
     0
-ParentInventoryTagHelper__m_isValid_2__pOO = (this_v, p_tagClass, p_parentTag) ->
+ParentInventoryTagHelper__m_isValid_2__pOO__xAny_Tag = (this_v, p_tagClass, p_parentTag) ->
     l_tagClass = p_tagClass
     l_parentTag = p_parentTag
     if ((if (l_parentTag == 0) then 1 else 0) != 0)
         jthrow(Exception__new_1(jr_str(jr_lit("jls_fa79afaa9fa29121"))))
-        if (jexc != 0) then return 0
     else if (jnot((jisa(jclass(l_parentTag), jcid_HelperTag))) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ad36c0f71ee843c9")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9fcfc20e013f89dd")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3315e6020ca16d11")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_91e908c317463fcd")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_parentTag))
-        if (jexc != 0) then return 0
         jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

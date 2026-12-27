@@ -18,9 +18,14 @@
 # jfield TableSearchRequest xslFile pageName contentType keywords searchParams
 TableSearchRequest__sinit = 0
 TableSearchRequest__clinit = ->
+    if (TableSearchRequest__sinit == 2) then return jr_clinitErroneous(jcid_TableSearchRequest)
     if (TableSearchRequest__sinit != 0) then return 0
     TableSearchRequest__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TableSearchRequest__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TableSearchRequest__initFields = (this_v) ->
@@ -32,7 +37,6 @@ TableSearchRequest__init_4 = (this_v, p_keywords, p_searchParams, p_xslFile, p_c
     l_xslFile = p_xslFile
     l_contentType = p_contentType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TableSearchRequest__initFields(this_v)
     TableSearchRequest__uset_keywords(this_v, l_keywords)
     TableSearchRequest__uset_searchParams(this_v, l_searchParams)
@@ -45,7 +49,6 @@ TableSearchRequest__new_4 = (p_keywords, p_searchParams, p_xslFile, p_contentTyp
     TableSearchRequest__clinit()
     this_v = jnew(jcid_TableSearchRequest, jsize_TableSearchRequest)
     TableSearchRequest__init_4(this_v, p_keywords, p_searchParams, p_xslFile, p_contentType)
-    if (jexc != 0) then return 0
     return this_v
     0
 TableSearchRequest__m_setKeywords_1__pS = (this_v, p_value) ->
@@ -53,7 +56,7 @@ TableSearchRequest__m_setKeywords_1__pS = (this_v, p_value) ->
     TableSearchRequest__uset_keywords(this_v, l_value)
     return 0
     0
-TableSearchRequest__m_setParams_1__pO = (this_v, p_searchParams) ->
+TableSearchRequest__m_setParams_1__pO__xSearchParams = (this_v, p_searchParams) ->
     l_searchParams = p_searchParams
     TableSearchRequest__uset_searchParams(this_v, l_searchParams)
     return 0
@@ -83,7 +86,6 @@ TableSearchRequest__m_getParams_0 = (this_v) ->
     0
 TableSearchRequest__m_getXslFile_0 = (this_v) ->
     l_path = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), TableSearchRequest__uget_xslFile(this_v))
-    if (jexc != 0) then return 0
     return l_path
     return 0
     0
@@ -95,9 +97,9 @@ TableSearchRequest__m_getContentType_0 = (this_v) ->
     return TableSearchRequest__uget_contentType(this_v)
     return 0
     0
-TableSearchRequest__m_getFileBaseNameNode_1__pO = (this_v, p_document) ->
+TableSearchRequest__m_getFileBaseNameNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(this_v))
+    return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(this_v))
     return 0
     0
 

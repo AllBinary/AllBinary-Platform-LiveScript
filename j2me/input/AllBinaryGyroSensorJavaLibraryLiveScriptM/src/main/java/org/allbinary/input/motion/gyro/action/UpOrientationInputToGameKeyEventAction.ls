@@ -27,10 +27,15 @@ UpOrientationInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 UpOrientationInputToGameKeyEventAction__clinit = ->
+    if (UpOrientationInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_UpOrientationInputToGameKeyEventAction)
     if (UpOrientationInputToGameKeyEventAction__sinit != 0) then return 0
     UpOrientationInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    UpOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        UpOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        UpOrientationInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpOrientationInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ UpOrientationInputToGameKeyEventAction__initFields = (this_v) ->
     0
 UpOrientationInputToGameKeyEventAction__s_getInstance_0 = ->
     UpOrientationInputToGameKeyEventAction__clinit()
-    if ((if (UpOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (UpOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0())
     return UpOrientationInputToGameKeyEventAction__sget_instance()
     return 0
     0
 UpOrientationInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_dc52097b99d8314e")), jgetf_UP(OrientationMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     UpOrientationInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ UpOrientationInputToGameKeyEventAction__new_0 = ->
     UpOrientationInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_UpOrientationInputToGameKeyEventAction, jsize_UpOrientationInputToGameKeyEventAction)
     UpOrientationInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

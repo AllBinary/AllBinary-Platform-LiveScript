@@ -28,17 +28,20 @@ TransformInfoObjectData__sset_instance = (v) ->
     return v
     0
 TransformInfoObjectData__clinit = ->
+    if (TransformInfoObjectData__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectData)
     if (TransformInfoObjectData__sinit != 0) then return 0
     TransformInfoObjectData__sinit := 1
-    Object__clinit()
-    TransformInfoObjectData__sv_instance := TransformInfoObjectData__new_0()
+    try
+        Object__clinit()
+        TransformInfoObjectData__sv_instance := TransformInfoObjectData__new_0()
+    catch jx_clinit
+        TransformInfoObjectData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoObjectData__initFields = (this_v) ->
     TransformInfoObjectData__uset_UNCRYPTED_EXTENSION(this_v, jr_str(jr_lit("jls_9d84fef265e1f845")))
-    if (jexc != 0) then return 0
     TransformInfoObjectData__uset_ENCRYPTED_EXTENSION(this_v, jr_str(jr_lit("jls_73da41c03f6aea59")))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoObjectData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ TransformInfoObjectData__s_getInstance_0 = ->
     0
 TransformInfoObjectData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoObjectData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ TransformInfoObjectData__new_0 = ->
     TransformInfoObjectData__clinit()
     this_v = jnew(jcid_TransformInfoObjectData, jsize_TransformInfoObjectData)
     TransformInfoObjectData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

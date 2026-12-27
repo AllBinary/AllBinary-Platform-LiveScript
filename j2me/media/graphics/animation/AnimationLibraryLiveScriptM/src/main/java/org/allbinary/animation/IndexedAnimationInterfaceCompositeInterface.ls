@@ -17,8 +17,14 @@
 # jinterface IndexedAnimationInterfaceCompositeInterface
 IndexedAnimationInterfaceCompositeInterface__sinit = 0
 IndexedAnimationInterfaceCompositeInterface__clinit = ->
+    if (IndexedAnimationInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_IndexedAnimationInterfaceCompositeInterface)
     if (IndexedAnimationInterfaceCompositeInterface__sinit != 0) then return 0
     IndexedAnimationInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        IndexedAnimationInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

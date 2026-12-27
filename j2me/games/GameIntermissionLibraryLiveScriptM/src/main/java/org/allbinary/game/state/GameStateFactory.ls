@@ -28,36 +28,33 @@ GameStateFactory__sset_instance = (v) ->
     return v
     0
 GameStateFactory__clinit = ->
+    if (GameStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameStateFactory)
     if (GameStateFactory__sinit != 0) then return 0
     GameStateFactory__sinit := 1
-    Object__clinit()
-    GameStateFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameStateFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameStateFactory__initFields = (this_v) ->
     GameStateFactory__uset_index(this_v, 0)
-    if (jexc != 0) then return 0
     GameStateFactory__uset_NO_GAME_STATE(this_v, jm_createGameState_1__hS(this_v, jr_str(jr_lit("jls_d38c5aa58a5392d9"))))
-    if (jexc != 0) then return 0
     GameStateFactory__uset_PLAYING_GAME_STATE(this_v, jm_createGameState_1__hS(this_v, jr_str(jr_lit("jls_c905917f117bbe08"))))
-    if (jexc != 0) then return 0
     GameStateFactory__uset_SHOW_END_RESULT_GAME_STATE(this_v, jm_createGameState_1__hS(this_v, jr_str(jr_lit("jls_cfcc69bc5f319d46"))))
-    if (jexc != 0) then return 0
     GameStateFactory__uset_SHOW_HIGH_SCORE_GAME_STATE(this_v, jm_createGameState_1__hS(this_v, jr_str(jr_lit("jls_8f99f35dbbf886b9"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GameStateFactory__s_getInstance_0 = ->
     GameStateFactory__clinit()
-    if ((if (GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameStateFactory__sset_instance(GameStateFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameStateFactory__sset_instance(GameStateFactory__new_0())
     return GameStateFactory__sget_instance()
     return 0
     0
 GameStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameStateFactory__initFields(this_v)
     return 0
     0
@@ -65,7 +62,6 @@ GameStateFactory__new_0 = ->
     GameStateFactory__clinit()
     this_v = jnew(jcid_GameStateFactory, jsize_GameStateFactory)
     GameStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameStateFactory__m_createGameState_1__pS = (this_v, p_name) ->

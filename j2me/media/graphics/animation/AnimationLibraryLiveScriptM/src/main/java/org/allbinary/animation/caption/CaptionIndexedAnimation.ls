@@ -18,9 +18,14 @@
 # jfield CaptionIndexedAnimation animationInterface movieIndexedAnimationInterface captionDx captionDy dx dy time END_EVENT timeDelayHelper player
 CaptionIndexedAnimation__sinit = 0
 CaptionIndexedAnimation__clinit = ->
+    if (CaptionIndexedAnimation__sinit == 2) then return jr_clinitErroneous(jcid_CaptionIndexedAnimation)
     if (CaptionIndexedAnimation__sinit != 0) then return 0
     CaptionIndexedAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        CaptionIndexedAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CaptionIndexedAnimation__initFields = (this_v) ->
@@ -37,7 +42,6 @@ CaptionIndexedAnimation__init_9 = (this_v, p_animationInterface, p_movieIndexedA
     l_time = p_time
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     CaptionIndexedAnimation__initFields(this_v)
     CaptionIndexedAnimation__uset_animationInterface(this_v, l_animationInterface)
     CaptionIndexedAnimation__uset_movieIndexedAnimationInterface(this_v, l_movieIndexedAnimationInterface)
@@ -47,30 +51,21 @@ CaptionIndexedAnimation__init_9 = (this_v, p_animationInterface, p_movieIndexedA
     CaptionIndexedAnimation__uset_dy(this_v, l_dy)
     CaptionIndexedAnimation__uset_time(this_v, l_time)
     CaptionIndexedAnimation__uset_END_EVENT(this_v, AllBinaryEventObject__new_1(this_v))
-    if (jexc != 0) then return 0
     l_timePerFrame = jidiv(CaptionIndexedAnimation__uget_time(this_v), jm_getSize_0(this_v))
-    if (jexc != 0) then return 0
     CaptionIndexedAnimation__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(l_timePerFrame))
-    if (jexc != 0) then return 0
     CaptionIndexedAnimation__uset_player(this_v, l_player)
     jm_start_0(CaptionIndexedAnimation__uget_player(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 CaptionIndexedAnimation__new_9 = (p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior) ->
     CaptionIndexedAnimation__clinit()
     this_v = jnew(jcid_CaptionIndexedAnimation, jsize_CaptionIndexedAnimation)
     CaptionIndexedAnimation__init_9(this_v, p_animationInterface, p_movieIndexedAnimationInterface, p_player, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 CaptionIndexedAnimation__m_nextFrame_0 = (this_v) ->
-    if (jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0)
-        jm_nextFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v))
-        if (jexc != 0) then return 0
-    if (jm_isLastFrame_0(this_v) != 0)
-        jm_fireEvent_1__hO(AnimationEventHandler__s_getInstance_0(), CaptionIndexedAnimation__uget_END_EVENT(this_v))
-        if (jexc != 0) then return 0
+    if (jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0) then jm_nextFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v))
+    if (jm_isLastFrame_0(this_v) != 0) then jm_fireEvent_1__hO__xAllBinaryEventObject(AnimationEventHandler__s_getInstance_0(), CaptionIndexedAnimation__uget_END_EVENT(this_v))
     return 0
     0
 CaptionIndexedAnimation__m_isLastFrame_0 = (this_v) ->
@@ -82,13 +77,11 @@ CaptionIndexedAnimation__m_isLastFrame_0 = (this_v) ->
     0
 CaptionIndexedAnimation__m_previousFrame_0 = (this_v) ->
     jm_previousFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 CaptionIndexedAnimation__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     jm_setFrame_1__hI(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v), l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 CaptionIndexedAnimation__m_getFrame_0 = (this_v) ->
@@ -99,7 +92,7 @@ CaptionIndexedAnimation__m_getSize_0 = (this_v) ->
     return jm_getSize_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v))
     return 0
     0
-CaptionIndexedAnimation__m_setSequence_1__pA = (this_v, p_sequence) ->
+CaptionIndexedAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequence) ->
     l_sequence = p_sequence
     return 0
     0
@@ -107,25 +100,21 @@ CaptionIndexedAnimation__m_getSequence_0 = (this_v) ->
     return PrimitiveIntUtil__s_getArrayInstance_0()
     return 0
     0
-CaptionIndexedAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+CaptionIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_paintXY_3__hOII(CaptionIndexedAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))), ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))))
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))) + CaptionIndexedAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))) + CaptionIndexedAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(CaptionIndexedAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))), ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))))
+    jm_paintXY_3__hOII__xGraphics_int_int(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))) + CaptionIndexedAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))) + CaptionIndexedAnimation__uget_dy(this_v))))
     return 0
     0
-CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII = (this_v, p_graphics, p_x, p_y, p_z) ->
+CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_x, p_y, p_z) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jm_paintThreedXYZ_4__hOIII(CaptionIndexedAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))), ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))), l_z)
-    if (jexc != 0) then return 0
-    jm_paintThreedXYZ_4__hOIII(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))) + CaptionIndexedAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))) + CaptionIndexedAnimation__uget_dy(this_v))), l_z)
-    if (jexc != 0) then return 0
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionIndexedAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))), ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))), l_z)
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx(this_v))) + CaptionIndexedAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy(this_v))) + CaptionIndexedAnimation__uget_dy(this_v))), l_z)
     return 0
     0
 

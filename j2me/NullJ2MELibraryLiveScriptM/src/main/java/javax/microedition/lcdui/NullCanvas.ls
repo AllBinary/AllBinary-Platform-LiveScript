@@ -13,10 +13,15 @@ NullCanvas__sset_NULL_CANVAS = (v) ->
     return v
     0
 NullCanvas__clinit = ->
+    if (NullCanvas__sinit == 2) then return jr_clinitErroneous(jcid_NullCanvas)
     if (NullCanvas__sinit != 0) then return 0
     NullCanvas__sinit := 1
-    Canvas__clinit()
-    NullCanvas__sv_NULL_CANVAS := NullCanvas__new_0()
+    try
+        Canvas__clinit()
+        NullCanvas__sv_NULL_CANVAS := NullCanvas__new_0()
+    catch jx_clinit
+        NullCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullCanvas__initFields = (this_v) ->
@@ -24,7 +29,6 @@ NullCanvas__initFields = (this_v) ->
     0
 NullCanvas__init_0 = (this_v) ->
     Canvas__init_0(this_v)
-    if (jexc != 0) then return 0
     NullCanvas__initFields(this_v)
     return 0
     0
@@ -32,7 +36,6 @@ NullCanvas__new_0 = ->
     NullCanvas__clinit()
     this_v = jnew(jcid_NullCanvas, jsize_NullCanvas)
     NullCanvas__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullCanvas__m_setFullScreenMode_1__pZ = (this_v, p_mode) ->
@@ -46,38 +49,34 @@ NullCanvas__m_sizeChanged_2__pII = (this_v, p_w, p_h) ->
     0
 NullCanvas__m_getCommandStack_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullCanvas__m_isCommand_1__pO = (this_v, p_command) ->
+NullCanvas__m_isCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullCanvas__m_addCommand_1__pO = (this_v, p_command) ->
+NullCanvas__m_addCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
     return 0
     0
-NullCanvas__m_removeCommand_1__pO = (this_v, p_command) ->
+NullCanvas__m_removeCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
     return 0
     0
 NullCanvas__m_removeAllCommands_0 = (this_v) ->
     return 0
     0
-NullCanvas__m_setCommandListener_1__pO = (this_v, p_l) ->
+NullCanvas__m_setCommandListener_1__pO__xCommandListener = (this_v, p_l) ->
     l_l = p_l
     return 0
     0
 NullCanvas__m_getCustomCommandListener_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullCanvas__m_isPaused_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullCanvas__m_removePauseCommand_0 = (this_v) ->
@@ -92,7 +91,7 @@ NullCanvas__m_unPause_0 = (this_v) ->
 NullCanvas__m_process_0 = (this_v) ->
     return 0
     0
-NullCanvas__m_paint_1__pO = (this_v, p_graphics) ->
+NullCanvas__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
@@ -102,7 +101,6 @@ NullCanvas__m_destroy_0 = (this_v) ->
 NullCanvas__m_setPaused_1__pZ = (this_v, p_isPaused) ->
     l_isPaused = p_isPaused
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullCanvas__m_pointerDragged_2__pII = (this_v, p_x, p_y) ->

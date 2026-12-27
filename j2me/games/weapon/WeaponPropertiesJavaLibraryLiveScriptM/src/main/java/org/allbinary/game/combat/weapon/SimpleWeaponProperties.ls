@@ -18,9 +18,14 @@
 # jfield SimpleWeaponProperties damage dissipation range
 SimpleWeaponProperties__sinit = 0
 SimpleWeaponProperties__clinit = ->
+    if (SimpleWeaponProperties__sinit == 2) then return jr_clinitErroneous(jcid_SimpleWeaponProperties)
     if (SimpleWeaponProperties__sinit != 0) then return 0
     SimpleWeaponProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SimpleWeaponProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleWeaponProperties__initFields = (this_v) ->
@@ -28,24 +33,19 @@ SimpleWeaponProperties__initFields = (this_v) ->
     0
 SimpleWeaponProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SimpleWeaponProperties__initFields(this_v)
     0
 SimpleWeaponProperties__new_0 = ->
     SimpleWeaponProperties__clinit()
     this_v = jnew(jcid_SimpleWeaponProperties, jsize_SimpleWeaponProperties)
     SimpleWeaponProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SimpleWeaponProperties__m_set_1__pO = (this_v, p_simpleWeaponProperties) ->
+SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties = (this_v, p_simpleWeaponProperties) ->
     l_simpleWeaponProperties = p_simpleWeaponProperties
     jm_setDamage_1__hI(this_v, jm_getDamage_0(l_simpleWeaponProperties))
-    if (jexc != 0) then return 0
     jm_setDissipation_1__hI(this_v, jm_getDissipation_0(l_simpleWeaponProperties))
-    if (jexc != 0) then return 0
     jm_setRange_1__hI(this_v, jm_getRange_0(l_simpleWeaponProperties))
-    if (jexc != 0) then return 0
     return 0
     0
 SimpleWeaponProperties__m_setDamage_1__pI = (this_v, p_damage) ->

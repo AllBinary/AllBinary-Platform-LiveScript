@@ -17,9 +17,14 @@
 # jclass ABVector extends Vector
 ABVector__sinit = 0
 ABVector__clinit = ->
+    if (ABVector__sinit == 2) then return jr_clinitErroneous(jcid_ABVector)
     if (ABVector__sinit != 0) then return 0
     ABVector__sinit := 1
-    Vector__clinit()
+    try
+        Vector__clinit()
+    catch jx_clinit
+        ABVector__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABVector__initFields = (this_v) ->
@@ -27,20 +32,17 @@ ABVector__initFields = (this_v) ->
     0
 ABVector__init_0 = (this_v) ->
     Vector__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABVector__initFields(this_v)
     0
 ABVector__new_0 = ->
     ABVector__clinit()
     this_v = jnew(jcid_ABVector, jsize_ABVector)
     ABVector__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABVector__m_ensureCapacity_1__pI = (this_v, p_minCapacity) ->
     l_minCapacity = p_minCapacity
     Vector__m_ensureCapacity_1__hI(this_v, l_minCapacity)
-    if (jexc != 0) then return 0
     return 0
     0
 ABVector__m_capacity_0 = (this_v) ->
@@ -55,19 +57,19 @@ ABVector__m_isEmpty_0 = (this_v) ->
     return Vector__m_isEmpty_0(this_v)
     return 0
     0
-ABVector__m_contains_1__pO = (this_v, p_obj) ->
+ABVector__m_contains_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_contains_1__hO(this_v, l_obj)
+    return Vector__m_contains_1__hO__xAny(this_v, l_obj)
     return 0
     0
-ABVector__m_indexOf_1__pO = (this_v, p_obj) ->
+ABVector__m_indexOf_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_indexOf_1__hO(this_v, l_obj)
+    return Vector__m_indexOf_1__hO__xAny(this_v, l_obj)
     return 0
     0
-ABVector__m_lastIndexOf_1__pO = (this_v, p_obj) ->
+ABVector__m_lastIndexOf_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_lastIndexOf_1__hO(this_v, l_obj)
+    return Vector__m_lastIndexOf_1__hO__xAny(this_v, l_obj)
     return 0
     0
 ABVector__m_elementAt_1__pI = (this_v, p_index) ->
@@ -83,40 +85,35 @@ ABVector__m_lastElement_0 = (this_v) ->
     return Vector__m_lastElement_0(this_v)
     return 0
     0
-ABVector__m_setElementAt_2__pOI = (this_v, p_obj, p_index) ->
+ABVector__m_setElementAt_2__pOI__xE_int = (this_v, p_obj, p_index) ->
     l_obj = p_obj
     l_index = p_index
-    Vector__m_setElementAt_2__hOI(this_v, l_obj, l_index)
-    if (jexc != 0) then return 0
+    Vector__m_setElementAt_2__hOI__xE_int(this_v, l_obj, l_index)
     return 0
     0
 ABVector__m_removeElementAt_1__pI = (this_v, p_index) ->
     l_index = p_index
     Vector__m_removeElementAt_1__hI(this_v, l_index)
-    if (jexc != 0) then return 0
     return 0
     0
-ABVector__m_addElement_1__pO = (this_v, p_obj) ->
+ABVector__m_addElement_1__pO__xE = (this_v, p_obj) ->
     l_obj = p_obj
-    Vector__m_addElement_1__hO(this_v, l_obj)
-    if (jexc != 0) then return 0
+    Vector__m_addElement_1__hO__xE(this_v, l_obj)
     return 0
     0
-ABVector__m_insertElementAt_2__pOI = (this_v, p_obj, p_index) ->
+ABVector__m_insertElementAt_2__pOI__xE_int = (this_v, p_obj, p_index) ->
     l_obj = p_obj
     l_index = p_index
-    Vector__m_insertElementAt_2__hOI(this_v, l_obj, l_index)
-    if (jexc != 0) then return 0
+    Vector__m_insertElementAt_2__hOI__xE_int(this_v, l_obj, l_index)
     return 0
     0
-ABVector__m_removeElement_1__pO = (this_v, p_obj) ->
+ABVector__m_removeElement_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_removeElement_1__hO(this_v, l_obj)
+    return Vector__m_removeElement_1__hO__xAny(this_v, l_obj)
     return 0
     0
 ABVector__m_removeAllElements_0 = (this_v) ->
     Vector__m_removeAllElements_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ABVector__m_clone_0 = (this_v) ->
@@ -127,27 +124,26 @@ ABVector__m_toArray_0 = (this_v) ->
     return Vector__m_toArray_0(this_v)
     return 0
     0
-ABVector__m_set_2__pIO = (this_v, p_index, p_element) ->
+ABVector__m_set_2__pIO__xint_E = (this_v, p_index, p_element) ->
     l_index = p_index
     l_element = p_element
-    return Vector__m_set_2__hIO(this_v, l_index, l_element)
+    return Vector__m_set_2__hIO__xint_E(this_v, l_index, l_element)
     return 0
     0
-ABVector__m_add_1__pO = (this_v, p_element) ->
+ABVector__m_add_1__pO__xE = (this_v, p_element) ->
     l_element = p_element
-    return Vector__m_add_1__hO(this_v, l_element)
+    return Vector__m_add_1__hO__xE(this_v, l_element)
     return 0
     0
-ABVector__m_remove_1__pO = (this_v, p_obj) ->
+ABVector__m_remove_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_remove_1__hO(this_v, l_obj)
+    return Vector__m_remove_1__hO__xAny(this_v, l_obj)
     return 0
     0
-ABVector__m_add_2__pIO = (this_v, p_index, p_element) ->
+ABVector__m_add_2__pIO__xint_E = (this_v, p_index, p_element) ->
     l_index = p_index
     l_element = p_element
-    Vector__m_add_2__hIO(this_v, l_index, l_element)
-    if (jexc != 0) then return 0
+    Vector__m_add_2__hIO__xint_E(this_v, l_index, l_element)
     return 0
     0
 ABVector__m_remove_1__pI = (this_v, p_index) ->
@@ -157,12 +153,11 @@ ABVector__m_remove_1__pI = (this_v, p_index) ->
     0
 ABVector__m_clear_0 = (this_v) ->
     Vector__m_clear_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-ABVector__m_equals_1__pO = (this_v, p_obj) ->
+ABVector__m_equals_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Vector__m_equals_1__hO(this_v, l_obj)
+    return Vector__m_equals_1__hO__xAny(this_v, l_obj)
     return 0
     0
 ABVector__m_hashCode_0 = (this_v) ->
@@ -177,7 +172,6 @@ ABVector__m_removeRange_2__pII = (this_v, p_fromIndex, p_toIndex) ->
     l_fromIndex = p_fromIndex
     l_toIndex = p_toIndex
     Vector__m_removeRange_2__hII(this_v, l_fromIndex, l_toIndex)
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -27,10 +27,15 @@ CaptionAnimationHelperBase__sset_INSTANCE = (v) ->
     return v
     0
 CaptionAnimationHelperBase__clinit = ->
+    if (CaptionAnimationHelperBase__sinit == 2) then return jr_clinitErroneous(jcid_CaptionAnimationHelperBase)
     if (CaptionAnimationHelperBase__sinit != 0) then return 0
     CaptionAnimationHelperBase__sinit := 1
-    Animation__clinit()
-    CaptionAnimationHelperBase__sv_INSTANCE := CaptionAnimationHelperBase__new_0()
+    try
+        Animation__clinit()
+        CaptionAnimationHelperBase__sv_INSTANCE := CaptionAnimationHelperBase__new_0()
+    catch jx_clinit
+        CaptionAnimationHelperBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CaptionAnimationHelperBase__initFields = (this_v) ->
@@ -38,14 +43,12 @@ CaptionAnimationHelperBase__initFields = (this_v) ->
     0
 CaptionAnimationHelperBase__init_0 = (this_v) ->
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     return CaptionAnimationHelperBase__initFields(this_v)
     0
 CaptionAnimationHelperBase__new_0 = ->
     CaptionAnimationHelperBase__clinit()
     this_v = jnew(jcid_CaptionAnimationHelperBase, jsize_CaptionAnimationHelperBase)
     CaptionAnimationHelperBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CaptionAnimationHelperBase__m_isShowing_0 = (this_v) ->
@@ -55,12 +58,12 @@ CaptionAnimationHelperBase__m_isShowing_0 = (this_v) ->
 CaptionAnimationHelperBase__m_tick_0 = (this_v) ->
     return 0
     0
-CaptionAnimationHelperBase__m_update_2__pSO = (this_v, p_message, p_basicColor) ->
+CaptionAnimationHelperBase__m_update_2__pSO__xString_BasicColor = (this_v, p_message, p_basicColor) ->
     l_message = p_message
     l_basicColor = p_basicColor
     return 0
     0
-CaptionAnimationHelperBase__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+CaptionAnimationHelperBase__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

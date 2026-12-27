@@ -17,9 +17,14 @@
 # jclass NumberLayersSequenceAIFactory extends Object
 NumberLayersSequenceAIFactory__sinit = 0
 NumberLayersSequenceAIFactory__clinit = ->
+    if (NumberLayersSequenceAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_NumberLayersSequenceAIFactory)
     if (NumberLayersSequenceAIFactory__sinit != 0) then return 0
     NumberLayersSequenceAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NumberLayersSequenceAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NumberLayersSequenceAIFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ NumberLayersSequenceAIFactory__initFields = (this_v) ->
     0
 NumberLayersSequenceAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NumberLayersSequenceAIFactory__initFields(this_v)
     0
 NumberLayersSequenceAIFactory__new_0 = ->
     NumberLayersSequenceAIFactory__clinit()
     this_v = jnew(jcid_NumberLayersSequenceAIFactory, jsize_NumberLayersSequenceAIFactory)
     NumberLayersSequenceAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = (this_v, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) ->
+NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO__xint_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = (this_v, p_numberOfEnemiesLeft, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput) ->
     l_numberOfEnemiesLeft = p_numberOfEnemiesLeft
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface

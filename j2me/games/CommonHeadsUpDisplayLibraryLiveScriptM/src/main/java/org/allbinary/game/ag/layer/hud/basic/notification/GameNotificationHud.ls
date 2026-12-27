@@ -28,17 +28,20 @@ GameNotificationHud__sset_NULL_GAME_NOTIFICATION = (v) ->
     return v
     0
 GameNotificationHud__clinit = ->
+    if (GameNotificationHud__sinit == 2) then return jr_clinitErroneous(jcid_GameNotificationHud)
     if (GameNotificationHud__sinit != 0) then return 0
     GameNotificationHud__sinit := 1
-    BasicHud__clinit()
-    GameNotificationHud__sv_NULL_GAME_NOTIFICATION := GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+    try
+        BasicHud__clinit()
+        GameNotificationHud__sv_NULL_GAME_NOTIFICATION := GameNotificationHud__new_4(jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 0, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+    catch jx_clinit
+        GameNotificationHud__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameNotificationHud__initFields = (this_v) ->
     GameNotificationHud__uset_METHOD_NAME(this_v, jr_str(jr_lit("jls_c87a8bfbad91e5d5")))
-    if (jexc != 0) then return 0
     GameNotificationHud__uset_lastGameNotificationEvent(this_v, GameNotification__sget_NULL_GAME_NOTIFICATION_EVENT())
-    if (jexc != 0) then return 0
     return 0
     0
 GameNotificationHud__init_4 = (this_v, p_location, p_direction, p_bufferZone, p_basicColor) ->
@@ -47,7 +50,6 @@ GameNotificationHud__init_4 = (this_v, p_location, p_direction, p_bufferZone, p_
     l_bufferZone = p_bufferZone
     l_basicColor = p_basicColor
     BasicHud__init_4(this_v, l_location, l_direction, l_bufferZone, l_basicColor)
-    if (jexc != 0) then return 0
     GameNotificationHud__initFields(this_v)
     return 0
     0
@@ -55,26 +57,22 @@ GameNotificationHud__new_4 = (p_location, p_direction, p_bufferZone, p_basicColo
     GameNotificationHud__clinit()
     this_v = jnew(jcid_GameNotificationHud, jsize_GameNotificationHud)
     GameNotificationHud__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameNotificationHud__m_onEvent_1__pO = (this_v, p_eventObject) ->
+GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_GameNotificationHud(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-GameNotificationHud__m_onGameNotificationEvent_1__pO = (this_v, p_gameNotificationEvent) ->
+GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent = (this_v, p_gameNotificationEvent) ->
     l_gameNotificationEvent = p_gameNotificationEvent
     if ((if (GameNotificationHud__uget_lastGameNotificationEvent(this_v) != l_gameNotificationEvent) then 1 else 0) != 0)
         GameNotificationHud__uset_lastGameNotificationEvent(this_v, l_gameNotificationEvent)
-        jm_putF_3__hSOS(GameNotificationHud__uget_logUtil(this_v), jm_getString_0(l_gameNotificationEvent), this_v, GameNotificationHud__uget_METHOD_NAME(this_v))
-        if (jexc != 0) then return 0
-    jm_add_4__hSUUU(this_v, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent))
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GameNotificationHud_String(GameNotificationHud__uget_logUtil(this_v), jm_getString_0(l_gameNotificationEvent), this_v, GameNotificationHud__uget_METHOD_NAME(this_v))
+    jm_add_4__hSOOO__xString_Integer_BasicColor_Boolean(this_v, jm_getString_0(l_gameNotificationEvent), jm_getSeconds_0(l_gameNotificationEvent), jm_getBasicColorP_0(l_gameNotificationEvent), jm_getPermanent_0(l_gameNotificationEvent))
     return 0
     0
-GameNotificationHud__m_add_4__pSOOO = (this_v, p_string, p_seconds, p_basicColor, p_permanent) ->
+GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = (this_v, p_string, p_seconds, p_basicColor, p_permanent) ->
     l_string = p_string
     l_seconds = p_seconds
     l_basicColor = p_basicColor
@@ -84,7 +82,7 @@ GameNotificationHud__m_add_4__pSOOO = (this_v, p_string, p_seconds, p_basicColor
 GameNotificationHud__m_processTick_0 = (this_v) ->
     return 0
     0
-GameNotificationHud__m_paint_1__pO = (this_v, p_graphics) ->
+GameNotificationHud__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

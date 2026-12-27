@@ -18,9 +18,14 @@
 # jfield LimitCommandsVisitor isNotSmallDisplay
 LimitCommandsVisitor__sinit = 0
 LimitCommandsVisitor__clinit = ->
+    if (LimitCommandsVisitor__sinit == 2) then return jr_clinitErroneous(jcid_LimitCommandsVisitor)
     if (LimitCommandsVisitor__sinit != 0) then return 0
     LimitCommandsVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        LimitCommandsVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LimitCommandsVisitor__initFields = (this_v) ->
@@ -28,26 +33,21 @@ LimitCommandsVisitor__initFields = (this_v) ->
     0
 LimitCommandsVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     LimitCommandsVisitor__initFields(this_v)
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     LimitCommandsVisitor__uset_isNotSmallDisplay(this_v, (if ((((if ((jm_isPortrait_0(l_displayInfo) != 0) && ((if (jm_getLastHeight_0(l_displayInfo) > jgetf_SMALL_WIDTH(ScreenInfo__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0)) != 0) || (((if ((jnot(jm_isPortrait_0(l_displayInfo)) != 0) && ((if (jm_getLastHeight_0(l_displayInfo) > jgetf_SMALL_HEIGHT(ScreenInfo__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0))
-    if (jexc != 0) then return 0
     return 0
     0
 LimitCommandsVisitor__new_0 = ->
     LimitCommandsVisitor__clinit()
     this_v = jnew(jcid_LimitCommandsVisitor, jsize_LimitCommandsVisitor)
     LimitCommandsVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LimitCommandsVisitor__m_visit_1__pO = (this_v, p_anyType) ->
+LimitCommandsVisitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     l_command = l_anyType
     l_booleanFactory = BooleanFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (((if (((if ((LimitCommandsVisitor__uget_isNotSmallDisplay(this_v) != 0) || ((if (jm_getPriority_0(l_command) == 1) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (l_command == jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (l_command == jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0) != 0)
         return jgetf_TRUE(l_booleanFactory)
     else

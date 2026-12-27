@@ -17,9 +17,14 @@
 # jclass HorizontalRotationManeuverAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 HorizontalRotationManeuverAIFactory__sinit = 0
 HorizontalRotationManeuverAIFactory__clinit = ->
+    if (HorizontalRotationManeuverAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_HorizontalRotationManeuverAIFactory)
     if (HorizontalRotationManeuverAIFactory__sinit != 0) then return 0
     HorizontalRotationManeuverAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HorizontalRotationManeuverAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HorizontalRotationManeuverAIFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ HorizontalRotationManeuverAIFactory__initFields = (this_v) ->
     0
 HorizontalRotationManeuverAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HorizontalRotationManeuverAIFactory__initFields(this_v)
     0
 HorizontalRotationManeuverAIFactory__new_0 = ->
     HorizontalRotationManeuverAIFactory__clinit()
     this_v = jnew(jcid_HorizontalRotationManeuverAIFactory, jsize_HorizontalRotationManeuverAIFactory)
     HorizontalRotationManeuverAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput

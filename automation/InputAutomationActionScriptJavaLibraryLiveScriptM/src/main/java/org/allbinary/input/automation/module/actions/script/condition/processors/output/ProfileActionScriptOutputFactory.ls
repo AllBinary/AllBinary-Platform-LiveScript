@@ -17,9 +17,14 @@
 # jclass ProfileActionScriptOutputFactory extends Object
 ProfileActionScriptOutputFactory__sinit = 0
 ProfileActionScriptOutputFactory__clinit = ->
+    if (ProfileActionScriptOutputFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptOutputFactory)
     if (ProfileActionScriptOutputFactory__sinit != 0) then return 0
     ProfileActionScriptOutputFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ProfileActionScriptOutputFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProfileActionScriptOutputFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ProfileActionScriptOutputFactory__initFields = (this_v) ->
     0
 ProfileActionScriptOutputFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProfileActionScriptOutputFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ProfileActionScriptOutputFactory__new_0 = ->
     ProfileActionScriptOutputFactory__clinit()
     this_v = jnew(jcid_ProfileActionScriptOutputFactory, jsize_ProfileActionScriptOutputFactory)
     ProfileActionScriptOutputFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProfileActionScriptOutputFactory__s_getInstance_1__pO = (p_node) ->
@@ -44,10 +47,8 @@ ProfileActionScriptOutputFactory__s_getInstance_1__pO = (p_node) ->
     l_profileActionScriptOutputInterface = 0
     if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptOutputInterface = ImageActionScriptOutput__new_1(l_node)
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_54b6d0e063c309e5"))))
-        if (jexc != 0) then return 0
     return l_profileActionScriptOutputInterface
     return 0
     0

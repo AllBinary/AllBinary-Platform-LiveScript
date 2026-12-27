@@ -18,19 +18,22 @@
 # jfield TransformInfoTag logUtil name storeName objectFile anyType objectConfigFile objectConfig templateFile template dataFile data type
 TransformInfoTag__sinit = 0
 TransformInfoTag__clinit = ->
+    if (TransformInfoTag__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoTag)
     if (TransformInfoTag__sinit != 0) then return 0
     TransformInfoTag__sinit := 1
-    ModifyTag__clinit()
+    try
+        ModifyTag__clinit()
+    catch jx_clinit
+        TransformInfoTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoTag__initFields = (this_v) ->
     TransformInfoTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__init_0 = (this_v) ->
     ModifyTag__init_1(this_v, TransformInfoRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
     TransformInfoTag__initFields(this_v)
     return 0
     0
@@ -38,13 +41,11 @@ TransformInfoTag__new_0 = ->
     TransformInfoTag__clinit()
     this_v = jnew(jcid_TransformInfoTag, jsize_TransformInfoTag)
     TransformInfoTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoTag__init_1 = (this_v, p_tagHelperFactoryInterface) ->
     l_tagHelperFactoryInterface = p_tagHelperFactoryInterface
     ModifyTag__init_1(this_v, l_tagHelperFactoryInterface)
-    if (jexc != 0) then return 0
     TransformInfoTag__initFields(this_v)
     return 0
     0
@@ -52,87 +53,73 @@ TransformInfoTag__new_1 = (p_tagHelperFactoryInterface) ->
     TransformInfoTag__clinit()
     this_v = jnew(jcid_TransformInfoTag, jsize_TransformInfoTag)
     TransformInfoTag__init_1(this_v, p_tagHelperFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoTag__m_setName_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_name(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_name(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setStoreName_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_storeName(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), TransformInfoTag__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setObjectFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_objectFile(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_OBJECTFILENAME(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_objectFile(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setObject_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_anyType(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_OBJECT(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_anyType(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setTemplateFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_templateFile(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_templateFile(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setTemplate_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_template(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_TEMPLATE(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_template(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setDataFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_dataFile(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_DATAFILENAME(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_dataFile(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setData_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_data(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_DATA(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_data(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setObjectConfigFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_objectConfigFile(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_OBJECTCONFIGFILENAME(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_objectConfigFile(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setObjectConfig_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_objectConfig(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_OBJECTCONFIG(TransformInfoData__s_getInstance_0()), TransformInfoTag__uget_objectConfig(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoTag__m_setType_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfoTag__uset_type(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(OutputTypeData__s_getInstance_0()), TransformInfoTag__uget_type(this_v))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(TransformInfoTag__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4bd686d06fd30ff9")), TransformInfoTag__uget_type(this_v)), this_v, jr_str(jr_lit("jls_1ce358cc0793292d")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoTag_String(TransformInfoTag__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4bd686d06fd30ff9")), TransformInfoTag__uget_type(this_v)), this_v, jr_str(jr_lit("jls_1ce358cc0793292d")))
     return 0
     0
 TransformInfoTag__m_getName_0 = (this_v) ->
@@ -144,16 +131,18 @@ TransformInfoTag__m_getObjectFile_0 = (this_v) ->
     return 0
     0
 TransformInfoTag__m_doStartTag_0 = (this_v) ->
-    loop
-        return ModifyTag__m_doStartTag_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return ModifyTag__m_doStartTag_0(this_v)
+            break
+    catch jx_N71290
+        jr_caught(jx_N71290)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(TransformInfoTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(TransformInfoTag__uget_pageContext(this_v), l_e)
         return TransformInfoTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ ImageRotationUtil__sset_instance = (v) ->
     return v
     0
 ImageRotationUtil__clinit = ->
+    if (ImageRotationUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageRotationUtil)
     if (ImageRotationUtil__sinit != 0) then return 0
     ImageRotationUtil__sinit := 1
-    Object__clinit()
-    ImageRotationUtil__sv_instance := ImageRotationUtil__new_0()
+    try
+        Object__clinit()
+        ImageRotationUtil__sv_instance := ImageRotationUtil__new_0()
+    catch jx_clinit
+        ImageRotationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageRotationUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ImageRotationUtil__s_getInstance_0 = ->
     0
 ImageRotationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageRotationUtil__initFields(this_v)
     return 0
     0
@@ -51,61 +55,51 @@ ImageRotationUtil__new_0 = ->
     ImageRotationUtil__clinit()
     this_v = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil)
     ImageRotationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageRotationUtil__m_rotateImage_3__pOOI = (this_v, p_originalImage, p_image, p_totalAngle) ->
+ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = (this_v, p_originalImage, p_image, p_totalAngle) ->
     l_originalImage = p_originalImage
     l_image = p_image
     l_totalAngle = p_totalAngle
     if (jm_isMutable_0(l_image) != 0)
         l_htmlImage = l_image
         l_canvasImage = jm_getImage_0(l_htmlImage)
-        if (jexc != 0) then return 0
-        l_canvasSurface = jm_getCanvasSurface_1__hO(l_htmlImage, l_canvasImage)
-        if (jexc != 0) then return 0
+        l_canvasSurface = jm_getCanvasSurface_1__hO__xCanvasImage(l_htmlImage, l_canvasImage)
         jm_translate_2__hII(l_canvasSurface, jidiv(jm_getWidth_0(l_originalImage), 2), jidiv(jm_getHeight_0(l_originalImage), 2))
-        if (jexc != 0) then return 0
-        l_image2 = jm_rotateImageCanvasSurface_4__hOOOI(this_v, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
-        if (jexc != 0) then return 0
-        jm_drawImage_3__hOOO(this_v, l_originalImage, l_image, l_canvasSurface)
-        if (jexc != 0) then return 0
+        l_image2 = jm_rotateImageCanvasSurface_4__hOOOI__xImage_Image_CanvasSurface_int(this_v, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
+        jm_drawImage_3__hOOO__xImage_Image_CanvasSurface(this_v, l_originalImage, l_image, l_canvasSurface)
         return l_image2
     else
         return 0
     return 0
     0
-ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI = (this_v, p_originalImage, p_image, p_canvasSurface, p_totalAngle) ->
+ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int = (this_v, p_originalImage, p_image, p_canvasSurface, p_totalAngle) ->
     l_originalImage = p_originalImage
     l_image = p_image
     l_canvasSurface = p_canvasSurface
     l_totalAngle = p_totalAngle
     if (jm_isMutable_0(l_image) != 0)
         jm_translate_2__hII(l_canvasSurface, jidiv(ji((0 - jm_getWidth_0(l_originalImage))), 2), jidiv(ji((0 - jm_getHeight_0(l_originalImage))), 2))
-        if (jexc != 0) then return 0
         jm_clear_0(l_canvasSurface)
-        if (jexc != 0) then return 0
         jm_translate_2__hII(l_canvasSurface, jidiv(jm_getWidth_0(l_originalImage), 2), jidiv(jm_getHeight_0(l_originalImage), 2))
-        if (jexc != 0) then return 0
-        return jm_rotateImageCanvasSurface_4__hOOOI(this_v, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
+        return jm_rotateImageCanvasSurface_4__hOOOI__xImage_Image_CanvasSurface_int(this_v, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
     else
         return 0
     return 0
     0
-ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI = (this_v, p_originalImage, p_image, p_canvasSurface, p_totalAngle) ->
+ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int = (this_v, p_originalImage, p_image, p_canvasSurface, p_totalAngle) ->
     l_originalImage = p_originalImage
     l_image = p_image
     l_canvasSurface = p_canvasSurface
     l_totalAngle = p_totalAngle
     if (jm_isMutable_0(l_image) != 0)
         jm_rotate_1__hD(l_canvasSurface, jr_f32(Math__s_toRadians_1(l_totalAngle)))
-        if (jexc != 0) then return 0
         return l_image
     else
         return 0
     return 0
     0
-ImageRotationUtil__m_drawImage_3__pOOO = (this_v, p_originalImage, p_image, p_canvasSurface) ->
+ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface = (this_v, p_originalImage, p_image, p_canvasSurface) ->
     l_originalImage = p_originalImage
     l_image = p_image
     l_canvasSurface = p_canvasSurface
@@ -113,25 +107,18 @@ ImageRotationUtil__m_drawImage_3__pOOO = (this_v, p_originalImage, p_image, p_ca
     if (jm_isMutable_0(l_originalImage) != 0)
         l_originalHTMLImage = l_originalImage
         l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
-        if (jexc != 0) then return 0
     else
         l_originalHTMLImage = l_originalImage
         l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
-        if (jexc != 0) then return 0
-    jm_drawImage_3__hOII(l_canvasSurface, l_originalPlayNImage, jidiv(ji((0 - jm_getWidth_0(l_originalImage))), 2), jidiv(ji((0 - jm_getHeight_0(l_originalImage))), 2))
-    if (jexc != 0) then return 0
+    jm_drawImage_3__hOII__xCoreImage_int_int(l_canvasSurface, l_originalPlayNImage, jidiv(ji((0 - jm_getWidth_0(l_originalImage))), 2), jidiv(ji((0 - jm_getHeight_0(l_originalImage))), 2))
     return 0
     0
-ImageRotationUtil__m_createRotatedImage_2__pOI = (this_v, p_originalImage, p_rotationInDegrees) ->
+ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = (this_v, p_originalImage, p_rotationInDegrees) ->
     l_originalImage = p_originalImage
     l_rotationInDegrees = p_rotationInDegrees
     l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
-    if (jexc != 0) then return 0
-    l_rotatedImage = jm_rotateImage_3__hOOI(this_v, l_originalImage, l_image, l_rotationInDegrees)
-    if (jexc != 0) then return 0
-    if ((if (l_rotatedImage == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))))
-        if (jexc != 0) then return 0
+    l_rotatedImage = jm_rotateImage_3__hOOI__xImage_Image_int(this_v, l_originalImage, l_image, l_rotationInDegrees)
+    if ((if (l_rotatedImage == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))))
     return l_rotatedImage
     return 0
     0

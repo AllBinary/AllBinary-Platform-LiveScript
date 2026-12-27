@@ -18,8 +18,14 @@
 # jabstract GameNotificationHudCompositeInterface getGameNotificationHud_0
 GameNotificationHudCompositeInterface__sinit = 0
 GameNotificationHudCompositeInterface__clinit = ->
+    if (GameNotificationHudCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameNotificationHudCompositeInterface)
     if (GameNotificationHudCompositeInterface__sinit != 0) then return 0
     GameNotificationHudCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameNotificationHudCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

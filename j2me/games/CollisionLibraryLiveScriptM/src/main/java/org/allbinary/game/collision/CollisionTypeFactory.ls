@@ -28,33 +28,32 @@ CollisionTypeFactory__sset_SINGLETON = (v) ->
     return v
     0
 CollisionTypeFactory__clinit = ->
+    if (CollisionTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_CollisionTypeFactory)
     if (CollisionTypeFactory__sinit != 0) then return 0
     CollisionTypeFactory__sinit := 1
-    Object__clinit()
-    CollisionTypeFactory__sv_SINGLETON := CollisionTypeFactory__new_0()
+    try
+        Object__clinit()
+        CollisionTypeFactory__sv_SINGLETON := CollisionTypeFactory__new_0()
+    catch jx_clinit
+        CollisionTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollisionTypeFactory__initFields = (this_v) ->
     CollisionTypeFactory__uset_NONE(this_v, CollisionType__new_1(jr_str(jr_lit("jls_94b29531397ac579"))))
-    if (jexc != 0) then return 0
     CollisionTypeFactory__uset_DAMAGE(this_v, CollisionType__new_1(jr_str(jr_lit("jls_695796ae11b1667f"))))
-    if (jexc != 0) then return 0
     CollisionTypeFactory__uset_PICKUP(this_v, CollisionType__new_1(jr_str(jr_lit("jls_8062a556350737af"))))
-    if (jexc != 0) then return 0
     CollisionTypeFactory__uset_COLLISION(this_v, CollisionType__new_1(jr_str(jr_lit("jls_e77a7783bf5b1ddb"))))
-    if (jexc != 0) then return 0
     return 0
     0
 CollisionTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CollisionTypeFactory__initFields(this_v)
     0
 CollisionTypeFactory__new_0 = ->
     CollisionTypeFactory__clinit()
     this_v = jnew(jcid_CollisionTypeFactory, jsize_CollisionTypeFactory)
     CollisionTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CollisionTypeFactory__s_getInstance_0 = ->

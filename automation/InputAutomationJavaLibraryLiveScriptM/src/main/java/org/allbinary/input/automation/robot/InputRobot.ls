@@ -28,31 +28,32 @@ InputRobot__sset_NAME = (v) ->
     return v
     0
 InputRobot__clinit = ->
+    if (InputRobot__sinit == 2) then return jr_clinitErroneous(jcid_InputRobot)
     if (InputRobot__sinit != 0) then return 0
     InputRobot__sinit := 1
-    Object__clinit()
-    InputRobot__sv_NAME := jr_str(jr_lit("jls_ebe210bac08c9ceb"))
+    try
+        Object__clinit()
+        InputRobot__sv_NAME := jr_str(jr_lit("jls_ebe210bac08c9ceb"))
+    catch jx_clinit
+        InputRobot__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputRobot__initFields = (this_v) ->
     InputRobot__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobot__init_1 = (this_v, p_graphicsDevice) ->
     l_graphicsDevice = p_graphicsDevice
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputRobot__initFields(this_v)
     InputRobot__uset_robot(this_v, Robot__new_1(l_graphicsDevice))
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobot__new_1 = (p_graphicsDevice) ->
     InputRobot__clinit()
     this_v = jnew(jcid_InputRobot, jsize_InputRobot)
     InputRobot__init_1(this_v, p_graphicsDevice)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputRobot__m_getName_0 = (this_v) ->
@@ -65,119 +66,100 @@ InputRobot__m_getHelpSet_0 = (this_v) ->
     0
 InputRobot__m_getMousePoint_0 = (this_v) ->
     l_point = jm_getLocation_0(MouseInfo__s_getPointerInfo_0())
-    if (jexc != 0) then return 0
     return l_point
     return 0
     0
-InputRobot__m_mouseMoveToTarget_3__pOOO = (this_v, p_rectangle, p_x, p_y) ->
+InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = (this_v, p_rectangle, p_x, p_y) ->
     l_rectangle = p_rectangle
     l_x = p_x
     l_y = p_y
-    l_point = PointHelper__s_getCenterPoint_1__hO(l_rectangle)
-    if (jexc != 0) then return 0
-    jm_mouseMove_2__hUU(InputRobot__uget_robot(this_v), jladd(jgetf_x(l_point), l_x), jladd(jgetf_y(l_point), l_y))
-    if (jexc != 0) then return 0
-    l_message = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7a4fae4bc912db69"))), jgetf_x(l_point)), jr_str(jr_lit("jls_cde30ef03a33059f"))), jgetf_y(l_point)), jr_str(jr_lit("jls_7c0110c408dcb1c4"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_rectangle)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputRobot__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_a4c85ba22cb2d5c1")))
-    if (jexc != 0) then return 0
+    l_point = PointHelper__s_getCenterPoint_1__hO__xRectangle(l_rectangle)
+    jm_mouseMove_2__hII(InputRobot__uget_robot(this_v), jladd(jgetf_x(l_point), l_x), jladd(jgetf_y(l_point), l_y))
+    l_message = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7a4fae4bc912db69"))), jgetf_x(l_point)), jr_str(jr_lit("jls_cde30ef03a33059f"))), jgetf_y(l_point)), jr_str(jr_lit("jls_7c0110c408dcb1c4"))), jm_toString_1__hO__xRectangle(StringUtil__s_getInstance_0(), l_rectangle)))
+    jm_putF_3__hSOS__xString_InputRobot_String(InputRobot__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_a4c85ba22cb2d5c1")))
     return 0
     0
-InputRobot__m_mouseMove_1__pO = (this_v, p_point) ->
+InputRobot__m_mouseMove_1__pO__xPoint = (this_v, p_point) ->
     l_point = p_point
     jm_mouseMove_2__hII(this_v, jgetf_x(l_point), jgetf_y(l_point))
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobot__m_mouseMove_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jm_mouseMove_2__hII(InputRobot__uget_robot(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
     l_message = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7a4fae4bc912db69"))), l_x), jr_str(jr_lit("jls_cde30ef03a33059f"))), l_y))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputRobot__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_2bb14462e25034fb")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputRobot_String(InputRobot__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_2bb14462e25034fb")))
     return 0
     0
-InputRobot__m_mouseMoveToTarget_1__pO = (this_v, p_rectangle) ->
+InputRobot__m_mouseMoveToTarget_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
-    jm_mouseMoveToTarget_3__hOII(this_v, l_rectangle, 0, 0)
-    if (jexc != 0) then return 0
+    jm_mouseMoveToTarget_3__hOII__xRectangle_int_int(this_v, l_rectangle, 0, 0)
     return 0
     0
-InputRobot__m_createScreenCapture_1__pO = (this_v, p_screenRect) ->
+InputRobot__m_createScreenCapture_1__pO__xRectangle = (this_v, p_screenRect) ->
     l_screenRect = p_screenRect
-    return jm_createScreenCapture_1__hO(InputRobot__uget_robot(this_v), l_screenRect)
+    return jm_createScreenCapture_1__hO__xRectangle(InputRobot__uget_robot(this_v), l_screenRect)
     return 0
     0
-InputRobot__m_delay_1__pO = (this_v, p_ms) ->
+InputRobot__m_delay_1__pO__xInteger = (this_v, p_ms) ->
     l_ms = p_ms
-    jm_delay_1__hO(InputRobot__uget_robot(this_v), l_ms)
-    if (jexc != 0) then return 0
+    jm_delay_1__hO__xInteger(InputRobot__uget_robot(this_v), l_ms)
     return 0
     0
 InputRobot__m_getAutoDelay_0 = (this_v) ->
     return jm_getAutoDelay_0(InputRobot__uget_robot(this_v))
     return 0
     0
-InputRobot__m_getPixelColor_2__pOO = (this_v, p_x, p_y) ->
+InputRobot__m_getPixelColor_2__pOO__xInteger_Integer = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
-    return jm_getPixelColor_2__hOO(InputRobot__uget_robot(this_v), l_x, l_y)
+    return jm_getPixelColor_2__hOO__xInteger_Integer(InputRobot__uget_robot(this_v), l_x, l_y)
     return 0
     0
 InputRobot__m_isAutoWaitForIdle_0 = (this_v) ->
     return jm_isAutoWaitForIdle_0(InputRobot__uget_robot(this_v))
     return 0
     0
-InputRobot__m_keyPress_1__pO = (this_v, p_keycode) ->
+InputRobot__m_keyPress_1__pO__xInteger = (this_v, p_keycode) ->
     l_keycode = p_keycode
-    jm_keyPress_1__hO(InputRobot__uget_robot(this_v), l_keycode)
-    if (jexc != 0) then return 0
+    jm_keyPress_1__hO__xInteger(InputRobot__uget_robot(this_v), l_keycode)
     return 0
     0
-InputRobot__m_keyRelease_1__pO = (this_v, p_keycode) ->
+InputRobot__m_keyRelease_1__pO__xInteger = (this_v, p_keycode) ->
     l_keycode = p_keycode
-    jm_keyRelease_1__hO(InputRobot__uget_robot(this_v), l_keycode)
-    if (jexc != 0) then return 0
+    jm_keyRelease_1__hO__xInteger(InputRobot__uget_robot(this_v), l_keycode)
     return 0
     0
-InputRobot__m_mouseMove_2__pOO = (this_v, p_x, p_y) ->
+InputRobot__m_mouseMove_2__pOO__xInteger_Integer = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
-    jm_mouseMove_2__hOO(InputRobot__uget_robot(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
+    jm_mouseMove_2__hOO__xInteger_Integer(InputRobot__uget_robot(this_v), l_x, l_y)
     return 0
     0
-InputRobot__m_mousePress_1__pO = (this_v, p_buttons) ->
+InputRobot__m_mousePress_1__pO__xInteger = (this_v, p_buttons) ->
     l_buttons = p_buttons
-    jm_mousePress_1__hO(InputRobot__uget_robot(this_v), l_buttons)
-    if (jexc != 0) then return 0
+    jm_mousePress_1__hO__xInteger(InputRobot__uget_robot(this_v), l_buttons)
     return 0
     0
-InputRobot__m_mouseRelease_1__pO = (this_v, p_buttons) ->
+InputRobot__m_mouseRelease_1__pO__xInteger = (this_v, p_buttons) ->
     l_buttons = p_buttons
-    jm_mouseRelease_1__hO(InputRobot__uget_robot(this_v), l_buttons)
-    if (jexc != 0) then return 0
+    jm_mouseRelease_1__hO__xInteger(InputRobot__uget_robot(this_v), l_buttons)
     return 0
     0
-InputRobot__m_mouseWheel_1__pO = (this_v, p_wheelAmt) ->
+InputRobot__m_mouseWheel_1__pO__xInteger = (this_v, p_wheelAmt) ->
     l_wheelAmt = p_wheelAmt
-    jm_mouseWheel_1__hO(InputRobot__uget_robot(this_v), l_wheelAmt)
-    if (jexc != 0) then return 0
+    jm_mouseWheel_1__hO__xInteger(InputRobot__uget_robot(this_v), l_wheelAmt)
     return 0
     0
-InputRobot__m_setAutoDelay_1__pO = (this_v, p_ms) ->
+InputRobot__m_setAutoDelay_1__pO__xInteger = (this_v, p_ms) ->
     l_ms = p_ms
-    jm_setAutoDelay_1__hO(InputRobot__uget_robot(this_v), l_ms)
-    if (jexc != 0) then return 0
+    jm_setAutoDelay_1__hO__xInteger(InputRobot__uget_robot(this_v), l_ms)
     return 0
     0
 InputRobot__m_setAutoWaitForIdle_1__pZ = (this_v, p_isOn) ->
     l_isOn = p_isOn
     jm_setAutoWaitForIdle_1__hZ(InputRobot__uget_robot(this_v), l_isOn)
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobot__m_toString_0 = (this_v) ->
@@ -186,7 +168,6 @@ InputRobot__m_toString_0 = (this_v) ->
     0
 InputRobot__m_waitForIdle_0 = (this_v) ->
     jm_waitForIdle_0(InputRobot__uget_robot(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobot__m_on_0 = (this_v) ->

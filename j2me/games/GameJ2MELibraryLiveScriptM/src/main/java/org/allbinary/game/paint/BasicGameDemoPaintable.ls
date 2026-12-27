@@ -18,14 +18,18 @@
 # jfield BasicGameDemoPaintable mainDemoStatePaintable ownershipPaintable helpPaintableInterface currentStatePaintable
 BasicGameDemoPaintable__sinit = 0
 BasicGameDemoPaintable__clinit = ->
+    if (BasicGameDemoPaintable__sinit == 2) then return jr_clinitErroneous(jcid_BasicGameDemoPaintable)
     if (BasicGameDemoPaintable__sinit != 0) then return 0
     BasicGameDemoPaintable__sinit := 1
-    StatePaintable__clinit()
+    try
+        StatePaintable__clinit()
+    catch jx_clinit
+        BasicGameDemoPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGameDemoPaintable__initFields = (this_v) ->
     BasicGameDemoPaintable__uset_currentStatePaintable(this_v, NullPaintable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicGameDemoPaintable__init_3 = (this_v, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface) ->
@@ -33,11 +37,9 @@ BasicGameDemoPaintable__init_3 = (this_v, p_mainDemoStatePaintable, p_ownershipP
     l_ownershipPaintable = p_ownershipPaintable
     l_helpPaintableInterface = p_helpPaintableInterface
     StatePaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicGameDemoPaintable__initFields(this_v)
     BasicGameDemoPaintable__uset_mainDemoStatePaintable(this_v, l_mainDemoStatePaintable)
-    jm_setCurrentStatePaintable_1__hU(this_v, NullPaintable__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_setCurrentStatePaintable_1__hO__xPaintable(this_v, NullPaintable__s_getInstance_0())
     BasicGameDemoPaintable__uset_ownershipPaintable(this_v, l_ownershipPaintable)
     BasicGameDemoPaintable__uset_helpPaintableInterface(this_v, l_helpPaintableInterface)
     return 0
@@ -46,33 +48,28 @@ BasicGameDemoPaintable__new_3 = (p_mainDemoStatePaintable, p_ownershipPaintable,
     BasicGameDemoPaintable__clinit()
     this_v = jnew(jcid_BasicGameDemoPaintable, jsize_BasicGameDemoPaintable)
     BasicGameDemoPaintable__init_3(this_v, p_mainDemoStatePaintable, p_ownershipPaintable, p_helpPaintableInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicGameDemoPaintable__m_setState_1__pI = (this_v, p_state) ->
     l_state = p_state
     if ((if (l_state == 0) then 1 else 0) != 0)
-        jm_setCurrentStatePaintable_1__hO(this_v, jm_getMainDemoStatePaintable_0(this_v))
-        if (jexc != 0) then return 0
+        jm_setCurrentStatePaintable_1__hO__xPaintable(this_v, jm_getMainDemoStatePaintable_0(this_v))
     else if ((if (l_state == 1) then 1 else 0) != 0)
-        jm_setCurrentStatePaintable_1__hO(this_v, BasicGameDemoPaintable__uget_helpPaintableInterface(this_v))
-        if (jexc != 0) then return 0
+        jm_setCurrentStatePaintable_1__hO__xPaintable(this_v, BasicGameDemoPaintable__uget_helpPaintableInterface(this_v))
     else
-        jm_setCurrentStatePaintable_1__hO(this_v, BasicGameDemoPaintable__uget_ownershipPaintable(this_v))
-        if (jexc != 0) then return 0
+        jm_setCurrentStatePaintable_1__hO__xPaintable(this_v, BasicGameDemoPaintable__uget_ownershipPaintable(this_v))
     return 0
     0
-BasicGameDemoPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+BasicGameDemoPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(jm_getCurrentStatePaintable_0(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(jm_getCurrentStatePaintable_0(this_v), l_graphics)
     return 0
     0
 BasicGameDemoPaintable__m_getHelpPaintableInterface_0 = (this_v) ->
     return BasicGameDemoPaintable__uget_helpPaintableInterface(this_v)
     return 0
     0
-BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO = (this_v, p_currentStatePaintable) ->
+BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO__xPaintable = (this_v, p_currentStatePaintable) ->
     l_currentStatePaintable = p_currentStatePaintable
     BasicGameDemoPaintable__uset_currentStatePaintable(this_v, l_currentStatePaintable)
     return 0

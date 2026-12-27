@@ -28,27 +28,29 @@ OpenGLVersionValidator__sset_instance = (v) ->
     return v
     0
 OpenGLVersionValidator__clinit = ->
+    if (OpenGLVersionValidator__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLVersionValidator)
     if (OpenGLVersionValidator__sinit != 0) then return 0
     OpenGLVersionValidator__sinit := 1
-    Object__clinit()
-    OpenGLVersionValidator__sv_instance := OpenGLVersionValidator__new_0()
+    try
+        Object__clinit()
+        OpenGLVersionValidator__sv_instance := OpenGLVersionValidator__new_0()
+    catch jx_clinit
+        OpenGLVersionValidator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLVersionValidator__initFields = (this_v) ->
-    OpenGLVersionValidator__uset_EGL_CONTEXT_CLIENT_VERSION_VALUE(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
+    OpenGLVersionValidator__uset_EGL_CONTEXT_CLIENT_VERSION_VALUE(this_v, (0 - 1))
     return 0
     0
 OpenGLVersionValidator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLVersionValidator__initFields(this_v)
     0
 OpenGLVersionValidator__new_0 = ->
     OpenGLVersionValidator__clinit()
     this_v = jnew(jcid_OpenGLVersionValidator, jsize_OpenGLVersionValidator)
     OpenGLVersionValidator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLVersionValidator__s_getInstance_0 = ->
@@ -65,7 +67,7 @@ OpenGLVersionValidator__m_isAvailable_1__pS = (this_v, p_glVersionRequired) ->
     return 0
     return 0
     0
-OpenGLVersionValidator__m_setShaderComposite_2__pOO = (this_v, p_shaderComposite, p_anyType) ->
+OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any = (this_v, p_shaderComposite, p_anyType) ->
     l_shaderComposite = p_shaderComposite
     l_anyType = p_anyType
     return 0

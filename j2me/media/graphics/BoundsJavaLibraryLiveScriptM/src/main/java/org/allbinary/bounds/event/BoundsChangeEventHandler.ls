@@ -27,10 +27,15 @@ BoundsChangeEventHandler__sset_SINGLETON = (v) ->
     return v
     0
 BoundsChangeEventHandler__clinit = ->
+    if (BoundsChangeEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_BoundsChangeEventHandler)
     if (BoundsChangeEventHandler__sinit != 0) then return 0
     BoundsChangeEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    BoundsChangeEventHandler__sv_SINGLETON := BoundsChangeEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        BoundsChangeEventHandler__sv_SINGLETON := BoundsChangeEventHandler__new_0()
+    catch jx_clinit
+        BoundsChangeEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BoundsChangeEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ BoundsChangeEventHandler__initFields = (this_v) ->
     0
 BoundsChangeEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     BoundsChangeEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ BoundsChangeEventHandler__new_0 = ->
     BoundsChangeEventHandler__clinit()
     this_v = jnew(jcid_BoundsChangeEventHandler, jsize_BoundsChangeEventHandler)
     BoundsChangeEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BoundsChangeEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ BoundsChangeEventHandler__s_getInstance_0 = ->
     return BoundsChangeEventHandler__sget_SINGLETON()
     return 0
     0
-BoundsChangeEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_boundsChangeEventListener = l_eventListenerInterface
-    jm_onBoundsChangeEvent_1__hO(l_boundsChangeEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onBoundsChangeEvent_1__hO__xBoundsChangeEvent(l_boundsChangeEventListener, l_eventObject)
     return 0
     0
 

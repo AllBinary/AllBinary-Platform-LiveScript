@@ -18,8 +18,14 @@
 # jabstract AutomaticCacheInterface get_1
 AutomaticCacheInterface__sinit = 0
 AutomaticCacheInterface__clinit = ->
+    if (AutomaticCacheInterface__sinit == 2) then return jr_clinitErroneous(jcid_AutomaticCacheInterface)
     if (AutomaticCacheInterface__sinit != 0) then return 0
     AutomaticCacheInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AutomaticCacheInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

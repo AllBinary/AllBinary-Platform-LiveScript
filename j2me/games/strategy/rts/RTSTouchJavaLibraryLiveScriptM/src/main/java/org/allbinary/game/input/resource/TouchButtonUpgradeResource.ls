@@ -27,10 +27,15 @@ TouchButtonUpgradeResource__sset_instance = (v) ->
     return v
     0
 TouchButtonUpgradeResource__clinit = ->
+    if (TouchButtonUpgradeResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonUpgradeResource)
     if (TouchButtonUpgradeResource__sinit != 0) then return 0
     TouchButtonUpgradeResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonUpgradeResource__sv_instance := TouchButtonUpgradeResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonUpgradeResource__sv_instance := TouchButtonUpgradeResource__new_0()
+    catch jx_clinit
+        TouchButtonUpgradeResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonUpgradeResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonUpgradeResource__s_getInstance_0 = ->
     0
 TouchButtonUpgradeResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_892eab1ee4aed0b5")), jr_str(jr_lit("jls_f8e9f1d82b59a021")))
-    if (jexc != 0) then return 0
     TouchButtonUpgradeResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonUpgradeResource__new_0 = ->
     TouchButtonUpgradeResource__clinit()
     this_v = jnew(jcid_TouchButtonUpgradeResource, jsize_TouchButtonUpgradeResource)
     TouchButtonUpgradeResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

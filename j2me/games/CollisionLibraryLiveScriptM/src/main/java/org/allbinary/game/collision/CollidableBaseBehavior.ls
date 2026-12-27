@@ -18,26 +18,26 @@
 # jfield CollidableBaseBehavior logUtil commonStrings layerCollisionUtil collidable
 CollidableBaseBehavior__sinit = 0
 CollidableBaseBehavior__clinit = ->
+    if (CollidableBaseBehavior__sinit == 2) then return jr_clinitErroneous(jcid_CollidableBaseBehavior)
     if (CollidableBaseBehavior__sinit != 0) then return 0
     CollidableBaseBehavior__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CollidableBaseBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableBaseBehavior__initFields = (this_v) ->
     CollidableBaseBehavior__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CollidableBaseBehavior__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     CollidableBaseBehavior__uset_layerCollisionUtil(this_v, LayerCollisionUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CollidableBaseBehavior__uset_collidable(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 CollidableBaseBehavior__init_1 = (this_v, p_collidable) ->
     l_collidable = p_collidable
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CollidableBaseBehavior__initFields(this_v)
     CollidableBaseBehavior__uset_collidable(this_v, l_collidable)
     return 0
@@ -46,7 +46,6 @@ CollidableBaseBehavior__new_1 = (p_collidable) ->
     CollidableBaseBehavior__clinit()
     this_v = jnew(jcid_CollidableBaseBehavior, jsize_CollidableBaseBehavior)
     CollidableBaseBehavior__init_1(this_v, p_collidable)
-    if (jexc != 0) then return 0
     return this_v
     0
 CollidableBaseBehavior__m_update_0 = (this_v) ->
@@ -61,43 +60,41 @@ CollidableBaseBehavior__m_setCollidable_1__pZ = (this_v, p_collidable) ->
     CollidableBaseBehavior__uset_collidable(this_v, l_collidable)
     return 0
     0
-CollidableBaseBehavior__m_isCollidable_1__pO = (this_v, p_ownerLayer) ->
+CollidableBaseBehavior__m_isCollidable_1__pO__xCollidableCompositeLayer = (this_v, p_ownerLayer) ->
     l_ownerLayer = p_ownerLayer
     return CollidableBaseBehavior__uget_collidable(this_v)
     return 0
     0
-CollidableBaseBehavior__m_collide_2__pOO = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
+CollidableBaseBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_allbinaryCollidableLayer) ->
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
     jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NOT_IMPLEMENTED(CollidableBaseBehavior__uget_commonStrings(this_v))), jgetf_COLON_SEP(CommonLabels__s_getInstance_0())), jr_classNameOf(this_v)))))
-    if (jexc != 0) then return 0
     return 0
     0
-CollidableBaseBehavior__m_isCollision_2__pOO = (this_v, p_ownerLayer, p_collisionLayer) ->
+CollidableBaseBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_collisionLayer) ->
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-    return jm_isCollision_2__hOO(CollidableBaseBehavior__uget_layerCollisionUtil(this_v), l_ownerLayer, l_collisionLayer)
+    return jm_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(CollidableBaseBehavior__uget_layerCollisionUtil(this_v), l_ownerLayer, l_collisionLayer)
     return 0
     0
-CollidableBaseBehavior__m_isCollisionInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableBaseBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    return jm_isCollision_2__hOO(CollidableBaseBehavior__uget_layerCollisionUtil(this_v), l_ownerLayer, l_collidableInterfaceCompositeInterface)
+    return jm_isCollision_2__hOO__xCollidableCompositeLayer_AllBinaryLayer(CollidableBaseBehavior__uget_layerCollisionUtil(this_v), l_ownerLayer, l_collidableInterfaceCompositeInterface)
     return 0
     0
-CollidableBaseBehavior__m_collideInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableBaseBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableBaseBehavior__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-CollidableBaseBehavior__m_paint_2__pOO = (this_v, p_ownerLayer, p_graphics) ->
+CollidableBaseBehavior__m_paint_2__pOO__xCollidableCompositeLayer_Graphics = (this_v, p_ownerLayer, p_graphics) ->
     l_ownerLayer = p_ownerLayer
     l_graphics = p_graphics
     return 0
     0
-CollidableBaseBehavior__m_getCollisionTypeWith_1__pO = (this_v, p_layerInterface) ->
+CollidableBaseBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     return jgetf_NONE(CollisionTypeFactory__s_getInstance_0())
     return 0

@@ -28,10 +28,15 @@ FileStreamFactory__sset_SINGLETON = (v) ->
     return v
     0
 FileStreamFactory__clinit = ->
+    if (FileStreamFactory__sinit == 2) then return jr_clinitErroneous(jcid_FileStreamFactory)
     if (FileStreamFactory__sinit != 0) then return 0
     FileStreamFactory__sinit := 1
-    Object__clinit()
-    FileStreamFactory__sv_SINGLETON := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        FileStreamFactory__sv_SINGLETON := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        FileStreamFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileStreamFactory__initFields = (this_v) ->
@@ -39,16 +44,13 @@ FileStreamFactory__initFields = (this_v) ->
     0
 FileStreamFactory__s_getInstance_0 = ->
     FileStreamFactory__clinit()
-    if ((if (FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())))
-        if (jexc != 0) then return 0
+    if ((if (FileStreamFactory__sget_SINGLETON() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0())))
     return FileStreamFactory__sget_SINGLETON()
     return 0
     0
 FileStreamFactory__init_1 = (this_v, p_context) ->
     l_context = p_context
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FileStreamFactory__initFields(this_v)
     FileStreamFactory__uset_context(this_v, l_context)
     return 0
@@ -57,7 +59,6 @@ FileStreamFactory__new_1 = (p_context) ->
     FileStreamFactory__clinit()
     this_v = jnew(jcid_FileStreamFactory, jsize_FileStreamFactory)
     FileStreamFactory__init_1(this_v, p_context)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileStreamFactory__m_getFileInputStreamInstance_2__pSS = (this_v, p_path, p_fileName) ->
@@ -70,9 +71,7 @@ FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = (this_v, p_path, p_fil
     l_path = p_path
     l_fileName = p_fileName
     l_context = jm_getContext_0(this_v)
-    if (jexc != 0) then return 0
     jm_deleteFile_1__hS(l_context, l_fileName)
-    if (jexc != 0) then return 0
     return AbFileOutputStream__new_1(jm_openFileOutput_2__hSI(l_context, l_fileName, 0))
     return 0
     0
@@ -80,7 +79,6 @@ FileStreamFactory__m_delete_2__pSS = (this_v, p_path, p_fileName) ->
     l_path = p_path
     l_fileName = p_fileName
     jm_deleteFile_1__hS(jm_getContext_0(this_v), l_fileName)
-    if (jexc != 0) then return 0
     return 0
     0
 FileStreamFactory__m_getContext_0 = (this_v) ->

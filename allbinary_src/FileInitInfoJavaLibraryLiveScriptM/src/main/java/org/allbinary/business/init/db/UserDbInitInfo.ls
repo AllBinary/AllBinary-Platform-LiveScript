@@ -27,10 +27,15 @@ UserDbInitInfo__sset_INITFILE = (v) ->
     return v
     0
 UserDbInitInfo__clinit = ->
+    if (UserDbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_UserDbInitInfo)
     if (UserDbInitInfo__sinit != 0) then return 0
     UserDbInitInfo__sinit := 1
-    DbInitInfo__clinit()
-    UserDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_5fb454249c1b6582"))
+    try
+        DbInitInfo__clinit()
+        UserDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_5fb454249c1b6582"))
+    catch jx_clinit
+        UserDbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserDbInitInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ UserDbInitInfo__initFields = (this_v) ->
     0
 UserDbInitInfo__init_0 = (this_v) ->
     DbInitInfo__init_2(this_v, UserDbInitInfo__uget_INITFILE(this_v), 1)
-    if (jexc != 0) then return 0
     UserDbInitInfo__initFields(this_v)
     return 0
     0
@@ -46,13 +50,11 @@ UserDbInitInfo__new_0 = ->
     UserDbInitInfo__clinit()
     this_v = jnew(jcid_UserDbInitInfo, jsize_UserDbInitInfo)
     UserDbInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserDbInitInfo__init_1 = (this_v, p_read) ->
     l_read = p_read
     DbInitInfo__init_2(this_v, UserDbInitInfo__uget_INITFILE(this_v), l_read)
-    if (jexc != 0) then return 0
     UserDbInitInfo__initFields(this_v)
     return 0
     0
@@ -60,7 +62,6 @@ UserDbInitInfo__new_1 = (p_read) ->
     UserDbInitInfo__clinit()
     this_v = jnew(jcid_UserDbInitInfo, jsize_UserDbInitInfo)
     UserDbInitInfo__init_1(this_v, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

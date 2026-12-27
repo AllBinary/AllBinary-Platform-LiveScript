@@ -17,9 +17,14 @@
 # jclass SpecialLeftGameInputProcessor extends SpecialGameInputProcessor
 SpecialLeftGameInputProcessor__sinit = 0
 SpecialLeftGameInputProcessor__clinit = ->
+    if (SpecialLeftGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialLeftGameInputProcessor)
     if (SpecialLeftGameInputProcessor__sinit != 0) then return 0
     SpecialLeftGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialLeftGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialLeftGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialLeftGameInputProcessor__initFields = (this_v) ->
 SpecialLeftGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialLeftGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SpecialLeftGameInputProcessor__new_1 = (p_collidableDestroyableDamageableLayer) 
     SpecialLeftGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialLeftGameInputProcessor, jsize_SpecialLeftGameInputProcessor)
     SpecialLeftGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialLeftGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SpecialLeftGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_left_0(SpecialLeftGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

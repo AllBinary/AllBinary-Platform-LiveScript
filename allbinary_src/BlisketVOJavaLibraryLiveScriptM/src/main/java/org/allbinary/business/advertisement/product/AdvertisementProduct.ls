@@ -18,9 +18,14 @@
 # jfield AdvertisementProduct type link number constraint
 AdvertisementProduct__sinit = 0
 AdvertisementProduct__clinit = ->
+    if (AdvertisementProduct__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementProduct)
     if (AdvertisementProduct__sinit != 0) then return 0
     AdvertisementProduct__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvertisementProduct__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementProduct__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AdvertisementProduct__initFields = (this_v) ->
     0
 AdvertisementProduct__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementProduct__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AdvertisementProduct__new_0 = ->
     AdvertisementProduct__clinit()
     this_v = jnew(jcid_AdvertisementProduct, jsize_AdvertisementProduct)
     AdvertisementProduct__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementProduct__m_getType_0 = (this_v) ->

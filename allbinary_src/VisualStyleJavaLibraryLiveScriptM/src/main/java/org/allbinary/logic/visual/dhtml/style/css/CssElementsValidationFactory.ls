@@ -17,9 +17,14 @@
 # jclass CssElementsValidationFactory extends Object
 CssElementsValidationFactory__sinit = 0
 CssElementsValidationFactory__clinit = ->
+    if (CssElementsValidationFactory__sinit == 2) then return jr_clinitErroneous(jcid_CssElementsValidationFactory)
     if (CssElementsValidationFactory__sinit != 0) then return 0
     CssElementsValidationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CssElementsValidationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssElementsValidationFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ CssElementsValidationFactory__initFields = (this_v) ->
     0
 CssElementsValidationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssElementsValidationFactory__initFields(this_v)
     return 0
     0
@@ -35,39 +39,31 @@ CssElementsValidationFactory__new_0 = ->
     CssElementsValidationFactory__clinit()
     this_v = jnew(jcid_CssElementsValidationFactory, jsize_CssElementsValidationFactory)
     CssElementsValidationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CssElementsValidationFactory__s_getInstance_1__pO = (p_cssElementStyleNodeList) ->
+CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = (p_cssElementStyleNodeList) ->
     CssElementsValidationFactory__clinit()
     l_cssElementStyleNodeList = p_cssElementStyleNodeList
     l_styles = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_cssElementStyleNodeList)
-    if (jexc != 0) then return 0
     l_cssElementStyleNode = 0
     l_cssValidationInterface = 0
     l_index = 0
-    jfirst_N68173 = 1
+    jfirst_N69646 = 1
     loop
-        if (!(jfirst_N68173 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68173 = 0
+        if (!(jfirst_N69646 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69646 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_cssElementStyleNode = jm_get_1__hI(l_cssElementStyleNodeList, l_index)
-        if (jexc != 0) then break
-        l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO(l_cssElementStyleNode)
-        if (jexc != 0) then break
-        jm_add_1__hO(l_styles, l_cssValidationInterface)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO__xNode(l_cssElementStyleNode)
+        jm_add_1__hO__xValidationInterface(l_styles, l_cssValidationInterface)
     return l_styles
     return 0
     0
-CssElementsValidationFactory__s_getInstance_1__pO = (p_hashMap) ->
+CssElementsValidationFactory__s_getInstance_1__pO__xHashMap = (p_hashMap) ->
     CssElementsValidationFactory__clinit()
     l_hashMap = p_hashMap
     l_styles = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     return l_styles
     return 0
     0

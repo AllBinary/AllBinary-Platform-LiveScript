@@ -28,29 +28,30 @@ BasicHighScoresGameInfoFactory__sset_SINGLETON = (v) ->
     return v
     0
 BasicHighScoresGameInfoFactory__clinit = ->
+    if (BasicHighScoresGameInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicHighScoresGameInfoFactory)
     if (BasicHighScoresGameInfoFactory__sinit != 0) then return 0
     BasicHighScoresGameInfoFactory__sinit := 1
-    Object__clinit()
-    BasicHighScoresGameInfoFactory__sv_SINGLETON := BasicHighScoresGameInfoFactory__new_0()
+    try
+        Object__clinit()
+        BasicHighScoresGameInfoFactory__sv_SINGLETON := BasicHighScoresGameInfoFactory__new_0()
+    catch jx_clinit
+        BasicHighScoresGameInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicHighScoresGameInfoFactory__initFields = (this_v) ->
     BasicHighScoresGameInfoFactory__uset_MULTI_PLAYER_SERVER(this_v, GameInfo__new_5(jgetf_MULTI_PLAYER(GameTypeFactory__s_getInstance_0()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
-    if (jexc != 0) then return 0
     BasicHighScoresGameInfoFactory__uset_SINGLE_PLAYER_SERVER(this_v, GameInfo__new_5(jgetf_SINGLE_PLAYER(GameTypeFactory__s_getInstance_0()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), 0, 0))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHighScoresGameInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicHighScoresGameInfoFactory__initFields(this_v)
     0
 BasicHighScoresGameInfoFactory__new_0 = ->
     BasicHighScoresGameInfoFactory__clinit()
     this_v = jnew(jcid_BasicHighScoresGameInfoFactory, jsize_BasicHighScoresGameInfoFactory)
     BasicHighScoresGameInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicHighScoresGameInfoFactory__s_getInstance_0 = ->

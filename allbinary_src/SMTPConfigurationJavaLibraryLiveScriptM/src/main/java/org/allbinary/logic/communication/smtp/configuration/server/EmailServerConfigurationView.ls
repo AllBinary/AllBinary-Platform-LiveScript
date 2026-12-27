@@ -18,9 +18,14 @@
 # jfield EmailServerConfigurationView emailServerConfigurationInterface
 EmailServerConfigurationView__sinit = 0
 EmailServerConfigurationView__clinit = ->
+    if (EmailServerConfigurationView__sinit == 2) then return jr_clinitErroneous(jcid_EmailServerConfigurationView)
     if (EmailServerConfigurationView__sinit != 0) then return 0
     EmailServerConfigurationView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        EmailServerConfigurationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailServerConfigurationView__initFields = (this_v) ->
@@ -29,31 +34,23 @@ EmailServerConfigurationView__initFields = (this_v) ->
 EmailServerConfigurationView__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfigurationView__initFields(this_v)
     l_childNodeList = jm_getChildNodes_0(l_node)
-    if (jexc != 0) then return 0
-    l_server = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_SERVER(), l_childNodeList)
-    if (jexc != 0) then return 0
-    l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_ACCOUNT(), l_childNodeList)
-    if (jexc != 0) then return 0
-    l_password = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_PASSWORD(), l_childNodeList)
-    if (jexc != 0) then return 0
+    l_server = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_SERVER(), l_childNodeList)
+    l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_ACCOUNT(), l_childNodeList)
+    l_password = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_PASSWORD(), l_childNodeList)
     EmailServerConfigurationView__uset_emailServerConfigurationInterface(this_v, EmailServerConfiguration__new_3(l_accountName, l_password, l_server))
-    if (jexc != 0) then return 0
     return 0
     0
 EmailServerConfigurationView__new_1 = (p_node) ->
     EmailServerConfigurationView__clinit()
     this_v = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView)
     EmailServerConfigurationView__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailServerConfigurationView__init_b_1 = (this_v, p_emailServerConfigurationInterface) ->
     l_emailServerConfigurationInterface = p_emailServerConfigurationInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfigurationView__initFields(this_v)
     EmailServerConfigurationView__uset_emailServerConfigurationInterface(this_v, l_emailServerConfigurationInterface)
     return 0
@@ -62,21 +59,17 @@ EmailServerConfigurationView__new_b_1 = (p_emailServerConfigurationInterface) ->
     EmailServerConfigurationView__clinit()
     this_v = jnew(jcid_EmailServerConfigurationView, jsize_EmailServerConfigurationView)
     EmailServerConfigurationView__init_b_1(this_v, p_emailServerConfigurationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailServerConfigurationView__m_getEmailConfigurationInterface_0 = (this_v) ->
     return EmailServerConfigurationView__uget_emailServerConfigurationInterface(this_v)
     return 0
     0
-EmailServerConfigurationView__m_toXmlNode_1__pO = (this_v, p_document) ->
+EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_emailConfigurationMapping = EmailServerConfigurationMapping__new_1(EmailServerConfigurationView__uget_emailServerConfigurationInterface(this_v))
-    if (jexc != 0) then return 0
     l_hashMap = jm_toHashMap_0(l_emailConfigurationMapping)
-    if (jexc != 0) then return 0
-    l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, EmailServerConfigurationData__sget_NAME(), l_hashMap)
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, EmailServerConfigurationData__sget_NAME(), l_hashMap)
     return l_node
     return 0
     0

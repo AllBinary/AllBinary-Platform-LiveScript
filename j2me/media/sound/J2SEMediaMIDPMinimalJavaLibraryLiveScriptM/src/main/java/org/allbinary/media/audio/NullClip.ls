@@ -27,10 +27,15 @@ NullClip__sset_NULL_CONTROL = (v) ->
     return v
     0
 NullClip__clinit = ->
+    if (NullClip__sinit == 2) then return jr_clinitErroneous(jcid_NullClip)
     if (NullClip__sinit != 0) then return 0
     NullClip__sinit := 1
-    Object__clinit()
-    NullClip__sv_NULL_CONTROL := NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type()))
+    try
+        Object__clinit()
+        NullClip__sv_NULL_CONTROL := NullJ2SEControl__new_1(jgetf_MUTE(BooleanControl__sget_Type()))
+    catch jx_clinit
+        NullClip__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullClip__initFields = (this_v) ->
@@ -38,24 +43,22 @@ NullClip__initFields = (this_v) ->
     0
 NullClip__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullClip__initFields(this_v)
     0
 NullClip__new_0 = ->
     NullClip__clinit()
     this_v = jnew(jcid_NullClip, jsize_NullClip)
     NullClip__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullClip__m_open_4__pOAII = (this_v, p_format, p_data, p_offset, p_bufferSize) ->
+NullClip__m_open_4__pOAII__xAudioFormat_byteA_int_int = (this_v, p_format, p_data, p_offset, p_bufferSize) ->
     l_format = p_format
     l_data = p_data
     l_offset = p_offset
     l_bufferSize = p_bufferSize
     return 0
     0
-NullClip__m_open_1__pO = (this_v, p_stream) ->
+NullClip__m_open_1__pO__xAudioInputStream = (this_v, p_stream) ->
     l_stream = p_stream
     return 0
     0
@@ -150,21 +153,21 @@ NullClip__m_getControls_0 = (this_v) ->
     return jr_newArray(0)
     return 0
     0
-NullClip__m_isControlSupported_1__pO = (this_v, p_control) ->
+NullClip__m_isControlSupported_1__pO__xType = (this_v, p_control) ->
     l_control = p_control
     return 0
     return 0
     0
-NullClip__m_getControl_1__pO = (this_v, p_control) ->
+NullClip__m_getControl_1__pO__xType = (this_v, p_control) ->
     l_control = p_control
     return NullClip__sget_NULL_CONTROL()
     return 0
     0
-NullClip__m_addLineListener_1__pO = (this_v, p_listener) ->
+NullClip__m_addLineListener_1__pO__xLineListener = (this_v, p_listener) ->
     l_listener = p_listener
     return 0
     0
-NullClip__m_removeLineListener_1__pO = (this_v, p_listener) ->
+NullClip__m_removeLineListener_1__pO__xLineListener = (this_v, p_listener) ->
     l_listener = p_listener
     return 0
     0

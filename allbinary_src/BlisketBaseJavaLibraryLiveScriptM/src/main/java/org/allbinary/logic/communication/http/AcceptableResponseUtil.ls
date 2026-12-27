@@ -28,31 +28,31 @@ AcceptableResponseUtil__sset_instance = (v) ->
     return v
     0
 AcceptableResponseUtil__clinit = ->
+    if (AcceptableResponseUtil__sinit == 2) then return jr_clinitErroneous(jcid_AcceptableResponseUtil)
     if (AcceptableResponseUtil__sinit != 0) then return 0
     AcceptableResponseUtil__sinit := 1
-    Object__clinit()
-    AcceptableResponseUtil__sv_instance := AcceptableResponseUtil__new_0()
-    jm_hashCode_1__hU(TsUtil__s_getInstance_0(), jgetf_HTML(AcceptableResponseFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    try
+        Object__clinit()
+        AcceptableResponseUtil__sv_instance := AcceptableResponseUtil__new_0()
+        jm_hashCode_1__hO__xAcceptableResponse(TsUtil__s_getInstance_0(), jgetf_HTML(AcceptableResponseFactory__s_getInstance_0()))
+    catch jx_clinit
+        AcceptableResponseUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AcceptableResponseUtil__initFields = (this_v) ->
     AcceptableResponseUtil__uset_candidateVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AcceptableResponseUtil__uset_tagNameVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AcceptableResponseUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AcceptableResponseUtil__initFields(this_v)
     0
 AcceptableResponseUtil__new_0 = ->
     AcceptableResponseUtil__clinit()
     this_v = jnew(jcid_AcceptableResponseUtil, jsize_AcceptableResponseUtil)
     AcceptableResponseUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AcceptableResponseUtil__s_getInstance_0 = ->

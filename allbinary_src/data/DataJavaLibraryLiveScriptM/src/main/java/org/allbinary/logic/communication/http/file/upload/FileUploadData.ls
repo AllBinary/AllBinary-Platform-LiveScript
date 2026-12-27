@@ -28,31 +28,31 @@ FileUploadData__sset_instance = (v) ->
     return v
     0
 FileUploadData__clinit = ->
+    if (FileUploadData__sinit == 2) then return jr_clinitErroneous(jcid_FileUploadData)
     if (FileUploadData__sinit != 0) then return 0
     FileUploadData__sinit := 1
-    Object__clinit()
-    FileUploadData__sv_instance := FileUploadData__new_0()
+    try
+        Object__clinit()
+        FileUploadData__sv_instance := FileUploadData__new_0()
+    catch jx_clinit
+        FileUploadData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileUploadData__initFields = (this_v) ->
     FileUploadData__uset_FILE(this_v, jr_str(jr_lit("jls_6ed777afdfcfd24d")))
-    if (jexc != 0) then return 0
     FileUploadData__uset_UPLOAD_TO_FILE_PATH(this_v, jr_str(jr_lit("jls_648d89da71b41eec")))
-    if (jexc != 0) then return 0
     FileUploadData__uset_FILE_DATA(this_v, jr_str(jr_lit("jls_7c89c20fcda6897a")))
-    if (jexc != 0) then return 0
     return 0
     0
 FileUploadData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FileUploadData__initFields(this_v)
     0
 FileUploadData__new_0 = ->
     FileUploadData__clinit()
     this_v = jnew(jcid_FileUploadData, jsize_FileUploadData)
     FileUploadData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileUploadData__s_getInstance_0 = ->

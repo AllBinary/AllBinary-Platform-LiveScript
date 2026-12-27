@@ -28,35 +28,33 @@ GameTickDisplayInfoSingleton__sset_instance = (v) ->
     return v
     0
 GameTickDisplayInfoSingleton__clinit = ->
+    if (GameTickDisplayInfoSingleton__sinit == 2) then return jr_clinitErroneous(jcid_GameTickDisplayInfoSingleton)
     if (GameTickDisplayInfoSingleton__sinit != 0) then return 0
     GameTickDisplayInfoSingleton__sinit := 1
-    Object__clinit()
-    GameTickDisplayInfoSingleton__sv_instance := GameTickDisplayInfoSingleton__new_0()
+    try
+        Object__clinit()
+        GameTickDisplayInfoSingleton__sv_instance := GameTickDisplayInfoSingleton__new_0()
+    catch jx_clinit
+        GameTickDisplayInfoSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameTickDisplayInfoSingleton__initFields = (this_v) ->
     GameTickDisplayInfoSingleton__uset_displayInfoSingleton(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastWidth(this_v, jm_getLastWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHeight(this_v, jm_getLastHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHalfWidth(this_v, jm_getLastHalfWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHalfHeight(this_v, jm_getLastHalfHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 GameTickDisplayInfoSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameTickDisplayInfoSingleton__initFields(this_v)
     0
 GameTickDisplayInfoSingleton__new_0 = ->
     GameTickDisplayInfoSingleton__clinit()
     this_v = jnew(jcid_GameTickDisplayInfoSingleton, jsize_GameTickDisplayInfoSingleton)
     GameTickDisplayInfoSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameTickDisplayInfoSingleton__s_getInstance_0 = ->
@@ -66,13 +64,9 @@ GameTickDisplayInfoSingleton__s_getInstance_0 = ->
     0
 GameTickDisplayInfoSingleton__m_update_0 = (this_v) ->
     GameTickDisplayInfoSingleton__uset_lastWidth(this_v, jm_getLastWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHeight(this_v, jm_getLastHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHalfWidth(this_v, jm_getLastHalfWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     GameTickDisplayInfoSingleton__uset_lastHalfHeight(this_v, jm_getLastHalfHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 GameTickDisplayInfoSingleton__m_getLastWidth_0 = (this_v) ->

@@ -18,186 +18,141 @@
 # jfield User logUtil userName prefixName firstName lastName middleName suffixName company positionAtCompany mainEmail secondaryEmail homePhone cellPhone workPhone otherContact electronicDevice fax role encryption secret password enable permissions userConfigurationInterface
 User__sinit = 0
 User__clinit = ->
+    if (User__sinit == 2) then return jr_clinitErroneous(jcid_User)
     if (User__sinit != 0) then return 0
     User__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        User__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 User__initFields = (this_v) ->
     User__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 User__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     User__initFields(this_v)
     User__uset_userConfigurationInterface(this_v, UserConfigurationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     User__uset_password(this_v, Password__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 User__new_0 = ->
     User__clinit()
     this_v = jnew(jcid_User, jsize_User)
     User__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 User__init_1 = (this_v, p_request) ->
     l_request = p_request
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     User__initFields(this_v)
-    jm_getFormData_1__hU(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
-    if (jexc != 0) then return 0
-    User__uset_userConfigurationInterface(this_v, UserConfigurationInterfaceFactory__s_getInstance_1__hO(jm_getRole_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
+    User__uset_userConfigurationInterface(this_v, UserConfigurationInterfaceFactory__s_getInstance_1__hO__xUserRole(jm_getRole_0(this_v)))
     return 0
     0
 User__new_1 = (p_request) ->
     User__clinit()
     this_v = jnew(jcid_User, jsize_User)
     User__init_1(this_v, p_request)
-    if (jexc != 0) then return 0
     return this_v
     0
 User__init_b_1 = (this_v, p_userHashMap) ->
     l_userHashMap = p_userHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     User__initFields(this_v)
-    jm_getFormData_1__hO(this_v, l_userHashMap)
-    if (jexc != 0) then return 0
-    User__uset_userConfigurationInterface(this_v, UserConfigurationInterfaceFactory__s_getInstance_1__hO(jm_getRole_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, l_userHashMap)
+    User__uset_userConfigurationInterface(this_v, UserConfigurationInterfaceFactory__s_getInstance_1__hO__xUserRole(jm_getRole_0(this_v)))
     return 0
     0
 User__new_b_1 = (p_userHashMap) ->
     User__clinit()
     this_v = jnew(jcid_User, jsize_User)
     User__init_b_1(this_v, p_userHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
-User__m_getFormData_1__pO = (this_v, p_userHashMap) ->
+User__m_getFormData_1__pO__xHashMap = (this_v, p_userHashMap) ->
     l_userHashMap = p_userHashMap
     User__uset_userName(this_v, jm_get_0(UserName__new_1(l_userHashMap)))
-    if (jexc != 0) then return 0
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_passwordString = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PASSWORD()))
-    if (jexc != 0) then return 0
+    l_passwordString = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PASSWORD()))
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if ((jm_isEmpty_1__hS(l_stringValidationUtil, User__uget_userName(this_v)) != 0) && (jm_isEmpty_1__hS(l_stringValidationUtil, l_passwordString) != 0)) then 1 else 0) != 0)
-        User__uset_userName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEUSERNAME())))
-        if (jexc != 0) then return 0
-        l_passwordString = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEPASSWORD()))
-        if (jexc != 0) then return 0
-    l_encryption = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    l_secret = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECRET()))
-    if (jexc != 0) then return 0
+        User__uset_userName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEUSERNAME())))
+        l_passwordString = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, WeblisketSessionData__sget_REMOVABLEPASSWORD()))
+    l_encryption = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0())))
+    l_secret = jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECRET()))
     User__uset_password(this_v, Password__new_1(l_passwordString))
-    if (jexc != 0) then return 0
-    User__uset_prefixName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PREFIXNAME())))
-    if (jexc != 0) then return 0
-    User__uset_firstName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FIRSTNAME())))
-    if (jexc != 0) then return 0
-    User__uset_lastName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_LASTNAME())))
-    if (jexc != 0) then return 0
-    User__uset_middleName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MIDDLENAME())))
-    if (jexc != 0) then return 0
-    User__uset_suffixName(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SUFFIXNAME())))
-    if (jexc != 0) then return 0
-    User__uset_company(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_COMPANY())))
-    if (jexc != 0) then return 0
-    User__uset_positionAtCompany(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_POSITIONATCOMPANY())))
-    if (jexc != 0) then return 0
-    User__uset_mainEmail(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MAINEMAIL())))
-    if (jexc != 0) then return 0
-    User__uset_secondaryEmail(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECONDARYEMAIL())))
-    if (jexc != 0) then return 0
-    User__uset_homePhone(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_HOMEPHONE())))
-    if (jexc != 0) then return 0
-    User__uset_cellPhone(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_CELLPHONE())))
-    if (jexc != 0) then return 0
-    User__uset_workPhone(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_WORKPHONE())))
-    if (jexc != 0) then return 0
-    User__uset_otherContact(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_OTHERCONTACT())))
-    if (jexc != 0) then return 0
-    User__uset_electronicDevice(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_ELECTRONICDEVICE())))
-    if (jexc != 0) then return 0
-    User__uset_fax(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FAX())))
-    if (jexc != 0) then return 0
-    User__uset_role(this_v, UserRoleB__s_getRole_1__hO(jm_get_1__hS(l_userHashMap, jm_toString_0(UserRoleData__sget_NAME()))))
-    if (jexc != 0) then return 0
-    User__uset_permissions(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PERMISSIONS())))
-    if (jexc != 0) then return 0
+    User__uset_prefixName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PREFIXNAME())))
+    User__uset_firstName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FIRSTNAME())))
+    User__uset_lastName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_LASTNAME())))
+    User__uset_middleName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MIDDLENAME())))
+    User__uset_suffixName(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SUFFIXNAME())))
+    User__uset_company(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_COMPANY())))
+    User__uset_positionAtCompany(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_POSITIONATCOMPANY())))
+    User__uset_mainEmail(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_MAINEMAIL())))
+    User__uset_secondaryEmail(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_SECONDARYEMAIL())))
+    User__uset_homePhone(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_HOMEPHONE())))
+    User__uset_cellPhone(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_CELLPHONE())))
+    User__uset_workPhone(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_WORKPHONE())))
+    User__uset_otherContact(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_OTHERCONTACT())))
+    User__uset_electronicDevice(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_ELECTRONICDEVICE())))
+    User__uset_fax(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_FAX())))
+    User__uset_role(this_v, UserRoleB__s_getRole_1__hS(jm_get_1__hS(l_userHashMap, jm_toString_0(UserRoleData__sget_NAME()))))
+    User__uset_permissions(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, UserData__sget_PERMISSIONS())))
     if ((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, User__uget_permissions(this_v))) != 0) && ((if (jm_compareTo_1__hS(User__uget_permissions(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        User__uset_permissions(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))))
-        if (jexc != 0) then return 0
+        User__uset_permissions(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))))
     else if ((if (User__uget_permissions(this_v) == 0) then 1 else 0) != 0)
         User__uset_permissions(this_v, jr_str(jr_lit("jls_a572a4946dbff944")))
-    User__uset_enable(this_v, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENABLE(EntryData__s_getInstance_0()))))
-    if (jexc != 0) then return 0
+    User__uset_enable(this_v, jm_getNonNull_1__hS(l_stringUtil, jm_get_1__hS(l_userHashMap, jgetf_ENABLE(EntryData__s_getInstance_0()))))
     return 0
     0
 User__m_isValid_0 = (this_v) ->
-    loop
-        l_valid = 1
-        if (jnot(jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0(), User__uget_userName(this_v)))) != 0) then l_valid = 0
-        if (jnot(jm_booleanValue_0(jm_isValid_0(User__uget_password(this_v)))) != 0) then l_valid = 0
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(this_v), 1, UserData__sget_MAXLEN())) != 0) then l_valid = 0
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(this_v), 1, UserData__sget_MAXLEN())) != 0) then l_valid = 0
-        if ((if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(this_v), 1, UserData__sget_MAXLEN())) != 0) || ((if (jm_indexOf_1__hS(User__uget_mainEmail(this_v), jr_str(jr_lit("jls_c77028ed7aef3949"))) == ((0 - 1))) then 1 else 0) != 0)) then 1 else 0) != 0) then l_valid = 0
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_valid = 1
+            if (jnot(jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0(), User__uget_userName(this_v)))) != 0) then l_valid = 0
+            if (jnot(jm_booleanValue_0(jm_isValid_0(User__uget_password(this_v)))) != 0) then l_valid = 0
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(this_v), 1, UserData__sget_MAXLEN())) != 0) then l_valid = 0
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(this_v), 1, UserData__sget_MAXLEN())) != 0) then l_valid = 0
+            if ((if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(this_v), 1, UserData__sget_MAXLEN())) != 0) || ((if (jm_indexOf_1__hS(User__uget_mainEmail(this_v), jr_str(jr_lit("jls_c77028ed7aef3949"))) == (0 - 1)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_valid = 0
+            return l_valid
+            break
+    catch jx_N79902
+        jr_caught(jx_N79902)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSOSU(User__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_User_String_Exception(User__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(l_commonStrings), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 User__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, UserName__s_getValidationInfo_1__hS(User__uget_userName(this_v)))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getValidationInfo_0(User__uget_password(this_v)))
-        if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(this_v), 1, UserData__sget_MAXLEN())) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9cad715f0f87e774")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(this_v), 1, UserData__sget_MAXLEN())) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5c51249a7a796dda")))
-            if (jexc != 0) then break
-        if ((if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(this_v), 1, UserData__sget_MAXLEN())) != 0) || ((if (jm_indexOf_1__hS(User__uget_mainEmail(this_v), jr_str(jr_lit("jls_c77028ed7aef3949"))) == ((0 - 1))) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bc5b3ec104bcd458")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, UserName__s_getValidationInfo_1__hS(User__uget_userName(this_v)))
+            jm_append_1__hS(l_stringBuffer, jm_getValidationInfo_0(User__uget_password(this_v)))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_firstName(this_v), 1, UserData__sget_MAXLEN())) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9cad715f0f87e774")))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_lastName(this_v), 1, UserData__sget_MAXLEN())) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5c51249a7a796dda")))
+            if ((if ((jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, User__uget_mainEmail(this_v), 1, UserData__sget_MAXLEN())) != 0) || ((if (jm_indexOf_1__hS(User__uget_mainEmail(this_v), jr_str(jr_lit("jls_c77028ed7aef3949"))) == (0 - 1)) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bc5b3ec104bcd458")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N80781
+        jr_caught(jx_N80781)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(User__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_User_String_Exception(User__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 User__m_setUserName_1__pS = (this_v, p_value) ->
@@ -280,7 +235,7 @@ User__m_setFax_1__pS = (this_v, p_value) ->
     User__uset_fax(this_v, l_value)
     return 0
     0
-User__m_setRole_1__pO = (this_v, p_role) ->
+User__m_setRole_1__pO__xUserRole = (this_v, p_role) ->
     l_role = p_role
     User__uset_role(this_v, l_role)
     return 0
@@ -303,17 +258,14 @@ User__m_setSecret_1__pS = (this_v, p_value) ->
 User__m_setPassword_1__pS = (this_v, p_value) ->
     l_value = p_value
     jm_set_1__hS(User__uget_password(this_v), l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 User__m_enable_0 = (this_v) ->
     jm_setEnable_1__hS(this_v, jr_str(jr_lit("jls_b815d7bedc35906c")))
-    if (jexc != 0) then return 0
     return 0
     0
 User__m_disable_0 = (this_v) ->
     jm_setEnable_1__hS(this_v, jr_str(jr_lit("jls_b220809f41379e97")))
-    if (jexc != 0) then return 0
     return 0
     0
 User__m_setEnable_1__pS = (this_v, p_enable) ->
@@ -407,116 +359,62 @@ User__m_getPassword_0 = (this_v) ->
     0
 User__m_toVector_0 = (this_v) ->
     l_values = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_userName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_prefixName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_firstName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_lastName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_middleName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_suffixName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_company(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_positionAtCompany(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_mainEmail(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_secondaryEmail(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_homePhone(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_cellPhone(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_workPhone(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_otherContact(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_electronicDevice(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_fax(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, jm_toString_0(jm_getRole_0(this_v)))
-    if (jexc != 0) then return 0
     l_userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping__new_1(jm_getUserConfigurationInterface_0(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, jm_toDomDocumentString_0(l_userConfigurationDomDocumentMapping))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, User__uget_permissions(this_v))
-    if (jexc != 0) then return 0
-    jm_addAllList_1__hU(l_values, jm_toVector_1__hS(User__uget_password(this_v), User__uget_secret(this_v)))
-    if (jexc != 0) then return 0
+    jm_addAllList_1__hO__xBasicArrayList(l_values, jm_toVector_1__hS(User__uget_password(this_v), User__uget_secret(this_v)))
     jm_add_1__hS(l_values, User__uget_enable(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0
 User__m_toHashMap_0 = (this_v) ->
     l_values = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_USERNAME(), User__uget_userName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_PREFIXNAME(), User__uget_prefixName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_FIRSTNAME(), User__uget_firstName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_LASTNAME(), User__uget_lastName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_MIDDLENAME(), User__uget_middleName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_SUFFIXNAME(), User__uget_suffixName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_COMPANY(), User__uget_company(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_POSITIONATCOMPANY(), User__uget_positionAtCompany(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_MAINEMAIL(), User__uget_mainEmail(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_SECONDARYEMAIL(), User__uget_secondaryEmail(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_HOMEPHONE(), User__uget_homePhone(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_CELLPHONE(), User__uget_cellPhone(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_WORKPHONE(), User__uget_workPhone(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_OTHERCONTACT(), User__uget_otherContact(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_ELECTRONICDEVICE(), User__uget_electronicDevice(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_FAX(), User__uget_fax(this_v))
-    if (jexc != 0) then return 0
-    if ((if (jm_getRole_0(this_v) != 0) then 1 else 0) != 0)
-        jm_put_2__hSS(l_values, jm_toString_0(UserRoleData__sget_NAME()), jm_toString_0(jm_getRole_0(this_v)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getRole_0(this_v) != 0) then 1 else 0) != 0) then jm_put_2__hSS(l_values, jm_toString_0(UserRoleData__sget_NAME()), jm_toString_0(jm_getRole_0(this_v)))
     l_userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping__new_1(jm_getUserConfigurationInterface_0(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_CONFIGURATION(), jm_toDomDocumentString_0(l_userConfigurationDomDocumentMapping))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, UserData__sget_PERMISSIONS(), User__uget_permissions(this_v))
-    if (jexc != 0) then return 0
-    jm_putAll_1__hU(l_values, jm_toHashMap_1__hS(User__uget_password(this_v), User__uget_secret(this_v)))
-    if (jexc != 0) then return 0
+    jm_putAll_1__hO__xHashMap(l_values, jm_toHashMap_1__hS(User__uget_password(this_v), User__uget_secret(this_v)))
     jm_put_2__hSS(l_values, jgetf_ENABLE(EntryData__s_getInstance_0()), User__uget_enable(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0
@@ -524,17 +422,14 @@ User__m_toPasswordHashMap_0 = (this_v) ->
     return jm_toHashMap_1__hS(User__uget_password(this_v), User__uget_secret(this_v))
     return 0
     0
-User__m_validateSession_1__pO = (this_v, p_weblisketSession) ->
+User__m_validateSession_1__pO__xWeblisketSessionInterface = (this_v, p_weblisketSession) ->
     l_weblisketSession = p_weblisketSession
     jm_setAuthenticated_0(l_weblisketSession)
-    if (jexc != 0) then return 0
-    jm_setRole_1__hO(l_weblisketSession, jm_getRole_0(this_v))
-    if (jexc != 0) then return 0
-    jm_setUserName_1__hO(l_weblisketSession, jm_getUserName_0(this_v))
-    if (jexc != 0) then return 0
+    jm_setRole_1__hO__xUserRole(l_weblisketSession, jm_getRole_0(this_v))
+    jm_setUserName_1__hS(l_weblisketSession, jm_getUserName_0(this_v))
     return 0
     0
-User__m_updateSession_1__pO = (this_v, p_weblisketSession) ->
+User__m_updateSession_1__pO__xWeblisketSessionInterface = (this_v, p_weblisketSession) ->
     l_weblisketSession = p_weblisketSession
     return 0
     0
@@ -550,7 +445,7 @@ User__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-User__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+User__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
@@ -559,7 +454,7 @@ User__m_getUserConfigurationInterface_0 = (this_v) ->
     return User__uget_userConfigurationInterface(this_v)
     return 0
     0
-User__m_setUserConfigurationInterface_1__pO = (this_v, p_userConfigurationInterface) ->
+User__m_setUserConfigurationInterface_1__pO__xUserConfigurationInterface = (this_v, p_userConfigurationInterface) ->
     l_userConfigurationInterface = p_userConfigurationInterface
     User__uset_userConfigurationInterface(this_v, l_userConfigurationInterface)
     return 0

@@ -38,28 +38,29 @@ InputAutomationBundleActivator__sset_bundleContext = (v) ->
     return v
     0
 InputAutomationBundleActivator__clinit = ->
+    if (InputAutomationBundleActivator__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationBundleActivator)
     if (InputAutomationBundleActivator__sinit != 0) then return 0
     InputAutomationBundleActivator__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationBundleActivator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationBundleActivator__initFields = (this_v) ->
     InputAutomationBundleActivator__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationBundleActivator__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationBundleActivator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InputAutomationBundleActivator__initFields(this_v)
     0
 InputAutomationBundleActivator__new_0 = ->
     InputAutomationBundleActivator__clinit()
     this_v = jnew(jcid_InputAutomationBundleActivator, jsize_InputAutomationBundleActivator)
     InputAutomationBundleActivator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationBundleActivator__s_getBundleContext_0 = ->
@@ -67,53 +68,43 @@ InputAutomationBundleActivator__s_getBundleContext_0 = ->
     return InputAutomationBundleActivator__sget_bundleContext()
     return 0
     0
-InputAutomationBundleActivator__m_start_1__pO = (this_v, p_bundleContext) ->
+InputAutomationBundleActivator__m_start_1__pO__xBundleContext = (this_v, p_bundleContext) ->
     l_bundleContext = p_bundleContext
-    loop
-        jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        InputAutomationBundleActivator__uset_bundleContext(this_v, l_bundleContext)
-        InputAutomationBundleActivator__sset_moduleManagementThread(Thread__new_1(InputAutomationNewBundleRunnable__new_1(this_v)))
-        if (jexc != 0) then break
-        jm_start_0(InputAutomationBundleActivator__sget_moduleManagementThread())
-        if (jexc != 0) then break
-        InputAutomationJFrame__s_create_1__hO(this_v)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_InputAutomationBundleActivator_String(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)))
+            InputAutomationBundleActivator__uset_bundleContext(this_v, l_bundleContext)
+            InputAutomationBundleActivator__sset_moduleManagementThread(Thread__new_1(InputAutomationNewBundleRunnable__new_1(this_v)))
+            jm_start_0(InputAutomationBundleActivator__sget_moduleManagementThread())
+            InputAutomationJFrame__s_create_1__hO__xInputAutomationBundleActivator(this_v)
+            break
+    catch jx_N70732
+        jr_caught(jx_N70732)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_InputAutomationBundleActivator_String_Exception(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InputAutomationBundleActivator__m_registerAsService_0 = (this_v) ->
-    OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(this_v), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str(jr_lit("jls_1b3f3ee11f1066eb"))))
-    if (jexc != 0) then return 0
-    OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0(this_v), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_str(jr_lit("jls_9c1e1a6562b80b7c"))))
-    if (jexc != 0) then return 0
+    OSGIActivatorUtil__s_registerAsService_3__hOOS__xBundleContext_InputAutomationServiceFactory_String(jm_getBundleContext_0(this_v), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_classLiteral(jr_lit("jls_1b3f3ee11f1066eb"))))
+    OSGIActivatorUtil__s_registerAsService_3__hOOS__xBundleContext_InputAutomationServiceFactory_String(jm_getBundleContext_0(this_v), InputAutomationServiceFactory__s_getInstance_0(), jm_getName_0(jr_classLiteral(jr_lit("jls_9c1e1a6562b80b7c"))))
     return 0
     0
 InputAutomationBundleActivator__m_useServices_0 = (this_v) ->
     jm_process_0(InputAutomationRobotServiceConsumer__new_1(jm_getBundleContext_0(this_v)))
-    if (jexc != 0) then return 0
     jm_process_0(InputAutomationModuleServiceConsumer__new_1(jm_getBundleContext_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-InputAutomationBundleActivator__m_stop_1__pO = (this_v, p_context) ->
+InputAutomationBundleActivator__m_stop_1__pO__xBundleContext = (this_v, p_context) ->
     l_context = p_context
-    jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationBundleActivator_String(InputAutomationBundleActivator__uget_logUtil(this_v), jgetf_START(InputAutomationBundleActivator__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")))
     if ((if (InputAutomationJFrame__s_getInstance_0() != 0) then 1 else 0) != 0)
         InputAutomationJFrame__s_destroy_0()
-        if (jexc != 0) then return 0
     else
-        jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil(this_v), jr_str(jr_lit("jls_73b85e73de91fba5")), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_InputAutomationBundleActivator_String(InputAutomationBundleActivator__uget_logUtil(this_v), jr_str(jr_lit("jls_73b85e73de91fba5")), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

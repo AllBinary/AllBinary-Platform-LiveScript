@@ -27,10 +27,15 @@ Unit2DecalGameResources__sset_instance = (v) ->
     return v
     0
 Unit2DecalGameResources__clinit = ->
+    if (Unit2DecalGameResources__sinit == 2) then return jr_clinitErroneous(jcid_Unit2DecalGameResources)
     if (Unit2DecalGameResources__sinit != 0) then return 0
     Unit2DecalGameResources__sinit := 1
-    BasicGameResources__clinit()
-    Unit2DecalGameResources__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        BasicGameResources__clinit()
+        Unit2DecalGameResources__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        Unit2DecalGameResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Unit2DecalGameResources__initFields = (this_v) ->
@@ -38,15 +43,12 @@ Unit2DecalGameResources__initFields = (this_v) ->
     0
 Unit2DecalGameResources__s_getInstance_0 = ->
     Unit2DecalGameResources__clinit()
-    if ((if (Unit2DecalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        Unit2DecalGameResources__sset_instance(Unit2DecalGameResources__new_0())
-        if (jexc != 0) then return 0
+    if ((if (Unit2DecalGameResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then Unit2DecalGameResources__sset_instance(Unit2DecalGameResources__new_0())
     return Unit2DecalGameResources__sget_instance()
     return 0
     0
 Unit2DecalGameResources__init_0 = (this_v) ->
     BasicGameResources__init_0(this_v)
-    if (jexc != 0) then return 0
     Unit2DecalGameResources__initFields(this_v)
     l_ROOT = jr_str(jr_lit("jls_646c0bb0651da4e0"))
     l_SMALL = jr_str(jr_lit("jls_6797191c24ff7e0f"))
@@ -55,27 +57,24 @@ Unit2DecalGameResources__init_0 = (this_v) ->
     l_SIZE_FIVE = l_SMALL
     l_SIZE_SIX = l_SMALL
     l_SIZE = jr_arrayOfL([l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX])
-    BasicGameResources__m_init_2__hSA(this_v, l_ROOT, l_SIZE)
-    if (jexc != 0) then return 0
+    BasicGameResources__m_init_2__hSA__xString_StringA(this_v, l_ROOT, l_SIZE)
     return 0
     0
 Unit2DecalGameResources__new_0 = ->
     Unit2DecalGameResources__clinit()
     this_v = jnew(jcid_Unit2DecalGameResources, jsize_Unit2DecalGameResources)
     Unit2DecalGameResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Unit2DecalGameResources__m_append_2__pSS = (this_v, p_ROOT, p_sizeString) ->
     l_ROOT = p_ROOT
     l_sizeString = p_sizeString
     BasicGameResources__m_append_2__hSS(this_v, l_ROOT, l_sizeString)
-    if (jexc != 0) then return 0
     return 0
     0
 Unit2DecalGameResources__m_getString_0 = (this_v) ->
     if (AndroidUtil__s_isAndroid_0() != 0)
-        return jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()))
+        return jm_getStringForFeature_1__hO__xGraphicsFeature(GameGraphicsResourceUtil__s_getInstance_0(), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()))
     else
         return BasicGameResources__m_getString_0(this_v)
     return 0

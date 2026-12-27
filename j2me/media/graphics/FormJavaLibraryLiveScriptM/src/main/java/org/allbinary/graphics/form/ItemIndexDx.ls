@@ -27,10 +27,15 @@ ItemIndexDx__sset_instance = (v) ->
     return v
     0
 ItemIndexDx__clinit = ->
+    if (ItemIndexDx__sinit == 2) then return jr_clinitErroneous(jcid_ItemIndexDx)
     if (ItemIndexDx__sinit != 0) then return 0
     ItemIndexDx__sinit := 1
-    Object__clinit()
-    ItemIndexDx__sv_instance := ItemIndexDx__new_0()
+    try
+        Object__clinit()
+        ItemIndexDx__sv_instance := ItemIndexDx__new_0()
+    catch jx_clinit
+        ItemIndexDx__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemIndexDx__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ItemIndexDx__initFields = (this_v) ->
     0
 ItemIndexDx__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ItemIndexDx__initFields(this_v)
     0
 ItemIndexDx__new_0 = ->
     ItemIndexDx__clinit()
     this_v = jnew(jcid_ItemIndexDx, jsize_ItemIndexDx)
     ItemIndexDx__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ItemIndexDx__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ItemIndexDx__s_getInstance_0 = ->
     return ItemIndexDx__sget_instance()
     return 0
     0
-ItemIndexDx__m_getDx_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx

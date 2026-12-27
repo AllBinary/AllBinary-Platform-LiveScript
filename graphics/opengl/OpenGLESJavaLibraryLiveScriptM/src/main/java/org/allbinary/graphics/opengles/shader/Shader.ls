@@ -18,30 +18,30 @@
 # jfield Shader shaderName shaderStringList shaderAsString shaderHandle
 Shader__sinit = 0
 Shader__clinit = ->
+    if (Shader__sinit == 2) then return jr_clinitErroneous(jcid_Shader)
     if (Shader__sinit != 0) then return 0
     Shader__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Shader__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Shader__initFields = (this_v) ->
     Shader__uset_shaderName(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     Shader__uset_shaderStringList(this_v, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     Shader__uset_shaderAsString(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 Shader__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Shader__initFields(this_v)
     0
 Shader__new_0 = ->
     Shader__clinit()
     this_v = jnew(jcid_Shader, jsize_Shader)
     Shader__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -27,10 +27,15 @@ TransformInfoHttpStoreFactory__sset_instance = (v) ->
     return v
     0
 TransformInfoHttpStoreFactory__clinit = ->
+    if (TransformInfoHttpStoreFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpStoreFactory)
     if (TransformInfoHttpStoreFactory__sinit != 0) then return 0
     TransformInfoHttpStoreFactory__sinit := 1
-    Object__clinit()
-    TransformInfoHttpStoreFactory__sv_instance := TransformInfoHttpStoreFactory__new_0()
+    try
+        Object__clinit()
+        TransformInfoHttpStoreFactory__sv_instance := TransformInfoHttpStoreFactory__new_0()
+    catch jx_clinit
+        TransformInfoHttpStoreFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoHttpStoreFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TransformInfoHttpStoreFactory__s_getInstance_0 = ->
     0
 TransformInfoHttpStoreFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoHttpStoreFactory__initFields(this_v)
     return 0
     0
@@ -51,10 +55,9 @@ TransformInfoHttpStoreFactory__new_0 = ->
     TransformInfoHttpStoreFactory__clinit()
     this_v = jnew(jcid_TransformInfoHttpStoreFactory, jsize_TransformInfoHttpStoreFactory)
     TransformInfoHttpStoreFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = (this_v, p_databaseHashMap, p_propertiesHashMap, p_pageContext) ->
+TransformInfoHttpStoreFactory__m_getInstance_3__pOOO__xHashMap_HashMap_PageContext = (this_v, p_databaseHashMap, p_propertiesHashMap, p_pageContext) ->
     l_databaseHashMap = p_databaseHashMap
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext

@@ -27,10 +27,15 @@ LogFormatUtil__sset_instance = (v) ->
     return v
     0
 LogFormatUtil__clinit = ->
+    if (LogFormatUtil__sinit == 2) then return jr_clinitErroneous(jcid_LogFormatUtil)
     if (LogFormatUtil__sinit != 0) then return 0
     LogFormatUtil__sinit := 1
-    Object__clinit()
-    LogFormatUtil__sv_instance := LogFormatUtil__new_0()
+    try
+        Object__clinit()
+        LogFormatUtil__sv_instance := LogFormatUtil__new_0()
+    catch jx_clinit
+        LogFormatUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFormatUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ LogFormatUtil__s_getInstance_0 = ->
     0
 LogFormatUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogFormatUtil__initFields(this_v)
     return 0
     0
@@ -51,16 +55,14 @@ LogFormatUtil__new_0 = ->
     LogFormatUtil__clinit()
     this_v = jnew(jcid_LogFormatUtil, jsize_LogFormatUtil)
     LogFormatUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogFormatUtil__m_get_4__pSSSO = (this_v, p_className, p_functionName, p_specialMessage, p_exception) ->
+LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = (this_v, p_className, p_functionName, p_specialMessage, p_exception) ->
     l_className = p_className
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogFormatUtil__m_getS_3__pSSS = (this_v, p_className, p_functionName, p_specialMessage) ->
@@ -68,13 +70,11 @@ LogFormatUtil__m_getS_3__pSSS = (this_v, p_className, p_functionName, p_specialM
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-LogFormatUtil__m_getO_1__pO = (this_v, p_exception) ->
+LogFormatUtil__m_getO_1__pO__xAny = (this_v, p_exception) ->
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

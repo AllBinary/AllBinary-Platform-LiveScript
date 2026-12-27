@@ -27,10 +27,15 @@ RTSLayer2LogHelper__sset_instance = (v) ->
     return v
     0
 RTSLayer2LogHelper__clinit = ->
+    if (RTSLayer2LogHelper__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayer2LogHelper)
     if (RTSLayer2LogHelper__sinit != 0) then return 0
     RTSLayer2LogHelper__sinit := 1
-    Object__clinit()
-    RTSLayer2LogHelper__sv_instance := RTSLayer2LogHelper__new_0()
+    try
+        Object__clinit()
+        RTSLayer2LogHelper__sv_instance := RTSLayer2LogHelper__new_0()
+    catch jx_clinit
+        RTSLayer2LogHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSLayer2LogHelper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ RTSLayer2LogHelper__initFields = (this_v) ->
     0
 RTSLayer2LogHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RTSLayer2LogHelper__initFields(this_v)
     0
 RTSLayer2LogHelper__new_0 = ->
     RTSLayer2LogHelper__clinit()
     this_v = jnew(jcid_RTSLayer2LogHelper, jsize_RTSLayer2LogHelper)
     RTSLayer2LogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RTSLayer2LogHelper__s_getInstance_0 = ->
@@ -53,38 +56,38 @@ RTSLayer2LogHelper__s_getInstance_0 = ->
     return RTSLayer2LogHelper__sget_instance()
     return 0
     0
-RTSLayer2LogHelper__m_steeringUp_1__pO = (this_v, p_pathFindingLayerInterface) ->
+RTSLayer2LogHelper__m_steeringUp_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     return 0
     0
-RTSLayer2LogHelper__m_steeringFireOrStop_1__pO = (this_v, p_pathFindingLayerInterface) ->
+RTSLayer2LogHelper__m_steeringFireOrStop_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     return 0
     0
-RTSLayer2LogHelper__m_buildingAbove_1__pO = (this_v, p_pathFindingLayerInterface) ->
+RTSLayer2LogHelper__m_buildingAbove_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     return 0
     0
-RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI = (this_v, p_pathFindingLayerInterface, p_angle) ->
-    l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    l_angle = p_angle
-    return 0
-    0
-RTSLayer2LogHelper__m_buildingChaseRight_2__pOI = (this_v, p_pathFindingLayerInterface, p_angle) ->
+RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI__xPathFindingLayerInterface_int = (this_v, p_pathFindingLayerInterface, p_angle) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
     return 0
     0
-RTSLayer2LogHelper__m_buildingDown_1__pO = (this_v, p_pathFindingLayerInterface) ->
-    l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    return 0
-    0
-RTSLayer2LogHelper__m_buildingChaseDown_2__pOI = (this_v, p_pathFindingLayerInterface, p_angle) ->
+RTSLayer2LogHelper__m_buildingChaseRight_2__pOI__xPathFindingLayerInterface_int = (this_v, p_pathFindingLayerInterface, p_angle) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
     return 0
     0
-RTSLayer2LogHelper__m_buildingChaseUp_2__pOI = (this_v, p_pathFindingLayerInterface, p_angle) ->
+RTSLayer2LogHelper__m_buildingDown_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
+    l_pathFindingLayerInterface = p_pathFindingLayerInterface
+    return 0
+    0
+RTSLayer2LogHelper__m_buildingChaseDown_2__pOI__xPathFindingLayerInterface_int = (this_v, p_pathFindingLayerInterface, p_angle) ->
+    l_pathFindingLayerInterface = p_pathFindingLayerInterface
+    l_angle = p_angle
+    return 0
+    0
+RTSLayer2LogHelper__m_buildingChaseUp_2__pOI__xPathFindingLayerInterface_int = (this_v, p_pathFindingLayerInterface, p_angle) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
     return 0

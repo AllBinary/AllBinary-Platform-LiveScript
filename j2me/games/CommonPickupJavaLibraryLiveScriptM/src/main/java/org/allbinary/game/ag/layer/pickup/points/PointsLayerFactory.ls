@@ -18,9 +18,14 @@
 # jfield PointsLayerFactory points
 PointsLayerFactory__sinit = 0
 PointsLayerFactory__clinit = ->
+    if (PointsLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_PointsLayerFactory)
     if (PointsLayerFactory__sinit != 0) then return 0
     PointsLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PointsLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PointsLayerFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PointsLayerFactory__initFields = (this_v) ->
 PointsLayerFactory__init_1 = (this_v, p_points) ->
     l_points = p_points
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PointsLayerFactory__initFields(this_v)
     PointsLayerFactory__uset_points(this_v, l_points)
     return 0
@@ -38,7 +42,6 @@ PointsLayerFactory__new_1 = (p_points) ->
     PointsLayerFactory__clinit()
     this_v = jnew(jcid_PointsLayerFactory, jsize_PointsLayerFactory)
     PointsLayerFactory__init_1(this_v, p_points)
-    if (jexc != 0) then return 0
     return this_v
     0
 PointsLayerFactory__m_getInstance_0 = (this_v) ->

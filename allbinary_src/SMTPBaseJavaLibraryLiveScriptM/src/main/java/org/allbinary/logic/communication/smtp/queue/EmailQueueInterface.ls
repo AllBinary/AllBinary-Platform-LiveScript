@@ -19,8 +19,14 @@
 # jabstract EmailQueueInterface remove_0
 EmailQueueInterface__sinit = 0
 EmailQueueInterface__clinit = ->
+    if (EmailQueueInterface__sinit == 2) then return jr_clinitErroneous(jcid_EmailQueueInterface)
     if (EmailQueueInterface__sinit != 0) then return 0
     EmailQueueInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        EmailQueueInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

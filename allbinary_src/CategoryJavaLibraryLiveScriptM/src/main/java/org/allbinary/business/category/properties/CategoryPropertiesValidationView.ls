@@ -18,20 +18,23 @@
 # jfield CategoryPropertiesValidationView logUtil
 CategoryPropertiesValidationView__sinit = 0
 CategoryPropertiesValidationView__clinit = ->
+    if (CategoryPropertiesValidationView__sinit == 2) then return jr_clinitErroneous(jcid_CategoryPropertiesValidationView)
     if (CategoryPropertiesValidationView__sinit != 0) then return 0
     CategoryPropertiesValidationView__sinit := 1
-    CategoryPropertiesView__clinit()
+    try
+        CategoryPropertiesView__clinit()
+    catch jx_clinit
+        CategoryPropertiesValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryPropertiesValidationView__initFields = (this_v) ->
     CategoryPropertiesValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryPropertiesValidationView__init_1 = (this_v, p_categoryPropertiesInterface) ->
     l_categoryPropertiesInterface = p_categoryPropertiesInterface
     CategoryPropertiesView__init_1(this_v, l_categoryPropertiesInterface)
-    if (jexc != 0) then return 0
     CategoryPropertiesValidationView__initFields(this_v)
     return 0
     0
@@ -39,7 +42,6 @@ CategoryPropertiesValidationView__new_1 = (p_categoryPropertiesInterface) ->
     CategoryPropertiesValidationView__clinit()
     this_v = jnew(jcid_CategoryPropertiesValidationView, jsize_CategoryPropertiesValidationView)
     CategoryPropertiesValidationView__init_1(this_v, p_categoryPropertiesInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryPropertiesValidationView__m_isValid_0 = (this_v) ->
@@ -47,28 +49,27 @@ CategoryPropertiesValidationView__m_isValid_0 = (this_v) ->
     return 0
     0
 CategoryPropertiesValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(this_v)))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(CategoryPropertiesValidationView__uget_categoryPropertiesInterface(this_v)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N70214
+        jr_caught(jx_N70214)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CategoryPropertiesValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_199b05cf1afe0de7")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CategoryPropertiesValidationView_String_Exception(CategoryPropertiesValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_199b05cf1afe0de7")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_363af1e4d7468715"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CategoryPropertiesValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-CategoryPropertiesValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+CategoryPropertiesValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

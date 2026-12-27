@@ -18,41 +18,41 @@
 # jfield MotionRectangles name rectangleVector imageComparisonResult MAX_PIXEL_DISTANCE_THRESHOLD
 MotionRectangles__sinit = 0
 MotionRectangles__clinit = ->
+    if (MotionRectangles__sinit == 2) then return jr_clinitErroneous(jcid_MotionRectangles)
     if (MotionRectangles__sinit != 0) then return 0
     MotionRectangles__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionRectangles__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRectangles__initFields = (this_v) ->
     MotionRectangles__uset_MAX_PIXEL_DISTANCE_THRESHOLD(this_v, 2)
-    if (jexc != 0) then return 0
     return 0
     0
 MotionRectangles__init_2 = (this_v, p_name, p_imageComparisonResult) ->
     l_name = p_name
     l_imageComparisonResult = p_imageComparisonResult
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionRectangles__initFields(this_v)
     MotionRectangles__uset_name(this_v, l_name)
-    jm_setImageComparisonResult_1__hO(this_v, l_imageComparisonResult)
-    if (jexc != 0) then return 0
-    jm_setVector_1__hO(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
+    jm_setImageComparisonResult_1__hO__xImageComparisonResult(this_v, l_imageComparisonResult)
+    jm_setVector_1__hO__xBasicArrayListD(this_v, BasicArrayListD__new_0())
     return 0
     0
 MotionRectangles__new_2 = (p_name, p_imageComparisonResult) ->
     MotionRectangles__clinit()
     this_v = jnew(jcid_MotionRectangles, jsize_MotionRectangles)
     MotionRectangles__init_2(this_v, p_name, p_imageComparisonResult)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRectangles__m_getVector_0 = (this_v) ->
     return MotionRectangles__uget_rectangleVector(this_v)
     return 0
     0
-MotionRectangles__m_setVector_1__pO = (this_v, p_rectangleVector) ->
+MotionRectangles__m_setVector_1__pO__xBasicArrayList = (this_v, p_rectangleVector) ->
     l_rectangleVector = p_rectangleVector
     MotionRectangles__uset_rectangleVector(this_v, l_rectangleVector)
     return 0
@@ -65,7 +65,7 @@ MotionRectangles__m_getImageComparisonResult_0 = (this_v) ->
     return MotionRectangles__uget_imageComparisonResult(this_v)
     return 0
     0
-MotionRectangles__m_setImageComparisonResult_1__pO = (this_v, p_imageComparisonResult) ->
+MotionRectangles__m_setImageComparisonResult_1__pO__xImageComparisonResult = (this_v, p_imageComparisonResult) ->
     l_imageComparisonResult = p_imageComparisonResult
     MotionRectangles__uset_imageComparisonResult(this_v, l_imageComparisonResult)
     return 0

@@ -28,19 +28,21 @@ AdvertisementAreaData__sset_instance = (v) ->
     return v
     0
 AdvertisementAreaData__clinit = ->
+    if (AdvertisementAreaData__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementAreaData)
     if (AdvertisementAreaData__sinit != 0) then return 0
     AdvertisementAreaData__sinit := 1
-    Object__clinit()
-    AdvertisementAreaData__sv_instance := AdvertisementAreaData__new_0()
+    try
+        Object__clinit()
+        AdvertisementAreaData__sv_instance := AdvertisementAreaData__new_0()
+    catch jx_clinit
+        AdvertisementAreaData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementAreaData__initFields = (this_v) ->
     AdvertisementAreaData__uset_NAME(this_v, jr_str(jr_lit("jls_31ae0872a9c6e065")))
-    if (jexc != 0) then return 0
     AdvertisementAreaData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_79ea893a7e3a693d")))
-    if (jexc != 0) then return 0
     AdvertisementAreaData__uset_CONSTRAINTS(this_v, jr_str(jr_lit("jls_5ec1299f3af14078")))
-    if (jexc != 0) then return 0
     return 0
     0
 AdvertisementAreaData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ AdvertisementAreaData__s_getInstance_0 = ->
     0
 AdvertisementAreaData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementAreaData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ AdvertisementAreaData__new_0 = ->
     AdvertisementAreaData__clinit()
     this_v = jnew(jcid_AdvertisementAreaData, jsize_AdvertisementAreaData)
     AdvertisementAreaData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

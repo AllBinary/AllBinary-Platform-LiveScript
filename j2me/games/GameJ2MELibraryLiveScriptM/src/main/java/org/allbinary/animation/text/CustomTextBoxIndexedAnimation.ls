@@ -18,24 +18,25 @@
 # jfield CustomTextBoxIndexedAnimation customTextBox lastText hasChanged textChangeListener
 CustomTextBoxIndexedAnimation__sinit = 0
 CustomTextBoxIndexedAnimation__clinit = ->
+    if (CustomTextBoxIndexedAnimation__sinit == 2) then return jr_clinitErroneous(jcid_CustomTextBoxIndexedAnimation)
     if (CustomTextBoxIndexedAnimation__sinit != 0) then return 0
     CustomTextBoxIndexedAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        CustomTextBoxIndexedAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomTextBoxIndexedAnimation__initFields = (this_v) ->
     CustomTextBoxIndexedAnimation__uset_lastText(this_v, jgetf_INIT_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     CustomTextBoxIndexedAnimation__uset_hasChanged(this_v, 1)
-    if (jexc != 0) then return 0
     CustomTextBoxIndexedAnimation__uset_textChangeListener(this_v, TextChangeListener__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomTextBoxIndexedAnimation__init_1 = (this_v, p_customTextBox) ->
     l_customTextBox = p_customTextBox
     IndexedAnimation__init_1(this_v, AnimationBehavior__s_getInstance_0())
-    if (jexc != 0) then return 0
     CustomTextBoxIndexedAnimation__initFields(this_v)
     CustomTextBoxIndexedAnimation__uset_customTextBox(this_v, l_customTextBox)
     return 0
@@ -44,37 +45,30 @@ CustomTextBoxIndexedAnimation__new_1 = (p_customTextBox) ->
     CustomTextBoxIndexedAnimation__clinit()
     this_v = jnew(jcid_CustomTextBoxIndexedAnimation, jsize_CustomTextBoxIndexedAnimation)
     CustomTextBoxIndexedAnimation__init_1(this_v, p_customTextBox)
-    if (jexc != 0) then return 0
     return this_v
     0
-CustomTextBoxIndexedAnimation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+CustomTextBoxIndexedAnimation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
-    jm_setForegroundBasicColorP_1__hO(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)), l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setForegroundBasicColorP_1__hO__xBasicColor(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)), l_basicColor)
     return 0
     0
-CustomTextBoxIndexedAnimation__m_setBackgroundBasicColorP_1__pO = (this_v, p_basicColor) ->
+CustomTextBoxIndexedAnimation__m_setBackgroundBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
-    jm_setBackgroundBasicColorP_1__hO(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)), l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBackgroundBasicColorP_1__hO__xBasicColor(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)), l_basicColor)
     return 0
     0
-CustomTextBoxIndexedAnimation__m_setTextWithOnMeasure_2__pSO = (this_v, p_text, p_textChangeListener) ->
+CustomTextBoxIndexedAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener = (this_v, p_text, p_textChangeListener) ->
     l_text = p_text
     l_textChangeListener = p_textChangeListener
     jm_setText_1__hS(this_v, l_text)
-    if (jexc != 0) then return 0
     CustomTextBoxIndexedAnimation__uset_textChangeListener(this_v, l_textChangeListener)
     return 0
     0
-CustomTextBoxIndexedAnimation__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+CustomTextBoxIndexedAnimation__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     jm_onMeasure_0(CustomTextBoxIndexedAnimation__uget_textChangeListener(this_v))
-    if (jexc != 0) then return 0
     CustomTextBoxIndexedAnimation__uset_textChangeListener(this_v, TextChangeListener__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomTextBoxIndexedAnimation__m_setText_1__pS = (this_v, p_text) ->
@@ -83,7 +77,6 @@ CustomTextBoxIndexedAnimation__m_setText_1__pS = (this_v, p_text) ->
         CustomTextBoxIndexedAnimation__uset_hasChanged(this_v, 1)
         CustomTextBoxIndexedAnimation__uset_lastText(this_v, l_text)
         jm_setString_1__hS(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)), l_text)
-        if (jexc != 0) then return 0
     return 0
     0
 CustomTextBoxIndexedAnimation__m_getText_0 = (this_v) ->
@@ -95,22 +88,20 @@ CustomTextBoxIndexedAnimation__m_onEventRaw_3__pIIZ = (this_v, p_keyCode, p_devi
     l_deviceId = p_deviceId
     l_repeated = p_repeated
     jm_onEventRaw_3__hIIZ(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v), l_keyCode, l_deviceId, l_repeated)
-    if (jexc != 0) then return 0
     return 0
     0
 CustomTextBoxIndexedAnimation__m_getFontHeight_0 = (this_v) ->
     return jm_getFontHeight_0(jm_getTextFieldItem_0(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v)))
     return 0
     0
-CustomTextBoxIndexedAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+CustomTextBoxIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_paintXY_3__hOII(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v), l_graphics, l_x, l_y)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(CustomTextBoxIndexedAnimation__uget_customTextBox(this_v), l_graphics, l_x, l_y)
     return 0
     0
-CustomTextBoxIndexedAnimation__m_paintThreedXYZ_4__pOIII = (this_v, p_graphics, p_x, p_y, p_z) ->
+CustomTextBoxIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_x, p_y, p_z) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

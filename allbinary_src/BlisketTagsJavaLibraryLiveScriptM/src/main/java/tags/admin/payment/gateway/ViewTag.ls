@@ -17,9 +17,14 @@
 # jclass ViewTag extends StoreValidationTransformTag
 ViewTag__sinit = 0
 ViewTag__clinit = ->
+    if (ViewTag__sinit == 2) then return jr_clinitErroneous(jcid_ViewTag)
     if (ViewTag__sinit != 0) then return 0
     ViewTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        ViewTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewTag__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ViewTag__initFields = (this_v) ->
     0
 ViewTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     ViewTag__initFields(this_v)
     return 0
     0
@@ -35,31 +39,28 @@ ViewTag__new_0 = ->
     ViewTag__clinit()
     this_v = jnew(jcid_ViewTag, jsize_ViewTag)
     ViewTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ViewTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_025bdfa9bf315734")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_efdc8c452ce62eb2")))
-                if (jexc != 0) then break
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_025bdfa9bf315734")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_efdc8c452ce62eb2")))
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N67382
+        jr_caught(jx_N67382)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(ViewTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(ViewTag__uget_pageContext(this_v), l_e)
         return ViewTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

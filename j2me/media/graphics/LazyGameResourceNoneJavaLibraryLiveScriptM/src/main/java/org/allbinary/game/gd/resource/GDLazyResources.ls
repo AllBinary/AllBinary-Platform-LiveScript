@@ -28,31 +28,31 @@ GDLazyResources__sset_instance = (v) ->
     return v
     0
 GDLazyResources__clinit = ->
+    if (GDLazyResources__sinit == 2) then return jr_clinitErroneous(jcid_GDLazyResources)
     if (GDLazyResources__sinit != 0) then return 0
     GDLazyResources__sinit := 1
-    Object__clinit()
-    GDLazyResources__sv_instance := GDLazyResources__new_0()
+    try
+        Object__clinit()
+        GDLazyResources__sv_instance := GDLazyResources__new_0()
+    catch jx_clinit
+        GDLazyResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GDLazyResources__initFields = (this_v) ->
     GDLazyResources__uset_imageResourceWidthArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     GDLazyResources__uset_imageResourceHeightArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     GDLazyResources__uset_requiredResourcesBeforeLoadingArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 GDLazyResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GDLazyResources__initFields(this_v)
     0
 GDLazyResources__new_0 = ->
     GDLazyResources__clinit()
     this_v = jnew(jcid_GDLazyResources, jsize_GDLazyResources)
     GDLazyResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GDLazyResources__s_getInstance_0 = ->

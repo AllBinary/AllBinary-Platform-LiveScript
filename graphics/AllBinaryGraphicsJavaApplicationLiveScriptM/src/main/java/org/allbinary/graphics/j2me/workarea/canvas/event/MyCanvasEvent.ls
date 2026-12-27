@@ -17,9 +17,14 @@
 # jclass MyCanvasEvent extends EventObject
 MyCanvasEvent__sinit = 0
 MyCanvasEvent__clinit = ->
+    if (MyCanvasEvent__sinit == 2) then return jr_clinitErroneous(jcid_MyCanvasEvent)
     if (MyCanvasEvent__sinit != 0) then return 0
     MyCanvasEvent__sinit := 1
-    EventObject__clinit()
+    try
+        EventObject__clinit()
+    catch jx_clinit
+        MyCanvasEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyCanvasEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ MyCanvasEvent__initFields = (this_v) ->
 MyCanvasEvent__init_1 = (this_v, p_source) ->
     l_source = p_source
     EventObject__init_1(this_v, l_source)
-    if (jexc != 0) then return 0
     MyCanvasEvent__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ MyCanvasEvent__new_1 = (p_source) ->
     MyCanvasEvent__clinit()
     this_v = jnew(jcid_MyCanvasEvent, jsize_MyCanvasEvent)
     MyCanvasEvent__init_1(this_v, p_source)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyCanvasEvent__m_getSource_0 = (this_v) ->
@@ -49,19 +52,16 @@ MyCanvasEvent__m_toString_0 = (this_v) ->
     0
 MyCanvasEvent__m_getCommand_0 = (this_v) ->
     l_myEventSource = jm_getSource_0(this_v)
-    if (jexc != 0) then return 0
     return jm_getCommand_0(l_myEventSource)
     return 0
     0
 MyCanvasEvent__m_getTreeNode_0 = (this_v) ->
     l_myEventSource = jm_getSource_0(this_v)
-    if (jexc != 0) then return 0
     return jm_getTreeNode_0(l_myEventSource)
     return 0
     0
 MyCanvasEvent__m_getAngle_0 = (this_v) ->
     l_myEventSource = jm_getSource_0(this_v)
-    if (jexc != 0) then return 0
     return jm_getAngle_0(l_myEventSource)
     return 0
     0

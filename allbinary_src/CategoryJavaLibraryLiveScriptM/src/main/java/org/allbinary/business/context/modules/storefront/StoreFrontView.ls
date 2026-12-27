@@ -18,26 +18,27 @@
 # jfield StoreFrontView logUtil storeFrontInterface
 StoreFrontView__sinit = 0
 StoreFrontView__clinit = ->
+    if (StoreFrontView__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontView)
     if (StoreFrontView__sinit != 0) then return 0
     StoreFrontView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StoreFrontView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontView__initFields = (this_v) ->
     StoreFrontView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontView__init_1 = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontView__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(StoreFrontView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_26efc3d56eb202cd")), jm_getName_0(l_storeFrontInterface)), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_StoreFrontView_String(StoreFrontView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_26efc3d56eb202cd")), jm_getName_0(l_storeFrontInterface)), this_v, jgetf_GET_INSTANCE(l_commonStrings))
     StoreFrontView__uset_storeFrontInterface(this_v, l_storeFrontInterface)
     return 0
     0
@@ -45,27 +46,18 @@ StoreFrontView__new_1 = (p_storeFrontInterface) ->
     StoreFrontView__clinit()
     this_v = jnew(jcid_StoreFrontView, jsize_StoreFrontView)
     StoreFrontView__init_1(this_v, p_storeFrontInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreFrontView__m_toXmlNode_1__pO = (this_v, p_document) ->
+StoreFrontView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_hashMap = jm_toHashMap_0(StoreFrontView__uget_storeFrontInterface(this_v))
-    if (jexc != 0) then return 0
     l_storeFrontData = StoreFrontData__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOMEHOSTNAME(l_storeFrontData), jm_getCurrentHomeHostName_0(StoreFrontView__uget_storeFrontInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOMEHOSTNAMEPATH(l_storeFrontData), jm_getCurrentHomeHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOSTNAME(l_storeFrontData), jm_getCurrentHostName_0(StoreFrontView__uget_storeFrontInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_CURRENTHOSTNAMEPATH(l_storeFrontData), jm_getCurrentHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, BasketData__sget_NAME(), jm_getBasketName_0(StoreFrontView__uget_storeFrontInterface(this_v)))
-    if (jexc != 0) then return 0
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(l_storeFrontData), l_hashMap)
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(l_storeFrontData), l_hashMap)
     return l_node
     return 0
     0

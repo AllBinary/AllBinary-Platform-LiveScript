@@ -27,10 +27,15 @@ AnalogInputBuilder__sset_instance = (v) ->
     return v
     0
 AnalogInputBuilder__clinit = ->
+    if (AnalogInputBuilder__sinit == 2) then return jr_clinitErroneous(jcid_AnalogInputBuilder)
     if (AnalogInputBuilder__sinit != 0) then return 0
     AnalogInputBuilder__sinit := 1
-    Object__clinit()
-    AnalogInputBuilder__sv_instance := AnalogInputBuilder__new_0()
+    try
+        Object__clinit()
+        AnalogInputBuilder__sv_instance := AnalogInputBuilder__new_0()
+    catch jx_clinit
+        AnalogInputBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogInputBuilder__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AnalogInputBuilder__initFields = (this_v) ->
     0
 AnalogInputBuilder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnalogInputBuilder__initFields(this_v)
     0
 AnalogInputBuilder__new_0 = ->
     AnalogInputBuilder__clinit()
     this_v = jnew(jcid_AnalogInputBuilder, jsize_AnalogInputBuilder)
     AnalogInputBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnalogInputBuilder__s_getInstance_0 = ->
@@ -53,38 +56,26 @@ AnalogInputBuilder__s_getInstance_0 = ->
     return AnalogInputBuilder__sget_instance()
     return 0
     0
-AnalogInputBuilder__m_disable_2__pAO = (this_v, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) ->
+AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = (this_v, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) ->
     l_inputProcessorArray = p_inputProcessorArray
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     jr_aset(l_inputProcessorArray, Canvas__sget_UP(), SpecialUpGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_DOWN(), SpecialDownGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_RIGHT(), SpecialRightGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_LEFT(), SpecialLeftGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM0(), Special1GameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM5(), Special3GameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     return 0
     0
-AnalogInputBuilder__m_enable_2__pAO = (this_v, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) ->
+AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = (this_v, p_inputProcessorArray, p_collidableDestroyableDamageableLayer) ->
     l_inputProcessorArray = p_inputProcessorArray
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     jr_aset(l_inputProcessorArray, Canvas__sget_UP(), SpecialAnalogUpGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_DOWN(), SpecialAnalogDownGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_RIGHT(), SpecialAnalogRightGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_LEFT(), SpecialAnalogLeftGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM0(), SpecialAnalogLeftTriggerGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     jr_aset(l_inputProcessorArray, Canvas__sget_KEY_NUM5(), SpecialAnalogRightTriggerGameInputProcessor__new_1(l_collidableDestroyableDamageableLayer))
-    if (jexc != 0) then return 0
     return 0
     0
 

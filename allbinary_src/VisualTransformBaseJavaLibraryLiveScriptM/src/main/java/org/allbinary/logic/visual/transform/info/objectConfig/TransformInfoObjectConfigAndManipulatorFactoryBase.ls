@@ -18,49 +18,48 @@
 # jfield TransformInfoObjectConfigAndManipulatorFactoryBase commonStrings
 TransformInfoObjectConfigAndManipulatorFactoryBase__sinit = 0
 TransformInfoObjectConfigAndManipulatorFactoryBase__clinit = ->
+    if (TransformInfoObjectConfigAndManipulatorFactoryBase__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigAndManipulatorFactoryBase)
     if (TransformInfoObjectConfigAndManipulatorFactoryBase__sinit != 0) then return 0
     TransformInfoObjectConfigAndManipulatorFactoryBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoObjectConfigAndManipulatorFactoryBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoObjectConfigAndManipulatorFactoryBase__initFields = (this_v) ->
     TransformInfoObjectConfigAndManipulatorFactoryBase__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoObjectConfigAndManipulatorFactoryBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TransformInfoObjectConfigAndManipulatorFactoryBase__initFields(this_v)
     0
 TransformInfoObjectConfigAndManipulatorFactoryBase__new_0 = ->
     TransformInfoObjectConfigAndManipulatorFactoryBase__clinit()
     this_v = jnew(jcid_TransformInfoObjectConfigAndManipulatorFactoryBase, jsize_TransformInfoObjectConfigAndManipulatorFactoryBase)
     TransformInfoObjectConfigAndManipulatorFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_transformInfoInterface, p_objectConfigFileAbPath) ->
+TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = (this_v, p_abeClientInformation, p_transformInfoInterface, p_objectConfigFileAbPath) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_objectConfigFileAbPath = p_objectConfigFileAbPath
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = (this_v, p_abeClientInformation, p_transformInfoInterface) ->
+TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = (this_v, p_abeClientInformation, p_transformInfoInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
+TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

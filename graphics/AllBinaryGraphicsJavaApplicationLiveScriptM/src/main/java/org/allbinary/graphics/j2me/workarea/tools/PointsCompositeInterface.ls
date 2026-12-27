@@ -18,8 +18,14 @@
 # jabstract PointsCompositeInterface getPointsInterface_0
 PointsCompositeInterface__sinit = 0
 PointsCompositeInterface__clinit = ->
+    if (PointsCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_PointsCompositeInterface)
     if (PointsCompositeInterface__sinit != 0) then return 0
     PointsCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PointsCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

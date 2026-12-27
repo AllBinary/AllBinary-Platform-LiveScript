@@ -18,9 +18,14 @@
 # jfield HorizontalItemIndexDx scrollCurrentSelectionForm
 HorizontalItemIndexDx__sinit = 0
 HorizontalItemIndexDx__clinit = ->
+    if (HorizontalItemIndexDx__sinit == 2) then return jr_clinitErroneous(jcid_HorizontalItemIndexDx)
     if (HorizontalItemIndexDx__sinit != 0) then return 0
     HorizontalItemIndexDx__sinit := 1
-    ItemIndexDx__clinit()
+    try
+        ItemIndexDx__clinit()
+    catch jx_clinit
+        HorizontalItemIndexDx__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HorizontalItemIndexDx__initFields = (this_v) ->
@@ -29,7 +34,6 @@ HorizontalItemIndexDx__initFields = (this_v) ->
 HorizontalItemIndexDx__init_1 = (this_v, p_scrollCurrentSelectionForm) ->
     l_scrollCurrentSelectionForm = p_scrollCurrentSelectionForm
     ItemIndexDx__init_0(this_v)
-    if (jexc != 0) then return 0
     HorizontalItemIndexDx__initFields(this_v)
     HorizontalItemIndexDx__uset_scrollCurrentSelectionForm(this_v, l_scrollCurrentSelectionForm)
     return 0
@@ -38,15 +42,14 @@ HorizontalItemIndexDx__new_1 = (p_scrollCurrentSelectionForm) ->
     HorizontalItemIndexDx__clinit()
     this_v = jnew(jcid_HorizontalItemIndexDx, jsize_HorizontalItemIndexDx)
     HorizontalItemIndexDx__init_1(this_v, p_scrollCurrentSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-HorizontalItemIndexDx__m_getDx_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+HorizontalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_getXHorizontalForm_4__hIOII(HorizontalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
+    return jm_getXHorizontalForm_4__hIOII__xint_ABCustomItem_int_int(HorizontalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
     return 0
     0
 

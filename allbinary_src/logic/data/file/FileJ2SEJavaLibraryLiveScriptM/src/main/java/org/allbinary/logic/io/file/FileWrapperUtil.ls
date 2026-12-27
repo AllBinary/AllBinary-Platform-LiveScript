@@ -17,9 +17,14 @@
 # jclass FileWrapperUtil extends Object
 FileWrapperUtil__sinit = 0
 FileWrapperUtil__clinit = ->
+    if (FileWrapperUtil__sinit == 2) then return jr_clinitErroneous(jcid_FileWrapperUtil)
     if (FileWrapperUtil__sinit != 0) then return 0
     FileWrapperUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FileWrapperUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileWrapperUtil__initFields = (this_v) ->
@@ -27,55 +32,54 @@ FileWrapperUtil__initFields = (this_v) ->
     0
 FileWrapperUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FileWrapperUtil__initFields(this_v)
     0
 FileWrapperUtil__new_0 = ->
     FileWrapperUtil__clinit()
     this_v = jnew(jcid_FileWrapperUtil, jsize_FileWrapperUtil)
     FileWrapperUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileWrapperUtil__s_wrapFiles_1__pA = (p_files) ->
     FileWrapperUtil__clinit()
     l_files = p_files
-    loop
-        l_abFileArray = jr_newArray(jr_alen(l_files))
-        if (jexc != 0) then break
-        l_index = ji((jr_alen(l_files) - 1))
-        jfirst_N67319 = 1
+    try
         loop
-            if (!(jfirst_N67319 != 0)) then l_index = ji((l_index - 1))
-            jfirst_N67319 = 0
-            if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
-            jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_abFileArray
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_abFileArray = jr_newArray(jr_alen(l_files))
+            l_index = ji((jr_alen(l_files) - 1))
+            jfirst_N67319 = 1
+            loop
+                if (!(jfirst_N67319 != 0)) then l_index = ji((l_index - 1))
+                jfirst_N67319 = 0
+                if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
+                jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)))
+            return l_abFileArray
+            break
+    catch jx_N67237
+        jr_caught(jx_N67237)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putSE_4__hSSSU(jr_str(jr_lit("jls_c2347ff44b71d25b")), jr_str(jr_lit("jls_3d34117a60fad45c")), jr_str(jr_lit("jls_411b19000369f497")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putSE_4__hSSSO__xString_String_String_Exception(jr_str(jr_lit("jls_c2347ff44b71d25b")), jr_str(jr_lit("jls_3d34117a60fad45c")), jr_str(jr_lit("jls_411b19000369f497")), l_e)
         return jr_newArray(0)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileWrapperUtil__s_wrapFile_1__pO = (p_file) ->
     FileWrapperUtil__clinit()
     l_file = p_file
-    loop
-        return AbFile__new_1(l_file)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return AbFile__new_1(l_file)
+            break
+    catch jx_N67670
+        jr_caught(jx_N67670)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putSE_4__hSSSU(jr_str(jr_lit("jls_c5557e0e9ca2a75a")), jr_str(jr_lit("jls_3d34117a60fad45c")), jr_str(jr_lit("jls_c4cac1a7fb5a91fe")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putSE_4__hSSSO__xString_String_String_Exception(jr_str(jr_lit("jls_c5557e0e9ca2a75a")), jr_str(jr_lit("jls_3d34117a60fad45c")), jr_str(jr_lit("jls_c4cac1a7fb5a91fe")), l_e)
         return AbFile__sget_NULL_FILE()
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

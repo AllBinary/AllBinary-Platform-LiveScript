@@ -27,10 +27,15 @@ GameInputMotionInfoAPI5__sset_instance = (v) ->
     return v
     0
 GameInputMotionInfoAPI5__clinit = ->
+    if (GameInputMotionInfoAPI5__sinit == 2) then return jr_clinitErroneous(jcid_GameInputMotionInfoAPI5)
     if (GameInputMotionInfoAPI5__sinit != 0) then return 0
     GameInputMotionInfoAPI5__sinit := 1
-    GameInputMotionInfo__clinit()
-    GameInputMotionInfoAPI5__sv_instance := GameInputMotionInfoAPI5__new_0()
+    try
+        GameInputMotionInfo__clinit()
+        GameInputMotionInfoAPI5__sv_instance := GameInputMotionInfoAPI5__new_0()
+    catch jx_clinit
+        GameInputMotionInfoAPI5__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputMotionInfoAPI5__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GameInputMotionInfoAPI5__s_getInstance_0 = ->
     0
 GameInputMotionInfoAPI5__init_0 = (this_v) ->
     GameInputMotionInfo__init_2(this_v, Integer__sget_MAX_VALUE(), 10)
-    if (jexc != 0) then return 0
     GameInputMotionInfoAPI5__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ GameInputMotionInfoAPI5__new_0 = ->
     GameInputMotionInfoAPI5__clinit()
     this_v = jnew(jcid_GameInputMotionInfoAPI5, jsize_GameInputMotionInfoAPI5)
     GameInputMotionInfoAPI5__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -17,9 +17,14 @@
 # jclass StoreThemeCategoryPathView extends CategoryView implements DomNodeInterface
 StoreThemeCategoryPathView__sinit = 0
 StoreThemeCategoryPathView__clinit = ->
+    if (StoreThemeCategoryPathView__sinit == 2) then return jr_clinitErroneous(jcid_StoreThemeCategoryPathView)
     if (StoreThemeCategoryPathView__sinit != 0) then return 0
     StoreThemeCategoryPathView__sinit := 1
-    CategoryView__clinit()
+    try
+        CategoryView__clinit()
+    catch jx_clinit
+        StoreThemeCategoryPathView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreThemeCategoryPathView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ StoreThemeCategoryPathView__initFields = (this_v) ->
 StoreThemeCategoryPathView__init_1 = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     CategoryView__init_1(this_v, l_categoryInterface)
-    if (jexc != 0) then return 0
     StoreThemeCategoryPathView__initFields(this_v)
     return 0
     0
@@ -36,31 +40,23 @@ StoreThemeCategoryPathView__new_1 = (p_categoryInterface) ->
     StoreThemeCategoryPathView__clinit()
     this_v = jnew(jcid_StoreThemeCategoryPathView, jsize_StoreThemeCategoryPathView)
     StoreThemeCategoryPathView__init_1(this_v, p_categoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreThemeCategoryPathView__m_toXmlNode_1__pO = (this_v, p_document) ->
+StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = CategoryView__m_toXmlNode_1__hO(this_v, l_document)
-    if (jexc != 0) then return 0
+    l_node = CategoryView__m_toXmlNode_1__hO__xDocument(this_v, l_document)
     l_storeThemeCategoryInterface = jm_getCategoryInterface_0(this_v)
-    if (jexc != 0) then return 0
     l_themeArray = jm_toArray_0(jm_getThemes_0(l_storeThemeCategoryInterface))
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_themeArray)
     l_i = 0
-    jfirst_N68781 = 1
+    jfirst_N69909 = 1
     loop
-        if (!(jfirst_N68781 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N68781 = 0
+        if (!(jfirst_N69909 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N69909 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_themeValidation = jr_aget(l_themeArray, l_i)
-        if (jexc != 0) then break
         l_domNodeInterface = ThemePropertiesView__new_1(l_themeValidation)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_domNodeInterface, l_document))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_domNodeInterface, l_document))
     return l_node
     return 0
     0

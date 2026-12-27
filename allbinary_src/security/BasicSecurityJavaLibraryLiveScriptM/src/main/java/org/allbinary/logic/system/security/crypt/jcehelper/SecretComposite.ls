@@ -18,14 +18,18 @@
 # jfield SecretComposite byteUtil cipher secretKey key
 SecretComposite__sinit = 0
 SecretComposite__clinit = ->
+    if (SecretComposite__sinit == 2) then return jr_clinitErroneous(jcid_SecretComposite)
     if (SecretComposite__sinit != 0) then return 0
     SecretComposite__sinit := 1
-    BaseSecretComposite__clinit()
+    try
+        BaseSecretComposite__clinit()
+    catch jx_clinit
+        SecretComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SecretComposite__initFields = (this_v) ->
     SecretComposite__uset_byteUtil(this_v, ByteUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SecretComposite__init_3 = (this_v, p_secretKey, p_cipher, p_key) ->
@@ -33,7 +37,6 @@ SecretComposite__init_3 = (this_v, p_secretKey, p_cipher, p_key) ->
     l_cipher = p_cipher
     l_key = p_key
     BaseSecretComposite__init_0(this_v)
-    if (jexc != 0) then return 0
     SecretComposite__initFields(this_v)
     SecretComposite__uset_secretKey(this_v, l_secretKey)
     SecretComposite__uset_cipher(this_v, l_cipher)
@@ -44,26 +47,22 @@ SecretComposite__new_3 = (p_secretKey, p_cipher, p_key) ->
     SecretComposite__clinit()
     this_v = jnew(jcid_SecretComposite, jsize_SecretComposite)
     SecretComposite__init_3(this_v, p_secretKey, p_cipher, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
-SecretComposite__m_encrypt_1__pA = (this_v, p_array) ->
+SecretComposite__m_encrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
-    l_array = jm_mutilate_1__hA(this_v, l_array)
-    if (jexc != 0) then return 0
+    l_array = jm_mutilate_1__hA__xbyteA(this_v, l_array)
     jm_init_2__hUO(SecretComposite__uget_cipher(this_v), Cipher__sget_ENCRYPT_MODE(), SecretComposite__uget_secretKey(this_v))
-    if (jexc != 0) then return 0
-    return jm_doFinal_1__hA(SecretComposite__uget_cipher(this_v), l_array)
+    return jm_doFinal_1__hA__xbyteA(SecretComposite__uget_cipher(this_v), l_array)
     return 0
     0
-SecretComposite__m_decrypt_1__pA = (this_v, p_array) ->
+SecretComposite__m_decrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     jm_init_2__hUO(SecretComposite__uget_cipher(this_v), Cipher__sget_DECRYPT_MODE(), SecretComposite__uget_secretKey(this_v))
-    if (jexc != 0) then return 0
-    return jm_mutilate_1__hU(this_v, jm_doFinal_1__hA(SecretComposite__uget_cipher(this_v), l_array))
+    return jm_mutilate_1__hU(this_v, jm_doFinal_1__hA__xbyteA(SecretComposite__uget_cipher(this_v), l_array))
     return 0
     0
-SecretComposite__m_mutilate_1__pA = (this_v, p_array) ->
+SecretComposite__m_mutilate_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     l_index = 0
     jfirst_N66844 = 1
@@ -72,11 +71,7 @@ SecretComposite__m_mutilate_1__pA = (this_v, p_array) ->
         jfirst_N66844 = 0
         if (!((if (l_index < jr_alen(SecretComposite__uget_key(this_v))) then 1 else 0) != 0)) then break
         l_value = jr_aget(SecretComposite__uget_key(this_v), l_index)
-        if (jexc != 0) then break
-        if ((if (((if (l_value < 8) then 1 else 0) != 0) && ((if (l_value > 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            l_array = jm_xorByte_2__hAI(SecretComposite__uget_byteUtil(this_v), l_array, l_value)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (((if (l_value < 8) then 1 else 0) != 0) && ((if (l_value > 0) then 1 else 0) != 0)) then 1 else 0) != 0) then l_array = jm_xorByte_2__hAI__xbyteA_int(SecretComposite__uget_byteUtil(this_v), l_array, l_value)
     return l_array
     return 0
     0

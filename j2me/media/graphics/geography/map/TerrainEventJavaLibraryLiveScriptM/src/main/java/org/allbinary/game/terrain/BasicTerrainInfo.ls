@@ -28,10 +28,15 @@ BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO = (v) ->
     return v
     0
 BasicTerrainInfo__clinit = ->
+    if (BasicTerrainInfo__sinit == 2) then return jr_clinitErroneous(jcid_BasicTerrainInfo)
     if (BasicTerrainInfo__sinit != 0) then return 0
     BasicTerrainInfo__sinit := 1
-    Object__clinit()
-    BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO := BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0()))
+    try
+        Object__clinit()
+        BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO := BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0()))
+    catch jx_clinit
+        BasicTerrainInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTerrainInfo__initFields = (this_v) ->
@@ -40,7 +45,6 @@ BasicTerrainInfo__initFields = (this_v) ->
 BasicTerrainInfo__init_1 = (this_v, p_angle) ->
     l_angle = p_angle
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicTerrainInfo__initFields(this_v)
     BasicTerrainInfo__uset_angle(this_v, l_angle)
     return 0
@@ -49,14 +53,13 @@ BasicTerrainInfo__new_1 = (p_angle) ->
     BasicTerrainInfo__clinit()
     this_v = jnew(jcid_BasicTerrainInfo, jsize_BasicTerrainInfo)
     BasicTerrainInfo__init_1(this_v, p_angle)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTerrainInfo__m_getAngle_0 = (this_v) ->
     return BasicTerrainInfo__uget_angle(this_v)
     return 0
     0
-BasicTerrainInfo__m_setAngle_1__pO = (this_v, p_angle) ->
+BasicTerrainInfo__m_setAngle_1__pO__xAngle = (this_v, p_angle) ->
     l_angle = p_angle
     BasicTerrainInfo__uset_angle(this_v, l_angle)
     return 0

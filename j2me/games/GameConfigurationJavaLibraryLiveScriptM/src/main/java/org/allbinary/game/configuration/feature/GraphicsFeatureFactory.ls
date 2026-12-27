@@ -28,31 +28,27 @@ GraphicsFeatureFactory__sset_instance = (v) ->
     return v
     0
 GraphicsFeatureFactory__clinit = ->
+    if (GraphicsFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_GraphicsFeatureFactory)
     if (GraphicsFeatureFactory__sinit != 0) then return 0
     GraphicsFeatureFactory__sinit := 1
-    Object__clinit()
-    GraphicsFeatureFactory__sv_instance := GraphicsFeatureFactory__new_0()
+    try
+        Object__clinit()
+        GraphicsFeatureFactory__sv_instance := GraphicsFeatureFactory__new_0()
+    catch jx_clinit
+        GraphicsFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GraphicsFeatureFactory__initFields = (this_v) ->
     GraphicsFeatureFactory__uset_NONE(this_v, GraphicsFeature__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_TRANSPARENT_IMAGE_CREATION(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_cb194f1e13f367ae"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_IMAGE_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_cf6d19cfe47817b6"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_IMAGE_ROTATION_ON_THE_FLY(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_74ec430750b1888e"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_IMAGE_TO_ARRAY_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_39c54161aac62875"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_SPRITE_QUARTER_ROTATION_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_46cfc167cf679334"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_SPRITE_FULL_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_ddc1ea6200d91587"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_VECTOR_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_3927e719689d30a5"))))
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__uset_VECTOR_TO_IMAGE_GRAPHICS(this_v, GraphicsFeature__new_1(jr_str(jr_lit("jls_289ae41cea11fd7d"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GraphicsFeatureFactory__s_getInstance_0 = ->
@@ -62,7 +58,6 @@ GraphicsFeatureFactory__s_getInstance_0 = ->
     0
 GraphicsFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GraphicsFeatureFactory__initFields(this_v)
     return 0
     0
@@ -70,7 +65,6 @@ GraphicsFeatureFactory__new_0 = ->
     GraphicsFeatureFactory__clinit()
     this_v = jnew(jcid_GraphicsFeatureFactory, jsize_GraphicsFeatureFactory)
     GraphicsFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

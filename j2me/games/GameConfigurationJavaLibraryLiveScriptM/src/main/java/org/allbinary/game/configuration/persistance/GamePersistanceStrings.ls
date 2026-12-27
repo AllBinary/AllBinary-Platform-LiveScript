@@ -28,33 +28,32 @@ GamePersistanceStrings__sset_instance = (v) ->
     return v
     0
 GamePersistanceStrings__clinit = ->
+    if (GamePersistanceStrings__sinit == 2) then return jr_clinitErroneous(jcid_GamePersistanceStrings)
     if (GamePersistanceStrings__sinit != 0) then return 0
     GamePersistanceStrings__sinit := 1
-    Object__clinit()
-    GamePersistanceStrings__sv_instance := GamePersistanceStrings__new_0()
+    try
+        Object__clinit()
+        GamePersistanceStrings__sv_instance := GamePersistanceStrings__new_0()
+    catch jx_clinit
+        GamePersistanceStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GamePersistanceStrings__initFields = (this_v) ->
     GamePersistanceStrings__uset_SAVED_GAME_RECORD_ID(this_v, jr_str(jr_lit("jls_8ee4012bd8ab6b9b")))
-    if (jexc != 0) then return 0
     GamePersistanceStrings__uset_SAVED_GAME_CONFIGURATION_RECORD_ID(this_v, jr_str(jr_lit("jls_84870859b7c0e89b")))
-    if (jexc != 0) then return 0
     GamePersistanceStrings__uset_DEFAULT_INPUT_MAPPING_RECORD_ID(this_v, jr_str(jr_lit("jls_c602b96dd8237d8c")))
-    if (jexc != 0) then return 0
     GamePersistanceStrings__uset_SAVED_INPUT_CONFIGURATION_RECORD_ID(this_v, jr_str(jr_lit("jls_33d99ca70dbd095b")))
-    if (jexc != 0) then return 0
     return 0
     0
 GamePersistanceStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GamePersistanceStrings__initFields(this_v)
     0
 GamePersistanceStrings__new_0 = ->
     GamePersistanceStrings__clinit()
     this_v = jnew(jcid_GamePersistanceStrings, jsize_GamePersistanceStrings)
     GamePersistanceStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GamePersistanceStrings__s_getInstance_0 = ->

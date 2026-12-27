@@ -18,8 +18,14 @@
 # jabstract ArtificialIntelligenceInterfaceFactoryInterface getInstance_3
 ArtificialIntelligenceInterfaceFactoryInterface__sinit = 0
 ArtificialIntelligenceInterfaceFactoryInterface__clinit = ->
+    if (ArtificialIntelligenceInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligenceInterfaceFactoryInterface)
     if (ArtificialIntelligenceInterfaceFactoryInterface__sinit != 0) then return 0
     ArtificialIntelligenceInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ArtificialIntelligenceInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

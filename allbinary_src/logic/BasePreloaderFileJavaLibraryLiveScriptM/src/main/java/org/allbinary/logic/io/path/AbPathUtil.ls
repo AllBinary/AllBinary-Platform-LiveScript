@@ -28,27 +28,29 @@ AbPathUtil__sset_instance = (v) ->
     return v
     0
 AbPathUtil__clinit = ->
+    if (AbPathUtil__sinit == 2) then return jr_clinitErroneous(jcid_AbPathUtil)
     if (AbPathUtil__sinit != 0) then return 0
     AbPathUtil__sinit := 1
-    Object__clinit()
-    AbPathUtil__sv_instance := AbPathUtil__new_0()
+    try
+        Object__clinit()
+        AbPathUtil__sv_instance := AbPathUtil__new_0()
+    catch jx_clinit
+        AbPathUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbPathUtil__initFields = (this_v) ->
     AbPathUtil__uset_NO_ABPATH(this_v, AbPath__s_createAbPath_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbPathUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AbPathUtil__initFields(this_v)
     0
 AbPathUtil__new_0 = ->
     AbPathUtil__clinit()
     this_v = jnew(jcid_AbPathUtil, jsize_AbPathUtil)
     AbPathUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbPathUtil__s_getInstance_0 = ->

@@ -28,34 +28,35 @@ LogConfigType__sset_availableLogConfigTypes = (v) ->
     return v
     0
 LogConfigType__clinit = ->
+    if (LogConfigType__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigType)
     if (LogConfigType__sinit != 0) then return 0
     LogConfigType__sinit := 1
-    Object__clinit()
-    LogConfigType__sv_availableLogConfigTypes := BasicArrayListD__new_0()
+    try
+        Object__clinit()
+        LogConfigType__sv_availableLogConfigTypes := BasicArrayListD__new_0()
+    catch jx_clinit
+        LogConfigType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigType__initFields = (this_v) ->
     LogConfigType__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigType__init_2 = (this_v, p_name, p_description) ->
     l_name = p_name
     l_description = p_description
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigType__initFields(this_v)
     LogConfigType__uset_name(this_v, l_name)
     LogConfigType__uset_description(this_v, l_description)
-    jm_add_1__hO(LogConfigType__sget_availableLogConfigTypes(), this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xLogConfigType(LogConfigType__sget_availableLogConfigTypes(), this_v)
     return 0
     0
 LogConfigType__new_2 = (p_name, p_description) ->
     LogConfigType__clinit()
     this_v = jnew(jcid_LogConfigType, jsize_LogConfigType)
     LogConfigType__init_2(this_v, p_name, p_description)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfigType__m_getName_0 = (this_v) ->

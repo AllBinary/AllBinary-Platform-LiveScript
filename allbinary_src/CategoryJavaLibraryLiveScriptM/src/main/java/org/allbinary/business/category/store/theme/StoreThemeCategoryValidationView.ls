@@ -17,9 +17,14 @@
 # jclass StoreThemeCategoryValidationView extends StoreThemeCategoryView implements ValidationInterface
 StoreThemeCategoryValidationView__sinit = 0
 StoreThemeCategoryValidationView__clinit = ->
+    if (StoreThemeCategoryValidationView__sinit == 2) then return jr_clinitErroneous(jcid_StoreThemeCategoryValidationView)
     if (StoreThemeCategoryValidationView__sinit != 0) then return 0
     StoreThemeCategoryValidationView__sinit := 1
-    StoreThemeCategoryView__clinit()
+    try
+        StoreThemeCategoryView__clinit()
+    catch jx_clinit
+        StoreThemeCategoryValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreThemeCategoryValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ StoreThemeCategoryValidationView__initFields = (this_v) ->
 StoreThemeCategoryValidationView__init_1 = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     StoreThemeCategoryView__init_1(this_v, l_categoryInterface)
-    if (jexc != 0) then return 0
     StoreThemeCategoryValidationView__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ StoreThemeCategoryValidationView__new_1 = (p_categoryInterface) ->
     StoreThemeCategoryValidationView__clinit()
     this_v = jnew(jcid_StoreThemeCategoryValidationView, jsize_StoreThemeCategoryValidationView)
     StoreThemeCategoryValidationView__init_1(this_v, p_categoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreThemeCategoryValidationView__m_isValid_0 = (this_v) ->
@@ -47,7 +50,7 @@ StoreThemeCategoryValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

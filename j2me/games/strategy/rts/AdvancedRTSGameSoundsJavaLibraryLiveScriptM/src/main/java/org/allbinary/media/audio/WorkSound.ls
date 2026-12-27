@@ -26,10 +26,15 @@ WorkSound__sset_soundInterface = (v) ->
     return v
     0
 WorkSound__clinit = ->
+    if (WorkSound__sinit == 2) then return jr_clinitErroneous(jcid_WorkSound)
     if (WorkSound__sinit != 0) then return 0
     WorkSound__sinit := 1
-    CompositeSound__clinit()
-    WorkSound__sv_soundInterface := WorkSound__new_0()
+    try
+        CompositeSound__clinit()
+        WorkSound__sv_soundInterface := WorkSound__new_0()
+    catch jx_clinit
+        WorkSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkSound__initFields = (this_v) ->
@@ -37,7 +42,6 @@ WorkSound__initFields = (this_v) ->
     0
 WorkSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_3e52fa24ea98d2c4")))
-    if (jexc != 0) then return 0
     WorkSound__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ WorkSound__new_0 = ->
     WorkSound__clinit()
     this_v = jnew(jcid_WorkSound, jsize_WorkSound)
     WorkSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WorkSound__s_getInstance_0 = ->

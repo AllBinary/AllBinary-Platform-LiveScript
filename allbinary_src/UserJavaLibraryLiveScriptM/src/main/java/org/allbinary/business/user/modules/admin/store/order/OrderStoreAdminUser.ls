@@ -17,9 +17,14 @@
 # jclass OrderStoreAdminUser extends User
 OrderStoreAdminUser__sinit = 0
 OrderStoreAdminUser__clinit = ->
+    if (OrderStoreAdminUser__sinit == 2) then return jr_clinitErroneous(jcid_OrderStoreAdminUser)
     if (OrderStoreAdminUser__sinit != 0) then return 0
     OrderStoreAdminUser__sinit := 1
-    User__clinit()
+    try
+        User__clinit()
+    catch jx_clinit
+        OrderStoreAdminUser__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderStoreAdminUser__initFields = (this_v) ->
@@ -27,7 +32,6 @@ OrderStoreAdminUser__initFields = (this_v) ->
     0
 OrderStoreAdminUser__init_0 = (this_v) ->
     User__init_0(this_v)
-    if (jexc != 0) then return 0
     OrderStoreAdminUser__initFields(this_v)
     return 0
     0
@@ -35,13 +39,11 @@ OrderStoreAdminUser__new_0 = ->
     OrderStoreAdminUser__clinit()
     this_v = jnew(jcid_OrderStoreAdminUser, jsize_OrderStoreAdminUser)
     OrderStoreAdminUser__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OrderStoreAdminUser__init_1 = (this_v, p_userHashMap) ->
     l_userHashMap = p_userHashMap
     User__init_1(this_v, l_userHashMap)
-    if (jexc != 0) then return 0
     OrderStoreAdminUser__initFields(this_v)
     return 0
     0
@@ -49,21 +51,17 @@ OrderStoreAdminUser__new_1 = (p_userHashMap) ->
     OrderStoreAdminUser__clinit()
     this_v = jnew(jcid_OrderStoreAdminUser, jsize_OrderStoreAdminUser)
     OrderStoreAdminUser__init_1(this_v, p_userHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
-OrderStoreAdminUser__m_validateSession_1__pO = (this_v, p_weblisketSession) ->
+OrderStoreAdminUser__m_validateSession_1__pO__xWeblisketSessionInterface = (this_v, p_weblisketSession) ->
     l_weblisketSession = p_weblisketSession
-    User__m_validateSession_1__hO(this_v, l_weblisketSession)
-    if (jexc != 0) then return 0
-    jm_updateSession_1__hO(this_v, l_weblisketSession)
-    if (jexc != 0) then return 0
+    User__m_validateSession_1__hO__xWeblisketSessionInterface(this_v, l_weblisketSession)
+    jm_updateSession_1__hO__xWeblisketSessionInterface(this_v, l_weblisketSession)
     return 0
     0
-OrderStoreAdminUser__m_updateSession_1__pO = (this_v, p_weblisketSession) ->
+OrderStoreAdminUser__m_updateSession_1__pO__xWeblisketSessionInterface = (this_v, p_weblisketSession) ->
     l_weblisketSession = p_weblisketSession
-    jm_setStoreName_1__hU(l_weblisketSession, jm_getPermissions_0(this_v))
-    if (jexc != 0) then return 0
+    jm_setStoreName_1__hS(l_weblisketSession, jm_getPermissions_0(this_v))
     return 0
     0
 

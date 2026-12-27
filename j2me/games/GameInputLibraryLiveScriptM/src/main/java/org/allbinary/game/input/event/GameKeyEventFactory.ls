@@ -28,36 +28,33 @@ GameKeyEventFactory__sset_instance = (v) ->
     return v
     0
 GameKeyEventFactory__clinit = ->
+    if (GameKeyEventFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyEventFactory)
     if (GameKeyEventFactory__sinit != 0) then return 0
     GameKeyEventFactory__sinit := 1
-    Object__clinit()
-    GameKeyEventFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameKeyEventFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameKeyEventFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyEventFactory__initFields = (this_v) ->
     GameKeyEventFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameKeyEventFactory__uset_TOUCH_BUTTON_SOURCE_ID(this_v, 2)
-    if (jexc != 0) then return 0
     GameKeyEventFactory__uset_MOTION_GESTURE_SOURCE_ID(this_v, 3)
-    if (jexc != 0) then return 0
     GameKeyEventFactory__uset_MAX_SOURCES(this_v, 4)
-    if (jexc != 0) then return 0
     GameKeyEventFactory__uset_ARRAY(this_v, jr_newArray2(GameKeyEventFactory__uget_MAX_SOURCES(this_v), jgetf_MAX(InputFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 GameKeyEventFactory__s_getInstance_0 = ->
     GameKeyEventFactory__clinit()
-    if ((if (GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameKeyEventFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0())
     return GameKeyEventFactory__sget_instance()
     return 0
     0
 GameKeyEventFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameKeyEventFactory__initFields(this_v)
     return 0
     0
@@ -65,14 +62,11 @@ GameKeyEventFactory__new_0 = ->
     GameKeyEventFactory__clinit()
     this_v = jnew(jcid_GameKeyEventFactory, jsize_GameKeyEventFactory)
     GameKeyEventFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameKeyEventFactory__m_init_0 = (this_v) ->
     l_nullUtil = NullUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_size = jgetf_MAX(InputFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_index = GameKeyEventFactory__uget_MAX_SOURCES(this_v)
     jfirst_N68434 = 1
     loop
@@ -83,25 +77,20 @@ GameKeyEventFactory__m_init_0 = (this_v) ->
         loop
             jfirst_N68442 = 0
             if (!((if ((l_index2 = ji(l_index2 - 1)) >= 0) then 1 else 0) != 0)) then break
-            jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY(this_v), l_index), l_index2, GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY(this_v), l_index), l_index2, GameKeyEvent__s_createEvent_3__hOII__xAny_int_int(jgetf_NULL_OBJECT(l_nullUtil), l_index, l_index2))
     return 0
     0
-GameKeyEventFactory__m_getInstanceForKey_2__pOI = (this_v, p_anyType, p_key) ->
+GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int = (this_v, p_anyType, p_key) ->
     l_anyType = p_anyType
     l_key = p_key
     l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this_v), jm_getSourceId_0(l_anyType)), l_key)
-    if (jexc != 0) then return 0
     return l_gameKeyEvent
     return 0
     0
-GameKeyEventFactory__m_getInstanceForInput_2__pOO = (this_v, p_anyType, p_input) ->
+GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input = (this_v, p_anyType, p_input) ->
     l_anyType = p_anyType
     l_input = p_input
     l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY(this_v), jm_getSourceId_0(l_anyType)), jm_getId_0(l_input))
-    if (jexc != 0) then return 0
     return l_gameKeyEvent
     return 0
     0

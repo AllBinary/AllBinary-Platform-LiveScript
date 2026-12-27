@@ -18,22 +18,22 @@
 # jfield HitPointGameObject damaged closeDeath HP_LABEL IS_DAMAGED_LABEL IS_CLOSE_DEATH_LABEL
 HitPointGameObject__sinit = 0
 HitPointGameObject__clinit = ->
+    if (HitPointGameObject__sinit == 2) then return jr_clinitErroneous(jcid_HitPointGameObject)
     if (HitPointGameObject__sinit != 0) then return 0
     HitPointGameObject__sinit := 1
-    MeteredGameObject__clinit()
+    try
+        MeteredGameObject__clinit()
+    catch jx_clinit
+        HitPointGameObject__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HitPointGameObject__initFields = (this_v) ->
     HitPointGameObject__uset_damaged(this_v, 0)
-    if (jexc != 0) then return 0
     HitPointGameObject__uset_closeDeath(this_v, 0)
-    if (jexc != 0) then return 0
     HitPointGameObject__uset_HP_LABEL(this_v, jr_str(jr_lit("jls_addab3dd72bc4b0e")))
-    if (jexc != 0) then return 0
     HitPointGameObject__uset_IS_DAMAGED_LABEL(this_v, jr_str(jr_lit("jls_0e3abcc86e941f7c")))
-    if (jexc != 0) then return 0
     HitPointGameObject__uset_IS_CLOSE_DEATH_LABEL(this_v, jr_str(jr_lit("jls_a86b830010e0d898")))
-    if (jexc != 0) then return 0
     return 0
     0
 HitPointGameObject__init_4 = (this_v, p_bufferedImage, p_minX, p_maxX, p_y) ->
@@ -42,14 +42,11 @@ HitPointGameObject__init_4 = (this_v, p_bufferedImage, p_minX, p_maxX, p_y) ->
     l_maxX = p_maxX
     l_y = p_y
     MeteredGameObject__init_4(this_v, l_bufferedImage, l_minX, l_maxX, l_y)
-    if (jexc != 0) then return 0
     HitPointGameObject__initFields(this_v)
     if ((if (jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1)))) < 1.0) then 1 else 0) != 0)
         jm_setDamaged_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     else
         jm_setDamaged_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     if ((if (jm_doubleValue_0(jr_aget(jm_getRatios_0(this_v), ji((jr_alen(l_bufferedImage) - 1)))) > 0.25) then 1 else 0) != 0)
         HitPointGameObject__uset_closeDeath(this_v, 0)
     else
@@ -60,7 +57,6 @@ HitPointGameObject__new_4 = (p_bufferedImage, p_minX, p_maxX, p_y) ->
     HitPointGameObject__clinit()
     this_v = jnew(jcid_HitPointGameObject, jsize_HitPointGameObject)
     HitPointGameObject__init_4(this_v, p_bufferedImage, p_minX, p_maxX, p_y)
-    if (jexc != 0) then return 0
     return this_v
     0
 HitPointGameObject__m_isMoreThan_1__pD = (this_v, p_aFloat) ->
@@ -91,25 +87,15 @@ HitPointGameObject__m_setDamaged_1__pZ = (this_v, p_damaged) ->
     0
 HitPointGameObject__m_toString_0 = (this_v) ->
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_HP_LABEL(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, MeteredGameObject__m_toString_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_DAMAGED_LABEL(this_v))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isDamaged_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, HitPointGameObject__uget_IS_CLOSE_DEATH_LABEL(this_v))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isCloseDeath_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

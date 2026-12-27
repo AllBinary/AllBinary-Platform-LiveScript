@@ -28,65 +28,48 @@ MediaDataFactory__sset_instance = (v) ->
     return v
     0
 MediaDataFactory__clinit = ->
+    if (MediaDataFactory__sinit == 2) then return jr_clinitErroneous(jcid_MediaDataFactory)
     if (MediaDataFactory__sinit != 0) then return 0
     MediaDataFactory__sinit := 1
-    Object__clinit()
-    MediaDataFactory__sv_instance := MediaDataFactory__new_0()
+    try
+        Object__clinit()
+        MediaDataFactory__sv_instance := MediaDataFactory__new_0()
+    catch jx_clinit
+        MediaDataFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MediaDataFactory__initFields = (this_v) ->
     MediaDataFactory__uset_AVI(this_v, MediaData__new_1(jr_str(jr_lit("jls_23bcb17b0258a345"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_BMP(this_v, MediaData__new_1(jr_str(jr_lit("jls_0b5e59fe0ed9fc21"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_CEL(this_v, MediaData__new_1(jr_str(jr_lit("jls_7d1fe460c7e741ca"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_FITS(this_v, MediaData__new_1(jr_str(jr_lit("jls_e7e553452bdd4217"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_FLI(this_v, MediaData__new_1(jr_str(jr_lit("jls_d386d8293e5894be"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_GBR(this_v, MediaData__new_1(jr_str(jr_lit("jls_7c2509b65ae74f3c"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_GIF(this_v, MediaData__new_1(jr_str(jr_lit("jls_225fb585ffad4b3c"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_GIH(this_v, MediaData__new_1(jr_str(jr_lit("jls_a7efc7583f6fa941"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_JPG(this_v, MediaData__new_1(jr_str(jr_lit("jls_57da9b83d5fc90e4"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PIX(this_v, MediaData__new_1(jr_str(jr_lit("jls_2209afd0a99ca5f4"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PNG(this_v, MediaData__new_1(jr_str(jr_lit("jls_6f7f61f53a5a4673"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PNM(this_v, MediaData__new_1(jr_str(jr_lit("jls_03cd73e9af26f9b5"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PSD(this_v, MediaData__new_1(jr_str(jr_lit("jls_3760512d9d8df779"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PSP(this_v, MediaData__new_1(jr_str(jr_lit("jls_a7199eef1cc9fab4"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_PS(this_v, MediaData__new_1(jr_str(jr_lit("jls_c0d2fa75a2b28f87"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_SGI(this_v, MediaData__new_1(jr_str(jr_lit("jls_aeb999f6566644e1"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_SWF(this_v, MediaData__new_1(jr_str(jr_lit("jls_5fede7516416a700"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_TGA(this_v, MediaData__new_1(jr_str(jr_lit("jls_4d8d23ac067ab7c1"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_TIFF(this_v, MediaData__new_1(jr_str(jr_lit("jls_717fc59bd6499780"))))
-    if (jexc != 0) then return 0
     MediaDataFactory__uset_WMF(this_v, MediaData__new_1(jr_str(jr_lit("jls_dd372d8d8829edbc"))))
-    if (jexc != 0) then return 0
     return 0
     0
 MediaDataFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MediaDataFactory__initFields(this_v)
     0
 MediaDataFactory__new_0 = ->
     MediaDataFactory__clinit()
     this_v = jnew(jcid_MediaDataFactory, jsize_MediaDataFactory)
     MediaDataFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MediaDataFactory__s_getInstance_0 = ->

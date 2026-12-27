@@ -37,11 +37,16 @@ SpecialItemsRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 SpecialItemsRequestHelperFactory__clinit = ->
+    if (SpecialItemsRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_SpecialItemsRequestHelperFactory)
     if (SpecialItemsRequestHelperFactory__sinit != 0) then return 0
     SpecialItemsRequestHelperFactory__sinit := 1
-    Object__clinit()
-    SpecialItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_075bb0561dc58575"))
-    SpecialItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2624e5c7f4a8c73f"))
+    try
+        Object__clinit()
+        SpecialItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_075bb0561dc58575"))
+        SpecialItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2624e5c7f4a8c73f"))
+    catch jx_clinit
+        SpecialItemsRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialItemsRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ SpecialItemsRequestHelperFactory__initFields = (this_v) ->
     0
 SpecialItemsRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SpecialItemsRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ SpecialItemsRequestHelperFactory__new_0 = ->
     SpecialItemsRequestHelperFactory__clinit()
     this_v = jnew(jcid_SpecialItemsRequestHelperFactory, jsize_SpecialItemsRequestHelperFactory)
     SpecialItemsRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialItemsRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+SpecialItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(SpecialItemsRequestHelperFactory__uget_FACTORYNAME(this_v), SpecialItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(SpecialItemsRequestHelperFactory__uget_FACTORYNAME(this_v), SpecialItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

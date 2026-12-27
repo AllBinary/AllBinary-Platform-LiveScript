@@ -17,9 +17,14 @@
 # jclass ClientInformationFactory extends Object
 ClientInformationFactory__sinit = 0
 ClientInformationFactory__clinit = ->
+    if (ClientInformationFactory__sinit == 2) then return jr_clinitErroneous(jcid_ClientInformationFactory)
     if (ClientInformationFactory__sinit != 0) then return 0
     ClientInformationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ClientInformationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ClientInformationFactory__initFields = (this_v) ->
@@ -27,25 +32,19 @@ ClientInformationFactory__initFields = (this_v) ->
     0
 ClientInformationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ClientInformationFactory__initFields(this_v)
     0
 ClientInformationFactory__new_0 = ->
     ClientInformationFactory__clinit()
     this_v = jnew(jcid_ClientInformationFactory, jsize_ClientInformationFactory)
     ClientInformationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ClientInformationFactory__m_getInstance_0 = (this_v) ->
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(l_logUtil, jgetf_NOT_IMPLEMENTED(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ClientInformationFactory_String(l_logUtil, jgetf_NOT_IMPLEMENTED(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings))
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     return ClientInformation__new_4(jgetf_NULL_STRING(l_stringUtil), jgetf_NULL_STRING(l_stringUtil), jgetf_NULL_STRING(l_stringUtil), jgetf_NULL_STRING(l_stringUtil))
     return 0
     0

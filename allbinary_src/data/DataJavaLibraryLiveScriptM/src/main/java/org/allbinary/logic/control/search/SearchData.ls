@@ -247,32 +247,37 @@ SearchData__sset_MAKEPUBLIC = (v) ->
     return v
     0
 SearchData__clinit = ->
+    if (SearchData__sinit == 2) then return jr_clinitErroneous(jcid_SearchData)
     if (SearchData__sinit != 0) then return 0
     SearchData__sinit := 1
-    Object__clinit()
-    SearchData__sv_TOTAL_NUMBER_PAGES := jr_str(jr_lit("jls_8ad756b98c18fb3c"))
-    SearchData__sv_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE := jr_str(jr_lit("jls_c81395ae16aa1bbb"))
-    SearchData__sv_TOTAL_NUMBER_ITEMS := jr_str(jr_lit("jls_771328f994d914ea"))
-    SearchData__sv_DEFAULT_PAGE_LENGTH := 10
-    SearchData__sv_GENERATESTATICPAGES := jr_str(jr_lit("jls_9aef9aad674727e5"))
-    SearchData__sv_SEARCHBYSUMMARY := jr_str(jr_lit("jls_286aa969a522d3fd"))
-    SearchData__sv_SEARCHBYDESCRIPTION := jr_str(jr_lit("jls_15940a3c94008cd8"))
-    SearchData__sv_SEARCHBYCATEGORY := jr_str(jr_lit("jls_9d08a41ac5f218c8"))
-    SearchData__sv_SEARCHCATEGORIES := jr_str(jr_lit("jls_f59f987078c14d2e"))
-    SearchData__sv_FILENAME := jr_str(jr_lit("jls_9b9c6538f4df14c7"))
-    SearchData__sv_COLUMNNAME := jr_str(jr_lit("jls_a80fe8bb9d5d48de"))
-    SearchData__sv_COLUMNVALUE := jr_str(jr_lit("jls_c9e3d16db257bc17"))
-    SearchData__sv_PARAMS := jr_str(jr_lit("jls_beeea2133eb0b30d"))
-    SearchData__sv_LENGTH := jr_str(jr_lit("jls_407e6471c3b3d2c1"))
-    SearchData__sv_ORDER := jr_str(jr_lit("jls_b4d2af19a6a4d890"))
-    SearchData__sv_PAGE := jr_str(jr_lit("jls_e8431ece2ce21a09"))
-    SearchData__sv_FIELDS := jr_str(jr_lit("jls_269833bade13d005"))
-    SearchData__sv_FIELD := jr_str(jr_lit("jls_f3d9c34418784d69"))
-    SearchData__sv_SORTBY := jr_str(jr_lit("jls_22f3fbbe0d43040e"))
-    SearchData__sv_TYPE := jr_str(jr_lit("jls_b0cb0c5d3f3fce3c"))
-    SearchData__sv_PAGE_INFO := jr_str(jr_lit("jls_0a0ec4f3246a0f56"))
-    SearchData__sv_SEARCH := jr_str(jr_lit("jls_f2ca50c98471ebfb"))
-    SearchData__sv_MAKEPUBLIC := jr_str(jr_lit("jls_62de602bf6a77898"))
+    try
+        Object__clinit()
+        SearchData__sv_TOTAL_NUMBER_PAGES := jr_str(jr_lit("jls_8ad756b98c18fb3c"))
+        SearchData__sv_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE := jr_str(jr_lit("jls_c81395ae16aa1bbb"))
+        SearchData__sv_TOTAL_NUMBER_ITEMS := jr_str(jr_lit("jls_771328f994d914ea"))
+        SearchData__sv_DEFAULT_PAGE_LENGTH := 10
+        SearchData__sv_GENERATESTATICPAGES := jr_str(jr_lit("jls_9aef9aad674727e5"))
+        SearchData__sv_SEARCHBYSUMMARY := jr_str(jr_lit("jls_286aa969a522d3fd"))
+        SearchData__sv_SEARCHBYDESCRIPTION := jr_str(jr_lit("jls_15940a3c94008cd8"))
+        SearchData__sv_SEARCHBYCATEGORY := jr_str(jr_lit("jls_9d08a41ac5f218c8"))
+        SearchData__sv_SEARCHCATEGORIES := jr_str(jr_lit("jls_f59f987078c14d2e"))
+        SearchData__sv_FILENAME := jr_str(jr_lit("jls_9b9c6538f4df14c7"))
+        SearchData__sv_COLUMNNAME := jr_str(jr_lit("jls_a80fe8bb9d5d48de"))
+        SearchData__sv_COLUMNVALUE := jr_str(jr_lit("jls_c9e3d16db257bc17"))
+        SearchData__sv_PARAMS := jr_str(jr_lit("jls_beeea2133eb0b30d"))
+        SearchData__sv_LENGTH := jr_str(jr_lit("jls_407e6471c3b3d2c1"))
+        SearchData__sv_ORDER := jr_str(jr_lit("jls_b4d2af19a6a4d890"))
+        SearchData__sv_PAGE := jr_str(jr_lit("jls_e8431ece2ce21a09"))
+        SearchData__sv_FIELDS := jr_str(jr_lit("jls_269833bade13d005"))
+        SearchData__sv_FIELD := jr_str(jr_lit("jls_f3d9c34418784d69"))
+        SearchData__sv_SORTBY := jr_str(jr_lit("jls_22f3fbbe0d43040e"))
+        SearchData__sv_TYPE := jr_str(jr_lit("jls_b0cb0c5d3f3fce3c"))
+        SearchData__sv_PAGE_INFO := jr_str(jr_lit("jls_0a0ec4f3246a0f56"))
+        SearchData__sv_SEARCH := jr_str(jr_lit("jls_f2ca50c98471ebfb"))
+        SearchData__sv_MAKEPUBLIC := jr_str(jr_lit("jls_62de602bf6a77898"))
+    catch jx_clinit
+        SearchData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SearchData__initFields = (this_v) ->
@@ -280,7 +285,6 @@ SearchData__initFields = (this_v) ->
     0
 SearchData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SearchData__initFields(this_v)
     return 0
     0
@@ -288,7 +292,6 @@ SearchData__new_0 = ->
     SearchData__clinit()
     this_v = jnew(jcid_SearchData, jsize_SearchData)
     SearchData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

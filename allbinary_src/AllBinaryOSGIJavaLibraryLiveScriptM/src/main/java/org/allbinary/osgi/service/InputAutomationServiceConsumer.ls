@@ -18,18 +18,20 @@
 # jfield InputAutomationServiceConsumer logUtil commonStrings osgiServiceUtil registryName bundleContext osgiServiceVisitorInterface
 InputAutomationServiceConsumer__sinit = 0
 InputAutomationServiceConsumer__clinit = ->
+    if (InputAutomationServiceConsumer__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationServiceConsumer)
     if (InputAutomationServiceConsumer__sinit != 0) then return 0
     InputAutomationServiceConsumer__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationServiceConsumer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationServiceConsumer__initFields = (this_v) ->
     InputAutomationServiceConsumer__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationServiceConsumer__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationServiceConsumer__uset_osgiServiceUtil(this_v, OSGIServiceUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationServiceConsumer__init_3 = (this_v, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface) ->
@@ -37,32 +39,23 @@ InputAutomationServiceConsumer__init_3 = (this_v, p_registryName, p_bundleContex
     l_bundleContext = p_bundleContext
     l_osgiServiceVisitorInterface = p_osgiServiceVisitorInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationServiceConsumer__initFields(this_v)
     jm_setRegistryName_1__hS(this_v, l_registryName)
-    if (jexc != 0) then return 0
-    jm_setBundleContext_1__hO(this_v, l_bundleContext)
-    if (jexc != 0) then return 0
-    jm_setOsgiServiceVisitorInterface_1__hO(this_v, l_osgiServiceVisitorInterface)
-    if (jexc != 0) then return 0
+    jm_setBundleContext_1__hO__xBundleContext(this_v, l_bundleContext)
+    jm_setOsgiServiceVisitorInterface_1__hO__xOSGIServiceVisitorInterface(this_v, l_osgiServiceVisitorInterface)
     return 0
     0
 InputAutomationServiceConsumer__new_3 = (p_registryName, p_bundleContext, p_osgiServiceVisitorInterface) ->
     InputAutomationServiceConsumer__clinit()
     this_v = jnew(jcid_InputAutomationServiceConsumer, jsize_InputAutomationServiceConsumer)
     InputAutomationServiceConsumer__init_3(this_v, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationServiceConsumer__m_process_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationServiceConsumer__uget_logUtil(this_v), jgetf_START(InputAutomationServiceConsumer__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    l_vector = jm_getServicesObjectVector_2__hOA(InputAutomationServiceConsumer__uget_osgiServiceUtil(this_v), jm_getBundleContext_0(this_v), jm_getServiceReferences_0(this_v))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputAutomationServiceConsumer__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_75b7af2917501cea")), jr_strOfLong(jm_size_0(l_vector))), jr_str(jr_lit("jls_876138526c8da383"))), this_v, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationServiceConsumer_String(InputAutomationServiceConsumer__uget_logUtil(this_v), jgetf_START(InputAutomationServiceConsumer__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this_v)))
+    l_vector = jm_getServicesObjectVector_2__hOA__xBundleContext_ServiceReferenceA(InputAutomationServiceConsumer__uget_osgiServiceUtil(this_v), jm_getBundleContext_0(this_v), jm_getServiceReferences_0(this_v))
+    jm_putF_3__hSOS__xString_InputAutomationServiceConsumer_String(InputAutomationServiceConsumer__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_75b7af2917501cea")), jr_strOfLong(jm_size_0(l_vector))), jr_str(jr_lit("jls_876138526c8da383"))), this_v, jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this_v)))
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_osgiServiceInterface = 0
     l_index = 0
     jfirst_N68744 = 1
@@ -71,22 +64,18 @@ InputAutomationServiceConsumer__m_process_0 = (this_v) ->
         jfirst_N68744 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_osgiServiceInterface = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        if (jnot(jm_visit_1__hO(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this_v), l_osgiServiceInterface)) != 0)
-            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_b5ddcdf170d00a98")), jr_strOf(l_osgiServiceInterface))))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if (jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this_v), l_osgiServiceInterface)) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_b5ddcdf170d00a98")), jr_strOf(l_osgiServiceInterface))))
     return 0
     0
 InputAutomationServiceConsumer__m_getServiceReferences_0 = (this_v) ->
-    return jm_getServiceReferences_2__hON(jm_getBundleContext_0(this_v), jm_getRegistryName_0(this_v), 0)
+    return jm_getServiceReferences_2__hSN(jm_getBundleContext_0(this_v), jm_getRegistryName_0(this_v), 0)
     return 0
     0
 InputAutomationServiceConsumer__m_getBundleContext_0 = (this_v) ->
     return InputAutomationServiceConsumer__uget_bundleContext(this_v)
     return 0
     0
-InputAutomationServiceConsumer__m_setBundleContext_1__pO = (this_v, p_aBundleContext) ->
+InputAutomationServiceConsumer__m_setBundleContext_1__pO__xBundleContext = (this_v, p_aBundleContext) ->
     l_aBundleContext = p_aBundleContext
     InputAutomationServiceConsumer__uset_bundleContext(this_v, l_aBundleContext)
     return 0
@@ -104,7 +93,7 @@ InputAutomationServiceConsumer__m_getOsgiServiceVisitorInterface_0 = (this_v) ->
     return InputAutomationServiceConsumer__uget_osgiServiceVisitorInterface(this_v)
     return 0
     0
-InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO = (this_v, p_osgiServiceVisitorInterface) ->
+InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO__xOSGIServiceVisitorInterface = (this_v, p_osgiServiceVisitorInterface) ->
     l_osgiServiceVisitorInterface = p_osgiServiceVisitorInterface
     InputAutomationServiceConsumer__uset_osgiServiceVisitorInterface(this_v, l_osgiServiceVisitorInterface)
     return 0

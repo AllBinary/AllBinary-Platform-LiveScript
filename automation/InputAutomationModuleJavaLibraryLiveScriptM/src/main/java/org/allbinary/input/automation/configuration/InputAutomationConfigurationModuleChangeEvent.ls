@@ -18,9 +18,14 @@
 # jfield InputAutomationConfigurationModuleChangeEvent inputAutomationModuleConfiguration
 InputAutomationConfigurationModuleChangeEvent__sinit = 0
 InputAutomationConfigurationModuleChangeEvent__clinit = ->
+    if (InputAutomationConfigurationModuleChangeEvent__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationConfigurationModuleChangeEvent)
     if (InputAutomationConfigurationModuleChangeEvent__sinit != 0) then return 0
     InputAutomationConfigurationModuleChangeEvent__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationConfigurationModuleChangeEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationConfigurationModuleChangeEvent__initFields = (this_v) ->
@@ -29,24 +34,21 @@ InputAutomationConfigurationModuleChangeEvent__initFields = (this_v) ->
 InputAutomationConfigurationModuleChangeEvent__init_1 = (this_v, p_inputAutomationModuleConfiguration) ->
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationConfigurationModuleChangeEvent__initFields(this_v)
-    jm_setInputAutomationModuleConfiguration_1__hO(this_v, l_inputAutomationModuleConfiguration)
-    if (jexc != 0) then return 0
+    jm_setInputAutomationModuleConfiguration_1__hO__xInputAutomationModuleConfiguration(this_v, l_inputAutomationModuleConfiguration)
     return 0
     0
 InputAutomationConfigurationModuleChangeEvent__new_1 = (p_inputAutomationModuleConfiguration) ->
     InputAutomationConfigurationModuleChangeEvent__clinit()
     this_v = jnew(jcid_InputAutomationConfigurationModuleChangeEvent, jsize_InputAutomationConfigurationModuleChangeEvent)
     InputAutomationConfigurationModuleChangeEvent__init_1(this_v, p_inputAutomationModuleConfiguration)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationConfigurationModuleChangeEvent__m_getInputAutomationModuleConfiguration_0 = (this_v) ->
     return InputAutomationConfigurationModuleChangeEvent__uget_inputAutomationModuleConfiguration(this_v)
     return 0
     0
-InputAutomationConfigurationModuleChangeEvent__m_setInputAutomationModuleConfiguration_1__pO = (this_v, p_inputAutomationModuleConfiguration) ->
+InputAutomationConfigurationModuleChangeEvent__m_setInputAutomationModuleConfiguration_1__pO__xInputAutomationModuleConfiguration = (this_v, p_inputAutomationModuleConfiguration) ->
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
     InputAutomationConfigurationModuleChangeEvent__uset_inputAutomationModuleConfiguration(this_v, l_inputAutomationModuleConfiguration)
     return 0

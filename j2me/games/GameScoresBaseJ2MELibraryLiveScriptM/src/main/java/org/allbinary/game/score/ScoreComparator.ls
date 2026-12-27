@@ -18,20 +18,23 @@
 # jfield ScoreComparator logUtil isHighestBest
 ScoreComparator__sinit = 0
 ScoreComparator__clinit = ->
+    if (ScoreComparator__sinit == 2) then return jr_clinitErroneous(jcid_ScoreComparator)
     if (ScoreComparator__sinit != 0) then return 0
     ScoreComparator__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ScoreComparator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScoreComparator__initFields = (this_v) ->
     ScoreComparator__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ScoreComparator__init_1 = (this_v, p_isHighestBest) ->
     l_isHighestBest = p_isHighestBest
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ScoreComparator__initFields(this_v)
     ScoreComparator__uset_isHighestBest(this_v, l_isHighestBest)
     return 0
@@ -40,58 +43,46 @@ ScoreComparator__new_1 = (p_isHighestBest) ->
     ScoreComparator__clinit()
     this_v = jnew(jcid_ScoreComparator, jsize_ScoreComparator)
     ScoreComparator__init_1(this_v, p_isHighestBest)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScoreComparator__m_getBestScore_0 = (this_v) ->
     return (if (ScoreComparator__uget_isHighestBest(this_v) != 0) then Long__sget_MAX_VALUE() else 0)
     return 0
     0
-ScoreComparator__m_compare_2__pAA = (this_v, p_recordOne, p_recordTwo) ->
+ScoreComparator__m_compare_2__pAA__xbyteA_byteA = (this_v, p_recordOne, p_recordTwo) ->
     l_recordOne = p_recordOne
     l_recordTwo = p_recordTwo
     l_byteArrayInputStreamOne = ByteArrayInputStream__new_1(l_recordOne)
-    if (jexc != 0) then return 0
     l_inputStreamOne = DataInputStream__new_1(l_byteArrayInputStreamOne)
-    if (jexc != 0) then return 0
     l_byteArrayInputStreamTwo = ByteArrayInputStream__new_1(l_recordTwo)
-    if (jexc != 0) then return 0
     l_inputStreamTwo = DataInputStream__new_1(l_byteArrayInputStreamTwo)
-    if (jexc != 0) then return 0
     l_scoreOne = 0
     l_scoreTwo = 0
-    loop
-        jm_readUTF_0(l_inputStreamOne)
-        if (jexc != 0) then break
-        jm_readUTF_0(l_inputStreamTwo)
-        if (jexc != 0) then break
-        l_scoreOne = jm_readLong_0(l_inputStreamOne)
-        if (jexc != 0) then break
-        l_scoreTwo = jm_readLong_0(l_inputStreamTwo)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_EOFException)) != 0))
+    try
+        loop
+            jm_readUTF_0(l_inputStreamOne)
+            jm_readUTF_0(l_inputStreamTwo)
+            l_scoreOne = jm_readLong_0(l_inputStreamOne)
+            l_scoreTwo = jm_readLong_0(l_inputStreamTwo)
+            break
+    catch jx_N69722
+        jr_caught(jx_N69722)
+    if ((jexc != 0) && ((jr_catch(jcid_EOFException) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_IOException)) != 0))
+        jm_put_4__hSOSO__xString_ScoreComparator_String_EOFException(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
+    else if ((jexc != 0) && ((jr_catch(jcid_IOException) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        jm_put_4__hSOSO__xString_ScoreComparator_String_IOException(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ScoreComparator_String_Exception(ScoreComparator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9d95c2d7b3a21700")), l_e)
+    if (jexc != 0) then jr_rethrow()
     if (ScoreComparator__uget_isHighestBest(this_v) != 0)
         return jm_getHighTooLow_2__hLL(this_v, l_scoreOne, l_scoreTwo)
     else

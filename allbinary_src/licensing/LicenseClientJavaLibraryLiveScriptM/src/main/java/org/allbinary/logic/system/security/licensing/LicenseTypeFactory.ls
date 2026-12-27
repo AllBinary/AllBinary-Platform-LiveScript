@@ -28,31 +28,31 @@ LicenseTypeFactory__sset_instance = (v) ->
     return v
     0
 LicenseTypeFactory__clinit = ->
+    if (LicenseTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_LicenseTypeFactory)
     if (LicenseTypeFactory__sinit != 0) then return 0
     LicenseTypeFactory__sinit := 1
-    Object__clinit()
-    LicenseTypeFactory__sv_instance := LicenseTypeFactory__new_0()
+    try
+        Object__clinit()
+        LicenseTypeFactory__sv_instance := LicenseTypeFactory__new_0()
+    catch jx_clinit
+        LicenseTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseTypeFactory__initFields = (this_v) ->
     LicenseTypeFactory__uset_UNKNOWN(this_v, LicenseType__new_1(jgetf_UNKNOWN(CommonStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     LicenseTypeFactory__uset_DEMO(this_v, LicenseType__new_1(jr_str(jr_lit("jls_3ed4e8916cee6a3d"))))
-    if (jexc != 0) then return 0
     LicenseTypeFactory__uset_NORMAL(this_v, LicenseType__new_1(jr_str(jr_lit("jls_5f91071a15427802"))))
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseTypeFactory__initFields(this_v)
     0
 LicenseTypeFactory__new_0 = ->
     LicenseTypeFactory__clinit()
     this_v = jnew(jcid_LicenseTypeFactory, jsize_LicenseTypeFactory)
     LicenseTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseTypeFactory__s_getInstance_0 = ->

@@ -17,9 +17,14 @@
 # jclass CustomTransformInfo extends TransformInfo implements TransformInfoInterface
 CustomTransformInfo__sinit = 0
 CustomTransformInfo__clinit = ->
+    if (CustomTransformInfo__sinit == 2) then return jr_clinitErroneous(jcid_CustomTransformInfo)
     if (CustomTransformInfo__sinit != 0) then return 0
     CustomTransformInfo__sinit := 1
-    TransformInfo__clinit()
+    try
+        TransformInfo__clinit()
+    catch jx_clinit
+        CustomTransformInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomTransformInfo__initFields = (this_v) ->
@@ -35,7 +40,6 @@ CustomTransformInfo__init_8 = (this_v, p_outputTypeName, p_inputOutputTypeName, 
     l_templateFileName = p_templateFileName
     l_dataFileName = p_dataFileName
     TransformInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     CustomTransformInfo__initFields(this_v)
     return 0
     0
@@ -43,7 +47,6 @@ CustomTransformInfo__new_8 = (p_outputTypeName, p_inputOutputTypeName, p_inputOu
     CustomTransformInfo__clinit()
     this_v = jnew(jcid_CustomTransformInfo, jsize_CustomTransformInfo)
     CustomTransformInfo__init_8(this_v, p_outputTypeName, p_inputOutputTypeName, p_inputOutputTypeFile, p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName)
-    if (jexc != 0) then return 0
     return this_v
     0
 

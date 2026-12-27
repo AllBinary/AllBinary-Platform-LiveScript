@@ -17,9 +17,14 @@
 # jclass ScreenCapture extends Object
 ScreenCapture__sinit = 0
 ScreenCapture__clinit = ->
+    if (ScreenCapture__sinit == 2) then return jr_clinitErroneous(jcid_ScreenCapture)
     if (ScreenCapture__sinit != 0) then return 0
     ScreenCapture__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ScreenCapture__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenCapture__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ScreenCapture__initFields = (this_v) ->
     0
 ScreenCapture__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenCapture__initFields(this_v)
     0
 ScreenCapture__new_0 = ->
     ScreenCapture__clinit()
     this_v = jnew(jcid_ScreenCapture, jsize_ScreenCapture)
     ScreenCapture__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenCapture__m_saveFrame_0 = (this_v) ->

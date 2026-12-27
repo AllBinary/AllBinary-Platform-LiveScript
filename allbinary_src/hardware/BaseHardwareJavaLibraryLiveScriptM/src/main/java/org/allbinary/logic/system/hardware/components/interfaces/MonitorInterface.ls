@@ -17,8 +17,14 @@
 # jinterface MonitorInterface
 MonitorInterface__sinit = 0
 MonitorInterface__clinit = ->
+    if (MonitorInterface__sinit == 2) then return jr_clinitErroneous(jcid_MonitorInterface)
     if (MonitorInterface__sinit != 0) then return 0
     MonitorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MonitorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

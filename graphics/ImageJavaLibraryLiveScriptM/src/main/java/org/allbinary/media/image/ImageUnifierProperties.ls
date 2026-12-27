@@ -18,9 +18,14 @@
 # jfield ImageUnifierProperties rows columns imageUnifierCell
 ImageUnifierProperties__sinit = 0
 ImageUnifierProperties__clinit = ->
+    if (ImageUnifierProperties__sinit == 2) then return jr_clinitErroneous(jcid_ImageUnifierProperties)
     if (ImageUnifierProperties__sinit != 0) then return 0
     ImageUnifierProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageUnifierProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageUnifierProperties__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ImageUnifierProperties__initFields = (this_v) ->
     0
 ImageUnifierProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageUnifierProperties__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ ImageUnifierProperties__new_0 = ->
     ImageUnifierProperties__clinit()
     this_v = jnew(jcid_ImageUnifierProperties, jsize_ImageUnifierProperties)
     ImageUnifierProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageUnifierProperties__m_getWidth_0 = (this_v) ->
@@ -51,7 +54,7 @@ ImageUnifierProperties__m_getRows_0 = (this_v) ->
     return ImageUnifierProperties__uget_rows(this_v)
     return 0
     0
-ImageUnifierProperties__m_setRows_1__pO = (this_v, p_rows) ->
+ImageUnifierProperties__m_setRows_1__pO__xInteger = (this_v, p_rows) ->
     l_rows = p_rows
     ImageUnifierProperties__uset_rows(this_v, l_rows)
     return 0
@@ -60,7 +63,7 @@ ImageUnifierProperties__m_getColumns_0 = (this_v) ->
     return ImageUnifierProperties__uget_columns(this_v)
     return 0
     0
-ImageUnifierProperties__m_setColumns_1__pO = (this_v, p_columns) ->
+ImageUnifierProperties__m_setColumns_1__pO__xInteger = (this_v, p_columns) ->
     l_columns = p_columns
     ImageUnifierProperties__uset_columns(this_v, l_columns)
     return 0
@@ -69,7 +72,7 @@ ImageUnifierProperties__m_getImageUnifierCell_0 = (this_v) ->
     return ImageUnifierProperties__uget_imageUnifierCell(this_v)
     return 0
     0
-ImageUnifierProperties__m_setImageUnifierCell_1__pO = (this_v, p_imageUnifierCell) ->
+ImageUnifierProperties__m_setImageUnifierCell_1__pO__xImageUnifierCell = (this_v, p_imageUnifierCell) ->
     l_imageUnifierCell = p_imageUnifierCell
     ImageUnifierProperties__uset_imageUnifierCell(this_v, l_imageUnifierCell)
     return 0

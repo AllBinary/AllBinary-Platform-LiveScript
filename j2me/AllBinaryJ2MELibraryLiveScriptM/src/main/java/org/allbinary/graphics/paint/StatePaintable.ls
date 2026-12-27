@@ -17,9 +17,14 @@
 # jclass StatePaintable extends Paintable implements StateControlledInterface
 StatePaintable__sinit = 0
 StatePaintable__clinit = ->
+    if (StatePaintable__sinit == 2) then return jr_clinitErroneous(jcid_StatePaintable)
     if (StatePaintable__sinit != 0) then return 0
     StatePaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        StatePaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StatePaintable__initFields = (this_v) ->
@@ -27,7 +32,6 @@ StatePaintable__initFields = (this_v) ->
     0
 StatePaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     StatePaintable__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ StatePaintable__new_0 = ->
     StatePaintable__clinit()
     this_v = jnew(jcid_StatePaintable, jsize_StatePaintable)
     StatePaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StatePaintable__m_setState_1__pI = (this_v, p_state) ->

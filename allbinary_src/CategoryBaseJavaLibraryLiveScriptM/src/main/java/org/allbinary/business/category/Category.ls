@@ -28,69 +28,56 @@ Category__sset_NOT_ROOT = (v) ->
     return v
     0
 Category__clinit = ->
+    if (Category__sinit == 2) then return jr_clinitErroneous(jcid_Category)
     if (Category__sinit != 0) then return 0
     Category__sinit := 1
-    Object__clinit()
-    Category__sv_NOT_ROOT := jr_str(jr_lit("jls_4a9050a0e6d69678"))
+    try
+        Object__clinit()
+        Category__sv_NOT_ROOT := jr_str(jr_lit("jls_4a9050a0e6d69678"))
+    catch jx_clinit
+        Category__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Category__initFields = (this_v) ->
     Category__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     Category__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     Category__uset_childCategoryVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     Category__uset_typeVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     Category__uset_PROPERTIES(this_v, Integer__new_1(1))
-    if (jexc != 0) then return 0
     Category__uset_CATEGORY(this_v, Integer__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 Category__init_1 = (this_v, p_categoryPropertiesFactoryInterface) ->
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Category__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(Category__uget_logUtil(this_v), jgetf_CONSTRUCTOR(Category__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c8c3eb826be9c082")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_Category_String(Category__uget_logUtil(this_v), jgetf_CONSTRUCTOR(Category__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c8c3eb826be9c082")))
     Category__uset_categoryPropertiesInterface(this_v, jm_getInstance_0(l_categoryPropertiesFactoryInterface))
-    if (jexc != 0) then return 0
     Category__uset_categoryHierarchyInterface(this_v, CategoryHierarchy__new_2(this_v, this_v))
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 Category__new_1 = (p_categoryPropertiesFactoryInterface) ->
     Category__clinit()
     this_v = jnew(jcid_Category, jsize_Category)
     Category__init_1(this_v, p_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 Category__init_2 = (this_v, p_categoryPropertiesFactoryInterface, p_level) ->
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     l_level = p_level
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Category__initFields(this_v)
     Category__uset_categoryPropertiesInterface(this_v, jm_getInstance_0(l_categoryPropertiesFactoryInterface))
-    if (jexc != 0) then return 0
     Category__uset_categoryHierarchyInterface(this_v, CategoryHierarchy__new_3(this_v, this_v, l_level))
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 Category__new_2 = (p_categoryPropertiesFactoryInterface, p_level) ->
     Category__clinit()
     this_v = jnew(jcid_Category, jsize_Category)
     Category__init_2(this_v, p_categoryPropertiesFactoryInterface, p_level)
-    if (jexc != 0) then return 0
     return this_v
     0
 Category__init_3 = (this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
@@ -98,21 +85,16 @@ Category__init_3 = (this_v, p_rootCategoryInterface, p_parentCategoryInterface, 
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Category__initFields(this_v)
     Category__uset_categoryPropertiesInterface(this_v, jm_getInstance_0(l_categoryPropertiesFactoryInterface))
-    if (jexc != 0) then return 0
     Category__uset_categoryHierarchyInterface(this_v, CategoryHierarchy__new_2(l_rootCategoryInterface, l_parentCategoryInterface))
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 Category__new_3 = (p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
     Category__clinit()
     this_v = jnew(jcid_Category, jsize_Category)
     Category__init_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 Category__m_getKey_0 = (this_v) ->
@@ -121,151 +103,115 @@ Category__m_getKey_0 = (this_v) ->
     0
 Category__m_getRootFilePath_0 = (this_v) ->
     l_rootAbPath = AbPath__new_2(Category__uget_NOT_ROOT(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_categoryInterface = jm_getRoot_0(Category__uget_categoryHierarchyInterface(this_v))
-    if (jexc != 0) then return 0
     if (jm_isRoot_0(jm_getProperties_0(l_categoryInterface)) != 0)
         l_rootCategoryPropertiesInterface = jm_getProperties_0(l_categoryInterface)
-        if (jexc != 0) then return 0
         l_rootAbPath = jm_getRootFilePath_0(l_rootCategoryPropertiesInterface)
-        if (jexc != 0) then return 0
     return l_rootAbPath
     return 0
     0
 Category__m_getFilePath_0 = (this_v) ->
-    return AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0(this_v)), jm_toString_0(jm_getPath_1__hO(jm_getProperties_0(this_v), jm_getHierarchy_0(this_v)))), jm_getFileName_0(jm_getProperties_0(this_v)))
+    return AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0(this_v)), jm_toString_0(jm_getPath_1__hO__xCategoryHierarchyInterface(jm_getProperties_0(this_v), jm_getHierarchy_0(this_v)))), jm_getFileName_0(jm_getProperties_0(this_v)))
     return 0
     0
 Category__m_getWebAppPath_0 = (this_v) ->
     l_categoryInterface = jm_getRoot_0(Category__uget_categoryHierarchyInterface(this_v))
-    if (jexc != 0) then return 0
     return jm_getWebAppPath_0(jm_getProperties_0(l_categoryInterface))
     return 0
     0
 Category__m_getPath_0 = (this_v) ->
-    return jm_getPath_1__hO(Category__uget_categoryPropertiesInterface(this_v), Category__uget_categoryHierarchyInterface(this_v))
+    return jm_getPath_1__hO__xCategoryHierarchyInterface(Category__uget_categoryPropertiesInterface(this_v), Category__uget_categoryHierarchyInterface(this_v))
     return 0
     0
-Category__m_addChildProperty_1__pO = (this_v, p_categoryPropertiesInterface) ->
+Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface = (this_v, p_categoryPropertiesInterface) ->
     l_categoryPropertiesInterface = p_categoryPropertiesInterface
-    jm_add_1__hO(Category__uget_typeVector(this_v), Category__uget_PROPERTIES(this_v))
-    if (jexc != 0) then return 0
-    return jm_add_1__hO(Category__uget_childCategoryVector(this_v), l_categoryPropertiesInterface)
+    jm_add_1__hO__xInteger(Category__uget_typeVector(this_v), Category__uget_PROPERTIES(this_v))
+    return jm_add_1__hO__xCategoryPropertiesInterface(Category__uget_childCategoryVector(this_v), l_categoryPropertiesInterface)
     return 0
     0
-Category__m_addChild_1__pO = (this_v, p_categoryInterface) ->
+Category__m_addChild_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
-    jm_removeDuplicateChild_1__hO(this_v, l_categoryInterface)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(Category__uget_logUtil(this_v), jr_str(jr_lit("jls_0c7af7078d2e2782")), this_v, jr_str(jr_lit("jls_30c18f874cdf21f4")))
-        if (jexc != 0) then return 0
+    jm_removeDuplicateChild_1__hO__xCategoryInterface(this_v, l_categoryInterface)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_Category_String(Category__uget_logUtil(this_v), jr_str(jr_lit("jls_0c7af7078d2e2782")), this_v, jr_str(jr_lit("jls_30c18f874cdf21f4")))
     l_childCategoryHierarchyInterface = jm_getHierarchy_0(l_categoryInterface)
-    if (jexc != 0) then return 0
-    jm_setParent_1__hO(l_childCategoryHierarchyInterface, this_v)
-    if (jexc != 0) then return 0
-    jm_setRoot_1__hU(l_childCategoryHierarchyInterface, jm_getRoot_0(jm_getHierarchy_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_setHierarchy_1__hO(l_categoryInterface, l_childCategoryHierarchyInterface)
-    if (jexc != 0) then return 0
-    jm_add_1__hO(Category__uget_typeVector(this_v), Category__uget_CATEGORY(this_v))
-    if (jexc != 0) then return 0
-    return jm_add_1__hO(Category__uget_childCategoryVector(this_v), l_categoryInterface)
+    jm_setParent_1__hO__xCategory(l_childCategoryHierarchyInterface, this_v)
+    jm_setRoot_1__hO__xCategoryInterface(l_childCategoryHierarchyInterface, jm_getRoot_0(jm_getHierarchy_0(this_v)))
+    jm_setHierarchy_1__hO__xCategoryHierarchyInterface(l_categoryInterface, l_childCategoryHierarchyInterface)
+    jm_add_1__hO__xInteger(Category__uget_typeVector(this_v), Category__uget_CATEGORY(this_v))
+    return jm_add_1__hO__xCategoryInterface(Category__uget_childCategoryVector(this_v), l_categoryInterface)
     return 0
     0
 Category__m_getChildNodes_0 = (this_v) ->
     return Category__uget_childCategoryVector(this_v)
     return 0
     0
-Category__m_removeChild_1__pO = (this_v, p_categoryInterface) ->
+Category__m_removeChild_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     l_removalVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_bool_return = 0
     l_size = jm_size_0(Category__uget_childCategoryVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N73825 = 1
+    jfirst_N75343 = 1
     loop
-        if (!(jfirst_N73825 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73825 = 0
+        if (!(jfirst_N75343 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75343 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         if ((if (Category__uget_CATEGORY(this_v) == jm_get_1__hI(Category__uget_typeVector(this_v), l_index)) then 1 else 0) != 0)
             l_anyType = jm_get_1__hI(Category__uget_childCategoryVector(this_v), l_index)
-            if (jexc != 0) then break
             l_currentCategoryInterface = l_anyType
             if ((if (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_currentCategoryInterface)), jm_getValue_0(jm_getProperties_0(l_categoryInterface))) == 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_removalVector, l_currentCategoryInterface)
-                if (jexc != 0) then break
+                jm_add_1__hO__xCategoryInterface(l_removalVector, l_currentCategoryInterface)
                 l_bool_return = 1
-    if (jexc != 0) then return 0
-    jm_removal_1__hO(this_v, l_removalVector)
-    if (jexc != 0) then return 0
+    jm_removal_1__hO__xBasicArrayList(this_v, l_removalVector)
     return l_bool_return
     return 0
     0
-Category__m_removal_1__pO = (this_v, p_removalVector) ->
+Category__m_removal_1__pO__xBasicArrayList = (this_v, p_removalVector) ->
     l_removalVector = p_removalVector
     l_removalSize = jm_size_0(l_removalVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N74329 = 1
+    jfirst_N75847 = 1
     loop
-        if (!(jfirst_N74329 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74329 = 0
+        if (!(jfirst_N75847 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75847 = 0
         if (!((if (l_index < l_removalSize) then 1 else 0) != 0)) then break
         l_anyType = jm_get_1__hI(l_removalVector, l_index)
-        if (jexc != 0) then break
-        l_objectIndex = jm_indexOf_1__hO(Category__uget_childCategoryVector(this_v), l_anyType)
-        if (jexc != 0) then break
+        l_objectIndex = jm_indexOf_1__hO__xAny(Category__uget_childCategoryVector(this_v), l_anyType)
         jm_removeAt_1(Category__uget_typeVector(this_v), l_objectIndex)
-        if (jexc != 0) then break
         jm_removeAt_1(Category__uget_childCategoryVector(this_v), l_objectIndex)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
-Category__m_removeDuplicateChild_1__pO = (this_v, p_categoryInterface) ->
+Category__m_removeDuplicateChild_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     l_removalVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_bool_return = 0
     l_size = jm_size_0(Category__uget_childCategoryVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N74749 = 1
+    jfirst_N76267 = 1
     loop
-        if (!(jfirst_N74749 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74749 = 0
+        if (!(jfirst_N76267 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76267 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_anyType = jm_get_1__hI(Category__uget_childCategoryVector(this_v), l_index)
-        if (jexc != 0) then break
         if ((if (Category__uget_PROPERTIES(this_v) == jm_get_1__hI(Category__uget_typeVector(this_v), l_index)) then 1 else 0) != 0)
             l_categoryPropertiesInterface = l_anyType
             if ((if (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_removalVector, l_categoryPropertiesInterface)
-                if (jexc != 0) then break
+                jm_add_1__hO__xCategoryPropertiesInterface(l_removalVector, l_categoryPropertiesInterface)
                 l_bool_return = 1
                 break
         else if ((if (Category__uget_CATEGORY(this_v) == jm_get_1__hI(Category__uget_typeVector(this_v), l_index)) then 1 else 0) != 0)
             l_existingCategoryInterface = l_anyType
             l_categoryPropertiesInterface = jm_getProperties_0(l_existingCategoryInterface)
-            if (jexc != 0) then break
             if ((if (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0(l_categoryInterface)), jm_getValue_0(l_categoryPropertiesInterface)) == 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_removalVector, l_existingCategoryInterface)
-                if (jexc != 0) then break
+                jm_add_1__hO__xCategoryInterface(l_removalVector, l_existingCategoryInterface)
                 l_bool_return = 1
                 break
-    if (jexc != 0) then return 0
-    jm_removal_1__hO(this_v, l_removalVector)
-    if (jexc != 0) then return 0
+    jm_removal_1__hO__xBasicArrayList(this_v, l_removalVector)
     return l_bool_return
     return 0
     0
 Category__m_isLeaf_0 = (this_v) ->
-    if ((if (Category__uget_childCategoryVector(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_aeee1f6fdfae001e"))))
-        if (jexc != 0) then return 0
+    if ((if (Category__uget_childCategoryVector(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_aeee1f6fdfae001e"))))
     if ((if (jm_size_0(Category__uget_childCategoryVector(this_v)) == 0) then 1 else 0) != 0)
         return 1
     else
@@ -276,7 +222,7 @@ Category__m_getProperties_0 = (this_v) ->
     return Category__uget_categoryPropertiesInterface(this_v)
     return 0
     0
-Category__m_setProperties_1__pO = (this_v, p_categoryPropertiesInterface) ->
+Category__m_setProperties_1__pO__xCategoryPropertiesInterface = (this_v, p_categoryPropertiesInterface) ->
     l_categoryPropertiesInterface = p_categoryPropertiesInterface
     Category__uset_categoryPropertiesInterface(this_v, l_categoryPropertiesInterface)
     return 0
@@ -285,7 +231,7 @@ Category__m_getHierarchy_0 = (this_v) ->
     return Category__uget_categoryHierarchyInterface(this_v)
     return 0
     0
-Category__m_setHierarchy_1__pO = (this_v, p_categoryHierarchyInterface) ->
+Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface = (this_v, p_categoryHierarchyInterface) ->
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
     Category__uset_categoryHierarchyInterface(this_v, l_categoryHierarchyInterface)
     return 0
@@ -293,22 +239,19 @@ Category__m_setHierarchy_1__pO = (this_v, p_categoryHierarchyInterface) ->
 Category__m_isValid_0 = (this_v) ->
     if (jnot(jm_booleanValue_0(jm_isValid_0(Category__uget_categoryPropertiesInterface(this_v)))) != 0) then return 0
     l_size = jm_size_0(Category__uget_childCategoryVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N75971 = 1
+    jfirst_N77489 = 1
     loop
-        if (!(jfirst_N75971 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75971 = 0
+        if (!(jfirst_N77489 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N77489 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_anyType = jm_get_1__hI(Category__uget_childCategoryVector(this_v), l_index)
-        if (jexc != 0) then break
         if ((if (Category__uget_PROPERTIES(this_v) == jm_get_1__hI(Category__uget_typeVector(this_v), l_index)) then 1 else 0) != 0)
             l_categoryPropertiesInterface = l_anyType
             if (jnot(jm_booleanValue_0(jm_isValid_0(l_categoryPropertiesInterface))) != 0) then return 0
         else if ((if (Category__uget_CATEGORY(this_v) == jm_get_1__hI(Category__uget_typeVector(this_v), l_index)) then 1 else 0) != 0)
             l_categoryInterface = l_anyType
             if (jnot(jm_booleanValue_0(jm_isValid_0(l_categoryInterface))) != 0) then return 0
-    if (jexc != 0) then return 0
     return 1
     return 0
     0
@@ -316,7 +259,7 @@ Category__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-Category__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+Category__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
@@ -327,36 +270,25 @@ Category__m_validationInfo_0 = (this_v) ->
     0
 Category__m_toHashMap_0 = (this_v) ->
     l_categoryHashMap = jm_toHashMap_0(Category__uget_categoryPropertiesInterface(this_v))
-    if (jexc != 0) then return 0
     return l_categoryHashMap
     return 0
     0
 Category__m_toVector_0 = (this_v) ->
     l_categoryVector = jm_toVector_0(Category__uget_categoryPropertiesInterface(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_categoryVector, Category__uget_childCategoryVector(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xBasicArrayList(l_categoryVector, Category__uget_childCategoryVector(this_v))
     return l_categoryVector
     return 0
     0
 Category__m_log_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c0fefc1a58b9a63d")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_getValue_0(Category__uget_categoryPropertiesInterface(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_71a998f0c52dca7b")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPath_0(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_43e1a229d0f4a639")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getFilePath_0(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(Category__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_475e6636f03757e3")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_Category_String(Category__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_475e6636f03757e3")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

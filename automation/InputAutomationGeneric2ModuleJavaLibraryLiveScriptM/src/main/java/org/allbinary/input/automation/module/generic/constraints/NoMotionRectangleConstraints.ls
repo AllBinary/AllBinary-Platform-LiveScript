@@ -17,9 +17,14 @@
 # jclass NoMotionRectangleConstraints extends MotionRectangleConstraints
 NoMotionRectangleConstraints__sinit = 0
 NoMotionRectangleConstraints__clinit = ->
+    if (NoMotionRectangleConstraints__sinit == 2) then return jr_clinitErroneous(jcid_NoMotionRectangleConstraints)
     if (NoMotionRectangleConstraints__sinit != 0) then return 0
     NoMotionRectangleConstraints__sinit := 1
-    MotionRectangleConstraints__clinit()
+    try
+        MotionRectangleConstraints__clinit()
+    catch jx_clinit
+        NoMotionRectangleConstraints__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoMotionRectangleConstraints__initFields = (this_v) ->
@@ -27,26 +32,20 @@ NoMotionRectangleConstraints__initFields = (this_v) ->
     0
 NoMotionRectangleConstraints__init_0 = (this_v) ->
     MotionRectangleConstraints__init_0(this_v)
-    if (jexc != 0) then return 0
     NoMotionRectangleConstraints__initFields(this_v)
-    jm_setMinDimension_1__hO(this_v, Dimension__new_2(0, 0))
-    if (jexc != 0) then return 0
+    jm_setMinDimension_1__hO__xDimension(this_v, Dimension__new_2(0, 0))
     jm_setMinArea_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
-    jm_setMaxDimension_1__hO(this_v, Dimension__new_2(Integer__sget_MAX_VALUE(), Integer__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
+    jm_setMaxDimension_1__hO__xDimension(this_v, Dimension__new_2(Integer__sget_MAX_VALUE(), Integer__sget_MAX_VALUE()))
     jm_setMaxMotionRectangles_1__hI(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     return 0
     0
 NoMotionRectangleConstraints__new_0 = ->
     NoMotionRectangleConstraints__clinit()
     this_v = jnew(jcid_NoMotionRectangleConstraints, jsize_NoMotionRectangleConstraints)
     NoMotionRectangleConstraints__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoMotionRectangleConstraints__m_isValid_3__pOOO = (this_v, p_frame, p_bufferedImage, p_rectangle) ->
+NoMotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle = (this_v, p_frame, p_bufferedImage, p_rectangle) ->
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     l_rectangle = p_rectangle

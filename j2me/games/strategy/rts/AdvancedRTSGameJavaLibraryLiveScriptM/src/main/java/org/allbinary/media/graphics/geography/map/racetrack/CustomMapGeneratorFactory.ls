@@ -17,9 +17,14 @@
 # jclass CustomMapGeneratorFactory extends CustomMapGeneratorBaseFactory
 CustomMapGeneratorFactory__sinit = 0
 CustomMapGeneratorFactory__clinit = ->
+    if (CustomMapGeneratorFactory__sinit == 2) then return jr_clinitErroneous(jcid_CustomMapGeneratorFactory)
     if (CustomMapGeneratorFactory__sinit != 0) then return 0
     CustomMapGeneratorFactory__sinit := 1
-    CustomMapGeneratorBaseFactory__clinit()
+    try
+        CustomMapGeneratorBaseFactory__clinit()
+    catch jx_clinit
+        CustomMapGeneratorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomMapGeneratorFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ CustomMapGeneratorFactory__initFields = (this_v) ->
     0
 CustomMapGeneratorFactory__init_0 = (this_v) ->
     CustomMapGeneratorBaseFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return CustomMapGeneratorFactory__initFields(this_v)
     0
 CustomMapGeneratorFactory__new_0 = ->
     CustomMapGeneratorFactory__clinit()
     this_v = jnew(jcid_CustomMapGeneratorFactory, jsize_CustomMapGeneratorFactory)
     CustomMapGeneratorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CustomMapGeneratorFactory__m_create_1__pO = (this_v, p_raceTrackGeographicMap) ->
+CustomMapGeneratorFactory__m_create_1__pO__xRaceTrackGeographicMap = (this_v, p_raceTrackGeographicMap) ->
     l_raceTrackGeographicMap = p_raceTrackGeographicMap
     return CustomMapGenerator__new_1(l_raceTrackGeographicMap)
     return 0

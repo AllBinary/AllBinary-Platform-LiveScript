@@ -27,10 +27,15 @@ NullOutputStream__sset_NULL_OUTPUT_STREAM = (v) ->
     return v
     0
 NullOutputStream__clinit = ->
+    if (NullOutputStream__sinit == 2) then return jr_clinitErroneous(jcid_NullOutputStream)
     if (NullOutputStream__sinit != 0) then return 0
     NullOutputStream__sinit := 1
-    OutputStream__clinit()
-    NullOutputStream__sv_NULL_OUTPUT_STREAM := NullOutputStream__new_0()
+    try
+        OutputStream__clinit()
+        NullOutputStream__sv_NULL_OUTPUT_STREAM := NullOutputStream__new_0()
+    catch jx_clinit
+        NullOutputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullOutputStream__initFields = (this_v) ->
@@ -38,21 +43,19 @@ NullOutputStream__initFields = (this_v) ->
     0
 NullOutputStream__init_0 = (this_v) ->
     OutputStream__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullOutputStream__initFields(this_v)
     0
 NullOutputStream__new_0 = ->
     NullOutputStream__clinit()
     this_v = jnew(jcid_NullOutputStream, jsize_NullOutputStream)
     NullOutputStream__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullOutputStream__m_write_1__pI = (this_v, p_b) ->
     l_b = p_b
     return 0
     0
-NullOutputStream__m_write_3__pAII = (this_v, p_b, p_off, p_len) ->
+NullOutputStream__m_write_3__pAII__xbyteA_int_int = (this_v, p_b, p_off, p_len) ->
     l_b = p_b
     l_off = p_off
     l_len = p_len

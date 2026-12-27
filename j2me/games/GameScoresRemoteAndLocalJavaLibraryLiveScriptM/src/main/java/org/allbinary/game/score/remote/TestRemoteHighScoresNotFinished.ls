@@ -27,10 +27,15 @@ TestRemoteHighScoresNotFinished__sset_PATH = (v) ->
     return v
     0
 TestRemoteHighScoresNotFinished__clinit = ->
+    if (TestRemoteHighScoresNotFinished__sinit == 2) then return jr_clinitErroneous(jcid_TestRemoteHighScoresNotFinished)
     if (TestRemoteHighScoresNotFinished__sinit != 0) then return 0
     TestRemoteHighScoresNotFinished__sinit := 1
-    Object__clinit()
-    TestRemoteHighScoresNotFinished__sv_PATH := jr_str(jr_lit("jls_448cecc07ca08f6e"))
+    try
+        Object__clinit()
+        TestRemoteHighScoresNotFinished__sv_PATH := jr_str(jr_lit("jls_448cecc07ca08f6e"))
+    catch jx_clinit
+        TestRemoteHighScoresNotFinished__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TestRemoteHighScoresNotFinished__initFields = (this_v) ->
@@ -38,7 +43,6 @@ TestRemoteHighScoresNotFinished__initFields = (this_v) ->
     0
 TestRemoteHighScoresNotFinished__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TestRemoteHighScoresNotFinished__initFields(this_v)
     return 0
     0
@@ -46,14 +50,12 @@ TestRemoteHighScoresNotFinished__new_0 = ->
     TestRemoteHighScoresNotFinished__clinit()
     this_v = jnew(jcid_TestRemoteHighScoresNotFinished, jsize_TestRemoteHighScoresNotFinished)
     TestRemoteHighScoresNotFinished__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TestRemoteHighScoresNotFinished__s_main_1__pA = (p_args) ->
     TestRemoteHighScoresNotFinished__clinit()
     l_args = p_args
     TestRemoteHighScoresNotFinished__new_0()
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

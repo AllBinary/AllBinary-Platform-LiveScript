@@ -28,29 +28,30 @@ WaypointRunnableSelectedLogHelper__sset_instanceC = (v) ->
     return v
     0
 WaypointRunnableSelectedLogHelper__clinit = ->
+    if (WaypointRunnableSelectedLogHelper__sinit == 2) then return jr_clinitErroneous(jcid_WaypointRunnableSelectedLogHelper)
     if (WaypointRunnableSelectedLogHelper__sinit != 0) then return 0
     WaypointRunnableSelectedLogHelper__sinit := 1
-    WaypointRunnableLogHelper__clinit()
-    WaypointRunnableSelectedLogHelper__sv_instanceC := WaypointRunnableSelectedLogHelper__new_0()
+    try
+        WaypointRunnableLogHelper__clinit()
+        WaypointRunnableSelectedLogHelper__sv_instanceC := WaypointRunnableSelectedLogHelper__new_0()
+    catch jx_clinit
+        WaypointRunnableSelectedLogHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointRunnableSelectedLogHelper__initFields = (this_v) ->
     WaypointRunnableSelectedLogHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     WaypointRunnableSelectedLogHelper__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointRunnableSelectedLogHelper__init_0 = (this_v) ->
     WaypointRunnableLogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return WaypointRunnableSelectedLogHelper__initFields(this_v)
     0
 WaypointRunnableSelectedLogHelper__new_0 = ->
     WaypointRunnableSelectedLogHelper__clinit()
     this_v = jnew(jcid_WaypointRunnableSelectedLogHelper, jsize_WaypointRunnableSelectedLogHelper)
     WaypointRunnableSelectedLogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointRunnableSelectedLogHelper__s_getInstance_0 = ->
@@ -58,16 +59,14 @@ WaypointRunnableSelectedLogHelper__s_getInstance_0 = ->
     return WaypointRunnableSelectedLogHelper__sget_instanceC()
     return 0
     0
-WaypointRunnableSelectedLogHelper__m_start_1__pO = (this_v, p_pathFindingLayerInterface) ->
+WaypointRunnableSelectedLogHelper__m_start_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_pathFindingLayerInterface)), jgetf_START_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))), this_v, jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_WaypointRunnableSelectedLogHelper_String(WaypointRunnableSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_pathFindingLayerInterface)), jgetf_START_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))), this_v, jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))
     return 0
     0
-WaypointRunnableSelectedLogHelper__m_end_1__pO = (this_v, p_pathFindingLayerInterface) ->
+WaypointRunnableSelectedLogHelper__m_end_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_pathFindingLayerInterface)), jgetf_END_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))), this_v, jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_WaypointRunnableSelectedLogHelper_String(WaypointRunnableSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_pathFindingLayerInterface)), jgetf_END_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))), this_v, jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings(this_v)))
     return 0
     0
 

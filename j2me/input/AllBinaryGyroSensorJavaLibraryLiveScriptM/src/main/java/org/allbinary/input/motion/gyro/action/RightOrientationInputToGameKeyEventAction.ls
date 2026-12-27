@@ -27,10 +27,15 @@ RightOrientationInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 RightOrientationInputToGameKeyEventAction__clinit = ->
+    if (RightOrientationInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_RightOrientationInputToGameKeyEventAction)
     if (RightOrientationInputToGameKeyEventAction__sinit != 0) then return 0
     RightOrientationInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    RightOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        RightOrientationInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        RightOrientationInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RightOrientationInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ RightOrientationInputToGameKeyEventAction__initFields = (this_v) ->
     0
 RightOrientationInputToGameKeyEventAction__s_getInstance_0 = ->
     RightOrientationInputToGameKeyEventAction__clinit()
-    if ((if (RightOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        RightOrientationInputToGameKeyEventAction__sset_instance(RightOrientationInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (RightOrientationInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then RightOrientationInputToGameKeyEventAction__sset_instance(RightOrientationInputToGameKeyEventAction__new_0())
     return RightOrientationInputToGameKeyEventAction__sget_instance()
     return 0
     0
 RightOrientationInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_227d29b9460c6a4f")), jgetf_RIGHT(OrientationMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RightOrientationInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ RightOrientationInputToGameKeyEventAction__new_0 = ->
     RightOrientationInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_RightOrientationInputToGameKeyEventAction, jsize_RightOrientationInputToGameKeyEventAction)
     RightOrientationInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

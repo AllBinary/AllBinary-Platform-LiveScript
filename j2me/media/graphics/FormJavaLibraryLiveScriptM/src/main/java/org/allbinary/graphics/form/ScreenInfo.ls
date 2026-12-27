@@ -14,33 +14,32 @@ ScreenInfo__sset_instance = (v) ->
     return v
     0
 ScreenInfo__clinit = ->
+    if (ScreenInfo__sinit == 2) then return jr_clinitErroneous(jcid_ScreenInfo)
     if (ScreenInfo__sinit != 0) then return 0
     ScreenInfo__sinit := 1
-    Object__clinit()
-    ScreenInfo__sv_instance := ScreenInfo__new_0()
+    try
+        Object__clinit()
+        ScreenInfo__sv_instance := ScreenInfo__new_0()
+    catch jx_clinit
+        ScreenInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenInfo__initFields = (this_v) ->
     ScreenInfo__uset_SMALL_WIDTH(this_v, 320)
-    if (jexc != 0) then return 0
     ScreenInfo__uset_SMALL_HEIGHT(this_v, 240)
-    if (jexc != 0) then return 0
     ScreenInfo__uset_MEDIUM_WIDTH(this_v, 800)
-    if (jexc != 0) then return 0
     ScreenInfo__uset_MEDIUM_HEIGHT(this_v, 600)
-    if (jexc != 0) then return 0
     return 0
     0
 ScreenInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenInfo__initFields(this_v)
     0
 ScreenInfo__new_0 = ->
     ScreenInfo__clinit()
     this_v = jnew(jcid_ScreenInfo, jsize_ScreenInfo)
     ScreenInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenInfo__s_getInstance_0 = ->

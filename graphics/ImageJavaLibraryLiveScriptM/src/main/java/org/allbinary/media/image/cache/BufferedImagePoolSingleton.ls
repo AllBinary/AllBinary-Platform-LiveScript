@@ -27,30 +27,32 @@ BufferedImagePoolSingleton__sset_poolInterface = (v) ->
     return v
     0
 BufferedImagePoolSingleton__clinit = ->
+    if (BufferedImagePoolSingleton__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImagePoolSingleton)
     if (BufferedImagePoolSingleton__sinit != 0) then return 0
     BufferedImagePoolSingleton__sinit := 1
-    Object__clinit()
-    BufferedImagePoolSingleton__sv_poolInterface := 0
-    l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_STATIC_BLOCK = jr_str(jr_lit("jls_f42c51e765af93c8"))
-    l_instance = jr_str(jr_lit("jls_560446a830d56a42"))
-    loop
-        jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), l_instance, l_STATIC_BLOCK)
-        if (jexc != 0) then break
-        BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0(), jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0()), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
-        if (jexc != 0) then break
-        jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonStrings), l_instance, l_STATIC_BLOCK)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
-        jexc := 0
-        jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    try
+        Object__clinit()
+        BufferedImagePoolSingleton__sv_poolInterface := 0
+        l_logUtil = LogUtil__s_getInstance_0()
+        l_commonStrings = CommonStrings__s_getInstance_0()
+        l_STATIC_BLOCK = jr_str(jr_lit("jls_f42c51e765af93c8"))
+        l_instance = jr_str(jr_lit("jls_560446a830d56a42"))
+        try
+            loop
+                jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), l_instance, l_STATIC_BLOCK)
+                BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOOO__xBufferedImageCacheableFactory_PoolType_CachePolicy(BufferedImageCacheableFactory__new_0(), jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0()), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
+                jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonStrings), l_instance, l_STATIC_BLOCK)
+                break
+        catch jx_N67867
+            jr_caught(jx_N67867)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e)
+        if (jexc != 0) then jr_rethrow()
+    catch jx_clinit
+        BufferedImagePoolSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImagePoolSingleton__initFields = (this_v) ->
@@ -58,7 +60,6 @@ BufferedImagePoolSingleton__initFields = (this_v) ->
     0
 BufferedImagePoolSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedImagePoolSingleton__initFields(this_v)
     return 0
     0
@@ -66,7 +67,6 @@ BufferedImagePoolSingleton__new_0 = ->
     BufferedImagePoolSingleton__clinit()
     this_v = jnew(jcid_BufferedImagePoolSingleton, jsize_BufferedImagePoolSingleton)
     BufferedImagePoolSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedImagePoolSingleton__s_getInstance_0 = ->

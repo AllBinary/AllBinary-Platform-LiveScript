@@ -67,14 +67,19 @@ MouseActionScriptInputData__sset_MOVE_Y = (v) ->
     return v
     0
 MouseActionScriptInputData__clinit = ->
+    if (MouseActionScriptInputData__sinit == 2) then return jr_clinitErroneous(jcid_MouseActionScriptInputData)
     if (MouseActionScriptInputData__sinit != 0) then return 0
     MouseActionScriptInputData__sinit := 1
-    Object__clinit()
-    MouseActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_c6326eec446e2878"))
-    MouseActionScriptInputData__sv_BUTTONS := jr_str(jr_lit("jls_2e310e28bef9ea69"))
-    MouseActionScriptInputData__sv_MOVE := jr_str(jr_lit("jls_18f65c8211363b33"))
-    MouseActionScriptInputData__sv_MOVE_X := jr_str(jr_lit("jls_820ec66857c8de49"))
-    MouseActionScriptInputData__sv_MOVE_Y := jr_str(jr_lit("jls_773c5fd90087d534"))
+    try
+        Object__clinit()
+        MouseActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_c6326eec446e2878"))
+        MouseActionScriptInputData__sv_BUTTONS := jr_str(jr_lit("jls_2e310e28bef9ea69"))
+        MouseActionScriptInputData__sv_MOVE := jr_str(jr_lit("jls_18f65c8211363b33"))
+        MouseActionScriptInputData__sv_MOVE_X := jr_str(jr_lit("jls_820ec66857c8de49"))
+        MouseActionScriptInputData__sv_MOVE_Y := jr_str(jr_lit("jls_773c5fd90087d534"))
+    catch jx_clinit
+        MouseActionScriptInputData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MouseActionScriptInputData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ MouseActionScriptInputData__initFields = (this_v) ->
     0
 MouseActionScriptInputData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MouseActionScriptInputData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ MouseActionScriptInputData__new_0 = ->
     MouseActionScriptInputData__clinit()
     this_v = jnew(jcid_MouseActionScriptInputData, jsize_MouseActionScriptInputData)
     MouseActionScriptInputData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

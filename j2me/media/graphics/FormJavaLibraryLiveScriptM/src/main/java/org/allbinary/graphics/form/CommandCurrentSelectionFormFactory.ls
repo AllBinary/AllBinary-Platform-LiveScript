@@ -17,9 +17,14 @@
 # jclass CommandCurrentSelectionFormFactory extends Object
 CommandCurrentSelectionFormFactory__sinit = 0
 CommandCurrentSelectionFormFactory__clinit = ->
+    if (CommandCurrentSelectionFormFactory__sinit == 2) then return jr_clinitErroneous(jcid_CommandCurrentSelectionFormFactory)
     if (CommandCurrentSelectionFormFactory__sinit != 0) then return 0
     CommandCurrentSelectionFormFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CommandCurrentSelectionFormFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommandCurrentSelectionFormFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ CommandCurrentSelectionFormFactory__initFields = (this_v) ->
     0
 CommandCurrentSelectionFormFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommandCurrentSelectionFormFactory__initFields(this_v)
     0
 CommandCurrentSelectionFormFactory__new_0 = ->
     CommandCurrentSelectionFormFactory__clinit()
     this_v = jnew(jcid_CommandCurrentSelectionFormFactory, jsize_CommandCurrentSelectionFormFactory)
     CommandCurrentSelectionFormFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = (p_title, p_items, p_rectangle, p_formType, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) ->
@@ -47,11 +50,9 @@ CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = (p_title, p_ite
     l_moveForSmallScreen = p_moveForSmallScreen
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isFeature_1__hO__xTouchFeature(Features__s_getInstance_0(), jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0())) != 0)
         l_scrollSelectionForm = CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor)
-        if (jexc != 0) then return 0
-        jm_init_2__hOO(l_scrollSelectionForm, l_rectangle, l_formType)
-        if (jexc != 0) then return 0
+        jm_init_2__hOO__xRectangle_FormType(l_scrollSelectionForm, l_rectangle, l_formType)
         return l_scrollSelectionForm
     else
         return ScrollSelectionFormNoneFactory__s_getInstance_0()

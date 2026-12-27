@@ -67,14 +67,19 @@ UrlGlobalsData__sset_MAINPATH = (v) ->
     return v
     0
 UrlGlobalsData__clinit = ->
+    if (UrlGlobalsData__sinit == 2) then return jr_clinitErroneous(jcid_UrlGlobalsData)
     if (UrlGlobalsData__sinit != 0) then return 0
     UrlGlobalsData__sinit := 1
-    Object__clinit()
-    UrlGlobalsData__sv_NAME := jr_str(jr_lit("jls_27b9e39c2cb286ad"))
-    UrlGlobalsData__sv_WEBAPPPATH := jr_str(jr_lit("jls_b5977dbf076845b3"))
-    UrlGlobalsData__sv_TESTINGMODE := jr_str(jr_lit("jls_e978078da24744d5"))
-    UrlGlobalsData__sv_TESTINGHTMLPATH := jr_str(jr_lit("jls_bb2204d7bf7416ed"))
-    UrlGlobalsData__sv_MAINPATH := jr_str(jr_lit("jls_6be8e540dc92ca98"))
+    try
+        Object__clinit()
+        UrlGlobalsData__sv_NAME := jr_str(jr_lit("jls_27b9e39c2cb286ad"))
+        UrlGlobalsData__sv_WEBAPPPATH := jr_str(jr_lit("jls_b5977dbf076845b3"))
+        UrlGlobalsData__sv_TESTINGMODE := jr_str(jr_lit("jls_e978078da24744d5"))
+        UrlGlobalsData__sv_TESTINGHTMLPATH := jr_str(jr_lit("jls_bb2204d7bf7416ed"))
+        UrlGlobalsData__sv_MAINPATH := jr_str(jr_lit("jls_6be8e540dc92ca98"))
+    catch jx_clinit
+        UrlGlobalsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UrlGlobalsData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ UrlGlobalsData__initFields = (this_v) ->
     0
 UrlGlobalsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UrlGlobalsData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ UrlGlobalsData__new_0 = ->
     UrlGlobalsData__clinit()
     this_v = jnew(jcid_UrlGlobalsData, jsize_UrlGlobalsData)
     UrlGlobalsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

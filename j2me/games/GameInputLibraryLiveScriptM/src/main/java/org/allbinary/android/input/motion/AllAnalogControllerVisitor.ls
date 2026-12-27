@@ -17,9 +17,14 @@
 # jclass AllAnalogControllerVisitor extends AnalogControllerVisitor
 AllAnalogControllerVisitor__sinit = 0
 AllAnalogControllerVisitor__clinit = ->
+    if (AllAnalogControllerVisitor__sinit == 2) then return jr_clinitErroneous(jcid_AllAnalogControllerVisitor)
     if (AllAnalogControllerVisitor__sinit != 0) then return 0
     AllAnalogControllerVisitor__sinit := 1
-    AnalogControllerVisitor__clinit()
+    try
+        AnalogControllerVisitor__clinit()
+    catch jx_clinit
+        AllAnalogControllerVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllAnalogControllerVisitor__initFields = (this_v) ->
@@ -27,21 +32,18 @@ AllAnalogControllerVisitor__initFields = (this_v) ->
     0
 AllAnalogControllerVisitor__init_0 = (this_v) ->
     AnalogControllerVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllAnalogControllerVisitor__initFields(this_v)
     0
 AllAnalogControllerVisitor__new_0 = ->
     AllAnalogControllerVisitor__clinit()
     this_v = jnew(jcid_AllAnalogControllerVisitor, jsize_AllAnalogControllerVisitor)
     AllAnalogControllerVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllAnalogControllerVisitor__m_process_2__pOO = (this_v, p_allbinaryLayerManager, p_analogLocationInputProcessor) ->
+AllAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = (this_v, p_allbinaryLayerManager, p_analogLocationInputProcessor) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
     l_analogLocationInputList = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_analogLocationInput = 0
     l_index = ji((jm_size_0(l_analogLocationInputList) - 1))
     jfirst_N68345 = 1
@@ -50,10 +52,7 @@ AllAnalogControllerVisitor__m_process_2__pOO = (this_v, p_allbinaryLayerManager,
         jfirst_N68345 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         l_analogLocationInput = jm_get_1__hI(l_analogLocationInputList, l_index)
-        if (jexc != 0) then break
-        jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_process_2__hOO__xAllBinaryLayerManager_AnalogLocationInput(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput)
     return 0
     0
 

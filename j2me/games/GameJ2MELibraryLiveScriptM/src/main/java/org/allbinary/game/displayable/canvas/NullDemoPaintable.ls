@@ -27,10 +27,15 @@ NullDemoPaintable__sset_NULL_DEMO_PAINTABLE = (v) ->
     return v
     0
 NullDemoPaintable__clinit = ->
+    if (NullDemoPaintable__sinit == 2) then return jr_clinitErroneous(jcid_NullDemoPaintable)
     if (NullDemoPaintable__sinit != 0) then return 0
     NullDemoPaintable__sinit := 1
-    Object__clinit()
-    NullDemoPaintable__sv_NULL_DEMO_PAINTABLE := NullDemoPaintable__new_0()
+    try
+        Object__clinit()
+        NullDemoPaintable__sv_NULL_DEMO_PAINTABLE := NullDemoPaintable__new_0()
+    catch jx_clinit
+        NullDemoPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullDemoPaintable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullDemoPaintable__initFields = (this_v) ->
     0
 NullDemoPaintable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullDemoPaintable__initFields(this_v)
     0
 NullDemoPaintable__new_0 = ->
     NullDemoPaintable__clinit()
     this_v = jnew(jcid_NullDemoPaintable, jsize_NullDemoPaintable)
     NullDemoPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullDemoPaintable__m_showGamePaintable_0 = (this_v) ->

@@ -57,13 +57,18 @@ EmailServerConfigurationData__sset_PASSWORD = (v) ->
     return v
     0
 EmailServerConfigurationData__clinit = ->
+    if (EmailServerConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_EmailServerConfigurationData)
     if (EmailServerConfigurationData__sinit != 0) then return 0
     EmailServerConfigurationData__sinit := 1
-    Object__clinit()
-    EmailServerConfigurationData__sv_NAME := jr_str(jr_lit("jls_a6b123ee6008941b"))
-    EmailServerConfigurationData__sv_SERVER := jr_str(jr_lit("jls_b36c2d5acc96a8f0"))
-    EmailServerConfigurationData__sv_ACCOUNT := jr_str(jr_lit("jls_7c9f450cd0ef59f7"))
-    EmailServerConfigurationData__sv_PASSWORD := jr_str(jr_lit("jls_76c18e83488ae79a"))
+    try
+        Object__clinit()
+        EmailServerConfigurationData__sv_NAME := jr_str(jr_lit("jls_a6b123ee6008941b"))
+        EmailServerConfigurationData__sv_SERVER := jr_str(jr_lit("jls_b36c2d5acc96a8f0"))
+        EmailServerConfigurationData__sv_ACCOUNT := jr_str(jr_lit("jls_7c9f450cd0ef59f7"))
+        EmailServerConfigurationData__sv_PASSWORD := jr_str(jr_lit("jls_76c18e83488ae79a"))
+    catch jx_clinit
+        EmailServerConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailServerConfigurationData__initFields = (this_v) ->
@@ -71,7 +76,6 @@ EmailServerConfigurationData__initFields = (this_v) ->
     0
 EmailServerConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfigurationData__initFields(this_v)
     return 0
     0
@@ -79,7 +83,6 @@ EmailServerConfigurationData__new_0 = ->
     EmailServerConfigurationData__clinit()
     this_v = jnew(jcid_EmailServerConfigurationData, jsize_EmailServerConfigurationData)
     EmailServerConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,26 +18,28 @@
 # jfield Init commonStrings
 Init__sinit = 0
 Init__clinit = ->
+    if (Init__sinit == 2) then return jr_clinitErroneous(jcid_Init)
     if (Init__sinit != 0) then return 0
     Init__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Init__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Init__initFields = (this_v) ->
     Init__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Init__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Init__initFields(this_v)
     0
 Init__new_0 = ->
     Init__clinit()
     this_v = jnew(jcid_Init, jsize_Init)
     Init__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Init__m_init_0 = (this_v) ->

@@ -17,9 +17,14 @@
 # jclass BasicArrayListD extends BasicArrayListS
 BasicArrayListD__sinit = 0
 BasicArrayListD__clinit = ->
+    if (BasicArrayListD__sinit == 2) then return jr_clinitErroneous(jcid_BasicArrayListD)
     if (BasicArrayListD__sinit != 0) then return 0
     BasicArrayListD__sinit := 1
-    BasicArrayListS__clinit()
+    try
+        BasicArrayListS__clinit()
+    catch jx_clinit
+        BasicArrayListD__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicArrayListD__initFields = (this_v) ->
@@ -27,7 +32,6 @@ BasicArrayListD__initFields = (this_v) ->
     0
 BasicArrayListD__init_0 = (this_v) ->
     BasicArrayListS__init_1(this_v, 7)
-    if (jexc != 0) then return 0
     BasicArrayListD__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ BasicArrayListD__new_0 = ->
     BasicArrayListD__clinit()
     this_v = jnew(jcid_BasicArrayListD, jsize_BasicArrayListD)
     BasicArrayListD__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

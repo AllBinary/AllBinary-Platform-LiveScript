@@ -17,9 +17,14 @@
 # jclass TouchButtonVisitor extends Object
 TouchButtonVisitor__sinit = 0
 TouchButtonVisitor__clinit = ->
+    if (TouchButtonVisitor__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonVisitor)
     if (TouchButtonVisitor__sinit != 0) then return 0
     TouchButtonVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TouchButtonVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonVisitor__initFields = (this_v) ->
@@ -27,17 +32,15 @@ TouchButtonVisitor__initFields = (this_v) ->
     0
 TouchButtonVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TouchButtonVisitor__initFields(this_v)
     0
 TouchButtonVisitor__new_0 = ->
     TouchButtonVisitor__clinit()
     this_v = jnew(jcid_TouchButtonVisitor, jsize_TouchButtonVisitor)
     TouchButtonVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TouchButtonVisitor__m_process_2__pOS = (this_v, p_touchButtonInput, p_string) ->
+TouchButtonVisitor__m_process_2__pOS__xTouchButtonInput_String = (this_v, p_touchButtonInput, p_string) ->
     l_touchButtonInput = p_touchButtonInput
     l_string = p_string
     return 0

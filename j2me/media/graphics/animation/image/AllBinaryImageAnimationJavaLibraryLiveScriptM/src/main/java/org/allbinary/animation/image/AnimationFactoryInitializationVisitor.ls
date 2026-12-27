@@ -18,9 +18,14 @@
 # jfield AnimationFactoryInitializationVisitor width height dx dy originalDx originalDy
 AnimationFactoryInitializationVisitor__sinit = 0
 AnimationFactoryInitializationVisitor__clinit = ->
+    if (AnimationFactoryInitializationVisitor__sinit == 2) then return jr_clinitErroneous(jcid_AnimationFactoryInitializationVisitor)
     if (AnimationFactoryInitializationVisitor__sinit != 0) then return 0
     AnimationFactoryInitializationVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AnimationFactoryInitializationVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationFactoryInitializationVisitor__initFields = (this_v) ->
@@ -28,14 +33,12 @@ AnimationFactoryInitializationVisitor__initFields = (this_v) ->
     0
 AnimationFactoryInitializationVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnimationFactoryInitializationVisitor__initFields(this_v)
     0
 AnimationFactoryInitializationVisitor__new_0 = ->
     AnimationFactoryInitializationVisitor__clinit()
     this_v = jnew(jcid_AnimationFactoryInitializationVisitor, jsize_AnimationFactoryInitializationVisitor)
     AnimationFactoryInitializationVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationFactoryInitializationVisitor__m_visit_0 = (this_v) ->
@@ -43,25 +46,15 @@ AnimationFactoryInitializationVisitor__m_visit_0 = (this_v) ->
     0
 AnimationFactoryInitializationVisitor__m_toString_0 = (this_v) ->
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonLabels = CommonLabels__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_appendfloat_1__hD(jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(PositionStrings__s_getInstance_0())), jr_f32(AnimationFactoryInitializationVisitor__uget_dx(this_v)))
-    if (jexc != 0) then return 0
     jm_appendfloat_1__hD(jm_append_1__hS(l_stringBuffer, jgetf_DY_LABEL(PositionStrings__s_getInstance_0())), jr_f32(AnimationFactoryInitializationVisitor__uget_dy(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, AnimationFactoryInitializationVisitor__uget_width(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, AnimationFactoryInitializationVisitor__uget_height(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

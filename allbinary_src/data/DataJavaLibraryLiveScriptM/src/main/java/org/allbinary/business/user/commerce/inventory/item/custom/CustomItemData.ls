@@ -27,10 +27,15 @@ CustomItemData__sset_PACKAGE = (v) ->
     return v
     0
 CustomItemData__clinit = ->
+    if (CustomItemData__sinit == 2) then return jr_clinitErroneous(jcid_CustomItemData)
     if (CustomItemData__sinit != 0) then return 0
     CustomItemData__sinit := 1
-    Object__clinit()
-    CustomItemData__sv_PACKAGE := jr_str(jr_lit("jls_c98c0a385c8269b5"))
+    try
+        Object__clinit()
+        CustomItemData__sv_PACKAGE := jr_str(jr_lit("jls_c98c0a385c8269b5"))
+    catch jx_clinit
+        CustomItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomItemData__initFields = (this_v) ->
@@ -38,14 +43,12 @@ CustomItemData__initFields = (this_v) ->
     0
 CustomItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CustomItemData__initFields(this_v)
     0
 CustomItemData__new_0 = ->
     CustomItemData__clinit()
     this_v = jnew(jcid_CustomItemData, jsize_CustomItemData)
     CustomItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

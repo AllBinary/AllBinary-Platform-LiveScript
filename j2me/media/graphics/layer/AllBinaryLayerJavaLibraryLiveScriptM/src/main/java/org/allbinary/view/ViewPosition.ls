@@ -18,14 +18,18 @@
 # jfield ViewPosition allbinaryLayer
 ViewPosition__sinit = 0
 ViewPosition__clinit = ->
+    if (ViewPosition__sinit == 2) then return jr_clinitErroneous(jcid_ViewPosition)
     if (ViewPosition__sinit != 0) then return 0
     ViewPosition__sinit := 1
-    ViewPositionBase__clinit()
+    try
+        ViewPositionBase__clinit()
+    catch jx_clinit
+        ViewPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewPosition__initFields = (this_v) ->
     ViewPosition__uset_allbinaryLayer(this_v, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
-    if (jexc != 0) then return 0
     return 0
     0
 ViewPosition__s_getInstanceD_0 = ->
@@ -38,7 +42,6 @@ ViewPosition__init_3 = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     ViewPositionBase__init_3(this_v, l_x, l_y, l_z)
-    if (jexc != 0) then return 0
     ViewPosition__initFields(this_v)
     return 0
     0
@@ -46,7 +49,6 @@ ViewPosition__new_3 = (p_x, p_y, p_z) ->
     ViewPosition__clinit()
     this_v = jnew(jcid_ViewPosition, jsize_ViewPosition)
     ViewPosition__init_3(this_v, p_x, p_y, p_z)
-    if (jexc != 0) then return 0
     return this_v
     0
 ViewPosition__m_getX_0 = (this_v) ->
@@ -73,7 +75,7 @@ ViewPosition__m_getZ2_0 = (this_v) ->
     return ji((jladd(jm_getZ_0(this_v), jm_getDepth_0(ViewPosition__uget_allbinaryLayer(this_v)))))
     return 0
     0
-ViewPosition__m_setAllbinaryLayer_1__pO = (this_v, p_allbinaryLayer) ->
+ViewPosition__m_setAllbinaryLayer_1__pO__xAny = (this_v, p_allbinaryLayer) ->
     l_allbinaryLayer = p_allbinaryLayer
     ViewPosition__uset_allbinaryLayer(this_v, l_allbinaryLayer)
     return 0

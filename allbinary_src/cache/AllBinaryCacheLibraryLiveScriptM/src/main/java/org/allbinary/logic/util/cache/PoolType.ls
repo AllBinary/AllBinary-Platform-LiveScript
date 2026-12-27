@@ -18,9 +18,14 @@
 # jfield PoolType cacheType
 PoolType__sinit = 0
 PoolType__clinit = ->
+    if (PoolType__sinit == 2) then return jr_clinitErroneous(jcid_PoolType)
     if (PoolType__sinit != 0) then return 0
     PoolType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PoolType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PoolType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PoolType__initFields = (this_v) ->
 PoolType__init_1 = (this_v, p_cacheType) ->
     l_cacheType = p_cacheType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PoolType__initFields(this_v)
     PoolType__uset_cacheType(this_v, l_cacheType)
     return 0
@@ -38,7 +42,6 @@ PoolType__new_1 = (p_cacheType) ->
     PoolType__clinit()
     this_v = jnew(jcid_PoolType, jsize_PoolType)
     PoolType__init_1(this_v, p_cacheType)
-    if (jexc != 0) then return 0
     return this_v
     0
 PoolType__m_getCacheType_0 = (this_v) ->

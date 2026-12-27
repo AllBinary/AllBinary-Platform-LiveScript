@@ -18,9 +18,14 @@
 # jfield BasicUserRole m_int_RoleId role displayValue sessionTimeout sessionInactivityTimeout
 BasicUserRole__sinit = 0
 BasicUserRole__clinit = ->
+    if (BasicUserRole__sinit == 2) then return jr_clinitErroneous(jcid_BasicUserRole)
     if (BasicUserRole__sinit != 0) then return 0
     BasicUserRole__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicUserRole__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicUserRole__initFields = (this_v) ->
@@ -38,7 +43,6 @@ BasicUserRole__new_4 = (p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionIn
     BasicUserRole__clinit()
     this_v = jnew(jcid_BasicUserRole, jsize_BasicUserRole)
     BasicUserRole__init_4(this_v, p_aRole, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicUserRole__init_5 = (this_v, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) ->
@@ -48,22 +52,19 @@ BasicUserRole__init_5 = (this_v, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSe
     l_aSessionTimeout = p_aSessionTimeout
     l_aSessionInactivityTimeout = p_aSessionInactivityTimeout
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicUserRole__initFields(this_v)
     BasicUserRole__uset_m_int_RoleId(this_v, l_a_int_RoleId)
     BasicUserRole__uset_role(this_v, l_aRole)
     BasicUserRole__uset_displayValue(this_v, l_aDisplayValue)
     BasicUserRole__uset_sessionTimeout(this_v, l_aSessionTimeout)
     BasicUserRole__uset_sessionInactivityTimeout(this_v, l_aSessionInactivityTimeout)
-    jm_add_1__hO(jgetf_roleVector(BasicUserRoles__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xBasicUserRole(jgetf_roleVector(BasicUserRoles__s_getInstance_0()), this_v)
     return 0
     0
 BasicUserRole__new_5 = (p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout) ->
     BasicUserRole__clinit()
     this_v = jnew(jcid_BasicUserRole, jsize_BasicUserRole)
     BasicUserRole__init_5(this_v, p_aRole, p_aDisplayValue, p_a_int_RoleId, p_aSessionTimeout, p_aSessionInactivityTimeout)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicUserRole__m_getRoleId_0 = (this_v) ->
@@ -82,7 +83,7 @@ BasicUserRole__m_getSessionInactivityTimeout_0 = (this_v) ->
     return BasicUserRole__uget_sessionInactivityTimeout(this_v)
     return 0
     0
-BasicUserRole__m_equals_1__pO = (this_v, p_basicUserRole) ->
+BasicUserRole__m_equals_1__pO__xBasicUserRole = (this_v, p_basicUserRole) ->
     l_basicUserRole = p_basicUserRole
     if ((if (jm_getRoleId_0(this_v) == jm_getRoleId_0(l_basicUserRole)) then 1 else 0) != 0) then return 1
     return 0

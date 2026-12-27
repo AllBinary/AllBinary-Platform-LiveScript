@@ -28,67 +28,49 @@ BasicUserRoleFactory__sset_instance = (v) ->
     return v
     0
 BasicUserRoleFactory__clinit = ->
+    if (BasicUserRoleFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicUserRoleFactory)
     if (BasicUserRoleFactory__sinit != 0) then return 0
     BasicUserRoleFactory__sinit := 1
-    Object__clinit()
-    BasicUserRoleFactory__sv_instance := BasicUserRoleFactory__new_0()
+    try
+        Object__clinit()
+        BasicUserRoleFactory__sv_instance := BasicUserRoleFactory__new_0()
+    catch jx_clinit
+        BasicUserRoleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicUserRoleFactory__initFields = (this_v) ->
     BasicUserRoleFactory__uset_INACTIVITYTIMEOUT(this_v, 360000000)
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_CUSTOMERTIMEOUT(this_v, 360000000)
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_CUSTOMERMAXSESSIONTIME(this_v, 360000000)
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_MAXSESSIONTIME(this_v, 360000000)
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_INSTALLER(this_v, BasicUserRole__new_4(jr_str(jr_lit("jls_c51979f6ab20d5ec")), 16, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_ADMINISTRATOR(this_v, BasicUserRole__new_4(jr_str(jr_lit("jls_d643225da54e2a32")), 0, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_CUSTOMER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_375d4046e9210d66")), jr_str(jr_lit("jls_e01a96ec76080565")), 1, BasicUserRoleFactory__uget_CUSTOMERTIMEOUT(this_v), BasicUserRoleFactory__uget_CUSTOMERMAXSESSIONTIME(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_SUBSCRIBERCUSTOMER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_a5abff5b5d4512b7")), jr_str(jr_lit("jls_8ca6dfcc90036dca")), 2, BasicUserRoleFactory__uget_CUSTOMERTIMEOUT(this_v), BasicUserRoleFactory__uget_CUSTOMERMAXSESSIONTIME(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_WHOLESALECUSTOMER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_6ca8b1b035dec5a8")), jr_str(jr_lit("jls_2c97de95632b753f")), 3, BasicUserRoleFactory__uget_CUSTOMERTIMEOUT(this_v), BasicUserRoleFactory__uget_CUSTOMERMAXSESSIONTIME(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_STOREMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_071a1eb7ed0854a0")), jr_str(jr_lit("jls_74cd618957ea9d10")), 4, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_PRODUCTMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_f099b11202da8f3b")), jr_str(jr_lit("jls_a1fef5d43a9a294a")), 5, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_CUSTOMERMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_0316b2952320f4f1")), jr_str(jr_lit("jls_863abb754a78c785")), 6, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_PAYMENTMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_6eebb8beefc54e80")), jr_str(jr_lit("jls_15df48fa1ce21365")), 7, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_ORDERMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_37a4cddf3478f439")), jr_str(jr_lit("jls_3556f81a203f4f4e")), 8, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_WEBMANAGER(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_4649fd54a5ecba51")), jr_str(jr_lit("jls_3be4a1c8597c203b")), 9, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_REVIEWER(this_v, BasicUserRole__new_4(jr_str(jr_lit("jls_6b989c49cc134814")), 10, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_SHIPPING(this_v, BasicUserRole__new_4(jr_str(jr_lit("jls_f99b6401c2041c9a")), 11, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_ADJUSTER(this_v, BasicUserRole__new_4(jr_str(jr_lit("jls_4c5902862b408561")), 12, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_WORKFLOWEDITOR(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_170bbdb0132678f6")), jr_str(jr_lit("jls_3d8afc26c6280e7c")), 13, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_WIZARD(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_39fa5c7772d109cc")), jr_str(jr_lit("jls_d6186f3802a2d9b8")), 14, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     BasicUserRoleFactory__uset_VIEWEDITOR(this_v, BasicUserRole__new_5(jr_str(jr_lit("jls_266a8353848b056d")), jr_str(jr_lit("jls_c2b904bf02792e5a")), 15, BasicUserRoleFactory__uget_MAXSESSIONTIME(this_v), BasicUserRoleFactory__uget_INACTIVITYTIMEOUT(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicUserRoleFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicUserRoleFactory__initFields(this_v)
     0
 BasicUserRoleFactory__new_0 = ->
     BasicUserRoleFactory__clinit()
     this_v = jnew(jcid_BasicUserRoleFactory, jsize_BasicUserRoleFactory)
     BasicUserRoleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicUserRoleFactory__s_getInstance_0 = ->

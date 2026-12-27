@@ -18,9 +18,14 @@
 # jfield AbstractInputAutomationFactory name jPanel helpSet
 AbstractInputAutomationFactory__sinit = 0
 AbstractInputAutomationFactory__clinit = ->
+    if (AbstractInputAutomationFactory__sinit == 2) then return jr_clinitErroneous(jcid_AbstractInputAutomationFactory)
     if (AbstractInputAutomationFactory__sinit != 0) then return 0
     AbstractInputAutomationFactory__sinit := 1
-    InputAutomationModuleFactoryInterface__clinit()
+    try
+        InputAutomationModuleFactoryInterface__clinit()
+    catch jx_clinit
+        AbstractInputAutomationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbstractInputAutomationFactory__initFields = (this_v) ->
@@ -31,7 +36,6 @@ AbstractInputAutomationFactory__init_3 = (this_v, p_name, p_jPanel, p_helpSet) -
     l_jPanel = p_jPanel
     l_helpSet = p_helpSet
     InputAutomationModuleFactoryInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     AbstractInputAutomationFactory__initFields(this_v)
     AbstractInputAutomationFactory__uset_name(this_v, l_name)
     AbstractInputAutomationFactory__uset_jPanel(this_v, l_jPanel)
@@ -42,28 +46,23 @@ AbstractInputAutomationFactory__new_3 = (p_name, p_jPanel, p_helpSet) ->
     AbstractInputAutomationFactory__clinit()
     this_v = jnew(jcid_AbstractInputAutomationFactory, jsize_AbstractInputAutomationFactory)
     AbstractInputAutomationFactory__init_3(this_v, p_name, p_jPanel, p_helpSet)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbstractInputAutomationFactory__init_2 = (this_v, p_name, p_jPanel) ->
     l_name = p_name
     l_jPanel = p_jPanel
     InputAutomationModuleFactoryInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     AbstractInputAutomationFactory__initFields(this_v)
     AbstractInputAutomationFactory__uset_name(this_v, l_name)
     AbstractInputAutomationFactory__uset_jPanel(this_v, l_jPanel)
     l_url = jm_getResource_1__hS(jr_classNameOf(this_v), jr_str(jr_lit("jls_0ae6e144978bf67b")))
-    if (jexc != 0) then return 0
-    AbstractInputAutomationFactory__uset_helpSet(this_v, jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0(), l_url))
-    if (jexc != 0) then return 0
+    AbstractInputAutomationFactory__uset_helpSet(this_v, jm_getHelpSet_1__hO__xURL(JavaHelpUtil__s_getInstance_0(), l_url))
     return 0
     0
 AbstractInputAutomationFactory__new_2 = (p_name, p_jPanel) ->
     AbstractInputAutomationFactory__clinit()
     this_v = jnew(jcid_AbstractInputAutomationFactory, jsize_AbstractInputAutomationFactory)
     AbstractInputAutomationFactory__init_2(this_v, p_name, p_jPanel)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbstractInputAutomationFactory__m_getName_0 = (this_v) ->

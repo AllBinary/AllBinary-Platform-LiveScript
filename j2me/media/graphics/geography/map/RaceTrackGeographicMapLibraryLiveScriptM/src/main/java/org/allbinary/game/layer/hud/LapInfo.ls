@@ -28,10 +28,15 @@ LapInfo__sset_NULL_LAP_INFO = (v) ->
     return v
     0
 LapInfo__clinit = ->
+    if (LapInfo__sinit == 2) then return jr_clinitErroneous(jcid_LapInfo)
     if (LapInfo__sinit != 0) then return 0
     LapInfo__sinit := 1
-    Object__clinit()
-    LapInfo__sv_NULL_LAP_INFO := LapInfo__new_1(((0 - 1)))
+    try
+        Object__clinit()
+        LapInfo__sv_NULL_LAP_INFO := LapInfo__new_1((0 - 1))
+    catch jx_clinit
+        LapInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LapInfo__initFields = (this_v) ->
@@ -40,7 +45,6 @@ LapInfo__initFields = (this_v) ->
 LapInfo__init_1 = (this_v, p_totalLaps) ->
     l_totalLaps = p_totalLaps
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LapInfo__initFields(this_v)
     LapInfo__uset_totalLaps(this_v, l_totalLaps)
     LapInfo__uset_numberOfLaps(this_v, 1)
@@ -50,7 +54,6 @@ LapInfo__new_1 = (p_totalLaps) ->
     LapInfo__clinit()
     this_v = jnew(jcid_LapInfo, jsize_LapInfo)
     LapInfo__init_1(this_v, p_totalLaps)
-    if (jexc != 0) then return 0
     return this_v
     0
 LapInfo__m_add_0 = (this_v) ->
@@ -72,19 +75,12 @@ LapInfo__m_isDone_0 = (this_v) ->
     0
 LapInfo__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ce8bef1691b92fba")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isDone_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c1528bdd23c251f2")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getCurrentLap_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_76d3065dc70aa564")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getTotalLaps_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -18,9 +18,14 @@
 # jfield RaceTrackGeographicMap customMapGenerator
 RaceTrackGeographicMap__sinit = 0
 RaceTrackGeographicMap__clinit = ->
+    if (RaceTrackGeographicMap__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackGeographicMap)
     if (RaceTrackGeographicMap__sinit != 0) then return 0
     RaceTrackGeographicMap__sinit := 1
-    BaseRaceTrackGeographicMap__clinit()
+    try
+        BaseRaceTrackGeographicMap__clinit()
+    catch jx_clinit
+        RaceTrackGeographicMap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackGeographicMap__initFields = (this_v) ->
@@ -34,58 +39,42 @@ RaceTrackGeographicMap__init_7 = (this_v, p_raceTrackInfo, p_raceTrackData, p_ti
     l_geographicMapCellPositionBaseFactory = p_geographicMapCellPositionBaseFactory
     l_geographicMapCellTypeFactory = p_geographicMapCellTypeFactory
     l_customMapGeneratorBaseFactory = p_customMapGeneratorBaseFactory
-    BaseRaceTrackGeographicMap__init_7(this_v, l_raceTrackInfo, l_raceTrackData, jm_getInstance_2__hOO(l_tiledLayerFactoryInterface, l_raceTrackInfo, l_raceTrackData), jm_getInstance_5__hOOOOO(BasicGeographicMapFactory__new_0(), l_raceTrackInfo, l_raceTrackData, l_tiledLayerFactoryInterface, l_geographicMapCellPositionFactoryInterface, l_geographicMapCellTypeFactory), l_geographicMapCellPositionFactoryInterface, l_geographicMapCellPositionBaseFactory, l_geographicMapCellTypeFactory)
-    if (jexc != 0) then return 0
+    BaseRaceTrackGeographicMap__init_7(this_v, l_raceTrackInfo, l_raceTrackData, jm_getInstance_2__hOO__xRaceTrackInfo_RaceTrackData(l_tiledLayerFactoryInterface, l_raceTrackInfo, l_raceTrackData), jm_getInstance_5__hOOOOO__xRaceTrackInfo_RaceTrackData_AllBinaryTiledLayerFactoryInterface_GeographicMapCellPositionFactoryInterface_GeographicMapCellTypeFactory(BasicGeographicMapFactory__new_0(), l_raceTrackInfo, l_raceTrackData, l_tiledLayerFactoryInterface, l_geographicMapCellPositionFactoryInterface, l_geographicMapCellTypeFactory), l_geographicMapCellPositionFactoryInterface, l_geographicMapCellPositionBaseFactory, l_geographicMapCellTypeFactory)
     RaceTrackGeographicMap__initFields(this_v)
-    RaceTrackGeographicMap__uset_customMapGenerator(this_v, jm_create_1__hO(l_customMapGeneratorBaseFactory, this_v))
-    if (jexc != 0) then return 0
+    RaceTrackGeographicMap__uset_customMapGenerator(this_v, jm_create_1__hO__xRaceTrackGeographicMap(l_customMapGeneratorBaseFactory, this_v))
     return 0
     0
 RaceTrackGeographicMap__new_7 = (p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory) ->
     RaceTrackGeographicMap__clinit()
     this_v = jnew(jcid_RaceTrackGeographicMap, jsize_RaceTrackGeographicMap)
     RaceTrackGeographicMap__init_7(this_v, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackGeographicMap__m_getCustomMapGenerator_0 = (this_v) ->
     return RaceTrackGeographicMap__uget_customMapGenerator(this_v)
     return 0
     0
-RaceTrackGeographicMap__m_isValid_1__pO = (this_v, p_geographicMapCellPosition) ->
+RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     l_customMapArray = jm_getCustomMapArray_0(RaceTrackGeographicMap__uget_customMapGenerator(this_v))
-    if (jexc != 0) then return 0
     if ((if (jm_getColumn_0(l_geographicMapCellPosition) >= jr_alen(jr_aget(l_customMapArray, 0))) then 1 else 0) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0306bd5a9f88a32d")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, jm_getColumn_0(l_geographicMapCellPosition))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_deacf8b85b939fc3")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, jr_alen(jr_aget(l_customMapArray, 0)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(RaceTrackGeographicMap__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_RaceTrackGeographicMap_String(RaceTrackGeographicMap__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this_v)))
         if ((if (jm_getColumn_0(l_geographicMapCellPosition) == jr_alen(jr_aget(l_customMapArray, 0))) then 1 else 0) != 0)
             return 1
         else
             return 0
     else if ((if (jm_getRow_0(l_geographicMapCellPosition) > jr_alen(l_customMapArray)) then 1 else 0) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0ec93f33dafb7cae")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, jm_getRow_0(l_geographicMapCellPosition))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_deacf8b85b939fc3")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, jr_alen(l_customMapArray))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(RaceTrackGeographicMap__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_RaceTrackGeographicMap_String(RaceTrackGeographicMap__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this_v)))
         if ((if (jm_getRow_0(l_geographicMapCellPosition) == jr_alen(l_customMapArray)) then 1 else 0) != 0)
             return 1
         else

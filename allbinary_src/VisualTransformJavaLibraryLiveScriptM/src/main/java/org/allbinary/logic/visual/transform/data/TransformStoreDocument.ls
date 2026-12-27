@@ -18,78 +18,71 @@
 # jfield TransformStoreDocument logUtil
 TransformStoreDocument__sinit = 0
 TransformStoreDocument__clinit = ->
+    if (TransformStoreDocument__sinit == 2) then return jr_clinitErroneous(jcid_TransformStoreDocument)
     if (TransformStoreDocument__sinit != 0) then return 0
     TransformStoreDocument__sinit := 1
-    TransformHttpRequestDocument__clinit()
+    try
+        TransformHttpRequestDocument__clinit()
+    catch jx_clinit
+        TransformStoreDocument__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformStoreDocument__initFields = (this_v) ->
     TransformStoreDocument__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformStoreDocument__init_2 = (this_v, p_pageContext, p_weblisketSession) ->
     l_pageContext = p_pageContext
     l_weblisketSession = p_weblisketSession
     TransformHttpRequestDocument__init_2(this_v, l_pageContext, l_weblisketSession)
-    if (jexc != 0) then return 0
     TransformStoreDocument__initFields(this_v)
-    loop
-        l_storeName = jm_getStoreName_0(l_weblisketSession)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformStoreDocument__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_47300e39588187e8")), l_storeName), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        jm_appendChild_1__hU(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS(l_storeName), jm_getDoc_0(this_v)))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hU(RequestParams__new_1(jm_getRequest_0(l_pageContext)), jm_getDoc_0(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_storeName = jm_getStoreName_0(l_weblisketSession)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformStoreDocument_String(TransformStoreDocument__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_47300e39588187e8")), l_storeName), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)))
+            jm_appendChild_1__hO__xNode(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hO__xDocument(StoreFrontViewFactory__s_getInstance_1__hS(l_storeName), jm_getDoc_0(this_v)))
+            jm_appendChild_1__hO__xNode(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hO__xDocument(RequestParams__new_1(jm_getRequest_0(l_pageContext)), jm_getDoc_0(this_v)))
+            break
+    catch jx_N70289
+        jr_caught(jx_N70289)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil(this_v), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformStoreDocument_String_Exception(TransformStoreDocument__uget_logUtil(this_v), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TransformStoreDocument__new_2 = (p_pageContext, p_weblisketSession) ->
     TransformStoreDocument__clinit()
     this_v = jnew(jcid_TransformStoreDocument, jsize_TransformStoreDocument)
     TransformStoreDocument__init_2(this_v, p_pageContext, p_weblisketSession)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformStoreDocument__init_1 = (this_v, p_searchRequest) ->
     l_searchRequest = p_searchRequest
     TransformHttpRequestDocument__init_1(this_v, l_searchRequest)
-    if (jexc != 0) then return 0
     TransformStoreDocument__initFields(this_v)
-    loop
-        jm_appendChild_1__hU(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS(jm_getName_0(jm_getStoreFront_0(l_searchRequest))), jm_getDoc_0(this_v)))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(jm_getBaseNode_0(this_v), jm_getParamsNode_1__hU(jm_getParams_0(l_searchRequest), jm_getDoc_0(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_appendChild_1__hO__xNode(jm_getBaseNode_0(this_v), jm_toXmlNode_1__hO__xDocument(StoreFrontViewFactory__s_getInstance_1__hS(jm_getName_0(jm_getStoreFront_0(l_searchRequest))), jm_getDoc_0(this_v)))
+            jm_appendChild_1__hO__xNode(jm_getBaseNode_0(this_v), jm_getParamsNode_1__hO__xDocument(jm_getParams_0(l_searchRequest), jm_getDoc_0(this_v)))
+            break
+    catch jx_N70914
+        jr_caught(jx_N70914)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil(this_v), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformStoreDocument_String_Exception(TransformStoreDocument__uget_logUtil(this_v), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TransformStoreDocument__new_1 = (p_searchRequest) ->
     TransformStoreDocument__clinit()
     this_v = jnew(jcid_TransformStoreDocument, jsize_TransformStoreDocument)
     TransformStoreDocument__init_1(this_v, p_searchRequest)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

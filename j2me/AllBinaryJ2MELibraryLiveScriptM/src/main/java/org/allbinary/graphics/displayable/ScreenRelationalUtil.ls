@@ -13,10 +13,15 @@ ScreenRelationalUtil__sset_instance = (v) ->
     return v
     0
 ScreenRelationalUtil__clinit = ->
+    if (ScreenRelationalUtil__sinit == 2) then return jr_clinitErroneous(jcid_ScreenRelationalUtil)
     if (ScreenRelationalUtil__sinit != 0) then return 0
     ScreenRelationalUtil__sinit := 1
-    Object__clinit()
-    ScreenRelationalUtil__sv_instance := ScreenRelationalUtil__new_0()
+    try
+        Object__clinit()
+        ScreenRelationalUtil__sv_instance := ScreenRelationalUtil__new_0()
+    catch jx_clinit
+        ScreenRelationalUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenRelationalUtil__initFields = (this_v) ->
@@ -24,14 +29,12 @@ ScreenRelationalUtil__initFields = (this_v) ->
     0
 ScreenRelationalUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenRelationalUtil__initFields(this_v)
     0
 ScreenRelationalUtil__new_0 = ->
     ScreenRelationalUtil__clinit()
     this_v = jnew(jcid_ScreenRelationalUtil, jsize_ScreenRelationalUtil)
     ScreenRelationalUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenRelationalUtil__s_getInstance_0 = ->
@@ -39,7 +42,7 @@ ScreenRelationalUtil__s_getInstance_0 = ->
     return ScreenRelationalUtil__sget_instance()
     return 0
     0
-ScreenRelationalUtil__m_getScaleImage_1__pO = (this_v, p_image) ->
+ScreenRelationalUtil__m_getScaleImage_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
     return jm_getScaleWH_2__hII(this_v, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
     return 0
@@ -55,13 +58,9 @@ ScreenRelationalUtil__m_getScaleWHA_3__pIII = (this_v, p_aWidth, p_aHeight, p_ad
     l_aHeight = p_aHeight
     l_add = p_add
     l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_last = jm_getLast_0(l_displayInfoSingleton)
-    if (jexc != 0) then return 0
     l_width = jr_f32(jr_aget(l_last, jgetf_WIDTH(l_displayInfoSingleton)))
-    if (jexc != 0) then return 0
     l_height = jr_f32(jr_aget(l_last, jgetf_HEIGHT(l_displayInfoSingleton)))
-    if (jexc != 0) then return 0
     l_largestSize = l_width
     if ((if (l_largestSize < l_height) then 1 else 0) != 0) then l_largestSize = l_height
     l_scale = jr_f32(((l_largestSize) / jr_f32(l_aWidth)))

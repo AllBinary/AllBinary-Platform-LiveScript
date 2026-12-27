@@ -18,56 +18,51 @@
 # jfield GenericProfileAction logUtil name genericProfileActionScript genericProfileActionJPanel
 GenericProfileAction__sinit = 0
 GenericProfileAction__clinit = ->
+    if (GenericProfileAction__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileAction)
     if (GenericProfileAction__sinit != 0) then return 0
     GenericProfileAction__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GenericProfileAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileAction__initFields = (this_v) ->
     GenericProfileAction__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileAction__init_2 = (this_v, p_genericProfileActionJPanel, p_node) ->
     l_genericProfileActionJPanel = p_genericProfileActionJPanel
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileAction__initFields(this_v)
     l_actionNameNode = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionData__sget_NAME(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     if ((if (l_actionNameNode != 0) then 1 else 0) != 0)
-        GenericProfileAction__uset_name(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_actionNameNode))
-        if (jexc != 0) then return 0
+        GenericProfileAction__uset_name(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_actionNameNode))
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_35a82b783e450de3"))))
-        if (jexc != 0) then return 0
-    jm_setGenericProfileActionScript_1__hO(this_v, GenericProfileActionScript__new_2(GenericProfileAction__uget_genericProfileActionJPanel(this_v), l_node))
-    if (jexc != 0) then return 0
+    jm_setGenericProfileActionScript_1__hO__xGenericProfileActionScript(this_v, GenericProfileActionScript__new_2(GenericProfileAction__uget_genericProfileActionJPanel(this_v), l_node))
     return 0
     0
 GenericProfileAction__new_2 = (p_genericProfileActionJPanel, p_node) ->
     GenericProfileAction__clinit()
     this_v = jnew(jcid_GenericProfileAction, jsize_GenericProfileAction)
     GenericProfileAction__init_2(this_v, p_genericProfileActionJPanel, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileAction__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileAction__initFields(this_v)
     GenericProfileAction__uset_name(this_v, l_name)
-    jm_setGenericProfileActionScript_1__hO(this_v, GenericProfileActionScript__new_1(GenericProfileAction__uget_genericProfileActionJPanel(this_v)))
-    if (jexc != 0) then return 0
+    jm_setGenericProfileActionScript_1__hO__xGenericProfileActionScript(this_v, GenericProfileActionScript__new_1(GenericProfileAction__uget_genericProfileActionJPanel(this_v)))
     return 0
     0
 GenericProfileAction__new_1 = (p_name) ->
     GenericProfileAction__clinit()
     this_v = jnew(jcid_GenericProfileAction, jsize_GenericProfileAction)
     GenericProfileAction__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileAction__m_getName_0 = (this_v) ->
@@ -81,20 +76,15 @@ GenericProfileAction__m_setName_1__pS = (this_v, p_name) ->
     0
 GenericProfileAction__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, GenericProfileActionData__sget_NAME(), GenericProfileAction__uget_name(this_v))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileAction__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileAction_String(GenericProfileAction__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
     return l_hashMap
     return 0
     0
-GenericProfileAction__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericProfileAction__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, GenericProfileActionData__sget_NAME(), jm_toHashMap_0(this_v))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(GenericProfileAction__u_getGenericProfileActionScript_0(this_v), l_document))
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, GenericProfileActionData__sget_NAME(), jm_toHashMap_0(this_v))
+    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(GenericProfileAction__u_getGenericProfileActionScript_0(this_v), l_document))
     return l_node
     return 0
     0
@@ -102,7 +92,7 @@ GenericProfileAction__m_getGenericProfileActionScript_0 = (this_v) ->
     return GenericProfileAction__uget_genericProfileActionScript(this_v)
     return 0
     0
-GenericProfileAction__m_setGenericProfileActionScript_1__pO = (this_v, p_genericProfileActionScript) ->
+GenericProfileAction__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript = (this_v, p_genericProfileActionScript) ->
     l_genericProfileActionScript = p_genericProfileActionScript
     GenericProfileAction__uset_genericProfileActionScript(this_v, l_genericProfileActionScript)
     return 0

@@ -28,31 +28,31 @@ ServletStrings__sset_instance = (v) ->
     return v
     0
 ServletStrings__clinit = ->
+    if (ServletStrings__sinit == 2) then return jr_clinitErroneous(jcid_ServletStrings)
     if (ServletStrings__sinit != 0) then return 0
     ServletStrings__sinit := 1
-    Object__clinit()
-    ServletStrings__sv_instance := ServletStrings__new_0()
+    try
+        Object__clinit()
+        ServletStrings__sv_instance := ServletStrings__new_0()
+    catch jx_clinit
+        ServletStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ServletStrings__initFields = (this_v) ->
     ServletStrings__uset_DOPOST(this_v, jr_str(jr_lit("jls_c7eeac70bdcebec4")))
-    if (jexc != 0) then return 0
     ServletStrings__uset_DOGET(this_v, jr_str(jr_lit("jls_ef1621b03013f42e")))
-    if (jexc != 0) then return 0
     ServletStrings__uset_REQUEST_EXCEPTION(this_v, jr_str(jr_lit("jls_dce6ecb063df529f")))
-    if (jexc != 0) then return 0
     return 0
     0
 ServletStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ServletStrings__initFields(this_v)
     0
 ServletStrings__new_0 = ->
     ServletStrings__clinit()
     this_v = jnew(jcid_ServletStrings, jsize_ServletStrings)
     ServletStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ServletStrings__s_getInstance_0 = ->

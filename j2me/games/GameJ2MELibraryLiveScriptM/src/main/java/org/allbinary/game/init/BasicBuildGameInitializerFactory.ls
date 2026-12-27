@@ -27,10 +27,15 @@ BasicBuildGameInitializerFactory__sset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY 
     return v
     0
 BasicBuildGameInitializerFactory__clinit = ->
+    if (BasicBuildGameInitializerFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicBuildGameInitializerFactory)
     if (BasicBuildGameInitializerFactory__sinit != 0) then return 0
     BasicBuildGameInitializerFactory__sinit := 1
-    Object__clinit()
-    BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY := BasicBuildGameInitializerFactory__new_0()
+    try
+        Object__clinit()
+        BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY := BasicBuildGameInitializerFactory__new_0()
+    catch jx_clinit
+        BasicBuildGameInitializerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicBuildGameInitializerFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ BasicBuildGameInitializerFactory__initFields = (this_v) ->
     0
 BasicBuildGameInitializerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicBuildGameInitializerFactory__initFields(this_v)
     0
 BasicBuildGameInitializerFactory__new_0 = ->
     BasicBuildGameInitializerFactory__clinit()
     this_v = jnew(jcid_BasicBuildGameInitializerFactory, jsize_BasicBuildGameInitializerFactory)
     BasicBuildGameInitializerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicBuildGameInitializerFactory__m_getInstance_0 = (this_v) ->

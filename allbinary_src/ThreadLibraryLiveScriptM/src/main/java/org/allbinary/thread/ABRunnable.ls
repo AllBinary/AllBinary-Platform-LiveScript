@@ -18,29 +18,31 @@
 # jfield ABRunnable running
 ABRunnable__sinit = 0
 ABRunnable__clinit = ->
+    if (ABRunnable__sinit == 2) then return jr_clinitErroneous(jcid_ABRunnable)
     if (ABRunnable__sinit != 0) then return 0
     ABRunnable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ABRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABRunnable__initFields = (this_v) ->
     ABRunnable__uset_running(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 ABRunnable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABRunnable__initFields(this_v)
     0
 ABRunnable__new_0 = ->
     ABRunnable__clinit()
     this_v = jnew(jcid_ABRunnable, jsize_ABRunnable)
     ABRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ABRunnable__m_setThread_1__pO = (this_v, p_thread) ->
+ABRunnable__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     return 0
     0
@@ -57,7 +59,7 @@ ABRunnable__m_run_0 = (this_v) ->
     return 0
     0
 ABRunnable__m_getType_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 

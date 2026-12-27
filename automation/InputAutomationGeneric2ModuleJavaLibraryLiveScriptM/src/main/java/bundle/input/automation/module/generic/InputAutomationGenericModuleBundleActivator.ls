@@ -17,9 +17,14 @@
 # jclass InputAutomationGenericModuleBundleActivator extends InputAutomationModuleBundleActivator
 InputAutomationGenericModuleBundleActivator__sinit = 0
 InputAutomationGenericModuleBundleActivator__clinit = ->
+    if (InputAutomationGenericModuleBundleActivator__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationGenericModuleBundleActivator)
     if (InputAutomationGenericModuleBundleActivator__sinit != 0) then return 0
     InputAutomationGenericModuleBundleActivator__sinit := 1
-    InputAutomationModuleBundleActivator__clinit()
+    try
+        InputAutomationModuleBundleActivator__clinit()
+    catch jx_clinit
+        InputAutomationGenericModuleBundleActivator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationGenericModuleBundleActivator__initFields = (this_v) ->
@@ -27,7 +32,6 @@ InputAutomationGenericModuleBundleActivator__initFields = (this_v) ->
     0
 InputAutomationGenericModuleBundleActivator__init_0 = (this_v) ->
     InputAutomationModuleBundleActivator__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationGenericModuleBundleActivator__initFields(this_v)
     return 0
     0
@@ -35,16 +39,12 @@ InputAutomationGenericModuleBundleActivator__new_0 = ->
     InputAutomationGenericModuleBundleActivator__clinit()
     this_v = jnew(jcid_InputAutomationGenericModuleBundleActivator, jsize_InputAutomationGenericModuleBundleActivator)
     InputAutomationGenericModuleBundleActivator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationGenericModuleBundleActivator__m_init_0 = (this_v) ->
     l_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_setInputAutomationModuleInterface_1__hU(this_v, jm_getInputAutomationModuleInterfaceArray_0(l_inputAutomationGenericModuleServiceFactory))
-    if (jexc != 0) then return 0
-    jm_setServiceFactory_1__hO(this_v, l_inputAutomationGenericModuleServiceFactory)
-    if (jexc != 0) then return 0
+    jm_setInputAutomationModuleInterface_1__hA__xInputAutomationModuleFactoryInterfaceA(this_v, jm_getInputAutomationModuleInterfaceArray_0(l_inputAutomationGenericModuleServiceFactory))
+    jm_setServiceFactory_1__hO__xInputAutomationGenericModuleServiceFactory(this_v, l_inputAutomationGenericModuleServiceFactory)
     return 0
     0
 

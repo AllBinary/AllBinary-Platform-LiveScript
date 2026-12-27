@@ -38,20 +38,22 @@ WeblisketFinder__sset_KEY = (v) ->
     return v
     0
 WeblisketFinder__clinit = ->
+    if (WeblisketFinder__sinit == 2) then return jr_clinitErroneous(jcid_WeblisketFinder)
     if (WeblisketFinder__sinit != 0) then return 0
     WeblisketFinder__sinit := 1
-    Object__clinit()
-    WeblisketFinder__sv_instance := WeblisketFinder__new_0()
-    WeblisketFinder__sv_KEY := jr_str(jr_lit("jls_246112c0d04a25ef"))
+    try
+        Object__clinit()
+        WeblisketFinder__sv_instance := WeblisketFinder__new_0()
+        WeblisketFinder__sv_KEY := jr_str(jr_lit("jls_246112c0d04a25ef"))
+    catch jx_clinit
+        WeblisketFinder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WeblisketFinder__initFields = (this_v) ->
     WeblisketFinder__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     WeblisketFinder__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     WeblisketFinder__uset_subDirectory(this_v, SubDirectory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WeblisketFinder__s_getInstance_0 = ->
@@ -61,7 +63,6 @@ WeblisketFinder__s_getInstance_0 = ->
     0
 WeblisketFinder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WeblisketFinder__initFields(this_v)
     return 0
     0
@@ -69,57 +70,51 @@ WeblisketFinder__new_0 = ->
     WeblisketFinder__clinit()
     this_v = jnew(jcid_WeblisketFinder, jsize_WeblisketFinder)
     WeblisketFinder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WeblisketFinder__m_findAll_1__pS = (this_v, p_path) ->
     l_path = p_path
-    loop
-        jm_putF_3__hSOS(WeblisketFinder__uget_logUtil(this_v), jgetf_START(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")))
-        if (jexc != 0) then break
-        return jm_search_2__hSU(WeblisketFinder__uget_subDirectory(this_v), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_WeblisketFinder_String(WeblisketFinder__uget_logUtil(this_v), jgetf_START(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")))
+            return jm_search_2__hSO__xString_AbFile(WeblisketFinder__uget_subDirectory(this_v), WeblisketFinder__sget_KEY(), AbFile__s_createAbFile_1__hS(l_path))
+            break
+    catch jx_N70419
+        jr_caught(jx_N70419)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")), l_e)
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")), l_e)
-            if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_WeblisketFinder_String_Exception(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")), l_e)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_WeblisketFinder_String_Exception(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0fd8f4f7a373727e")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-WeblisketFinder__m_getInstallationPath_1__pO = (this_v, p_file) ->
+WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
-    loop
-        l_filePath = jm_getPath_0(l_file)
-        if (jexc != 0) then break
-        l_end = jm_indexOf_1__hS(l_filePath, WeblisketFinder__uget_KEY(this_v))
-        if (jexc != 0) then break
-        if ((if (l_end < 0) then 1 else 0) != 0) then return 0
-        return jm_substring_2__hII(l_filePath, 0, l_end)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_filePath = jm_getPath_0(l_file)
+            l_end = jm_indexOf_1__hS(l_filePath, WeblisketFinder__uget_KEY(this_v))
+            if ((if (l_end < 0) then 1 else 0) != 0) then return 0
+            return jm_substring_2__hII(l_filePath, 0, l_end)
+            break
+    catch jx_N70829
+        jr_caught(jx_N70829)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c25fae0b0514e5d5")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_WeblisketFinder_String_Exception(WeblisketFinder__uget_logUtil(this_v), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c25fae0b0514e5d5")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 WeblisketFinder__s_main_1__pA = (p_args) ->
     WeblisketFinder__clinit()
     l_args = p_args
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_vector = jm_findAll_1__hS(WeblisketFinder__s_getInstance_0(), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jr_println(jr_strOfLong(jm_size_0(l_vector)))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

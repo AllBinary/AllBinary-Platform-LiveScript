@@ -18,9 +18,14 @@
 # jfield Component name
 Component__sinit = 0
 Component__clinit = ->
+    if (Component__sinit == 2) then return jr_clinitErroneous(jcid_Component)
     if (Component__sinit != 0) then return 0
     Component__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Component__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Component__initFields = (this_v) ->
@@ -29,7 +34,6 @@ Component__initFields = (this_v) ->
 Component__init_1 = (this_v, p_componentName) ->
     l_componentName = p_componentName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Component__initFields(this_v)
     Component__uset_name(this_v, l_componentName)
     return 0
@@ -38,7 +42,6 @@ Component__new_1 = (p_componentName) ->
     Component__clinit()
     this_v = jnew(jcid_Component, jsize_Component)
     Component__init_1(this_v, p_componentName)
-    if (jexc != 0) then return 0
     return this_v
     0
 Component__m_toString_0 = (this_v) ->

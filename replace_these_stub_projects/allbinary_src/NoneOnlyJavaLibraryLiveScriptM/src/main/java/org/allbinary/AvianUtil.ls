@@ -17,9 +17,14 @@
 # jclass AvianUtil extends Object
 AvianUtil__sinit = 0
 AvianUtil__clinit = ->
+    if (AvianUtil__sinit == 2) then return jr_clinitErroneous(jcid_AvianUtil)
     if (AvianUtil__sinit != 0) then return 0
     AvianUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AvianUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AvianUtil__initFields = (this_v) ->
@@ -27,14 +32,12 @@ AvianUtil__initFields = (this_v) ->
     0
 AvianUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AvianUtil__initFields(this_v)
     0
 AvianUtil__new_0 = ->
     AvianUtil__clinit()
     this_v = jnew(jcid_AvianUtil, jsize_AvianUtil)
     AvianUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AvianUtil__s_isAvian_0 = ->

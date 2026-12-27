@@ -27,10 +27,15 @@ TextureAttributePointerOpenGLProcessor__sset_instance = (v) ->
     return v
     0
 TextureAttributePointerOpenGLProcessor__clinit = ->
+    if (TextureAttributePointerOpenGLProcessor__sinit == 2) then return jr_clinitErroneous(jcid_TextureAttributePointerOpenGLProcessor)
     if (TextureAttributePointerOpenGLProcessor__sinit != 0) then return 0
     TextureAttributePointerOpenGLProcessor__sinit := 1
-    ObjectThreedOpenGLProcessor__clinit()
-    TextureAttributePointerOpenGLProcessor__sv_instance := TextureAttributePointerOpenGLProcessor__new_0()
+    try
+        ObjectThreedOpenGLProcessor__clinit()
+        TextureAttributePointerOpenGLProcessor__sv_instance := TextureAttributePointerOpenGLProcessor__new_0()
+    catch jx_clinit
+        TextureAttributePointerOpenGLProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextureAttributePointerOpenGLProcessor__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TextureAttributePointerOpenGLProcessor__s_getInstance_0 = ->
     0
 TextureAttributePointerOpenGLProcessor__init_0 = (this_v) ->
     ObjectThreedOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     TextureAttributePointerOpenGLProcessor__initFields(this_v)
     return 0
     0
@@ -51,14 +55,12 @@ TextureAttributePointerOpenGLProcessor__new_0 = ->
     TextureAttributePointerOpenGLProcessor__clinit()
     this_v = jnew(jcid_TextureAttributePointerOpenGLProcessor, jsize_TextureAttributePointerOpenGLProcessor)
     TextureAttributePointerOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TextureAttributePointerOpenGLProcessor__m_process_2__pOO = (this_v, p_gl, p_anyType) ->
+TextureAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = (this_v, p_gl, p_anyType) ->
     l_gl = p_gl
     l_anyType = p_anyType
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

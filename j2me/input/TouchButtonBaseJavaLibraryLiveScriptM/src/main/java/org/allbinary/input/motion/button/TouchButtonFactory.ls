@@ -28,21 +28,22 @@ TouchButtonFactory__sset_SINGLETON = (v) ->
     return v
     0
 TouchButtonFactory__clinit = ->
+    if (TouchButtonFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonFactory)
     if (TouchButtonFactory__sinit != 0) then return 0
     TouchButtonFactory__sinit := 1
-    Object__clinit()
-    TouchButtonFactory__sv_SINGLETON := TouchButtonFactory__new_0()
+    try
+        Object__clinit()
+        TouchButtonFactory__sv_SINGLETON := TouchButtonFactory__new_0()
+    catch jx_clinit
+        TouchButtonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonFactory__initFields = (this_v) ->
     TouchButtonFactory__uset_LIST(this_v, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     TouchButtonFactory__uset_list(this_v, TouchButtonFactory__uget_LIST(this_v))
-    if (jexc != 0) then return 0
     TouchButtonFactory__uset_savedList(this_v, TouchButtonFactory__uget_LIST(this_v))
-    if (jexc != 0) then return 0
     TouchButtonFactory__uset_saved(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 TouchButtonFactory__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ TouchButtonFactory__s_getInstance_0 = ->
     0
 TouchButtonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchButtonFactory__initFields(this_v)
     return 0
     0
@@ -60,16 +60,14 @@ TouchButtonFactory__new_0 = ->
     TouchButtonFactory__clinit()
     this_v = jnew(jcid_TouchButtonFactory, jsize_TouchButtonFactory)
     TouchButtonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchButtonFactory__m_defaultList_0 = (this_v) ->
     TouchButtonFactory__uset_list(this_v, TouchButtonFactory__uget_LIST(this_v))
-    jm_toggle_2__hZO(this_v, 0, TouchButtonFactory__uget_LIST(this_v))
-    if (jexc != 0) then return 0
+    jm_toggle_2__hZO__xboolean_BasicArrayList(this_v, 0, TouchButtonFactory__uget_LIST(this_v))
     return 0
     0
-TouchButtonFactory__m_toggle_2__pZO = (this_v, p_save, p_list) ->
+TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList = (this_v, p_save, p_list) ->
     l_save = p_save
     l_list = p_list
     if ((if (l_list != jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())) then 1 else 0) != 0)
@@ -88,11 +86,9 @@ TouchButtonFactory__m_toggle_2__pZO = (this_v, p_save, p_list) ->
             TouchButtonFactory__uset_saved(this_v, 0)
     return 0
     0
-TouchButtonFactory__m_setList_1__pO = (this_v, p_list) ->
+TouchButtonFactory__m_setList_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
-    if ((if (l_list == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_122d466c6edd16de"))))
-        if (jexc != 0) then return 0
+    if ((if (l_list == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_122d466c6edd16de"))))
     TouchButtonFactory__uset_list(this_v, l_list)
     return 0
     0

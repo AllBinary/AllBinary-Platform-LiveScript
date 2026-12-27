@@ -18,9 +18,14 @@
 # jfield InitGameProcessor gameCanvas
 InitGameProcessor__sinit = 0
 InitGameProcessor__clinit = ->
+    if (InitGameProcessor__sinit == 2) then return jr_clinitErroneous(jcid_InitGameProcessor)
     if (InitGameProcessor__sinit != 0) then return 0
     InitGameProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        InitGameProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitGameProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ InitGameProcessor__initFields = (this_v) ->
 InitGameProcessor__init_1 = (this_v, p_gameCanvas) ->
     l_gameCanvas = p_gameCanvas
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     InitGameProcessor__initFields(this_v)
     InitGameProcessor__uset_gameCanvas(this_v, l_gameCanvas)
     return 0
@@ -38,13 +42,10 @@ InitGameProcessor__new_1 = (p_gameCanvas) ->
     InitGameProcessor__clinit()
     this_v = jnew(jcid_InitGameProcessor, jsize_InitGameProcessor)
     InitGameProcessor__init_1(this_v, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 InitGameProcessor__m_process_0 = (this_v) ->
-    if (jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0()) != 0)
-        jm_setProcessGameProcessorInit_0(InitGameProcessor__uget_gameCanvas(this_v))
-        if (jexc != 0) then return 0
+    if (jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0()) != 0) then jm_setProcessGameProcessorInit_0(InitGameProcessor__uget_gameCanvas(this_v))
     return 0
     0
 

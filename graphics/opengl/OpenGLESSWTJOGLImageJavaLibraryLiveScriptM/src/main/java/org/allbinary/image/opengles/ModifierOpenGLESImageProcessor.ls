@@ -27,10 +27,15 @@ ModifierOpenGLESImageProcessor__sset_instanceC = (v) ->
     return v
     0
 ModifierOpenGLESImageProcessor__clinit = ->
+    if (ModifierOpenGLESImageProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ModifierOpenGLESImageProcessor)
     if (ModifierOpenGLESImageProcessor__sinit != 0) then return 0
     ModifierOpenGLESImageProcessor__sinit := 1
-    OpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC := ModifierOpenGLESImageProcessor__new_0()
+    try
+        OpenGLESImageProcessor__clinit()
+        ModifierOpenGLESImageProcessor__sv_instanceC := ModifierOpenGLESImageProcessor__new_0()
+    catch jx_clinit
+        ModifierOpenGLESImageProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ModifierOpenGLESImageProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ModifierOpenGLESImageProcessor__initFields = (this_v) ->
     0
 ModifierOpenGLESImageProcessor__init_0 = (this_v) ->
     OpenGLESImageProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return ModifierOpenGLESImageProcessor__initFields(this_v)
     0
 ModifierOpenGLESImageProcessor__new_0 = ->
     ModifierOpenGLESImageProcessor__clinit()
     this_v = jnew(jcid_ModifierOpenGLESImageProcessor, jsize_ModifierOpenGLESImageProcessor)
     ModifierOpenGLESImageProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ModifierOpenGLESImageProcessor__s_getInstance_0 = ->
@@ -53,14 +56,13 @@ ModifierOpenGLESImageProcessor__s_getInstance_0 = ->
     return ModifierOpenGLESImageProcessor__sget_instanceC()
     return 0
     0
-ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = (this_v, p_gl, p_red, p_green, p_blue, p_alpha) ->
+ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float = (this_v, p_gl, p_red, p_green, p_blue, p_alpha) ->
     l_gl = p_gl
     l_red = p_red
     l_green = p_green
     l_blue = p_blue
     l_alpha = p_alpha
     jm_glColor4f_4__hDDDD(l_gl, l_red, l_green, l_blue, l_alpha)
-    if (jexc != 0) then return 0
     return 0
     0
 

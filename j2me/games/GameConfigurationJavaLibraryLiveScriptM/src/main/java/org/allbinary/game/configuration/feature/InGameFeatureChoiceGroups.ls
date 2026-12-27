@@ -38,21 +38,24 @@ InGameFeatureChoiceGroups__sset_gameFeatureChoiceGroupsMultiple = (v) ->
     return v
     0
 InGameFeatureChoiceGroups__clinit = ->
+    if (InGameFeatureChoiceGroups__sinit == 2) then return jr_clinitErroneous(jcid_InGameFeatureChoiceGroups)
     if (InGameFeatureChoiceGroups__sinit != 0) then return 0
     InGameFeatureChoiceGroups__sinit := 1
-    Object__clinit()
-    InGameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive := InGameFeatureChoiceGroups__new_0()
-    InGameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple := InGameFeatureChoiceGroups__new_0()
+    try
+        Object__clinit()
+        InGameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive := InGameFeatureChoiceGroups__new_0()
+        InGameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple := InGameFeatureChoiceGroups__new_0()
+    catch jx_clinit
+        InGameFeatureChoiceGroups__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InGameFeatureChoiceGroups__initFields = (this_v) ->
     InGameFeatureChoiceGroups__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 InGameFeatureChoiceGroups__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InGameFeatureChoiceGroups__initFields(this_v)
     return 0
     0
@@ -60,7 +63,6 @@ InGameFeatureChoiceGroups__new_0 = ->
     InGameFeatureChoiceGroups__clinit()
     this_v = jnew(jcid_InGameFeatureChoiceGroups, jsize_InGameFeatureChoiceGroups)
     InGameFeatureChoiceGroups__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InGameFeatureChoiceGroups__s_getExclusiveInstance_0 = ->
@@ -77,11 +79,10 @@ InGameFeatureChoiceGroups__m_get_0 = (this_v) ->
     return InGameFeatureChoiceGroups__uget_hashtable(this_v)
     return 0
     0
-InGameFeatureChoiceGroups__m_add_2__pSO = (this_v, p_name, p_list) ->
+InGameFeatureChoiceGroups__m_add_2__pSO__xString_BasicArrayList = (this_v, p_name, p_list) ->
     l_name = p_name
     l_list = p_list
-    jm_put_2__hSO(InGameFeatureChoiceGroups__uget_hashtable(this_v), l_name, l_list)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_BasicArrayList(InGameFeatureChoiceGroups__uget_hashtable(this_v), l_name, l_list)
     return 0
     0
 

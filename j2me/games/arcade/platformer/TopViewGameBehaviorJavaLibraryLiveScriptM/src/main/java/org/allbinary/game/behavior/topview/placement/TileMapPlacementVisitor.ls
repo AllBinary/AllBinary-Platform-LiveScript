@@ -17,9 +17,14 @@
 # jclass TileMapPlacementVisitor extends Object
 TileMapPlacementVisitor__sinit = 0
 TileMapPlacementVisitor__clinit = ->
+    if (TileMapPlacementVisitor__sinit == 2) then return jr_clinitErroneous(jcid_TileMapPlacementVisitor)
     if (TileMapPlacementVisitor__sinit != 0) then return 0
     TileMapPlacementVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TileMapPlacementVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TileMapPlacementVisitor__initFields = (this_v) ->
@@ -27,17 +32,15 @@ TileMapPlacementVisitor__initFields = (this_v) ->
     0
 TileMapPlacementVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TileMapPlacementVisitor__initFields(this_v)
     0
 TileMapPlacementVisitor__new_0 = ->
     TileMapPlacementVisitor__clinit()
     this_v = jnew(jcid_TileMapPlacementVisitor, jsize_TileMapPlacementVisitor)
     TileMapPlacementVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TileMapPlacementVisitor__m_visit_2__pOA = (this_v, p_lastMap, p_mapData) ->
+TileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = (this_v, p_lastMap, p_mapData) ->
     l_lastMap = p_lastMap
     l_mapData = p_mapData
     return 0

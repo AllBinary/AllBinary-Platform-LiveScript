@@ -19,8 +19,14 @@
 # jabstract PickupCompositeInterface setPickupBehavior_1
 PickupCompositeInterface__sinit = 0
 PickupCompositeInterface__clinit = ->
+    if (PickupCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_PickupCompositeInterface)
     if (PickupCompositeInterface__sinit != 0) then return 0
     PickupCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PickupCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

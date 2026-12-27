@@ -20,8 +20,14 @@
 # jabstract ShippingInterface getDescription_0
 ShippingInterface__sinit = 0
 ShippingInterface__clinit = ->
+    if (ShippingInterface__sinit == 2) then return jr_clinitErroneous(jcid_ShippingInterface)
     if (ShippingInterface__sinit != 0) then return 0
     ShippingInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ShippingInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

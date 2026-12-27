@@ -18,9 +18,14 @@
 # jfield AllBinaryAdjustedJ2SEImageRotationAnimation dx dy
 AllBinaryAdjustedJ2SEImageRotationAnimation__sinit = 0
 AllBinaryAdjustedJ2SEImageRotationAnimation__clinit = ->
+    if (AllBinaryAdjustedJ2SEImageRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryAdjustedJ2SEImageRotationAnimation)
     if (AllBinaryAdjustedJ2SEImageRotationAnimation__sinit != 0) then return 0
     AllBinaryAdjustedJ2SEImageRotationAnimation__sinit := 1
-    AllBinaryJ2SEImageRotationAnimation__clinit()
+    try
+        AllBinaryJ2SEImageRotationAnimation__clinit()
+    catch jx_clinit
+        AllBinaryAdjustedJ2SEImageRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryAdjustedJ2SEImageRotationAnimation__initFields = (this_v) ->
@@ -35,17 +40,14 @@ AllBinaryAdjustedJ2SEImageRotationAnimation__init_7 = (this_v, p_originalImage, 
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     AllBinaryJ2SEImageRotationAnimation__init_5(this_v, l_originalImage, l_image, l_angleInfo, l_totalAngle, l_animationBehavior)
-    if (jexc != 0) then return 0
     AllBinaryAdjustedJ2SEImageRotationAnimation__initFields(this_v)
     jm_init_2__hII(this_v, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryAdjustedJ2SEImageRotationAnimation__new_7 = (p_originalImage, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) ->
     AllBinaryAdjustedJ2SEImageRotationAnimation__clinit()
     this_v = jnew(jcid_AllBinaryAdjustedJ2SEImageRotationAnimation, jsize_AllBinaryAdjustedJ2SEImageRotationAnimation)
     AllBinaryAdjustedJ2SEImageRotationAnimation__init_7(this_v, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryAdjustedJ2SEImageRotationAnimation__m_init_2__pII = (this_v, p_dx, p_dy) ->
@@ -73,12 +75,11 @@ AllBinaryAdjustedJ2SEImageRotationAnimation__m_getDy_0 = (this_v) ->
     return AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dy(this_v)
     return 0
     0
-AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__hOII(this_v, l_graphics, ji((l_x + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dx(this_v))), ji((l_y + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, ji((l_x + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dx(this_v))), ji((l_y + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dy(this_v))))
     return 0
     0
 

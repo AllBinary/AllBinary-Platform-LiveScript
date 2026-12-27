@@ -18,21 +18,23 @@
 # jfield RootCategoryPropertiesAbstract category fileName
 RootCategoryPropertiesAbstract__sinit = 0
 RootCategoryPropertiesAbstract__clinit = ->
+    if (RootCategoryPropertiesAbstract__sinit == 2) then return jr_clinitErroneous(jcid_RootCategoryPropertiesAbstract)
     if (RootCategoryPropertiesAbstract__sinit != 0) then return 0
     RootCategoryPropertiesAbstract__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RootCategoryPropertiesAbstract__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RootCategoryPropertiesAbstract__initFields = (this_v) ->
     RootCategoryPropertiesAbstract__uset_category(this_v, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RootCategoryPropertiesAbstract__uset_fileName(this_v, jr_concat(jr_concat(RootCategoryPropertiesAbstract__uget_category(this_v), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 RootCategoryPropertiesAbstract__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootCategoryPropertiesAbstract__initFields(this_v)
     return 0
     0
@@ -40,7 +42,6 @@ RootCategoryPropertiesAbstract__new_0 = ->
     RootCategoryPropertiesAbstract__clinit()
     this_v = jnew(jcid_RootCategoryPropertiesAbstract, jsize_RootCategoryPropertiesAbstract)
     RootCategoryPropertiesAbstract__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootCategoryPropertiesAbstract__m_getKey_0 = (this_v) ->
@@ -54,43 +55,36 @@ RootCategoryPropertiesAbstract__m_getValue_0 = (this_v) ->
 RootCategoryPropertiesAbstract__m_setValue_1__pS = (this_v, p_value) ->
     l_value = p_value
     jthrow(Exception__new_1(jr_str(jr_lit("jls_bfc21c19203d753a"))))
-    if (jexc != 0) then return 0
     return 0
     0
-RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = (this_v, p_value) ->
+RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO__xAbPath = (this_v, p_value) ->
     l_value = p_value
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     jthrow(Exception__new_1(jr_str(jr_lit("jls_bfc21c19203d753a"))))
-    if (jexc != 0) then return 0
     return 0
     0
 RootCategoryPropertiesAbstract__m_getRootFilePath_0 = (this_v) ->
     jthrow(Exception__new_1(jr_str(jr_lit("jls_bfc21c19203d753a"))))
-    if (jexc != 0) then return 0
     return 0
     0
 RootCategoryPropertiesAbstract__m_isRealRoot_0 = (this_v) ->
     jthrow(Exception__new_1(jr_str(jr_lit("jls_c027f5a32ffa10f6"))))
-    if (jexc != 0) then return 0
     return 0
     0
 RootCategoryPropertiesAbstract__m_isRoot_0 = (this_v) ->
     jthrow(Exception__new_1(jr_str(jr_lit("jls_d12804cbacd1e4db"))))
-    if (jexc != 0) then return 0
     return 0
     0
-RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = (this_v, p_categoryHierarchyInterface) ->
+RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO__xCategoryHierarchyInterface = (this_v, p_categoryHierarchyInterface) ->
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
     jthrow(Exception__new_1(jr_str(jr_lit("jls_eab9bfb3f73d293e"))))
-    if (jexc != 0) then return 0
     return 0
     0
-RootCategoryPropertiesAbstract__m_getPath_1__pO = (this_v, p_categoryHierarchyInterface) ->
+RootCategoryPropertiesAbstract__m_getPath_1__pO__xCategoryHierarchyInterface = (this_v, p_categoryHierarchyInterface) ->
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
     return AbPath__s_createAbPath_0()
     return 0
@@ -105,17 +99,13 @@ RootCategoryPropertiesAbstract__m_isValid_0 = (this_v) ->
     0
 RootCategoryPropertiesAbstract__m_toHashMap_0 = (this_v) ->
     l_categoryHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), RootCategoryPropertiesAbstract__uget_category(this_v))
-    if (jexc != 0) then return 0
     return l_categoryHashMap
     return 0
     0
 RootCategoryPropertiesAbstract__m_toVector_0 = (this_v) ->
     l_categoryVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_categoryVector, RootCategoryPropertiesAbstract__uget_category(this_v))
-    if (jexc != 0) then return 0
     return l_categoryVector
     return 0
     0
@@ -123,7 +113,7 @@ RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

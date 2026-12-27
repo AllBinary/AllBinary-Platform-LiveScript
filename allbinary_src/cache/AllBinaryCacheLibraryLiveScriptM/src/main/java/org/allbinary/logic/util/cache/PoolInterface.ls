@@ -18,8 +18,14 @@
 # jabstract PoolInterface remove_1
 PoolInterface__sinit = 0
 PoolInterface__clinit = ->
+    if (PoolInterface__sinit == 2) then return jr_clinitErroneous(jcid_PoolInterface)
     if (PoolInterface__sinit != 0) then return 0
     PoolInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PoolInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

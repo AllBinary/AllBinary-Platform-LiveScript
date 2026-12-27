@@ -18,9 +18,14 @@
 # jfield RaceTrackInfo id name raceTrackFrictionProperties foregroundBasicColor backgroundBasicColor qualifyTime worstContinuePosition totalLaps
 RaceTrackInfo__sinit = 0
 RaceTrackInfo__clinit = ->
+    if (RaceTrackInfo__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackInfo)
     if (RaceTrackInfo__sinit != 0) then return 0
     RaceTrackInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTrackInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackInfo__initFields = (this_v) ->
@@ -36,7 +41,6 @@ RaceTrackInfo__init_8 = (this_v, p_id, p_name, p_raceTrackFrictionProperties, p_
     l_worstContinuePosition = p_worstContinuePosition
     l_totalLaps = p_totalLaps
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RaceTrackInfo__initFields(this_v)
     RaceTrackInfo__uset_id(this_v, l_id)
     RaceTrackInfo__uset_name(this_v, l_name)
@@ -52,14 +56,13 @@ RaceTrackInfo__new_8 = (p_id, p_name, p_raceTrackFrictionProperties, p_foregroun
     RaceTrackInfo__clinit()
     this_v = jnew(jcid_RaceTrackInfo, jsize_RaceTrackInfo)
     RaceTrackInfo__init_8(this_v, p_id, p_name, p_raceTrackFrictionProperties, p_foregroundBasicColor, p_backgroundBasicColor, p_qualifyTime, p_worstContinuePosition, p_totalLaps)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackInfo__m_getId_0 = (this_v) ->
     return RaceTrackInfo__uget_id(this_v)
     return 0
     0
-RaceTrackInfo__m_setId_1__pO = (this_v, p_id) ->
+RaceTrackInfo__m_setId_1__pO__xInteger = (this_v, p_id) ->
     l_id = p_id
     RaceTrackInfo__uset_id(this_v, l_id)
     return 0
@@ -104,7 +107,7 @@ RaceTrackInfo__m_getForegroundBasicColor_0 = (this_v) ->
     return RaceTrackInfo__uget_foregroundBasicColor(this_v)
     return 0
     0
-RaceTrackInfo__m_setForegroundBasicColor_1__pO = (this_v, p_foregroundBasicColor) ->
+RaceTrackInfo__m_setForegroundBasicColor_1__pO__xBasicColor = (this_v, p_foregroundBasicColor) ->
     l_foregroundBasicColor = p_foregroundBasicColor
     RaceTrackInfo__uset_foregroundBasicColor(this_v, l_foregroundBasicColor)
     return 0
@@ -113,7 +116,7 @@ RaceTrackInfo__m_getBackgroundBasicColor_0 = (this_v) ->
     return RaceTrackInfo__uget_backgroundBasicColor(this_v)
     return 0
     0
-RaceTrackInfo__m_setBackgroundBasicColor_1__pO = (this_v, p_backgroundBasicColor) ->
+RaceTrackInfo__m_setBackgroundBasicColor_1__pO__xBasicColor = (this_v, p_backgroundBasicColor) ->
     l_backgroundBasicColor = p_backgroundBasicColor
     RaceTrackInfo__uset_backgroundBasicColor(this_v, l_backgroundBasicColor)
     return 0
@@ -122,7 +125,7 @@ RaceTrackInfo__m_getRaceTrackFrictionProperties_0 = (this_v) ->
     return RaceTrackInfo__uget_raceTrackFrictionProperties(this_v)
     return 0
     0
-RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO = (this_v, p_raceTrackFrictionProperties) ->
+RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO__xRaceTrackFrictionProperties = (this_v, p_raceTrackFrictionProperties) ->
     l_raceTrackFrictionProperties = p_raceTrackFrictionProperties
     RaceTrackInfo__uset_raceTrackFrictionProperties(this_v, l_raceTrackFrictionProperties)
     return 0

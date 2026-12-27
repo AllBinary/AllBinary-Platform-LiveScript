@@ -18,20 +18,23 @@
 # jfield EditTitleBodyValidationView logUtil
 EditTitleBodyValidationView__sinit = 0
 EditTitleBodyValidationView__clinit = ->
+    if (EditTitleBodyValidationView__sinit == 2) then return jr_clinitErroneous(jcid_EditTitleBodyValidationView)
     if (EditTitleBodyValidationView__sinit != 0) then return 0
     EditTitleBodyValidationView__sinit := 1
-    TitleBodyCustomizerView__clinit()
+    try
+        TitleBodyCustomizerView__clinit()
+    catch jx_clinit
+        EditTitleBodyValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EditTitleBodyValidationView__initFields = (this_v) ->
     EditTitleBodyValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 EditTitleBodyValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     TitleBodyCustomizerView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     EditTitleBodyValidationView__initFields(this_v)
     return 0
     0
@@ -39,52 +42,48 @@ EditTitleBodyValidationView__new_1 = (p_transformInfoInterface) ->
     EditTitleBodyValidationView__clinit()
     this_v = jnew(jcid_EditTitleBodyValidationView, jsize_EditTitleBodyValidationView)
     EditTitleBodyValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditTitleBodyValidationView__m_isValid_0 = (this_v) ->
-    loop
-        l_document = jm_getViewDataForComponentsInObjectConfig_1__hO(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v))
-        if (jexc != 0) then break
-        EditTitleBodyValidationView__uset_titleBody(this_v, TitleBodyValidation__new_1(l_document))
-        if (jexc != 0) then break
-        l_isValid = jm_isValid_0(EditTitleBodyValidationView__uget_titleBody(this_v))
-        if (jexc != 0) then break
-        return l_isValid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_document = jm_getViewDataForComponentsInObjectConfig_1__hO__xTransformInfoInterface(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v))
+            EditTitleBodyValidationView__uset_titleBody(this_v, TitleBodyValidation__new_1(l_document))
+            l_isValid = jm_isValid_0(EditTitleBodyValidationView__uget_titleBody(this_v))
+            return l_isValid
+            break
+    catch jx_N71676
+        jr_caught(jx_N71676)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(EditTitleBodyValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(EditTitleBodyValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_EditTitleBodyValidationView_String_Exception(EditTitleBodyValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(EditTitleBodyValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 EditTitleBodyValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(EditTitleBodyValidationView__uget_titleBody(this_v)))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(EditTitleBodyValidationView__uget_titleBody(this_v)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72056
+        jr_caught(jx_N72056)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(EditTitleBodyValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_EditTitleBodyValidationView_String_Exception(EditTitleBodyValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 EditTitleBodyValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-EditTitleBodyValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+EditTitleBodyValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

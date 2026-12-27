@@ -18,30 +18,31 @@
 # jfield NewHeaderValidationView logUtil
 NewHeaderValidationView__sinit = 0
 NewHeaderValidationView__clinit = ->
+    if (NewHeaderValidationView__sinit == 2) then return jr_clinitErroneous(jcid_NewHeaderValidationView)
     if (NewHeaderValidationView__sinit != 0) then return 0
     NewHeaderValidationView__sinit := 1
-    TopBarView__clinit()
+    try
+        TopBarView__clinit()
+    catch jx_clinit
+        NewHeaderValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NewHeaderValidationView__initFields = (this_v) ->
     NewHeaderValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NewHeaderValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     TopBarView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     NewHeaderValidationView__initFields(this_v)
     NewHeaderValidationView__uset_heading(this_v, HeadingValidation__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NewHeaderValidationView__new_1 = (p_transformInfoInterface) ->
     NewHeaderValidationView__clinit()
     this_v = jnew(jcid_NewHeaderValidationView, jsize_NewHeaderValidationView)
     NewHeaderValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 NewHeaderValidationView__m_toXmlDoc_0 = (this_v) ->
@@ -49,44 +50,43 @@ NewHeaderValidationView__m_toXmlDoc_0 = (this_v) ->
     return 0
     0
 NewHeaderValidationView__m_isValid_0 = (this_v) ->
-    loop
-        jm_insert_2(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v), jr_strOf(this_v))
-        if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_insert_2(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v), jr_strOf(this_v))
+            return 1
+            break
+    catch jx_N71877
+        jr_caught(jx_N71877)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(NewHeaderValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(NewHeaderValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_NewHeaderValidationView_String_Exception(NewHeaderValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(NewHeaderValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 NewHeaderValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(NewHeaderValidationView__uget_heading(this_v)))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(NewHeaderValidationView__uget_heading(this_v)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72176
+        jr_caught(jx_N72176)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(NewHeaderValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_NewHeaderValidationView_String_Exception(NewHeaderValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 NewHeaderValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-NewHeaderValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+NewHeaderValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

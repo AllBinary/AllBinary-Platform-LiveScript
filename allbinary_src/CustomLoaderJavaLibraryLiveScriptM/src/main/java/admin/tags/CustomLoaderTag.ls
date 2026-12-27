@@ -18,19 +18,22 @@
 # jfield CustomLoaderTag logUtil command webappPath propertiesHashMap
 CustomLoaderTag__sinit = 0
 CustomLoaderTag__clinit = ->
+    if (CustomLoaderTag__sinit == 2) then return jr_clinitErroneous(jcid_CustomLoaderTag)
     if (CustomLoaderTag__sinit != 0) then return 0
     CustomLoaderTag__sinit := 1
-    CustomTagSupport__clinit()
+    try
+        CustomTagSupport__clinit()
+    catch jx_clinit
+        CustomLoaderTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomLoaderTag__initFields = (this_v) ->
     CustomLoaderTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomLoaderTag__init_0 = (this_v) ->
     CustomTagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     CustomLoaderTag__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ CustomLoaderTag__new_0 = ->
     CustomLoaderTag__clinit()
     this_v = jnew(jcid_CustomLoaderTag, jsize_CustomLoaderTag)
     CustomLoaderTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CustomLoaderTag__m_setCommand_1__pS = (this_v, p_command) ->
@@ -52,59 +54,50 @@ CustomLoaderTag__m_setWebappPath_1__pS = (this_v, p_value) ->
     return 0
     0
 CustomLoaderTag__m_setCustomLoaderWebappPath_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hOU(CustomLoaderHelperFactory__new_0(), CustomLoaderTag__uget_propertiesHashMap(this_v), CustomLoaderTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_helperClass = jr_classNameOf(l_anyType)
-        if (jexc != 0) then break
-        l_methodParams = jr_arrayOfL([jr_classNameOf(CustomLoaderTag__uget_webappPath(this_v))])
-        if (jexc != 0) then break
-        l_methodArgs = jr_arrayOfL([CustomLoaderTag__uget_webappPath(this_v)])
-        l_setMethod = jm_getMethod_2__hSA(l_helperClass, jr_str(jr_lit("jls_48ff17f8b9aa1a22")), l_methodParams)
-        if (jexc != 0) then break
-        jm_invoke_2__hOA(l_setMethod, l_anyType, l_methodArgs)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(CustomLoaderHelperFactory__new_0(), CustomLoaderTag__uget_propertiesHashMap(this_v), CustomLoaderTag__uget_pageContext(this_v))
+            l_helperClass = jr_classNameOf(l_anyType)
+            l_methodParams = jr_arrayOfL([jr_classNameOf(CustomLoaderTag__uget_webappPath(this_v))])
+            l_methodArgs = jr_arrayOfL([CustomLoaderTag__uget_webappPath(this_v)])
+            l_setMethod = jm_getMethod_2__hSA__xString_ClassA(l_helperClass, jr_str(jr_lit("jls_48ff17f8b9aa1a22")), l_methodParams)
+            jm_invoke_2__hOA__xAny_AnyA(l_setMethod, l_anyType, l_methodArgs)
+            break
+    catch jx_N71150
+        jr_caught(jx_N71150)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CustomLoaderTag__uget_logUtil(this_v), jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d153296739557ae0")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CustomLoaderTag_String_Exception(CustomLoaderTag__uget_logUtil(this_v), jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d153296739557ae0")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CustomLoaderTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CustomLoaderTag__uget_logUtil(this_v), jgetf_START(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings(this_v)))
-            if (jexc != 0) then break
-        if ((if (CustomLoaderTag__uget_command(this_v) != 0) then 1 else 0) != 0)
-            CustomLoaderTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-            if (jexc != 0) then break
-            if ((if (jm_compareTo_1__hS(CustomLoaderTag__uget_command(this_v), GLOBALS2__sget_SET()) == 0) then 1 else 0) != 0)
-                jm_setCustomLoaderWebappPath_0(this_v)
-                if (jexc != 0) then break
-        return CustomLoaderTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomLoaderTag_String(CustomLoaderTag__uget_logUtil(this_v), jgetf_START(CustomLoaderTag__uget_commonStrings(this_v)), this_v, jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings(this_v)))
+            if ((if (CustomLoaderTag__uget_command(this_v) != 0) then 1 else 0) != 0)
+                CustomLoaderTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+                if ((if (jm_compareTo_1__hS(CustomLoaderTag__uget_command(this_v), GLOBALS2__sget_SET()) == 0) then 1 else 0) != 0) then jm_setCustomLoaderWebappPath_0(this_v)
+            return CustomLoaderTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N71707
+        jr_caught(jx_N71707)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(CustomLoaderTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(CustomLoaderTag__uget_pageContext(this_v), l_e)
         return CustomLoaderTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(CustomLoaderTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(CustomLoaderTag__uget_pageContext(this_v), l_e)
         return CustomLoaderTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

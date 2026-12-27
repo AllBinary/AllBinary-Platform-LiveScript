@@ -28,83 +28,57 @@ BasicItemData__sset_instance = (v) ->
     return v
     0
 BasicItemData__clinit = ->
+    if (BasicItemData__sinit == 2) then return jr_clinitErroneous(jcid_BasicItemData)
     if (BasicItemData__sinit != 0) then return 0
     BasicItemData__sinit := 1
-    Object__clinit()
-    BasicItemData__sv_instance := BasicItemData__new_0()
+    try
+        Object__clinit()
+        BasicItemData__sv_instance := BasicItemData__new_0()
+    catch jx_clinit
+        BasicItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicItemData__initFields = (this_v) ->
     BasicItemData__uset_ITEM(this_v, jr_str(jr_lit("jls_6bfc92c351a0737e")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_TOTAL(this_v, jr_str(jr_lit("jls_9855331ad799d9dc")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_ID(this_v, jr_str(jr_lit("jls_840dd29cfeb483f6")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_NUMBER(this_v, jr_str(jr_lit("jls_60b0dff6ce576cd6")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_INBASKETS(this_v, jr_str(jr_lit("jls_c14122dea7fc4427")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_WEIGHT(this_v, jr_str(jr_lit("jls_e9d4a54ac36ec63c")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_NEWORUSED(this_v, jr_str(jr_lit("jls_231b3f900f873e80")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_SUMMARY(this_v, jr_str(jr_lit("jls_490578f75764288e")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_DISTRIBUTOR(this_v, jr_str(jr_lit("jls_2c19586f58edf99f")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_IDUSEDBYDISTRIBUTOR(this_v, jr_str(jr_lit("jls_021c76533c341e4a")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_PRODUCEDBY(this_v, jr_str(jr_lit("jls_a26f57cd2d489aba")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_PRODUCTIONDATE(this_v, jr_str(jr_lit("jls_d3687a036c37623c")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_STARTPRODUCTIONDATE(this_v, jr_str(jr_lit("jls_d36841de15cd7441")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_0704c2a1b435584c")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_KEYWORDS(this_v, jr_str(jr_lit("jls_06ba6a854cd26114")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_CATEGORY(this_v, jr_str(jr_lit("jls_9eb392eda3bf1b77")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_TYPE(this_v, jr_str(jr_lit("jls_3fb51f853a1c5dd5")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_IMAGE(this_v, jr_str(jr_lit("jls_7ccfd7c83135448e")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_SMALLIMAGE(this_v, jr_str(jr_lit("jls_09335d2a4926bcdf")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_MEDIUMIMAGE(this_v, jr_str(jr_lit("jls_0220455ed541159b")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_LARGEIMAGE(this_v, jr_str(jr_lit("jls_1c163bb3a7e01c29")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_PRICE(this_v, jr_str(jr_lit("jls_7b9c870380815656")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_COMMENT(this_v, jr_str(jr_lit("jls_86c30d2b9e4ca0d4")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_CUSTOMS(this_v, jr_str(jr_lit("jls_96a876b43d7a86d3")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_DOWNLOADS(this_v, jr_str(jr_lit("jls_c16e6bd0cc6990d2")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_GROUPS(this_v, jr_str(jr_lit("jls_d613c2cc2ee20875")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_OPTIONS(this_v, jr_str(jr_lit("jls_583dd9f1c7b1e554")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_PERMISSIONS(this_v, jr_str(jr_lit("jls_8ef6853718362a8d")))
-    if (jexc != 0) then return 0
     BasicItemData__uset_SPECIALS(this_v, jr_str(jr_lit("jls_710bd7b057242f77")))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicItemData__initFields(this_v)
     0
 BasicItemData__new_0 = ->
     BasicItemData__clinit()
     this_v = jnew(jcid_BasicItemData, jsize_BasicItemData)
     BasicItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicItemData__s_getInstance_0 = ->

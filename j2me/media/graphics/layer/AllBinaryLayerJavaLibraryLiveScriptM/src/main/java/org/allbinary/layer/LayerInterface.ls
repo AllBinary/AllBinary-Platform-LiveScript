@@ -35,8 +35,14 @@
 # jabstract LayerInterface getType_0
 LayerInterface__sinit = 0
 LayerInterface__clinit = ->
+    if (LayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerInterface)
     if (LayerInterface__sinit != 0) then return 0
     LayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

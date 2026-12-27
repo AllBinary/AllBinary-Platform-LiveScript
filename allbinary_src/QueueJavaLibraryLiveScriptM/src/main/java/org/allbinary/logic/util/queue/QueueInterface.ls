@@ -20,8 +20,14 @@
 # jabstract QueueInterface remove_0
 QueueInterface__sinit = 0
 QueueInterface__clinit = ->
+    if (QueueInterface__sinit == 2) then return jr_clinitErroneous(jcid_QueueInterface)
     if (QueueInterface__sinit != 0) then return 0
     QueueInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        QueueInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

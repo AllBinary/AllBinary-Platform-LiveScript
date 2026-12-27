@@ -17,9 +17,14 @@
 # jclass LifeLayer extends AllBinaryLayer implements LifeVisitorInterface
 LifeLayer__sinit = 0
 LifeLayer__clinit = ->
+    if (LifeLayer__sinit == 2) then return jr_clinitErroneous(jcid_LifeLayer)
     if (LifeLayer__sinit != 0) then return 0
     LifeLayer__sinit := 1
-    AllBinaryLayer__clinit()
+    try
+        AllBinaryLayer__clinit()
+    catch jx_clinit
+        LifeLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LifeLayer__initFields = (this_v) ->
@@ -27,7 +32,6 @@ LifeLayer__initFields = (this_v) ->
     0
 LifeLayer__init_0 = (this_v) ->
     AllBinaryLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0), ViewPosition__s_getInstanceD_0())
-    if (jexc != 0) then return 0
     LifeLayer__initFields(this_v)
     return 0
     0
@@ -35,17 +39,15 @@ LifeLayer__new_0 = ->
     LifeLayer__clinit()
     this_v = jnew(jcid_LifeLayer, jsize_LifeLayer)
     LifeLayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LifeLayer__m_paint_1__pO = (this_v, p_graphics) ->
+LifeLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-LifeLayer__m_visit_1__pO = (this_v, p_lifeInterface) ->
+LifeLayer__m_visit_1__pO__xLife = (this_v, p_lifeInterface) ->
     l_lifeInterface = p_lifeInterface
     jm_add_1__hI(l_lifeInterface, jr_i16(1))
-    if (jexc != 0) then return 0
     return 0
     0
 

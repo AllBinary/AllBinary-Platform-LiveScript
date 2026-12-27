@@ -18,9 +18,14 @@
 # jfield LogConfigType name description
 LogConfigType__sinit = 0
 LogConfigType__clinit = ->
+    if (LogConfigType__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigType)
     if (LogConfigType__sinit != 0) then return 0
     LogConfigType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogConfigType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigType__initFields = (this_v) ->
@@ -30,7 +35,6 @@ LogConfigType__init_2 = (this_v, p_name, p_description) ->
     l_name = p_name
     l_description = p_description
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigType__initFields(this_v)
     LogConfigType__uset_name(this_v, l_name)
     LogConfigType__uset_description(this_v, l_description)
@@ -40,7 +44,6 @@ LogConfigType__new_2 = (p_name, p_description) ->
     LogConfigType__clinit()
     this_v = jnew(jcid_LogConfigType, jsize_LogConfigType)
     LogConfigType__init_2(this_v, p_name, p_description)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfigType__m_getName_0 = (this_v) ->

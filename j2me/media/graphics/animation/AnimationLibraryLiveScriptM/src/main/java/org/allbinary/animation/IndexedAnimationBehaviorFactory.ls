@@ -18,9 +18,14 @@
 # jfield IndexedAnimationBehaviorFactory frameDelayTime loopTotal
 IndexedAnimationBehaviorFactory__sinit = 0
 IndexedAnimationBehaviorFactory__clinit = ->
+    if (IndexedAnimationBehaviorFactory__sinit == 2) then return jr_clinitErroneous(jcid_IndexedAnimationBehaviorFactory)
     if (IndexedAnimationBehaviorFactory__sinit != 0) then return 0
     IndexedAnimationBehaviorFactory__sinit := 1
-    AnimationBehaviorFactory__clinit()
+    try
+        AnimationBehaviorFactory__clinit()
+    catch jx_clinit
+        IndexedAnimationBehaviorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IndexedAnimationBehaviorFactory__initFields = (this_v) ->
@@ -30,7 +35,6 @@ IndexedAnimationBehaviorFactory__init_2 = (this_v, p_loopTotal, p_frameDelayTime
     l_loopTotal = p_loopTotal
     l_frameDelayTime = p_frameDelayTime
     AnimationBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     IndexedAnimationBehaviorFactory__initFields(this_v)
     IndexedAnimationBehaviorFactory__uset_loopTotal(this_v, l_loopTotal)
     IndexedAnimationBehaviorFactory__uset_frameDelayTime(this_v, l_frameDelayTime)
@@ -40,7 +44,6 @@ IndexedAnimationBehaviorFactory__new_2 = (p_loopTotal, p_frameDelayTime) ->
     IndexedAnimationBehaviorFactory__clinit()
     this_v = jnew(jcid_IndexedAnimationBehaviorFactory, jsize_IndexedAnimationBehaviorFactory)
     IndexedAnimationBehaviorFactory__init_2(this_v, p_loopTotal, p_frameDelayTime)
-    if (jexc != 0) then return 0
     return this_v
     0
 IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0 = (this_v) ->

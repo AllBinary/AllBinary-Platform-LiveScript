@@ -18,8 +18,14 @@
 # jabstract PaymentProcessorInterfaceFactoryInterface getInstance_2
 PaymentProcessorInterfaceFactoryInterface__sinit = 0
 PaymentProcessorInterfaceFactoryInterface__clinit = ->
+    if (PaymentProcessorInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_PaymentProcessorInterfaceFactoryInterface)
     if (PaymentProcessorInterfaceFactoryInterface__sinit != 0) then return 0
     PaymentProcessorInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PaymentProcessorInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

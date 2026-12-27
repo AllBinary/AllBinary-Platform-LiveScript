@@ -27,10 +27,15 @@ PickupLayerCircularStaticPool__sset_SINGLETON = (v) ->
     return v
     0
 PickupLayerCircularStaticPool__clinit = ->
+    if (PickupLayerCircularStaticPool__sinit == 2) then return jr_clinitErroneous(jcid_PickupLayerCircularStaticPool)
     if (PickupLayerCircularStaticPool__sinit != 0) then return 0
     PickupLayerCircularStaticPool__sinit := 1
-    AllBinaryLayerCircularPool__clinit()
-    PickupLayerCircularStaticPool__sv_SINGLETON := PickupLayerCircularStaticPool__new_0()
+    try
+        AllBinaryLayerCircularPool__clinit()
+        PickupLayerCircularStaticPool__sv_SINGLETON := PickupLayerCircularStaticPool__new_0()
+    catch jx_clinit
+        PickupLayerCircularStaticPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickupLayerCircularStaticPool__initFields = (this_v) ->
@@ -38,7 +43,6 @@ PickupLayerCircularStaticPool__initFields = (this_v) ->
     0
 PickupLayerCircularStaticPool__init_0 = (this_v) ->
     AllBinaryLayerCircularPool__init_0(this_v)
-    if (jexc != 0) then return 0
     PickupLayerCircularStaticPool__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ PickupLayerCircularStaticPool__new_0 = ->
     PickupLayerCircularStaticPool__clinit()
     this_v = jnew(jcid_PickupLayerCircularStaticPool, jsize_PickupLayerCircularStaticPool)
     PickupLayerCircularStaticPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PickupLayerCircularStaticPool__s_getInstance_0 = ->
@@ -54,17 +57,14 @@ PickupLayerCircularStaticPool__s_getInstance_0 = ->
     return PickupLayerCircularStaticPool__sget_SINGLETON()
     return 0
     0
-PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = (this_v, p_pickedUpLayerInterfaceFactoryInterface, p_x, p_y, p_z) ->
+PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLayerInterfaceFactoryInterface_int_int_int = (this_v, p_pickedUpLayerInterfaceFactoryInterface, p_x, p_y, p_z) ->
     l_pickedUpLayerInterfaceFactoryInterface = p_pickedUpLayerInterfaceFactoryInterface
     l_x = p_x
     l_y = p_y
     l_z = p_z
     l_pickupLayer = jm_getNextInstance_0(this_v)
-    if (jexc != 0) then return 0
     jm_initXYZ_3__hIII(l_pickupLayer, l_x, l_y, l_z)
-    if (jexc != 0) then return 0
-    jm_init_2__hOU(l_pickupLayer, l_pickedUpLayerInterfaceFactoryInterface, jm_getAnimationInterface_0(l_pickedUpLayerInterfaceFactoryInterface))
-    if (jexc != 0) then return 0
+    jm_init_2__hOO__xPickedUpLayerInterfaceFactoryInterface_Animation(l_pickupLayer, l_pickedUpLayerInterfaceFactoryInterface, jm_getAnimationInterface_0(l_pickedUpLayerInterfaceFactoryInterface))
     return l_pickupLayer
     return 0
     0

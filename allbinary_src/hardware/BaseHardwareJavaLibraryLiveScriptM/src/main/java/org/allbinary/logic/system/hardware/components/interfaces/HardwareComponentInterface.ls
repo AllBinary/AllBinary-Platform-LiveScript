@@ -19,8 +19,14 @@
 # jabstract HardwareComponentInterface toString_0
 HardwareComponentInterface__sinit = 0
 HardwareComponentInterface__clinit = ->
+    if (HardwareComponentInterface__sinit == 2) then return jr_clinitErroneous(jcid_HardwareComponentInterface)
     if (HardwareComponentInterface__sinit != 0) then return 0
     HardwareComponentInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HardwareComponentInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

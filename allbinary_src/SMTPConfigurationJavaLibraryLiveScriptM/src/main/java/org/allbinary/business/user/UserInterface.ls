@@ -67,8 +67,14 @@
 # jabstract UserInterface isSessionValid_0
 UserInterface__sinit = 0
 UserInterface__clinit = ->
+    if (UserInterface__sinit == 2) then return jr_clinitErroneous(jcid_UserInterface)
     if (UserInterface__sinit != 0) then return 0
     UserInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UserInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,27 +28,29 @@ LockedResources__sset_instance = (v) ->
     return v
     0
 LockedResources__clinit = ->
+    if (LockedResources__sinit == 2) then return jr_clinitErroneous(jcid_LockedResources)
     if (LockedResources__sinit != 0) then return 0
     LockedResources__sinit := 1
-    Object__clinit()
-    LockedResources__sv_instance := LockedResources__new_0()
+    try
+        Object__clinit()
+        LockedResources__sv_instance := LockedResources__new_0()
+    catch jx_clinit
+        LockedResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockedResources__initFields = (this_v) ->
     LockedResources__uset_LOCKED_DEMO_GAME_FEATURE_RESOURCE(this_v, jr_str(jr_lit("jls_0c50c0a38ddb5b89")))
-    if (jexc != 0) then return 0
     return 0
     0
 LockedResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LockedResources__initFields(this_v)
     0
 LockedResources__new_0 = ->
     LockedResources__clinit()
     this_v = jnew(jcid_LockedResources, jsize_LockedResources)
     LockedResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LockedResources__s_getInstance_0 = ->

@@ -28,25 +28,24 @@ CharacterSetData__sset_instance = (v) ->
     return v
     0
 CharacterSetData__clinit = ->
+    if (CharacterSetData__sinit == 2) then return jr_clinitErroneous(jcid_CharacterSetData)
     if (CharacterSetData__sinit != 0) then return 0
     CharacterSetData__sinit := 1
-    Object__clinit()
-    CharacterSetData__sv_instance := CharacterSetData__new_0()
+    try
+        Object__clinit()
+        CharacterSetData__sv_instance := CharacterSetData__new_0()
+    catch jx_clinit
+        CharacterSetData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CharacterSetData__initFields = (this_v) ->
     CharacterSetData__uset_US_ASCII(this_v, jr_str(jr_lit("jls_ea45c195df3a4ad9")))
-    if (jexc != 0) then return 0
     CharacterSetData__uset_ISO_8859_1(this_v, jr_str(jr_lit("jls_d73b78b716ef63ad")))
-    if (jexc != 0) then return 0
     CharacterSetData__uset_UTF_8(this_v, jr_str(jr_lit("jls_cc216f19d82301d5")))
-    if (jexc != 0) then return 0
     CharacterSetData__uset_UTF_16(this_v, jr_str(jr_lit("jls_f91ccaffcd6edebd")))
-    if (jexc != 0) then return 0
     CharacterSetData__uset_UTF_16BE(this_v, jr_str(jr_lit("jls_97b1f7d1499e1783")))
-    if (jexc != 0) then return 0
     CharacterSetData__uset_UTF_16LE(this_v, jr_str(jr_lit("jls_f936681b2f5a5d6e")))
-    if (jexc != 0) then return 0
     return 0
     0
 CharacterSetData__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ CharacterSetData__s_getInstance_0 = ->
     0
 CharacterSetData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CharacterSetData__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ CharacterSetData__new_0 = ->
     CharacterSetData__clinit()
     this_v = jnew(jcid_CharacterSetData, jsize_CharacterSetData)
     CharacterSetData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

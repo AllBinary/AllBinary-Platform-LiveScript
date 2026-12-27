@@ -27,10 +27,15 @@ Directory__sset_instance = (v) ->
     return v
     0
 Directory__clinit = ->
+    if (Directory__sinit == 2) then return jr_clinitErroneous(jcid_Directory)
     if (Directory__sinit != 0) then return 0
     Directory__sinit := 1
-    Object__clinit()
-    Directory__sv_instance := Directory__new_0()
+    try
+        Object__clinit()
+        Directory__sv_instance := Directory__new_0()
+    catch jx_clinit
+        Directory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Directory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ Directory__s_getInstance_0 = ->
     0
 Directory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Directory__initFields(this_v)
     return 0
     0
@@ -51,201 +55,166 @@ Directory__new_0 = ->
     Directory__clinit()
     this_v = jnew(jcid_Directory, jsize_Directory)
     Directory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Directory__m_create_1__pO = (this_v, p_directoryAbPath) ->
+Directory__m_create_1__pO__xAbPath = (this_v, p_directoryAbPath) ->
     l_directoryAbPath = p_directoryAbPath
     return jm_create_1__hS(this_v, jm_toFileSystemString_0(l_directoryAbPath))
     return 0
     0
-Directory__m_remove_1__pO = (this_v, p_existingDirectoryAbPath) ->
+Directory__m_remove_1__pO__xAbPath = (this_v, p_existingDirectoryAbPath) ->
     l_existingDirectoryAbPath = p_existingDirectoryAbPath
     jm_remove_1__hS(this_v, jm_toFileSystemString_0(l_existingDirectoryAbPath))
-    if (jexc != 0) then return 0
     return 0
     0
 Directory__m_create_1__pS = (this_v, p_directory) ->
     l_directory = p_directory
-    loop
-        l_directoryFile = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_directory)
-        if (jexc != 0) then break
-        if (jnot(jm_isDirectory_0(l_directoryFile)) != 0)
-            PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_389fe8166e8cfe6c")), l_directory), this_v, jr_str(jr_lit("jls_5063fe67fa58a8c7")))
-            if (jexc != 0) then break
-            if (jnot(jm_mkdirs_0(l_directoryFile)) != 0) then return 0
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_directoryFile = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_directory)
+            if (jnot(jm_isDirectory_0(l_directoryFile)) != 0)
+                PreLogUtil__s_put_3__hSOS__xString_Directory_String(jr_concat(jr_str(jr_lit("jls_389fe8166e8cfe6c")), l_directory), this_v, jr_str(jr_lit("jls_5063fe67fa58a8c7")))
+                if (jnot(jm_mkdirs_0(l_directoryFile)) != 0) then return 0
+            return 1
+            break
+    catch jx_N68782
+        jr_caught(jx_N68782)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("jls_6428901c6a56c21b")), l_directory), this_v, jr_str(jr_lit("jls_5063fe67fa58a8c7")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_Directory_String_Exception(jr_concat(jr_str(jr_lit("jls_6428901c6a56c21b")), l_directory), this_v, jr_str(jr_lit("jls_5063fe67fa58a8c7")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 Directory__m_remove_1__pS = (this_v, p_existingDirectory) ->
     l_existingDirectory = p_existingDirectory
     l_existingDirectoryFile = jm_getInstance_1__hS(FileFactory__s_getInstance_0(), l_existingDirectory)
-    if (jexc != 0) then return 0
     if (jm_isDirectory_0(l_existingDirectoryFile) != 0)
         if ((if (jr_alen(jm_list_0(l_existingDirectoryFile)) > 0) then 1 else 0) != 0)
             jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_0ec428036d62f354")), l_existingDirectory), jr_str(jr_lit("jls_c71fb164e68923a1")))))
-            if (jexc != 0) then return 0
         else if (jm_delete_0(l_existingDirectoryFile) != 0)
             PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("jls_584513f879540e96")), l_existingDirectory), jr_str(jr_lit("jls_5af46406ba1dd482")), jr_str(jr_lit("jls_4c644a517cef73f9")))
-            if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_e9849fa22213664f")), l_existingDirectory)))
-        if (jexc != 0) then return 0
     return 0
     0
-Directory__m_search_2__pOO = (this_v, p_fileFilter, p_file) ->
+Directory__m_search_2__pOO__xFileFilter_AbFile = (this_v, p_fileFilter, p_file) ->
     l_fileFilter = p_fileFilter
     l_file = p_file
-    return jm_search_3__hOOZ(this_v, l_fileFilter, l_file, 0)
+    return jm_search_3__hOOZ__xFileFilter_AbFile_boolean(this_v, l_fileFilter, l_file, 0)
     return 0
     0
-Directory__m_search_3__pOOZ = (this_v, p_fileFilter, p_file, p_isRecursiveSearch) ->
+Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = (this_v, p_fileFilter, p_file, p_isRecursiveSearch) ->
     l_fileFilter = p_fileFilter
     l_file = p_file
     l_isRecursiveSearch = p_isRecursiveSearch
     l_fileList = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_recursiveFileList = 0
     if (jm_isDirectory_0(l_file) != 0)
-        l_fileArray = jm_listFilesFileFilter_1__hO(l_file, l_fileFilter)
-        if (jexc != 0) then return 0
+        l_fileArray = jm_listFilesFileFilter_1__hO__xFileFilter(l_file, l_fileFilter)
         if ((if (l_fileArray == 0) then 1 else 0) != 0) then return l_fileList
-        l_files = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray)
-        if (jexc != 0) then return 0
+        l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray)
         if ((if (l_files == 0) then 1 else 0) != 0) then return l_fileList
         l_size = jr_alen(l_files)
         l_index = 0
-        jfirst_N69872 = 1
+        jfirst_N70006 = 1
         loop
-            if (!(jfirst_N69872 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N69872 = 0
+            if (!(jfirst_N70006 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N70006 = 0
             if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            jm_add_1__hO(l_fileList, jr_aget(l_files, l_index))
-            if (jexc != 0) then break
+            jm_add_1__hO__xAbFile(l_fileList, jr_aget(l_files, l_index))
             if (l_isRecursiveSearch != 0)
-                l_recursiveFileList = jm_search_3__hOOZ(this_v, l_fileFilter, jr_aget(l_files, l_index), l_isRecursiveSearch)
-                if (jexc != 0) then break
-                jm_addAllList_1__hO(l_fileList, l_recursiveFileList)
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
+                l_recursiveFileList = jm_search_3__hOOZ__xFileFilter_AbFile_boolean(this_v, l_fileFilter, jr_aget(l_files, l_index), l_isRecursiveSearch)
+                jm_addAllList_1__hO__xBasicArrayList(l_fileList, l_recursiveFileList)
     return l_fileList
     return 0
     0
-Directory__m_search_1__pO = (this_v, p_file) ->
+Directory__m_search_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
-    return jm_search_2__hOZ(this_v, l_file, 0)
+    return jm_search_2__hOZ__xAbFile_boolean(this_v, l_file, 0)
     return 0
     0
-Directory__m_search_2__pOZ = (this_v, p_file, p_isRecursiveSearch) ->
+Directory__m_search_2__pOZ__xAbFile_boolean = (this_v, p_file, p_isRecursiveSearch) ->
     l_file = p_file
     l_isRecursiveSearch = p_isRecursiveSearch
     l_fileList = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_recursiveFileList = 0
     if (jm_isDirectory_0(l_file) != 0)
         l_fileArray = jm_listFiles_0(l_file)
-        if (jexc != 0) then return 0
         if ((if (l_fileArray == 0) then 1 else 0) != 0) then return l_fileList
-        l_files = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray)
-        if (jexc != 0) then return 0
+        l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray)
         if ((if (l_files == 0) then 1 else 0) != 0) then return l_fileList
         l_index = 0
-        jfirst_N70609 = 1
+        jfirst_N70743 = 1
         loop
-            if (!(jfirst_N70609 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N70609 = 0
+            if (!(jfirst_N70743 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N70743 = 0
             if (!((if (l_index < jr_alen(l_files)) then 1 else 0) != 0)) then break
-            jm_add_1__hO(l_fileList, jr_aget(l_files, l_index))
-            if (jexc != 0) then break
+            jm_add_1__hO__xAbFile(l_fileList, jr_aget(l_files, l_index))
             if (l_isRecursiveSearch != 0)
-                l_recursiveFileList = jm_search_2__hOZ(this_v, jr_aget(l_files, l_index), l_isRecursiveSearch)
-                if (jexc != 0) then break
-                jm_addAllList_1__hO(l_fileList, l_recursiveFileList)
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
+                l_recursiveFileList = jm_search_2__hOZ__xAbFile_boolean(this_v, jr_aget(l_files, l_index), l_isRecursiveSearch)
+                jm_addAllList_1__hO__xBasicArrayList(l_fileList, l_recursiveFileList)
     return l_fileList
     return 0
     0
-Directory__m_search_2__pSO = (this_v, p_searchValue, p_file) ->
+Directory__m_search_2__pSO__xString_AbFile = (this_v, p_searchValue, p_file) ->
     l_searchValue = p_searchValue
     l_file = p_file
-    return jm_search_3__hSOZ(this_v, l_searchValue, l_file, 0)
+    return jm_search_3__hSOZ__xString_AbFile_boolean(this_v, l_searchValue, l_file, 0)
     return 0
     0
-Directory__m_search_3__pSOZ = (this_v, p_searchValue, p_file, p_isRecursiveSearch) ->
+Directory__m_search_3__pSOZ__xString_AbFile_boolean = (this_v, p_searchValue, p_file, p_isRecursiveSearch) ->
     l_searchValue = p_searchValue
     l_file = p_file
     l_isRecursiveSearch = p_isRecursiveSearch
     l_fileList = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_recursiveFileList = 0
     if (jm_isDirectory_0(l_file) != 0)
         l_fileArray = jm_listFiles_0(l_file)
-        if (jexc != 0) then return 0
         if ((if (l_fileArray == 0) then 1 else 0) != 0) then return l_fileList
-        l_files = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray)
-        if (jexc != 0) then return 0
+        l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray)
         if ((if (l_files == 0) then 1 else 0) != 0) then return l_fileList
         l_index = 0
-        jfirst_N71354 = 1
+        jfirst_N71488 = 1
         loop
-            if (!(jfirst_N71354 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N71354 = 0
+            if (!(jfirst_N71488 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N71488 = 0
             if (!((if (l_index < jr_alen(l_files)) then 1 else 0) != 0)) then break
-            if ((if (jm_indexOf_1__hS(jm_getPath_0(jr_aget(l_files, l_index)), l_searchValue) >= 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_fileList, jr_aget(l_files, l_index))
-                if (jexc != 0) then break
+            if ((if (jm_indexOf_1__hS(jm_getPath_0(jr_aget(l_files, l_index)), l_searchValue) >= 0) then 1 else 0) != 0) then jm_add_1__hO__xAbFile(l_fileList, jr_aget(l_files, l_index))
             if (l_isRecursiveSearch != 0)
-                l_recursiveFileList = jm_search_3__hSOZ(this_v, l_searchValue, jr_aget(l_files, l_index), l_isRecursiveSearch)
-                if (jexc != 0) then break
-                jm_addAllList_1__hO(l_fileList, l_recursiveFileList)
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
+                l_recursiveFileList = jm_search_3__hSOZ__xString_AbFile_boolean(this_v, l_searchValue, jr_aget(l_files, l_index), l_isRecursiveSearch)
+                jm_addAllList_1__hO__xBasicArrayList(l_fileList, l_recursiveFileList)
     return l_fileList
     return 0
     0
-Directory__m_search_2__pIO = (this_v, p_level, p_file) ->
+Directory__m_search_2__pIO__xint_AbFile = (this_v, p_level, p_file) ->
     l_level = p_level
     l_file = p_file
-    return jm_search_3__hIOZ(this_v, l_level, l_file, 0)
+    return jm_search_3__hIOZ__xint_AbFile_boolean(this_v, l_level, l_file, 0)
     return 0
     0
-Directory__m_search_3__pIOZ = (this_v, p_level, p_file, p_isRecursiveSearch) ->
+Directory__m_search_3__pIOZ__xint_AbFile_boolean = (this_v, p_level, p_file, p_isRecursiveSearch) ->
     l_level = p_level
     l_file = p_file
     l_isRecursiveSearch = p_isRecursiveSearch
     l_fileList = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_recursiveFileList = 0
     if (jm_isDirectory_0(l_file) != 0)
         l_fileArray = jm_listFiles_0(l_file)
-        if (jexc != 0) then return 0
         if ((if (l_fileArray == 0) then 1 else 0) != 0) then return l_fileList
-        l_files = FileWrapperUtil__s_wrapFiles_1__hA(l_fileArray)
-        if (jexc != 0) then return 0
+        l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA(l_fileArray)
         if ((if (l_files == 0) then 1 else 0) != 0) then return l_fileList
         l_index = 0
-        jfirst_N72194 = 1
+        jfirst_N72328 = 1
         loop
-            if (!(jfirst_N72194 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N72194 = 0
+            if (!(jfirst_N72328 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N72328 = 0
             if (!((if (l_index < jr_alen(l_files)) then 1 else 0) != 0)) then break
-            jm_add_1__hO(l_fileList, jr_aget(l_files, l_index))
-            if (jexc != 0) then break
+            jm_add_1__hO__xAbFile(l_fileList, jr_aget(l_files, l_index))
             if ((if (l_level <= 0) then 1 else 0) != 0) then return l_fileList
-            l_recursiveFileList = jm_search_3__hIOZ(this_v, ji((l_level - 1)), jr_aget(l_files, l_index), l_isRecursiveSearch)
-            if (jexc != 0) then break
-            jm_addAllList_1__hO(l_fileList, l_recursiveFileList)
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
+            l_recursiveFileList = jm_search_3__hIOZ__xint_AbFile_boolean(this_v, ji((l_level - 1)), jr_aget(l_files, l_index), l_isRecursiveSearch)
+            jm_addAllList_1__hO__xBasicArrayList(l_fileList, l_recursiveFileList)
     return l_fileList
     return 0
     0

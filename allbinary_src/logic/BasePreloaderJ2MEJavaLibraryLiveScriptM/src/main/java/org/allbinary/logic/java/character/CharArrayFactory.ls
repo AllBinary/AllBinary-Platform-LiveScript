@@ -28,27 +28,29 @@ CharArrayFactory__sset_instance = (v) ->
     return v
     0
 CharArrayFactory__clinit = ->
+    if (CharArrayFactory__sinit == 2) then return jr_clinitErroneous(jcid_CharArrayFactory)
     if (CharArrayFactory__sinit != 0) then return 0
     CharArrayFactory__sinit := 1
-    Object__clinit()
-    CharArrayFactory__sv_instance := CharArrayFactory__new_0()
+    try
+        Object__clinit()
+        CharArrayFactory__sv_instance := CharArrayFactory__new_0()
+    catch jx_clinit
+        CharArrayFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CharArrayFactory__initFields = (this_v) ->
     CharArrayFactory__uset_zeroCharArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 CharArrayFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CharArrayFactory__initFields(this_v)
     0
 CharArrayFactory__new_0 = ->
     CharArrayFactory__clinit()
     this_v = jnew(jcid_CharArrayFactory, jsize_CharArrayFactory)
     CharArrayFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CharArrayFactory__s_getInstance_0 = ->

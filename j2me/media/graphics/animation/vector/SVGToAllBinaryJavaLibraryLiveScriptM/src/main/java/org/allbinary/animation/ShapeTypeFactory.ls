@@ -28,21 +28,22 @@ ShapeTypeFactory__sset_instance = (v) ->
     return v
     0
 ShapeTypeFactory__clinit = ->
+    if (ShapeTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShapeTypeFactory)
     if (ShapeTypeFactory__sinit != 0) then return 0
     ShapeTypeFactory__sinit := 1
-    Object__clinit()
-    ShapeTypeFactory__sv_instance := ShapeTypeFactory__new_0()
+    try
+        Object__clinit()
+        ShapeTypeFactory__sv_instance := ShapeTypeFactory__new_0()
+    catch jx_clinit
+        ShapeTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShapeTypeFactory__initFields = (this_v) ->
     ShapeTypeFactory__uset_KEY_LINE(this_v, jr_str(jr_lit("jls_b408e6c3a3b522d9")))
-    if (jexc != 0) then return 0
     ShapeTypeFactory__uset_KEY_CIRCLE(this_v, jr_str(jr_lit("jls_26dde35176a47ae6")))
-    if (jexc != 0) then return 0
     ShapeTypeFactory__uset_KEY_RECTANGLE(this_v, jr_str(jr_lit("jls_31d6015d9b2dfacb")))
-    if (jexc != 0) then return 0
     ShapeTypeFactory__uset_KEY_RECT(this_v, jr_str(jr_lit("jls_eb0cb4542cb1c438")))
-    if (jexc != 0) then return 0
     return 0
     0
 ShapeTypeFactory__s_getInstance_0 = ->
@@ -52,21 +53,16 @@ ShapeTypeFactory__s_getInstance_0 = ->
     0
 ShapeTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ShapeTypeFactory__initFields(this_v)
     ShapeTypeFactory__uset_LINE(this_v, ShapeType__new_1(ShapeTypeFactory__uget_KEY_LINE(this_v)))
-    if (jexc != 0) then return 0
     ShapeTypeFactory__uset_CIRCLE(this_v, ShapeType__new_1(ShapeTypeFactory__uget_KEY_CIRCLE(this_v)))
-    if (jexc != 0) then return 0
     ShapeTypeFactory__uset_RECTANGLE(this_v, ShapeType__new_1(ShapeTypeFactory__uget_KEY_RECTANGLE(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 ShapeTypeFactory__new_0 = ->
     ShapeTypeFactory__clinit()
     this_v = jnew(jcid_ShapeTypeFactory, jsize_ShapeTypeFactory)
     ShapeTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

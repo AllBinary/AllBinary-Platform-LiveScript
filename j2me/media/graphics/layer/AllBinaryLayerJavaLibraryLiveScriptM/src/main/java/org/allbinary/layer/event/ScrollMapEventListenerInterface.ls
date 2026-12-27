@@ -18,8 +18,14 @@
 # jabstract ScrollMapEventListenerInterface onMoveEvent_1
 ScrollMapEventListenerInterface__sinit = 0
 ScrollMapEventListenerInterface__clinit = ->
+    if (ScrollMapEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_ScrollMapEventListenerInterface)
     if (ScrollMapEventListenerInterface__sinit != 0) then return 0
     ScrollMapEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ScrollMapEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,27 +28,29 @@ BuildingPropertiesFactory__sset_instance = (v) ->
     return v
     0
 BuildingPropertiesFactory__clinit = ->
+    if (BuildingPropertiesFactory__sinit == 2) then return jr_clinitErroneous(jcid_BuildingPropertiesFactory)
     if (BuildingPropertiesFactory__sinit != 0) then return 0
     BuildingPropertiesFactory__sinit := 1
-    Object__clinit()
-    BuildingPropertiesFactory__sv_instance := BuildingPropertiesFactory__new_0()
+    try
+        Object__clinit()
+        BuildingPropertiesFactory__sv_instance := BuildingPropertiesFactory__new_0()
+    catch jx_clinit
+        BuildingPropertiesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BuildingPropertiesFactory__initFields = (this_v) ->
     BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this_v, NullPaintable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BuildingPropertiesFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BuildingPropertiesFactory__initFields(this_v)
     0
 BuildingPropertiesFactory__new_0 = ->
     BuildingPropertiesFactory__clinit()
     this_v = jnew(jcid_BuildingPropertiesFactory, jsize_BuildingPropertiesFactory)
     BuildingPropertiesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BuildingPropertiesFactory__s_getInstance_0 = ->
@@ -56,32 +58,26 @@ BuildingPropertiesFactory__s_getInstance_0 = ->
     return BuildingPropertiesFactory__sget_instance()
     return 0
     0
-BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO = (this_v, p_buildingLayer) ->
+BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     return ji((jidiv(10000, jm_getMaxLevel_0(l_buildingLayer)) + jirem(10000, jm_getMaxLevel_0(l_buildingLayer))))
     return 0
     0
-BuildingPropertiesFactory__m_getDamageFloaters_1__pO = (this_v, p_buildingLayer) ->
+BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     l_damageFloaters = DamageFloaters__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0())) != 0)
         l_damageFloaters = PtsDamageFloaters__new_1(l_buildingLayer)
-        if (jexc != 0) then return 0
         BuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this_v, l_damageFloaters)
     else
         l_damageFloaters = DamageFloaters__new_0()
-        if (jexc != 0) then return 0
     return l_damageFloaters
     return 0
     0
-BuildingPropertiesFactory__m_getHealthBar_1__pO = (this_v, p_buildingLayer) ->
+BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     l_healthBar = NullPaintable__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0())) != 0)
-        l_healthBar = HealthBar__new_4(l_buildingLayer, jm_getHealthInterface_0(l_buildingLayer), HealthBarTwodAnimation__new_2(l_buildingLayer, jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0())), ((0 - 1)))
-        if (jexc != 0) then return 0
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0())) != 0) then l_healthBar = HealthBar__new_4(l_buildingLayer, jm_getHealthInterface_0(l_buildingLayer), HealthBarTwodAnimation__new_2(l_buildingLayer, jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0())), (0 - 1))
     return l_healthBar
     return 0
     0
@@ -89,7 +85,7 @@ BuildingPropertiesFactory__m_getHashtable_0 = (this_v) ->
     return jm_createHashtable_0(StdUtil__s_getInstance_0())
     return 0
     0
-BuildingPropertiesFactory__m_getTrackingEvent_1__pO = (this_v, p_buildingLayer) ->
+BuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     return TrackingEvent__new_1(l_buildingLayer)
     return 0

@@ -18,9 +18,14 @@
 # jfield RotationAnimationFactory totalAngle angleIncrement
 RotationAnimationFactory__sinit = 0
 RotationAnimationFactory__clinit = ->
+    if (RotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_RotationAnimationFactory)
     if (RotationAnimationFactory__sinit != 0) then return 0
     RotationAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RotationAnimationFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ RotationAnimationFactory__initFields = (this_v) ->
 RotationAnimationFactory__s_createFactory_0 = ->
     RotationAnimationFactory__clinit()
     l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return RotationAnimationFactory__new_2(l_totalAngle, jr_i16((jidiv(l_totalAngle, jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0())))))
     return 0
     0
@@ -37,7 +41,6 @@ RotationAnimationFactory__init_2 = (this_v, p_totalAngle, p_angleIncrement) ->
     l_totalAngle = p_totalAngle
     l_angleIncrement = p_angleIncrement
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RotationAnimationFactory__initFields(this_v)
     RotationAnimationFactory__uset_totalAngle(this_v, l_totalAngle)
     RotationAnimationFactory__uset_angleIncrement(this_v, l_angleIncrement)
@@ -47,20 +50,19 @@ RotationAnimationFactory__new_2 = (p_totalAngle, p_angleIncrement) ->
     RotationAnimationFactory__clinit()
     this_v = jnew(jcid_RotationAnimationFactory, jsize_RotationAnimationFactory)
     RotationAnimationFactory__init_2(this_v, p_totalAngle, p_angleIncrement)
-    if (jexc != 0) then return 0
     return this_v
     0
 RotationAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     l_instanceId = p_instanceId
-    return NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this_v)), RotationAnimationFactory__uget_totalAngle(this_v), AnimationBehavior__s_getInstance_0())
+    return NullRotationAnimation__s_createTotalAngle_3__hOIO__xAngleInfo_short_AnimationBehavior(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this_v)), RotationAnimationFactory__uget_totalAngle(this_v), AnimationBehavior__s_getInstance_0())
     return 0
     0
-RotationAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
-    return NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this_v)), RotationAnimationFactory__uget_totalAngle(this_v), AnimationBehavior__s_getInstance_0())
+    return NullRotationAnimation__s_createTotalAngle_3__hOIO__xAngleInfo_short_AnimationBehavior(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement(this_v)), RotationAnimationFactory__uget_totalAngle(this_v), AnimationBehavior__s_getInstance_0())
     return 0
     0
-RotationAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+RotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

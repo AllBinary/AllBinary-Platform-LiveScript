@@ -28,31 +28,31 @@ PlayerTypesFactory__sset_SINGLETON = (v) ->
     return v
     0
 PlayerTypesFactory__clinit = ->
+    if (PlayerTypesFactory__sinit == 2) then return jr_clinitErroneous(jcid_PlayerTypesFactory)
     if (PlayerTypesFactory__sinit != 0) then return 0
     PlayerTypesFactory__sinit := 1
-    Object__clinit()
-    PlayerTypesFactory__sv_SINGLETON := PlayerTypesFactory__new_0()
+    try
+        Object__clinit()
+        PlayerTypesFactory__sv_SINGLETON := PlayerTypesFactory__new_0()
+    catch jx_clinit
+        PlayerTypesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerTypesFactory__initFields = (this_v) ->
     PlayerTypesFactory__uset_PLAYER_TYPE_ONE(this_v, PlayerType__new_2(jr_str(jr_lit("jls_a596c5da601e844c")), 0))
-    if (jexc != 0) then return 0
     PlayerTypesFactory__uset_PLAYER_TYPE_TWO(this_v, PlayerType__new_2(jr_str(jr_lit("jls_e27564a79025ae71")), 1))
-    if (jexc != 0) then return 0
     PlayerTypesFactory__uset_PLAYER_TYPE_THREE(this_v, PlayerType__new_2(jr_str(jr_lit("jls_c4a8b25ea2f22933")), 2))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerTypesFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlayerTypesFactory__initFields(this_v)
     0
 PlayerTypesFactory__new_0 = ->
     PlayerTypesFactory__clinit()
     this_v = jnew(jcid_PlayerTypesFactory, jsize_PlayerTypesFactory)
     PlayerTypesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlayerTypesFactory__s_getInstance_0 = ->

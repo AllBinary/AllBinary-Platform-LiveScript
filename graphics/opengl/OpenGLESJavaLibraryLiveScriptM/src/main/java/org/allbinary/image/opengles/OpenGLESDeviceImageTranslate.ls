@@ -18,48 +18,45 @@
 # jfield OpenGLESDeviceImageTranslate translateX translateY translateX2 translateY2
 OpenGLESDeviceImageTranslate__sinit = 0
 OpenGLESDeviceImageTranslate__clinit = ->
+    if (OpenGLESDeviceImageTranslate__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESDeviceImageTranslate)
     if (OpenGLESDeviceImageTranslate__sinit != 0) then return 0
     OpenGLESDeviceImageTranslate__sinit := 1
-    OpenGLESImageTranslate__clinit()
+    try
+        OpenGLESImageTranslate__clinit()
+    catch jx_clinit
+        OpenGLESDeviceImageTranslate__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESDeviceImageTranslate__initFields = (this_v) ->
     OpenGLESDeviceImageTranslate__uset_translateX(this_v, 0.0)
-    if (jexc != 0) then return 0
     OpenGLESDeviceImageTranslate__uset_translateY(this_v, 0.0)
-    if (jexc != 0) then return 0
     OpenGLESDeviceImageTranslate__uset_translateX2(this_v, 0.0)
-    if (jexc != 0) then return 0
     OpenGLESDeviceImageTranslate__uset_translateY2(this_v, 0.0)
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESDeviceImageTranslate__init_0 = (this_v) ->
     OpenGLESImageTranslate__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESDeviceImageTranslate__initFields(this_v)
     0
 OpenGLESDeviceImageTranslate__new_0 = ->
     OpenGLESDeviceImageTranslate__clinit()
     this_v = jnew(jcid_OpenGLESDeviceImageTranslate, jsize_OpenGLESDeviceImageTranslate)
     OpenGLESDeviceImageTranslate__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLESDeviceImageTranslate__m_translate_4__pOODD = (this_v, p_gl, p_openGLESImage, p_x, p_y) ->
+OpenGLESDeviceImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float = (this_v, p_gl, p_openGLESImage, p_x, p_y) ->
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
     l_x = p_x
     l_y = p_y
-    jm_translate_3__hODD(jgetf_imageProcessor(l_openGLESImage), l_gl, jr_f32((OpenGLESDeviceImageTranslate__uget_translateX(this_v) + (jr_f32((jgetf_scaleX(jgetf_openGLESImageProperties(l_openGLESImage)) * l_x))))), jr_f32((OpenGLESDeviceImageTranslate__uget_translateY(this_v) + (jr_f32((jgetf_scaleY(jgetf_openGLESImageProperties(l_openGLESImage)) * l_y))))))
-    if (jexc != 0) then return 0
+    jm_translate_3__hODD__xGL10_float_float(jgetf_imageProcessor(l_openGLESImage), l_gl, jr_f32((OpenGLESDeviceImageTranslate__uget_translateX(this_v) + (jr_f32((jgetf_scaleX(jgetf_openGLESImageProperties(l_openGLESImage)) * l_x))))), jr_f32((OpenGLESDeviceImageTranslate__uget_translateY(this_v) + (jr_f32((jgetf_scaleY(jgetf_openGLESImageProperties(l_openGLESImage)) * l_y))))))
     return 0
     0
-OpenGLESDeviceImageTranslate__m_translate2_2__pOO = (this_v, p_gl, p_openGLESImage) ->
+OpenGLESDeviceImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage = (this_v, p_gl, p_openGLESImage) ->
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
-    jm_translate_3__hODD(jgetf_imageProcessor(l_openGLESImage), l_gl, OpenGLESDeviceImageTranslate__uget_translateX2(this_v), OpenGLESDeviceImageTranslate__uget_translateY2(this_v))
-    if (jexc != 0) then return 0
+    jm_translate_3__hODD__xGL10_float_float(jgetf_imageProcessor(l_openGLESImage), l_gl, OpenGLESDeviceImageTranslate__uget_translateX2(this_v), OpenGLESDeviceImageTranslate__uget_translateY2(this_v))
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass CompoundRotationAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 CompoundRotationAnimationInterfaceFactory__sinit = 0
 CompoundRotationAnimationInterfaceFactory__clinit = ->
+    if (CompoundRotationAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_CompoundRotationAnimationInterfaceFactory)
     if (CompoundRotationAnimationInterfaceFactory__sinit != 0) then return 0
     CompoundRotationAnimationInterfaceFactory__sinit := 1
-    CompoundAnimationInterfaceFactory__clinit()
+    try
+        CompoundAnimationInterfaceFactory__clinit()
+    catch jx_clinit
+        CompoundRotationAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompoundRotationAnimationInterfaceFactory__initFields = (this_v) ->
@@ -29,18 +34,14 @@ CompoundRotationAnimationInterfaceFactory__init_2 = (this_v, p_basicAnimationInt
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
     CompoundAnimationInterfaceFactory__init_2(this_v, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     CompoundRotationAnimationInterfaceFactory__initFields(this_v)
-    if ((if (l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0)
-        ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
-        if (jexc != 0) then return 0
+    if ((if (l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0) then ForcedLogUtil__s_log_2__hSO__xString_CompoundRotationAnimationInterfaceFactory(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
     return 0
     0
 CompoundRotationAnimationInterfaceFactory__new_2 = (p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory) ->
     CompoundRotationAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_CompoundRotationAnimationInterfaceFactory, jsize_CompoundRotationAnimationInterfaceFactory)
     CompoundRotationAnimationInterfaceFactory__init_2(this_v, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size) ->
@@ -48,7 +49,7 @@ CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size
     return jr_newArray(l_size)
     return 0
     0
-CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = (this_v, p_animationInterfaceArray) ->
+CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = (this_v, p_animationInterfaceArray) ->
     l_animationInterfaceArray = p_animationInterfaceArray
     return CompoundRotationAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(CompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0

@@ -17,9 +17,14 @@
 # jclass HtmlPasswordInput extends HtmlLengthInput
 HtmlPasswordInput__sinit = 0
 HtmlPasswordInput__clinit = ->
+    if (HtmlPasswordInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlPasswordInput)
     if (HtmlPasswordInput__sinit != 0) then return 0
     HtmlPasswordInput__sinit := 1
-    HtmlLengthInput__clinit()
+    try
+        HtmlLengthInput__clinit()
+    catch jx_clinit
+        HtmlPasswordInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlPasswordInput__initFields = (this_v) ->
@@ -31,19 +36,15 @@ HtmlPasswordInput__init_4 = (this_v, p_before, p_name, p_value, p_after) ->
     l_value = p_value
     l_after = p_after
     HtmlLengthInput__init_5(this_v, l_before, jgetf_PASSWORD(HtmlInputData__s_getInstance_0()), l_name, l_value, l_after)
-    if (jexc != 0) then return 0
     HtmlPasswordInput__initFields(this_v)
-    HtmlPasswordInput__u_setSize_1__hO(this_v, Integer__new_1(32))
-    if (jexc != 0) then return 0
-    HtmlPasswordInput__u_setMaxLength_1__hO(this_v, Integer__new_1(128))
-    if (jexc != 0) then return 0
+    HtmlPasswordInput__u_setSize_1__hO__xInteger(this_v, Integer__new_1(32))
+    HtmlPasswordInput__u_setMaxLength_1__hO__xInteger(this_v, Integer__new_1(128))
     return 0
     0
 HtmlPasswordInput__new_4 = (p_before, p_name, p_value, p_after) ->
     HtmlPasswordInput__clinit()
     this_v = jnew(jcid_HtmlPasswordInput, jsize_HtmlPasswordInput)
     HtmlPasswordInput__init_4(this_v, p_before, p_name, p_value, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
 

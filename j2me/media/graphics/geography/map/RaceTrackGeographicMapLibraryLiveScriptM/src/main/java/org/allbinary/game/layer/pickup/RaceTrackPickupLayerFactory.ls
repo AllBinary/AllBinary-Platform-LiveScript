@@ -17,9 +17,14 @@
 # jclass RaceTrackPickupLayerFactory extends Object implements AllBinaryLayerFactoryInterface
 RaceTrackPickupLayerFactory__sinit = 0
 RaceTrackPickupLayerFactory__clinit = ->
+    if (RaceTrackPickupLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackPickupLayerFactory)
     if (RaceTrackPickupLayerFactory__sinit != 0) then return 0
     RaceTrackPickupLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTrackPickupLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackPickupLayerFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ RaceTrackPickupLayerFactory__initFields = (this_v) ->
     0
 RaceTrackPickupLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RaceTrackPickupLayerFactory__initFields(this_v)
     0
 RaceTrackPickupLayerFactory__new_0 = ->
     RaceTrackPickupLayerFactory__clinit()
     this_v = jnew(jcid_RaceTrackPickupLayerFactory, jsize_RaceTrackPickupLayerFactory)
     RaceTrackPickupLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackPickupLayerFactory__m_getInstance_0 = (this_v) ->

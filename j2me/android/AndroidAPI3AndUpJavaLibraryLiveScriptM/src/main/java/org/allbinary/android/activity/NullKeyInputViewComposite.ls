@@ -27,10 +27,15 @@ NullKeyInputViewComposite__sset_NULL_KEY_INPUT_VIEW_COMPOSITE = (v) ->
     return v
     0
 NullKeyInputViewComposite__clinit = ->
+    if (NullKeyInputViewComposite__sinit == 2) then return jr_clinitErroneous(jcid_NullKeyInputViewComposite)
     if (NullKeyInputViewComposite__sinit != 0) then return 0
     NullKeyInputViewComposite__sinit := 1
-    Object__clinit()
-    NullKeyInputViewComposite__sv_NULL_KEY_INPUT_VIEW_COMPOSITE := NullKeyInputViewComposite__new_0()
+    try
+        Object__clinit()
+        NullKeyInputViewComposite__sv_NULL_KEY_INPUT_VIEW_COMPOSITE := NullKeyInputViewComposite__new_0()
+    catch jx_clinit
+        NullKeyInputViewComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullKeyInputViewComposite__initFields = (this_v) ->
@@ -38,31 +43,27 @@ NullKeyInputViewComposite__initFields = (this_v) ->
     0
 NullKeyInputViewComposite__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullKeyInputViewComposite__initFields(this_v)
     0
 NullKeyInputViewComposite__new_0 = ->
     NullKeyInputViewComposite__clinit()
     this_v = jnew(jcid_NullKeyInputViewComposite, jsize_NullKeyInputViewComposite)
     NullKeyInputViewComposite__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullKeyInputViewComposite__m_setKeyInputView_1__pO = (this_v, p_keyInputView) ->
+NullKeyInputViewComposite__m_setKeyInputView_1__pO__xView = (this_v, p_keyInputView) ->
     l_keyInputView = p_keyInputView
     return 0
     0
 NullKeyInputViewComposite__m_getRootView_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullKeyInputViewComposite__m_getView_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullKeyInputViewComposite__m_runOnUiThread_1__pO = (this_v, p_action) ->
+NullKeyInputViewComposite__m_runOnUiThread_1__pO__xRunnable = (this_v, p_action) ->
     l_action = p_action
     return 0
     0

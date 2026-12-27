@@ -27,10 +27,15 @@ AnimationBehaviorFactory__sset_instance = (v) ->
     return v
     0
 AnimationBehaviorFactory__clinit = ->
+    if (AnimationBehaviorFactory__sinit == 2) then return jr_clinitErroneous(jcid_AnimationBehaviorFactory)
     if (AnimationBehaviorFactory__sinit != 0) then return 0
     AnimationBehaviorFactory__sinit := 1
-    Object__clinit()
-    AnimationBehaviorFactory__sv_instance := AnimationBehaviorFactory__new_0()
+    try
+        Object__clinit()
+        AnimationBehaviorFactory__sv_instance := AnimationBehaviorFactory__new_0()
+    catch jx_clinit
+        AnimationBehaviorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationBehaviorFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AnimationBehaviorFactory__initFields = (this_v) ->
     0
 AnimationBehaviorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnimationBehaviorFactory__initFields(this_v)
     0
 AnimationBehaviorFactory__new_0 = ->
     AnimationBehaviorFactory__clinit()
     this_v = jnew(jcid_AnimationBehaviorFactory, jsize_AnimationBehaviorFactory)
     AnimationBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationBehaviorFactory__s_getInstance_0 = ->

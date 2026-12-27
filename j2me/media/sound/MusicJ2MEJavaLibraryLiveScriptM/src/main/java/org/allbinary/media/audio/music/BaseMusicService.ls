@@ -17,9 +17,14 @@
 # jclass BaseMusicService extends Object
 BaseMusicService__sinit = 0
 BaseMusicService__clinit = ->
+    if (BaseMusicService__sinit == 2) then return jr_clinitErroneous(jcid_BaseMusicService)
     if (BaseMusicService__sinit != 0) then return 0
     BaseMusicService__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseMusicService__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseMusicService__initFields = (this_v) ->
@@ -27,14 +32,12 @@ BaseMusicService__initFields = (this_v) ->
     0
 BaseMusicService__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseMusicService__initFields(this_v)
     0
 BaseMusicService__new_0 = ->
     BaseMusicService__clinit()
     this_v = jnew(jcid_BaseMusicService, jsize_BaseMusicService)
     BaseMusicService__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

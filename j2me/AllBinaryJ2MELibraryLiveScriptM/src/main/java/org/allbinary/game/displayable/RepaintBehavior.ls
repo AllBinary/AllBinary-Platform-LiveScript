@@ -28,29 +28,30 @@ RepaintBehavior__sset_instance = (v) ->
     return v
     0
 RepaintBehavior__clinit = ->
+    if (RepaintBehavior__sinit == 2) then return jr_clinitErroneous(jcid_RepaintBehavior)
     if (RepaintBehavior__sinit != 0) then return 0
     RepaintBehavior__sinit := 1
-    Object__clinit()
-    RepaintBehavior__sv_instance := RepaintBehavior__new_0()
+    try
+        Object__clinit()
+        RepaintBehavior__sv_instance := RepaintBehavior__new_0()
+    catch jx_clinit
+        RepaintBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RepaintBehavior__initFields = (this_v) ->
     RepaintBehavior__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RepaintBehavior__uset_NAME(this_v, jr_str(jr_lit("jls_870635d4a52c7487")))
-    if (jexc != 0) then return 0
     return 0
     0
 RepaintBehavior__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RepaintBehavior__initFields(this_v)
     0
 RepaintBehavior__new_0 = ->
     RepaintBehavior__clinit()
     this_v = jnew(jcid_RepaintBehavior, jsize_RepaintBehavior)
     RepaintBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RepaintBehavior__s_getInstance_0 = ->
@@ -58,24 +59,19 @@ RepaintBehavior__s_getInstance_0 = ->
     return RepaintBehavior__sget_instance()
     return 0
     0
-RepaintBehavior__m_repaint_1__pO = (this_v, p_canvas) ->
+RepaintBehavior__m_repaint_1__pO__xCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     return 0
     0
-RepaintBehavior__m_onChangeRepaint_1__pO = (this_v, p_canvas) ->
+RepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0)
+    if (jm_isFeature_1__hO__xOpenGLFeature(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0)
         jm_process_0(DisplayInfoSingleton__s_getInstance_0())
-        if (jexc != 0) then return 0
     else
         l_thread = Thread__new_2(RepaintRunnable__new_1(l_canvas), RepaintBehavior__uget_NAME(this_v))
-        if (jexc != 0) then return 0
         jm_start_0(l_thread)
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -21,8 +21,14 @@
 # jabstract ThemeInterface getPreviewImagePath_0
 ThemeInterface__sinit = 0
 ThemeInterface__clinit = ->
+    if (ThemeInterface__sinit == 2) then return jr_clinitErroneous(jcid_ThemeInterface)
     if (ThemeInterface__sinit != 0) then return 0
     ThemeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ThemeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

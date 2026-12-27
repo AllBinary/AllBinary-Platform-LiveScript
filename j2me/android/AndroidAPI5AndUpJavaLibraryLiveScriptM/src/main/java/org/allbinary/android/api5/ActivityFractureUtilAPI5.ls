@@ -28,31 +28,31 @@ ActivityFractureUtilAPI5__sset_instance5 = (v) ->
     return v
     0
 ActivityFractureUtilAPI5__clinit = ->
+    if (ActivityFractureUtilAPI5__sinit == 2) then return jr_clinitErroneous(jcid_ActivityFractureUtilAPI5)
     if (ActivityFractureUtilAPI5__sinit != 0) then return 0
     ActivityFractureUtilAPI5__sinit := 1
-    ActivityFractureUtilAPI1__clinit()
-    ActivityFractureUtilAPI5__sv_instance5 := ActivityFractureUtilAPI5__new_0()
+    try
+        ActivityFractureUtilAPI1__clinit()
+        ActivityFractureUtilAPI5__sv_instance5 := ActivityFractureUtilAPI5__new_0()
+    catch jx_clinit
+        ActivityFractureUtilAPI5__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ActivityFractureUtilAPI5__initFields = (this_v) ->
     ActivityFractureUtilAPI5__uset_FEATURE_TOUCHSCREEN_MULTITOUCH(this_v, jr_str(jr_lit("jls_dfad03a55f9b7e85")))
-    if (jexc != 0) then return 0
     ActivityFractureUtilAPI5__uset_FEATURE_TOUCHSCREEN(this_v, jr_str(jr_lit("jls_4d996c847f488a2d")))
-    if (jexc != 0) then return 0
     ActivityFractureUtilAPI5__uset_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT(this_v, jr_str(jr_lit("jls_3491d8c3ccbc2c98")))
-    if (jexc != 0) then return 0
     return 0
     0
 ActivityFractureUtilAPI5__init_0 = (this_v) ->
     ActivityFractureUtilAPI1__init_0(this_v)
-    if (jexc != 0) then return 0
     return ActivityFractureUtilAPI5__initFields(this_v)
     0
 ActivityFractureUtilAPI5__new_0 = ->
     ActivityFractureUtilAPI5__clinit()
     this_v = jnew(jcid_ActivityFractureUtilAPI5, jsize_ActivityFractureUtilAPI5)
     ActivityFractureUtilAPI5__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ActivityFractureUtilAPI5__s_getInstance_0 = ->
@@ -60,42 +60,34 @@ ActivityFractureUtilAPI5__s_getInstance_0 = ->
     return ActivityFractureUtilAPI5__sget_instance5()
     return 0
     0
-ActivityFractureUtilAPI5__m_process_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI5__m_process_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     l_touchScreenFactory = TouchScreenFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_touchScreenTypeFactory = TouchScreenTypeFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_setTouch_1__hZ(l_touchScreenFactory, jm_isTouch_1__hO(this_v, l_activity))
-    if (jexc != 0) then return 0
-    jm_setMultiTouch_1__hZ(l_touchScreenFactory, jm_isMultiTouch_1__hO(this_v, l_activity))
-    if (jexc != 0) then return 0
-    jm_setMultiTouchDistinct_1__hZ(l_touchScreenFactory, jm_isMultiTouchDistinct_1__hO(this_v, l_activity))
-    if (jexc != 0) then return 0
-    jm_update_1__hO(l_touchScreenTypeFactory, l_activity)
-    if (jexc != 0) then return 0
+    jm_setTouch_1__hZ(l_touchScreenFactory, jm_isTouch_1__hO__xActivity(this_v, l_activity))
+    jm_setMultiTouch_1__hZ(l_touchScreenFactory, jm_isMultiTouch_1__hO__xActivity(this_v, l_activity))
+    jm_setMultiTouchDistinct_1__hZ(l_touchScreenFactory, jm_isMultiTouchDistinct_1__hO__xActivity(this_v, l_activity))
+    jm_update_1__hO__xActivity(l_touchScreenTypeFactory, l_activity)
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    PreLogUtil__s_put_3__hSOS(jm_toString_0(l_touchScreenFactory), this_v, jgetf_PROCESS(l_commonStrings))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_ActivityFractureUtilAPI5_String(jm_toString_0(l_touchScreenFactory), this_v, jgetf_PROCESS(l_commonStrings))
     return 0
     0
-ActivityFractureUtilAPI5__m_isTouch_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
-    return jm_isFeature_2__hOS(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN(this_v))
+    return jm_isFeature_2__hOS__xActivity_String(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN(this_v))
     return 0
     0
-ActivityFractureUtilAPI5__m_isMultiTouch_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
-    return jm_isFeature_2__hOS(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH(this_v))
+    return jm_isFeature_2__hOS__xActivity_String(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH(this_v))
     return 0
     0
-ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
-    return jm_isFeature_2__hOS(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT(this_v))
+    return jm_isFeature_2__hOS__xActivity_String(this_v, l_activity, ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT(this_v))
     return 0
     0
-ActivityFractureUtilAPI5__m_isFeature_2__pOS = (this_v, p_activity, p_property) ->
+ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String = (this_v, p_activity, p_property) ->
     l_activity = p_activity
     l_property = p_property
     return jm_hasSystemFeature_1__hS(jm_getPackageManager_0(l_activity), l_property)

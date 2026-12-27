@@ -14,27 +14,29 @@ FixedPoint__sset_instance = (v) ->
     return v
     0
 FixedPoint__clinit = ->
+    if (FixedPoint__sinit == 2) then return jr_clinitErroneous(jcid_FixedPoint)
     if (FixedPoint__sinit != 0) then return 0
     FixedPoint__sinit := 1
-    Object__clinit()
-    FixedPoint__sv_instance := FixedPoint__new_0()
+    try
+        Object__clinit()
+        FixedPoint__sv_instance := FixedPoint__new_0()
+    catch jx_clinit
+        FixedPoint__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FixedPoint__initFields = (this_v) ->
     FixedPoint__uset_ONE(this_v, jishl(1, 16))
-    if (jexc != 0) then return 0
     return 0
     0
 FixedPoint__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FixedPoint__initFields(this_v)
     0
 FixedPoint__new_0 = ->
     FixedPoint__clinit()
     this_v = jnew(jcid_FixedPoint, jsize_FixedPoint)
     FixedPoint__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FixedPoint__s_getInstance_0 = ->
@@ -42,12 +44,12 @@ FixedPoint__s_getInstance_0 = ->
     return FixedPoint__sget_instance()
     return 0
     0
-FixedPoint__m_toFixed_1__pD = (this_v, p_val) ->
+FixedPoint__m_toFixed_1__pD__xdouble = (this_v, p_val) ->
     l_val = p_val
     return jr_d2i(((l_val * 65536.0)))
     return 0
     0
-FixedPoint__m_toFixed_1__pD = (this_v, p_val) ->
+FixedPoint__m_toFixed_1__pD__xfloat = (this_v, p_val) ->
     l_val = p_val
     return jr_d2i((jr_f32((l_val * 65536.0))))
     return 0

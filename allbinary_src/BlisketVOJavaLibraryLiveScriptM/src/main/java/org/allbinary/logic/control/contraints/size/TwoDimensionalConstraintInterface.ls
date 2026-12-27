@@ -21,8 +21,14 @@
 # jabstract TwoDimensionalConstraintInterface setWidth_1
 TwoDimensionalConstraintInterface__sinit = 0
 TwoDimensionalConstraintInterface__clinit = ->
+    if (TwoDimensionalConstraintInterface__sinit == 2) then return jr_clinitErroneous(jcid_TwoDimensionalConstraintInterface)
     if (TwoDimensionalConstraintInterface__sinit != 0) then return 0
     TwoDimensionalConstraintInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TwoDimensionalConstraintInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

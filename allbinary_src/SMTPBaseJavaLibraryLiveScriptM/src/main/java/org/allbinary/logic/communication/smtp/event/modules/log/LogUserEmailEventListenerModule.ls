@@ -18,19 +18,22 @@
 # jfield LogUserEmailEventListenerModule logUtil
 LogUserEmailEventListenerModule__sinit = 0
 LogUserEmailEventListenerModule__clinit = ->
+    if (LogUserEmailEventListenerModule__sinit == 2) then return jr_clinitErroneous(jcid_LogUserEmailEventListenerModule)
     if (LogUserEmailEventListenerModule__sinit != 0) then return 0
     LogUserEmailEventListenerModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogUserEmailEventListenerModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogUserEmailEventListenerModule__initFields = (this_v) ->
     LogUserEmailEventListenerModule__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogUserEmailEventListenerModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogUserEmailEventListenerModule__initFields(this_v)
     return 0
     0
@@ -38,16 +41,13 @@ LogUserEmailEventListenerModule__new_0 = ->
     LogUserEmailEventListenerModule__clinit()
     this_v = jnew(jcid_LogUserEmailEventListenerModule, jsize_LogUserEmailEventListenerModule)
     LogUserEmailEventListenerModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO = (this_v, p_userEmailInfoEvent) ->
+LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = (this_v, p_userEmailInfoEvent) ->
     l_userEmailInfoEvent = p_userEmailInfoEvent
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_message = jr_concat(jr_str(jr_lit("jls_b03d614fbc870d8f")), jm_toString_0(l_userEmailInfoEvent))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(LogUserEmailEventListenerModule__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_129d9d02e78c3248")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_LogUserEmailEventListenerModule_String(LogUserEmailEventListenerModule__uget_logUtil(this_v), l_message, this_v, jr_str(jr_lit("jls_129d9d02e78c3248")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

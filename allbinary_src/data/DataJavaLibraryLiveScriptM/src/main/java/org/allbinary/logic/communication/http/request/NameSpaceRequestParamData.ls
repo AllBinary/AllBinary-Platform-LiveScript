@@ -77,15 +77,20 @@ NameSpaceRequestParamData__sset_DOCUMENT = (v) ->
     return v
     0
 NameSpaceRequestParamData__clinit = ->
+    if (NameSpaceRequestParamData__sinit == 2) then return jr_clinitErroneous(jcid_NameSpaceRequestParamData)
     if (NameSpaceRequestParamData__sinit != 0) then return 0
     NameSpaceRequestParamData__sinit := 1
-    Object__clinit()
-    NameSpaceRequestParamData__sv_NAME := jr_str(jr_lit("jls_aeb9006294a78d39"))
-    NameSpaceRequestParamData__sv_VALUE := jr_str(jr_lit("jls_c5da34d2984e87e6"))
-    NameSpaceRequestParamData__sv_PROPERTIES := jr_str(jr_lit("jls_11c357e09ea8c4cd"))
-    NameSpaceRequestParamData__sv_SEP := jr_str(jr_lit("jls_cbfaabffe8e1237b"))
-    NameSpaceRequestParamData__sv_PROPERTIESSEPARATOR := jr_str(jr_lit("jls_b85e9920c860c0da"))
-    NameSpaceRequestParamData__sv_DOCUMENT := jr_str(jr_lit("jls_9ac37fbfb3ae1fdb"))
+    try
+        Object__clinit()
+        NameSpaceRequestParamData__sv_NAME := jr_str(jr_lit("jls_aeb9006294a78d39"))
+        NameSpaceRequestParamData__sv_VALUE := jr_str(jr_lit("jls_c5da34d2984e87e6"))
+        NameSpaceRequestParamData__sv_PROPERTIES := jr_str(jr_lit("jls_11c357e09ea8c4cd"))
+        NameSpaceRequestParamData__sv_SEP := jr_str(jr_lit("jls_cbfaabffe8e1237b"))
+        NameSpaceRequestParamData__sv_PROPERTIESSEPARATOR := jr_str(jr_lit("jls_b85e9920c860c0da"))
+        NameSpaceRequestParamData__sv_DOCUMENT := jr_str(jr_lit("jls_9ac37fbfb3ae1fdb"))
+    catch jx_clinit
+        NameSpaceRequestParamData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NameSpaceRequestParamData__initFields = (this_v) ->
@@ -93,7 +98,6 @@ NameSpaceRequestParamData__initFields = (this_v) ->
     0
 NameSpaceRequestParamData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NameSpaceRequestParamData__initFields(this_v)
     return 0
     0
@@ -101,7 +105,6 @@ NameSpaceRequestParamData__new_0 = ->
     NameSpaceRequestParamData__clinit()
     this_v = jnew(jcid_NameSpaceRequestParamData, jsize_NameSpaceRequestParamData)
     NameSpaceRequestParamData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

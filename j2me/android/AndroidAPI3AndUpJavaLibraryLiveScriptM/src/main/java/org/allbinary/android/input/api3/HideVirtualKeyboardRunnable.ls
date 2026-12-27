@@ -18,20 +18,23 @@
 # jfield HideVirtualKeyboardRunnable logUtil activity
 HideVirtualKeyboardRunnable__sinit = 0
 HideVirtualKeyboardRunnable__clinit = ->
+    if (HideVirtualKeyboardRunnable__sinit == 2) then return jr_clinitErroneous(jcid_HideVirtualKeyboardRunnable)
     if (HideVirtualKeyboardRunnable__sinit != 0) then return 0
     HideVirtualKeyboardRunnable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HideVirtualKeyboardRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HideVirtualKeyboardRunnable__initFields = (this_v) ->
     HideVirtualKeyboardRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HideVirtualKeyboardRunnable__init_1 = (this_v, p_activity) ->
     l_activity = p_activity
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HideVirtualKeyboardRunnable__initFields(this_v)
     HideVirtualKeyboardRunnable__uset_activity(this_v, l_activity)
     return 0
@@ -40,36 +43,29 @@ HideVirtualKeyboardRunnable__new_1 = (p_activity) ->
     HideVirtualKeyboardRunnable__clinit()
     this_v = jnew(jcid_HideVirtualKeyboardRunnable, jsize_HideVirtualKeyboardRunnable)
     HideVirtualKeyboardRunnable__init_1(this_v, p_activity)
-    if (jexc != 0) then return 0
     return this_v
     0
 HideVirtualKeyboardRunnable__m_run_0 = (this_v) ->
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        l_inputMethodManager = jm_getSystemService_1__hU(HideVirtualKeyboardRunnable__uget_activity(this_v), Context__sget_INPUT_METHOD_SERVICE())
-        if (jexc != 0) then break
-        l_viewCompositeInterface = HideVirtualKeyboardRunnable__uget_activity(this_v)
-        if ((if (l_viewCompositeInterface == 0) then 1 else 0) != 0)
-            ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_a95af4bdfa86fe96")), this_v)
-            if (jexc != 0) then break
-        l_view = jm_getView_0(l_viewCompositeInterface)
-        if (jexc != 0) then break
-        if ((if (jm_getWindowToken_0(l_view) == 0) then 1 else 0) != 0)
-            jm_putF_3__hSOS(HideVirtualKeyboardRunnable__uget_logUtil(this_v), jr_str(jr_lit("jls_fd13fd9d006f082a")), this_v, jgetf_RUN(l_commonStrings))
-            if (jexc != 0) then break
-            return 0
-        l_token = jm_getWindowToken_0(l_view)
-        if (jexc != 0) then break
-        jm_hideSoftInputFromWindow_2__hOI(l_inputMethodManager, l_token, 0)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_inputMethodManager = jm_getSystemService_1__hU(HideVirtualKeyboardRunnable__uget_activity(this_v), Context__sget_INPUT_METHOD_SERVICE())
+            l_viewCompositeInterface = HideVirtualKeyboardRunnable__uget_activity(this_v)
+            if ((if (l_viewCompositeInterface == 0) then 1 else 0) != 0) then ForcedLogUtil__s_log_2__hSO__xString_HideVirtualKeyboardRunnable(jr_str(jr_lit("jls_a95af4bdfa86fe96")), this_v)
+            l_view = jm_getView_0(l_viewCompositeInterface)
+            if ((if (jm_getWindowToken_0(l_view) == 0) then 1 else 0) != 0)
+                jm_putF_3__hSOS__xString_HideVirtualKeyboardRunnable_String(HideVirtualKeyboardRunnable__uget_logUtil(this_v), jr_str(jr_lit("jls_fd13fd9d006f082a")), this_v, jgetf_RUN(l_commonStrings))
+                return 0
+            l_token = jm_getWindowToken_0(l_view)
+            jm_hideSoftInputFromWindow_2__hOI__xIBinder_int(l_inputMethodManager, l_token, 0)
+            break
+    catch jx_N69206
+        jr_caught(jx_N69206)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(HideVirtualKeyboardRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_HideVirtualKeyboardRunnable_String_Exception(HideVirtualKeyboardRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

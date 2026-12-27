@@ -27,10 +27,15 @@ NullRaceTrackGeographicMap__sset_NULL_RACE_TRACK_GEOGRAPHIC_MAP = (v) ->
     return v
     0
 NullRaceTrackGeographicMap__clinit = ->
+    if (NullRaceTrackGeographicMap__sinit == 2) then return jr_clinitErroneous(jcid_NullRaceTrackGeographicMap)
     if (NullRaceTrackGeographicMap__sinit != 0) then return 0
     NullRaceTrackGeographicMap__sinit := 1
-    Object__clinit()
-    NullRaceTrackGeographicMap__sv_NULL_RACE_TRACK_GEOGRAPHIC_MAP := NullRaceTrackGeographicMap__new_0()
+    try
+        Object__clinit()
+        NullRaceTrackGeographicMap__sv_NULL_RACE_TRACK_GEOGRAPHIC_MAP := NullRaceTrackGeographicMap__new_0()
+    catch jx_clinit
+        NullRaceTrackGeographicMap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRaceTrackGeographicMap__initFields = (this_v) ->
@@ -38,117 +43,97 @@ NullRaceTrackGeographicMap__initFields = (this_v) ->
     0
 NullRaceTrackGeographicMap__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullRaceTrackGeographicMap__initFields(this_v)
     0
 NullRaceTrackGeographicMap__new_0 = ->
     NullRaceTrackGeographicMap__clinit()
     this_v = jnew(jcid_NullRaceTrackGeographicMap, jsize_NullRaceTrackGeographicMap)
     NullRaceTrackGeographicMap__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullRaceTrackGeographicMap__m_getId_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getName_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_reset_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA = (this_v, p_layer, p_currentCellPositionArray, p_cellPositionArray) ->
+NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPositionAA_GeographicMapCellPositionAA = (this_v, p_layer, p_currentCellPositionArray, p_cellPositionArray) ->
     l_layer = p_layer
     l_currentCellPositionArray = p_currentCellPositionArray
     l_cellPositionArray = p_cellPositionArray
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getCellPositionAtXY_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getCellPositionAtXYNoThrow_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI = (this_v, p_cellTypeId) ->
     l_cellTypeId = p_cellTypeId
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getCellTypeAtXY_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO = (this_v, p_geographicMapCellPosition) ->
+NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getGeographicMapCellPositionFactory_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getGeographicMapCellPositionFactoryInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getForegroundBasicColor_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getBackgroundBasicColor_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getRaceTrackInfo_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO = (this_v, p_aRaceTrackInfo) ->
+NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo = (this_v, p_aRaceTrackInfo) ->
     l_aRaceTrackInfo = p_aRaceTrackInfo
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRaceTrackGeographicMap__m_getRaceTrackData_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO = (this_v, p_raceTrackData) ->
+NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData = (this_v, p_raceTrackData) ->
     l_raceTrackData = p_raceTrackData
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

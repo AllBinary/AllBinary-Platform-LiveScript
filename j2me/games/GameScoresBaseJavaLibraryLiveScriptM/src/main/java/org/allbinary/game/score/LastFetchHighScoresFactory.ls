@@ -28,34 +28,34 @@ LastFetchHighScoresFactory__sset_instance = (v) ->
     return v
     0
 LastFetchHighScoresFactory__clinit = ->
+    if (LastFetchHighScoresFactory__sinit == 2) then return jr_clinitErroneous(jcid_LastFetchHighScoresFactory)
     if (LastFetchHighScoresFactory__sinit != 0) then return 0
     LastFetchHighScoresFactory__sinit := 1
-    Object__clinit()
-    LastFetchHighScoresFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        LastFetchHighScoresFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        LastFetchHighScoresFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LastFetchHighScoresFactory__initFields = (this_v) ->
     LastFetchHighScoresFactory__uset_highScoresArray(this_v, jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 LastFetchHighScoresFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LastFetchHighScoresFactory__initFields(this_v)
     0
 LastFetchHighScoresFactory__new_0 = ->
     LastFetchHighScoresFactory__clinit()
     this_v = jnew(jcid_LastFetchHighScoresFactory, jsize_LastFetchHighScoresFactory)
     LastFetchHighScoresFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LastFetchHighScoresFactory__s_getInstance_0 = ->
     LastFetchHighScoresFactory__clinit()
-    if ((if (LastFetchHighScoresFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (LastFetchHighScoresFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0())
     return LastFetchHighScoresFactory__sget_instance()
     return 0
     0

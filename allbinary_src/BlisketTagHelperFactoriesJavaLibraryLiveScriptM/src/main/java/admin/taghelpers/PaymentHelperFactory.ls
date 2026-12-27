@@ -18,19 +18,22 @@
 # jfield PaymentHelperFactory logUtil
 PaymentHelperFactory__sinit = 0
 PaymentHelperFactory__clinit = ->
+    if (PaymentHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentHelperFactory)
     if (PaymentHelperFactory__sinit != 0) then return 0
     PaymentHelperFactory__sinit := 1
-    TagHelperFactory__clinit()
+    try
+        TagHelperFactory__clinit()
+    catch jx_clinit
+        PaymentHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentHelperFactory__initFields = (this_v) ->
     PaymentHelperFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentHelperFactory__init_0 = (this_v) ->
     TagHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentHelperFactory__initFields(this_v)
     return 0
     0
@@ -38,23 +41,23 @@ PaymentHelperFactory__new_0 = ->
     PaymentHelperFactory__clinit()
     this_v = jnew(jcid_PaymentHelperFactory, jsize_PaymentHelperFactory)
     PaymentHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+PaymentHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    loop
-        return PaymentHelper__new_2(l_hashMap, l_pageContext)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return PaymentHelper__new_2(l_hashMap, l_pageContext)
+            break
+    catch jx_N86978
+        jr_caught(jx_N86978)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(PaymentHelperFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentHelperFactory_String_Exception(PaymentHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(PaymentHelperFactory__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

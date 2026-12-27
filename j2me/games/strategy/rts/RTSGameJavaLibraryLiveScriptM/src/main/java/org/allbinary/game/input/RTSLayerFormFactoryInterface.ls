@@ -18,8 +18,14 @@
 # jabstract RTSLayerFormFactoryInterface getInstance_1
 RTSLayerFormFactoryInterface__sinit = 0
 RTSLayerFormFactoryInterface__clinit = ->
+    if (RTSLayerFormFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayerFormFactoryInterface)
     if (RTSLayerFormFactoryInterface__sinit != 0) then return 0
     RTSLayerFormFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RTSLayerFormFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

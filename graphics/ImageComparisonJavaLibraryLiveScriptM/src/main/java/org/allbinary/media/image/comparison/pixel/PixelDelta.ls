@@ -18,9 +18,14 @@
 # jfield PixelDelta point colorDelta key
 PixelDelta__sinit = 0
 PixelDelta__clinit = ->
+    if (PixelDelta__sinit == 2) then return jr_clinitErroneous(jcid_PixelDelta)
     if (PixelDelta__sinit != 0) then return 0
     PixelDelta__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PixelDelta__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PixelDelta__initFields = (this_v) ->
@@ -30,21 +35,16 @@ PixelDelta__init_2 = (this_v, p_point, p_colorDelta) ->
     l_point = p_point
     l_colorDelta = p_colorDelta
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PixelDelta__initFields(this_v)
-    jm_setPoint_1__hO(this_v, l_point)
-    if (jexc != 0) then return 0
-    jm_setColorDelta_1__hO(this_v, l_colorDelta)
-    if (jexc != 0) then return 0
-    PixelDelta__uset_key(this_v, PixelDelta__s_getKey_2__hOO(jm_getPoint_0(this_v), jm_getColorDelta_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setPoint_1__hO__xGPoint(this_v, l_point)
+    jm_setColorDelta_1__hO__xColorDelta(this_v, l_colorDelta)
+    PixelDelta__uset_key(this_v, PixelDelta__s_getKey_2__hOO__xGPoint_ColorDelta(jm_getPoint_0(this_v), jm_getColorDelta_0(this_v)))
     return 0
     0
 PixelDelta__new_2 = (p_point, p_colorDelta) ->
     PixelDelta__clinit()
     this_v = jnew(jcid_PixelDelta, jsize_PixelDelta)
     PixelDelta__init_2(this_v, p_point, p_colorDelta)
-    if (jexc != 0) then return 0
     return this_v
     0
 PixelDelta__m_getKey_0 = (this_v) ->
@@ -55,14 +55,14 @@ PixelDelta__s_getKey_2__pOO = (p_point, p_colorDelta) ->
     PixelDelta__clinit()
     l_point = p_point
     l_colorDelta = p_colorDelta
-    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0(), jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_point)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jm_toString_0(jm_getKey_0(l_colorDelta))))
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0(), jm_hashCode_1__hO__xGPoint(TsUtil__s_getInstance_0(), l_point)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), jm_toString_0(jm_getKey_0(l_colorDelta))))
     return 0
     0
 PixelDelta__m_getPoint_0 = (this_v) ->
     return PixelDelta__uget_point(this_v)
     return 0
     0
-PixelDelta__m_setPoint_1__pO = (this_v, p_point) ->
+PixelDelta__m_setPoint_1__pO__xGPoint = (this_v, p_point) ->
     l_point = p_point
     PixelDelta__uset_point(this_v, l_point)
     return 0
@@ -71,7 +71,7 @@ PixelDelta__m_getColorDelta_0 = (this_v) ->
     return PixelDelta__uget_colorDelta(this_v)
     return 0
     0
-PixelDelta__m_setColorDelta_1__pO = (this_v, p_colorDelta) ->
+PixelDelta__m_setColorDelta_1__pO__xColorDelta = (this_v, p_colorDelta) ->
     l_colorDelta = p_colorDelta
     PixelDelta__uset_colorDelta(this_v, l_colorDelta)
     return 0

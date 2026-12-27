@@ -27,10 +27,15 @@ UpTrackballInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 UpTrackballInputToGameKeyEventAction__clinit = ->
+    if (UpTrackballInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_UpTrackballInputToGameKeyEventAction)
     if (UpTrackballInputToGameKeyEventAction__sinit != 0) then return 0
     UpTrackballInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    UpTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        UpTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        UpTrackballInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpTrackballInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ UpTrackballInputToGameKeyEventAction__initFields = (this_v) ->
     0
 UpTrackballInputToGameKeyEventAction__s_getInstance_0 = ->
     UpTrackballInputToGameKeyEventAction__clinit()
-    if ((if (UpTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (UpTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0())
     return UpTrackballInputToGameKeyEventAction__sget_instance()
     return 0
     0
 UpTrackballInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_dc52097b99d8314e")), jgetf_UP(TrackballMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     UpTrackballInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ UpTrackballInputToGameKeyEventAction__new_0 = ->
     UpTrackballInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_UpTrackballInputToGameKeyEventAction, jsize_UpTrackballInputToGameKeyEventAction)
     UpTrackballInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

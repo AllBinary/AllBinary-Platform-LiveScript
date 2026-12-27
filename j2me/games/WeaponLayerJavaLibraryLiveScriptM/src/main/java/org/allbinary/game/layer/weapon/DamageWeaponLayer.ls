@@ -17,9 +17,14 @@
 # jclass DamageWeaponLayer extends WeaponLayer
 DamageWeaponLayer__sinit = 0
 DamageWeaponLayer__clinit = ->
+    if (DamageWeaponLayer__sinit == 2) then return jr_clinitErroneous(jcid_DamageWeaponLayer)
     if (DamageWeaponLayer__sinit != 0) then return 0
     DamageWeaponLayer__sinit := 1
-    WeaponLayer__clinit()
+    try
+        WeaponLayer__clinit()
+    catch jx_clinit
+        DamageWeaponLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DamageWeaponLayer__initFields = (this_v) ->
@@ -38,17 +43,14 @@ DamageWeaponLayer__init_11 = (this_v, p_name, p_remoteInfo, p_movement, p_animat
     l_id = p_id
     l_multiPlayerType = p_multiPlayerType
     WeaponLayer__init_8(this_v, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition)
-    if (jexc != 0) then return 0
     DamageWeaponLayer__initFields(this_v)
-    jm_setCollidableInferface_1__hO(this_v, CollidableDamageWeaponBehavior__new_1(1))
-    if (jexc != 0) then return 0
+    jm_setCollidableInferface_1__hO__xCollidableDamageWeaponBehavior(this_v, CollidableDamageWeaponBehavior__new_1(1))
     return 0
     0
 DamageWeaponLayer__new_11 = (p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType) ->
     DamageWeaponLayer__clinit()
     this_v = jnew(jcid_DamageWeaponLayer, jsize_DamageWeaponLayer)
     DamageWeaponLayer__init_11(this_v, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -17,9 +17,14 @@
 # jclass AccelerometerSensorUpdateProcessor extends Processor
 AccelerometerSensorUpdateProcessor__sinit = 0
 AccelerometerSensorUpdateProcessor__clinit = ->
+    if (AccelerometerSensorUpdateProcessor__sinit == 2) then return jr_clinitErroneous(jcid_AccelerometerSensorUpdateProcessor)
     if (AccelerometerSensorUpdateProcessor__sinit != 0) then return 0
     AccelerometerSensorUpdateProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        AccelerometerSensorUpdateProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AccelerometerSensorUpdateProcessor__initFields = (this_v) ->
@@ -27,31 +32,24 @@ AccelerometerSensorUpdateProcessor__initFields = (this_v) ->
     0
 AccelerometerSensorUpdateProcessor__init_0 = (this_v) ->
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     return AccelerometerSensorUpdateProcessor__initFields(this_v)
     0
 AccelerometerSensorUpdateProcessor__new_0 = ->
     AccelerometerSensorUpdateProcessor__clinit()
     this_v = jnew(jcid_AccelerometerSensorUpdateProcessor, jsize_AccelerometerSensorUpdateProcessor)
     AccelerometerSensorUpdateProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AccelerometerSensorUpdateProcessor__m_process_0 = (this_v) ->
     l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0)
-        jm_setCompleteMotionGestureInputEventListener_1__hO(AccelerometerSensorFactory__s_getInstance_0(), SingleKeyPressGameKeyFromMotionGestureEventListener__new_0())
-        if (jexc != 0) then return 0
-    else if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0)
-        jm_setCompleteMotionGestureInputEventListener_1__hO(AccelerometerSensorFactory__s_getInstance_0(), SingleKeyPressGameKeyFromMotionGestureEventListener__new_0())
-        if (jexc != 0) then return 0
-    else if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_NO_ORIENTATION(l_sensorFeatureFactory)) != 0)
-        jm_setCompleteMotionGestureInputEventListener_1__hU(AccelerometerSensorFactory__s_getInstance_0(), NoCompleteMotionGestureInputEventListener__s_getInstance_0())
-        if (jexc != 0) then return 0
+    if (jm_isFeature_1__hO__xSensorFeature(Features__s_getInstance_0(), jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0)
+        jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0(), SingleKeyPressGameKeyFromMotionGestureEventListener__new_0())
+    else if (jm_isFeature_1__hO__xSensorFeature(Features__s_getInstance_0(), jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)) != 0)
+        jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0(), SingleKeyPressGameKeyFromMotionGestureEventListener__new_0())
+    else if (jm_isFeature_1__hO__xSensorFeature(Features__s_getInstance_0(), jgetf_NO_ORIENTATION(l_sensorFeatureFactory)) != 0)
+        jm_setCompleteMotionGestureInputEventListener_1__hO__xNoCompleteMotionGestureInputEventListener(AccelerometerSensorFactory__s_getInstance_0(), NoCompleteMotionGestureInputEventListener__s_getInstance_0())
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_ba0a9183b52a43fc"))))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

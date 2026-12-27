@@ -27,10 +27,15 @@ LeftTrackballInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 LeftTrackballInputToGameKeyEventAction__clinit = ->
+    if (LeftTrackballInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_LeftTrackballInputToGameKeyEventAction)
     if (LeftTrackballInputToGameKeyEventAction__sinit != 0) then return 0
     LeftTrackballInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    LeftTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        LeftTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        LeftTrackballInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LeftTrackballInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ LeftTrackballInputToGameKeyEventAction__initFields = (this_v) ->
     0
 LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = ->
     LeftTrackballInputToGameKeyEventAction__clinit()
-    if ((if (LeftTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        LeftTrackballInputToGameKeyEventAction__sset_instance(LeftTrackballInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (LeftTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then LeftTrackballInputToGameKeyEventAction__sset_instance(LeftTrackballInputToGameKeyEventAction__new_0())
     return LeftTrackballInputToGameKeyEventAction__sget_instance()
     return 0
     0
 LeftTrackballInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_706799798a4fb40b")), jgetf_LEFT(TrackballMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     LeftTrackballInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ LeftTrackballInputToGameKeyEventAction__new_0 = ->
     LeftTrackballInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_LeftTrackballInputToGameKeyEventAction, jsize_LeftTrackballInputToGameKeyEventAction)
     LeftTrackballInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

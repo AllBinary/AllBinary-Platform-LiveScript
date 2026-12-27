@@ -18,9 +18,14 @@
 # jfield MultipassState step iteration iteration2
 MultipassState__sinit = 0
 MultipassState__clinit = ->
+    if (MultipassState__sinit == 2) then return jr_clinitErroneous(jcid_MultipassState)
     if (MultipassState__sinit != 0) then return 0
     MultipassState__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MultipassState__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultipassState__initFields = (this_v) ->
@@ -28,14 +33,12 @@ MultipassState__initFields = (this_v) ->
     0
 MultipassState__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MultipassState__initFields(this_v)
     0
 MultipassState__new_0 = ->
     MultipassState__clinit()
     this_v = jnew(jcid_MultipassState, jsize_MultipassState)
     MultipassState__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -28,21 +28,22 @@ WorkFlowData__sset_instance = (v) ->
     return v
     0
 WorkFlowData__clinit = ->
+    if (WorkFlowData__sinit == 2) then return jr_clinitErroneous(jcid_WorkFlowData)
     if (WorkFlowData__sinit != 0) then return 0
     WorkFlowData__sinit := 1
-    Object__clinit()
-    WorkFlowData__sv_instance := WorkFlowData__new_0()
+    try
+        Object__clinit()
+        WorkFlowData__sv_instance := WorkFlowData__new_0()
+    catch jx_clinit
+        WorkFlowData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkFlowData__initFields = (this_v) ->
     WorkFlowData__uset_WORKFLOWS(this_v, jr_str(jr_lit("jls_44dddfab4c53efe3")))
-    if (jexc != 0) then return 0
     WorkFlowData__uset_WORKFLOW(this_v, jr_str(jr_lit("jls_e59553ce1d952d81")))
-    if (jexc != 0) then return 0
     WorkFlowData__uset_NAME(this_v, jr_str(jr_lit("jls_031779eb194a1d3a")))
-    if (jexc != 0) then return 0
     WorkFlowData__uset_DATA(this_v, jr_str(jr_lit("jls_51f42b716f8a8b37")))
-    if (jexc != 0) then return 0
     return 0
     0
 WorkFlowData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ WorkFlowData__s_getInstance_0 = ->
     0
 WorkFlowData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkFlowData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ WorkFlowData__new_0 = ->
     WorkFlowData__clinit()
     this_v = jnew(jcid_WorkFlowData, jsize_WorkFlowData)
     WorkFlowData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

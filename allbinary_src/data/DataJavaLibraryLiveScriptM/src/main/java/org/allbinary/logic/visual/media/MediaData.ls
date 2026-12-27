@@ -28,10 +28,15 @@ MediaData__sset_hashMap = (v) ->
     return v
     0
 MediaData__clinit = ->
+    if (MediaData__sinit == 2) then return jr_clinitErroneous(jcid_MediaData)
     if (MediaData__sinit != 0) then return 0
     MediaData__sinit := 1
-    Object__clinit()
-    MediaData__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        MediaData__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    catch jx_clinit
+        MediaData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MediaData__initFields = (this_v) ->
@@ -40,21 +45,17 @@ MediaData__initFields = (this_v) ->
 MediaData__init_1 = (this_v, p_a_Name) ->
     l_a_Name = p_a_Name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MediaData__initFields(this_v)
     MediaData__uset_name(this_v, l_a_Name)
     MediaData__uset_extension(this_v, jr_concat(jr_str(jr_lit("jls_270628ab0d80ee42")), MediaData__uget_name(this_v)))
     MediaData__uset_type(this_v, jgetf_NOT_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(MediaData__sget_hashMap(), l_a_Name, this_v)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_MediaData(MediaData__sget_hashMap(), l_a_Name, this_v)
     return 0
     0
 MediaData__new_1 = (p_a_Name) ->
     MediaData__clinit()
     this_v = jnew(jcid_MediaData, jsize_MediaData)
     MediaData__init_1(this_v, p_a_Name)
-    if (jexc != 0) then return 0
     return this_v
     0
 MediaData__m_getName_0 = (this_v) ->
@@ -69,7 +70,7 @@ MediaData__m_getExtension_0 = (this_v) ->
     return MediaData__uget_extension(this_v)
     return 0
     0
-MediaData__m_isConvertableTo_1__pO = (this_v, p_mediaData) ->
+MediaData__m_isConvertableTo_1__pO__xMediaData = (this_v, p_mediaData) ->
     l_mediaData = p_mediaData
     if ((if (((if (this_v == jgetf_GIF(MediaDataFactory__s_getInstance_0())) then 1 else 0) != 0) && ((if (l_mediaData == jgetf_JPG(MediaDataFactory__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
     return 0
@@ -83,12 +84,10 @@ MediaData__s_get_1__pS = (p_a_Name) ->
     MediaData__clinit()
     l_a_Name = p_a_Name
     l_mediaData = jm_get_1__hS(MediaData__sget_hashMap(), l_a_Name)
-    if (jexc != 0) then return 0
     if ((if (l_mediaData != 0) then 1 else 0) != 0)
         return l_mediaData
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_85126841527850b1"))))
-        if (jexc != 0) then return 0
     return 0
     0
 MediaData__s_getDefault_0 = ->

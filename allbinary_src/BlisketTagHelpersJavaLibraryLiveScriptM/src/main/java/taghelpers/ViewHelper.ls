@@ -18,37 +18,35 @@
 # jfield ViewHelper logUtil commonStrings abeClientInformation componentInterface NO_TYPE
 ViewHelper__sinit = 0
 ViewHelper__clinit = ->
+    if (ViewHelper__sinit == 2) then return jr_clinitErroneous(jcid_ViewHelper)
     if (ViewHelper__sinit != 0) then return 0
     ViewHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ViewHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewHelper__initFields = (this_v) ->
     ViewHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ViewHelper__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     ViewHelper__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     ViewHelper__uset_NO_TYPE(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 ViewHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ViewHelper__initFields(this_v)
-    ViewHelper__uset_componentInterface(this_v, jm_getInstance_3__hOOO(TransformFactory__s_getInstance_0(), ViewHelper__uget_abeClientInformation(this_v), l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
+    ViewHelper__uset_componentInterface(this_v, jm_getInstance_3__hOOO__xAbeClientInformationInterface_HashMap_PageContext(TransformFactory__s_getInstance_0(), ViewHelper__uget_abeClientInformation(this_v), l_hashMap, l_pageContext))
     return 0
     0
 ViewHelper__new_2 = (p_hashMap, p_pageContext) ->
     ViewHelper__clinit()
     this_v = jnew(jcid_ViewHelper, jsize_ViewHelper)
     ViewHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 ViewHelper__m_getTypeId_0 = (this_v) ->
@@ -56,46 +54,43 @@ ViewHelper__m_getTypeId_0 = (this_v) ->
     return 0
     0
 ViewHelper__m_view_0 = (this_v) ->
-    loop
-        return jm_view_0(ViewHelper__uget_componentInterface(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_view_0(ViewHelper__uget_componentInterface(this_v))
+            break
+    catch jx_N72084
+        jr_caught(jx_N72084)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_2deeec39a047b27a"))
         if ((if (ViewHelper__uget_componentInterface(this_v) != 0) then 1 else 0) != 0)
             l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this_v)))
-            if (jexc != 0) then return 0
         else
             l_error = jr_concat(l_error, jr_str(jr_lit("jls_8a5344634db4594c")))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ViewHelper__uget_logUtil(this_v), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ViewHelper_String_Exception(ViewHelper__uget_logUtil(this_v), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ViewHelper__m_toXmlDoc_0 = (this_v) ->
-    loop
-        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_a4ea2fa717f29169")), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface(this_v)))))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_a4ea2fa717f29169")), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface(this_v)))))))
+            break
+    catch jx_N72443
+        jr_caught(jx_N72443)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_2deeec39a047b27a"))
         if ((if (ViewHelper__uget_componentInterface(this_v) != 0) then 1 else 0) != 0)
             l_error = jr_concat(l_error, jr_classNameOf(ViewHelper__uget_componentInterface(this_v)))
-            if (jexc != 0) then return 0
         else
             l_error = jr_concat(l_error, jr_str(jr_lit("jls_8a5344634db4594c")))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ViewHelper__uget_logUtil(this_v), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ViewHelper_String_Exception(ViewHelper__uget_logUtil(this_v), jgetf_EXCEPTION(ViewHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ViewHelper__m_getViewObject_0 = (this_v) ->
@@ -110,7 +105,7 @@ ViewHelper__m_getTransformDocumentInterface_0 = (this_v) ->
     return 0
     return 0
     0
-ViewHelper__m_setTransformDocumentInterface_1__pO = (this_v, p_viewDocumentInterface) ->
+ViewHelper__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = (this_v, p_viewDocumentInterface) ->
     l_viewDocumentInterface = p_viewDocumentInterface
     return 0
     return 0

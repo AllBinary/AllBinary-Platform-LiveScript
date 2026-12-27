@@ -24,8 +24,14 @@
 # jabstract PaymentTransactionInterfaceFactoryInterface getInquiryTransaction_1
 PaymentTransactionInterfaceFactoryInterface__sinit = 0
 PaymentTransactionInterfaceFactoryInterface__clinit = ->
+    if (PaymentTransactionInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionInterfaceFactoryInterface)
     if (PaymentTransactionInterfaceFactoryInterface__sinit != 0) then return 0
     PaymentTransactionInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PaymentTransactionInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass ImageArrayRotationAnimationCacheable extends AdjustedImageArrayRotationAnimation implements CacheableInterface
 ImageArrayRotationAnimationCacheable__sinit = 0
 ImageArrayRotationAnimationCacheable__clinit = ->
+    if (ImageArrayRotationAnimationCacheable__sinit == 2) then return jr_clinitErroneous(jcid_ImageArrayRotationAnimationCacheable)
     if (ImageArrayRotationAnimationCacheable__sinit != 0) then return 0
     ImageArrayRotationAnimationCacheable__sinit := 1
-    AdjustedImageArrayRotationAnimation__clinit()
+    try
+        AdjustedImageArrayRotationAnimation__clinit()
+    catch jx_clinit
+        ImageArrayRotationAnimationCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArrayRotationAnimationCacheable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ImageArrayRotationAnimationCacheable__init_2 = (this_v, p_anyType, p_animationBe
     l_anyType = p_anyType
     l_animationBehavior = p_animationBehavior
     AdjustedImageArrayRotationAnimation__init_6(this_v, jm_getImageArray_0((l_anyType)), jm_getAngleInfoP_0((l_anyType)), jm_getTotalAngle_0((l_anyType)), jm_getDx_0((l_anyType)), jm_getDy_0((l_anyType)), l_animationBehavior)
-    if (jexc != 0) then return 0
     ImageArrayRotationAnimationCacheable__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ ImageArrayRotationAnimationCacheable__new_2 = (p_anyType, p_animationBehavior) -
     ImageArrayRotationAnimationCacheable__clinit()
     this_v = jnew(jcid_ImageArrayRotationAnimationCacheable, jsize_ImageArrayRotationAnimationCacheable)
     ImageArrayRotationAnimationCacheable__init_2(this_v, p_anyType, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageArrayRotationAnimationCacheable__m_getKey_0 = (this_v) ->

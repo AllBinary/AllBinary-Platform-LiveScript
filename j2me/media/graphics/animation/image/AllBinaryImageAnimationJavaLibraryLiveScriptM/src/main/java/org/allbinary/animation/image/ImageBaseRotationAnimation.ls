@@ -18,14 +18,18 @@
 # jfield ImageBaseRotationAnimation image anchor
 ImageBaseRotationAnimation__sinit = 0
 ImageBaseRotationAnimation__clinit = ->
+    if (ImageBaseRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_ImageBaseRotationAnimation)
     if (ImageBaseRotationAnimation__sinit != 0) then return 0
     ImageBaseRotationAnimation__sinit := 1
-    RotationAnimation__clinit()
+    try
+        RotationAnimation__clinit()
+    catch jx_clinit
+        ImageBaseRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageBaseRotationAnimation__initFields = (this_v) ->
     ImageBaseRotationAnimation__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageBaseRotationAnimation__init_4 = (this_v, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) ->
@@ -34,7 +38,6 @@ ImageBaseRotationAnimation__init_4 = (this_v, p_image, p_angleInfo, p_totalAngle
     l_totalAngle = p_totalAngle
     l_animationBehavior = p_animationBehavior
     RotationAnimation__init_3(this_v, l_angleInfo, CircularIndexUtil__s_createInstance_1__hI(jidiv(l_totalAngle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo)))), l_animationBehavior)
-    if (jexc != 0) then return 0
     ImageBaseRotationAnimation__initFields(this_v)
     ImageBaseRotationAnimation__uset_image(this_v, l_image)
     return 0
@@ -43,14 +46,13 @@ ImageBaseRotationAnimation__new_4 = (p_image, p_angleInfo, p_totalAngle, p_anima
     ImageBaseRotationAnimation__clinit()
     this_v = jnew(jcid_ImageBaseRotationAnimation, jsize_ImageBaseRotationAnimation)
     ImageBaseRotationAnimation__init_4(this_v, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageBaseRotationAnimation__m_getAnimationSize_0 = (this_v) ->
     return jm_getSize_0(this_v)
     return 0
     0
-ImageBaseRotationAnimation__m_setSequence_1__pA = (this_v, p_sequence) ->
+ImageBaseRotationAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequence) ->
     l_sequence = p_sequence
     return 0
     0
@@ -58,12 +60,11 @@ ImageBaseRotationAnimation__m_getSequence_0 = (this_v) ->
     return PrimitiveIntUtil__s_getArrayInstance_0()
     return 0
     0
-ImageBaseRotationAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ImageBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_drawImage_4__hOIII(l_graphics, ImageBaseRotationAnimation__uget_image(this_v), l_x, l_y, ImageBaseRotationAnimation__uget_anchor(this_v))
-    if (jexc != 0) then return 0
+    jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, ImageBaseRotationAnimation__uget_image(this_v), l_x, l_y, ImageBaseRotationAnimation__uget_anchor(this_v))
     return 0
     0
 ImageBaseRotationAnimation__m_getImage_0 = (this_v) ->
@@ -79,13 +80,11 @@ ImageBaseRotationAnimation__m_getHeight_0 = (this_v) ->
     return 0
     0
 ImageBaseRotationAnimation__m_close_0 = (this_v) ->
-    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), ImageBaseRotationAnimation__uget_image(this_v))
-    if (jexc != 0) then return 0
+    jm_disposeImage_1__hO__xImage(DisposalUtil__s_getInstance_0(), ImageBaseRotationAnimation__uget_image(this_v))
     return 0
     0
 ImageBaseRotationAnimation__m_finalize_0 = (this_v) ->
-    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), ImageBaseRotationAnimation__uget_image(this_v))
-    if (jexc != 0) then return 0
+    jm_disposeImage_1__hO__xImage(DisposalUtil__s_getInstance_0(), ImageBaseRotationAnimation__uget_image(this_v))
     return 0
     0
 

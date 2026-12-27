@@ -18,9 +18,14 @@
 # jfield ProgressMidlet abeClientInformation
 ProgressMidlet__sinit = 0
 ProgressMidlet__clinit = ->
+    if (ProgressMidlet__sinit == 2) then return jr_clinitErroneous(jcid_ProgressMidlet)
     if (ProgressMidlet__sinit != 0) then return 0
     ProgressMidlet__sinit := 1
-    AllBinaryMidlet__clinit()
+    try
+        AllBinaryMidlet__clinit()
+    catch jx_clinit
+        ProgressMidlet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressMidlet__initFields = (this_v) ->
@@ -29,21 +34,16 @@ ProgressMidlet__initFields = (this_v) ->
 ProgressMidlet__init_1 = (this_v, p_clientInformationFactory) ->
     l_clientInformationFactory = p_clientInformationFactory
     AllBinaryMidlet__init_0(this_v)
-    if (jexc != 0) then return 0
     ProgressMidlet__initFields(this_v)
-    jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0(), this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_init_2__hOS__xClassLoader_String(Globals__s_getInstance_0(), jm_getClassClassLoader_1__hO__xProgressMidlet(TsUtil__s_getInstance_0(), this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     jm_preInit_0(this_v)
-    if (jexc != 0) then return 0
     ProgressMidlet__uset_abeClientInformation(this_v, jm_getInstance_0(l_clientInformationFactory))
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressMidlet__new_1 = (p_clientInformationFactory) ->
     ProgressMidlet__clinit()
     this_v = jnew(jcid_ProgressMidlet, jsize_ProgressMidlet)
     ProgressMidlet__init_1(this_v, p_clientInformationFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProgressMidlet__m_preInit_0 = (this_v) ->
@@ -51,32 +51,31 @@ ProgressMidlet__m_preInit_0 = (this_v) ->
     0
 ProgressMidlet__m_exitProgress_1__pZ = (this_v, p_isProgress) ->
     l_isProgress = p_isProgress
-    l_processor = jm_getExitInstance_1__hO(MidletExitProcessorFactory__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
-    loop
-        l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0()
-        if (jexc != 0) then break
-        l_runnable = ExitRunnable__new_3(this_v, l_processor, l_isProgress)
-        if (jexc != 0) then break
-        jm_runTask_1__hO(l_primaryThreadPool, l_runnable)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    l_processor = jm_getExitInstance_1__hO__xProgressMidlet(MidletExitProcessorFactory__s_getInstance_0(), this_v)
+    try
+        loop
+            l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0()
+            l_runnable = ExitRunnable__new_3(this_v, l_processor, l_isProgress)
+            jm_runTask_1__hO__xRunnable(l_primaryThreadPool, l_runnable)
+            break
+    catch jx_N72519
+        jr_caught(jx_N72519)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(ProgressMidlet__uget_logUtil(this_v), jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e3096899ad3235ac")), l_e)
-        if (jexc != 0) then return 0
-        loop
-            jm_process_0(l_processor)
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        jm_put_4__hSOSO__xString_ProgressMidlet_String_Exception(ProgressMidlet__uget_logUtil(this_v), jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e3096899ad3235ac")), l_e)
+        try
+            loop
+                jm_process_0(l_processor)
+                break
+        catch jx_N72752
+            jr_caught(jx_N72752)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e2 = jexc
             jexc := 0
-            jm_put_4__hSOSU(ProgressMidlet__uget_logUtil(this_v), jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e3096899ad3235ac")), l_e)
-            if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_ProgressMidlet_String_Exception(ProgressMidlet__uget_logUtil(this_v), jgetf_EXCEPTION(ProgressMidlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e3096899ad3235ac")), l_e)
+        if (jexc != 0) then jr_rethrow()
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -28,80 +28,57 @@ GameKeyFactory__sset_instance = (v) ->
     return v
     0
 GameKeyFactory__clinit = ->
+    if (GameKeyFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyFactory)
     if (GameKeyFactory__sinit != 0) then return 0
     GameKeyFactory__sinit := 1
-    Object__clinit()
-    GameKeyFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameKeyFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameKeyFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyFactory__initFields = (this_v) ->
     GameKeyFactory__uset_NONE(this_v, GameKey__new_2(ji((jgetf_MAX(InputFactory__s_getInstance_0()) - 1)), jr_str(jr_lit("jls_94b29531397ac579"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_UP(this_v, GameKey__new_2(Canvas__sget_UP(), jgetf_UP(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_DOWN(this_v, GameKey__new_2(Canvas__sget_DOWN(), jgetf_DOWN(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_LEFT(this_v, GameKey__new_2(Canvas__sget_LEFT(), jgetf_LEFT(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_RIGHT(this_v, GameKey__new_2(Canvas__sget_RIGHT(), jgetf_RIGHT(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_POUND(this_v, GameKey__new_2(Canvas__sget_KEY_POUND(), jr_str(jr_lit("jls_3bf2d85fe8f56734"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_STAR(this_v, GameKey__new_2(Canvas__sget_KEY_STAR(), jr_str(jr_lit("jls_2a92e4e05241a37e"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM0(this_v, GameKey__new_2(Canvas__sget_KEY_NUM0(), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM1(this_v, GameKey__new_2(Canvas__sget_KEY_NUM1(), jgetf_ONE(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM2(this_v, GameKey__new_2(Canvas__sget_KEY_NUM2(), jgetf_TWO(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM3(this_v, GameKey__new_2(Canvas__sget_KEY_NUM3(), jgetf_THREE(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM4(this_v, GameKey__new_2(Canvas__sget_KEY_NUM4(), jgetf_FOUR(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM5(this_v, GameKey__new_2(Canvas__sget_KEY_NUM5(), jgetf_FIVE(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM6(this_v, GameKey__new_2(Canvas__sget_KEY_NUM6(), jgetf_SIX(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM7(this_v, GameKey__new_2(Canvas__sget_KEY_NUM7(), jgetf_SEVEN(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM8(this_v, GameKey__new_2(Canvas__sget_KEY_NUM8(), jgetf_EIGHT(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_KEY_NUM9(this_v, GameKey__new_2(Canvas__sget_KEY_NUM9(), jgetf_NINE(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_GAME_A(this_v, GameKey__new_2(Canvas__sget_GAME_A(), jr_str(jr_lit("jls_f50334e9f13eb984"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_GAME_B(this_v, GameKey__new_2(Canvas__sget_GAME_B(), jr_str(jr_lit("jls_c7e87cae5b800b43"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_GAME_C(this_v, GameKey__new_2(Canvas__sget_GAME_C(), jr_str(jr_lit("jls_03da64ac094fc211"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_GAME_D(this_v, GameKey__new_2(Canvas__sget_GAME_D(), jr_str(jr_lit("jls_32d493a6dee00b56"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_FIRE(this_v, GameKey__new_2(Canvas__sget_FIRE(), jgetf_FIRE(CommonPhoneStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_LEVEL_DOWN(this_v, GameKey__new_2(ji((Canvas__sget_KEY_NUM9() + 1)), jr_str(jr_lit("jls_653191e3c2d5a75d"))))
-    if (jexc != 0) then return 0
     GameKeyFactory__uset_LEVEL_UP(this_v, GameKey__new_2(ji((Canvas__sget_KEY_NUM9() + 2)), jr_str(jr_lit("jls_6b6f656867a594e2"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GameKeyFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameKeyFactory__initFields(this_v)
     0
 GameKeyFactory__new_0 = ->
     GameKeyFactory__clinit()
     this_v = jnew(jcid_GameKeyFactory, jsize_GameKeyFactory)
     GameKeyFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameKeyFactory__s_getInstance_0 = ->
     GameKeyFactory__clinit()
-    if ((if (GameKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameKeyFactory__sset_instance(GameKeyFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameKeyFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameKeyFactory__sset_instance(GameKeyFactory__new_0())
     return GameKeyFactory__sget_instance()
     return 0
     0

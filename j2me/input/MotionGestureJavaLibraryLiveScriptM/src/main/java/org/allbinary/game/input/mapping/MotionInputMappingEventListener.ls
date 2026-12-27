@@ -17,9 +17,14 @@
 # jclass MotionInputMappingEventListener extends Object implements InputMappingEventListenerInterface
 MotionInputMappingEventListener__sinit = 0
 MotionInputMappingEventListener__clinit = ->
+    if (MotionInputMappingEventListener__sinit == 2) then return jr_clinitErroneous(jcid_MotionInputMappingEventListener)
     if (MotionInputMappingEventListener__sinit != 0) then return 0
     MotionInputMappingEventListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionInputMappingEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionInputMappingEventListener__initFields = (this_v) ->
@@ -27,28 +32,23 @@ MotionInputMappingEventListener__initFields = (this_v) ->
     0
 MotionInputMappingEventListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MotionInputMappingEventListener__initFields(this_v)
     0
 MotionInputMappingEventListener__new_0 = ->
     MotionInputMappingEventListener__clinit()
     this_v = jnew(jcid_MotionInputMappingEventListener, jsize_MotionInputMappingEventListener)
     MotionInputMappingEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MotionInputMappingEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+MotionInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_MotionInputMappingEventListener(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-MotionInputMappingEventListener__m_onInputMappingEvent_1__pO = (this_v, p_inputMappingEvent) ->
+MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = (this_v, p_inputMappingEvent) ->
     l_inputMappingEvent = p_inputMappingEvent
     jm_updateAll_0(GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_updateAll_1__hU(BasicTouchInputFactory__s_getInstance_0(), jm_getInputToGameKeyMapping_0(l_inputMappingEvent))
-    if (jexc != 0) then return 0
+    jm_updateAll_1__hO__xInputToGameKeyMapping(BasicTouchInputFactory__s_getInstance_0(), jm_getInputToGameKeyMapping_0(l_inputMappingEvent))
     return 0
     0
 

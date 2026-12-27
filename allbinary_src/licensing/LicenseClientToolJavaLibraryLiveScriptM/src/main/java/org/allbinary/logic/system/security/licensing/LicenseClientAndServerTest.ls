@@ -18,25 +18,26 @@
 # jfield LicenseClientAndServerTest logUtil vector
 LicenseClientAndServerTest__sinit = 0
 LicenseClientAndServerTest__clinit = ->
+    if (LicenseClientAndServerTest__sinit == 2) then return jr_clinitErroneous(jcid_LicenseClientAndServerTest)
     if (LicenseClientAndServerTest__sinit != 0) then return 0
     LicenseClientAndServerTest__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseClientAndServerTest__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseClientAndServerTest__initFields = (this_v) ->
     LicenseClientAndServerTest__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LicenseClientAndServerTest__uset_vector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseClientAndServerTest__init_1 = (this_v, p_options) ->
     l_options = p_options
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LicenseClientAndServerTest__initFields(this_v)
     jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jr_concat(PrintLicenseInitInfo__sget_PATH(), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())))
-    if (jexc != 0) then return 0
     l_index = 1
     jfirst_N69582 = 1
     loop
@@ -44,112 +45,88 @@ LicenseClientAndServerTest__init_1 = (this_v, p_options) ->
         jfirst_N69582 = 0
         if (!((if (l_index < jr_alen(l_options)) then 1 else 0) != 0)) then break
         jm_add_1__hS(LicenseClientAndServerTest__uget_vector(this_v), jr_aget(l_options, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     if ((if (jr_alen(l_options) < 2) then 1 else 0) != 0)
         l_file = File__new_1(jr_concat(PrintLicenseInitInfo__sget_PATH(), jr_str(jr_lit("jls_b9264004a460d3e7"))))
-        if (jexc != 0) then return 0
         l_reader = FileReader__new_1(l_file)
-        if (jexc != 0) then return 0
         l_lineNumberReader = LineNumberReader__new_1(l_reader)
-        if (jexc != 0) then return 0
         while (jm_ready_0(l_lineNumberReader) != 0)
             jm_add_1__hU(LicenseClientAndServerTest__uget_vector(this_v), jm_readLine_0(l_lineNumberReader))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
     return 0
     0
 LicenseClientAndServerTest__new_1 = (p_options) ->
     LicenseClientAndServerTest__clinit()
     this_v = jnew(jcid_LicenseClientAndServerTest, jsize_LicenseClientAndServerTest)
     LicenseClientAndServerTest__init_1(this_v, p_options)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseClientAndServerTest__m_test_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    loop
-        l_list = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        l_TESTING = jr_str(jr_lit("jls_90155d9b835c3286"))
-        l_PROCESSING = jr_str(jr_lit("jls_b3b36e479e745f70"))
-        l_END = jr_str(jr_lit("jls_c5c56e707e4d41cd"))
-        l_RESULT = jr_str(jr_lit("jls_560ad90b8c0b51f8"))
-        l_size = jm_size_0(LicenseClientAndServerTest__uget_vector(this_v))
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N70331 = 1
+    try
         loop
-            if (!(jfirst_N70331 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N70331 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            jm_append_1__hS(l_stringBuffer, l_TESTING)
-            if (jexc != 0) then break
-            l_serverName = jm_get_1__hI(LicenseClientAndServerTest__uget_vector(this_v), l_index)
-            if (jexc != 0) then break
+            l_list = BasicArrayListD__new_0()
+            l_TESTING = jr_str(jr_lit("jls_90155d9b835c3286"))
+            l_PROCESSING = jr_str(jr_lit("jls_b3b36e479e745f70"))
+            l_END = jr_str(jr_lit("jls_c5c56e707e4d41cd"))
+            l_RESULT = jr_str(jr_lit("jls_560ad90b8c0b51f8"))
+            l_size = jm_size_0(LicenseClientAndServerTest__uget_vector(this_v))
+            l_index = 0
+            jfirst_N70331 = 1
             loop
-                l_licenseInitInfo = LicenseInitInfo__new_0()
-                if (jexc != 0) then break
-                jm_addServer_1__hS(l_licenseInitInfo, l_serverName)
-                if (jexc != 0) then break
-                jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0(), l_licenseInitInfo)
-                if (jexc != 0) then break
-                l_abeClientInformation = AbeClientInformationInterfaceFactory__s_getInstance_0()
-                if (jexc != 0) then break
-                l_xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation)
-                if (jexc != 0) then break
-                l_abeLicenseInterface = jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0)
-                if (jexc != 0) then break
-                if ((if (l_abeLicenseInterface != 0) then 1 else 0) != 0)
-                    jm_append_1__hS(l_stringBuffer, l_PROCESSING)
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jm_toString_0(l_abeLicenseInterface))
-                    if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_END)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(l_RESULT, jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")))
-                if (jexc != 0) then break
-                jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-                if (jexc != 0) then break
-                break
-            if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-                l_e = jexc
-                jexc := 0
-                jm_add_1__hS(l_list, l_serverName)
-                if (jexc != 0) then break
-                jm_put_4__hSOSU(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e)
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_69e122b6b6f32a2d")), jr_strOfLong(jm_size_0(l_list))), jr_str(jr_lit("jls_f7f00b2cf4a9fef2"))), jm_toString_0(l_list)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+                if (!(jfirst_N70331 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N70331 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                jm_append_1__hS(l_stringBuffer, l_TESTING)
+                l_serverName = jm_get_1__hI(LicenseClientAndServerTest__uget_vector(this_v), l_index)
+                try
+                    loop
+                        l_licenseInitInfo = LicenseInitInfo__new_0()
+                        jm_addServer_1__hS(l_licenseInitInfo, l_serverName)
+                        jm_write_1__hO__xLicenseInitInfo(LicenseInitInfoUtil__s_getInstance_0(), l_licenseInitInfo)
+                        l_abeClientInformation = AbeClientInformationInterfaceFactory__s_getInstance_0()
+                        l_xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient__new_1(l_abeClientInformation)
+                        l_abeLicenseInterface = jm_get_1__hN(l_xmlRpcAbeLicenseClient, 0)
+                        if ((if (l_abeLicenseInterface != 0) then 1 else 0) != 0)
+                            jm_append_1__hS(l_stringBuffer, l_PROCESSING)
+                            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_abeLicenseInterface))
+                        jm_append_1__hS(l_stringBuffer, l_END)
+                        jm_putF_3__hSOS__xString_LicenseClientAndServerTest_String(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(l_RESULT, jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")))
+                        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+                        break
+                catch jx_N70439
+                    jr_caught(jx_N70439)
+                if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+                    l_e = jexc
+                    jexc := 0
+                    jm_add_1__hS(l_list, l_serverName)
+                    jm_put_4__hSOSO__xString_LicenseClientAndServerTest_String_Exception(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e)
+                if (jexc != 0) then jr_rethrow()
+            jm_putF_3__hSOS__xString_LicenseClientAndServerTest_String(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_69e122b6b6f32a2d")), jr_strOfLong(jm_size_0(l_list))), jr_str(jr_lit("jls_f7f00b2cf4a9fef2"))), jm_toString_0(l_list)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")))
+            break
+    catch jx_N70083
+        jr_caught(jx_N70083)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_LicenseClientAndServerTest_String_Exception(LicenseClientAndServerTest__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7b1adaf17d260ebe")), jm_toString_0(l_stringBuffer)), this_v, jr_str(jr_lit("jls_f89cb77d46507afe")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LicenseClientAndServerTest__s_main_1__pA = (p_args) ->
     LicenseClientAndServerTest__clinit()
     l_args = p_args
-    loop
-        l_licensingTest = LicenseClientAndServerTest__new_1(l_args)
-        if (jexc != 0) then break
-        jm_test_0(l_licensingTest)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_licensingTest = LicenseClientAndServerTest__new_1(l_args)
+            jm_test_0(l_licensingTest)
+            break
+    catch jx_N71361
+        jr_caught(jx_N71361)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_logUtil = LogUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), jr_str(jr_lit("jls_6788bd4276f8e2c9")), jr_str(jr_lit("jls_6788bd4276f8e2c9")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), jr_str(jr_lit("jls_6788bd4276f8e2c9")), jr_str(jr_lit("jls_6788bd4276f8e2c9")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -19,8 +19,14 @@
 # jabstract RotationAnimationInterfaceCompositeInterface setFrame_1
 RotationAnimationInterfaceCompositeInterface__sinit = 0
 RotationAnimationInterfaceCompositeInterface__clinit = ->
+    if (RotationAnimationInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_RotationAnimationInterfaceCompositeInterface)
     if (RotationAnimationInterfaceCompositeInterface__sinit != 0) then return 0
     RotationAnimationInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RotationAnimationInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

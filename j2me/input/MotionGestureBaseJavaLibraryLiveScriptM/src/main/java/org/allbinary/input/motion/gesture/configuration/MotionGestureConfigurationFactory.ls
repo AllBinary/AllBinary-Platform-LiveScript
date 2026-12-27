@@ -27,10 +27,15 @@ MotionGestureConfigurationFactory__sset_config = (v) ->
     return v
     0
 MotionGestureConfigurationFactory__clinit = ->
+    if (MotionGestureConfigurationFactory__sinit == 2) then return jr_clinitErroneous(jcid_MotionGestureConfigurationFactory)
     if (MotionGestureConfigurationFactory__sinit != 0) then return 0
     MotionGestureConfigurationFactory__sinit := 1
-    Object__clinit()
-    MotionGestureConfigurationFactory__sv_config := MotionGestureConfiguration__new_0()
+    try
+        Object__clinit()
+        MotionGestureConfigurationFactory__sv_config := MotionGestureConfiguration__new_0()
+    catch jx_clinit
+        MotionGestureConfigurationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionGestureConfigurationFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ MotionGestureConfigurationFactory__initFields = (this_v) ->
     0
 MotionGestureConfigurationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionGestureConfigurationFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ MotionGestureConfigurationFactory__new_0 = ->
     MotionGestureConfigurationFactory__clinit()
     this_v = jnew(jcid_MotionGestureConfigurationFactory, jsize_MotionGestureConfigurationFactory)
     MotionGestureConfigurationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionGestureConfigurationFactory__s_getInstance_0 = ->

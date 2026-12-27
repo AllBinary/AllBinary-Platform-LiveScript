@@ -25,8 +25,14 @@
 # jabstract HealthInterface addListener_1
 HealthInterface__sinit = 0
 HealthInterface__clinit = ->
+    if (HealthInterface__sinit == 2) then return jr_clinitErroneous(jcid_HealthInterface)
     if (HealthInterface__sinit != 0) then return 0
     HealthInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HealthInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

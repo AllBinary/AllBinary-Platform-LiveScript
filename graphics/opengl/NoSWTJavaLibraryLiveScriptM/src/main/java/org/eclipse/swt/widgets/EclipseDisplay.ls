@@ -17,9 +17,14 @@
 # jclass EclipseDisplay extends Object
 EclipseDisplay__sinit = 0
 EclipseDisplay__clinit = ->
+    if (EclipseDisplay__sinit == 2) then return jr_clinitErroneous(jcid_EclipseDisplay)
     if (EclipseDisplay__sinit != 0) then return 0
     EclipseDisplay__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        EclipseDisplay__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EclipseDisplay__initFields = (this_v) ->
@@ -27,14 +32,12 @@ EclipseDisplay__initFields = (this_v) ->
     0
 EclipseDisplay__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return EclipseDisplay__initFields(this_v)
     0
 EclipseDisplay__new_0 = ->
     EclipseDisplay__clinit()
     this_v = jnew(jcid_EclipseDisplay, jsize_EclipseDisplay)
     EclipseDisplay__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EclipseDisplay__m_sleep_0 = (this_v) ->

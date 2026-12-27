@@ -17,9 +17,14 @@
 # jclass GameKeyEventUtil extends Object
 GameKeyEventUtil__sinit = 0
 GameKeyEventUtil__clinit = ->
+    if (GameKeyEventUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyEventUtil)
     if (GameKeyEventUtil__sinit != 0) then return 0
     GameKeyEventUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameKeyEventUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyEventUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GameKeyEventUtil__initFields = (this_v) ->
     0
 GameKeyEventUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameKeyEventUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ GameKeyEventUtil__new_0 = ->
     GameKeyEventUtil__clinit()
     this_v = jnew(jcid_GameKeyEventUtil, jsize_GameKeyEventUtil)
     GameKeyEventUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameKeyEventUtil__s_getKey_1__pO = (p_anyType) ->

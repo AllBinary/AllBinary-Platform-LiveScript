@@ -37,11 +37,16 @@ NullImage__sset_NULL_IMAGE = (v) ->
     return v
     0
 NullImage__clinit = ->
+    if (NullImage__sinit == 2) then return jr_clinitErroneous(jcid_NullImage)
     if (NullImage__sinit != 0) then return 0
     NullImage__sinit := 1
-    Object__clinit()
-    NullImage__sv_NULL_IMAGE_ARRAY := jr_newArray(0)
-    NullImage__sv_NULL_IMAGE := Image__new_0()
+    try
+        Object__clinit()
+        NullImage__sv_NULL_IMAGE_ARRAY := jr_newArray(0)
+        NullImage__sv_NULL_IMAGE := Image__new_0()
+    catch jx_clinit
+        NullImage__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullImage__initFields = (this_v) ->
@@ -49,14 +54,12 @@ NullImage__initFields = (this_v) ->
     0
 NullImage__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullImage__initFields(this_v)
     0
 NullImage__new_0 = ->
     NullImage__clinit()
     this_v = jnew(jcid_NullImage, jsize_NullImage)
     NullImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

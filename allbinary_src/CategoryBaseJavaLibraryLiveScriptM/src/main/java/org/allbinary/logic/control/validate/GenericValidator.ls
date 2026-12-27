@@ -17,9 +17,14 @@
 # jclass GenericValidator extends ValidatorBase
 GenericValidator__sinit = 0
 GenericValidator__clinit = ->
+    if (GenericValidator__sinit == 2) then return jr_clinitErroneous(jcid_GenericValidator)
     if (GenericValidator__sinit != 0) then return 0
     GenericValidator__sinit := 1
-    ValidatorBase__clinit()
+    try
+        ValidatorBase__clinit()
+    catch jx_clinit
+        GenericValidator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericValidator__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GenericValidator__initFields = (this_v) ->
     0
 GenericValidator__init_0 = (this_v) ->
     ValidatorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericValidator__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ GenericValidator__new_0 = ->
     GenericValidator__clinit()
     this_v = jnew(jcid_GenericValidator, jsize_GenericValidator)
     GenericValidator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericValidator__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-GenericValidator__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+GenericValidator__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

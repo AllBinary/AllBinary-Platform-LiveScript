@@ -18,9 +18,14 @@
 # jfield ScrollSelectionFormHorizontalPaintable scrollSelectionForm
 ScrollSelectionFormHorizontalPaintable__sinit = 0
 ScrollSelectionFormHorizontalPaintable__clinit = ->
+    if (ScrollSelectionFormHorizontalPaintable__sinit == 2) then return jr_clinitErroneous(jcid_ScrollSelectionFormHorizontalPaintable)
     if (ScrollSelectionFormHorizontalPaintable__sinit != 0) then return 0
     ScrollSelectionFormHorizontalPaintable__sinit := 1
-    ItemIndexPaintable__clinit()
+    try
+        ItemIndexPaintable__clinit()
+    catch jx_clinit
+        ScrollSelectionFormHorizontalPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollSelectionFormHorizontalPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ScrollSelectionFormHorizontalPaintable__initFields = (this_v) ->
 ScrollSelectionFormHorizontalPaintable__init_1 = (this_v, p_scrollSelectionForm) ->
     l_scrollSelectionForm = p_scrollSelectionForm
     ItemIndexPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     ScrollSelectionFormHorizontalPaintable__initFields(this_v)
     ScrollSelectionFormHorizontalPaintable__uset_scrollSelectionForm(this_v, l_scrollSelectionForm)
     return 0
@@ -38,16 +42,15 @@ ScrollSelectionFormHorizontalPaintable__new_1 = (p_scrollSelectionForm) ->
     ScrollSelectionFormHorizontalPaintable__clinit()
     this_v = jnew(jcid_ScrollSelectionFormHorizontalPaintable, jsize_ScrollSelectionFormHorizontalPaintable)
     ScrollSelectionFormHorizontalPaintable__init_1(this_v, p_scrollSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = (this_v, p_graphics, p_index, p_item, p_dx, p_dy) ->
+ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = (this_v, p_graphics, p_index, p_item, p_dx, p_dy) ->
     l_graphics = p_graphics
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_paintItemHorizontal_5__hOIOII(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm(this_v), l_graphics, l_index, l_item, l_dx, l_dy)
+    return jm_paintItemHorizontal_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm(this_v), l_graphics, l_index, l_item, l_dx, l_dy)
     return 0
     0
 

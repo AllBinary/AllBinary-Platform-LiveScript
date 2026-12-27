@@ -28,15 +28,19 @@ HttpData__sset_instance = (v) ->
     return v
     0
 HttpData__clinit = ->
+    if (HttpData__sinit == 2) then return jr_clinitErroneous(jcid_HttpData)
     if (HttpData__sinit != 0) then return 0
     HttpData__sinit := 1
-    Object__clinit()
-    HttpData__sv_instance := HttpData__new_0()
+    try
+        Object__clinit()
+        HttpData__sv_instance := HttpData__new_0()
+    catch jx_clinit
+        HttpData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpData__initFields = (this_v) ->
     HttpData__uset_URL_LABEL(this_v, jr_str(jr_lit("jls_9b7bf1f1acb33b8a")))
-    if (jexc != 0) then return 0
     return 0
     0
 HttpData__s_getInstance_0 = ->
@@ -46,10 +50,8 @@ HttpData__s_getInstance_0 = ->
     0
 HttpData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HttpData__initFields(this_v)
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     HttpData__uset_EQUALS(this_v, jgetf_EQUALS(l_commonSeps))
     HttpData__uset_PARAM_SEP(this_v, jgetf_AMPERSAND(l_commonSeps))
     HttpData__uset_URL_PARAM_SEP(this_v, jgetf_QUESTION(l_commonSeps))
@@ -59,7 +61,6 @@ HttpData__new_0 = ->
     HttpData__clinit()
     this_v = jnew(jcid_HttpData, jsize_HttpData)
     HttpData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

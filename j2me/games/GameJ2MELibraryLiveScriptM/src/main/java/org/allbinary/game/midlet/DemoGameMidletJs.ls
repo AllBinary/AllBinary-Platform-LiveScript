@@ -18,8 +18,14 @@
 # jabstract DemoGameMidletJs createDemoGameCanvasRunnableInterface_0
 DemoGameMidletJs__sinit = 0
 DemoGameMidletJs__clinit = ->
+    if (DemoGameMidletJs__sinit == 2) then return jr_clinitErroneous(jcid_DemoGameMidletJs)
     if (DemoGameMidletJs__sinit != 0) then return 0
     DemoGameMidletJs__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DemoGameMidletJs__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

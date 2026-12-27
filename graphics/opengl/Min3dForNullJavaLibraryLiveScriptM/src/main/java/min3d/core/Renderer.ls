@@ -20,8 +20,14 @@
 # jabstract Renderer onDrawFrame_1
 Renderer__sinit = 0
 Renderer__clinit = ->
+    if (Renderer__sinit == 2) then return jr_clinitErroneous(jcid_Renderer)
     if (Renderer__sinit != 0) then return 0
     Renderer__sinit := 1
+    try
+        0
+    catch jx_clinit
+        Renderer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,31 +28,31 @@ AcceptableResponseFactory__sset_instance = (v) ->
     return v
     0
 AcceptableResponseFactory__clinit = ->
+    if (AcceptableResponseFactory__sinit == 2) then return jr_clinitErroneous(jcid_AcceptableResponseFactory)
     if (AcceptableResponseFactory__sinit != 0) then return 0
     AcceptableResponseFactory__sinit := 1
-    Object__clinit()
-    AcceptableResponseFactory__sv_instance := AcceptableResponseFactory__new_0()
+    try
+        Object__clinit()
+        AcceptableResponseFactory__sv_instance := AcceptableResponseFactory__new_0()
+    catch jx_clinit
+        AcceptableResponseFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AcceptableResponseFactory__initFields = (this_v) ->
     AcceptableResponseFactory__uset_HTML(this_v, AcceptableResponse__new_3(jr_str(jr_lit("jls_de3c08f84290d64c")), jr_str(jr_lit("jls_0aaca3618a60a69f")), 0))
-    if (jexc != 0) then return 0
     AcceptableResponseFactory__uset_WML(this_v, AcceptableResponse__new_3(jr_str(jr_lit("jls_960139e372c73545")), jr_str(jr_lit("jls_13339fe06f1a81a0")), 1))
-    if (jexc != 0) then return 0
     AcceptableResponseFactory__uset_VXML(this_v, AcceptableResponse__new_3(jr_str(jr_lit("jls_de168c270b8f9a0a")), jr_str(jr_lit("jls_50ff488ef91c81c7")), 2))
-    if (jexc != 0) then return 0
     return 0
     0
 AcceptableResponseFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AcceptableResponseFactory__initFields(this_v)
     0
 AcceptableResponseFactory__new_0 = ->
     AcceptableResponseFactory__clinit()
     this_v = jnew(jcid_AcceptableResponseFactory, jsize_AcceptableResponseFactory)
     AcceptableResponseFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AcceptableResponseFactory__s_getInstance_0 = ->

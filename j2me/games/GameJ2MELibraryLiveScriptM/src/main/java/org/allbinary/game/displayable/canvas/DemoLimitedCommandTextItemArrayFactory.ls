@@ -28,27 +28,29 @@ DemoLimitedCommandTextItemArrayFactory__sset_instance = (v) ->
     return v
     0
 DemoLimitedCommandTextItemArrayFactory__clinit = ->
+    if (DemoLimitedCommandTextItemArrayFactory__sinit == 2) then return jr_clinitErroneous(jcid_DemoLimitedCommandTextItemArrayFactory)
     if (DemoLimitedCommandTextItemArrayFactory__sinit != 0) then return 0
     DemoLimitedCommandTextItemArrayFactory__sinit := 1
-    Object__clinit()
-    DemoLimitedCommandTextItemArrayFactory__sv_instance := DemoLimitedCommandTextItemArrayFactory__new_0()
+    try
+        Object__clinit()
+        DemoLimitedCommandTextItemArrayFactory__sv_instance := DemoLimitedCommandTextItemArrayFactory__new_0()
+    catch jx_clinit
+        DemoLimitedCommandTextItemArrayFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DemoLimitedCommandTextItemArrayFactory__initFields = (this_v) ->
     DemoLimitedCommandTextItemArrayFactory__uset_commandTextItemArrayFactory(this_v, CommandTextItemArrayFactory__new_1(LimitCommandsVisitor__new_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 DemoLimitedCommandTextItemArrayFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DemoLimitedCommandTextItemArrayFactory__initFields(this_v)
     0
 DemoLimitedCommandTextItemArrayFactory__new_0 = ->
     DemoLimitedCommandTextItemArrayFactory__clinit()
     this_v = jnew(jcid_DemoLimitedCommandTextItemArrayFactory, jsize_DemoLimitedCommandTextItemArrayFactory)
     DemoLimitedCommandTextItemArrayFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DemoLimitedCommandTextItemArrayFactory__s_getInstance_0 = ->

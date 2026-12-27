@@ -28,56 +28,52 @@ AllBinarySensorManager__sset_instance = (v) ->
     return v
     0
 AllBinarySensorManager__clinit = ->
+    if (AllBinarySensorManager__sinit == 2) then return jr_clinitErroneous(jcid_AllBinarySensorManager)
     if (AllBinarySensorManager__sinit != 0) then return 0
     AllBinarySensorManager__sinit := 1
-    Object__clinit()
-    AllBinarySensorManager__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        AllBinarySensorManager__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        AllBinarySensorManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinarySensorManager__initFields = (this_v) ->
     AllBinarySensorManager__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllBinarySensorManager__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllBinarySensorManager__uset_ORIENTATION_SENSOR_INPUT(this_v, jr_str(jr_lit("jls_a220a80275855881")))
-    if (jexc != 0) then return 0
     AllBinarySensorManager__uset_ORIENTATION_TYPE(this_v, jr_str(jr_lit("jls_500acaf3a6207e95")))
-    if (jexc != 0) then return 0
     AllBinarySensorManager__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinarySensorManager__s_getInstance_0 = ->
     AllBinarySensorManager__clinit()
-    if ((if (AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0())
-        if (jexc != 0) then return 0
+    if ((if (AllBinarySensorManager__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0())
     return AllBinarySensorManager__sget_instance()
     return 0
     0
 AllBinarySensorManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinarySensorManager__initFields(this_v)
-    loop
-        GyroSensorFactory__s_init_0()
-        if (jexc != 0) then break
-        AccelerometerSensorFactory__s_init_0()
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            GyroSensorFactory__s_init_0()
+            AccelerometerSensorFactory__s_init_0()
+            break
+    catch jx_N68871
+        jr_caught(jx_N68871)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AllBinarySensorManager__uget_logUtil(this_v), jgetf_EXCEPTION(AllBinarySensorManager__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AllBinarySensorManager__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AllBinarySensorManager_String_Exception(AllBinarySensorManager__uget_logUtil(this_v), jgetf_EXCEPTION(AllBinarySensorManager__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AllBinarySensorManager__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AllBinarySensorManager__new_0 = ->
     AllBinarySensorManager__clinit()
     this_v = jnew(jcid_AllBinarySensorManager, jsize_AllBinarySensorManager)
     AllBinarySensorManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinarySensorManager__m_init_0 = (this_v) ->

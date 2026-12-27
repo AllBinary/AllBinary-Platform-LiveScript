@@ -18,8 +18,14 @@
 # jabstract SpriteFactoryInterface createSprite_3
 SpriteFactoryInterface__sinit = 0
 SpriteFactoryInterface__clinit = ->
+    if (SpriteFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_SpriteFactoryInterface)
     if (SpriteFactoryInterface__sinit != 0) then return 0
     SpriteFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SpriteFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

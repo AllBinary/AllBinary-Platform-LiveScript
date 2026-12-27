@@ -28,19 +28,21 @@ AbPathData__sset_instance = (v) ->
     return v
     0
 AbPathData__clinit = ->
+    if (AbPathData__sinit == 2) then return jr_clinitErroneous(jcid_AbPathData)
     if (AbPathData__sinit != 0) then return 0
     AbPathData__sinit := 1
-    Object__clinit()
-    AbPathData__sv_instance := AbPathData__new_0()
+    try
+        Object__clinit()
+        AbPathData__sv_instance := AbPathData__new_0()
+    catch jx_clinit
+        AbPathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbPathData__initFields = (this_v) ->
     AbPathData__uset_EXTENSION_SEP(this_v, jgetf_PERIOD(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     AbPathData__uset_SEPARATORCHAR(this_v, 47)
-    if (jexc != 0) then return 0
     AbPathData__uset_SEPARATOR(this_v, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 AbPathData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ AbPathData__s_getInstance_0 = ->
     0
 AbPathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbPathData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ AbPathData__new_0 = ->
     AbPathData__clinit()
     this_v = jnew(jcid_AbPathData, jsize_AbPathData)
     AbPathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -20,8 +20,14 @@
 # jabstract PriorityRunnable reset_0
 PriorityRunnable__sinit = 0
 PriorityRunnable__clinit = ->
+    if (PriorityRunnable__sinit == 2) then return jr_clinitErroneous(jcid_PriorityRunnable)
     if (PriorityRunnable__sinit != 0) then return 0
     PriorityRunnable__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PriorityRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

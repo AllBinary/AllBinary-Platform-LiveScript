@@ -17,9 +17,14 @@
 # jclass OptimizedTickableLayerManager extends LayerManager
 OptimizedTickableLayerManager__sinit = 0
 OptimizedTickableLayerManager__clinit = ->
+    if (OptimizedTickableLayerManager__sinit == 2) then return jr_clinitErroneous(jcid_OptimizedTickableLayerManager)
     if (OptimizedTickableLayerManager__sinit != 0) then return 0
     OptimizedTickableLayerManager__sinit := 1
-    LayerManager__clinit()
+    try
+        LayerManager__clinit()
+    catch jx_clinit
+        OptimizedTickableLayerManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OptimizedTickableLayerManager__initFields = (this_v) ->
@@ -27,7 +32,6 @@ OptimizedTickableLayerManager__initFields = (this_v) ->
     0
 OptimizedTickableLayerManager__init_0 = (this_v) ->
     LayerManager__init_1(this_v, LayerManagerNoDebug__s_getInstance_0())
-    if (jexc != 0) then return 0
     OptimizedTickableLayerManager__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ OptimizedTickableLayerManager__new_0 = ->
     OptimizedTickableLayerManager__clinit()
     this_v = jnew(jcid_OptimizedTickableLayerManager, jsize_OptimizedTickableLayerManager)
     OptimizedTickableLayerManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

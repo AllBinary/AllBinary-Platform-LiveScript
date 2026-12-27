@@ -17,9 +17,14 @@
 # jclass TimeCreated extends Time
 TimeCreated__sinit = 0
 TimeCreated__clinit = ->
+    if (TimeCreated__sinit == 2) then return jr_clinitErroneous(jcid_TimeCreated)
     if (TimeCreated__sinit != 0) then return 0
     TimeCreated__sinit := 1
-    Time__clinit()
+    try
+        Time__clinit()
+    catch jx_clinit
+        TimeCreated__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeCreated__initFields = (this_v) ->
@@ -28,7 +33,6 @@ TimeCreated__initFields = (this_v) ->
 TimeCreated__init_1 = (this_v, p_time) ->
     l_time = p_time
     Time__init_1(this_v, Long__s_parseLong_1__hS(l_time))
-    if (jexc != 0) then return 0
     TimeCreated__initFields(this_v)
     return 0
     0
@@ -36,13 +40,11 @@ TimeCreated__new_1 = (p_time) ->
     TimeCreated__clinit()
     this_v = jnew(jcid_TimeCreated, jsize_TimeCreated)
     TimeCreated__init_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeCreated__init_b_1 = (this_v, p_time) ->
     l_time = p_time
     Time__init_1(this_v, l_time)
-    if (jexc != 0) then return 0
     TimeCreated__initFields(this_v)
     return 0
     0
@@ -50,7 +52,6 @@ TimeCreated__new_b_1 = (p_time) ->
     TimeCreated__clinit()
     this_v = jnew(jcid_TimeCreated, jsize_TimeCreated)
     TimeCreated__init_b_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 

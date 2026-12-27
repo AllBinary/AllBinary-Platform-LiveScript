@@ -18,8 +18,14 @@
 # jabstract AllBinaryLayerFactoryInterface getInstance_0
 AllBinaryLayerFactoryInterface__sinit = 0
 AllBinaryLayerFactoryInterface__clinit = ->
+    if (AllBinaryLayerFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryLayerFactoryInterface)
     if (AllBinaryLayerFactoryInterface__sinit != 0) then return 0
     AllBinaryLayerFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AllBinaryLayerFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,17 +28,20 @@ ImageUnifierUtil__sset_instance = (v) ->
     return v
     0
 ImageUnifierUtil__clinit = ->
+    if (ImageUnifierUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageUnifierUtil)
     if (ImageUnifierUtil__sinit != 0) then return 0
     ImageUnifierUtil__sinit := 1
-    Object__clinit()
-    ImageUnifierUtil__sv_instance := ImageUnifierUtil__new_0()
+    try
+        Object__clinit()
+        ImageUnifierUtil__sv_instance := ImageUnifierUtil__new_0()
+    catch jx_clinit
+        ImageUnifierUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageUnifierUtil__initFields = (this_v) ->
     ImageUnifierUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageUnifierUtil__uset_imageUtil(this_v, ImageUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageUnifierUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ ImageUnifierUtil__s_getInstance_0 = ->
     0
 ImageUnifierUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageUnifierUtil__initFields(this_v)
     return 0
     0
@@ -56,52 +58,38 @@ ImageUnifierUtil__new_0 = ->
     ImageUnifierUtil__clinit()
     this_v = jnew(jcid_ImageUnifierUtil, jsize_ImageUnifierUtil)
     ImageUnifierUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageUnifierUtil__m_getDefaultConfiguration_0 = (this_v) ->
     l_ge = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
-    if (jexc != 0) then return 0
     l_gd = jm_getDefaultScreenDevice_0(l_ge)
-    if (jexc != 0) then return 0
     return jm_getDefaultConfiguration_0(l_gd)
     return 0
     0
-ImageUnifierUtil__m_getImage_2__pAO = (this_v, p_bufferedImageArray, p_imageUnifierProperties) ->
+ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = (this_v, p_bufferedImageArray, p_imageUnifierProperties) ->
     l_bufferedImageArray = p_bufferedImageArray
     l_imageUnifierProperties = p_imageUnifierProperties
     l_newBufferedImage = jm_create_2__hII(ImageUnifierUtil__uget_imageUtil(this_v), jm_getWidth_0(l_imageUnifierProperties), jm_getHeight_0(l_imageUnifierProperties))
-    if (jexc != 0) then return 0
     l_commonLabels = CommonLabels__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_cac51b8d429376d3")), jgetf_WIDTH_LABEL(l_commonLabels)), jr_strOf(jm_getWidth_0(l_newBufferedImage))), jgetf_HEIGHT_LABEL(l_commonLabels)), jr_strOf(jm_getHeight_0(l_newBufferedImage))), this_v, jr_str(jr_lit("jls_93edcb91e5cd29a7")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ImageUnifierUtil_String(ImageUnifierUtil__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_cac51b8d429376d3")), jgetf_WIDTH_LABEL(l_commonLabels)), jr_strOfLong(jm_getWidth_0(l_newBufferedImage))), jgetf_HEIGHT_LABEL(l_commonLabels)), jr_strOfLong(jm_getHeight_0(l_newBufferedImage))), this_v, jr_str(jr_lit("jls_93edcb91e5cd29a7")))
     l_g = jm_createGraphics_0(l_newBufferedImage)
-    if (jexc != 0) then return 0
     l_columnIndex = 0
     l_rowIndex = 0
     l_index = 0
-    jfirst_N69965 = 1
+    jfirst_N70270 = 1
     loop
-        if (!(jfirst_N69965 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69965 = 0
+        if (!(jfirst_N70270 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70270 = 0
         if (!((if (l_index < jr_alen(l_bufferedImageArray)) then 1 else 0) != 0)) then break
         l_x = ji(jr_imul(jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))), ji((l_columnIndex = ji(l_columnIndex + 1)) - 1)))
-        if (jexc != 0) then break
         l_y = ji(jr_imul(jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))), l_rowIndex))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_8afa3fb91192d206")), jr_strOfLong(l_index)), jr_str(jr_lit("jls_ff8b008f3c0e274c"))), jr_strOfLong(l_x)), jr_str(jr_lit("jls_cde30ef03a33059f"))), jr_strOfLong(l_y)), this_v, jr_str(jr_lit("jls_93edcb91e5cd29a7")))
-        if (jexc != 0) then break
+        jm_putF_3__hSOS__xString_ImageUnifierUtil_String(ImageUnifierUtil__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_8afa3fb91192d206")), jr_strOfLong(l_index)), jr_str(jr_lit("jls_ff8b008f3c0e274c"))), jr_strOfLong(l_x)), jr_str(jr_lit("jls_cde30ef03a33059f"))), jr_strOfLong(l_y)), this_v, jr_str(jr_lit("jls_93edcb91e5cd29a7")))
         jm_drawImage_6__hOIIIIN(l_g, jr_aget(l_bufferedImageArray, l_index), l_x, l_y, jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))), jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))), 0)
-        if (jexc != 0) then break
         l_totalColumnsMinusOne = (ji((jm_intValue_0(jm_getColumns_0(l_imageUnifierProperties)) - 1)))
-        if (jexc != 0) then break
         if ((if (l_columnIndex > l_totalColumnsMinusOne) then 1 else 0) != 0)
             l_rowIndex = ji((l_rowIndex + 1))
             l_columnIndex = 0
-    if (jexc != 0) then return 0
     jm_dispose_0(l_g)
-    if (jexc != 0) then return 0
     return l_newBufferedImage
     return 0
     0

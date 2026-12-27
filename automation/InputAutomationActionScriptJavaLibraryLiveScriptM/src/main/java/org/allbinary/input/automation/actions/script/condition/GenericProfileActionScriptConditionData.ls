@@ -27,10 +27,15 @@ GenericProfileActionScriptConditionData__sset_NAME = (v) ->
     return v
     0
 GenericProfileActionScriptConditionData__clinit = ->
+    if (GenericProfileActionScriptConditionData__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActionScriptConditionData)
     if (GenericProfileActionScriptConditionData__sinit != 0) then return 0
     GenericProfileActionScriptConditionData__sinit := 1
-    Object__clinit()
-    GenericProfileActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_c1aa87f6b5cf9ba4"))
+    try
+        Object__clinit()
+        GenericProfileActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_c1aa87f6b5cf9ba4"))
+    catch jx_clinit
+        GenericProfileActionScriptConditionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActionScriptConditionData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GenericProfileActionScriptConditionData__initFields = (this_v) ->
     0
 GenericProfileActionScriptConditionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionScriptConditionData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GenericProfileActionScriptConditionData__new_0 = ->
     GenericProfileActionScriptConditionData__clinit()
     this_v = jnew(jcid_GenericProfileActionScriptConditionData, jsize_GenericProfileActionScriptConditionData)
     GenericProfileActionScriptConditionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

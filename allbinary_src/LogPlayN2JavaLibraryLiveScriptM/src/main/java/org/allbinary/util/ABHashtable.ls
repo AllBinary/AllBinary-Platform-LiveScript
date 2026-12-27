@@ -17,9 +17,14 @@
 # jclass ABHashtable extends Hashtable
 ABHashtable__sinit = 0
 ABHashtable__clinit = ->
+    if (ABHashtable__sinit == 2) then return jr_clinitErroneous(jcid_ABHashtable)
     if (ABHashtable__sinit != 0) then return 0
     ABHashtable__sinit := 1
-    Hashtable__clinit()
+    try
+        Hashtable__clinit()
+    catch jx_clinit
+        ABHashtable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABHashtable__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ABHashtable__initFields = (this_v) ->
     0
 ABHashtable__init_0 = (this_v) ->
     Hashtable__init_0(this_v)
-    if (jexc != 0) then return 0
     ABHashtable__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ABHashtable__new_0 = ->
     ABHashtable__clinit()
     this_v = jnew(jcid_ABHashtable, jsize_ABHashtable)
     ABHashtable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABHashtable__m_size_0 = (this_v) ->
@@ -50,29 +53,28 @@ ABHashtable__m_elements_0 = (this_v) ->
     return Hashtable__m_elements_0(this_v)
     return 0
     0
-ABHashtable__m_contains_1__pO = (this_v, p_value) ->
+ABHashtable__m_contains_1__pO__xAny = (this_v, p_value) ->
     l_value = p_value
-    return Hashtable__m_contains_1__hO(this_v, l_value)
+    return Hashtable__m_contains_1__hO__xAny(this_v, l_value)
     return 0
     0
-ABHashtable__m_containsValue_1__pO = (this_v, p_value) ->
+ABHashtable__m_containsValue_1__pO__xAny = (this_v, p_value) ->
     l_value = p_value
-    return Hashtable__m_containsValue_1__hO(this_v, l_value)
+    return Hashtable__m_containsValue_1__hO__xAny(this_v, l_value)
     return 0
     0
-ABHashtable__m_containsKey_1__pO = (this_v, p_key) ->
+ABHashtable__m_containsKey_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
-    return Hashtable__m_containsKey_1__hO(this_v, l_key)
+    return Hashtable__m_containsKey_1__hO__xAny(this_v, l_key)
     return 0
     0
-ABHashtable__m_get_1__pO = (this_v, p_key) ->
+ABHashtable__m_get_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
-    return Hashtable__m_get_1__hO(this_v, l_key)
+    return Hashtable__m_get_1__hO__xAny(this_v, l_key)
     return 0
     0
 ABHashtable__m_clear_0 = (this_v) ->
     Hashtable__m_clear_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ABHashtable__m_clone_0 = (this_v) ->
@@ -83,9 +85,9 @@ ABHashtable__m_toString_0 = (this_v) ->
     return Hashtable__m_toString_0(this_v)
     return 0
     0
-ABHashtable__m_equals_1__pO = (this_v, p_obj) ->
+ABHashtable__m_equals_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return Hashtable__m_equals_1__hO(this_v, l_obj)
+    return Hashtable__m_equals_1__hO__xAny(this_v, l_obj)
     return 0
     0
 ABHashtable__m_hashCode_0 = (this_v) ->

@@ -18,21 +18,24 @@
 # jfield CommonGameInitialization commonStrings
 CommonGameInitialization__sinit = 0
 CommonGameInitialization__clinit = ->
+    if (CommonGameInitialization__sinit == 2) then return jr_clinitErroneous(jcid_CommonGameInitialization)
     if (CommonGameInitialization__sinit != 0) then return 0
     CommonGameInitialization__sinit := 1
-    BaseGameInitialization__clinit()
+    try
+        BaseGameInitialization__clinit()
+    catch jx_clinit
+        CommonGameInitialization__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonGameInitialization__initFields = (this_v) ->
     CommonGameInitialization__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CommonGameInitialization__init_2 = (this_v, p_resourceInitializationArray, p_portion) ->
     l_resourceInitializationArray = p_resourceInitializationArray
     l_portion = p_portion
     BaseGameInitialization__init_2(this_v, l_resourceInitializationArray, l_portion)
-    if (jexc != 0) then return 0
     CommonGameInitialization__initFields(this_v)
     return 0
     0
@@ -40,45 +43,30 @@ CommonGameInitialization__new_2 = (p_resourceInitializationArray, p_portion) ->
     CommonGameInitialization__clinit()
     this_v = jnew(jcid_CommonGameInitialization, jsize_CommonGameInitialization)
     CommonGameInitialization__init_2(this_v, p_resourceInitializationArray, p_portion)
-    if (jexc != 0) then return 0
     return this_v
     0
-CommonGameInitialization__m_init_3__pOOI = (this_v, p_abeClientInformation, p_commandListener, p_level) ->
+CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = (this_v, p_abeClientInformation, p_commandListener, p_level) ->
     l_abeClientInformation = p_abeClientInformation
     l_commandListener = p_commandListener
     l_level = p_level
-    BaseGameInitialization__m_init_3__hOOI(this_v, l_abeClientInformation, l_commandListener, l_level)
-    if (jexc != 0) then return 0
+    BaseGameInitialization__m_init_3__hOOI__xAbeClientInformationInterface_CommandListener_int(this_v, l_abeClientInformation, l_commandListener, l_level)
     l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if ((jnot(jm_isGameInitialized_0(this_v)) != 0) && ((if (l_level == jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))) then 1 else 0) != 0)) then 1 else 0) != 0)
         jm_setGameInitialized_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
         l_progressCanvas = ProgressCanvasFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
         jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0())
-        if (jexc != 0) then return 0
         jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str(jr_lit("jls_c4e30f2ecff2c9bb")))
-        if (jexc != 0) then return 0
         jm_init_0(PointFactory__s_getInstance_0())
-        if (jexc != 0) then return 0
         jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str(jr_lit("jls_2cc359cb8de97ccc")))
-        if (jexc != 0) then return 0
         AngleFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
         jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str(jr_lit("jls_95823572e0a6d668")))
-        if (jexc != 0) then return 0
         jm_initGame_0(this_v)
-        if (jexc != 0) then return 0
         jm_init_0(jr_aget(CommonGameInitialization__uget_resourceInitializationArray(this_v), CommonGameInitialization__uget_GAME_RESOURCES(this_v)))
-        if (jexc != 0) then return 0
     BaseGameInitialization__m_resourceInitialization_1__hI(this_v, l_level)
-    if (jexc != 0) then return 0
     return 0
     0
 CommonGameInitialization__m_initGame_0 = (this_v) ->
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonGameInitialization__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

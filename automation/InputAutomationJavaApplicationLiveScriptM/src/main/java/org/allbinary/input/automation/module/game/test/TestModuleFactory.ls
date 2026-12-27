@@ -28,10 +28,15 @@ TestModuleFactory__sset_NAME = (v) ->
     return v
     0
 TestModuleFactory__clinit = ->
+    if (TestModuleFactory__sinit == 2) then return jr_clinitErroneous(jcid_TestModuleFactory)
     if (TestModuleFactory__sinit != 0) then return 0
     TestModuleFactory__sinit := 1
-    AbstractInputAutomationFactory__clinit()
-    TestModuleFactory__sv_NAME := jr_concat(jr_str(jr_lit("jls_41e2be2294fb59a2")), InputAutomationModuleData__sget_MODULE_NAME_END())
+    try
+        AbstractInputAutomationFactory__clinit()
+        TestModuleFactory__sv_NAME := jr_concat(jr_str(jr_lit("jls_41e2be2294fb59a2")), InputAutomationModuleData__sget_MODULE_NAME_END())
+    catch jx_clinit
+        TestModuleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TestModuleFactory__initFields = (this_v) ->
@@ -39,7 +44,6 @@ TestModuleFactory__initFields = (this_v) ->
     0
 TestModuleFactory__init_0 = (this_v) ->
     AbstractInputAutomationFactory__init_2(this_v, TestModuleFactory__uget_NAME(this_v), BlankModuleConfigurationJPanel__new_0())
-    if (jexc != 0) then return 0
     TestModuleFactory__initFields(this_v)
     return 0
     0
@@ -47,7 +51,6 @@ TestModuleFactory__new_0 = ->
     TestModuleFactory__clinit()
     this_v = jnew(jcid_TestModuleFactory, jsize_TestModuleFactory)
     TestModuleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TestModuleFactory__m_getName_0 = (this_v) ->

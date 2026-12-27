@@ -28,15 +28,19 @@ ColorsData__sset_instance = (v) ->
     return v
     0
 ColorsData__clinit = ->
+    if (ColorsData__sinit == 2) then return jr_clinitErroneous(jcid_ColorsData)
     if (ColorsData__sinit != 0) then return 0
     ColorsData__sinit := 1
-    Object__clinit()
-    ColorsData__sv_instance := ColorsData__new_0()
+    try
+        Object__clinit()
+        ColorsData__sv_instance := ColorsData__new_0()
+    catch jx_clinit
+        ColorsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorsData__initFields = (this_v) ->
     ColorsData__uset_NAME(this_v, jr_str(jr_lit("jls_6e4517dc59c98ab9")))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorsData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ ColorsData__s_getInstance_0 = ->
     0
 ColorsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorsData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ ColorsData__new_0 = ->
     ColorsData__clinit()
     this_v = jnew(jcid_ColorsData, jsize_ColorsData)
     ColorsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

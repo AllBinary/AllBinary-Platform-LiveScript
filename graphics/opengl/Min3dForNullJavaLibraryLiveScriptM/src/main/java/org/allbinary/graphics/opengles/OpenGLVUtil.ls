@@ -27,10 +27,15 @@ OpenGLVUtil__sset_instance = (v) ->
     return v
     0
 OpenGLVUtil__clinit = ->
+    if (OpenGLVUtil__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLVUtil)
     if (OpenGLVUtil__sinit != 0) then return 0
     OpenGLVUtil__sinit := 1
-    OpenGLVUtilBase__clinit()
-    OpenGLVUtil__sv_instance := OpenGLVUtil__new_0()
+    try
+        OpenGLVUtilBase__clinit()
+        OpenGLVUtil__sv_instance := OpenGLVUtil__new_0()
+    catch jx_clinit
+        OpenGLVUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLVUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ OpenGLVUtil__initFields = (this_v) ->
     0
 OpenGLVUtil__init_0 = (this_v) ->
     OpenGLVUtilBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLVUtil__initFields(this_v)
     0
 OpenGLVUtil__new_0 = ->
     OpenGLVUtil__clinit()
     this_v = jnew(jcid_OpenGLVUtil, jsize_OpenGLVUtil)
     OpenGLVUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLVUtil__s_getInstance_0 = ->

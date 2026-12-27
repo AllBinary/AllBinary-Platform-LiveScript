@@ -17,9 +17,14 @@
 # jclass GameFeatureCanvas extends Canvas
 GameFeatureCanvas__sinit = 0
 GameFeatureCanvas__clinit = ->
+    if (GameFeatureCanvas__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureCanvas)
     if (GameFeatureCanvas__sinit != 0) then return 0
     GameFeatureCanvas__sinit := 1
-    Canvas__clinit()
+    try
+        Canvas__clinit()
+    catch jx_clinit
+        GameFeatureCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeatureCanvas__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GameFeatureCanvas__initFields = (this_v) ->
     0
 GameFeatureCanvas__init_0 = (this_v) ->
     Canvas__init_0(this_v)
-    if (jexc != 0) then return 0
     GameFeatureCanvas__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ GameFeatureCanvas__new_0 = ->
     GameFeatureCanvas__clinit()
     this_v = jnew(jcid_GameFeatureCanvas, jsize_GameFeatureCanvas)
     GameFeatureCanvas__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameFeatureCanvas__m_paint_1__pO = (this_v, p_graphics) ->
+GameFeatureCanvas__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

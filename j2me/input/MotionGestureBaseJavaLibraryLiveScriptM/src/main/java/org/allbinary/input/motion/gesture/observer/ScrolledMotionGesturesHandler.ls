@@ -27,10 +27,15 @@ ScrolledMotionGesturesHandler__sset_SINGLETON = (v) ->
     return v
     0
 ScrolledMotionGesturesHandler__clinit = ->
+    if (ScrolledMotionGesturesHandler__sinit == 2) then return jr_clinitErroneous(jcid_ScrolledMotionGesturesHandler)
     if (ScrolledMotionGesturesHandler__sinit != 0) then return 0
     ScrolledMotionGesturesHandler__sinit := 1
-    BasicEventHandler__clinit()
-    ScrolledMotionGesturesHandler__sv_SINGLETON := ScrolledMotionGesturesHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        ScrolledMotionGesturesHandler__sv_SINGLETON := ScrolledMotionGesturesHandler__new_0()
+    catch jx_clinit
+        ScrolledMotionGesturesHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrolledMotionGesturesHandler__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ScrolledMotionGesturesHandler__s_getInstance_0 = ->
     0
 ScrolledMotionGesturesHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     ScrolledMotionGesturesHandler__initFields(this_v)
     return 0
     0
@@ -51,15 +55,13 @@ ScrolledMotionGesturesHandler__new_0 = ->
     ScrolledMotionGesturesHandler__clinit()
     this_v = jnew(jcid_ScrolledMotionGesturesHandler, jsize_ScrolledMotionGesturesHandler)
     ScrolledMotionGesturesHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScrolledMotionGesturesHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+ScrolledMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_baseMotionGestureEventListener = l_eventListenerInterface
-    jm_onScrolledMotionGestureEvent_1__hO(l_baseMotionGestureEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onScrolledMotionGestureEvent_1__hO__xMotionGestureEvent(l_baseMotionGestureEventListener, l_eventObject)
     return 0
     0
 

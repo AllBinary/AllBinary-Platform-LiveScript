@@ -19,8 +19,14 @@
 # jabstract RectangleResourceFactoryInterface getRectangleArrayOfArrays_1
 RectangleResourceFactoryInterface__sinit = 0
 RectangleResourceFactoryInterface__clinit = ->
+    if (RectangleResourceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_RectangleResourceFactoryInterface)
     if (RectangleResourceFactoryInterface__sinit != 0) then return 0
     RectangleResourceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RectangleResourceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

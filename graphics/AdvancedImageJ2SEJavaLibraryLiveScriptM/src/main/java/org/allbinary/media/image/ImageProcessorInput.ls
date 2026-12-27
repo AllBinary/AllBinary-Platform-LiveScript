@@ -18,9 +18,14 @@
 # jfield ImageProcessorInput bufferedImageArray files
 ImageProcessorInput__sinit = 0
 ImageProcessorInput__clinit = ->
+    if (ImageProcessorInput__sinit == 2) then return jr_clinitErroneous(jcid_ImageProcessorInput)
     if (ImageProcessorInput__sinit != 0) then return 0
     ImageProcessorInput__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageProcessorInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageProcessorInput__initFields = (this_v) ->
@@ -30,7 +35,6 @@ ImageProcessorInput__init_2 = (this_v, p_files, p_bufferedImageArray) ->
     l_files = p_files
     l_bufferedImageArray = p_bufferedImageArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageProcessorInput__initFields(this_v)
     ImageProcessorInput__uset_bufferedImageArray(this_v, l_bufferedImageArray)
     ImageProcessorInput__uset_files(this_v, l_files)
@@ -40,7 +44,6 @@ ImageProcessorInput__new_2 = (p_files, p_bufferedImageArray) ->
     ImageProcessorInput__clinit()
     this_v = jnew(jcid_ImageProcessorInput, jsize_ImageProcessorInput)
     ImageProcessorInput__init_2(this_v, p_files, p_bufferedImageArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageProcessorInput__m_getBufferedImageArray_0 = (this_v) ->

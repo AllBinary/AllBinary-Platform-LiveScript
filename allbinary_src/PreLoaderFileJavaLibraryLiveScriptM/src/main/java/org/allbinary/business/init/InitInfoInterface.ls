@@ -27,8 +27,14 @@
 # jabstract InitInfoInterface isMainPathValid_1
 InitInfoInterface__sinit = 0
 InitInfoInterface__clinit = ->
+    if (InitInfoInterface__sinit == 2) then return jr_clinitErroneous(jcid_InitInfoInterface)
     if (InitInfoInterface__sinit != 0) then return 0
     InitInfoInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InitInfoInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

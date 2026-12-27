@@ -28,27 +28,29 @@ TerrainEventCircularStaticPool__sset_instance = (v) ->
     return v
     0
 TerrainEventCircularStaticPool__clinit = ->
+    if (TerrainEventCircularStaticPool__sinit == 2) then return jr_clinitErroneous(jcid_TerrainEventCircularStaticPool)
     if (TerrainEventCircularStaticPool__sinit != 0) then return 0
     TerrainEventCircularStaticPool__sinit := 1
-    Object__clinit()
-    TerrainEventCircularStaticPool__sv_instance := TerrainEventCircularStaticPool__new_0()
+    try
+        Object__clinit()
+        TerrainEventCircularStaticPool__sv_instance := TerrainEventCircularStaticPool__new_0()
+    catch jx_clinit
+        TerrainEventCircularStaticPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TerrainEventCircularStaticPool__initFields = (this_v) ->
     TerrainEventCircularStaticPool__uset_EVENT_POOL(this_v, AllBinaryEventCircularPool__new_1(20))
-    if (jexc != 0) then return 0
     return 0
     0
 TerrainEventCircularStaticPool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TerrainEventCircularStaticPool__initFields(this_v)
     0
 TerrainEventCircularStaticPool__new_0 = ->
     TerrainEventCircularStaticPool__clinit()
     this_v = jnew(jcid_TerrainEventCircularStaticPool, jsize_TerrainEventCircularStaticPool)
     TerrainEventCircularStaticPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TerrainEventCircularStaticPool__s_getInstance_0 = ->
@@ -57,16 +59,13 @@ TerrainEventCircularStaticPool__s_getInstance_0 = ->
     return 0
     0
 TerrainEventCircularStaticPool__m_init_0 = (this_v) ->
-    jm_initAllBinaryEventCircularPool_1__hO(TerrainEventCircularStaticPool__uget_EVENT_POOL(this_v), TerrainEventFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_initAllBinaryEventCircularPool_1__hO__xTerrainEventFactory(TerrainEventCircularStaticPool__uget_EVENT_POOL(this_v), TerrainEventFactory__new_0())
     return 0
     0
-TerrainEventCircularStaticPool__m_getNext_1__pO = (this_v, p_basicTerrainInfo) ->
+TerrainEventCircularStaticPool__m_getNext_1__pO__xBasicTerrainInfo = (this_v, p_basicTerrainInfo) ->
     l_basicTerrainInfo = p_basicTerrainInfo
     l_trackingEvent = jm_getNextInstance_0(TerrainEventCircularStaticPool__uget_EVENT_POOL(this_v))
-    if (jexc != 0) then return 0
-    jm_setBasicTerrainInfoForCircularStaticPool_1__hO(l_trackingEvent, l_basicTerrainInfo)
-    if (jexc != 0) then return 0
+    jm_setBasicTerrainInfoForCircularStaticPool_1__hO__xBasicTerrainInfo(l_trackingEvent, l_basicTerrainInfo)
     return l_trackingEvent
     return 0
     0

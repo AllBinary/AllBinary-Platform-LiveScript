@@ -27,10 +27,15 @@ ActivityFractureUtilAPI19__sset_instance19 = (v) ->
     return v
     0
 ActivityFractureUtilAPI19__clinit = ->
+    if (ActivityFractureUtilAPI19__sinit == 2) then return jr_clinitErroneous(jcid_ActivityFractureUtilAPI19)
     if (ActivityFractureUtilAPI19__sinit != 0) then return 0
     ActivityFractureUtilAPI19__sinit := 1
-    ActivityFractureUtilAPI5__clinit()
-    ActivityFractureUtilAPI19__sv_instance19 := ActivityFractureUtilAPI19__new_0()
+    try
+        ActivityFractureUtilAPI5__clinit()
+        ActivityFractureUtilAPI19__sv_instance19 := ActivityFractureUtilAPI19__new_0()
+    catch jx_clinit
+        ActivityFractureUtilAPI19__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ActivityFractureUtilAPI19__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ActivityFractureUtilAPI19__initFields = (this_v) ->
     0
 ActivityFractureUtilAPI19__init_0 = (this_v) ->
     ActivityFractureUtilAPI5__init_0(this_v)
-    if (jexc != 0) then return 0
     return ActivityFractureUtilAPI19__initFields(this_v)
     0
 ActivityFractureUtilAPI19__new_0 = ->
     ActivityFractureUtilAPI19__clinit()
     this_v = jnew(jcid_ActivityFractureUtilAPI19, jsize_ActivityFractureUtilAPI19)
     ActivityFractureUtilAPI19__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ActivityFractureUtilAPI19__s_getInstance_0 = ->
@@ -53,13 +56,11 @@ ActivityFractureUtilAPI19__s_getInstance_0 = ->
     return ActivityFractureUtilAPI19__sget_instance19()
     return 0
     0
-ActivityFractureUtilAPI19__m_setFullScreen_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI19__m_setFullScreen_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     l_decorView = jm_getDecorView_0(jm_getWindow_0(l_activity))
-    if (jexc != 0) then return 0
-    l_visibility = (jr_or((jr_or(View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY(), View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION())), View__sget_SYSTEM_UI_FLAG_FULLSCREEN()))
+    l_visibility = jr_or(jr_or(View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY(), View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION()), View__sget_SYSTEM_UI_FLAG_FULLSCREEN())
     jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility)
-    if (jexc != 0) then return 0
     return 0
     0
 

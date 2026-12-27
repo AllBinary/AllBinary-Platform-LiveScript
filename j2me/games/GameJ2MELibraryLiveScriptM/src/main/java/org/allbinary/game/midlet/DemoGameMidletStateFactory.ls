@@ -28,26 +28,26 @@ DemoGameMidletStateFactory__sset_STATE = (v) ->
     return v
     0
 DemoGameMidletStateFactory__clinit = ->
+    if (DemoGameMidletStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_DemoGameMidletStateFactory)
     if (DemoGameMidletStateFactory__sinit != 0) then return 0
     DemoGameMidletStateFactory__sinit := 1
-    Object__clinit()
-    DemoGameMidletStateFactory__sv_STATE := DemoGameMidletStateFactory__new_0()
+    try
+        Object__clinit()
+        DemoGameMidletStateFactory__sv_STATE := DemoGameMidletStateFactory__new_0()
+    catch jx_clinit
+        DemoGameMidletStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DemoGameMidletStateFactory__initFields = (this_v) ->
     DemoGameMidletStateFactory__uset_NONE(this_v, DemoGameMidletState__new_0())
-    if (jexc != 0) then return 0
     DemoGameMidletStateFactory__uset_START_DEMO(this_v, DemoGameMidletState__new_0())
-    if (jexc != 0) then return 0
     DemoGameMidletStateFactory__uset_START_GAME(this_v, DemoGameMidletState__new_0())
-    if (jexc != 0) then return 0
     DemoGameMidletStateFactory__uset_START_INPUT_MAPPING(this_v, DemoGameMidletState__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DemoGameMidletStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DemoGameMidletStateFactory__initFields(this_v)
     return 0
     0
@@ -55,7 +55,6 @@ DemoGameMidletStateFactory__new_0 = ->
     DemoGameMidletStateFactory__clinit()
     this_v = jnew(jcid_DemoGameMidletStateFactory, jsize_DemoGameMidletStateFactory)
     DemoGameMidletStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DemoGameMidletStateFactory__s_getInstance_0 = ->

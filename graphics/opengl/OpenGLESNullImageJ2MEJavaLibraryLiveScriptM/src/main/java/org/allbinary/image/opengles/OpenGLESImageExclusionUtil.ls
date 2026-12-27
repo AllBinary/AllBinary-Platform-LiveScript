@@ -28,27 +28,29 @@ OpenGLESImageExclusionUtil__sset_instance = (v) ->
     return v
     0
 OpenGLESImageExclusionUtil__clinit = ->
+    if (OpenGLESImageExclusionUtil__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImageExclusionUtil)
     if (OpenGLESImageExclusionUtil__sinit != 0) then return 0
     OpenGLESImageExclusionUtil__sinit := 1
-    Object__clinit()
-    OpenGLESImageExclusionUtil__sv_instance := OpenGLESImageExclusionUtil__new_0()
+    try
+        Object__clinit()
+        OpenGLESImageExclusionUtil__sv_instance := OpenGLESImageExclusionUtil__new_0()
+    catch jx_clinit
+        OpenGLESImageExclusionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImageExclusionUtil__initFields = (this_v) ->
     OpenGLESImageExclusionUtil__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESImageExclusionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESImageExclusionUtil__initFields(this_v)
     0
 OpenGLESImageExclusionUtil__new_0 = ->
     OpenGLESImageExclusionUtil__clinit()
     this_v = jnew(jcid_OpenGLESImageExclusionUtil, jsize_OpenGLESImageExclusionUtil)
     OpenGLESImageExclusionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESImageExclusionUtil__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ OpenGLESImageExclusionUtil__s_getInstance_0 = ->
     return OpenGLESImageExclusionUtil__sget_instance()
     return 0
     0
-OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = (this_v, p_image) ->
+OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
     return 0
     return 0

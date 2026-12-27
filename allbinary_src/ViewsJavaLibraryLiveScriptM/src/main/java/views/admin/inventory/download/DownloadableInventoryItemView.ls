@@ -28,52 +28,48 @@ DownloadableInventoryItemView__sset_TYPE_ID = (v) ->
     return v
     0
 DownloadableInventoryItemView__clinit = ->
+    if (DownloadableInventoryItemView__sinit == 2) then return jr_clinitErroneous(jcid_DownloadableInventoryItemView)
     if (DownloadableInventoryItemView__sinit != 0) then return 0
     DownloadableInventoryItemView__sinit := 1
-    HttpStoreComponentView__clinit()
-    DownloadableInventoryItemView__sv_TYPE_ID := 11
+    try
+        HttpStoreComponentView__clinit()
+        DownloadableInventoryItemView__sv_TYPE_ID := 11
+    catch jx_clinit
+        DownloadableInventoryItemView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadableInventoryItemView__initFields = (this_v) ->
     DownloadableInventoryItemView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadableInventoryItemView__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadableInventoryItemView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     DownloadableInventoryItemView__initFields(this_v)
     DownloadableInventoryItemView__uset_request(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
     jm_getFormData_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadableInventoryItemView__new_1 = (p_transformInfoInterface) ->
     DownloadableInventoryItemView__clinit()
     this_v = jnew(jcid_DownloadableInventoryItemView, jsize_DownloadableInventoryItemView)
     DownloadableInventoryItemView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 DownloadableInventoryItemView__init_2 = (this_v, p_transformInfoInterface, p_empty) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_empty = p_empty
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     DownloadableInventoryItemView__initFields(this_v)
     DownloadableInventoryItemView__uset_request(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadableInventoryItemView__new_2 = (p_transformInfoInterface, p_empty) ->
     DownloadableInventoryItemView__clinit()
     this_v = jnew(jcid_DownloadableInventoryItemView, jsize_DownloadableInventoryItemView)
     DownloadableInventoryItemView__init_2(this_v, p_transformInfoInterface, p_empty)
-    if (jexc != 0) then return 0
     return this_v
     0
 DownloadableInventoryItemView__m_getTypeId_0 = (this_v) ->
@@ -81,118 +77,78 @@ DownloadableInventoryItemView__m_getTypeId_0 = (this_v) ->
     return 0
     0
 DownloadableInventoryItemView__m_getFormData_0 = (this_v) ->
-    jm_setRequestHashMap_1__hU(this_v, jm_toHashMap_0(MultipartRequestParams__new_1(DownloadableInventoryItemView__uget_request(this_v))))
-    if (jexc != 0) then return 0
+    jm_setRequestHashMap_1__hO__xHashMap(this_v, jm_toHashMap_0(MultipartRequestParams__new_1(DownloadableInventoryItemView__uget_request(this_v))))
     DownloadableInventoryItemView__uset_id(this_v, jm_get_1__hS(jm_getRequestHashMap_0(this_v), jgetf_ID(DownloadableInventoryItemView__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadableInventoryItemView__m_addDomNodeInterfaces_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
-    if ((if (DownloadableInventoryItemView__uget_downloadableItem(this_v) != 0) then 1 else 0) != 0)
-        jm_add_1__hO(l_vector, DownloadableItemView__new_1(DownloadableInventoryItemView__uget_downloadableItem(this_v)))
-        if (jexc != 0) then return 0
-    jm_addDomNodeInterface_1__hO(this_v, BasicItemView__new_2(DownloadableInventoryItemView__uget_itemInterface(this_v), l_vector))
-    if (jexc != 0) then return 0
+    if ((if (DownloadableInventoryItemView__uget_downloadableItem(this_v) != 0) then 1 else 0) != 0) then jm_add_1__hO__xDownloadableItemView(l_vector, DownloadableItemView__new_1(DownloadableInventoryItemView__uget_downloadableItem(this_v)))
+    jm_addDomNodeInterface_1__hO__xBasicItemView(this_v, BasicItemView__new_2(DownloadableInventoryItemView__uget_itemInterface(this_v), l_vector))
     return 0
     0
 DownloadableInventoryItemView__m_view_0 = (this_v) ->
-    loop
-        jm_addDomNodeInterfaces_0(this_v)
-        if (jexc != 0) then break
-        return HttpStoreComponentView__m_view_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDomNodeInterfaces_0(this_v)
+            return HttpStoreComponentView__m_view_0(this_v)
+            break
+    catch jx_N77533
+        jr_caught(jx_N77533)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DownloadableInventoryItemView__uget_logUtil(this_v), jgetf_EXCEPTION(DownloadableInventoryItemView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DownloadableInventoryItemView_String_Exception(DownloadableInventoryItemView__uget_logUtil(this_v), jgetf_EXCEPTION(DownloadableInventoryItemView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-DownloadableInventoryItemView__m_processFile_1__pO = (this_v, p_fileItem) ->
+DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = (this_v, p_fileItem) ->
     l_fileItem = p_fileItem
     l_fileName = jm_getName_0(l_fileItem)
-    if (jexc != 0) then return 0
     l_fullPath = jm_getItemFilePath_0(this_v)
-    if (jexc != 0) then return 0
     l_itemResourceFile = AbFile__s_createAbFile_1__hS(l_fullPath)
-    if (jexc != 0) then return 0
     jm_mkdir_0(l_itemResourceFile)
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_fullPath)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_fileName)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99282aa243116317")), l_fileName), this_v, jr_str(jr_lit("jls_8a79287398246d07")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_DownloadableInventoryItemView_String(DownloadableInventoryItemView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99282aa243116317")), l_fileName), this_v, jr_str(jr_lit("jls_8a79287398246d07")))
     l_file = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this_v), jm_getPath_0(l_file), this_v, jr_str(jr_lit("jls_e1bf5922c9c8e4a9")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_DownloadableInventoryItemView_String(DownloadableInventoryItemView__uget_logUtil(this_v), jm_getPath_0(l_file), this_v, jr_str(jr_lit("jls_e1bf5922c9c8e4a9")))
     jm_createNewFile_0(l_file)
-    if (jexc != 0) then return 0
     l_byteArray = jm_get_0(l_fileItem)
-    if (jexc != 0) then return 0
-    jm_write_2__hOO(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(l_byteArray), l_file)
-    if (jexc != 0) then return 0
+    jm_write_2__hOO__xByteArrayInputStream_AbFile(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(l_byteArray), l_file)
     return 0
     0
-DownloadableInventoryItemView__m_unzip_1__pO = (this_v, p_fileItem) ->
+DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = (this_v, p_fileItem) ->
     l_fileItem = p_fileItem
     l_fileName = jm_getName_0(l_fileItem)
-    if (jexc != 0) then return 0
     l_fullPath = jm_getItemFilePath_0(this_v)
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_fullPath)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_fileName)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99282aa243116317")), l_fileName), this_v, jr_str(jr_lit("jls_bb797ce7125e9ba7")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_DownloadableInventoryItemView_String(DownloadableInventoryItemView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99282aa243116317")), l_fileName), this_v, jr_str(jr_lit("jls_bb797ce7125e9ba7")))
     l_file = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil(this_v), jm_getPath_0(l_file), this_v, jr_str(jr_lit("jls_bb797ce7125e9ba7")))
-    if (jexc != 0) then return 0
-    jm_unzip_3__hSOS(ZipFileUtil__s_getInstance_0(), l_fullPath, l_file, l_fileName)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_DownloadableInventoryItemView_String(DownloadableInventoryItemView__uget_logUtil(this_v), jm_getPath_0(l_file), this_v, jr_str(jr_lit("jls_bb797ce7125e9ba7")))
+    jm_unzip_3__hSOS__xString_AbFile_String(ZipFileUtil__s_getInstance_0(), l_fullPath, l_file, l_fileName)
     return 0
     0
 DownloadableInventoryItemView__m_getItemFilePath_0 = (this_v) ->
     l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
     l_filePathData = FilePathData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getCategory_0(DownloadableInventoryItemView__uget_itemInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getId_0(DownloadableInventoryItemView__uget_itemInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getId_0(DownloadableInventoryItemView__uget_downloadableItem(this_v)))
-    if (jexc != 0) then return 0
     jm_appendchar_1__hC(l_stringBuffer, jgetf_SEPARATORCHAR(l_filePathData))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
-DownloadableInventoryItemView__m_setRequestHashMap_1__pO = (this_v, p_requestHashMap) ->
+DownloadableInventoryItemView__m_setRequestHashMap_1__pO__xHashMap = (this_v, p_requestHashMap) ->
     l_requestHashMap = p_requestHashMap
     DownloadableInventoryItemView__uset_requestHashMap(this_v, l_requestHashMap)
     return 0

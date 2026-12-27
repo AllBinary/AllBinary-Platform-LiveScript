@@ -18,9 +18,14 @@
 # jfield CellPosition id column row
 CellPosition__sinit = 0
 CellPosition__clinit = ->
+    if (CellPosition__sinit == 2) then return jr_clinitErroneous(jcid_CellPosition)
     if (CellPosition__sinit != 0) then return 0
     CellPosition__sinit := 1
-    V__clinit()
+    try
+        V__clinit()
+    catch jx_clinit
+        CellPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CellPosition__initFields = (this_v) ->
@@ -32,7 +37,6 @@ CellPosition__init_4 = (this_v, p_column, p_row, p_columns, p_rows) ->
     l_columns = p_columns
     l_rows = p_rows
     V__init_0(this_v)
-    if (jexc != 0) then return 0
     CellPosition__initFields(this_v)
     CellPosition__uset_column(this_v, l_column)
     CellPosition__uset_row(this_v, l_row)
@@ -43,7 +47,6 @@ CellPosition__new_4 = (p_column, p_row, p_columns, p_rows) ->
     CellPosition__clinit()
     this_v = jnew(jcid_CellPosition, jsize_CellPosition)
     CellPosition__init_4(this_v, p_column, p_row, p_columns, p_rows)
-    if (jexc != 0) then return 0
     return this_v
     0
 CellPosition__m_getColumn_0 = (this_v) ->
@@ -69,19 +72,12 @@ CellPosition__s_toStringColRow_2__pII = (p_i_column, p_i_row) ->
     l_i_column = p_i_column
     l_i_row = p_i_row
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_OPEN(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_i_column)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COMMA(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_i_row)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_CLOSE(l_commonSeps))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

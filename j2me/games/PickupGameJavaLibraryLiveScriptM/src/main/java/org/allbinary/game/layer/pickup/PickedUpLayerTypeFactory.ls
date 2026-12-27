@@ -28,45 +28,38 @@ PickedUpLayerTypeFactory__sset_instance = (v) ->
     return v
     0
 PickedUpLayerTypeFactory__clinit = ->
+    if (PickedUpLayerTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_PickedUpLayerTypeFactory)
     if (PickedUpLayerTypeFactory__sinit != 0) then return 0
     PickedUpLayerTypeFactory__sinit := 1
-    Object__clinit()
-    PickedUpLayerTypeFactory__sv_instance := PickedUpLayerTypeFactory__new_0()
+    try
+        Object__clinit()
+        PickedUpLayerTypeFactory__sv_instance := PickedUpLayerTypeFactory__new_0()
+    catch jx_clinit
+        PickedUpLayerTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickedUpLayerTypeFactory__initFields = (this_v) ->
     PickedUpLayerTypeFactory__uset_NONE(this_v, PickedUpLayerType__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_BEAM(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_e0a47bd67fb9666f"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_MINE(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_5de47b8f1bbc1648"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_PROJECTILE(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_6112e9394895af32"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_ENHANCEMENT(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_aa6659c8fb618d7c"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_MORPH(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_15572b56fa55e4f6"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_PART(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_1d58f975a09142ab"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_HEAL(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_46b38384119cfe74"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_LIFE(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_6081729e5d5c98b4"))))
-    if (jexc != 0) then return 0
     PickedUpLayerTypeFactory__uset_POINTS(this_v, PickedUpLayerType__new_1(jr_str(jr_lit("jls_2cc359cb8de97ccc"))))
-    if (jexc != 0) then return 0
     return 0
     0
 PickedUpLayerTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PickedUpLayerTypeFactory__initFields(this_v)
     0
 PickedUpLayerTypeFactory__new_0 = ->
     PickedUpLayerTypeFactory__clinit()
     this_v = jnew(jcid_PickedUpLayerTypeFactory, jsize_PickedUpLayerTypeFactory)
     PickedUpLayerTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PickedUpLayerTypeFactory__s_getInstance_0 = ->

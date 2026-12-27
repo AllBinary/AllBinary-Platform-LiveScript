@@ -18,8 +18,14 @@
 # jabstract GameInitializedListenerInterface onGameInitialized_1
 GameInitializedListenerInterface__sinit = 0
 GameInitializedListenerInterface__clinit = ->
+    if (GameInitializedListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameInitializedListenerInterface)
     if (GameInitializedListenerInterface__sinit != 0) then return 0
     GameInitializedListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameInitializedListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

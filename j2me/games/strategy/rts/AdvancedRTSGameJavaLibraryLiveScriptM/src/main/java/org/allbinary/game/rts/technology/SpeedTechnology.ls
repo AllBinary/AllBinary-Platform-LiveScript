@@ -18,9 +18,14 @@
 # jfield SpeedTechnology level maxLevel
 SpeedTechnology__sinit = 0
 SpeedTechnology__clinit = ->
+    if (SpeedTechnology__sinit == 2) then return jr_clinitErroneous(jcid_SpeedTechnology)
     if (SpeedTechnology__sinit != 0) then return 0
     SpeedTechnology__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SpeedTechnology__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpeedTechnology__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SpeedTechnology__initFields = (this_v) ->
 SpeedTechnology__init_1 = (this_v, p_maxLevel) ->
     l_maxLevel = p_maxLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SpeedTechnology__initFields(this_v)
     SpeedTechnology__uset_maxLevel(this_v, l_maxLevel)
     return 0
@@ -38,7 +42,6 @@ SpeedTechnology__new_1 = (p_maxLevel) ->
     SpeedTechnology__clinit()
     this_v = jnew(jcid_SpeedTechnology, jsize_SpeedTechnology)
     SpeedTechnology__init_1(this_v, p_maxLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpeedTechnology__m_isCompleted_0 = (this_v) ->
@@ -86,9 +89,7 @@ SpeedTechnology__m_isUpgradeable_0 = (this_v) ->
 SpeedTechnology__m_upgrade_0 = (this_v) ->
     SpeedTechnology__uset_level(this_v, ji((SpeedTechnology__uget_level(this_v) + 1)))
     l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setSpeed_1__hI(l_unitTechnologySingletonFactory, ji((jm_getSpeed_0(l_unitTechnologySingletonFactory) + (ji(jr_imul(jm_getLevel_0(this_v), 100))))))
-    if (jexc != 0) then return 0
     return 0
     0
 SpeedTechnology__m_isSelfUpgradeable_0 = (this_v) ->

@@ -27,10 +27,15 @@ AllBinaryMediaManagerShutdown__sset_instance = (v) ->
     return v
     0
 AllBinaryMediaManagerShutdown__clinit = ->
+    if (AllBinaryMediaManagerShutdown__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryMediaManagerShutdown)
     if (AllBinaryMediaManagerShutdown__sinit != 0) then return 0
     AllBinaryMediaManagerShutdown__sinit := 1
-    Object__clinit()
-    AllBinaryMediaManagerShutdown__sv_instance := AllBinaryMediaManagerShutdown__new_0()
+    try
+        Object__clinit()
+        AllBinaryMediaManagerShutdown__sv_instance := AllBinaryMediaManagerShutdown__new_0()
+    catch jx_clinit
+        AllBinaryMediaManagerShutdown__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryMediaManagerShutdown__initFields = (this_v) ->
@@ -38,27 +43,21 @@ AllBinaryMediaManagerShutdown__initFields = (this_v) ->
     0
 AllBinaryMediaManagerShutdown__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryMediaManagerShutdown__initFields(this_v)
     0
 AllBinaryMediaManagerShutdown__new_0 = ->
     AllBinaryMediaManagerShutdown__clinit()
     this_v = jnew(jcid_AllBinaryMediaManagerShutdown, jsize_AllBinaryMediaManagerShutdown)
     AllBinaryMediaManagerShutdown__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryMediaManagerShutdown__s_shutdown_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManagerShutdown__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), AllBinaryMediaManagerShutdown__uget_instance(0), jr_str(jr_lit("jls_aa08f4c243a0cad2")))
-    if (jexc != 0) then return 0
-    AllBinaryMediaManager__s_shutdown_1__hO(l_soundsFactoryInterface)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AllBinaryMediaManagerShutdown_String(l_logUtil, jgetf_START(l_commonStrings), AllBinaryMediaManagerShutdown__uget_instance(0), jr_str(jr_lit("jls_aa08f4c243a0cad2")))
+    AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface(l_soundsFactoryInterface)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

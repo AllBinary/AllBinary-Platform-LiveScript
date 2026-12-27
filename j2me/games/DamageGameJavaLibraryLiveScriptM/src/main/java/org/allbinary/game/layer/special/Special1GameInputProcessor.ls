@@ -17,9 +17,14 @@
 # jclass Special1GameInputProcessor extends SpecialGameInputProcessor
 Special1GameInputProcessor__sinit = 0
 Special1GameInputProcessor__clinit = ->
+    if (Special1GameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_Special1GameInputProcessor)
     if (Special1GameInputProcessor__sinit != 0) then return 0
     Special1GameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        Special1GameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Special1GameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ Special1GameInputProcessor__initFields = (this_v) ->
 Special1GameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     Special1GameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ Special1GameInputProcessor__new_1 = (p_collidableDestroyableDamageableLayer) ->
     Special1GameInputProcessor__clinit()
     this_v = jnew(jcid_Special1GameInputProcessor, jsize_Special1GameInputProcessor)
     Special1GameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-Special1GameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+Special1GameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jm_special1_2__hOO(Special1GameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_allbinaryLayerManager, l_gameKeyEvent)
-    if (jexc != 0) then return 0
+    jm_special1_2__hOO__xAllBinaryLayerManager_GameKeyEvent(Special1GameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_allbinaryLayerManager, l_gameKeyEvent)
     return 0
     0
 

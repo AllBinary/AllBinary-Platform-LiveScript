@@ -18,8 +18,14 @@
 # jabstract RemoteHighScoresSubmissionProcessorInterface process_3
 RemoteHighScoresSubmissionProcessorInterface__sinit = 0
 RemoteHighScoresSubmissionProcessorInterface__clinit = ->
+    if (RemoteHighScoresSubmissionProcessorInterface__sinit == 2) then return jr_clinitErroneous(jcid_RemoteHighScoresSubmissionProcessorInterface)
     if (RemoteHighScoresSubmissionProcessorInterface__sinit != 0) then return 0
     RemoteHighScoresSubmissionProcessorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RemoteHighScoresSubmissionProcessorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

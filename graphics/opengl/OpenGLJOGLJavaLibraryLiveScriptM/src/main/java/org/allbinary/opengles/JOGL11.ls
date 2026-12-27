@@ -18,9 +18,14 @@
 # jfield JOGL11 gl11
 JOGL11__sinit = 0
 JOGL11__clinit = ->
+    if (JOGL11__sinit == 2) then return jr_clinitErroneous(jcid_JOGL11)
     if (JOGL11__sinit != 0) then return 0
     JOGL11__sinit := 1
-    JOGL10__clinit()
+    try
+        JOGL10__clinit()
+    catch jx_clinit
+        JOGL11__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JOGL11__initFields = (this_v) ->
@@ -35,64 +40,55 @@ JOGL11__new_1 = (p_gl) ->
     JOGL11__clinit()
     this_v = jnew(jcid_JOGL11, jsize_JOGL11)
     JOGL11__init_1(this_v, p_gl)
-    if (jexc != 0) then return 0
     return this_v
     0
 JOGL11__init_2 = (this_v, p_gl, p_gl2) ->
     l_gl = p_gl
     l_gl2 = p_gl2
     JOGL10__init_2(this_v, l_gl, l_gl2)
-    if (jexc != 0) then return 0
     JOGL11__initFields(this_v)
     JOGL11__uset_gl11(this_v, JOGL11__u_getJOGLGL_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 JOGL11__new_2 = (p_gl, p_gl2) ->
     JOGL11__clinit()
     this_v = jnew(jcid_JOGL11, jsize_JOGL11)
     JOGL11__init_2(this_v, p_gl, p_gl2)
-    if (jexc != 0) then return 0
     return this_v
     0
 JOGL11__m_glBindBuffer_2__pII = (this_v, p_target, p_buffer) ->
     l_target = p_target
     l_buffer = p_buffer
     jm_glBindBuffer_2__hII(JOGL11__uget_gl11(this_v), l_target, l_buffer)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glBufferData_4__pIIOI = (this_v, p_target, p_size, p_data, p_usage) ->
+JOGL11__m_glBufferData_4__pIIOI__xint_int_Buffer_int = (this_v, p_target, p_size, p_data, p_usage) ->
     l_target = p_target
     l_size = p_size
     l_data = p_data
     l_usage = p_usage
-    jm_glBufferData_4__hIIOI(JOGL11__uget_gl11(this_v), l_target, l_size, l_data, l_usage)
-    if (jexc != 0) then return 0
+    jm_glBufferData_4__hIIOI__xint_int_Buffer_int(JOGL11__uget_gl11(this_v), l_target, l_size, l_data, l_usage)
     return 0
     0
-JOGL11__m_glBufferSubData_4__pIIIO = (this_v, p_target, p_offset, p_size, p_data) ->
+JOGL11__m_glBufferSubData_4__pIIIO__xint_int_int_Buffer = (this_v, p_target, p_offset, p_size, p_data) ->
     l_target = p_target
     l_offset = p_offset
     l_size = p_size
     l_data = p_data
-    jm_glBufferSubData_4__hIIIO(JOGL11__uget_gl11(this_v), l_target, l_offset, l_size, l_data)
-    if (jexc != 0) then return 0
+    jm_glBufferSubData_4__hIIIO__xint_int_int_Buffer(JOGL11__uget_gl11(this_v), l_target, l_offset, l_size, l_data)
     return 0
     0
-JOGL11__m_glClipPlanef_3__pIAI = (this_v, p_plane, p_equation, p_offset) ->
+JOGL11__m_glClipPlanef_3__pIAI__xint_floatA_int = (this_v, p_plane, p_equation, p_offset) ->
     l_plane = p_plane
     l_equation = p_equation
     l_offset = p_offset
-    jm_glClipPlanef_3__hIAI(JOGL11__uget_gl11(this_v), l_plane, l_equation, l_offset)
-    if (jexc != 0) then return 0
+    jm_glClipPlanef_3__hIAI__xint_floatA_int(JOGL11__uget_gl11(this_v), l_plane, l_equation, l_offset)
     return 0
     0
-JOGL11__m_glClipPlanef_2__pIO = (this_v, p_plane, p_equation) ->
+JOGL11__m_glClipPlanef_2__pIO__xint_FloatBuffer = (this_v, p_plane, p_equation) ->
     l_plane = p_plane
     l_equation = p_equation
-    jm_glClipPlanef_2__hIO(JOGL11__uget_gl11(this_v), l_plane, l_equation)
-    if (jexc != 0) then return 0
+    jm_glClipPlanef_2__hIO__xint_FloatBuffer(JOGL11__uget_gl11(this_v), l_plane, l_equation)
     return 0
     0
 JOGL11__m_glColor4ub_4__pIIII = (this_v, p_red, p_green, p_blue, p_alpha) ->
@@ -101,7 +97,6 @@ JOGL11__m_glColor4ub_4__pIIII = (this_v, p_red, p_green, p_blue, p_alpha) ->
     l_blue = p_blue
     l_alpha = p_alpha
     jm_glColor4ub_4__hIIII(JOGL11__uget_gl11(this_v), l_red, l_green, l_blue, l_alpha)
-    if (jexc != 0) then return 0
     return 0
     0
 JOGL11__m_glColorPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offset) ->
@@ -110,22 +105,19 @@ JOGL11__m_glColorPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offset)
     l_stride = p_stride
     l_offset = p_offset
     jm_glColorPointer_4__hIIII(JOGL11__uget_gl11(this_v), l_size, l_type, l_stride, l_offset)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glDeleteBuffers_3__pIAI = (this_v, p_n, p_buffers, p_offset) ->
+JOGL11__m_glDeleteBuffers_3__pIAI__xint_intA_int = (this_v, p_n, p_buffers, p_offset) ->
     l_n = p_n
     l_buffers = p_buffers
     l_offset = p_offset
-    jm_glDeleteBuffers_3__hIAI(JOGL11__uget_gl11(this_v), l_n, l_buffers, l_offset)
-    if (jexc != 0) then return 0
+    jm_glDeleteBuffers_3__hIAI__xint_intA_int(JOGL11__uget_gl11(this_v), l_n, l_buffers, l_offset)
     return 0
     0
-JOGL11__m_glDeleteBuffers_2__pIO = (this_v, p_n, p_buffers) ->
+JOGL11__m_glDeleteBuffers_2__pIO__xint_IntBuffer = (this_v, p_n, p_buffers) ->
     l_n = p_n
     l_buffers = p_buffers
-    jm_glDeleteBuffers_2__hIO(JOGL11__uget_gl11(this_v), l_n, l_buffers)
-    if (jexc != 0) then return 0
+    jm_glDeleteBuffers_2__hIO__xint_IntBuffer(JOGL11__uget_gl11(this_v), l_n, l_buffers)
     return 0
     0
 JOGL11__m_glDrawElements_4__pIIII = (this_v, p_mode, p_count, p_type, p_offset) ->
@@ -134,154 +126,135 @@ JOGL11__m_glDrawElements_4__pIIII = (this_v, p_mode, p_count, p_type, p_offset) 
     l_type = p_type
     l_offset = p_offset
     jm_glDrawElements_4__hIIII(JOGL11__uget_gl11(this_v), l_mode, l_count, l_type, l_offset)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glGenBuffers_3__pIAI = (this_v, p_n, p_buffers, p_offset) ->
+JOGL11__m_glGenBuffers_3__pIAI__xint_intA_int = (this_v, p_n, p_buffers, p_offset) ->
     l_n = p_n
     l_buffers = p_buffers
     l_offset = p_offset
-    jm_glGenBuffers_3__hIAI(JOGL11__uget_gl11(this_v), l_n, l_buffers, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGenBuffers_3__hIAI__xint_intA_int(JOGL11__uget_gl11(this_v), l_n, l_buffers, l_offset)
     return 0
     0
-JOGL11__m_glGenBuffers_2__pIO = (this_v, p_n, p_buffers) ->
+JOGL11__m_glGenBuffers_2__pIO__xint_IntBuffer = (this_v, p_n, p_buffers) ->
     l_n = p_n
     l_buffers = p_buffers
-    jm_glGenBuffers_2__hIO(JOGL11__uget_gl11(this_v), l_n, l_buffers)
-    if (jexc != 0) then return 0
+    jm_glGenBuffers_2__hIO__xint_IntBuffer(JOGL11__uget_gl11(this_v), l_n, l_buffers)
     return 0
     0
-JOGL11__m_glGetBufferParameteriv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetBufferParameteriv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetBufferParameteriv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetBufferParameteriv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetBufferParameteriv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glGetBufferParameteriv_3__pIIO__xint_int_IntBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glGetBufferParameteriv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetBufferParameteriv_3__hIIO__xint_int_IntBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetClipPlanef_3__pIAI = (this_v, p_pname, p_eqn, p_offset) ->
+JOGL11__m_glGetClipPlanef_3__pIAI__xint_floatA_int = (this_v, p_pname, p_eqn, p_offset) ->
     l_pname = p_pname
     l_eqn = p_eqn
     l_offset = p_offset
-    jm_glGetClipPlanef_3__hIAI(JOGL11__uget_gl11(this_v), l_pname, l_eqn, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetClipPlanef_3__hIAI__xint_floatA_int(JOGL11__uget_gl11(this_v), l_pname, l_eqn, l_offset)
     return 0
     0
-JOGL11__m_glGetClipPlanef_2__pIO = (this_v, p_pname, p_eqn) ->
+JOGL11__m_glGetClipPlanef_2__pIO__xint_FloatBuffer = (this_v, p_pname, p_eqn) ->
     l_pname = p_pname
     l_eqn = p_eqn
-    jm_glGetClipPlanef_2__hIO(JOGL11__uget_gl11(this_v), l_pname, l_eqn)
-    if (jexc != 0) then return 0
+    jm_glGetClipPlanef_2__hIO__xint_FloatBuffer(JOGL11__uget_gl11(this_v), l_pname, l_eqn)
     return 0
     0
-JOGL11__m_glGetFloatv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetFloatv_3__pIAI__xint_floatA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetFloatv_3__hIAI(JOGL11__uget_gl11(this_v), l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetFloatv_3__hIAI__xint_floatA_int(JOGL11__uget_gl11(this_v), l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetFloatv_2__pIO = (this_v, p_pname, p_params) ->
+JOGL11__m_glGetFloatv_2__pIO__xint_FloatBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
-    jm_glGetFloatv_2__hIO(JOGL11__uget_gl11(this_v), l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetFloatv_2__hIO__xint_FloatBuffer(JOGL11__uget_gl11(this_v), l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetLightfv_4__pIIAI = (this_v, p_light, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetLightfv_4__pIIAI__xint_int_floatA_int = (this_v, p_light, p_pname, p_params, p_offset) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetLightfv_4__hIIAI(JOGL11__uget_gl11(this_v), l_light, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetLightfv_4__hIIAI__xint_int_floatA_int(JOGL11__uget_gl11(this_v), l_light, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetLightfv_3__pIIO = (this_v, p_light, p_pname, p_params) ->
+JOGL11__m_glGetLightfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_light, p_pname, p_params) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
-    jm_glGetLightfv_3__hIIO(JOGL11__uget_gl11(this_v), l_light, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetLightfv_3__hIIO__xint_int_FloatBuffer(JOGL11__uget_gl11(this_v), l_light, l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetMaterialfv_4__pIIAI = (this_v, p_face, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetMaterialfv_4__pIIAI__xint_int_floatA_int = (this_v, p_face, p_pname, p_params, p_offset) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetMaterialfv_4__hIIAI(JOGL11__uget_gl11(this_v), l_face, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetMaterialfv_4__hIIAI__xint_int_floatA_int(JOGL11__uget_gl11(this_v), l_face, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetMaterialfv_3__pIIO = (this_v, p_face, p_pname, p_params) ->
+JOGL11__m_glGetMaterialfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_face, p_pname, p_params) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
-    jm_glGetMaterialfv_3__hIIO(JOGL11__uget_gl11(this_v), l_face, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetMaterialfv_3__hIIO__xint_int_FloatBuffer(JOGL11__uget_gl11(this_v), l_face, l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetTexEnviv_4__pIIAI = (this_v, p_env, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetTexEnviv_4__pIIAI__xint_int_intA_int = (this_v, p_env, p_pname, p_params, p_offset) ->
     l_env = p_env
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetTexEnviv_4__hIIAI(JOGL11__uget_gl11(this_v), l_env, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetTexEnviv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_env, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetTexEnviv_3__pIIO = (this_v, p_env, p_pname, p_params) ->
+JOGL11__m_glGetTexEnviv_3__pIIO__xint_int_IntBuffer = (this_v, p_env, p_pname, p_params) ->
     l_env = p_env
     l_pname = p_pname
     l_params = p_params
-    jm_glGetTexEnviv_3__hIIO(JOGL11__uget_gl11(this_v), l_env, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetTexEnviv_3__hIIO__xint_int_IntBuffer(JOGL11__uget_gl11(this_v), l_env, l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetTexParameterfv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetTexParameterfv_4__pIIAI__xint_int_floatA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetTexParameterfv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetTexParameterfv_4__hIIAI__xint_int_floatA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetTexParameterfv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glGetTexParameterfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glGetTexParameterfv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetTexParameterfv_3__hIIO__xint_int_FloatBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
-JOGL11__m_glGetTexParameteriv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glGetTexParameteriv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glGetTexParameteriv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glGetTexParameteriv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glGetTexParameteriv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glGetTexParameteriv_3__pIIO__xint_int_IntBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glGetTexParameteriv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glGetTexParameteriv_3__hIIO__xint_int_IntBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
 JOGL11__m_glIsBuffer_1__pI = (this_v, p_buffer) ->
@@ -304,29 +277,25 @@ JOGL11__m_glNormalPointer_3__pIII = (this_v, p_type, p_stride, p_offset) ->
     l_stride = p_stride
     l_offset = p_offset
     jm_glNormalPointer_3__hIII(JOGL11__uget_gl11(this_v), l_type, l_stride, l_offset)
-    if (jexc != 0) then return 0
     return 0
     0
 JOGL11__m_glPointParameterf_2__pID = (this_v, p_pname, p_param) ->
     l_pname = p_pname
     l_param = p_param
     jm_glPointParameterf_2__hID(JOGL11__uget_gl11(this_v), l_pname, l_param)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glPointParameterfv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+JOGL11__m_glPointParameterfv_3__pIAI__xint_floatA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glPointParameterfv_3__hIAI(JOGL11__uget_gl11(this_v), l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glPointParameterfv_3__hIAI__xint_floatA_int(JOGL11__uget_gl11(this_v), l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glPointParameterfv_2__pIO = (this_v, p_pname, p_params) ->
+JOGL11__m_glPointParameterfv_2__pIO__xint_FloatBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
-    jm_glPointParameterfv_2__hIO(JOGL11__uget_gl11(this_v), l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glPointParameterfv_2__hIO__xint_FloatBuffer(JOGL11__uget_gl11(this_v), l_pname, l_params)
     return 0
     0
 JOGL11__m_glTexCoordPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offset) ->
@@ -335,7 +304,6 @@ JOGL11__m_glTexCoordPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offs
     l_stride = p_stride
     l_offset = p_offset
     jm_glTexCoordPointer_4__hIIII(JOGL11__uget_gl11(this_v), l_size, l_type, l_stride, l_offset)
-    if (jexc != 0) then return 0
     return 0
     0
 JOGL11__m_glTexEnvi_3__pIII = (this_v, p_target, p_pname, p_param) ->
@@ -343,41 +311,36 @@ JOGL11__m_glTexEnvi_3__pIII = (this_v, p_target, p_pname, p_param) ->
     l_pname = p_pname
     l_param = p_param
     jm_glTexEnvi_3__hIII(JOGL11__uget_gl11(this_v), l_target, l_pname, l_param)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glTexEnviv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glTexEnviv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glTexEnviv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glTexEnviv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glTexEnviv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glTexEnviv_3__pIIO__xint_int_IntBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glTexEnviv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glTexEnviv_3__hIIO__xint_int_IntBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
-JOGL11__m_glTexParameterfv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glTexParameterfv_4__pIIAI__xint_int_floatA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glTexParameterfv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glTexParameterfv_4__hIIAI__xint_int_floatA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glTexParameterfv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glTexParameterfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glTexParameterfv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glTexParameterfv_3__hIIO__xint_int_FloatBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
 JOGL11__m_glTexParameteri_3__pIII = (this_v, p_target, p_pname, p_param) ->
@@ -385,33 +348,29 @@ JOGL11__m_glTexParameteri_3__pIII = (this_v, p_target, p_pname, p_param) ->
     l_pname = p_pname
     l_param = p_param
     jm_glTexParameteri_3__hIII(JOGL11__uget_gl11(this_v), l_target, l_pname, l_param)
-    if (jexc != 0) then return 0
     return 0
     0
-JOGL11__m_glTexParameteriv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glTexParameteriv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glTexParameteriv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
-JOGL11__m_glTexParameteriv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+JOGL11__m_glTexParameteriv_3__pIIO__xint_int_IntBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jm_glTexParameteriv_3__hIIO(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
-    if (jexc != 0) then return 0
+    jm_glTexParameteriv_3__hIIO__xint_int_IntBuffer(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params)
     return 0
     0
-JOGL11__m_glTexParameterxv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+JOGL11__m_glTexParameterxv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
-    if (jexc != 0) then return 0
+    jm_glTexParameteriv_4__hIIAI__xint_int_intA_int(JOGL11__uget_gl11(this_v), l_target, l_pname, l_params, l_offset)
     return 0
     0
 JOGL11__m_glVertexPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offset) ->
@@ -420,7 +379,6 @@ JOGL11__m_glVertexPointer_4__pIIII = (this_v, p_size, p_type, p_stride, p_offset
     l_stride = p_stride
     l_offset = p_offset
     jm_glVertexPointer_4__hIIII(JOGL11__uget_gl11(this_v), l_size, l_type, l_stride, l_offset)
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -14,10 +14,15 @@ AnalogLocationInput__sset_NULL_ANALOG_LOCATION_INPUT = (v) ->
     return v
     0
 AnalogLocationInput__clinit = ->
+    if (AnalogLocationInput__sinit == 2) then return jr_clinitErroneous(jcid_AnalogLocationInput)
     if (AnalogLocationInput__sinit != 0) then return 0
     AnalogLocationInput__sinit := 1
-    Object__clinit()
-    AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT := AnalogLocationInput__new_1(((0 - 1)))
+    try
+        Object__clinit()
+        AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT := AnalogLocationInput__new_1((0 - 1))
+    catch jx_clinit
+        AnalogLocationInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogLocationInput__initFields = (this_v) ->
@@ -26,18 +31,15 @@ AnalogLocationInput__initFields = (this_v) ->
 AnalogLocationInput__init_1 = (this_v, p_playerId) ->
     l_playerId = p_playerId
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AnalogLocationInput__initFields(this_v)
     AnalogLocationInput__uset_playerId(this_v, l_playerId)
     AnalogLocationInput__uset_customGPoint(this_v, CustomGPoint__new_3(0, 0, 0))
-    if (jexc != 0) then return 0
     return 0
     0
 AnalogLocationInput__new_1 = (p_playerId) ->
     AnalogLocationInput__clinit()
     this_v = jnew(jcid_AnalogLocationInput, jsize_AnalogLocationInput)
     AnalogLocationInput__init_1(this_v, p_playerId)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnalogLocationInput__m_getPlayerId_0 = (this_v) ->

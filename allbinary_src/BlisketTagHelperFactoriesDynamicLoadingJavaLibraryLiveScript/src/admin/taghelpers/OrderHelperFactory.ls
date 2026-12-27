@@ -37,11 +37,16 @@ OrderHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 OrderHelperFactory__clinit = ->
+    if (OrderHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_OrderHelperFactory)
     if (OrderHelperFactory__sinit != 0) then return 0
     OrderHelperFactory__sinit := 1
-    Object__clinit()
-    OrderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_dfa5db5936b9bb06"))
-    OrderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7e842634b222e104"))
+    try
+        Object__clinit()
+        OrderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_dfa5db5936b9bb06"))
+        OrderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7e842634b222e104"))
+    catch jx_clinit
+        OrderHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ OrderHelperFactory__initFields = (this_v) ->
     0
 OrderHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OrderHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ OrderHelperFactory__new_0 = ->
     OrderHelperFactory__clinit()
     this_v = jnew(jcid_OrderHelperFactory, jsize_OrderHelperFactory)
     OrderHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OrderHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(OrderHelperFactory__uget_FACTORYNAME(this_v), OrderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(OrderHelperFactory__uget_FACTORYNAME(this_v), OrderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

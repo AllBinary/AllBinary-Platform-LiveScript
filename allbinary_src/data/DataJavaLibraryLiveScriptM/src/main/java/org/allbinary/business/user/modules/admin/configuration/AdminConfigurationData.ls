@@ -27,10 +27,15 @@ AdminConfigurationData__sset_CONTEXTNAME = (v) ->
     return v
     0
 AdminConfigurationData__clinit = ->
+    if (AdminConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_AdminConfigurationData)
     if (AdminConfigurationData__sinit != 0) then return 0
     AdminConfigurationData__sinit := 1
-    Object__clinit()
-    AdminConfigurationData__sv_CONTEXTNAME := jr_str(jr_lit("jls_5444e2084d0869fc"))
+    try
+        Object__clinit()
+        AdminConfigurationData__sv_CONTEXTNAME := jr_str(jr_lit("jls_5444e2084d0869fc"))
+    catch jx_clinit
+        AdminConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdminConfigurationData__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AdminConfigurationData__initFields = (this_v) ->
     0
 AdminConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AdminConfigurationData__initFields(this_v)
     0
 AdminConfigurationData__new_0 = ->
     AdminConfigurationData__clinit()
     this_v = jnew(jcid_AdminConfigurationData, jsize_AdminConfigurationData)
     AdminConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

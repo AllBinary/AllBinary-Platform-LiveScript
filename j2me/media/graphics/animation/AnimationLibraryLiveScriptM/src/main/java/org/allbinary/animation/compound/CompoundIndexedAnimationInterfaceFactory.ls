@@ -17,9 +17,14 @@
 # jclass CompoundIndexedAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 CompoundIndexedAnimationInterfaceFactory__sinit = 0
 CompoundIndexedAnimationInterfaceFactory__clinit = ->
+    if (CompoundIndexedAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_CompoundIndexedAnimationInterfaceFactory)
     if (CompoundIndexedAnimationInterfaceFactory__sinit != 0) then return 0
     CompoundIndexedAnimationInterfaceFactory__sinit := 1
-    CompoundAnimationInterfaceFactory__clinit()
+    try
+        CompoundAnimationInterfaceFactory__clinit()
+    catch jx_clinit
+        CompoundIndexedAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompoundIndexedAnimationInterfaceFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ CompoundIndexedAnimationInterfaceFactory__init_2 = (this_v, p_basicAnimationInte
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
     CompoundAnimationInterfaceFactory__init_2(this_v, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     CompoundIndexedAnimationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ CompoundIndexedAnimationInterfaceFactory__new_2 = (p_basicAnimationInterfaceFact
     CompoundIndexedAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_CompoundIndexedAnimationInterfaceFactory, jsize_CompoundIndexedAnimationInterfaceFactory)
     CompoundIndexedAnimationInterfaceFactory__init_2(this_v, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size) ->
@@ -45,7 +48,7 @@ CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size)
     return jr_newArray(l_size)
     return 0
     0
-CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA = (this_v, p_animationArray) ->
+CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = (this_v, p_animationArray) ->
     l_animationArray = p_animationArray
     return CompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0

@@ -138,88 +138,75 @@ ProfileActionScriptItem__sset_NEW_IMAGE_OUTPUT = (v) ->
     return v
     0
 ProfileActionScriptItem__clinit = ->
+    if (ProfileActionScriptItem__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptItem)
     if (ProfileActionScriptItem__sinit != 0) then return 0
     ProfileActionScriptItem__sinit := 1
-    DefaultMutableTreeNode__clinit()
-    ProfileActionScriptItem__sv_EDIT := jr_str(jr_lit("jls_f525d889371896f4"))
-    ProfileActionScriptItem__sv_DELETE := jr_str(jr_lit("jls_c4e50c49ffe8a0da"))
-    ProfileActionScriptItem__sv_NEW_CONDITION := jr_str(jr_lit("jls_18b25902b6521c92"))
-    ProfileActionScriptItem__sv_NEW_INPUT := jr_str(jr_lit("jls_c9675efb303e82aa"))
-    ProfileActionScriptItem__sv_NEW_OUTPUT := jr_str(jr_lit("jls_e88b00e519f3399e"))
-    ProfileActionScriptItem__sv_NEW_COLOR_AT := jr_str(jr_lit("jls_0de050993b210280"))
-    ProfileActionScriptItem__sv_NEW_TIME_INTERVAL := jr_str(jr_lit("jls_c83670e45545a236"))
-    ProfileActionScriptItem__sv_NEW_ALWAYS := jr_str(jr_lit("jls_dc553c9a523be9f8"))
-    ProfileActionScriptItem__sv_NEW_KEY_INPUT := jr_str(jr_lit("jls_28bbc23337821f47"))
-    ProfileActionScriptItem__sv_NEW_MOUSE_INPUT := jr_str(jr_lit("jls_1723e9ef9740eb03"))
-    ProfileActionScriptItem__sv_NEW_JOYSTICK_INPUT := jr_str(jr_lit("jls_a482f0a3c4116c97"))
-    ProfileActionScriptItem__sv_NEW_IMAGE_OUTPUT := jr_str(jr_lit("jls_8769790bd895387c"))
+    try
+        DefaultMutableTreeNode__clinit()
+        ProfileActionScriptItem__sv_EDIT := jr_str(jr_lit("jls_f525d889371896f4"))
+        ProfileActionScriptItem__sv_DELETE := jr_str(jr_lit("jls_c4e50c49ffe8a0da"))
+        ProfileActionScriptItem__sv_NEW_CONDITION := jr_str(jr_lit("jls_18b25902b6521c92"))
+        ProfileActionScriptItem__sv_NEW_INPUT := jr_str(jr_lit("jls_c9675efb303e82aa"))
+        ProfileActionScriptItem__sv_NEW_OUTPUT := jr_str(jr_lit("jls_e88b00e519f3399e"))
+        ProfileActionScriptItem__sv_NEW_COLOR_AT := jr_str(jr_lit("jls_0de050993b210280"))
+        ProfileActionScriptItem__sv_NEW_TIME_INTERVAL := jr_str(jr_lit("jls_c83670e45545a236"))
+        ProfileActionScriptItem__sv_NEW_ALWAYS := jr_str(jr_lit("jls_dc553c9a523be9f8"))
+        ProfileActionScriptItem__sv_NEW_KEY_INPUT := jr_str(jr_lit("jls_28bbc23337821f47"))
+        ProfileActionScriptItem__sv_NEW_MOUSE_INPUT := jr_str(jr_lit("jls_1723e9ef9740eb03"))
+        ProfileActionScriptItem__sv_NEW_JOYSTICK_INPUT := jr_str(jr_lit("jls_a482f0a3c4116c97"))
+        ProfileActionScriptItem__sv_NEW_IMAGE_OUTPUT := jr_str(jr_lit("jls_8769790bd895387c"))
+    catch jx_clinit
+        ProfileActionScriptItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProfileActionScriptItem__initFields = (this_v) ->
     ProfileActionScriptItem__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProfileActionScriptItem__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ProfileActionScriptItem__init_2 = (this_v, p_label, p_node) ->
     l_label = p_label
     l_node = p_node
     DefaultMutableTreeNode__init_1(this_v, l_label)
-    if (jexc != 0) then return 0
     ProfileActionScriptItem__initFields(this_v)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5d91f11b4810c55f")), l_label), this_v, jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ProfileActionScriptItem_String(ProfileActionScriptItem__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5d91f11b4810c55f")), l_label), this_v, jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings(this_v)))
     return 0
     0
 ProfileActionScriptItem__new_2 = (p_label, p_node) ->
     ProfileActionScriptItem__clinit()
     this_v = jnew(jcid_ProfileActionScriptItem, jsize_ProfileActionScriptItem)
     ProfileActionScriptItem__init_2(this_v, p_label, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProfileActionScriptItem__init_1 = (this_v, p_label) ->
     l_label = p_label
     DefaultMutableTreeNode__init_1(this_v, l_label)
-    if (jexc != 0) then return 0
     ProfileActionScriptItem__initFields(this_v)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5d91f11b4810c55f")), l_label), this_v, jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ProfileActionScriptItem_String(ProfileActionScriptItem__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5d91f11b4810c55f")), l_label), this_v, jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings(this_v)))
     return 0
     0
 ProfileActionScriptItem__new_1 = (p_label) ->
     ProfileActionScriptItem__clinit()
     this_v = jnew(jcid_ProfileActionScriptItem, jsize_ProfileActionScriptItem)
     ProfileActionScriptItem__init_1(this_v, p_label)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProfileActionScriptItem__m_init_0 = (this_v) ->
-    jm_setJPopupMenu_1__hO(this_v, JPopupMenu__new_0())
-    if (jexc != 0) then return 0
+    jm_setJPopupMenu_1__hO__xJPopupMenu(this_v, JPopupMenu__new_0())
     l_jMenuItemEdit = JMenuItem__new_1(ProfileActionScriptItem__uget_EDIT(this_v))
-    if (jexc != 0) then return 0
     l_jMenuItemDelete = JMenuItem__new_1(ProfileActionScriptItem__uget_DELETE(this_v))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(l_jMenuItemEdit, this_v)
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(l_jMenuItemDelete, this_v)
-    if (jexc != 0) then return 0
-    jm_add_1__hO(jm_getJPopupMenu_0(this_v), l_jMenuItemEdit)
-    if (jexc != 0) then return 0
-    jm_add_1__hO(jm_getJPopupMenu_0(this_v), l_jMenuItemDelete)
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xProfileActionScriptItem(l_jMenuItemEdit, this_v)
+    jm_addActionListener_1__hO__xProfileActionScriptItem(l_jMenuItemDelete, this_v)
+    jm_add_1__hO__xJMenuItem(jm_getJPopupMenu_0(this_v), l_jMenuItemEdit)
+    jm_add_1__hO__xJMenuItem(jm_getJPopupMenu_0(this_v), l_jMenuItemDelete)
     return 0
     0
-ProfileActionScriptItem__m_process_1__pO = (this_v, p_frame) ->
+ProfileActionScriptItem__m_process_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ProfileActionScriptItem__m_getJPopupMenu_0 = (this_v) ->
@@ -228,17 +215,14 @@ ProfileActionScriptItem__m_getJPopupMenu_0 = (this_v) ->
     0
 ProfileActionScriptItem__m_showDialog_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-ProfileActionScriptItem__m_actionPerformed_1__pO = (this_v, p_actionEvent) ->
+ProfileActionScriptItem__m_actionPerformed_1__pO__xActionEvent = (this_v, p_actionEvent) ->
     l_actionEvent = p_actionEvent
-    if ((if (jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), ProfileActionScriptItem__sget_EDIT()) == 0) then 1 else 0) != 0)
-        jm_showDialog_0(this_v)
-        if (jexc != 0) then return 0
+    if ((if (jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), ProfileActionScriptItem__sget_EDIT()) == 0) then 1 else 0) != 0) then jm_showDialog_0(this_v)
     return 0
     0
-ProfileActionScriptItem__m_setJPopupMenu_1__pO = (this_v, p_jPopupMenu) ->
+ProfileActionScriptItem__m_setJPopupMenu_1__pO__xJPopupMenu = (this_v, p_jPopupMenu) ->
     l_jPopupMenu = p_jPopupMenu
     ProfileActionScriptItem__uset_jPopupMenu(this_v, l_jPopupMenu)
     return 0

@@ -28,27 +28,29 @@ DistanceUtil__sset_instance = (v) ->
     return v
     0
 DistanceUtil__clinit = ->
+    if (DistanceUtil__sinit == 2) then return jr_clinitErroneous(jcid_DistanceUtil)
     if (DistanceUtil__sinit != 0) then return 0
     DistanceUtil__sinit := 1
-    Object__clinit()
-    DistanceUtil__sv_instance := DistanceUtil__new_0()
+    try
+        Object__clinit()
+        DistanceUtil__sv_instance := DistanceUtil__new_0()
+    catch jx_clinit
+        DistanceUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DistanceUtil__initFields = (this_v) ->
     DistanceUtil__uset_mathUtil(this_v, MathUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DistanceUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DistanceUtil__initFields(this_v)
     0
 DistanceUtil__new_0 = ->
     DistanceUtil__clinit()
     this_v = jnew(jcid_DistanceUtil, jsize_DistanceUtil)
     DistanceUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DistanceUtil__s_getInstance_0 = ->

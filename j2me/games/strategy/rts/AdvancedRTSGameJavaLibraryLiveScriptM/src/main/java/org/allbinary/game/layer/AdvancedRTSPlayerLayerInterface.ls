@@ -21,8 +21,14 @@
 # jabstract AdvancedRTSPlayerLayerInterface getDecalBasicColor_0
 AdvancedRTSPlayerLayerInterface__sinit = 0
 AdvancedRTSPlayerLayerInterface__clinit = ->
+    if (AdvancedRTSPlayerLayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvancedRTSPlayerLayerInterface)
     if (AdvancedRTSPlayerLayerInterface__sinit != 0) then return 0
     AdvancedRTSPlayerLayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvancedRTSPlayerLayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

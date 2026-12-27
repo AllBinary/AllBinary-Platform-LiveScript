@@ -18,9 +18,14 @@
 # jfield ShippingAddressTag value
 ShippingAddressTag__sinit = 0
 ShippingAddressTag__clinit = ->
+    if (ShippingAddressTag__sinit == 2) then return jr_clinitErroneous(jcid_ShippingAddressTag)
     if (ShippingAddressTag__sinit != 0) then return 0
     ShippingAddressTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        ShippingAddressTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingAddressTag__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ShippingAddressTag__initFields = (this_v) ->
     0
 ShippingAddressTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     ShippingAddressTag__initFields(this_v)
     return 0
     0
@@ -36,67 +40,51 @@ ShippingAddressTag__new_0 = ->
     ShippingAddressTag__clinit()
     this_v = jnew(jcid_ShippingAddressTag, jsize_ShippingAddressTag)
     ShippingAddressTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShippingAddressTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_abaf9779ceadfeac")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_1b0f3e1e78ad83e3")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_NEW()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4350559ca09d961b")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(ShippingAddressTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_294558e158f5238c")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(ShippingAddressTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_145f265e54e40705")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), ShippingAddressData__sget_SELECT()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_74fd537f603548fb")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), ShippingAddressData__sget_SETTOBILLINGADDRESS()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_12e77564fabe3cd3")))
-                if (jexc != 0) then break
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_abaf9779ceadfeac")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_1b0f3e1e78ad83e3")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_NEW()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4350559ca09d961b")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(ShippingAddressTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_294558e158f5238c")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(ShippingAddressTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_145f265e54e40705")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), ShippingAddressData__sget_SELECT()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_74fd537f603548fb")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), ShippingAddressData__sget_SETTOBILLINGADDRESS()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebd077bd2494b2d1")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_12e77564fabe3cd3")))
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N67880
+        jr_caught(jx_N67880)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(ShippingAddressTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(ShippingAddressTag__uget_pageContext(this_v), l_e)
         return ShippingAddressTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(ShippingAddressTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(ShippingAddressTag__uget_pageContext(this_v), l_e)
         return ShippingAddressTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

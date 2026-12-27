@@ -37,11 +37,16 @@ BasicGroupItemsHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 BasicGroupItemsHelperFactory__clinit = ->
+    if (BasicGroupItemsHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicGroupItemsHelperFactory)
     if (BasicGroupItemsHelperFactory__sinit != 0) then return 0
     BasicGroupItemsHelperFactory__sinit := 1
-    Object__clinit()
-    BasicGroupItemsHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_1cb98156032d153f"))
-    BasicGroupItemsHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_eabafb7225653bcb"))
+    try
+        Object__clinit()
+        BasicGroupItemsHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_1cb98156032d153f"))
+        BasicGroupItemsHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_eabafb7225653bcb"))
+    catch jx_clinit
+        BasicGroupItemsHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGroupItemsHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ BasicGroupItemsHelperFactory__initFields = (this_v) ->
     0
 BasicGroupItemsHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicGroupItemsHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ BasicGroupItemsHelperFactory__new_0 = ->
     BasicGroupItemsHelperFactory__clinit()
     this_v = jnew(jcid_BasicGroupItemsHelperFactory, jsize_BasicGroupItemsHelperFactory)
     BasicGroupItemsHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicGroupItemsHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+BasicGroupItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(BasicGroupItemsHelperFactory__uget_FACTORYNAME(this_v), BasicGroupItemsHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicGroupItemsHelperFactory__uget_FACTORYNAME(this_v), BasicGroupItemsHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

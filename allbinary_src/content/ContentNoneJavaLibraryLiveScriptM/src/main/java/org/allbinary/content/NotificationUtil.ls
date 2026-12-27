@@ -27,10 +27,15 @@ NotificationUtil__sset_SINGLETON = (v) ->
     return v
     0
 NotificationUtil__clinit = ->
+    if (NotificationUtil__sinit == 2) then return jr_clinitErroneous(jcid_NotificationUtil)
     if (NotificationUtil__sinit != 0) then return 0
     NotificationUtil__sinit := 1
-    Object__clinit()
-    NotificationUtil__sv_SINGLETON := NotificationUtil__new_0()
+    try
+        Object__clinit()
+        NotificationUtil__sv_SINGLETON := NotificationUtil__new_0()
+    catch jx_clinit
+        NotificationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NotificationUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NotificationUtil__initFields = (this_v) ->
     0
 NotificationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NotificationUtil__initFields(this_v)
     0
 NotificationUtil__new_0 = ->
     NotificationUtil__clinit()
     this_v = jnew(jcid_NotificationUtil, jsize_NotificationUtil)
     NotificationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NotificationUtil__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ NotificationUtil__s_getInstance_0 = ->
     return NotificationUtil__sget_SINGLETON()
     return 0
     0
-NotificationUtil__m_notify_3__pOSS = (this_v, p_command, p_resource, p_message) ->
+NotificationUtil__m_notify_3__pOSS__xCommand_String_String = (this_v, p_command, p_resource, p_message) ->
     l_command = p_command
     l_resource = p_resource
     l_message = p_message

@@ -17,9 +17,14 @@
 # jclass BaseDropCellPositionGenerator extends Object implements DropCellPositionGeneratorInterface
 BaseDropCellPositionGenerator__sinit = 0
 BaseDropCellPositionGenerator__clinit = ->
+    if (BaseDropCellPositionGenerator__sinit == 2) then return jr_clinitErroneous(jcid_BaseDropCellPositionGenerator)
     if (BaseDropCellPositionGenerator__sinit != 0) then return 0
     BaseDropCellPositionGenerator__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseDropCellPositionGenerator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseDropCellPositionGenerator__initFields = (this_v) ->
@@ -27,31 +32,29 @@ BaseDropCellPositionGenerator__initFields = (this_v) ->
     0
 BaseDropCellPositionGenerator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseDropCellPositionGenerator__initFields(this_v)
     0
 BaseDropCellPositionGenerator__new_0 = ->
     BaseDropCellPositionGenerator__clinit()
     this_v = jnew(jcid_BaseDropCellPositionGenerator, jsize_BaseDropCellPositionGenerator)
     BaseDropCellPositionGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseDropCellPositionGenerator__m_getName_0 = (this_v) ->
     return jr_classNameOf(this_v)
     return 0
     0
-BaseDropCellPositionGenerator__m_update_2__pOO = (this_v, p_allBinaryGameLayerManager, p_geographicMapInterface) ->
+BaseDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = (this_v, p_allBinaryGameLayerManager, p_geographicMapInterface) ->
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_geographicMapInterface = p_geographicMapInterface
     return 0
     0
-BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = (this_v, p_geographicMapCellPosition) ->
+BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     return 1
     return 0
     0
-BaseDropCellPositionGenerator__m_processTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+BaseDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     return 0
     0

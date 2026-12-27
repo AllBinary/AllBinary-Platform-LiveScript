@@ -18,18 +18,20 @@
 # jfield GenericInputAutomationWorker logUtil PROCESS_DATA_WORKER_RESULTS lastFrame frame genericProfile
 GenericInputAutomationWorker__sinit = 0
 GenericInputAutomationWorker__clinit = ->
+    if (GenericInputAutomationWorker__sinit == 2) then return jr_clinitErroneous(jcid_GenericInputAutomationWorker)
     if (GenericInputAutomationWorker__sinit != 0) then return 0
     GenericInputAutomationWorker__sinit := 1
-    AbstractInputAutomationWorker__clinit()
+    try
+        AbstractInputAutomationWorker__clinit()
+    catch jx_clinit
+        GenericInputAutomationWorker__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericInputAutomationWorker__initFields = (this_v) ->
     GenericInputAutomationWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GenericInputAutomationWorker__uset_PROCESS_DATA_WORKER_RESULTS(this_v, jr_str(jr_lit("jls_83ce7b29d55d16f0")))
-    if (jexc != 0) then return 0
-    GenericInputAutomationWorker__uset_lastFrame(this_v, Long__new_1(((0 - 1))))
-    if (jexc != 0) then return 0
+    GenericInputAutomationWorker__uset_lastFrame(this_v, Long__new_1((0 - 1)))
     return 0
     0
 GenericInputAutomationWorker__init_4 = (this_v, p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface) ->
@@ -38,116 +40,78 @@ GenericInputAutomationWorker__init_4 = (this_v, p_inputAutomationActionInterface
     l_motionRectangleConstraintsInterface = p_motionRectangleConstraintsInterface
     l_imageComparatorConstraintsInterface = p_imageComparatorConstraintsInterface
     AbstractInputAutomationWorker__init_1(this_v, l_inputAutomationActionInterface)
-    if (jexc != 0) then return 0
     GenericInputAutomationWorker__initFields(this_v)
-    jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(GenericInputAutomationWorker__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_setCaptureWorker_1__hU(this_v, GenericProfileCaptureWorkerFactory__s_getInstance_1__hO(l_genericProfile))
-    if (jexc != 0) then return 0
-    jm_setInputAutomationActionInterface_1__hO(this_v, l_inputAutomationActionInterface)
-    if (jexc != 0) then return 0
-    jm_setImageComparisonWorker_1__hO(this_v, ImageComparisonWorker__new_1(l_imageComparatorConstraintsInterface))
-    if (jexc != 0) then return 0
-    jm_setMotionRectanglesWorker_1__hO(this_v, MotionRectanglesWorker__new_1(l_motionRectangleConstraintsInterface))
-    if (jexc != 0) then return 0
-    jm_setGenericProfile_1__hO(this_v, l_genericProfile)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(GenericInputAutomationWorker__uget_commonStrings(this_v)))
+    jm_setCaptureWorker_1__hO__xCaptureWorkerInterface(this_v, GenericProfileCaptureWorkerFactory__s_getInstance_1__hO__xGenericProfile(l_genericProfile))
+    jm_setInputAutomationActionInterface_1__hO__xInputAutomationActionInterface(this_v, l_inputAutomationActionInterface)
+    jm_setImageComparisonWorker_1__hO__xImageComparisonWorker(this_v, ImageComparisonWorker__new_1(l_imageComparatorConstraintsInterface))
+    jm_setMotionRectanglesWorker_1__hO__xMotionRectanglesWorker(this_v, MotionRectanglesWorker__new_1(l_motionRectangleConstraintsInterface))
+    jm_setGenericProfile_1__hO__xGenericProfile(this_v, l_genericProfile)
     l_vector = jm_getGenericProfileDataWorkerTypeVector_0(jm_getGenericProfile_0(this_v))
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70828 = 1
+    jfirst_N71200 = 1
     loop
-        if (!(jfirst_N70828 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70828 = 0
+        if (!(jfirst_N71200 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71200 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_genericProfileDataWorkerType = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4dc0ee1f25ee1df0")), jr_strOf(l_genericProfileDataWorkerType)), this_v, jgetf_CONSTRUCTOR(GenericInputAutomationWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
+        jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4dc0ee1f25ee1df0")), jr_strOf(l_genericProfileDataWorkerType)), this_v, jgetf_CONSTRUCTOR(GenericInputAutomationWorker__uget_commonStrings(this_v)))
         if ((if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_COMPARISON()) then 1 else 0) != 0)
-            jm_addListenerInterface_1__hU(jm_getCaptureWorker_0(this_v), jm_getImageComparisonWorker_0(this_v))
-            if (jexc != 0) then break
+            jm_addListenerInterface_1__hO__xImageComparisonWorker(jm_getCaptureWorker_0(this_v), jm_getImageComparisonWorker_0(this_v))
         else if ((if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_MOTION()) then 1 else 0) != 0)
-            jm_addListenerInterface_1__hU(jm_getImageComparisonWorker_0(this_v), jm_getMotionRectanglesWorker_0(this_v))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            jm_addListenerInterface_1__hO__xMotionRectanglesWorker(jm_getImageComparisonWorker_0(this_v), jm_getMotionRectanglesWorker_0(this_v))
     return 0
     0
 GenericInputAutomationWorker__new_4 = (p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface) ->
     GenericInputAutomationWorker__clinit()
     this_v = jnew(jcid_GenericInputAutomationWorker, jsize_GenericInputAutomationWorker)
     GenericInputAutomationWorker__init_4(this_v, p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericInputAutomationWorker__m_processDataWorkerResults_0 = (this_v) ->
-    jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
     jm_waitForDataWorkers_0(this_v)
-    if (jexc != 0) then return 0
     l_cacheInterface = CapturedBufferedImagesCacheSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_keyArray = jm_toArray_0(jm_keySet_0(l_cacheInterface))
-    if (jexc != 0) then return 0
     if ((if (jr_alen(l_keyArray) > 0) then 1 else 0) != 0)
-        jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_9e39b094f7fbb2ad")), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-        if (jexc != 0) then return 0
-        jm_setFrame_1__hO(this_v, jr_aget(l_keyArray, ji((jr_alen(l_keyArray) - 1))))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_9e39b094f7fbb2ad")), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
+        jm_setFrame_1__hO__xLong(this_v, jr_aget(l_keyArray, ji((jr_alen(l_keyArray) - 1))))
         if ((if (GenericInputAutomationWorker__u_getFrame_0(this_v) > GenericInputAutomationWorker__uget_lastFrame(this_v)) then 1 else 0) != 0)
-            jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ee7d164602e1c49e")), jr_strOf(GenericInputAutomationWorker__u_getFrame_0(this_v))), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ee7d164602e1c49e")), jr_strOf(GenericInputAutomationWorker__u_getFrame_0(this_v))), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
             l_hashMap = jm_getHashMap_0(jm_getGenericProfileActions_0(jm_getGenericProfile_0(this_v)))
-            if (jexc != 0) then return 0
             l_set = jm_keySet_0(l_hashMap)
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_75b7af2917501cea")), jr_strOfLong(jm_size_0(l_set))), jr_str(jr_lit("jls_a1507132c00bfcd5"))), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_75b7af2917501cea")), jr_strOfLong(jm_size_0(l_set))), jr_str(jr_lit("jls_a1507132c00bfcd5"))), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
             l_actionNameArray = jm_toArray_0(l_set)
-            if (jexc != 0) then return 0
             l_size = jr_alen(l_actionNameArray)
             l_index = 0
-            jfirst_N72095 = 1
+            jfirst_N72467 = 1
             loop
-                if (!(jfirst_N72095 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N72095 = 0
+                if (!(jfirst_N72467 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N72467 = 0
                 if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
                 l_actionNameString = jr_aget(l_actionNameArray, l_index)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b304b153f04f4197")), l_actionNameString), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-                if (jexc != 0) then break
+                jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b304b153f04f4197")), l_actionNameString), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
                 l_genericProfileAction = jm_get_1__hS(l_hashMap, l_actionNameString)
-                if (jexc != 0) then break
                 l_genericProfileActionScript = jm_getGenericProfileActionScript_0(l_genericProfileAction)
-                if (jexc != 0) then break
                 l_vector = jm_getProfileActionConditionInterfaceVector_0(l_genericProfileActionScript)
-                if (jexc != 0) then break
-                CaptureWorkerUtil__s_processProfileActionConditions_2__hOO(l_vector, GenericInputAutomationWorker__u_getFrame_0(this_v))
-                if (jexc != 0) then break
-            if (jexc != 0) then return 0
+                CaptureWorkerUtil__s_processProfileActionConditions_2__hOO__xBasicArrayList_Long(l_vector, GenericInputAutomationWorker__u_getFrame_0(this_v))
             GenericInputAutomationWorker__uset_lastFrame(this_v, jm_getFrame_0(this_v))
-            if (jexc != 0) then return 0
     else
-        jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_eed5a31ab55e3ec4")), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_eed5a31ab55e3ec4")), this_v, GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS(this_v))
     return 0
     0
 GenericInputAutomationWorker__m_process_0 = (this_v) ->
-    jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(GenericInputAutomationWorker__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericInputAutomationWorker_String(GenericInputAutomationWorker__uget_logUtil(this_v), jgetf_START(GenericInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(GenericInputAutomationWorker__uget_commonStrings(this_v)))
     jm_startDataWorkers_0(this_v)
-    if (jexc != 0) then return 0
     jm_processDataWorkerResults_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericInputAutomationWorker__m_getGenericProfile_0 = (this_v) ->
     return GenericInputAutomationWorker__uget_genericProfile(this_v)
     return 0
     0
-GenericInputAutomationWorker__m_setGenericProfile_1__pO = (this_v, p_genericProfile) ->
+GenericInputAutomationWorker__m_setGenericProfile_1__pO__xGenericProfile = (this_v, p_genericProfile) ->
     l_genericProfile = p_genericProfile
     GenericInputAutomationWorker__uset_genericProfile(this_v, l_genericProfile)
     return 0
@@ -156,7 +120,7 @@ GenericInputAutomationWorker__m_getFrame_0 = (this_v) ->
     return GenericInputAutomationWorker__uget_frame(this_v)
     return 0
     0
-GenericInputAutomationWorker__m_setFrame_1__pO = (this_v, p_frame) ->
+GenericInputAutomationWorker__m_setFrame_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
     GenericInputAutomationWorker__uset_frame(this_v, l_frame)
     return 0

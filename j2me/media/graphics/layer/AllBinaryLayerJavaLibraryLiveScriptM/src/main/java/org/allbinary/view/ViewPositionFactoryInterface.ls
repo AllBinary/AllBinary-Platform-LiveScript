@@ -18,8 +18,14 @@
 # jabstract ViewPositionFactoryInterface getInstance_0
 ViewPositionFactoryInterface__sinit = 0
 ViewPositionFactoryInterface__clinit = ->
+    if (ViewPositionFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_ViewPositionFactoryInterface)
     if (ViewPositionFactoryInterface__sinit != 0) then return 0
     ViewPositionFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ViewPositionFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

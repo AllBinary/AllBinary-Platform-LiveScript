@@ -17,9 +17,14 @@
 # jclass DemoSetup extends Object
 DemoSetup__sinit = 0
 DemoSetup__clinit = ->
+    if (DemoSetup__sinit == 2) then return jr_clinitErroneous(jcid_DemoSetup)
     if (DemoSetup__sinit != 0) then return 0
     DemoSetup__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DemoSetup__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DemoSetup__initFields = (this_v) ->
@@ -27,17 +32,15 @@ DemoSetup__initFields = (this_v) ->
     0
 DemoSetup__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DemoSetup__initFields(this_v)
     0
 DemoSetup__new_0 = ->
     DemoSetup__clinit()
     this_v = jnew(jcid_DemoSetup, jsize_DemoSetup)
     DemoSetup__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DemoSetup__m_init_1__pO = (this_v, p_gameMidlet) ->
+DemoSetup__m_init_1__pO__xGameMidlet = (this_v, p_gameMidlet) ->
     l_gameMidlet = p_gameMidlet
     return 0
     0

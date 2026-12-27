@@ -18,8 +18,14 @@
 # jabstract DirectionalCompositeInterface getDirectionalInterface_0
 DirectionalCompositeInterface__sinit = 0
 DirectionalCompositeInterface__clinit = ->
+    if (DirectionalCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_DirectionalCompositeInterface)
     if (DirectionalCompositeInterface__sinit != 0) then return 0
     DirectionalCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DirectionalCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

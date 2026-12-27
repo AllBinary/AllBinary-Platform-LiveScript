@@ -18,40 +18,36 @@
 # jfield QuoteRequestHelper logUtil weblisketSession storeFrontInterface quoteRequest
 QuoteRequestHelper__sinit = 0
 QuoteRequestHelper__clinit = ->
+    if (QuoteRequestHelper__sinit == 2) then return jr_clinitErroneous(jcid_QuoteRequestHelper)
     if (QuoteRequestHelper__sinit != 0) then return 0
     QuoteRequestHelper__sinit := 1
-    ModifyTable__clinit()
+    try
+        ModifyTable__clinit()
+    catch jx_clinit
+        QuoteRequestHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 QuoteRequestHelper__initFields = (this_v) ->
     QuoteRequestHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 QuoteRequestHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     ModifyTable__init_0(this_v)
-    if (jexc != 0) then return 0
     QuoteRequestHelper__initFields(this_v)
     l_request = jm_getRequest_0(l_pageContext)
-    if (jexc != 0) then return 0
     QuoteRequestHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
     QuoteRequestHelper__uset_quoteRequest(this_v, QuoteRequest__new_2(jm_getUserName_0(QuoteRequestHelper__uget_weblisketSession(this_v)), l_request))
-    if (jexc != 0) then return 0
     l_storeName = jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if ((if (l_storeName != 0) then 1 else 0) != 0)
-        QuoteRequestHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
-        if (jexc != 0) then return 0
+    if ((if (l_storeName != 0) then 1 else 0) != 0) then QuoteRequestHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
     return 0
     0
 QuoteRequestHelper__new_2 = (p_hashMap, p_pageContext) ->
     QuoteRequestHelper__clinit()
     this_v = jnew(jcid_QuoteRequestHelper, jsize_QuoteRequestHelper)
     QuoteRequestHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 QuoteRequestHelper__m_isValid_0 = (this_v) ->
@@ -63,49 +59,43 @@ QuoteRequestHelper__m_validationInfo_0 = (this_v) ->
     return 0
     0
 QuoteRequestHelper__m_insert_0 = (this_v) ->
-    loop
-        l_values = jm_toVector_0(QuoteRequestHelper__uget_quoteRequest(this_v))
-        if (jexc != 0) then break
-        jm_insert_1__hO(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()), l_values)
-        if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_7c6e15a7d1b41505"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(QuoteRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_1b2236730eb234f7")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_values = jm_toVector_0(QuoteRequestHelper__uget_quoteRequest(this_v))
+            jm_insert_1__hO__xBasicArrayList(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()), l_values)
+            l_success = jr_str(jr_lit("jls_7c6e15a7d1b41505"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_QuoteRequestHelper_String(QuoteRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_1b2236730eb234f7")))
+            return l_success
+            break
+    catch jx_N72406
+        jr_caught(jx_N72406)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_fae5dc3f73d222b6"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(QuoteRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_QuoteRequestHelper_String_Exception(QuoteRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 QuoteRequestHelper__m_update_0 = (this_v) ->
-    loop
-        l_values = jm_toHashMap_0(QuoteRequestHelper__uget_quoteRequest(this_v))
-        if (jexc != 0) then break
-        jm_update_2__hSO(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()), jm_getUserName_0(QuoteRequestHelper__uget_quoteRequest(this_v)), l_values)
-        if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_ee1a1b6856063ec5"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(QuoteRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_values = jm_toHashMap_0(QuoteRequestHelper__uget_quoteRequest(this_v))
+            jm_update_2__hSO__xString_HashMap(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()), jm_getUserName_0(QuoteRequestHelper__uget_quoteRequest(this_v)), l_values)
+            l_success = jr_str(jr_lit("jls_ee1a1b6856063ec5"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_QuoteRequestHelper_String(QuoteRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return l_success
+            break
+    catch jx_N72882
+        jr_caught(jx_N72882)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_669020c07e857240"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(QuoteRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_QuoteRequestHelper_String_Exception(QuoteRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 QuoteRequestHelper__m_delete_0 = (this_v) ->

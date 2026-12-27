@@ -28,10 +28,15 @@ CombatBaseBehavior__sset_NULL_COMBAT_BEHAVIOR = (v) ->
     return v
     0
 CombatBaseBehavior__clinit = ->
+    if (CombatBaseBehavior__sinit == 2) then return jr_clinitErroneous(jcid_CombatBaseBehavior)
     if (CombatBaseBehavior__sinit != 0) then return 0
     CombatBaseBehavior__sinit := 1
-    Object__clinit()
-    CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR := CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0())
+    try
+        Object__clinit()
+        CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR := CombatBaseBehavior__new_2(DamageableBaseBehavior__s_getInstance_0(), DestroyableBaseBehavior__s_getInstance_0())
+    catch jx_clinit
+        CombatBaseBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CombatBaseBehavior__initFields = (this_v) ->
@@ -41,7 +46,6 @@ CombatBaseBehavior__init_2 = (this_v, p_damageableBaseBehavior, p_destroyableBas
     l_damageableBaseBehavior = p_damageableBaseBehavior
     l_destroyableBaseBehavior = p_destroyableBaseBehavior
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CombatBaseBehavior__initFields(this_v)
     CombatBaseBehavior__uset_damageableBaseBehavior(this_v, l_damageableBaseBehavior)
     CombatBaseBehavior__uset_destroyableBaseBehavior(this_v, l_destroyableBaseBehavior)
@@ -51,7 +55,6 @@ CombatBaseBehavior__new_2 = (p_damageableBaseBehavior, p_destroyableBaseBehavior
     CombatBaseBehavior__clinit()
     this_v = jnew(jcid_CombatBaseBehavior, jsize_CombatBaseBehavior)
     CombatBaseBehavior__init_2(this_v, p_damageableBaseBehavior, p_destroyableBaseBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 CombatBaseBehavior__m_getDamageableBaseBehavior_0 = (this_v) ->

@@ -18,9 +18,14 @@
 # jfield LayerPlacementType type
 LayerPlacementType__sinit = 0
 LayerPlacementType__clinit = ->
+    if (LayerPlacementType__sinit == 2) then return jr_clinitErroneous(jcid_LayerPlacementType)
     if (LayerPlacementType__sinit != 0) then return 0
     LayerPlacementType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LayerPlacementType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerPlacementType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ LayerPlacementType__initFields = (this_v) ->
 LayerPlacementType__init_1 = (this_v, p_type) ->
     l_type = p_type
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LayerPlacementType__initFields(this_v)
     LayerPlacementType__uset_type(this_v, l_type)
     return 0
@@ -38,7 +42,6 @@ LayerPlacementType__new_1 = (p_type) ->
     LayerPlacementType__clinit()
     this_v = jnew(jcid_LayerPlacementType, jsize_LayerPlacementType)
     LayerPlacementType__init_1(this_v, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
 LayerPlacementType__m_getType_0 = (this_v) ->

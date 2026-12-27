@@ -17,9 +17,14 @@
 # jclass AnalogLocationInputProcessor extends Object
 AnalogLocationInputProcessor__sinit = 0
 AnalogLocationInputProcessor__clinit = ->
+    if (AnalogLocationInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_AnalogLocationInputProcessor)
     if (AnalogLocationInputProcessor__sinit != 0) then return 0
     AnalogLocationInputProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AnalogLocationInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogLocationInputProcessor__initFields = (this_v) ->
@@ -27,17 +32,15 @@ AnalogLocationInputProcessor__initFields = (this_v) ->
     0
 AnalogLocationInputProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnalogLocationInputProcessor__initFields(this_v)
     0
 AnalogLocationInputProcessor__new_0 = ->
     AnalogLocationInputProcessor__clinit()
     this_v = jnew(jcid_AnalogLocationInputProcessor, jsize_AnalogLocationInputProcessor)
     AnalogLocationInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AnalogLocationInputProcessor__m_process_2__pOO = (this_v, p_allbinaryLayerManager, p_analogLocationInput) ->
+AnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput = (this_v, p_allbinaryLayerManager, p_analogLocationInput) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInput = p_analogLocationInput
     return 0

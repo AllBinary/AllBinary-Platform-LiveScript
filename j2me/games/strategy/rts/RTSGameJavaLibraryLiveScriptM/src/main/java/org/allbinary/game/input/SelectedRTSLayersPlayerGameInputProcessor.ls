@@ -18,9 +18,14 @@
 # jfield SelectedRTSLayersPlayerGameInputProcessor selectedRTSLayersPlayerGameInput
 SelectedRTSLayersPlayerGameInputProcessor__sinit = 0
 SelectedRTSLayersPlayerGameInputProcessor__clinit = ->
+    if (SelectedRTSLayersPlayerGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SelectedRTSLayersPlayerGameInputProcessor)
     if (SelectedRTSLayersPlayerGameInputProcessor__sinit != 0) then return 0
     SelectedRTSLayersPlayerGameInputProcessor__sinit := 1
-    GameInputProcessor__clinit()
+    try
+        GameInputProcessor__clinit()
+    catch jx_clinit
+        SelectedRTSLayersPlayerGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectedRTSLayersPlayerGameInputProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SelectedRTSLayersPlayerGameInputProcessor__initFields = (this_v) ->
 SelectedRTSLayersPlayerGameInputProcessor__init_1 = (this_v, p_selectedRTSLayersPlayerGameInput) ->
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
     GameInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     SelectedRTSLayersPlayerGameInputProcessor__initFields(this_v)
     SelectedRTSLayersPlayerGameInputProcessor__uset_selectedRTSLayersPlayerGameInput(this_v, l_selectedRTSLayersPlayerGameInput)
     return 0
@@ -38,7 +42,6 @@ SelectedRTSLayersPlayerGameInputProcessor__new_1 = (p_selectedRTSLayersPlayerGam
     SelectedRTSLayersPlayerGameInputProcessor__clinit()
     this_v = jnew(jcid_SelectedRTSLayersPlayerGameInputProcessor, jsize_SelectedRTSLayersPlayerGameInputProcessor)
     SelectedRTSLayersPlayerGameInputProcessor__init_1(this_v, p_selectedRTSLayersPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
 

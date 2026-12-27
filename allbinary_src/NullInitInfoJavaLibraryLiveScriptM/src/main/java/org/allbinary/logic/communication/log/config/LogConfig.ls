@@ -18,9 +18,14 @@
 # jfield LogConfig isEnabled name description path fileName
 LogConfig__sinit = 0
 LogConfig__clinit = ->
+    if (LogConfig__sinit == 2) then return jr_clinitErroneous(jcid_LogConfig)
     if (LogConfig__sinit != 0) then return 0
     LogConfig__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogConfig__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfig__initFields = (this_v) ->
@@ -32,7 +37,6 @@ LogConfig__init_4 = (this_v, p_aName, p_aDescription, p_aPath, p_aFileName) ->
     l_aPath = p_aPath
     l_aFileName = p_aFileName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfig__initFields(this_v)
     LogConfig__uset_isEnabled(this_v, 0)
     LogConfig__uset_name(this_v, l_aName)
@@ -45,41 +49,28 @@ LogConfig__new_4 = (p_aName, p_aDescription, p_aPath, p_aFileName) ->
     LogConfig__clinit()
     this_v = jnew(jcid_LogConfig, jsize_LogConfig)
     LogConfig__init_4(this_v, p_aName, p_aDescription, p_aPath, p_aFileName)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfig__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfig__initFields(this_v)
     l_enabledValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_ENABLE(EntryData__s_getInstance_0()), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO(l_enabledValueNode)
-    if (jexc != 0) then return 0
+    l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_enabledValueNode)
     LogConfig__uset_isEnabled(this_v, jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), l_isEnabledString))
-    if (jexc != 0) then return 0
     l_logConfigData = LogConfigData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_nameValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_logConfigData), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    LogConfig__uset_name(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_nameValueNode))
-    if (jexc != 0) then return 0
+    LogConfig__uset_name(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_nameValueNode))
     l_descriptionValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_DESCRIPTION(l_logConfigData), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    LogConfig__uset_description(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode))
-    if (jexc != 0) then return 0
+    LogConfig__uset_description(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode))
     l_fileValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_FILE(l_logConfigData), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    LogConfig__uset_fileName(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_fileValueNode))
-    if (jexc != 0) then return 0
+    LogConfig__uset_fileName(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_fileValueNode))
     return 0
     0
 LogConfig__new_1 = (p_node) ->
     LogConfig__clinit()
     this_v = jnew(jcid_LogConfig, jsize_LogConfig)
     LogConfig__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfig__m_getName_0 = (this_v) ->
@@ -128,7 +119,6 @@ LogConfig__m_setFileName_1__pS = (this_v, p_value) ->
     0
 LogConfig__m_getTypeVector_0 = (this_v) ->
     l_logKeyVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     return l_logKeyVector
     return 0
     0

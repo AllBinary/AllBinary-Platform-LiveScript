@@ -27,10 +27,15 @@ RemoteErrorHighScoresSingletonFactory__sset_SINGLETON = (v) ->
     return v
     0
 RemoteErrorHighScoresSingletonFactory__clinit = ->
+    if (RemoteErrorHighScoresSingletonFactory__sinit == 2) then return jr_clinitErroneous(jcid_RemoteErrorHighScoresSingletonFactory)
     if (RemoteErrorHighScoresSingletonFactory__sinit != 0) then return 0
     RemoteErrorHighScoresSingletonFactory__sinit := 1
-    Object__clinit()
-    RemoteErrorHighScoresSingletonFactory__sv_SINGLETON := HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str(jr_lit("jls_c37edea184794ec7")), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    try
+        Object__clinit()
+        RemoteErrorHighScoresSingletonFactory__sv_SINGLETON := HighScores__new_3(jgetf_LOADING(CommonStrings__s_getInstance_0()), jr_str(jr_lit("jls_c37edea184794ec7")), jgetf_PERIODS(CommonStrings__s_getInstance_0()))
+    catch jx_clinit
+        RemoteErrorHighScoresSingletonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RemoteErrorHighScoresSingletonFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ RemoteErrorHighScoresSingletonFactory__initFields = (this_v) ->
     0
 RemoteErrorHighScoresSingletonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RemoteErrorHighScoresSingletonFactory__initFields(this_v)
     0
 RemoteErrorHighScoresSingletonFactory__new_0 = ->
     RemoteErrorHighScoresSingletonFactory__clinit()
     this_v = jnew(jcid_RemoteErrorHighScoresSingletonFactory, jsize_RemoteErrorHighScoresSingletonFactory)
     RemoteErrorHighScoresSingletonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RemoteErrorHighScoresSingletonFactory__s_getInstance_0 = ->

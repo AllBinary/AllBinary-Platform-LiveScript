@@ -18,9 +18,14 @@
 # jfield RTSPlayerGameInputProcessor rtsPlayerGameInput
 RTSPlayerGameInputProcessor__sinit = 0
 RTSPlayerGameInputProcessor__clinit = ->
+    if (RTSPlayerGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_RTSPlayerGameInputProcessor)
     if (RTSPlayerGameInputProcessor__sinit != 0) then return 0
     RTSPlayerGameInputProcessor__sinit := 1
-    GameInputProcessor__clinit()
+    try
+        GameInputProcessor__clinit()
+    catch jx_clinit
+        RTSPlayerGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSPlayerGameInputProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ RTSPlayerGameInputProcessor__initFields = (this_v) ->
 RTSPlayerGameInputProcessor__init_1 = (this_v, p_rtsPlayerGameInput) ->
     l_rtsPlayerGameInput = p_rtsPlayerGameInput
     GameInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     RTSPlayerGameInputProcessor__initFields(this_v)
     RTSPlayerGameInputProcessor__uset_rtsPlayerGameInput(this_v, l_rtsPlayerGameInput)
     return 0
@@ -38,7 +42,6 @@ RTSPlayerGameInputProcessor__new_1 = (p_rtsPlayerGameInput) ->
     RTSPlayerGameInputProcessor__clinit()
     this_v = jnew(jcid_RTSPlayerGameInputProcessor, jsize_RTSPlayerGameInputProcessor)
     RTSPlayerGameInputProcessor__init_1(this_v, p_rtsPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
 

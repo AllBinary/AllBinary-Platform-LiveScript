@@ -19,8 +19,14 @@
 # jabstract TimeIntervalActionScriptConditionInterface log_0
 TimeIntervalActionScriptConditionInterface__sinit = 0
 TimeIntervalActionScriptConditionInterface__clinit = ->
+    if (TimeIntervalActionScriptConditionInterface__sinit == 2) then return jr_clinitErroneous(jcid_TimeIntervalActionScriptConditionInterface)
     if (TimeIntervalActionScriptConditionInterface__sinit != 0) then return 0
     TimeIntervalActionScriptConditionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TimeIntervalActionScriptConditionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

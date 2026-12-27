@@ -18,9 +18,14 @@
 # jfield PickedUpLayerType name
 PickedUpLayerType__sinit = 0
 PickedUpLayerType__clinit = ->
+    if (PickedUpLayerType__sinit == 2) then return jr_clinitErroneous(jcid_PickedUpLayerType)
     if (PickedUpLayerType__sinit != 0) then return 0
     PickedUpLayerType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PickedUpLayerType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickedUpLayerType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PickedUpLayerType__initFields = (this_v) ->
 PickedUpLayerType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PickedUpLayerType__initFields(this_v)
     PickedUpLayerType__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ PickedUpLayerType__new_1 = (p_name) ->
     PickedUpLayerType__clinit()
     this_v = jnew(jcid_PickedUpLayerType, jsize_PickedUpLayerType)
     PickedUpLayerType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 PickedUpLayerType__m_toString_0 = (this_v) ->

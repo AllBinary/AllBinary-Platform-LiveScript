@@ -18,9 +18,14 @@
 # jfield AdvertisementImage imageFileName imageUrl constraint
 AdvertisementImage__sinit = 0
 AdvertisementImage__clinit = ->
+    if (AdvertisementImage__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementImage)
     if (AdvertisementImage__sinit != 0) then return 0
     AdvertisementImage__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvertisementImage__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementImage__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AdvertisementImage__initFields = (this_v) ->
     0
 AdvertisementImage__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementImage__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AdvertisementImage__new_0 = ->
     AdvertisementImage__clinit()
     this_v = jnew(jcid_AdvertisementImage, jsize_AdvertisementImage)
     AdvertisementImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementImage__m_getFileName_0 = (this_v) ->

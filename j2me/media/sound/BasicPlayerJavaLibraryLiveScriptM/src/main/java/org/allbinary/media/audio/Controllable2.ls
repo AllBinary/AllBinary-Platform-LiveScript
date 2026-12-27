@@ -18,8 +18,14 @@
 # jabstract Controllable2 setVolume_2
 Controllable2__sinit = 0
 Controllable2__clinit = ->
+    if (Controllable2__sinit == 2) then return jr_clinitErroneous(jcid_Controllable2)
     if (Controllable2__sinit != 0) then return 0
     Controllable2__sinit := 1
+    try
+        0
+    catch jx_clinit
+        Controllable2__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

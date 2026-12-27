@@ -27,10 +27,15 @@ NoShakeAnimationListener__sset_NO_SHAKE_ANIMATION_LISTENER = (v) ->
     return v
     0
 NoShakeAnimationListener__clinit = ->
+    if (NoShakeAnimationListener__sinit == 2) then return jr_clinitErroneous(jcid_NoShakeAnimationListener)
     if (NoShakeAnimationListener__sinit != 0) then return 0
     NoShakeAnimationListener__sinit := 1
-    ShakeAnimationListener__clinit()
-    NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER := NoShakeAnimationListener__new_0()
+    try
+        ShakeAnimationListener__clinit()
+        NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER := NoShakeAnimationListener__new_0()
+    catch jx_clinit
+        NoShakeAnimationListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoShakeAnimationListener__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoShakeAnimationListener__initFields = (this_v) ->
     0
 NoShakeAnimationListener__init_0 = (this_v) ->
     ShakeAnimationListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoShakeAnimationListener__initFields(this_v)
     0
 NoShakeAnimationListener__new_0 = ->
     NoShakeAnimationListener__clinit()
     this_v = jnew(jcid_NoShakeAnimationListener, jsize_NoShakeAnimationListener)
     NoShakeAnimationListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

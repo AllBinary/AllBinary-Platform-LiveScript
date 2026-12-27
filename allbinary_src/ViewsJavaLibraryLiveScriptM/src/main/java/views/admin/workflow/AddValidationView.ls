@@ -18,75 +18,73 @@
 # jfield AddValidationView logUtil abeClientInformation
 AddValidationView__sinit = 0
 AddValidationView__clinit = ->
+    if (AddValidationView__sinit == 2) then return jr_clinitErroneous(jcid_AddValidationView)
     if (AddValidationView__sinit != 0) then return 0
     AddValidationView__sinit := 1
-    WorkFlowView__clinit()
+    try
+        WorkFlowView__clinit()
+    catch jx_clinit
+        AddValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AddValidationView__initFields = (this_v) ->
     AddValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AddValidationView__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AddValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     WorkFlowView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     AddValidationView__initFields(this_v)
-    AddValidationView__uset_workFlowInterface(this_v, jm_getInstance_3__hOUU(NewWorkFlowFactory__s_getInstance_0(), AddValidationView__uget_abeClientInformation(this_v), jm_getPropertiesHashMap_0(this_v), jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
+    AddValidationView__uset_workFlowInterface(this_v, jm_getInstance_3__hOOO__xAbeClientInformationInterface_HashMap_PageContext(NewWorkFlowFactory__s_getInstance_0(), AddValidationView__uget_abeClientInformation(this_v), jm_getPropertiesHashMap_0(this_v), jm_getPageContext_0(this_v)))
     return 0
     0
 AddValidationView__new_1 = (p_transformInfoInterface) ->
     AddValidationView__clinit()
     this_v = jnew(jcid_AddValidationView, jsize_AddValidationView)
     AddValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AddValidationView__m_isValid_0 = (this_v) ->
-    loop
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return 1
+            break
+    catch jx_N73024
+        jr_caught(jx_N73024)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(AddValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AddValidationView_String_Exception(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(AddValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AddValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), jm_getName_0(AddValidationView__uget_workFlowInterface(this_v)), jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))) != 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_b91d7c8a19f0e1b0")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
-                if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f0b1d6cadf7517f1")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), jm_getName_0(AddValidationView__uget_workFlowInterface(this_v)), jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))) != 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AddValidationView_String(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_b91d7c8a19f0e1b0")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f0b1d6cadf7517f1")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N73262
+        jr_caught(jx_N73262)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AddValidationView_String_Exception(AddValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AddValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-AddValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+AddValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

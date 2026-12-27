@@ -18,9 +18,14 @@
 # jfield CapturedImageWorkerResultsEvent frame bufferedImage
 CapturedImageWorkerResultsEvent__sinit = 0
 CapturedImageWorkerResultsEvent__clinit = ->
+    if (CapturedImageWorkerResultsEvent__sinit == 2) then return jr_clinitErroneous(jcid_CapturedImageWorkerResultsEvent)
     if (CapturedImageWorkerResultsEvent__sinit != 0) then return 0
     CapturedImageWorkerResultsEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        CapturedImageWorkerResultsEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CapturedImageWorkerResultsEvent__initFields = (this_v) ->
@@ -31,25 +36,22 @@ CapturedImageWorkerResultsEvent__init_3 = (this_v, p_anyType, p_frame, p_buffere
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     CapturedImageWorkerResultsEvent__initFields(this_v)
     CapturedImageWorkerResultsEvent__uset_frame(this_v, l_frame)
-    jm_setBufferedImage_1__hO(this_v, l_bufferedImage)
-    if (jexc != 0) then return 0
+    jm_setBufferedImage_1__hO__xBufferedImage(this_v, l_bufferedImage)
     return 0
     0
 CapturedImageWorkerResultsEvent__new_3 = (p_anyType, p_frame, p_bufferedImage) ->
     CapturedImageWorkerResultsEvent__clinit()
     this_v = jnew(jcid_CapturedImageWorkerResultsEvent, jsize_CapturedImageWorkerResultsEvent)
     CapturedImageWorkerResultsEvent__init_3(this_v, p_anyType, p_frame, p_bufferedImage)
-    if (jexc != 0) then return 0
     return this_v
     0
 CapturedImageWorkerResultsEvent__m_getBufferedImage_0 = (this_v) ->
     return CapturedImageWorkerResultsEvent__uget_bufferedImage(this_v)
     return 0
     0
-CapturedImageWorkerResultsEvent__m_setBufferedImage_1__pO = (this_v, p_bufferedImage) ->
+CapturedImageWorkerResultsEvent__m_setBufferedImage_1__pO__xBufferedImage = (this_v, p_bufferedImage) ->
     l_bufferedImage = p_bufferedImage
     CapturedImageWorkerResultsEvent__uset_bufferedImage(this_v, l_bufferedImage)
     return 0

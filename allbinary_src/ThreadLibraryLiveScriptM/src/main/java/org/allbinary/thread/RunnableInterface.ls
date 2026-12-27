@@ -20,8 +20,14 @@
 # jabstract RunnableInterface setThread_1
 RunnableInterface__sinit = 0
 RunnableInterface__clinit = ->
+    if (RunnableInterface__sinit == 2) then return jr_clinitErroneous(jcid_RunnableInterface)
     if (RunnableInterface__sinit != 0) then return 0
     RunnableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RunnableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

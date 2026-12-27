@@ -21,8 +21,14 @@
 # jabstract ProgressActivityInterface onTitleProgressBarSetProgress_1
 ProgressActivityInterface__sinit = 0
 ProgressActivityInterface__clinit = ->
+    if (ProgressActivityInterface__sinit == 2) then return jr_clinitErroneous(jcid_ProgressActivityInterface)
     if (ProgressActivityInterface__sinit != 0) then return 0
     ProgressActivityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ProgressActivityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

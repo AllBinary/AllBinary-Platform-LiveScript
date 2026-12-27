@@ -19,8 +19,14 @@
 # jabstract MagicCharacterGameObjectInterface getMagicGameObjectInterface_0
 MagicCharacterGameObjectInterface__sinit = 0
 MagicCharacterGameObjectInterface__clinit = ->
+    if (MagicCharacterGameObjectInterface__sinit == 2) then return jr_clinitErroneous(jcid_MagicCharacterGameObjectInterface)
     if (MagicCharacterGameObjectInterface__sinit != 0) then return 0
     MagicCharacterGameObjectInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MagicCharacterGameObjectInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

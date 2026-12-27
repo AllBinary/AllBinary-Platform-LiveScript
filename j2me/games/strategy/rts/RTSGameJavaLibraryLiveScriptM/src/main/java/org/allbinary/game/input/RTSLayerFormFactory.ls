@@ -17,9 +17,14 @@
 # jclass RTSLayerFormFactory extends Object implements RTSLayerFormFactoryInterface
 RTSLayerFormFactory__sinit = 0
 RTSLayerFormFactory__clinit = ->
+    if (RTSLayerFormFactory__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayerFormFactory)
     if (RTSLayerFormFactory__sinit != 0) then return 0
     RTSLayerFormFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RTSLayerFormFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSLayerFormFactory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ RTSLayerFormFactory__initFields = (this_v) ->
     0
 RTSLayerFormFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RTSLayerFormFactory__initFields(this_v)
     0
 RTSLayerFormFactory__new_0 = ->
     RTSLayerFormFactory__clinit()
     this_v = jnew(jcid_RTSLayerFormFactory, jsize_RTSLayerFormFactory)
     RTSLayerFormFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RTSLayerFormFactory__m_getInstance_1__pO = (this_v, p_rtsLayer) ->
+RTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer = (this_v, p_rtsLayer) ->
     l_rtsLayer = p_rtsLayer
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -22,8 +22,14 @@
 # jabstract QuoteRequestEntityInterface update_2
 QuoteRequestEntityInterface__sinit = 0
 QuoteRequestEntityInterface__clinit = ->
+    if (QuoteRequestEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_QuoteRequestEntityInterface)
     if (QuoteRequestEntityInterface__sinit != 0) then return 0
     QuoteRequestEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        QuoteRequestEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -27,10 +27,15 @@ GenericProfileData__sset_NAME = (v) ->
     return v
     0
 GenericProfileData__clinit = ->
+    if (GenericProfileData__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileData)
     if (GenericProfileData__sinit != 0) then return 0
     GenericProfileData__sinit := 1
-    Object__clinit()
-    GenericProfileData__sv_NAME := jr_str(jr_lit("jls_d1ccda1508b4b616"))
+    try
+        Object__clinit()
+        GenericProfileData__sv_NAME := jr_str(jr_lit("jls_d1ccda1508b4b616"))
+    catch jx_clinit
+        GenericProfileData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GenericProfileData__initFields = (this_v) ->
     0
 GenericProfileData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GenericProfileData__new_0 = ->
     GenericProfileData__clinit()
     this_v = jnew(jcid_GenericProfileData, jsize_GenericProfileData)
     GenericProfileData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

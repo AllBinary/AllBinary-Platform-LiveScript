@@ -17,9 +17,14 @@
 # jclass MotionRecognizer extends Object
 MotionRecognizer__sinit = 0
 MotionRecognizer__clinit = ->
+    if (MotionRecognizer__sinit == 2) then return jr_clinitErroneous(jcid_MotionRecognizer)
     if (MotionRecognizer__sinit != 0) then return 0
     MotionRecognizer__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionRecognizer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRecognizer__initFields = (this_v) ->
@@ -27,14 +32,12 @@ MotionRecognizer__initFields = (this_v) ->
     0
 MotionRecognizer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MotionRecognizer__initFields(this_v)
     0
 MotionRecognizer__new_0 = ->
     MotionRecognizer__clinit()
     this_v = jnew(jcid_MotionRecognizer, jsize_MotionRecognizer)
     MotionRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRecognizer__m_processStartMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->

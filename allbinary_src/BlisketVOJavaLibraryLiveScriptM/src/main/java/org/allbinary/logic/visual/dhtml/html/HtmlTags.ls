@@ -18,9 +18,14 @@
 # jfield HtmlTags htmlTagVector
 HtmlTags__sinit = 0
 HtmlTags__clinit = ->
+    if (HtmlTags__sinit == 2) then return jr_clinitErroneous(jcid_HtmlTags)
     if (HtmlTags__sinit != 0) then return 0
     HtmlTags__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlTags__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlTags__initFields = (this_v) ->
@@ -28,17 +33,14 @@ HtmlTags__initFields = (this_v) ->
     0
 HtmlTags__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlTags__initFields(this_v)
     HtmlTags__uset_htmlTagVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlTags__new_0 = ->
     HtmlTags__clinit()
     this_v = jnew(jcid_HtmlTags, jsize_HtmlTags)
     HtmlTags__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlTags__m_get_1__pI = (this_v, p_index) ->
@@ -46,10 +48,9 @@ HtmlTags__m_get_1__pI = (this_v, p_index) ->
     return jm_get_1__hI(HtmlTags__uget_htmlTagVector(this_v), l_index)
     return 0
     0
-HtmlTags__m_add_1__pO = (this_v, p_htmlTag) ->
+HtmlTags__m_add_1__pO__xHtmlTag = (this_v, p_htmlTag) ->
     l_htmlTag = p_htmlTag
-    jm_add_1__hO(HtmlTags__uget_htmlTagVector(this_v), l_htmlTag)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xHtmlTag(HtmlTags__uget_htmlTagVector(this_v), l_htmlTag)
     return 0
     0
 HtmlTags__m_size_0 = (this_v) ->

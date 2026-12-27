@@ -18,9 +18,14 @@
 # jfield PaymentGatewayPrimaryKey storeName name
 PaymentGatewayPrimaryKey__sinit = 0
 PaymentGatewayPrimaryKey__clinit = ->
+    if (PaymentGatewayPrimaryKey__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewayPrimaryKey)
     if (PaymentGatewayPrimaryKey__sinit != 0) then return 0
     PaymentGatewayPrimaryKey__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PaymentGatewayPrimaryKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentGatewayPrimaryKey__initFields = (this_v) ->
@@ -30,19 +35,15 @@ PaymentGatewayPrimaryKey__init_2 = (this_v, p_storeName, p_gatewayName) ->
     l_storeName = p_storeName
     l_gatewayName = p_gatewayName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentGatewayPrimaryKey__initFields(this_v)
     jm_setStoreName_1__hS(this_v, l_storeName)
-    if (jexc != 0) then return 0
     jm_setName_1__hS(this_v, l_gatewayName)
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentGatewayPrimaryKey__new_2 = (p_storeName, p_gatewayName) ->
     PaymentGatewayPrimaryKey__clinit()
     this_v = jnew(jcid_PaymentGatewayPrimaryKey, jsize_PaymentGatewayPrimaryKey)
     PaymentGatewayPrimaryKey__init_2(this_v, p_storeName, p_gatewayName)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentGatewayPrimaryKey__m_getStoreName_0 = (this_v) ->
@@ -65,23 +66,14 @@ PaymentGatewayPrimaryKey__m_setName_1__pS = (this_v, p_name) ->
     0
 PaymentGatewayPrimaryKey__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_str(jr_lit("jls_ea3199e01c62d017"))))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_str(jr_lit("jls_53eb896cf810e0cc"))))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_classLiteral(jr_lit("jls_ea3199e01c62d017"))))
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_classLiteral(jr_lit("jls_53eb896cf810e0cc"))))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_859f40989b1f8824")))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getStoreName_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(this_v))
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_str(jr_lit("jls_ead0958924de8465"))))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_classLiteral(jr_lit("jls_ead0958924de8465"))))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f83ba479f0a70ee1")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

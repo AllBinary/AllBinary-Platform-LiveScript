@@ -67,14 +67,19 @@ ShippingMethodData__sset_COST = (v) ->
     return v
     0
 ShippingMethodData__clinit = ->
+    if (ShippingMethodData__sinit == 2) then return jr_clinitErroneous(jcid_ShippingMethodData)
     if (ShippingMethodData__sinit != 0) then return 0
     ShippingMethodData__sinit := 1
-    Object__clinit()
-    ShippingMethodData__sv_DESCRIPTION := jr_str(jr_lit("jls_dba6caab51d0f0a6"))
-    ShippingMethodData__sv_DEFAULT := jr_str(jr_lit("jls_71a17878572d0c9b"))
-    ShippingMethodData__sv_NAME := jr_str(jr_lit("jls_7fd19a0652ec2d45"))
-    ShippingMethodData__sv_GROUP := jr_str(jr_lit("jls_aa429d5a3a08ebe4"))
-    ShippingMethodData__sv_COST := jr_str(jr_lit("jls_1fb884a8ece3fe56"))
+    try
+        Object__clinit()
+        ShippingMethodData__sv_DESCRIPTION := jr_str(jr_lit("jls_dba6caab51d0f0a6"))
+        ShippingMethodData__sv_DEFAULT := jr_str(jr_lit("jls_71a17878572d0c9b"))
+        ShippingMethodData__sv_NAME := jr_str(jr_lit("jls_7fd19a0652ec2d45"))
+        ShippingMethodData__sv_GROUP := jr_str(jr_lit("jls_aa429d5a3a08ebe4"))
+        ShippingMethodData__sv_COST := jr_str(jr_lit("jls_1fb884a8ece3fe56"))
+    catch jx_clinit
+        ShippingMethodData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingMethodData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ ShippingMethodData__initFields = (this_v) ->
     0
 ShippingMethodData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ShippingMethodData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ ShippingMethodData__new_0 = ->
     ShippingMethodData__clinit()
     this_v = jnew(jcid_ShippingMethodData, jsize_ShippingMethodData)
     ShippingMethodData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

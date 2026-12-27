@@ -18,9 +18,14 @@
 # jfield OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
 OscillateVelocityMovement__sinit = 0
 OscillateVelocityMovement__clinit = ->
+    if (OscillateVelocityMovement__sinit == 2) then return jr_clinitErroneous(jcid_OscillateVelocityMovement)
     if (OscillateVelocityMovement__sinit != 0) then return 0
     OscillateVelocityMovement__sinit := 1
-    BasicConstantVelocityMovement__clinit()
+    try
+        BasicConstantVelocityMovement__clinit()
+    catch jx_clinit
+        OscillateVelocityMovement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OscillateVelocityMovement__initFields = (this_v) ->
@@ -31,7 +36,6 @@ OscillateVelocityMovement__init_3 = (this_v, p_speedBasicDecimal, p_oscillateMin
     l_oscillateMin = p_oscillateMin
     l_oscillateMax = p_oscillateMax
     BasicConstantVelocityMovement__init_2(this_v, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))))
-    if (jexc != 0) then return 0
     OscillateVelocityMovement__initFields(this_v)
     OscillateVelocityMovement__uset_oscillateMin(this_v, l_oscillateMin)
     OscillateVelocityMovement__uset_oscillateMax(this_v, l_oscillateMax)
@@ -41,13 +45,11 @@ OscillateVelocityMovement__new_3 = (p_speedBasicDecimal, p_oscillateMin, p_oscil
     OscillateVelocityMovement__clinit()
     this_v = jnew(jcid_OscillateVelocityMovement, jsize_OscillateVelocityMovement)
     OscillateVelocityMovement__init_3(this_v, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax)
-    if (jexc != 0) then return 0
     return this_v
     0
-OscillateVelocityMovement__m_process_1__pO = (this_v, p_layer) ->
+OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = (this_v, p_layer) ->
     l_layer = p_layer
-    BasicConstantVelocityMovement__m_process_1__hO(this_v, l_layer)
-    if (jexc != 0) then return 0
+    BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer(this_v, l_layer)
     if ((if (OscillateVelocityMovement__uget_oscillate(this_v) < OscillateVelocityMovement__uget_oscillateMin(this_v)) then 1 else 0) != 0)
         OscillateVelocityMovement__uset_oscillatePositive(this_v, 1)
     else if ((if (OscillateVelocityMovement__uget_oscillate(this_v) > OscillateVelocityMovement__uget_oscillateMax(this_v)) then 1 else 0) != 0)
@@ -55,11 +57,9 @@ OscillateVelocityMovement__m_process_1__pO = (this_v, p_layer) ->
     if (OscillateVelocityMovement__uget_oscillatePositive(this_v) != 0)
         OscillateVelocityMovement__uset_oscillate(this_v, ji((OscillateVelocityMovement__uget_oscillate(this_v) + 1)))
         jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 2000)
-        if (jexc != 0) then return 0
     else
         OscillateVelocityMovement__uset_oscillate(this_v, ji((OscillateVelocityMovement__uget_oscillate(this_v) - 1)))
         jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this_v)), 2000)
-        if (jexc != 0) then return 0
     return 0
     0
 

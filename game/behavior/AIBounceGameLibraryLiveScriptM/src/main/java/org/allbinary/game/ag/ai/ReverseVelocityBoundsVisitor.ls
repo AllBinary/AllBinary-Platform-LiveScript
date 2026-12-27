@@ -18,32 +18,33 @@
 # jfield ReverseVelocityBoundsVisitor logUtil velocityInterface layerInterface
 ReverseVelocityBoundsVisitor__sinit = 0
 ReverseVelocityBoundsVisitor__clinit = ->
+    if (ReverseVelocityBoundsVisitor__sinit == 2) then return jr_clinitErroneous(jcid_ReverseVelocityBoundsVisitor)
     if (ReverseVelocityBoundsVisitor__sinit != 0) then return 0
     ReverseVelocityBoundsVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ReverseVelocityBoundsVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ReverseVelocityBoundsVisitor__initFields = (this_v) ->
     ReverseVelocityBoundsVisitor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ReverseVelocityBoundsVisitor__init_1 = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ReverseVelocityBoundsVisitor__initFields(this_v)
     ReverseVelocityBoundsVisitor__uset_layerInterface(this_v, l_layerInterface)
     l_velocityInterfaceCompositeInterface = l_layerInterface
     ReverseVelocityBoundsVisitor__uset_velocityInterface(this_v, jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface))
-    if (jexc != 0) then return 0
     return 0
     0
 ReverseVelocityBoundsVisitor__new_1 = (p_layerInterface) ->
     ReverseVelocityBoundsVisitor__clinit()
     this_v = jnew(jcid_ReverseVelocityBoundsVisitor, jsize_ReverseVelocityBoundsVisitor)
     ReverseVelocityBoundsVisitor__init_1(this_v, p_layerInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ReverseVelocityBoundsVisitor__m_getX_0 = (this_v) ->
@@ -55,27 +56,19 @@ ReverseVelocityBoundsVisitor__m_getY_0 = (this_v) ->
     return 0
     0
 ReverseVelocityBoundsVisitor__m_minX_0 = (this_v) ->
-    if ((if (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) < 0) then 1 else 0) != 0)
-        jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), ((0 - 1)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) < 0) then 1 else 0) != 0) then jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), (0 - 1))
     return 0
     0
 ReverseVelocityBoundsVisitor__m_maxX_0 = (this_v) ->
-    if ((if (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) > 0) then 1 else 0) != 0)
-        jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), ((0 - 1)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) > 0) then 1 else 0) != 0) then jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), (0 - 1))
     return 0
     0
 ReverseVelocityBoundsVisitor__m_minY_0 = (this_v) ->
-    if ((if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) < 0) then 1 else 0) != 0)
-        jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), ((0 - 1)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) < 0) then 1 else 0) != 0) then jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), (0 - 1))
     return 0
     0
 ReverseVelocityBoundsVisitor__m_maxY_0 = (this_v) ->
-    if ((if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) > 0) then 1 else 0) != 0)
-        jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), ((0 - 1)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v))) > 0) then 1 else 0) != 0) then jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface(this_v)), (0 - 1))
     return 0
     0
 

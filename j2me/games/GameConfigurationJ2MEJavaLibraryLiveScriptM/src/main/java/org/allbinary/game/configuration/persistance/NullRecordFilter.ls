@@ -27,10 +27,15 @@ NullRecordFilter__sset_NULL_RECORD_FILTER = (v) ->
     return v
     0
 NullRecordFilter__clinit = ->
+    if (NullRecordFilter__sinit == 2) then return jr_clinitErroneous(jcid_NullRecordFilter)
     if (NullRecordFilter__sinit != 0) then return 0
     NullRecordFilter__sinit := 1
-    Object__clinit()
-    NullRecordFilter__sv_NULL_RECORD_FILTER := NullRecordFilter__new_0()
+    try
+        Object__clinit()
+        NullRecordFilter__sv_NULL_RECORD_FILTER := NullRecordFilter__new_0()
+    catch jx_clinit
+        NullRecordFilter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRecordFilter__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullRecordFilter__initFields = (this_v) ->
     0
 NullRecordFilter__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullRecordFilter__initFields(this_v)
     0
 NullRecordFilter__new_0 = ->
     NullRecordFilter__clinit()
     this_v = jnew(jcid_NullRecordFilter, jsize_NullRecordFilter)
     NullRecordFilter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullRecordFilter__m_matches_1__pA = (this_v, p_candidate) ->
+NullRecordFilter__m_matches_1__pA__xbyteA = (this_v, p_candidate) ->
     l_candidate = p_candidate
     return 1
     return 0

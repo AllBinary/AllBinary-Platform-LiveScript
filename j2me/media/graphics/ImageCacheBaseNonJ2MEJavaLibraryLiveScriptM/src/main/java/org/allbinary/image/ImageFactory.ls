@@ -27,10 +27,15 @@ ImageFactory__sset_instance = (v) ->
     return v
     0
 ImageFactory__clinit = ->
+    if (ImageFactory__sinit == 2) then return jr_clinitErroneous(jcid_ImageFactory)
     if (ImageFactory__sinit != 0) then return 0
     ImageFactory__sinit := 1
-    Object__clinit()
-    ImageFactory__sv_instance := ImageFactory__new_0()
+    try
+        Object__clinit()
+        ImageFactory__sv_instance := ImageFactory__new_0()
+    catch jx_clinit
+        ImageFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ImageFactory__initFields = (this_v) ->
     0
 ImageFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageFactory__initFields(this_v)
     0
 ImageFactory__new_0 = ->
     ImageFactory__clinit()
     this_v = jnew(jcid_ImageFactory, jsize_ImageFactory)
     ImageFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageFactory__s_getInstance_0 = ->
@@ -65,17 +68,16 @@ ImageFactory__m_createImage_3__pSII = (this_v, p_caller, p_width, p_height) ->
     return Image__s_createImageWH_2__hII(l_width, l_height)
     return 0
     0
-ImageFactory__m_createImageFromInputStream_2__pOO = (this_v, p_key, p_inputStream) ->
+ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream = (this_v, p_key, p_inputStream) ->
     l_key = p_key
     l_inputStream = p_inputStream
-    l_image = Image__s_createImageFromInputStream_1__hO(l_inputStream)
-    if (jexc != 0) then return 0
+    l_image = Image__s_createImageFromInputStream_1__hO__xInputStream(l_inputStream)
     return l_image
     return 0
     0
-ImageFactory__m_createImageFromInputStream_1__pO = (this_v, p_inputStream) ->
+ImageFactory__m_createImageFromInputStream_1__pO__xInputStream = (this_v, p_inputStream) ->
     l_inputStream = p_inputStream
-    return Image__s_createImageFromInputStream_1__hO(l_inputStream)
+    return Image__s_createImageFromInputStream_1__hO__xInputStream(l_inputStream)
     return 0
     0
 

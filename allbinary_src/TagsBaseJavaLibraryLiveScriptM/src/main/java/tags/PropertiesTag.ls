@@ -18,32 +18,31 @@
 # jfield PropertiesTag logUtil propertiesHashMap
 PropertiesTag__sinit = 0
 PropertiesTag__clinit = ->
+    if (PropertiesTag__sinit == 2) then return jr_clinitErroneous(jcid_PropertiesTag)
     if (PropertiesTag__sinit != 0) then return 0
     PropertiesTag__sinit := 1
-    CommandTag__clinit()
+    try
+        CommandTag__clinit()
+    catch jx_clinit
+        PropertiesTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PropertiesTag__initFields = (this_v) ->
     PropertiesTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PropertiesTag__init_0 = (this_v) ->
     CommandTag__init_0(this_v)
-    if (jexc != 0) then return 0
     PropertiesTag__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(PropertiesTag__uget_logUtil(this_v), jgetf_START(PropertiesTag__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PropertiesTag__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PropertiesTag_String(PropertiesTag__uget_logUtil(this_v), jgetf_START(PropertiesTag__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PropertiesTag__uget_commonStrings(this_v)))
     PropertiesTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 PropertiesTag__new_0 = ->
     PropertiesTag__clinit()
     this_v = jnew(jcid_PropertiesTag, jsize_PropertiesTag)
     PropertiesTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PropertiesTag__m_getPropertiesHashMap_0 = (this_v) ->
@@ -51,11 +50,8 @@ PropertiesTag__m_getPropertiesHashMap_0 = (this_v) ->
     return 0
     0
 PropertiesTag__m_doEndTag_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(PropertiesTag__uget_logUtil(this_v), jr_str(jr_lit("jls_61e541a89152665c")), this_v, jr_str(jr_lit("jls_e1cd7938c942b134")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PropertiesTag_String(PropertiesTag__uget_logUtil(this_v), jr_str(jr_lit("jls_61e541a89152665c")), this_v, jr_str(jr_lit("jls_e1cd7938c942b134")))
     PropertiesTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return PropertiesTag__uget_EVAL_PAGE(this_v)
     return 0
     0

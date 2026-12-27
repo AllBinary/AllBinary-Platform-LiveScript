@@ -18,9 +18,14 @@
 # jfield NativeLibraryHelperWrapper libraryName loader anyType
 NativeLibraryHelperWrapper__sinit = 0
 NativeLibraryHelperWrapper__clinit = ->
+    if (NativeLibraryHelperWrapper__sinit == 2) then return jr_clinitErroneous(jcid_NativeLibraryHelperWrapper)
     if (NativeLibraryHelperWrapper__sinit != 0) then return 0
     NativeLibraryHelperWrapper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NativeLibraryHelperWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NativeLibraryHelperWrapper__initFields = (this_v) ->
@@ -29,55 +34,39 @@ NativeLibraryHelperWrapper__initFields = (this_v) ->
 NativeLibraryHelperWrapper__init_1 = (this_v, p_libraryName) ->
     l_libraryName = p_libraryName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NativeLibraryHelperWrapper__initFields(this_v)
     jm_setLibraryName_1__hS(this_v, l_libraryName)
-    if (jexc != 0) then return 0
     return 0
     0
 NativeLibraryHelperWrapper__new_1 = (p_libraryName) ->
     NativeLibraryHelperWrapper__clinit()
     this_v = jnew(jcid_NativeLibraryHelperWrapper, jsize_NativeLibraryHelperWrapper)
     NativeLibraryHelperWrapper__init_1(this_v, p_libraryName)
-    if (jexc != 0) then return 0
     return this_v
     0
 NativeLibraryHelperWrapper__m_load_0 = (this_v) ->
     l_params = jr_newArray(1)
-    if (jexc != 0) then return 0
     jr_aset(l_params, 0, jm_getLibraryName_0(this_v))
-    if (jexc != 0) then return 0
     l_classes = jr_newArray(1)
-    if (jexc != 0) then return 0
     jr_aset(l_classes, 0, jr_classNameOf(jm_getLibraryName_0(this_v)))
-    if (jexc != 0) then return 0
     NativeLibraryHelperWrapper__uset_loader(this_v, NativeLibraryClassLoader__new_1(jm_getClassLoader_0(jr_classNameOf(this_v))))
-    if (jexc != 0) then return 0
     l_myClass = jm_loadClass_1__hS(NativeLibraryHelperWrapper__uget_loader(this_v), jr_str(jr_lit("jls_1f79d79245df6aeb")))
-    if (jexc != 0) then return 0
-    l_constructor = jm_getConstructor_1__hA(l_myClass, l_classes)
-    if (jexc != 0) then return 0
-    NativeLibraryHelperWrapper__uset_anyType(this_v, jm_newInstance_1__hA(l_constructor, l_params))
-    if (jexc != 0) then return 0
+    l_constructor = jm_getConstructor_1__hA__xClassA(l_myClass, l_classes)
+    NativeLibraryHelperWrapper__uset_anyType(this_v, jm_newInstance_1__hA__xAnyA(l_constructor, l_params))
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_method = jm_getMethod_2__hSN(jr_classNameOf(NativeLibraryHelperWrapper__uget_anyType(this_v)), jgetf_LOAD(l_commonStrings), 0)
-    if (jexc != 0) then return 0
     jm_invoke_2__hON(l_method, NativeLibraryHelperWrapper__uget_anyType(this_v), 0)
-    if (jexc != 0) then return 0
     return 0
     0
 NativeLibraryHelperWrapper__m_unload_0 = (this_v) ->
     NativeLibraryHelperWrapper__uset_anyType(this_v, 0)
     NativeLibraryHelperWrapper__uset_loader(this_v, 0)
     System__s_gc_0()
-    if (jexc != 0) then return 0
     System__s_gc_0()
-    if (jexc != 0) then return 0
     return 0
     0
 NativeLibraryHelperWrapper__m_toString_0 = (this_v) ->
-    return jr_concat(jr_str(jr_lit("jls_c5d203ce41939527")), jr_strOf(jm_getLibraryName_0(this_v)))
+    return jr_concat(jr_str(jr_lit("jls_c5d203ce41939527")), jm_getLibraryName_0(this_v))
     return 0
     0
 NativeLibraryHelperWrapper__m_getLibraryName_0 = (this_v) ->

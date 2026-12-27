@@ -27,10 +27,15 @@ NoHardwareComponent__sset_instance = (v) ->
     return v
     0
 NoHardwareComponent__clinit = ->
+    if (NoHardwareComponent__sinit == 2) then return jr_clinitErroneous(jcid_NoHardwareComponent)
     if (NoHardwareComponent__sinit != 0) then return 0
     NoHardwareComponent__sinit := 1
-    Object__clinit()
-    NoHardwareComponent__sv_instance := NoHardwareComponent__new_0()
+    try
+        Object__clinit()
+        NoHardwareComponent__sv_instance := NoHardwareComponent__new_0()
+    catch jx_clinit
+        NoHardwareComponent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoHardwareComponent__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoHardwareComponent__initFields = (this_v) ->
     0
 NoHardwareComponent__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoHardwareComponent__initFields(this_v)
     0
 NoHardwareComponent__new_0 = ->
     NoHardwareComponent__clinit()
     this_v = jnew(jcid_NoHardwareComponent, jsize_NoHardwareComponent)
     NoHardwareComponent__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoHardwareComponent__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ NoHardwareComponent__s_getInstance_0 = ->
     return NoHardwareComponent__sget_instance()
     return 0
     0
-NoHardwareComponent__m_compareTo_1__pO = (this_v, p_componentInterface) ->
+NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface = (this_v, p_componentInterface) ->
     l_componentInterface = p_componentInterface
     if ((if (this_v == l_componentInterface) then 1 else 0) != 0) then return 1
     return 0

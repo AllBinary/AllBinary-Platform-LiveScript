@@ -19,8 +19,14 @@
 # jabstract LockedUtilInterface isLockedFeature_1
 LockedUtilInterface__sinit = 0
 LockedUtilInterface__clinit = ->
+    if (LockedUtilInterface__sinit == 2) then return jr_clinitErroneous(jcid_LockedUtilInterface)
     if (LockedUtilInterface__sinit != 0) then return 0
     LockedUtilInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LockedUtilInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

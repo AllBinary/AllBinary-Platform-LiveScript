@@ -278,35 +278,40 @@ UserEmailEventNameData__sset_NEWPASSWORD = (v) ->
     return v
     0
 UserEmailEventNameData__clinit = ->
+    if (UserEmailEventNameData__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventNameData)
     if (UserEmailEventNameData__sinit != 0) then return 0
     UserEmailEventNameData__sinit := 1
-    Object__clinit()
-    UserEmailEventNameData__sv_userNameEvenNameHashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
-    UserEmailEventNameData__sv_nextId := 0
-    UserEmailEventNameData__sv_INSTALLER := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_c51979f6ab20d5ec")))
-    UserEmailEventNameData__sv_EXCEPTION := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_82eed2f6a2917b28")))
-    UserEmailEventNameData__sv_LOGGEDEXCEPTION := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_030c86ed2cfb83bd")))
-    UserEmailEventNameData__sv_ERROR := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_af57223e36cdc7bf")))
-    UserEmailEventNameData__sv_OUTOFMEMORY := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_572734cc607270b6")))
-    UserEmailEventNameData__sv_ADMINGENERATINGSTATICPAGES := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_daa71a1240f73bdf")))
-    UserEmailEventNameData__sv_STOREERROROCCURRED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_9878da4147dea2a9")))
-    UserEmailEventNameData__sv_STOREOUTOFMEMORY := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_03258b235008c3f2")))
-    UserEmailEventNameData__sv_STORECREATED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_6653455585580410")))
-    UserEmailEventNameData__sv_STOREOPENED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_e2cd5087cdaba769")))
-    UserEmailEventNameData__sv_STORECLOSED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_d1c69418c450b6c4")))
-    UserEmailEventNameData__sv_STOREGENERATINGSTATICPAGES := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_783e8fdbb3567564")))
-    UserEmailEventNameData__sv_PRODUCTISOUT := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_07e00f0eedad2e22")))
-    UserEmailEventNameData__sv_PRODUCTISAVAILABLE := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_5ef1f69e5466bf96")))
-    UserEmailEventNameData__sv_PRODUCTISOLD := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_6c66dcba9070a77a")))
-    UserEmailEventNameData__sv_PRODUCTISONSALE := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_bc943fd4c27cbb79")))
-    UserEmailEventNameData__sv_PRODUCTSALEISOVER := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_af765c73341e69c2")))
-    UserEmailEventNameData__sv_ORDERPREPROCESSING := UserEmailEventNameData__new_1(OrderHistoryData__sget_PREPROCESSING())
-    UserEmailEventNameData__sv_ORDERPROCESSING := UserEmailEventNameData__new_1(OrderHistoryData__sget_PROCESSING())
-    UserEmailEventNameData__sv_ORDERCANCELLED := UserEmailEventNameData__new_1(OrderHistoryData__sget_CANCELLED())
-    UserEmailEventNameData__sv_ORDERPARTIALLYSHIPPED := UserEmailEventNameData__new_1(OrderHistoryData__sget_PARTIALLYSHIPPED())
-    UserEmailEventNameData__sv_ORDERSHIPPED := UserEmailEventNameData__new_1(OrderHistoryData__sget_SHIPPED())
-    UserEmailEventNameData__sv_QUOTEREQUEST := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_2aaa24adea3c6a8a")))
-    UserEmailEventNameData__sv_NEWPASSWORD := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_0b83139d85dc5a6c")))
+    try
+        Object__clinit()
+        UserEmailEventNameData__sv_userNameEvenNameHashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+        UserEmailEventNameData__sv_nextId := 0
+        UserEmailEventNameData__sv_INSTALLER := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_c51979f6ab20d5ec")))
+        UserEmailEventNameData__sv_EXCEPTION := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_82eed2f6a2917b28")))
+        UserEmailEventNameData__sv_LOGGEDEXCEPTION := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_030c86ed2cfb83bd")))
+        UserEmailEventNameData__sv_ERROR := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_af57223e36cdc7bf")))
+        UserEmailEventNameData__sv_OUTOFMEMORY := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_572734cc607270b6")))
+        UserEmailEventNameData__sv_ADMINGENERATINGSTATICPAGES := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_daa71a1240f73bdf")))
+        UserEmailEventNameData__sv_STOREERROROCCURRED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_9878da4147dea2a9")))
+        UserEmailEventNameData__sv_STOREOUTOFMEMORY := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_03258b235008c3f2")))
+        UserEmailEventNameData__sv_STORECREATED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_6653455585580410")))
+        UserEmailEventNameData__sv_STOREOPENED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_e2cd5087cdaba769")))
+        UserEmailEventNameData__sv_STORECLOSED := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_d1c69418c450b6c4")))
+        UserEmailEventNameData__sv_STOREGENERATINGSTATICPAGES := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_783e8fdbb3567564")))
+        UserEmailEventNameData__sv_PRODUCTISOUT := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_07e00f0eedad2e22")))
+        UserEmailEventNameData__sv_PRODUCTISAVAILABLE := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_5ef1f69e5466bf96")))
+        UserEmailEventNameData__sv_PRODUCTISOLD := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_6c66dcba9070a77a")))
+        UserEmailEventNameData__sv_PRODUCTISONSALE := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_bc943fd4c27cbb79")))
+        UserEmailEventNameData__sv_PRODUCTSALEISOVER := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_af765c73341e69c2")))
+        UserEmailEventNameData__sv_ORDERPREPROCESSING := UserEmailEventNameData__new_1(OrderHistoryData__sget_PREPROCESSING())
+        UserEmailEventNameData__sv_ORDERPROCESSING := UserEmailEventNameData__new_1(OrderHistoryData__sget_PROCESSING())
+        UserEmailEventNameData__sv_ORDERCANCELLED := UserEmailEventNameData__new_1(OrderHistoryData__sget_CANCELLED())
+        UserEmailEventNameData__sv_ORDERPARTIALLYSHIPPED := UserEmailEventNameData__new_1(OrderHistoryData__sget_PARTIALLYSHIPPED())
+        UserEmailEventNameData__sv_ORDERSHIPPED := UserEmailEventNameData__new_1(OrderHistoryData__sget_SHIPPED())
+        UserEmailEventNameData__sv_QUOTEREQUEST := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_2aaa24adea3c6a8a")))
+        UserEmailEventNameData__sv_NEWPASSWORD := UserEmailEventNameData__new_1(jr_str(jr_lit("jls_0b83139d85dc5a6c")))
+    catch jx_clinit
+        UserEmailEventNameData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventNameData__initFields = (this_v) ->
@@ -315,20 +320,16 @@ UserEmailEventNameData__initFields = (this_v) ->
 UserEmailEventNameData__init_1 = (this_v, p_eventHandlerName) ->
     l_eventHandlerName = p_eventHandlerName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventNameData__initFields(this_v)
     UserEmailEventNameData__uset_eventHandlerName(this_v, l_eventHandlerName)
     jm_initNextId_0(this_v)
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(UserEmailEventNameData__sget_userNameEvenNameHashMap(), UserEmailEventNameData__uget_eventHandlerName(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_UserEmailEventNameData(UserEmailEventNameData__sget_userNameEvenNameHashMap(), UserEmailEventNameData__uget_eventHandlerName(this_v), this_v)
     return 0
     0
 UserEmailEventNameData__new_1 = (p_eventHandlerName) ->
     UserEmailEventNameData__clinit()
     this_v = jnew(jcid_UserEmailEventNameData, jsize_UserEmailEventNameData)
     UserEmailEventNameData__init_1(this_v, p_eventHandlerName)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventNameData__m_initNextId_0 = (this_v) ->
@@ -345,10 +346,8 @@ UserEmailEventNameData__s_getInstance_1__pS = (p_userEmailEventNameString) ->
     UserEmailEventNameData__clinit()
     l_userEmailEventNameString = p_userEmailEventNameString
     l_userEmailEventNameData = jm_get_1__hS(UserEmailEventNameData__sget_userNameEvenNameHashMap(), l_userEmailEventNameString)
-    if (jexc != 0) then return 0
     if ((if (l_userEmailEventNameData == 0) then 1 else 0) != 0)
         jthrow(Exception__new_0())
-        if (jexc != 0) then return 0
     else
         return l_userEmailEventNameData
     return 0

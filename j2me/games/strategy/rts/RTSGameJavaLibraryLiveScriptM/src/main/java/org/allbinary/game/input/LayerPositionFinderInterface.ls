@@ -18,8 +18,14 @@
 # jabstract LayerPositionFinderInterface getLayerInterface_1
 LayerPositionFinderInterface__sinit = 0
 LayerPositionFinderInterface__clinit = ->
+    if (LayerPositionFinderInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerPositionFinderInterface)
     if (LayerPositionFinderInterface__sinit != 0) then return 0
     LayerPositionFinderInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerPositionFinderInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

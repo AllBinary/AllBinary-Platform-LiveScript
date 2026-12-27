@@ -27,10 +27,15 @@ NoMenuInputProcessor__sset_SINGLETON = (v) ->
     return v
     0
 NoMenuInputProcessor__clinit = ->
+    if (NoMenuInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_NoMenuInputProcessor)
     if (NoMenuInputProcessor__sinit != 0) then return 0
     NoMenuInputProcessor__sinit := 1
-    BasicMenuInputProcessor__clinit()
-    NoMenuInputProcessor__sv_SINGLETON := NoMenuInputProcessor__new_0()
+    try
+        BasicMenuInputProcessor__clinit()
+        NoMenuInputProcessor__sv_SINGLETON := NoMenuInputProcessor__new_0()
+    catch jx_clinit
+        NoMenuInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoMenuInputProcessor__initFields = (this_v) ->
@@ -42,8 +47,7 @@ NoMenuInputProcessor__s_getInstance_0 = ->
     return 0
     0
 NoMenuInputProcessor__init_0 = (this_v) ->
-    BasicMenuInputProcessor__init_3(this_v, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), ((0 - 1)), NullCanvas__sget_NULL_CANVAS())
-    if (jexc != 0) then return 0
+    BasicMenuInputProcessor__init_3(this_v, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()), (0 - 1), NullCanvas__sget_NULL_CANVAS())
     NoMenuInputProcessor__initFields(this_v)
     return 0
     0
@@ -51,18 +55,17 @@ NoMenuInputProcessor__new_0 = ->
     NoMenuInputProcessor__clinit()
     this_v = jnew(jcid_NoMenuInputProcessor, jsize_NoMenuInputProcessor)
     NoMenuInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO = (this_v, p_gameKeyEvent) ->
+NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0
-NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO = (this_v, p_gameKeyEvent) ->
+NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0
-NoMenuInputProcessor__m_onMotionGestureEvent_1__pO = (this_v, p_motionGestureEvent) ->
+NoMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = (this_v, p_motionGestureEvent) ->
     l_motionGestureEvent = p_motionGestureEvent
     return 0
     0

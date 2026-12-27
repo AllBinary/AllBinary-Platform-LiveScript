@@ -27,10 +27,15 @@ NoHardware__sset_instance = (v) ->
     return v
     0
 NoHardware__clinit = ->
+    if (NoHardware__sinit == 2) then return jr_clinitErroneous(jcid_NoHardware)
     if (NoHardware__sinit != 0) then return 0
     NoHardware__sinit := 1
-    Object__clinit()
-    NoHardware__sv_instance := NoHardware__new_0()
+    try
+        Object__clinit()
+        NoHardware__sv_instance := NoHardware__new_0()
+    catch jx_clinit
+        NoHardware__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoHardware__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoHardware__initFields = (this_v) ->
     0
 NoHardware__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoHardware__initFields(this_v)
     0
 NoHardware__new_0 = ->
     NoHardware__clinit()
     this_v = jnew(jcid_NoHardware, jsize_NoHardware)
     NoHardware__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoHardware__s_getInstance_0 = ->
@@ -62,12 +65,12 @@ NoHardware__m_toString_0 = (this_v) ->
     return jr_str(jr_lit("jls_fec765d995532428"))
     return 0
     0
-NoHardware__m_compareTo_1__pO = (this_v, p_hardwareInterface) ->
+NoHardware__m_compareTo_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return 1
     return 0
     0
-NoHardware__m_difference_1__pO = (this_v, p_hardwareInterface) ->
+NoHardware__m_difference_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
     return 0

@@ -27,10 +27,15 @@ FileFactory__sset_instance = (v) ->
     return v
     0
 FileFactory__clinit = ->
+    if (FileFactory__sinit == 2) then return jr_clinitErroneous(jcid_FileFactory)
     if (FileFactory__sinit != 0) then return 0
     FileFactory__sinit := 1
-    Object__clinit()
-    FileFactory__sv_instance := FileFactory__new_0()
+    try
+        Object__clinit()
+        FileFactory__sv_instance := FileFactory__new_0()
+    catch jx_clinit
+        FileFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ FileFactory__initFields = (this_v) ->
     0
 FileFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FileFactory__initFields(this_v)
     0
 FileFactory__new_0 = ->
     FileFactory__clinit()
     this_v = jnew(jcid_FileFactory, jsize_FileFactory)
     FileFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileFactory__s_getInstance_0 = ->
@@ -58,16 +61,15 @@ FileFactory__m_getInstance_1__pS = (this_v, p_filePath) ->
     return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
     return 0
     0
-FileFactory__m_getInstance_2__pOS = (this_v, p_file, p_childFilePath) ->
+FileFactory__m_getInstance_2__pOS__xAbFile_String = (this_v, p_file, p_childFilePath) ->
     l_file = p_file
     l_childFilePath = p_childFilePath
-    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath)
+    return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
     return 0
     0
 FileFactory__m_isFile_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_file = AbFile__s_createAbFile_1__hS(l_path)
-    if (jexc != 0) then return 0
     if (jm_exists_0(l_file) != 0)
         return 1
     else

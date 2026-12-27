@@ -17,9 +17,14 @@
 # jclass DesktopGameInputMapping extends PCGameInputMapping
 DesktopGameInputMapping__sinit = 0
 DesktopGameInputMapping__clinit = ->
+    if (DesktopGameInputMapping__sinit == 2) then return jr_clinitErroneous(jcid_DesktopGameInputMapping)
     if (DesktopGameInputMapping__sinit != 0) then return 0
     DesktopGameInputMapping__sinit := 1
-    PCGameInputMapping__clinit()
+    try
+        PCGameInputMapping__clinit()
+    catch jx_clinit
+        DesktopGameInputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DesktopGameInputMapping__initFields = (this_v) ->
@@ -27,14 +32,12 @@ DesktopGameInputMapping__initFields = (this_v) ->
     0
 DesktopGameInputMapping__init_0 = (this_v) ->
     PCGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return DesktopGameInputMapping__initFields(this_v)
     0
 DesktopGameInputMapping__new_0 = ->
     DesktopGameInputMapping__clinit()
     this_v = jnew(jcid_DesktopGameInputMapping, jsize_DesktopGameInputMapping)
     DesktopGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DesktopGameInputMapping__m_getDefault_0 = (this_v) ->

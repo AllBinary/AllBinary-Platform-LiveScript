@@ -18,19 +18,22 @@
 # jfield StreetAddressesEntity logUtil userName
 StreetAddressesEntity__sinit = 0
 StreetAddressesEntity__clinit = ->
+    if (StreetAddressesEntity__sinit == 2) then return jr_clinitErroneous(jcid_StreetAddressesEntity)
     if (StreetAddressesEntity__sinit != 0) then return 0
     StreetAddressesEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        StreetAddressesEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StreetAddressesEntity__initFields = (this_v) ->
     StreetAddressesEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StreetAddressesEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     StreetAddressesEntity__initFields(this_v)
     return 0
     0
@@ -38,13 +41,11 @@ StreetAddressesEntity__new_0 = ->
     StreetAddressesEntity__clinit()
     this_v = jnew(jcid_StreetAddressesEntity, jsize_StreetAddressesEntity)
     StreetAddressesEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StreetAddressesEntity__init_1 = (this_v, p_userName) ->
     l_userName = p_userName
     AbSqlBean__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     StreetAddressesEntity__initFields(this_v)
     StreetAddressesEntity__uset_userName(this_v, l_userName)
     return 0
@@ -53,112 +54,82 @@ StreetAddressesEntity__new_1 = (p_userName) ->
     StreetAddressesEntity__clinit()
     this_v = jnew(jcid_StreetAddressesEntity, jsize_StreetAddressesEntity)
     StreetAddressesEntity__init_1(this_v, p_userName)
-    if (jexc != 0) then return 0
     return this_v
     0
-StreetAddressesEntity__m_remove_1__pO = (this_v, p_index) ->
+StreetAddressesEntity__m_remove_1__pO__xInteger = (this_v, p_index) ->
     l_index = p_index
-    loop
-        l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereHashMap, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        jm_put_2__hSO(l_whereHashMap, StreetAddressData__sget_ID(), jm_toString_0(l_index))
-        if (jexc != 0) then break
-        AbSqlBean__m_deleteWhere_1__hO(this_v, l_whereHashMap)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_whereHashMap, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            jm_put_2__hSS(l_whereHashMap, StreetAddressData__sget_ID(), jm_toString_0(l_index))
+            AbSqlBean__m_deleteWhere_1__hO__xHashMap(this_v, l_whereHashMap)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")))
+            break
+    catch jx_N75950
+        jr_caught(jx_N75950)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-StreetAddressesEntity__m_add_1__pO = (this_v, p_address) ->
+StreetAddressesEntity__m_add_1__pO__xStreetAddress = (this_v, p_address) ->
     l_address = p_address
-    jm_add_2__hOS(this_v, l_address, jgetf_INTEGER_MAX_VALUE_STRING(TableDataFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_add_2__hOS__xStreetAddress_String(this_v, l_address, jgetf_INTEGER_MAX_VALUE_STRING(TableDataFactory__s_getInstance_0()))
     return 0
     0
-StreetAddressesEntity__m_add_2__pOS = (this_v, p_address, p_index) ->
+StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = (this_v, p_address, p_index) ->
     l_address = p_address
     l_index = p_index
-    loop
-        l_values = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getName_0(l_address))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getStreet_0(l_address))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getCity_0(l_address))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getState_0(l_address))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getCode_0(l_address))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, jm_getCountry_0(l_address))
-        if (jexc != 0) then break
-        l_calendar = Calendar__s_getInstance_0()
-        if (jexc != 0) then break
-        l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, l_time)
-        if (jexc != 0) then break
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        jm_setDefault_1__hO(this_v, StreetAddressesEntity__u_getLastId_0(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_values = BasicArrayListD__new_0()
+            jm_add_1__hS(l_values, l_index)
+            jm_add_1__hS(l_values, StreetAddressesEntity__uget_userName(this_v))
+            jm_add_1__hS(l_values, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_add_1__hS(l_values, jm_getName_0(l_address))
+            jm_add_1__hS(l_values, jm_getStreet_0(l_address))
+            jm_add_1__hS(l_values, jm_getCity_0(l_address))
+            jm_add_1__hS(l_values, jm_getState_0(l_address))
+            jm_add_1__hS(l_values, jm_getCode_0(l_address))
+            jm_add_1__hS(l_values, jm_getCountry_0(l_address))
+            l_calendar = Calendar__s_getInstance_0()
+            l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+            jm_add_1__hS(l_values, l_time)
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            jm_setDefault_1__hS(this_v, StreetAddressesEntity__u_getLastId_0(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
+            break
+    catch jx_N76562
+        jr_caught(jx_N76562)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-StreetAddressesEntity__m_update_1__pO = (this_v, p_address) ->
+StreetAddressesEntity__m_update_1__pO__xStreetAddress = (this_v, p_address) ->
     l_address = p_address
-    loop
-        l_addressHashMap = jm_toHashMap_0(l_address)
-        if (jexc != 0) then break
-        l_whereKeyValuePairs = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyValuePairs, StreetAddressData__sget_ID(), jm_getId_0(l_address))
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyValuePairs, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        AbSqlBean__m_updateWhere_2__hOO(this_v, l_whereKeyValuePairs, l_addressHashMap)
-        if (jexc != 0) then break
-        jm_setDefault_1__hS(this_v, jm_getId_0(l_address))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_59d9346e5db0e70c")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_addressHashMap = jm_toHashMap_0(l_address)
+            l_whereKeyValuePairs = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_whereKeyValuePairs, StreetAddressData__sget_ID(), jm_getId_0(l_address))
+            jm_put_2__hSS(l_whereKeyValuePairs, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap(this_v, l_whereKeyValuePairs, l_addressHashMap)
+            jm_setDefault_1__hS(this_v, jm_getId_0(l_address))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_59d9346e5db0e70c")))
+            break
+    catch jx_N77494
+        jr_caught(jx_N77494)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StreetAddressesEntity__m_getLastId_0 = (this_v) ->
@@ -166,139 +137,107 @@ StreetAddressesEntity__m_getLastId_0 = (this_v) ->
     return 0
     0
 StreetAddressesEntity__m_get_0 = (this_v) ->
-    loop
-        l_streetAddressVector = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        l_addressList = AbSqlBean__m_getRows_1__hO(this_v, l_keyAndValue)
-        if (jexc != 0) then break
-        l_size = jm_size_0(l_addressList)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N76792 = 1
+    try
         loop
-            if (!(jfirst_N76792 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N76792 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_addressHashMap = jm_get_1__hI(l_addressList, l_index)
-            if (jexc != 0) then break
-            l_streetAddress = StreetAddress__new_1(l_addressHashMap)
-            if (jexc != 0) then break
-            if ((if (l_streetAddress != 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_streetAddressVector, l_streetAddress)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_streetAddressVector
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_streetAddressVector = BasicArrayListD__new_0()
+            l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            l_addressList = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keyAndValue)
+            l_size = jm_size_0(l_addressList)
+            l_index = 0
+            jfirst_N78419 = 1
+            loop
+                if (!(jfirst_N78419 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N78419 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_addressHashMap = jm_get_1__hI(l_addressList, l_index)
+                l_streetAddress = StreetAddress__new_d_1(l_addressHashMap)
+                if ((if (l_streetAddress != 0) then 1 else 0) != 0) then jm_add_1__hO__xStreetAddress(l_streetAddressVector, l_streetAddress)
+            return l_streetAddressVector
+            break
+    catch jx_N78176
+        jr_caught(jx_N78176)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(StreetAddressesEntity__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(StreetAddressesEntity__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-StreetAddressesEntity__m_get_1__pO = (this_v, p_index) ->
+StreetAddressesEntity__m_get_1__pO__xInteger = (this_v, p_index) ->
     l_index = p_index
-    loop
-        l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_keyAndValue, StreetAddressData__sget_ID(), jm_toString_0(l_index))
-        if (jexc != 0) then break
-        l_addressHashMap = AbSqlBean__m_getRow_1__hO(this_v, l_keyAndValue)
-        if (jexc != 0) then break
-        if ((if (l_addressHashMap != 0) then 1 else 0) != 0)
-            return StreetAddress__new_1(l_addressHashMap)
-        else
-            return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            jm_put_2__hSS(l_keyAndValue, StreetAddressData__sget_ID(), jm_toString_0(l_index))
+            l_addressHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_keyAndValue)
+            if ((if (l_addressHashMap != 0) then 1 else 0) != 0)
+                return StreetAddress__new_d_1(l_addressHashMap)
+            else
+                return 0
+            break
+    catch jx_N78891
+        jr_caught(jx_N78891)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(StreetAddressesEntity__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(StreetAddressesEntity__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StreetAddressesEntity__m_getDefault_0 = (this_v) ->
-    loop
-        l_addressHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), StreetAddressData__sget_DEFAULT())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        l_addressHashMap = AbSqlBean__m_getRow_1__hO(this_v, l_updateKeyAndValue)
-        if (jexc != 0) then break
-        if ((if (l_addressHashMap != 0) then 1 else 0) != 0)
-            l_streetAddress = StreetAddress__new_1(l_addressHashMap)
-            if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")))
-                if (jexc != 0) then break
-            return l_streetAddress
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jr_str(jr_lit("jls_eb823205408558dd")), this_v, jr_str(jr_lit("jls_282e694791965893")))
-                if (jexc != 0) then break
-            return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_addressHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), StreetAddressData__sget_DEFAULT())
+            jm_put_2__hSS(l_updateKeyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            l_addressHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_updateKeyAndValue)
+            if ((if (l_addressHashMap != 0) then 1 else 0) != 0)
+                l_streetAddress = StreetAddress__new_d_1(l_addressHashMap)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")))
+                return l_streetAddress
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jr_str(jr_lit("jls_eb823205408558dd")), this_v, jr_str(jr_lit("jls_282e694791965893")))
+                return 0
+            break
+    catch jx_N79404
+        jr_caught(jx_N79404)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StreetAddressesEntity__m_setDefault_1__pS = (this_v, p_value) ->
     l_value = p_value
-    loop
-        l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_whereKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
-        if (jexc != 0) then break
-        l_streetAddress = jm_getDefault_0(this_v)
-        if (jexc != 0) then break
-        if ((if (l_streetAddress != 0) then 1 else 0) != 0)
-            jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-            if (jexc != 0) then break
-            jm_put_2__hSS(l_whereKeyAndValue, StreetAddressData__sget_ID(), jm_getId_0(l_streetAddress))
-            if (jexc != 0) then break
-            AbSqlBean__m_updateWhere_2__hOO(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
-            if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyAndValue, StreetAddressData__sget_ID(), l_value)
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), StreetAddressData__sget_DEFAULT())
-        if (jexc != 0) then break
-        AbSqlBean__m_updateWhere_2__hOO(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            l_whereKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_whereKeyAndValue, UserData__sget_USERNAME(), StreetAddressesEntity__uget_userName(this_v))
+            l_streetAddress = jm_getDefault_0(this_v)
+            if ((if (l_streetAddress != 0) then 1 else 0) != 0)
+                jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+                jm_put_2__hSS(l_whereKeyAndValue, StreetAddressData__sget_ID(), jm_getId_0(l_streetAddress))
+                AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
+            jm_put_2__hSS(l_whereKeyAndValue, StreetAddressData__sget_ID(), l_value)
+            jm_put_2__hSS(l_updateKeyAndValue, StreetAddressData__sget_DEFAULT(), StreetAddressData__sget_DEFAULT())
+            AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StreetAddressesEntity_String(StreetAddressesEntity__uget_logUtil(this_v), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
+            break
+    catch jx_N80167
+        jr_caught(jx_N80167)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dbb0600f85b7e908")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StreetAddressesEntity_String_Exception(StreetAddressesEntity__uget_logUtil(this_v), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dbb0600f85b7e908")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StreetAddressesEntity__m_getUserName_0 = (this_v) ->
@@ -307,14 +246,12 @@ StreetAddressesEntity__m_getUserName_0 = (this_v) ->
     0
 StreetAddressesEntity__m_createTableStatement_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hU(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StreetAddressesEntity__uget_sqlStrings(this_v))), jm_getTableName_0(this_v)), jgetf_START(StreetAddressesEntity__uget_sqlStrings(this_v))), StreetAddressData__sget_ID()), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), UserData__sget_USERNAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_DEFAULT()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_NAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_STREET()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_CITY()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_STATE()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_CODE()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_COUNTRY()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(StreetAddressesEntity__uget_sqlStrings(this_v))), StreetAddressData__sget_ID()), jgetf_END(StreetAddressesEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StreetAddressesEntity__uget_sqlStrings(this_v))), jm_getTableName_0(this_v)), jgetf_START(StreetAddressesEntity__uget_sqlStrings(this_v))), StreetAddressData__sget_ID()), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), UserData__sget_USERNAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_DEFAULT()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_NAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_STREET()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_CITY()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_STATE()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_CODE()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), StreetAddressData__sget_COUNTRY()), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(EntryData__s_getInstance_0())), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(StreetAddressesEntity__uget_sqlStrings(this_v))), StreetAddressData__sget_ID()), jgetf_END(StreetAddressesEntity__uget_sqlStrings(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 StreetAddressesEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
 StreetAddressesEntity__m_drop_0 = (this_v) ->

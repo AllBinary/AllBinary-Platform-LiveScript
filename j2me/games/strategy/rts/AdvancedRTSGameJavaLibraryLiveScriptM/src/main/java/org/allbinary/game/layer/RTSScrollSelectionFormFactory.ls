@@ -17,9 +17,14 @@
 # jclass RTSScrollSelectionFormFactory extends Object
 RTSScrollSelectionFormFactory__sinit = 0
 RTSScrollSelectionFormFactory__clinit = ->
+    if (RTSScrollSelectionFormFactory__sinit == 2) then return jr_clinitErroneous(jcid_RTSScrollSelectionFormFactory)
     if (RTSScrollSelectionFormFactory__sinit != 0) then return 0
     RTSScrollSelectionFormFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RTSScrollSelectionFormFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSScrollSelectionFormFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ RTSScrollSelectionFormFactory__initFields = (this_v) ->
     0
 RTSScrollSelectionFormFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RTSScrollSelectionFormFactory__initFields(this_v)
     0
 RTSScrollSelectionFormFactory__new_0 = ->
     RTSScrollSelectionFormFactory__clinit()
     this_v = jnew(jcid_RTSScrollSelectionFormFactory, jsize_RTSScrollSelectionFormFactory)
     RTSScrollSelectionFormFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RTSScrollSelectionFormFactory__s_getInstance_2__pSA = (p_formLabel, p_items) ->
@@ -42,18 +45,12 @@ RTSScrollSelectionFormFactory__s_getInstance_2__pSA = (p_formLabel, p_items) ->
     l_formLabel = p_formLabel
     l_items = p_items
     l_basicColorFactory = BasicColorFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_touchButtonLocationHelper = TouchButtonLocationHelper__new_0()
-    if (jexc != 0) then return 0
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_menuX = ji((jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper)))
-    if (jexc != 0) then return 0
     l_width = ji((jm_getLastWidth_0(l_displayInfo) - (ji(jr_imul(l_menuX, 2)))))
-    if (jexc != 0) then return 0
     l_menuRectangle = Rectangle__new_3(jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_menuX, 16), l_width, jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    return MultipleScrollSelectionHorizontalForm__s_createForm_7__hSAOUIUU(l_formLabel, l_items, l_menuRectangle, jgetf_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()), 0, jgetf_BLACK(l_basicColorFactory), jgetf_WHITE(l_basicColorFactory))
+    return MultipleScrollSelectionHorizontalForm__s_createForm_7__hSAOOIOO__xString_ABCustomItemA_Rectangle_FormType_int_BasicColor_BasicColor(l_formLabel, l_items, l_menuRectangle, jgetf_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()), 0, jgetf_BLACK(l_basicColorFactory), jgetf_WHITE(l_basicColorFactory))
     return 0
     0
 

@@ -27,10 +27,15 @@ AbTagData__sset_PARENT = (v) ->
     return v
     0
 AbTagData__clinit = ->
+    if (AbTagData__sinit == 2) then return jr_clinitErroneous(jcid_AbTagData)
     if (AbTagData__sinit != 0) then return 0
     AbTagData__sinit := 1
-    Object__clinit()
-    AbTagData__sv_PARENT := jr_str(jr_lit("jls_bd90d32f35f29456"))
+    try
+        Object__clinit()
+        AbTagData__sv_PARENT := jr_str(jr_lit("jls_bd90d32f35f29456"))
+    catch jx_clinit
+        AbTagData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbTagData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ AbTagData__initFields = (this_v) ->
     0
 AbTagData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbTagData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ AbTagData__new_0 = ->
     AbTagData__clinit()
     this_v = jnew(jcid_AbTagData, jsize_AbTagData)
     AbTagData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

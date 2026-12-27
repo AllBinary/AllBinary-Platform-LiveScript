@@ -27,10 +27,15 @@ InputAutomationModulesData__sset_NAME = (v) ->
     return v
     0
 InputAutomationModulesData__clinit = ->
+    if (InputAutomationModulesData__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationModulesData)
     if (InputAutomationModulesData__sinit != 0) then return 0
     InputAutomationModulesData__sinit := 1
-    Object__clinit()
-    InputAutomationModulesData__sv_NAME := jr_str(jr_lit("jls_a2842adb83a5d921"))
+    try
+        Object__clinit()
+        InputAutomationModulesData__sv_NAME := jr_str(jr_lit("jls_a2842adb83a5d921"))
+    catch jx_clinit
+        InputAutomationModulesData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationModulesData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ InputAutomationModulesData__initFields = (this_v) ->
     0
 InputAutomationModulesData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModulesData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ InputAutomationModulesData__new_0 = ->
     InputAutomationModulesData__clinit()
     this_v = jnew(jcid_InputAutomationModulesData, jsize_InputAutomationModulesData)
     InputAutomationModulesData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

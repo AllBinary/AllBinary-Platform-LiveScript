@@ -28,27 +28,29 @@ ThreedObjResources__sset_instance = (v) ->
     return v
     0
 ThreedObjResources__clinit = ->
+    if (ThreedObjResources__sinit == 2) then return jr_clinitErroneous(jcid_ThreedObjResources)
     if (ThreedObjResources__sinit != 0) then return 0
     ThreedObjResources__sinit := 1
-    Object__clinit()
-    ThreedObjResources__sv_instance := ThreedObjResources__new_0()
+    try
+        Object__clinit()
+        ThreedObjResources__sv_instance := ThreedObjResources__new_0()
+    catch jx_clinit
+        ThreedObjResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThreedObjResources__initFields = (this_v) ->
     ThreedObjResources__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 ThreedObjResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThreedObjResources__initFields(this_v)
     0
 ThreedObjResources__new_0 = ->
     ThreedObjResources__clinit()
     this_v = jnew(jcid_ThreedObjResources, jsize_ThreedObjResources)
     ThreedObjResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThreedObjResources__s_getInstance_0 = ->
@@ -59,7 +61,6 @@ ThreedObjResources__s_getInstance_0 = ->
 ThreedObjResources__m_get_1__pS = (this_v, p_resourceName) ->
     l_resourceName = p_resourceName
     l_resourceName2 = jm_get_1__hS(ThreedObjResources__uget_hashtable(this_v), l_resourceName)
-    if (jexc != 0) then return 0
     if ((if (l_resourceName2 != 0) then 1 else 0) != 0) then return l_resourceName2
     return l_resourceName
     return 0

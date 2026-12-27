@@ -27,10 +27,15 @@ LogConfigTypes__sset_LOGGING = (v) ->
     return v
     0
 LogConfigTypes__clinit = ->
+    if (LogConfigTypes__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigTypes)
     if (LogConfigTypes__sinit != 0) then return 0
     LogConfigTypes__sinit := 1
-    Object__clinit()
-    LogConfigTypes__sv_LOGGING := BasicArrayListD__new_0()
+    try
+        Object__clinit()
+        LogConfigTypes__sv_LOGGING := BasicArrayListD__new_0()
+    catch jx_clinit
+        LogConfigTypes__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigTypes__initFields = (this_v) ->
@@ -38,7 +43,6 @@ LogConfigTypes__initFields = (this_v) ->
     0
 LogConfigTypes__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigTypes__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ LogConfigTypes__new_0 = ->
     LogConfigTypes__clinit()
     this_v = jnew(jcid_LogConfigTypes, jsize_LogConfigTypes)
     LogConfigTypes__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

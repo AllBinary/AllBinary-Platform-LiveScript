@@ -27,10 +27,15 @@ LogUtil__sset_instance = (v) ->
     return v
     0
 LogUtil__clinit = ->
+    if (LogUtil__sinit == 2) then return jr_clinitErroneous(jcid_LogUtil)
     if (LogUtil__sinit != 0) then return 0
     LogUtil__sinit := 1
-    Object__clinit()
-    LogUtil__sv_instance := LogUtil__new_0()
+    try
+        Object__clinit()
+        LogUtil__sv_instance := LogUtil__new_0()
+    catch jx_clinit
+        LogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ LogUtil__s_getInstance_0 = ->
     0
 LogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogUtil__initFields(this_v)
     return 0
     0
@@ -51,14 +55,13 @@ LogUtil__new_0 = ->
     LogUtil__clinit()
     this_v = jnew(jcid_LogUtil, jsize_LogUtil)
     LogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogUtil__m_putP_1__pO = (this_v, p_log) ->
+LogUtil__m_putP_1__pO__xLog = (this_v, p_log) ->
     l_log = p_log
     return 0
     0
-LogUtil__m_putF_3__pSOS = (this_v, p_specialMessage, p_anyType, p_functionName) ->
+LogUtil__m_putF_3__pSOS__xString_Any_String = (this_v, p_specialMessage, p_anyType, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
@@ -70,7 +73,7 @@ LogUtil__m_putFS_3__pSSS = (this_v, p_specialMessage, p_className, p_functionNam
     l_functionName = p_functionName
     return 0
     0
-LogUtil__m_put_4__pSOSO = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception) ->
+LogUtil__m_put_4__pSOSO__xString_Any_String_Any = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName

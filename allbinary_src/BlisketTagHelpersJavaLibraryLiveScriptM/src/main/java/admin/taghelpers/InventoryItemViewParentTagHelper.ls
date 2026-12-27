@@ -27,10 +27,15 @@ InventoryItemViewParentTagHelper__sset_instance = (v) ->
     return v
     0
 InventoryItemViewParentTagHelper__clinit = ->
+    if (InventoryItemViewParentTagHelper__sinit == 2) then return jr_clinitErroneous(jcid_InventoryItemViewParentTagHelper)
     if (InventoryItemViewParentTagHelper__sinit != 0) then return 0
     InventoryItemViewParentTagHelper__sinit := 1
-    Object__clinit()
-    InventoryItemViewParentTagHelper__sv_instance := InventoryItemViewParentTagHelper__new_0()
+    try
+        Object__clinit()
+        InventoryItemViewParentTagHelper__sv_instance := InventoryItemViewParentTagHelper__new_0()
+    catch jx_clinit
+        InventoryItemViewParentTagHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryItemViewParentTagHelper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ InventoryItemViewParentTagHelper__initFields = (this_v) ->
     0
 InventoryItemViewParentTagHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InventoryItemViewParentTagHelper__initFields(this_v)
     0
 InventoryItemViewParentTagHelper__new_0 = ->
     InventoryItemViewParentTagHelper__clinit()
     this_v = jnew(jcid_InventoryItemViewParentTagHelper, jsize_InventoryItemViewParentTagHelper)
     InventoryItemViewParentTagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventoryItemViewParentTagHelper__s_getInstance_0 = ->
@@ -53,99 +56,66 @@ InventoryItemViewParentTagHelper__s_getInstance_0 = ->
     return InventoryItemViewParentTagHelper__sget_instance()
     return 0
     0
-InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO = (this_v, p_inventoryTag) ->
+InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = (this_v, p_inventoryTag) ->
     l_inventoryTag = p_inventoryTag
     if ((if (l_inventoryTag != 0) then 1 else 0) != 0)
-        jm_checkForValidationViewHelper_1__hU(this_v, jm_getHelper_0(l_inventoryTag))
-        if (jexc != 0) then return 0
+        jm_checkForValidationViewHelper_1__hO__xAny(this_v, jm_getHelper_0(l_inventoryTag))
         l_validationViewHelper = jm_getHelper_0(l_inventoryTag)
-        if (jexc != 0) then return 0
         l_viewObject = jm_getViewObject_0(l_validationViewHelper)
-        if (jexc != 0) then return 0
         if ((if (jm_getTypeId_0(l_viewObject) != InventoryItemView__sget_TYPE_ID()) then 1 else 0) != 0)
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ca9b019202ba12fb")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ee5d87c39e697684")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
-            if (jexc != 0) then return 0
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
-            if (jexc != 0) then return 0
         return l_viewObject
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_fa79afaa9fa29121"))))
-        if (jexc != 0) then return 0
     return 0
     0
-InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO = (this_v, p_inventoryTag) ->
+InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = (this_v, p_inventoryTag) ->
     l_inventoryTag = p_inventoryTag
     if ((if (l_inventoryTag != 0) then 1 else 0) != 0)
-        jm_checkForValidationViewHelper_1__hU(this_v, jm_getHelper_0(l_inventoryTag))
-        if (jexc != 0) then return 0
+        jm_checkForValidationViewHelper_1__hO__xAny(this_v, jm_getHelper_0(l_inventoryTag))
         l_validationViewHelper = jm_getHelper_0(l_inventoryTag)
-        if (jexc != 0) then return 0
         l_viewObject = jm_getViewObject_0(l_validationViewHelper)
-        if (jexc != 0) then return 0
         if ((if (jm_getTypeId_0(l_viewObject) != DownloadableInventoryItemView__sget_TYPE_ID()) then 1 else 0) != 0)
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ca9b019202ba12fb")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e04742ac5d205f34")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
-            if (jexc != 0) then return 0
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
-            if (jexc != 0) then return 0
         return l_viewObject
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_fa79afaa9fa29121"))))
-        if (jexc != 0) then return 0
     return 0
     0
-InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO = (this_v, p_inventoryTag) ->
+InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = (this_v, p_inventoryTag) ->
     l_inventoryTag = p_inventoryTag
     if ((if (l_inventoryTag != 0) then 1 else 0) != 0)
-        jm_checkForValidationViewHelper_1__hU(this_v, jm_getHelper_0(l_inventoryTag))
-        if (jexc != 0) then return 0
+        jm_checkForValidationViewHelper_1__hO__xAny(this_v, jm_getHelper_0(l_inventoryTag))
         l_validationViewHelper = jm_getHelper_0(l_inventoryTag)
-        if (jexc != 0) then return 0
         l_viewObject = jm_getViewObject_0(l_validationViewHelper)
-        if (jexc != 0) then return 0
         if ((if (((if (jm_getTypeId_0(l_viewObject) != InventoryItemView__sget_TYPE_ID()) then 1 else 0) != 0) && ((if (jm_getTypeId_0(l_viewObject) != DownloadableInventoryItemView__sget_TYPE_ID()) then 1 else 0) != 0)) then 1 else 0) != 0)
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ca9b019202ba12fb")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_34ed82b93bf47896")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getHelper_0(l_inventoryTag)))
-            if (jexc != 0) then return 0
             jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
-            if (jexc != 0) then return 0
         return l_viewObject
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_fa79afaa9fa29121"))))
-        if (jexc != 0) then return 0
     return 0
     0
-InventoryItemViewParentTagHelper__m_checkForValidationViewHelper_1__pO = (this_v, p_helperObject) ->
+InventoryItemViewParentTagHelper__m_checkForValidationViewHelper_1__pO__xAny = (this_v, p_helperObject) ->
     l_helperObject = p_helperObject
     if (jnot((jisa(jclass(l_helperObject), jcid_ValidationViewHelper))) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ca9b019202ba12fb")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_177612fc5024addf")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_91e908c317463fcd")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_helperObject))
-        if (jexc != 0) then return 0
         jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

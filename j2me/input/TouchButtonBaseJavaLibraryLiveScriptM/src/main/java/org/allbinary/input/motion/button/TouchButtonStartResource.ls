@@ -27,10 +27,15 @@ TouchButtonStartResource__sset_instance = (v) ->
     return v
     0
 TouchButtonStartResource__clinit = ->
+    if (TouchButtonStartResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonStartResource)
     if (TouchButtonStartResource__sinit != 0) then return 0
     TouchButtonStartResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonStartResource__sv_instance := TouchButtonStartResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonStartResource__sv_instance := TouchButtonStartResource__new_0()
+    catch jx_clinit
+        TouchButtonStartResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonStartResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonStartResource__s_getInstance_0 = ->
     0
 TouchButtonStartResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_749bcc95e4a0b809")), jr_str(jr_lit("jls_6b456b2de18e4e1b")))
-    if (jexc != 0) then return 0
     TouchButtonStartResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonStartResource__new_0 = ->
     TouchButtonStartResource__clinit()
     this_v = jnew(jcid_TouchButtonStartResource, jsize_TouchButtonStartResource)
     TouchButtonStartResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

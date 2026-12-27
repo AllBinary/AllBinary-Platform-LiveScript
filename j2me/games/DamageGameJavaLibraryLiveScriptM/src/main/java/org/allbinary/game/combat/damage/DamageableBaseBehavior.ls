@@ -27,10 +27,15 @@ DamageableBaseBehavior__sset_instance = (v) ->
     return v
     0
 DamageableBaseBehavior__clinit = ->
+    if (DamageableBaseBehavior__sinit == 2) then return jr_clinitErroneous(jcid_DamageableBaseBehavior)
     if (DamageableBaseBehavior__sinit != 0) then return 0
     DamageableBaseBehavior__sinit := 1
-    Object__clinit()
-    DamageableBaseBehavior__sv_instance := DamageableBaseBehavior__new_0()
+    try
+        Object__clinit()
+        DamageableBaseBehavior__sv_instance := DamageableBaseBehavior__new_0()
+    catch jx_clinit
+        DamageableBaseBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DamageableBaseBehavior__initFields = (this_v) ->
@@ -38,14 +43,12 @@ DamageableBaseBehavior__initFields = (this_v) ->
     0
 DamageableBaseBehavior__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DamageableBaseBehavior__initFields(this_v)
     0
 DamageableBaseBehavior__new_0 = ->
     DamageableBaseBehavior__clinit()
     this_v = jnew(jcid_DamageableBaseBehavior, jsize_DamageableBaseBehavior)
     DamageableBaseBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DamageableBaseBehavior__s_getInstance_0 = ->

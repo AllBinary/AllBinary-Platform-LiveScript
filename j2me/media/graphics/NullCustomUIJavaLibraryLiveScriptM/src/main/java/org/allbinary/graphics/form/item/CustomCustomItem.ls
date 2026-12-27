@@ -4,16 +4,19 @@
 # jfield CustomCustomItem updateMyFontProcessor myFontProcessor
 CustomCustomItem__sinit = 0
 CustomCustomItem__clinit = ->
+    if (CustomCustomItem__sinit == 2) then return jr_clinitErroneous(jcid_CustomCustomItem)
     if (CustomCustomItem__sinit != 0) then return 0
     CustomCustomItem__sinit := 1
-    ABCustomItem__clinit()
+    try
+        ABCustomItem__clinit()
+    catch jx_clinit
+        CustomCustomItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomCustomItem__initFields = (this_v) ->
     CustomCustomItem__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     CustomCustomItem__uset_myFontProcessor(this_v, CustomCustomItem__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 CustomCustomItem__init_3 = (this_v, p_label, p_backgroundBasicColor, p_foregroundBasicColor) ->
@@ -21,7 +24,6 @@ CustomCustomItem__init_3 = (this_v, p_label, p_backgroundBasicColor, p_foregroun
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABCustomItem__init_3(this_v, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     CustomCustomItem__initFields(this_v)
     return 0
     0
@@ -29,10 +31,9 @@ CustomCustomItem__new_3 = (p_label, p_backgroundBasicColor, p_foregroundBasicCol
     CustomCustomItem__clinit()
     this_v = jnew(jcid_CustomCustomItem, jsize_CustomCustomItem)
     CustomCustomItem__init_3(this_v, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-CustomCustomItem__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+CustomCustomItem__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

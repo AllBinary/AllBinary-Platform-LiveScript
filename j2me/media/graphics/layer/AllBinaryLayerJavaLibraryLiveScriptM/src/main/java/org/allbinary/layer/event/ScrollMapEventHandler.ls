@@ -27,10 +27,15 @@ ScrollMapEventHandler__sset_SINGLETON = (v) ->
     return v
     0
 ScrollMapEventHandler__clinit = ->
+    if (ScrollMapEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_ScrollMapEventHandler)
     if (ScrollMapEventHandler__sinit != 0) then return 0
     ScrollMapEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    ScrollMapEventHandler__sv_SINGLETON := ScrollMapEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        ScrollMapEventHandler__sv_SINGLETON := ScrollMapEventHandler__new_0()
+    catch jx_clinit
+        ScrollMapEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollMapEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ ScrollMapEventHandler__initFields = (this_v) ->
     0
 ScrollMapEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     ScrollMapEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ ScrollMapEventHandler__new_0 = ->
     ScrollMapEventHandler__clinit()
     this_v = jnew(jcid_ScrollMapEventHandler, jsize_ScrollMapEventHandler)
     ScrollMapEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScrollMapEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ ScrollMapEventHandler__s_getInstance_0 = ->
     return ScrollMapEventHandler__sget_SINGLETON()
     return 0
     0
-ScrollMapEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+ScrollMapEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_scrollMapEventListenerInterface = (l_eventListenerInterface)
-    jm_onMoveEvent_1__hO(l_scrollMapEventListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onMoveEvent_1__hO__xScrollMapEvent(l_scrollMapEventListenerInterface, l_eventObject)
     return 0
     0
 

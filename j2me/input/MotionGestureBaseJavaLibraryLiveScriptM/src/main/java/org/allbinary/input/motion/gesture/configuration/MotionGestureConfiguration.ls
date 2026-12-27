@@ -18,33 +18,29 @@
 # jfield MotionGestureConfiguration diagonalMotionGestureAllowed diagonalTolerance minimumMotionGesture button color executingActions mouseButtonMask activeCommands
 MotionGestureConfiguration__sinit = 0
 MotionGestureConfiguration__clinit = ->
+    if (MotionGestureConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_MotionGestureConfiguration)
     if (MotionGestureConfiguration__sinit != 0) then return 0
     MotionGestureConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionGestureConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionGestureConfiguration__initFields = (this_v) ->
     MotionGestureConfiguration__uset_diagonalMotionGestureAllowed(this_v, 1)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_diagonalTolerance(this_v, 7)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_minimumMotionGesture(this_v, 9)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_button(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_color(this_v, jgetf_BLUE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_executingActions(this_v, 1)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_mouseButtonMask(this_v, 0)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__uset_activeCommands(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MotionGestureConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionGestureConfiguration__initFields(this_v)
     return 0
     0
@@ -52,19 +48,16 @@ MotionGestureConfiguration__new_0 = ->
     MotionGestureConfiguration__clinit()
     this_v = jnew(jcid_MotionGestureConfiguration, jsize_MotionGestureConfiguration)
     MotionGestureConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MotionGestureConfiguration__m_addMotionGestureAction_2__pOO = (this_v, p_list, p_commandAction) ->
+MotionGestureConfiguration__m_addMotionGestureAction_2__pOO__xBasicArrayList_CompleteMotionGestureInputEvent = (this_v, p_list, p_commandAction) ->
     l_list = p_list
     l_commandAction = p_commandAction
-    jm_add_1__hO(MotionGestureConfiguration__uget_activeCommands(this_v), MotionGestureToMotionGestureActionAssociation__new_2(l_list, l_commandAction))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xMotionGestureToMotionGestureActionAssociation(MotionGestureConfiguration__uget_activeCommands(this_v), MotionGestureToMotionGestureActionAssociation__new_2(l_list, l_commandAction))
     return 0
     0
 MotionGestureConfiguration__m_clearMotionGestureAction_0 = (this_v) ->
     jm_clear_0(MotionGestureConfiguration__uget_activeCommands(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 MotionGestureConfiguration__m_getAssociateCommandActionsList_0 = (this_v) ->
@@ -120,7 +113,7 @@ MotionGestureConfiguration__m_getColor_0 = (this_v) ->
     return MotionGestureConfiguration__uget_color(this_v)
     return 0
     0
-MotionGestureConfiguration__m_setColor_1__pO = (this_v, p_color) ->
+MotionGestureConfiguration__m_setColor_1__pO__xBasicColor = (this_v, p_color) ->
     l_color = p_color
     MotionGestureConfiguration__uset_color(this_v, l_color)
     return 0

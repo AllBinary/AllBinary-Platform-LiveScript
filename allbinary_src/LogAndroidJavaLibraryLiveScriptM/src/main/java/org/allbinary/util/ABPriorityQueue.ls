@@ -17,9 +17,14 @@
 # jclass ABPriorityQueue extends PriorityQueue
 ABPriorityQueue__sinit = 0
 ABPriorityQueue__clinit = ->
+    if (ABPriorityQueue__sinit == 2) then return jr_clinitErroneous(jcid_ABPriorityQueue)
     if (ABPriorityQueue__sinit != 0) then return 0
     ABPriorityQueue__sinit := 1
-    PriorityQueue__clinit()
+    try
+        PriorityQueue__clinit()
+    catch jx_clinit
+        ABPriorityQueue__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABPriorityQueue__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABPriorityQueue__initFields = (this_v) ->
     0
 ABPriorityQueue__init_0 = (this_v) ->
     PriorityQueue__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABPriorityQueue__initFields(this_v)
     0
 ABPriorityQueue__new_0 = ->
     ABPriorityQueue__clinit()
     this_v = jnew(jcid_ABPriorityQueue, jsize_ABPriorityQueue)
     ABPriorityQueue__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -17,9 +17,14 @@
 # jclass ABHashMap extends HashMap
 ABHashMap__sinit = 0
 ABHashMap__clinit = ->
+    if (ABHashMap__sinit == 2) then return jr_clinitErroneous(jcid_ABHashMap)
     if (ABHashMap__sinit != 0) then return 0
     ABHashMap__sinit := 1
-    HashMap__clinit()
+    try
+        HashMap__clinit()
+    catch jx_clinit
+        ABHashMap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABHashMap__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABHashMap__initFields = (this_v) ->
     0
 ABHashMap__init_0 = (this_v) ->
     HashMap__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABHashMap__initFields(this_v)
     0
 ABHashMap__new_0 = ->
     ABHashMap__clinit()
     this_v = jnew(jcid_ABHashMap, jsize_ABHashMap)
     ABHashMap__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

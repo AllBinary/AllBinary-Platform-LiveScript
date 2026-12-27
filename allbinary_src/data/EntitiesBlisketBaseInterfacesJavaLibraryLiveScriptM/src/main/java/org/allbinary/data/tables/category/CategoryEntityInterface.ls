@@ -20,8 +20,14 @@
 # jabstract CategoryEntityInterface update_1
 CategoryEntityInterface__sinit = 0
 CategoryEntityInterface__clinit = ->
+    if (CategoryEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryEntityInterface)
     if (CategoryEntityInterface__sinit != 0) then return 0
     CategoryEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,59 +18,55 @@
 # jfield GameKeyFromMotionGestureEventListener logUtil previousGameKeyEvent
 GameKeyFromMotionGestureEventListener__sinit = 0
 GameKeyFromMotionGestureEventListener__clinit = ->
+    if (GameKeyFromMotionGestureEventListener__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyFromMotionGestureEventListener)
     if (GameKeyFromMotionGestureEventListener__sinit != 0) then return 0
     GameKeyFromMotionGestureEventListener__sinit := 1
-    CompleteMotionGestureInputEventListener__clinit()
+    try
+        CompleteMotionGestureInputEventListener__clinit()
+    catch jx_clinit
+        GameKeyFromMotionGestureEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyFromMotionGestureEventListener__initFields = (this_v) ->
     GameKeyFromMotionGestureEventListener__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(this_v, GameKeyEvent__sget_NONE())
-    if (jexc != 0) then return 0
     return 0
     0
 GameKeyFromMotionGestureEventListener__init_0 = (this_v) ->
     CompleteMotionGestureInputEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameKeyFromMotionGestureEventListener__initFields(this_v)
     0
 GameKeyFromMotionGestureEventListener__new_0 = ->
     GameKeyFromMotionGestureEventListener__clinit()
     this_v = jnew(jcid_GameKeyFromMotionGestureEventListener, jsize_GameKeyFromMotionGestureEventListener)
     GameKeyFromMotionGestureEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameKeyFromMotionGestureEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+GameKeyFromMotionGestureEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_GameKeyFromMotionGestureEventListener(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = (this_v, p_completeMotionGestureInputEvent) ->
+GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = (this_v, p_completeMotionGestureInputEvent) ->
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
-    loop
-        l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
-        l_gameKeyEvent = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent)
-        if (jexc != 0) then break
-        if ((if (l_gameKeyEvent != GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v)) then 1 else 0) != 0)
-            if ((if (GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v) != GameKeyEvent__sget_NONE()) then 1 else 0) != 0)
-                jm_fireEvent_1__hO(UpGameKeyEventHandler__s_getInstance_0(), GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v))
-                if (jexc != 0) then break
-            GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(this_v, l_gameKeyEvent)
-            if ((if (((if (l_gameKeyEvent != 0) then 1 else 0) != 0) && ((if (l_gameKeyEvent != GameKeyEvent__sget_NONE()) then 1 else 0) != 0)) then 1 else 0) != 0)
-                jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent)
-                if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
+            l_gameKeyEvent = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent)
+            if ((if (l_gameKeyEvent != GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v)) then 1 else 0) != 0)
+                if ((if (GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v) != GameKeyEvent__sget_NONE()) then 1 else 0) != 0) then jm_fireEvent_1__hO__xGameKeyEvent(UpGameKeyEventHandler__s_getInstance_0(), GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent(this_v))
+                GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent(this_v, l_gameKeyEvent)
+                if ((if (((if (l_gameKeyEvent != 0) then 1 else 0) != 0) && ((if (l_gameKeyEvent != GameKeyEvent__sget_NONE()) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_fireEvent_1__hO__xGameKeyEvent(DownGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent)
+            break
+    catch jx_N69228
+        jr_caught(jx_N69228)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(GameKeyFromMotionGestureEventListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_0dc656ae0e2d8f4c")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_GameKeyFromMotionGestureEventListener_String_Exception(GameKeyFromMotionGestureEventListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_0dc656ae0e2d8f4c")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

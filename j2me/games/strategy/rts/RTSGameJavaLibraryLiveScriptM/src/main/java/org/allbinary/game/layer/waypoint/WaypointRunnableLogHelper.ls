@@ -27,10 +27,15 @@ WaypointRunnableLogHelper__sset_instance = (v) ->
     return v
     0
 WaypointRunnableLogHelper__clinit = ->
+    if (WaypointRunnableLogHelper__sinit == 2) then return jr_clinitErroneous(jcid_WaypointRunnableLogHelper)
     if (WaypointRunnableLogHelper__sinit != 0) then return 0
     WaypointRunnableLogHelper__sinit := 1
-    Object__clinit()
-    WaypointRunnableLogHelper__sv_instance := WaypointRunnableLogHelper__new_0()
+    try
+        Object__clinit()
+        WaypointRunnableLogHelper__sv_instance := WaypointRunnableLogHelper__new_0()
+    catch jx_clinit
+        WaypointRunnableLogHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointRunnableLogHelper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ WaypointRunnableLogHelper__initFields = (this_v) ->
     0
 WaypointRunnableLogHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return WaypointRunnableLogHelper__initFields(this_v)
     0
 WaypointRunnableLogHelper__new_0 = ->
     WaypointRunnableLogHelper__clinit()
     this_v = jnew(jcid_WaypointRunnableLogHelper, jsize_WaypointRunnableLogHelper)
     WaypointRunnableLogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointRunnableLogHelper__s_getInstance_0 = ->
@@ -53,11 +56,11 @@ WaypointRunnableLogHelper__s_getInstance_0 = ->
     return WaypointRunnableLogHelper__sget_instance()
     return 0
     0
-WaypointRunnableLogHelper__m_start_1__pO = (this_v, p_pathFindingLayerInterface) ->
+WaypointRunnableLogHelper__m_start_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     return 0
     0
-WaypointRunnableLogHelper__m_end_1__pO = (this_v, p_pathFindingLayerInterface) ->
+WaypointRunnableLogHelper__m_end_1__pO__xPathFindingLayerInterface = (this_v, p_pathFindingLayerInterface) ->
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     return 0
     0

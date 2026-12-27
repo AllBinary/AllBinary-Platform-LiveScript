@@ -28,35 +28,33 @@ GameTypeFactory__sset_instance = (v) ->
     return v
     0
 GameTypeFactory__clinit = ->
+    if (GameTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameTypeFactory)
     if (GameTypeFactory__sinit != 0) then return 0
     GameTypeFactory__sinit := 1
-    Object__clinit()
-    GameTypeFactory__sv_instance := GameTypeFactory__new_0()
+    try
+        Object__clinit()
+        GameTypeFactory__sv_instance := GameTypeFactory__new_0()
+    catch jx_clinit
+        GameTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameTypeFactory__initFields = (this_v) ->
     GameTypeFactory__uset_NULL_GAME_TYPE_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     GameTypeFactory__uset_NONE(this_v, GameType__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     GameTypeFactory__uset_SINGLE_PLAYER(this_v, GameType__new_1(jr_str(jr_lit("jls_d30d203706bf7168"))))
-    if (jexc != 0) then return 0
     GameTypeFactory__uset_MULTI_PLAYER(this_v, GameType__new_1(jr_str(jr_lit("jls_1520be9926d0b504"))))
-    if (jexc != 0) then return 0
     GameTypeFactory__uset_BOT(this_v, GameType__new_1(jr_str(jr_lit("jls_641326b1300af69b"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GameTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameTypeFactory__initFields(this_v)
     0
 GameTypeFactory__new_0 = ->
     GameTypeFactory__clinit()
     this_v = jnew(jcid_GameTypeFactory, jsize_GameTypeFactory)
     GameTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameTypeFactory__s_getInstance_0 = ->

@@ -18,9 +18,14 @@
 # jfield CommandTextItem command
 CommandTextItem__sinit = 0
 CommandTextItem__clinit = ->
+    if (CommandTextItem__sinit == 2) then return jr_clinitErroneous(jcid_CommandTextItem)
     if (CommandTextItem__sinit != 0) then return 0
     CommandTextItem__sinit := 1
-    ABTextItem__clinit()
+    try
+        ABTextItem__clinit()
+    catch jx_clinit
+        CommandTextItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommandTextItem__initFields = (this_v) ->
@@ -33,7 +38,6 @@ CommandTextItem__init_5 = (this_v, p_command, p_layout, p_altText, p_backgroundB
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABTextItem__init_5(this_v, jm_getLabel_0(l_command), l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     CommandTextItem__initFields(this_v)
     CommandTextItem__uset_command(this_v, l_command)
     return 0
@@ -42,7 +46,6 @@ CommandTextItem__new_5 = (p_command, p_layout, p_altText, p_backgroundBasicColor
     CommandTextItem__clinit()
     this_v = jnew(jcid_CommandTextItem, jsize_CommandTextItem)
     CommandTextItem__init_5(this_v, p_command, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommandTextItem__m_isFocusable_0 = (this_v) ->

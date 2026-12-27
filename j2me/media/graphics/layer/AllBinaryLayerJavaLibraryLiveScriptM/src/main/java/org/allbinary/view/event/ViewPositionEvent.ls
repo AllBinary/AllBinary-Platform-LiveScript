@@ -17,9 +17,14 @@
 # jclass ViewPositionEvent extends AllBinaryEventObject
 ViewPositionEvent__sinit = 0
 ViewPositionEvent__clinit = ->
+    if (ViewPositionEvent__sinit == 2) then return jr_clinitErroneous(jcid_ViewPositionEvent)
     if (ViewPositionEvent__sinit != 0) then return 0
     ViewPositionEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        ViewPositionEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewPositionEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ViewPositionEvent__initFields = (this_v) ->
 ViewPositionEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     ViewPositionEvent__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ ViewPositionEvent__new_1 = (p_anyType) ->
     ViewPositionEvent__clinit()
     this_v = jnew(jcid_ViewPositionEvent, jsize_ViewPositionEvent)
     ViewPositionEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 

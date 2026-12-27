@@ -18,9 +18,14 @@
 # jfield PointsLayer points
 PointsLayer__sinit = 0
 PointsLayer__clinit = ->
+    if (PointsLayer__sinit == 2) then return jr_clinitErroneous(jcid_PointsLayer)
     if (PointsLayer__sinit != 0) then return 0
     PointsLayer__sinit := 1
-    AllBinaryLayer__clinit()
+    try
+        AllBinaryLayer__clinit()
+    catch jx_clinit
+        PointsLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PointsLayer__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PointsLayer__initFields = (this_v) ->
 PointsLayer__init_1 = (this_v, p_points) ->
     l_points = p_points
     AllBinaryLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0), ViewPosition__s_getInstanceD_0())
-    if (jexc != 0) then return 0
     PointsLayer__initFields(this_v)
     PointsLayer__uset_points(this_v, l_points)
     return 0
@@ -38,17 +42,15 @@ PointsLayer__new_1 = (p_points) ->
     PointsLayer__clinit()
     this_v = jnew(jcid_PointsLayer, jsize_PointsLayer)
     PointsLayer__init_1(this_v, p_points)
-    if (jexc != 0) then return 0
     return this_v
     0
-PointsLayer__m_paint_1__pO = (this_v, p_graphics) ->
+PointsLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-PointsLayer__m_visit_1__pO = (this_v, p_scoreableInterface) ->
+PointsLayer__m_visit_1__pO__xScoreableInterface = (this_v, p_scoreableInterface) ->
     l_scoreableInterface = p_scoreableInterface
     jm_addPoints_1__hI(l_scoreableInterface, PointsLayer__uget_points(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

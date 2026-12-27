@@ -19,8 +19,14 @@
 # jabstract InputAutomationBundleActivatorListenerInterface useServices_0
 InputAutomationBundleActivatorListenerInterface__sinit = 0
 InputAutomationBundleActivatorListenerInterface__clinit = ->
+    if (InputAutomationBundleActivatorListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationBundleActivatorListenerInterface)
     if (InputAutomationBundleActivatorListenerInterface__sinit != 0) then return 0
     InputAutomationBundleActivatorListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InputAutomationBundleActivatorListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

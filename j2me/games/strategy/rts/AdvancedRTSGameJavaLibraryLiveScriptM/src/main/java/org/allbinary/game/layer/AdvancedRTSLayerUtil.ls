@@ -26,10 +26,15 @@ AdvancedRTSLayerUtil__sset_instance = (v) ->
     return v
     0
 AdvancedRTSLayerUtil__clinit = ->
+    if (AdvancedRTSLayerUtil__sinit == 2) then return jr_clinitErroneous(jcid_AdvancedRTSLayerUtil)
     if (AdvancedRTSLayerUtil__sinit != 0) then return 0
     AdvancedRTSLayerUtil__sinit := 1
-    Object__clinit()
-    AdvancedRTSLayerUtil__sv_instance := AdvancedRTSLayerUtil__new_0()
+    try
+        Object__clinit()
+        AdvancedRTSLayerUtil__sv_instance := AdvancedRTSLayerUtil__new_0()
+    catch jx_clinit
+        AdvancedRTSLayerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvancedRTSLayerUtil__initFields = (this_v) ->
@@ -37,14 +42,12 @@ AdvancedRTSLayerUtil__initFields = (this_v) ->
     0
 AdvancedRTSLayerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AdvancedRTSLayerUtil__initFields(this_v)
     0
 AdvancedRTSLayerUtil__new_0 = ->
     AdvancedRTSLayerUtil__clinit()
     this_v = jnew(jcid_AdvancedRTSLayerUtil, jsize_AdvancedRTSLayerUtil)
     AdvancedRTSLayerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvancedRTSLayerUtil__s_getInstance_0 = ->
@@ -52,12 +55,10 @@ AdvancedRTSLayerUtil__s_getInstance_0 = ->
     return AdvancedRTSLayerUtil__sget_instance()
     return 0
     0
-AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO = (this_v, p_baseRaceTrackGeographicMap) ->
+AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap = (this_v, p_baseRaceTrackGeographicMap) ->
     l_baseRaceTrackGeographicMap = p_baseRaceTrackGeographicMap
-    l_hashtable = jm_createFakeRTSLayerHashtable_1__hO(RTSLayerUtil__s_getInstance_0(), l_baseRaceTrackGeographicMap)
-    if (jexc != 0) then return 0
-    jm_put_2__hUU(l_hashtable, WorkWaypoint__sget_ID(), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 50))
-    if (jexc != 0) then return 0
+    l_hashtable = jm_createFakeRTSLayerHashtable_1__hO__xBaseRaceTrackGeographicMap(RTSLayerUtil__s_getInstance_0(), l_baseRaceTrackGeographicMap)
+    jm_put_2__hOO__xInteger_Integer(l_hashtable, WorkWaypoint__sget_ID(), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 50))
     return l_hashtable
     return 0
     0

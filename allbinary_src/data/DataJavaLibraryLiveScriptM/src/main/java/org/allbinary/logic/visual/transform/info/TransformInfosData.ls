@@ -28,28 +28,27 @@ TransformInfosData__sset_instance = (v) ->
     return v
     0
 TransformInfosData__clinit = ->
+    if (TransformInfosData__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfosData)
     if (TransformInfosData__sinit != 0) then return 0
     TransformInfosData__sinit := 1
-    Object__clinit()
-    TransformInfosData__sv_instance := TransformInfosData__new_0()
+    try
+        Object__clinit()
+        TransformInfosData__sv_instance := TransformInfosData__new_0()
+    catch jx_clinit
+        TransformInfosData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfosData__initFields = (this_v) ->
     TransformInfosData__uset_NAME(this_v, jr_str(jr_lit("jls_16db2ccae0d72f23")))
-    if (jexc != 0) then return 0
     TransformInfosData__uset_GROUP(this_v, jr_str(jr_lit("jls_dc6f275848c8a2f2")))
-    if (jexc != 0) then return 0
     TransformInfosData__uset_ALL(this_v, jr_str(jr_lit("jls_006f3a10f2bcbd0b")))
-    if (jexc != 0) then return 0
     TransformInfosData__uset_PREVIEW(this_v, jr_str(jr_lit("jls_c6d33a2b67a13a8f")))
-    if (jexc != 0) then return 0
     TransformInfosData__uset_SMALL_PREVIEW(this_v, jr_str(jr_lit("jls_4e74246931fe6030")))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfosData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfosData__initFields(this_v)
     return 0
     0
@@ -57,7 +56,6 @@ TransformInfosData__new_0 = ->
     TransformInfosData__clinit()
     this_v = jnew(jcid_TransformInfosData, jsize_TransformInfosData)
     TransformInfosData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfosData__s_getInstance_0 = ->

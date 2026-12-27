@@ -27,10 +27,15 @@ PostLoadPlatformImage__sset_instance = (v) ->
     return v
     0
 PostLoadPlatformImage__clinit = ->
+    if (PostLoadPlatformImage__sinit == 2) then return jr_clinitErroneous(jcid_PostLoadPlatformImage)
     if (PostLoadPlatformImage__sinit != 0) then return 0
     PostLoadPlatformImage__sinit := 1
-    PlatformImage__clinit()
-    PostLoadPlatformImage__sv_instance := PostLoadPlatformImage__new_0()
+    try
+        PlatformImage__clinit()
+        PostLoadPlatformImage__sv_instance := PostLoadPlatformImage__new_0()
+    catch jx_clinit
+        PostLoadPlatformImage__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PostLoadPlatformImage__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PostLoadPlatformImage__initFields = (this_v) ->
     0
 PostLoadPlatformImage__init_0 = (this_v) ->
     PlatformImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return PostLoadPlatformImage__initFields(this_v)
     0
 PostLoadPlatformImage__new_0 = ->
     PostLoadPlatformImage__clinit()
     this_v = jnew(jcid_PostLoadPlatformImage, jsize_PostLoadPlatformImage)
     PostLoadPlatformImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PostLoadPlatformImage__s_getInstance_0 = ->

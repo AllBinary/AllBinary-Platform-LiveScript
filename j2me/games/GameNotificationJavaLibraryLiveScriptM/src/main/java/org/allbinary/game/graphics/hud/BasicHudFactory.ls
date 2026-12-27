@@ -28,33 +28,28 @@ BasicHudFactory__sset_instance = (v) ->
     return v
     0
 BasicHudFactory__clinit = ->
+    if (BasicHudFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicHudFactory)
     if (BasicHudFactory__sinit != 0) then return 0
     BasicHudFactory__sinit := 1
-    Object__clinit()
-    BasicHudFactory__sv_instance := BasicHudFactory__new_0()
+    try
+        Object__clinit()
+        BasicHudFactory__sv_instance := BasicHudFactory__new_0()
+    catch jx_clinit
+        BasicHudFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicHudFactory__initFields = (this_v) ->
     BasicHudFactory__uset_DIRECTION_EXCEPTION(this_v, jr_str(jr_lit("jls_56396be42536bc25")))
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_VERTICAL(this_v, 0)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_HORIZONTAL(this_v, 1)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_BOTTOMLEFT(this_v, 0)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_BOTTOMRIGHT(this_v, 1)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_TOPLEFT(this_v, 2)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_TOPRIGHT(this_v, 3)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_BOTTOMCENTER(this_v, 4)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_TOPCENTER(this_v, 5)
-    if (jexc != 0) then return 0
     BasicHudFactory__uset_ABSOLUTE(this_v, 6)
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHudFactory__s_getInstance_0 = ->
@@ -64,7 +59,6 @@ BasicHudFactory__s_getInstance_0 = ->
     0
 BasicHudFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicHudFactory__initFields(this_v)
     return 0
     0
@@ -72,7 +66,6 @@ BasicHudFactory__new_0 = ->
     BasicHudFactory__clinit()
     this_v = jnew(jcid_BasicHudFactory, jsize_BasicHudFactory)
     BasicHudFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

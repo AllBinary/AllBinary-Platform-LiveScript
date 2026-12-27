@@ -27,10 +27,15 @@ OpenGLESImageTranslate__sset_instance = (v) ->
     return v
     0
 OpenGLESImageTranslate__clinit = ->
+    if (OpenGLESImageTranslate__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImageTranslate)
     if (OpenGLESImageTranslate__sinit != 0) then return 0
     OpenGLESImageTranslate__sinit := 1
-    Object__clinit()
-    OpenGLESImageTranslate__sv_instance := OpenGLESImageTranslate__new_0()
+    try
+        Object__clinit()
+        OpenGLESImageTranslate__sv_instance := OpenGLESImageTranslate__new_0()
+    catch jx_clinit
+        OpenGLESImageTranslate__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImageTranslate__initFields = (this_v) ->
@@ -38,14 +43,12 @@ OpenGLESImageTranslate__initFields = (this_v) ->
     0
 OpenGLESImageTranslate__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESImageTranslate__initFields(this_v)
     0
 OpenGLESImageTranslate__new_0 = ->
     OpenGLESImageTranslate__clinit()
     this_v = jnew(jcid_OpenGLESImageTranslate, jsize_OpenGLESImageTranslate)
     OpenGLESImageTranslate__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESImageTranslate__s_getInstance_0 = ->
@@ -53,14 +56,14 @@ OpenGLESImageTranslate__s_getInstance_0 = ->
     return OpenGLESImageTranslate__sget_instance()
     return 0
     0
-OpenGLESImageTranslate__m_translate_4__pOODD = (this_v, p_gl, p_openGLESImage, p_x, p_y) ->
+OpenGLESImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float = (this_v, p_gl, p_openGLESImage, p_x, p_y) ->
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
     l_x = p_x
     l_y = p_y
     return 0
     0
-OpenGLESImageTranslate__m_translate2_2__pOO = (this_v, p_gl, p_openGLESImage) ->
+OpenGLESImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage = (this_v, p_gl, p_openGLESImage) ->
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
     return 0

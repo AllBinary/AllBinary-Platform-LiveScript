@@ -17,9 +17,14 @@
 # jclass TouchFeature extends Feature
 TouchFeature__sinit = 0
 TouchFeature__clinit = ->
+    if (TouchFeature__sinit == 2) then return jr_clinitErroneous(jcid_TouchFeature)
     if (TouchFeature__sinit != 0) then return 0
     TouchFeature__sinit := 1
-    Feature__clinit()
+    try
+        Feature__clinit()
+    catch jx_clinit
+        TouchFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchFeature__initFields = (this_v) ->
@@ -28,7 +33,6 @@ TouchFeature__initFields = (this_v) ->
 TouchFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Feature__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     TouchFeature__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ TouchFeature__new_1 = (p_name) ->
     TouchFeature__clinit()
     this_v = jnew(jcid_TouchFeature, jsize_TouchFeature)
     TouchFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,8 +18,14 @@
 # jabstract ImageIOInterface save_1
 ImageIOInterface__sinit = 0
 ImageIOInterface__clinit = ->
+    if (ImageIOInterface__sinit == 2) then return jr_clinitErroneous(jcid_ImageIOInterface)
     if (ImageIOInterface__sinit != 0) then return 0
     ImageIOInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ImageIOInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

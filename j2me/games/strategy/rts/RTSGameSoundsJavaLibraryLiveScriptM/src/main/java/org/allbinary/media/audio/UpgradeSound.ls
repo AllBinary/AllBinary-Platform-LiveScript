@@ -26,10 +26,15 @@ UpgradeSound__sset_soundInterface = (v) ->
     return v
     0
 UpgradeSound__clinit = ->
+    if (UpgradeSound__sinit == 2) then return jr_clinitErroneous(jcid_UpgradeSound)
     if (UpgradeSound__sinit != 0) then return 0
     UpgradeSound__sinit := 1
-    CompositeSound__clinit()
-    UpgradeSound__sv_soundInterface := UpgradeSound__new_0()
+    try
+        CompositeSound__clinit()
+        UpgradeSound__sv_soundInterface := UpgradeSound__new_0()
+    catch jx_clinit
+        UpgradeSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpgradeSound__initFields = (this_v) ->
@@ -37,7 +42,6 @@ UpgradeSound__initFields = (this_v) ->
     0
 UpgradeSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_c45a72a43405436c")))
-    if (jexc != 0) then return 0
     UpgradeSound__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ UpgradeSound__new_0 = ->
     UpgradeSound__clinit()
     this_v = jnew(jcid_UpgradeSound, jsize_UpgradeSound)
     UpgradeSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UpgradeSound__s_getInstance_0 = ->

@@ -28,32 +28,31 @@ MineWeaponResources__sset_instance = (v) ->
     return v
     0
 MineWeaponResources__clinit = ->
+    if (MineWeaponResources__sinit == 2) then return jr_clinitErroneous(jcid_MineWeaponResources)
     if (MineWeaponResources__sinit != 0) then return 0
     MineWeaponResources__sinit := 1
-    BasicGameResources__clinit()
-    MineWeaponResources__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        BasicGameResources__clinit()
+        MineWeaponResources__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        MineWeaponResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MineWeaponResources__initFields = (this_v) ->
     MineWeaponResources__uset_DROP_TEXT_RESOURCE(this_v, jr_str(jr_lit("jls_ea1fb9ef31e9757d")))
-    if (jexc != 0) then return 0
     MineWeaponResources__uset_DROP_RESOURCE(this_v, jr_str(jr_lit("jls_6fe5c2e37dd75668")))
-    if (jexc != 0) then return 0
     MineWeaponResources__uset_DROP_ICON_RESOURCE(this_v, jr_str(jr_lit("jls_19ce9d457f561be9")))
-    if (jexc != 0) then return 0
     return 0
     0
 MineWeaponResources__s_getInstance_0 = ->
     MineWeaponResources__clinit()
-    if ((if (MineWeaponResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        MineWeaponResources__sset_instance(MineWeaponResources__new_0())
-        if (jexc != 0) then return 0
+    if ((if (MineWeaponResources__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then MineWeaponResources__sset_instance(MineWeaponResources__new_0())
     return MineWeaponResources__sget_instance()
     return 0
     0
 MineWeaponResources__init_0 = (this_v) ->
     BasicGameResources__init_0(this_v)
-    if (jexc != 0) then return 0
     MineWeaponResources__initFields(this_v)
     l_ROOT = jr_str(jr_lit("jls_8af86e22c0921807"))
     l_SMALL = jr_str(jr_lit("jls_43ec54a7413ea052"))
@@ -62,15 +61,13 @@ MineWeaponResources__init_0 = (this_v) ->
     l_SIZE_FIVE = l_SMALL
     l_SIZE_SIX = l_SMALL
     l_SIZE = jr_arrayOfL([l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX])
-    BasicGameResources__m_init_2__hSA(this_v, l_ROOT, l_SIZE)
-    if (jexc != 0) then return 0
+    BasicGameResources__m_init_2__hSA__xString_StringA(this_v, l_ROOT, l_SIZE)
     return 0
     0
 MineWeaponResources__new_0 = ->
     MineWeaponResources__clinit()
     this_v = jnew(jcid_MineWeaponResources, jsize_MineWeaponResources)
     MineWeaponResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

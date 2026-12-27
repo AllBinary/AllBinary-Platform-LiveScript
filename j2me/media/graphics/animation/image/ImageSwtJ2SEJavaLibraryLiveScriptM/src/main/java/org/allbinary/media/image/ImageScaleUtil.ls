@@ -28,25 +28,24 @@ ImageScaleUtil__sset_instance = (v) ->
     return v
     0
 ImageScaleUtil__clinit = ->
+    if (ImageScaleUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageScaleUtil)
     if (ImageScaleUtil__sinit != 0) then return 0
     ImageScaleUtil__sinit := 1
-    Object__clinit()
-    ImageScaleUtil__sv_instance := ImageScaleUtil__new_0()
+    try
+        Object__clinit()
+        ImageScaleUtil__sv_instance := ImageScaleUtil__new_0()
+    catch jx_clinit
+        ImageScaleUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageScaleUtil__initFields = (this_v) ->
     ImageScaleUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageScaleUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageScaleUtil__uset_imageCopyUtil(this_v, ImageCopyUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageScaleUtil__uset_gameFeatureFactory(this_v, GameFeatureFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageScaleUtil__uset_features(this_v, Features__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageScaleUtil__uset_NO_COPY(this_v, jr_str(jr_lit("jls_91f14997534c0b6f")))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageScaleUtil__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ ImageScaleUtil__s_getInstance_0 = ->
     0
 ImageScaleUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageScaleUtil__initFields(this_v)
     return 0
     0
@@ -64,10 +62,9 @@ ImageScaleUtil__new_0 = ->
     ImageScaleUtil__clinit()
     this_v = jnew(jcid_ImageScaleUtil, jsize_ImageScaleUtil)
     ImageScaleUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageScaleUtil__m_createImage2_7__pOODDDDZ = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) ->
+ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) ->
     l_imageCache = p_imageCache
     l_originalImage = p_originalImage
     l_scaleNominatorX = p_scaleNominatorX
@@ -75,10 +72,10 @@ ImageScaleUtil__m_createImage2_7__pOODDDDZ = (this_v, p_imageCache, p_originalIm
     l_scaleNominatorY = p_scaleNominatorY
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
-    return jm_createImage3_8__hOODDDDZZ(this_v, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+    return jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this_v, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
     return 0
     0
-ImageScaleUtil__m_createImage3_8__pOODDDDZZ = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) ->
+ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) ->
     l_imageCache = p_imageCache
     l_originalImage = p_originalImage
     l_scaleNominatorX = p_scaleNominatorX
@@ -87,22 +84,18 @@ ImageScaleUtil__m_createImage3_8__pOODDDDZZ = (this_v, p_imageCache, p_originalI
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
     l_mutable = p_mutable
-    if (jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory(this_v)))) != 0)
-        jm_putF_3__hSOS(ImageScaleUtil__uget_logUtil(this_v), ImageScaleUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageScaleUtil__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jnot(jm_isFeature_1__hO__xFeature(ImageScaleUtil__uget_features(this_v), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory(this_v)))) != 0)
+        jm_putF_3__hSOS__xString_ImageScaleUtil_String(ImageScaleUtil__uget_logUtil(this_v), ImageScaleUtil__uget_NO_COPY(this_v), this_v, jgetf_CONSTRUCTOR(ImageScaleUtil__uget_commonStrings(this_v)))
         return l_originalImage
     l_width = jm_getWidth_0(l_originalImage)
-    if (jexc != 0) then return 0
     l_height = jm_getHeight_0(l_originalImage)
-    if (jexc != 0) then return 0
     l_scaleX = jr_f32((l_scaleNominatorX / l_scaleDenominatorX))
     l_scaleY = jr_f32((l_scaleNominatorY / l_scaleDenominatorY))
-    l_scaledImage = jm_createImageWH_4__hOIIZ(ImageScaleUtil__uget_imageCopyUtil(this_v), l_originalImage, jr_d2i((jr_f32((l_scaleX * jr_f32(l_width))))), jr_d2i((jr_f32((l_scaleY * jr_f32(l_height))))), l_mutable)
-    if (jexc != 0) then return 0
+    l_scaledImage = jm_createImageWH_4__hOIIZ__xImage_int_int_boolean(ImageScaleUtil__uget_imageCopyUtil(this_v), l_originalImage, jr_d2i((jr_f32((l_scaleX * jr_f32(l_width))))), jr_d2i((jr_f32((l_scaleY * jr_f32(l_height))))), l_mutable)
     return l_scaledImage
     return 0
     0
-ImageScaleUtil__m_scale2_8__pOAAIDDDD = (this_v, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) ->
+ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = (this_v, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) ->
     l_originalImage = p_originalImage
     l_originalImageArray = p_originalImageArray
     l_ximageToShowArray = p_ximageToShowArray
@@ -111,11 +104,10 @@ ImageScaleUtil__m_scale2_8__pOAAIDDDD = (this_v, p_originalImage, p_originalImag
     l_scaleY = p_scaleY
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-    jm_scale_9__hOAAIDDDDZ(this_v, l_originalImage, l_originalImageArray, l_ximageToShowArray, l_unused, l_scaleX, l_scaleY, l_maxScaleX, l_maxScaleY, 1)
-    if (jexc != 0) then return 0
+    jm_scale_9__hOAAIDDDDZ__xImage_ImageA_ImageA_int_float_float_float_float_boolean(this_v, l_originalImage, l_originalImageArray, l_ximageToShowArray, l_unused, l_scaleX, l_scaleY, l_maxScaleX, l_maxScaleY, 1)
     return 0
     0
-ImageScaleUtil__m_scale_9__pOAAIDDDDZ = (this_v, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY, p_mutable) ->
+ImageScaleUtil__m_scale_9__pOAAIDDDDZ__xImage_ImageA_ImageA_int_float_float_float_float_boolean = (this_v, p_originalImage, p_originalImageArray, p_ximageToShowArray, p_unused, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY, p_mutable) ->
     l_originalImage = p_originalImage
     l_originalImageArray = p_originalImageArray
     l_ximageToShowArray = p_ximageToShowArray
@@ -126,13 +118,9 @@ ImageScaleUtil__m_scale_9__pOAAIDDDDZ = (this_v, p_originalImage, p_originalImag
     l_maxScaleY = p_maxScaleY
     l_mutable = p_mutable
     l_width = jm_getWidth_0(l_originalImage)
-    if (jexc != 0) then return 0
     l_height = jm_getHeight_0(l_originalImage)
-    if (jexc != 0) then return 0
-    l_scaledImage = jm_createImageWH_4__hOIIZ(ImageScaleUtil__uget_imageCopyUtil(this_v), l_originalImage, jr_d2i((jr_f32((l_scaleX * jr_f32(l_width))))), jr_d2i((jr_f32((l_scaleY * jr_f32(l_height))))), l_mutable)
-    if (jexc != 0) then return 0
+    l_scaledImage = jm_createImageWH_4__hOIIZ__xImage_int_int_boolean(ImageScaleUtil__uget_imageCopyUtil(this_v), l_originalImage, jr_d2i((jr_f32((l_scaleX * jr_f32(l_width))))), jr_d2i((jr_f32((l_scaleY * jr_f32(l_height))))), l_mutable)
     jr_aset(l_originalImageArray, 0, l_scaledImage)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

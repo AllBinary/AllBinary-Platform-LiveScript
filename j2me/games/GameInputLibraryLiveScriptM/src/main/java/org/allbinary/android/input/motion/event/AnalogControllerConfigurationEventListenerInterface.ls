@@ -18,8 +18,14 @@
 # jabstract AnalogControllerConfigurationEventListenerInterface onAnalogControllerConfigurationEvent_1
 AnalogControllerConfigurationEventListenerInterface__sinit = 0
 AnalogControllerConfigurationEventListenerInterface__clinit = ->
+    if (AnalogControllerConfigurationEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_AnalogControllerConfigurationEventListenerInterface)
     if (AnalogControllerConfigurationEventListenerInterface__sinit != 0) then return 0
     AnalogControllerConfigurationEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AnalogControllerConfigurationEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

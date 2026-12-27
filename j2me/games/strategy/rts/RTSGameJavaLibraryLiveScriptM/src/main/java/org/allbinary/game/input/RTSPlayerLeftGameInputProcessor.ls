@@ -17,9 +17,14 @@
 # jclass RTSPlayerLeftGameInputProcessor extends RTSPlayerGameInputProcessor
 RTSPlayerLeftGameInputProcessor__sinit = 0
 RTSPlayerLeftGameInputProcessor__clinit = ->
+    if (RTSPlayerLeftGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_RTSPlayerLeftGameInputProcessor)
     if (RTSPlayerLeftGameInputProcessor__sinit != 0) then return 0
     RTSPlayerLeftGameInputProcessor__sinit := 1
-    RTSPlayerGameInputProcessor__clinit()
+    try
+        RTSPlayerGameInputProcessor__clinit()
+    catch jx_clinit
+        RTSPlayerLeftGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSPlayerLeftGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ RTSPlayerLeftGameInputProcessor__initFields = (this_v) ->
 RTSPlayerLeftGameInputProcessor__init_1 = (this_v, p_rtsPlayerGameInput) ->
     l_rtsPlayerGameInput = p_rtsPlayerGameInput
     RTSPlayerGameInputProcessor__init_1(this_v, l_rtsPlayerGameInput)
-    if (jexc != 0) then return 0
     RTSPlayerLeftGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ RTSPlayerLeftGameInputProcessor__new_1 = (p_rtsPlayerGameInput) ->
     RTSPlayerLeftGameInputProcessor__clinit()
     this_v = jnew(jcid_RTSPlayerLeftGameInputProcessor, jsize_RTSPlayerLeftGameInputProcessor)
     RTSPlayerLeftGameInputProcessor__init_1(this_v, p_rtsPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_left_0(RTSPlayerLeftGameInputProcessor__uget_rtsPlayerGameInput(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

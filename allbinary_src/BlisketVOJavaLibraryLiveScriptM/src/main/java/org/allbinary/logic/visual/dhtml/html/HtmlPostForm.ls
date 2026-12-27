@@ -17,9 +17,14 @@
 # jclass HtmlPostForm extends HtmlForm
 HtmlPostForm__sinit = 0
 HtmlPostForm__clinit = ->
+    if (HtmlPostForm__sinit == 2) then return jr_clinitErroneous(jcid_HtmlPostForm)
     if (HtmlPostForm__sinit != 0) then return 0
     HtmlPostForm__sinit := 1
-    HtmlForm__clinit()
+    try
+        HtmlForm__clinit()
+    catch jx_clinit
+        HtmlPostForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlPostForm__initFields = (this_v) ->
@@ -28,17 +33,14 @@ HtmlPostForm__initFields = (this_v) ->
 HtmlPostForm__init_1 = (this_v, p_action) ->
     l_action = p_action
     HtmlForm__init_1(this_v, l_action)
-    if (jexc != 0) then return 0
     HtmlPostForm__initFields(this_v)
     HtmlPostForm__u_setPost_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlPostForm__new_1 = (p_action) ->
     HtmlPostForm__clinit()
     this_v = jnew(jcid_HtmlPostForm, jsize_HtmlPostForm)
     HtmlPostForm__init_1(this_v, p_action)
-    if (jexc != 0) then return 0
     return this_v
     0
 

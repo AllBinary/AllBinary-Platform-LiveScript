@@ -18,19 +18,22 @@
 # jfield ImageActionScriptOutputProcessor logUtil
 ImageActionScriptOutputProcessor__sinit = 0
 ImageActionScriptOutputProcessor__clinit = ->
+    if (ImageActionScriptOutputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ImageActionScriptOutputProcessor)
     if (ImageActionScriptOutputProcessor__sinit != 0) then return 0
     ImageActionScriptOutputProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageActionScriptOutputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageActionScriptOutputProcessor__initFields = (this_v) ->
     ImageActionScriptOutputProcessor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageActionScriptOutputProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageActionScriptOutputProcessor__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ ImageActionScriptOutputProcessor__new_0 = ->
     ImageActionScriptOutputProcessor__clinit()
     this_v = jnew(jcid_ImageActionScriptOutputProcessor, jsize_ImageActionScriptOutputProcessor)
     ImageActionScriptOutputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageActionScriptOutputProcessor__s_process_2__pOO = (p_imageActionScriptOutputInterface, p_frame) ->
@@ -46,30 +48,20 @@ ImageActionScriptOutputProcessor__s_process_2__pOO = (p_imageActionScriptOutputI
     l_imageActionScriptOutputInterface = p_imageActionScriptOutputInterface
     l_frame = p_frame
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jr_concat(jr_str(jr_lit("jls_6c7df1a087f84b2a")), jm_toString_0(l_imageActionScriptOutputInterface)), jr_str(jr_lit("jls_bdf6247965640f4b")), jgetf_PROCESS(l_commonStrings))
-    if (jexc != 0) then return 0
     l_imageTypes = jm_getImageTypes_0(l_imageActionScriptOutputInterface)
-    if (jexc != 0) then return 0
     l_vector = jm_getVector_0(l_imageTypes)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68658 = 1
+    jfirst_N68760 = 1
     loop
-        if (!(jfirst_N68658 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68658 = 0
+        if (!(jfirst_N68760 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68760 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_imageType = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO(l_imageType)
-        if (jexc != 0) then break
-        jm_save_1__hO(l_imageIOInterface, l_frame)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO__xInputImageType(l_imageType)
+        jm_save_1__hO__xLong(l_imageIOInterface, l_frame)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

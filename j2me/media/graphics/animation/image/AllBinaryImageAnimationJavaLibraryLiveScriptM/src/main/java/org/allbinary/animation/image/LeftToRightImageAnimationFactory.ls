@@ -17,9 +17,14 @@
 # jclass LeftToRightImageAnimationFactory extends BaseImageAnimationFactory
 LeftToRightImageAnimationFactory__sinit = 0
 LeftToRightImageAnimationFactory__clinit = ->
+    if (LeftToRightImageAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_LeftToRightImageAnimationFactory)
     if (LeftToRightImageAnimationFactory__sinit != 0) then return 0
     LeftToRightImageAnimationFactory__sinit := 1
-    BaseImageAnimationFactory__clinit()
+    try
+        BaseImageAnimationFactory__clinit()
+    catch jx_clinit
+        LeftToRightImageAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LeftToRightImageAnimationFactory__initFields = (this_v) ->
@@ -32,7 +37,6 @@ LeftToRightImageAnimationFactory__init_5 = (this_v, p_image, p_sequenceArray, p_
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     BaseImageAnimationFactory__init_7(this_v, l_image, l_sequenceArray, jm_getWidth_0(l_image), jm_getHeight_0(l_image), l_dx, l_dy, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     LeftToRightImageAnimationFactory__initFields(this_v)
     return 0
     0
@@ -40,16 +44,13 @@ LeftToRightImageAnimationFactory__new_5 = (p_image, p_sequenceArray, p_dx, p_dy,
     LeftToRightImageAnimationFactory__clinit()
     this_v = jnew(jcid_LeftToRightImageAnimationFactory, jsize_LeftToRightImageAnimationFactory)
     LeftToRightImageAnimationFactory__init_5(this_v, p_image, p_sequenceArray, p_dx, p_dy, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 LeftToRightImageAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     l_instanceId = p_instanceId
-    l_scaledImage = jm_createImage_5__hUIIII(LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this_v), jm_getImage_0(this_v), jgetf_width(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_height(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_scaleWidth(LeftToRightImageAnimationFactory__uget_scaleProperties(this_v)), jgetf_scaleHeight(LeftToRightImageAnimationFactory__uget_scaleProperties(this_v)))
-    if (jexc != 0) then return 0
+    l_scaledImage = jm_createImage_5__hOIIII__xImage_int_int_int_int(LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this_v), jm_getImage_0(this_v), jgetf_width(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_height(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_scaleWidth(LeftToRightImageAnimationFactory__uget_scaleProperties(this_v)), jgetf_scaleHeight(LeftToRightImageAnimationFactory__uget_scaleProperties(this_v)))
     if ((if (((if (jgetf_dx(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0) then 1 else 0) != 0) || ((if (jgetf_dy(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_processAdjust_1__hO(LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this_v), this_v)
-        if (jexc != 0) then return 0
+        jm_processAdjust_1__hO__xLeftToRightImageAnimationFactory(LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this_v), this_v)
         return AdjustedLeftToRightImageAnimation__new_5(l_scaledImage, jm_getSequenceArray_0(this_v), jgetf_dx(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_dy(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jm_getOrCreateInstance_0(LeftToRightImageAnimationFactory__uget_animationBehaviorFactory(this_v)))
     else
         return LeftToRightImageAnimation__new_3(l_scaledImage, jm_getSequenceArray_0(this_v), jm_getOrCreateInstance_0(LeftToRightImageAnimationFactory__uget_animationBehaviorFactory(this_v)))

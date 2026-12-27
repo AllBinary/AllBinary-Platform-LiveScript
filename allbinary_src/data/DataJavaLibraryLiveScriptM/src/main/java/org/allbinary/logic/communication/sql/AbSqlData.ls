@@ -77,15 +77,20 @@ AbSqlData__sset_MAXBLOB = (v) ->
     return v
     0
 AbSqlData__clinit = ->
+    if (AbSqlData__sinit == 2) then return jr_clinitErroneous(jcid_AbSqlData)
     if (AbSqlData__sinit != 0) then return 0
     AbSqlData__sinit := 1
-    Object__clinit()
-    AbSqlData__sv_ANYSINGLECHARACTERMATCH := jr_str(jr_lit("jls_adbeef139f086582"))
-    AbSqlData__sv_ANYMULTICHARACTERMATCH := jr_str(jr_lit("jls_79849975473505fd"))
-    AbSqlData__sv_MAXNUM := 19
-    AbSqlData__sv_MINSTRING := 1
-    AbSqlData__sv_MAXSTRING := 255
-    AbSqlData__sv_MAXBLOB := 32000
+    try
+        Object__clinit()
+        AbSqlData__sv_ANYSINGLECHARACTERMATCH := jr_str(jr_lit("jls_adbeef139f086582"))
+        AbSqlData__sv_ANYMULTICHARACTERMATCH := jr_str(jr_lit("jls_79849975473505fd"))
+        AbSqlData__sv_MAXNUM := 19
+        AbSqlData__sv_MINSTRING := 1
+        AbSqlData__sv_MAXSTRING := 255
+        AbSqlData__sv_MAXBLOB := 32000
+    catch jx_clinit
+        AbSqlData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbSqlData__initFields = (this_v) ->
@@ -93,7 +98,6 @@ AbSqlData__initFields = (this_v) ->
     0
 AbSqlData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbSqlData__initFields(this_v)
     return 0
     0
@@ -101,7 +105,6 @@ AbSqlData__new_0 = ->
     AbSqlData__clinit()
     this_v = jnew(jcid_AbSqlData, jsize_AbSqlData)
     AbSqlData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ ImageCreationUtil__sset_instance = (v) ->
     return v
     0
 ImageCreationUtil__clinit = ->
+    if (ImageCreationUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageCreationUtil)
     if (ImageCreationUtil__sinit != 0) then return 0
     ImageCreationUtil__sinit := 1
-    Object__clinit()
-    ImageCreationUtil__sv_instance := ImageCreationUtil__new_0()
+    try
+        Object__clinit()
+        ImageCreationUtil__sv_instance := ImageCreationUtil__new_0()
+    catch jx_clinit
+        ImageCreationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCreationUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ImageCreationUtil__s_getInstance_0 = ->
     0
 ImageCreationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageCreationUtil__initFields(this_v)
     return 0
     0
@@ -51,14 +55,12 @@ ImageCreationUtil__new_0 = ->
     ImageCreationUtil__clinit()
     this_v = jnew(jcid_ImageCreationUtil, jsize_ImageCreationUtil)
     ImageCreationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageCreationUtil__m_createImageWH_2__pII = (this_v, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(this_v), l_width, l_height)
-    if (jexc != 0) then return 0
     return l_image
     return 0
     0
@@ -68,7 +70,6 @@ ImageCreationUtil__m_createImage_4__pIIDD = (this_v, p_width, p_height, p_maxSca
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
     l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(this_v), ji((jr_d2i((jr_f32((jr_f32(l_width) * l_maxScaleX)))) + 1)), ji((jr_d2i((jr_f32((jr_f32(l_height) * l_maxScaleY)))) + 1)))
-    if (jexc != 0) then return 0
     return l_image
     return 0
     0

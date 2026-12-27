@@ -17,9 +17,14 @@
 # jclass StoreFrontAdvertisementsStatistics extends Object implements StoreFrontAdvertisementsStatisticsInterface
 StoreFrontAdvertisementsStatistics__sinit = 0
 StoreFrontAdvertisementsStatistics__clinit = ->
+    if (StoreFrontAdvertisementsStatistics__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontAdvertisementsStatistics)
     if (StoreFrontAdvertisementsStatistics__sinit != 0) then return 0
     StoreFrontAdvertisementsStatistics__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StoreFrontAdvertisementsStatistics__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontAdvertisementsStatistics__initFields = (this_v) ->
@@ -28,7 +33,6 @@ StoreFrontAdvertisementsStatistics__initFields = (this_v) ->
 StoreFrontAdvertisementsStatistics__init_1 = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontAdvertisementsStatistics__initFields(this_v)
     return 0
     0
@@ -36,12 +40,10 @@ StoreFrontAdvertisementsStatistics__new_1 = (p_storeFrontInterface) ->
     StoreFrontAdvertisementsStatistics__clinit()
     this_v = jnew(jcid_StoreFrontAdvertisementsStatistics, jsize_StoreFrontAdvertisementsStatistics)
     StoreFrontAdvertisementsStatistics__init_1(this_v, p_storeFrontInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontAdvertisementsStatistics__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0

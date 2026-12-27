@@ -22,8 +22,14 @@
 # jabstract MyGraphicItemEventListener deselect_1
 MyGraphicItemEventListener__sinit = 0
 MyGraphicItemEventListener__clinit = ->
+    if (MyGraphicItemEventListener__sinit == 2) then return jr_clinitErroneous(jcid_MyGraphicItemEventListener)
     if (MyGraphicItemEventListener__sinit != 0) then return 0
     MyGraphicItemEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MyGraphicItemEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

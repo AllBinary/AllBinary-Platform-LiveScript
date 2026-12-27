@@ -17,9 +17,14 @@
 # jclass GameConfigurationGauge extends Gauge
 GameConfigurationGauge__sinit = 0
 GameConfigurationGauge__clinit = ->
+    if (GameConfigurationGauge__sinit == 2) then return jr_clinitErroneous(jcid_GameConfigurationGauge)
     if (GameConfigurationGauge__sinit != 0) then return 0
     GameConfigurationGauge__sinit := 1
-    Gauge__clinit()
+    try
+        Gauge__clinit()
+    catch jx_clinit
+        GameConfigurationGauge__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameConfigurationGauge__initFields = (this_v) ->
@@ -28,7 +33,6 @@ GameConfigurationGauge__initFields = (this_v) ->
 GameConfigurationGauge__init_1 = (this_v, p_gameConfiguration) ->
     l_gameConfiguration = p_gameConfiguration
     Gauge__init_4(this_v, jm_getName_0(l_gameConfiguration), jm_booleanValue_0(jm_isModifiable_0(l_gameConfiguration)), ji((jm_intValue_0(jm_getMaxValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))), ji((jm_intValue_0(jm_getValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-    if (jexc != 0) then return 0
     GameConfigurationGauge__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ GameConfigurationGauge__new_1 = (p_gameConfiguration) ->
     GameConfigurationGauge__clinit()
     this_v = jnew(jcid_GameConfigurationGauge, jsize_GameConfigurationGauge)
     GameConfigurationGauge__init_1(this_v, p_gameConfiguration)
-    if (jexc != 0) then return 0
     return this_v
     0
 

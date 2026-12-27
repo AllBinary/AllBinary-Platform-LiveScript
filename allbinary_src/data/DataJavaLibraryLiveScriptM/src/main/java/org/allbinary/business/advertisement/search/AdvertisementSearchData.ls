@@ -28,21 +28,22 @@ AdvertisementSearchData__sset_instance = (v) ->
     return v
     0
 AdvertisementSearchData__clinit = ->
+    if (AdvertisementSearchData__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementSearchData)
     if (AdvertisementSearchData__sinit != 0) then return 0
     AdvertisementSearchData__sinit := 1
-    Object__clinit()
-    AdvertisementSearchData__sv_instance := AdvertisementSearchData__new_0()
+    try
+        Object__clinit()
+        AdvertisementSearchData__sv_instance := AdvertisementSearchData__new_0()
+    catch jx_clinit
+        AdvertisementSearchData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementSearchData__initFields = (this_v) ->
     AdvertisementSearchData__uset_TITLE(this_v, jr_str(jr_lit("jls_95e7e06635c37bf3")))
-    if (jexc != 0) then return 0
     AdvertisementSearchData__uset_PRICE(this_v, jr_str(jr_lit("jls_58f4ac68e4912570")))
-    if (jexc != 0) then return 0
     AdvertisementSearchData__uset_RELEVANCY(this_v, jr_str(jr_lit("jls_75cb27bbd390999d")))
-    if (jexc != 0) then return 0
     AdvertisementSearchData__uset_POPULARITY(this_v, jr_str(jr_lit("jls_ead716ea58b447af")))
-    if (jexc != 0) then return 0
     return 0
     0
 AdvertisementSearchData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ AdvertisementSearchData__s_getInstance_0 = ->
     0
 AdvertisementSearchData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementSearchData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ AdvertisementSearchData__new_0 = ->
     AdvertisementSearchData__clinit()
     this_v = jnew(jcid_AdvertisementSearchData, jsize_AdvertisementSearchData)
     AdvertisementSearchData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

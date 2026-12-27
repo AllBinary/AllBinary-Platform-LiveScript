@@ -27,10 +27,15 @@ OpenGLImageFactory__sset_NULL_OPENGL_IMAGE_FACTORY = (v) ->
     return v
     0
 OpenGLImageFactory__clinit = ->
+    if (OpenGLImageFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageFactory)
     if (OpenGLImageFactory__sinit != 0) then return 0
     OpenGLImageFactory__sinit := 1
-    Object__clinit()
-    OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY := OpenGLImageFactory__new_0()
+    try
+        Object__clinit()
+        OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY := OpenGLImageFactory__new_0()
+    catch jx_clinit
+        OpenGLImageFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageFactory__initFields = (this_v) ->
@@ -38,22 +43,19 @@ OpenGLImageFactory__initFields = (this_v) ->
     0
 OpenGLImageFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageFactory__initFields(this_v)
     0
 OpenGLImageFactory__new_0 = ->
     OpenGLImageFactory__clinit()
     this_v = jnew(jcid_OpenGLImageFactory, jsize_OpenGLImageFactory)
     OpenGLImageFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLImageFactory__m_getInstance_3__pOOO = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
+OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

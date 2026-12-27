@@ -28,15 +28,19 @@ InputTypeData__sset_instance = (v) ->
     return v
     0
 InputTypeData__clinit = ->
+    if (InputTypeData__sinit == 2) then return jr_clinitErroneous(jcid_InputTypeData)
     if (InputTypeData__sinit != 0) then return 0
     InputTypeData__sinit := 1
-    Object__clinit()
-    InputTypeData__sv_instance := InputTypeData__new_0()
+    try
+        Object__clinit()
+        InputTypeData__sv_instance := InputTypeData__new_0()
+    catch jx_clinit
+        InputTypeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputTypeData__initFields = (this_v) ->
     InputTypeData__uset_NAME(this_v, jr_str(jr_lit("jls_1c8a4513d1654610")))
-    if (jexc != 0) then return 0
     return 0
     0
 InputTypeData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ InputTypeData__s_getInstance_0 = ->
     0
 InputTypeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputTypeData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ InputTypeData__new_0 = ->
     InputTypeData__clinit()
     this_v = jnew(jcid_InputTypeData, jsize_InputTypeData)
     InputTypeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

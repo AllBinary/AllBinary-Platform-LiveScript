@@ -23,8 +23,14 @@
 # jabstract CategoryFactoryInterface getInstance_3
 CategoryFactoryInterface__sinit = 0
 CategoryFactoryInterface__clinit = ->
+    if (CategoryFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryFactoryInterface)
     if (CategoryFactoryInterface__sinit != 0) then return 0
     CategoryFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

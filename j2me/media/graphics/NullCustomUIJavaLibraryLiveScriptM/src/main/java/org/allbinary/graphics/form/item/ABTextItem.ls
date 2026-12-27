@@ -3,9 +3,14 @@
 # jclass ABTextItem extends CustomCustomItem implements ABCustomItemInterface
 ABTextItem__sinit = 0
 ABTextItem__clinit = ->
+    if (ABTextItem__sinit == 2) then return jr_clinitErroneous(jcid_ABTextItem)
     if (ABTextItem__sinit != 0) then return 0
     ABTextItem__sinit := 1
-    CustomCustomItem__clinit()
+    try
+        CustomCustomItem__clinit()
+    catch jx_clinit
+        ABTextItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABTextItem__initFields = (this_v) ->
@@ -18,7 +23,6 @@ ABTextItem__init_5 = (this_v, p_label, p_layout, p_altText, p_backgroundBasicCol
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     CustomCustomItem__init_3(this_v, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     ABTextItem__initFields(this_v)
     return 0
     0
@@ -26,14 +30,13 @@ ABTextItem__new_5 = (p_label, p_layout, p_altText, p_backgroundBasicColor, p_for
     ABTextItem__clinit()
     this_v = jnew(jcid_ABTextItem, jsize_ABTextItem)
     ABTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABTextItem__m_keyPressed_1__pI = (this_v, p_keyCode) ->
     l_keyCode = p_keyCode
     return 0
     0
-ABTextItem__m_paintUnselected_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ABTextItem__m_paintUnselected_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -55,12 +58,11 @@ ABTextItem__m_getLabel_0 = (this_v) ->
     return CustomCustomItem__m_getLabel_0(this_v)
     return 0
     0
-ABTextItem__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ABTextItem__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    CustomCustomItem__m_paintXY_3__hOII(this_v, l_graphics, l_x, l_y)
-    if (jexc != 0) then return 0
+    CustomCustomItem__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, l_x, l_y)
     return 0
     0
 

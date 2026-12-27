@@ -17,9 +17,14 @@
 # jclass HtmlTextInput extends HtmlLengthInput
 HtmlTextInput__sinit = 0
 HtmlTextInput__clinit = ->
+    if (HtmlTextInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlTextInput)
     if (HtmlTextInput__sinit != 0) then return 0
     HtmlTextInput__sinit := 1
-    HtmlLengthInput__clinit()
+    try
+        HtmlLengthInput__clinit()
+    catch jx_clinit
+        HtmlTextInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlTextInput__initFields = (this_v) ->
@@ -31,19 +36,15 @@ HtmlTextInput__init_4 = (this_v, p_before, p_name, p_value, p_after) ->
     l_value = p_value
     l_after = p_after
     HtmlLengthInput__init_5(this_v, l_before, jgetf_TEXT(HtmlInputData__s_getInstance_0()), l_name, l_value, l_after)
-    if (jexc != 0) then return 0
     HtmlTextInput__initFields(this_v)
-    HtmlTextInput__u_setSize_1__hO(this_v, Integer__new_1(19))
-    if (jexc != 0) then return 0
-    HtmlTextInput__u_setMaxLength_1__hO(this_v, Integer__new_1(60))
-    if (jexc != 0) then return 0
+    HtmlTextInput__u_setSize_1__hO__xInteger(this_v, Integer__new_1(19))
+    HtmlTextInput__u_setMaxLength_1__hO__xInteger(this_v, Integer__new_1(60))
     return 0
     0
 HtmlTextInput__new_4 = (p_before, p_name, p_value, p_after) ->
     HtmlTextInput__clinit()
     this_v = jnew(jcid_HtmlTextInput, jsize_HtmlTextInput)
     HtmlTextInput__init_4(this_v, p_before, p_name, p_value, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
 

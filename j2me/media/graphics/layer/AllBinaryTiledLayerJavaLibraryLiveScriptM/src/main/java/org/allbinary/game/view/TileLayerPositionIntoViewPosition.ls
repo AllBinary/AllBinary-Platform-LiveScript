@@ -18,19 +18,22 @@
 # jfield TileLayerPositionIntoViewPosition tiledLayer
 TileLayerPositionIntoViewPosition__sinit = 0
 TileLayerPositionIntoViewPosition__clinit = ->
+    if (TileLayerPositionIntoViewPosition__sinit == 2) then return jr_clinitErroneous(jcid_TileLayerPositionIntoViewPosition)
     if (TileLayerPositionIntoViewPosition__sinit != 0) then return 0
     TileLayerPositionIntoViewPosition__sinit := 1
-    ViewPosition__clinit()
+    try
+        ViewPosition__clinit()
+    catch jx_clinit
+        TileLayerPositionIntoViewPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TileLayerPositionIntoViewPosition__initFields = (this_v) ->
     TileLayerPositionIntoViewPosition__uset_tiledLayer(this_v, NullLayer__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TileLayerPositionIntoViewPosition__init_0 = (this_v) ->
     ViewPosition__init_3(this_v, 0, 0, 0)
-    if (jexc != 0) then return 0
     TileLayerPositionIntoViewPosition__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ TileLayerPositionIntoViewPosition__new_0 = ->
     TileLayerPositionIntoViewPosition__clinit()
     this_v = jnew(jcid_TileLayerPositionIntoViewPosition, jsize_TileLayerPositionIntoViewPosition)
     TileLayerPositionIntoViewPosition__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TileLayerPositionIntoViewPosition__m_getX_0 = (this_v) ->
@@ -53,7 +55,7 @@ TileLayerPositionIntoViewPosition__m_getZ_0 = (this_v) ->
     return ji((ViewPosition__m_getZ_0(this_v) - jm_getZP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(this_v))))
     return 0
     0
-TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO = (this_v, p_tiledLayer) ->
+TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = (this_v, p_tiledLayer) ->
     l_tiledLayer = p_tiledLayer
     TileLayerPositionIntoViewPosition__uset_tiledLayer(this_v, l_tiledLayer)
     return 0

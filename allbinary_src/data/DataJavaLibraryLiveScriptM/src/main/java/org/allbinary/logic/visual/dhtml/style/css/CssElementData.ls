@@ -28,15 +28,19 @@ CssElementData__sset_instance = (v) ->
     return v
     0
 CssElementData__clinit = ->
+    if (CssElementData__sinit == 2) then return jr_clinitErroneous(jcid_CssElementData)
     if (CssElementData__sinit != 0) then return 0
     CssElementData__sinit := 1
-    Object__clinit()
-    CssElementData__sv_instance := CssElementData__new_0()
+    try
+        Object__clinit()
+        CssElementData__sv_instance := CssElementData__new_0()
+    catch jx_clinit
+        CssElementData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssElementData__initFields = (this_v) ->
     CssElementData__uset_NAME(this_v, jr_str(jr_lit("jls_c55106325a4a2314")))
-    if (jexc != 0) then return 0
     return 0
     0
 CssElementData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ CssElementData__s_getInstance_0 = ->
     0
 CssElementData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssElementData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ CssElementData__new_0 = ->
     CssElementData__clinit()
     this_v = jnew(jcid_CssElementData, jsize_CssElementData)
     CssElementData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

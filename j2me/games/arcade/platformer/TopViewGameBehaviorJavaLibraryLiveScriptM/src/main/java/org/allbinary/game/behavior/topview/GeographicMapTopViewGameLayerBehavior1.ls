@@ -18,20 +18,21 @@
 # jfield GeographicMapTopViewGameLayerBehavior1 logUtil gravityUtil geographicMapBehavior autoStepBlocks offsetY previousGeographicMapCellPosition
 GeographicMapTopViewGameLayerBehavior1__sinit = 0
 GeographicMapTopViewGameLayerBehavior1__clinit = ->
+    if (GeographicMapTopViewGameLayerBehavior1__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapTopViewGameLayerBehavior1)
     if (GeographicMapTopViewGameLayerBehavior1__sinit != 0) then return 0
     GeographicMapTopViewGameLayerBehavior1__sinit := 1
-    GeographicMapTopViewLayerBehavior__clinit()
+    try
+        GeographicMapTopViewLayerBehavior__clinit()
+    catch jx_clinit
+        GeographicMapTopViewGameLayerBehavior1__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapTopViewGameLayerBehavior1__initFields = (this_v) ->
     GeographicMapTopViewGameLayerBehavior1__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GeographicMapTopViewGameLayerBehavior1__uset_gravityUtil(this_v, GravityUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GeographicMapTopViewGameLayerBehavior1__uset_geographicMapBehavior(this_v, MultiGeographicMapBehavior__new_0())
-    if (jexc != 0) then return 0
     GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this_v, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapTopViewGameLayerBehavior1__init_3 = (this_v, p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY) ->
@@ -39,7 +40,6 @@ GeographicMapTopViewGameLayerBehavior1__init_3 = (this_v, p_maxGravityActionInde
     l_autoStepBlocks = p_autoStepBlocks
     l_offsetY = p_offsetY
     GeographicMapTopViewLayerBehavior__init_1(this_v, l_maxGravityActionIndex)
-    if (jexc != 0) then return 0
     GeographicMapTopViewGameLayerBehavior1__initFields(this_v)
     GeographicMapTopViewGameLayerBehavior1__uset_autoStepBlocks(this_v, l_autoStepBlocks)
     GeographicMapTopViewGameLayerBehavior1__uset_offsetY(this_v, l_offsetY)
@@ -49,83 +49,66 @@ GeographicMapTopViewGameLayerBehavior1__new_3 = (p_maxGravityActionIndex, p_auto
     GeographicMapTopViewGameLayerBehavior1__clinit()
     this_v = jnew(jcid_GeographicMapTopViewGameLayerBehavior1, jsize_GeographicMapTopViewGameLayerBehavior1)
     GeographicMapTopViewGameLayerBehavior1__init_3(this_v, p_maxGravityActionIndex, p_autoStepBlocks, p_offsetY)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeographicMapTopViewGameLayerBehavior1__m_gravity_4__pOAAO = (this_v, p_velocityProperties, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) ->
+GeographicMapTopViewGameLayerBehavior1__m_gravity_4__pOAAO__xVelocityProperties_BasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition = (this_v, p_velocityProperties, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition) ->
     l_velocityProperties = p_velocityProperties
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
     if ((if (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)
-        jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition)
-        if (jexc != 0) then return 0
-        l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
-        if (jexc != 0) then return 0
+        jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition)
+        l_hasSolidBlock = jm_hasSolidBlock_2__hAA__xBasicGeographicMapA_GeographicMapCellTypeA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
         if (jnot(l_hasSolidBlock) != 0)
-            jm_process_2__hOI(GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this_v), l_velocityProperties, jgetf_GAME_GRAVITY_VELOCITY(GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this_v)))
-            if (jexc != 0) then return 0
+            jm_process_2__hOI__xVelocityProperties_int(GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this_v), l_velocityProperties, jgetf_GAME_GRAVITY_VELOCITY(GeographicMapTopViewGameLayerBehavior1__uget_gravityUtil(this_v)))
             jm_limitXYToForwardAndReverseMaxVelocity_0(l_velocityProperties)
-            if (jexc != 0) then return 0
             jm_gravity_0(this_v)
-            if (jexc != 0) then return 0
         else
             0
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_getPosition_4__pAOII = (this_v, p_geographicMapInterfaceArray, p_layer, p_x, p_y) ->
+GeographicMapTopViewGameLayerBehavior1__m_getPosition_4__pAOII__xBasicGeographicMapA_AllBinaryLayer_int_int = (this_v, p_geographicMapInterfaceArray, p_layer, p_x, p_y) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_layer = p_layer
     l_x = p_x
     l_y = p_y
     l_xCellPosition = ji((ji((jm_getXP_0(l_layer) + ji((0 - l_x)))) + jm_getWidth_0(l_layer)))
-    if (jexc != 0) then return 0
     l_yCellPosition = ji((ji((jm_getYP_0(l_layer) + ji((0 - l_y)))) + jm_getHeight_0(l_layer)))
-    if (jexc != 0) then return 0
     return jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0), l_xCellPosition, l_yCellPosition)
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_getLeftPosition_2__pAO = (this_v, p_geographicMapInterfaceArray, p_layer) ->
+GeographicMapTopViewGameLayerBehavior1__m_getLeftPosition_2__pAO__xBasicGeographicMapA_AllBinaryLayer = (this_v, p_geographicMapInterfaceArray, p_layer) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_layer = p_layer
     l_xCellPosition = jm_getXP_0(l_layer)
-    if (jexc != 0) then return 0
     l_yCellPosition = ji((jm_getYP_0(l_layer) + jm_getHeight_0(l_layer)))
-    if (jexc != 0) then return 0
     return jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0), l_xCellPosition, l_yCellPosition)
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_getRightPosition_2__pAO = (this_v, p_geographicMapInterfaceArray, p_layer) ->
+GeographicMapTopViewGameLayerBehavior1__m_getRightPosition_2__pAO__xBasicGeographicMapA_AllBinaryLayer = (this_v, p_geographicMapInterfaceArray, p_layer) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_layer = p_layer
     l_xCellPosition = ji((jm_getXP_0(l_layer) + jm_getWidth_0(l_layer)))
-    if (jexc != 0) then return 0
     l_yCellPosition = ji((jm_getYP_0(l_layer) + jm_getHeight_0(l_layer)))
-    if (jexc != 0) then return 0
     return jm_getCellPositionAtXYNoThrow_2__hII(jr_aget(l_geographicMapInterfaceArray, 0), l_xCellPosition, l_yCellPosition)
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) ->
+GeographicMapTopViewGameLayerBehavior1__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer_int_int = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_velocityProperties = p_velocityProperties
     l_layer = p_layer
     l_x = p_x
     l_y = p_y
-    l_geographicMapCellPosition = jm_getPosition_4__hAOII(this_v, l_geographicMapInterfaceArray, l_layer, l_x, l_y)
-    if (jexc != 0) then return 0
+    l_geographicMapCellPosition = jm_getPosition_4__hAOII__xBasicGeographicMapA_AllBinaryLayer_int_int(this_v, l_geographicMapInterfaceArray, l_layer, l_x, l_y)
     if ((if (((if (GeographicMapTopViewGameLayerBehavior1__uget_previousGeographicMapCellPosition(this_v) != l_geographicMapCellPosition) then 1 else 0) != 0) && ((if (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)) then 1 else 0) != 0)
         l_possibleStepGeographicMapCellPosition = l_geographicMapCellPosition
         l_tiledLayer = jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0))
-        if (jexc != 0) then return 0
         if ((if (((if (((if (((if (jm_getColumn_0(l_possibleStepGeographicMapCellPosition) > 0) then 1 else 0) != 0) && ((if (jm_getRow_0(l_possibleStepGeographicMapCellPosition) > 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getColumn_0(l_possibleStepGeographicMapCellPosition) < jm_getColumns_0(l_tiledLayer)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getRow_0(l_possibleStepGeographicMapCellPosition) < jm_getRows_0(l_tiledLayer)) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
-            if (jexc != 0) then return 0
-            l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
-            if (jexc != 0) then return 0
+            jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
+            l_hasSolidBlock = jm_hasSolidBlock_2__hAA__xBasicGeographicMapA_GeographicMapCellTypeA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
             if (l_hasSolidBlock != 0)
                 jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0)
-                if (jexc != 0) then return 0
                 GeographicMapTopViewGameLayerBehavior1__uset_previousGeographicMapCellPosition(this_v, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
                 return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
             else
@@ -135,7 +118,7 @@ GeographicMapTopViewGameLayerBehavior1__m_getGeographicMapCellPositionIfNotSolid
     return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_moveAndLand_7__pAAOOOII = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition, p_velocityProperties, p_layer, p_x, p_y) ->
+GeographicMapTopViewGameLayerBehavior1__m_moveAndLand_7__pAAOOOII__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer_int_int = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_geographicMapCellPosition, p_velocityProperties, p_layer, p_x, p_y) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
@@ -145,83 +128,66 @@ GeographicMapTopViewGameLayerBehavior1__m_moveAndLand_7__pAAOOOII = (this_v, p_g
     l_y = p_y
     if ((if (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)
         l_topViewCharacterInterface = (l_layer)
-        jm_terrainMove_4__hAAII(l_topViewCharacterInterface, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_x, l_y)
-        if (jexc != 0) then return 0
+        jm_terrainMove_4__hAAII__xBasicGeographicMapA_GeographicMapCellTypeA_int_int(l_topViewCharacterInterface, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_x, l_y)
     else
         0
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_move_6__pAAOOII = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) ->
+GeographicMapTopViewGameLayerBehavior1__m_move_6__pAAOOII__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer_int_int = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer, p_x, p_y) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_velocityProperties = p_velocityProperties
     l_layer = p_layer
     l_x = p_x
     l_y = p_y
-    l_geographicMapCellPosition = jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__hAAOOII(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_velocityProperties, l_layer, l_x, l_y)
-    if (jexc != 0) then return 0
-    jm_moveAndLand_7__hAAOOOII(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition, l_velocityProperties, l_layer, l_x, l_y)
-    if (jexc != 0) then return 0
+    l_geographicMapCellPosition = jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__hAAOOII__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer_int_int(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_velocityProperties, l_layer, l_x, l_y)
+    jm_moveAndLand_7__hAAOOOII__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer_int_int(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_geographicMapCellPosition, l_velocityProperties, l_layer, l_x, l_y)
     if ((if (l_geographicMapCellPosition == SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)
         return 0
     else
         return 1
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_left_4__pAAOO = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) ->
+GeographicMapTopViewGameLayerBehavior1__m_left_4__pAAOO__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_velocityProperties = p_velocityProperties
     l_layer = p_layer
-    l_geographicMapCellPosition = jm_getLeftPosition_2__hAO(this_v, l_geographicMapInterfaceArray, l_layer)
-    if (jexc != 0) then return 0
+    l_geographicMapCellPosition = jm_getLeftPosition_2__hAO__xBasicGeographicMapA_AllBinaryLayer(this_v, l_geographicMapInterfaceArray, l_layer)
     if ((if (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)
         l_possibleStepGeographicMapCellPosition = jm_getAt_2__hII(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)), jm_getColumn_0(l_geographicMapCellPosition), ji((jm_getRow_0(l_geographicMapCellPosition) - 1)))
-        if (jexc != 0) then return 0
-        jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
-        if (jexc != 0) then return 0
-        l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
-        if (jexc != 0) then return 0
+        jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
+        l_hasSolidBlock = jm_hasSolidBlock_2__hAA__xBasicGeographicMapA_GeographicMapCellTypeA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
         if (l_hasSolidBlock != 0)
             if (GeographicMapTopViewGameLayerBehavior1__uget_autoStepBlocks(this_v) != 0)
                 l_topViewCharacterInterface = (l_layer)
                 jm_leftp_0(l_topViewCharacterInterface)
-                if (jexc != 0) then return 0
             else
                 jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0)
-                if (jexc != 0) then return 0
         else
             l_topViewCharacterInterface = (l_layer)
             jm_leftp_0(l_topViewCharacterInterface)
-            if (jexc != 0) then return 0
     return 0
     0
-GeographicMapTopViewGameLayerBehavior1__m_right_4__pAAOO = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) ->
+GeographicMapTopViewGameLayerBehavior1__m_right_4__pAAOO__xBasicGeographicMapA_GeographicMapCellTypeA_VelocityProperties_AllBinaryLayer = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray, p_velocityProperties, p_layer) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_velocityProperties = p_velocityProperties
     l_layer = p_layer
-    l_geographicMapCellPosition = jm_getRightPosition_2__hAO(this_v, l_geographicMapInterfaceArray, l_layer)
-    if (jexc != 0) then return 0
+    l_geographicMapCellPosition = jm_getRightPosition_2__hAO__xBasicGeographicMapA_AllBinaryLayer(this_v, l_geographicMapInterfaceArray, l_layer)
     if ((if (l_geographicMapCellPosition != SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then 1 else 0) != 0)
         l_possibleStepGeographicMapCellPosition = jm_getAt_2__hII(jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0)), jm_getColumn_0(l_geographicMapCellPosition), ji((jm_getRow_0(l_geographicMapCellPosition) - 1)))
-        if (jexc != 0) then return 0
-        jm_getCellTypeAt_3__hAAO(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
-        if (jexc != 0) then return 0
-        l_hasSolidBlock = jm_hasSolidBlock_2__hAA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
-        if (jexc != 0) then return 0
+        jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior1__uget_geographicMapBehavior(this_v), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_possibleStepGeographicMapCellPosition)
+        l_hasSolidBlock = jm_hasSolidBlock_2__hAA__xBasicGeographicMapA_GeographicMapCellTypeA(this_v, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
         if (l_hasSolidBlock != 0)
             if (GeographicMapTopViewGameLayerBehavior1__uget_autoStepBlocks(this_v) != 0)
                 l_topViewCharacterInterface = (l_layer)
                 jm_rightp_0(l_topViewCharacterInterface)
-                if (jexc != 0) then return 0
             else
                 jm_setint_1__hI(jm_getVelocityXBasicDecimalP_0(l_velocityProperties), 0)
-                if (jexc != 0) then return 0
         else
             l_topViewCharacterInterface = (l_layer)
             jm_rightp_0(l_topViewCharacterInterface)
-            if (jexc != 0) then return 0
     return 0
     0
 

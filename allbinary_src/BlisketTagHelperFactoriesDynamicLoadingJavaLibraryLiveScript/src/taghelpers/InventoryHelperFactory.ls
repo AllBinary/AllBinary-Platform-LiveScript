@@ -37,11 +37,16 @@ InventoryHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 InventoryHelperFactory__clinit = ->
+    if (InventoryHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_InventoryHelperFactory)
     if (InventoryHelperFactory__sinit != 0) then return 0
     InventoryHelperFactory__sinit := 1
-    Object__clinit()
-    InventoryHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_b0d254f9b5890827"))
-    InventoryHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_aa3f064eb4b34e80"))
+    try
+        Object__clinit()
+        InventoryHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_b0d254f9b5890827"))
+        InventoryHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_aa3f064eb4b34e80"))
+    catch jx_clinit
+        InventoryHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ InventoryHelperFactory__initFields = (this_v) ->
     0
 InventoryHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InventoryHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,14 +61,13 @@ InventoryHelperFactory__new_0 = ->
     InventoryHelperFactory__clinit()
     this_v = jnew(jcid_InventoryHelperFactory, jsize_InventoryHelperFactory)
     InventoryHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventoryHelperFactory__s_getInstance_2__pOO = (p_hashMap, p_pageContext) ->
     InventoryHelperFactory__clinit()
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(InventoryHelperFactory__uget_FACTORYNAME(0), InventoryHelperFactory__uget_CLASSNAME(0), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(InventoryHelperFactory__uget_FACTORYNAME(0), InventoryHelperFactory__uget_CLASSNAME(0), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

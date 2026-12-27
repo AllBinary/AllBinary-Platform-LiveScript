@@ -28,146 +28,99 @@ StoreFront__sset_RESOURCES = (v) ->
     return v
     0
 StoreFront__clinit = ->
+    if (StoreFront__sinit == 2) then return jr_clinitErroneous(jcid_StoreFront)
     if (StoreFront__sinit != 0) then return 0
     StoreFront__sinit := 1
-    Object__clinit()
-    StoreFront__sv_RESOURCES := jr_concat(jr_str(jr_lit("jls_a7d581845ba18fee")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+    try
+        Object__clinit()
+        StoreFront__sv_RESOURCES := jr_concat(jr_str(jr_lit("jls_a7d581845ba18fee")), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+    catch jx_clinit
+        StoreFront__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFront__initFields = (this_v) ->
     StoreFront__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreFront__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreFront__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreFront__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreFront__uset_abPathUtil(this_v, AbPathUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreFront__uset_name(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_basketName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_homeHostName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_homeHostNamePath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_hostName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_hostNamePath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testHomeHostName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testHomeHostNamePath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testHostName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testHostNamePath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_imagePath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_staticPath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_categoryPath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_inventoryControl(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_subStores(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_tagLocation(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_packageLocation(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftp(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftpPath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftpUserName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftpPassword(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtp(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtpPath(this_v, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtpUserName(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtpPassword(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_timeCreated(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_lastModified(this_v, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this_v)))
-    if (jexc != 0) then return 0
     StoreFront__uset_MINCHAR(this_v, 0)
-    if (jexc != 0) then return 0
     StoreFront__uset_MINSTORENAMELENGTH(this_v, 1)
-    if (jexc != 0) then return 0
     StoreFront__uset_MAXCHAR(this_v, 255)
-    if (jexc != 0) then return 0
     StoreFront__uset_EMPTY_STRING(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     StoreFront__uset_ONE_EMPTY_STRING_ARRAY(this_v, jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFront__initFields(this_v)
     StoreFront__uset_contextConfigurationInterface(this_v, ContextConfiguration__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__new_0 = ->
     StoreFront__clinit()
     this_v = jnew(jcid_StoreFront, jsize_StoreFront)
     StoreFront__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFront__init_1 = (this_v, p_request) ->
     l_request = p_request
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFront__initFields(this_v)
-    jm_getFormData_1__hU(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_e7ce1571fafe188f")), this_v, jr_str(jr_lit("jls_53eb896cf810e0cc")))
-        if (jexc != 0) then return 0
-    jm_setContextConfigurationInterface_1__hU(this_v, jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0(), jr_str(jr_lit("jls_5444e2084d0869fc"))))
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreFront_String(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_e7ce1571fafe188f")), this_v, jr_str(jr_lit("jls_53eb896cf810e0cc")))
+    jm_setContextConfigurationInterface_1__hO__xContextConfigurationInterface(this_v, jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0(), jr_str(jr_lit("jls_5444e2084d0869fc"))))
     return 0
     0
 StoreFront__new_1 = (p_request) ->
     StoreFront__clinit()
     this_v = jnew(jcid_StoreFront, jsize_StoreFront)
     StoreFront__init_1(this_v, p_request)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFront__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFront__initFields(this_v)
-    jm_getFormData_1__hO(this_v, l_hashMap)
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, l_hashMap)
     l_domDocumentString = jm_get_1__hS(l_hashMap, jgetf_CONFIGURATION(StoreFrontData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     if ((if (l_domDocumentString == 0) then 1 else 0) != 0)
         l_document = DomDocumentHelper__s_create_1__hS(l_domDocumentString)
-        if (jexc != 0) then return 0
-        jm_setContextConfigurationInterface_1__hU(this_v, jm_getInstance_1__hO(ContextConfigurationInterfaceFactory__s_getInstance_0(), l_document))
-        if (jexc != 0) then return 0
+        jm_setContextConfigurationInterface_1__hO__xContextConfigurationInterface(this_v, jm_getInstance_1__hO__xDocument(ContextConfigurationInterfaceFactory__s_getInstance_0(), l_document))
     return 0
     0
 StoreFront__new_b_1 = (p_hashMap) ->
     StoreFront__clinit()
     this_v = jnew(jcid_StoreFront, jsize_StoreFront)
     StoreFront__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFront__m_isColumn_1__pS = (this_v, p_columnName) ->
@@ -178,98 +131,69 @@ StoreFront__m_isColumn_1__pS = (this_v, p_columnName) ->
         return 0
     return 0
     0
-StoreFront__m_createPath_2__pSO = (this_v, p_key, p_hashMap) ->
+StoreFront__m_createPath_2__pSO__xString_HashMap = (this_v, p_key, p_hashMap) ->
     l_key = p_key
     l_hashMap = p_hashMap
-    return AbPath__new_2(jm_create_3__hSSO(this_v, StoreFront__uget_EMPTY_STRING(this_v), l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    return AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this_v, StoreFront__uget_EMPTY_STRING(this_v), l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     return 0
     0
-StoreFront__m_createPath_3__pSSO = (this_v, p_append, p_key, p_hashMap) ->
+StoreFront__m_createPath_3__pSSO__xString_String_HashMap = (this_v, p_append, p_key, p_hashMap) ->
     l_append = p_append
     l_key = p_key
     l_hashMap = p_hashMap
-    return AbPath__new_2(jm_create_3__hSSO(this_v, l_append, l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    return AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap(this_v, l_append, l_key, l_hashMap), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     return 0
     0
-StoreFront__m_get_2__pSO = (this_v, p_key, p_hashMap) ->
+StoreFront__m_get_2__pSO__xString_HashMap = (this_v, p_key, p_hashMap) ->
     l_key = p_key
     l_hashMap = p_hashMap
-    return jm_create_3__hSSO(this_v, StoreFront__uget_EMPTY_STRING(this_v), l_key, l_hashMap)
+    return jm_create_3__hSSO__xString_String_HashMap(this_v, StoreFront__uget_EMPTY_STRING(this_v), l_key, l_hashMap)
     return 0
     0
-StoreFront__m_create_3__pSSO = (this_v, p_append, p_key, p_hashMap) ->
+StoreFront__m_create_3__pSSO__xString_String_HashMap = (this_v, p_append, p_key, p_hashMap) ->
     l_append = p_append
     l_key = p_key
     l_hashMap = p_hashMap
     l_path = jm_get_1__hS(l_hashMap, l_key)
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path) != 0)
         return StoreFront__uget_EMPTY_STRING(this_v)
     else
         if (jm_isColumn_1__hS(this_v, l_path) != 0)
-            return jr_concat(jr_strOf(jm_get_1__hS(l_hashMap, l_path)), l_append)
+            return jr_concat(jm_get_1__hS(l_hashMap, l_path), l_append)
         else
             return l_path
     return 0
     0
-StoreFront__m_getFormData_1__pO = (this_v, p_storeHashMap) ->
+StoreFront__m_getFormData_1__pO__xHashMap = (this_v, p_storeHashMap) ->
     l_storeHashMap = p_storeHashMap
     l_storeFrontData = StoreFrontData__s_getInstance_0()
-    if (jexc != 0) then return 0
     StoreFront__uset_name(this_v, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_basketName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_homeHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_homeHostNamePath(this_v, jm_createPath_2__hSO(this_v, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_homeHostNamePath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_hostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_hostNamePath(this_v, jm_createPath_2__hSO(this_v, jgetf_HOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_hostNamePath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_HOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_testHomeHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_testHomeHostNamePath(this_v, jm_createPath_2__hSO(this_v, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_testHomeHostNamePath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_testHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_testHostNamePath(this_v, jm_createPath_2__hSO(this_v, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
-    StoreFront__uset_imagePath(this_v, jm_createPath_3__hSSO(this_v, StoreFront__sget_RESOURCES(), jgetf_IMAGEPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
-    StoreFront__uset_staticPath(this_v, jm_createPath_3__hSSO(this_v, jr_concat(jr_str(jr_lit("jls_023e68d58c2f941e")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), jgetf_STATICPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
-    StoreFront__uset_categoryPath(this_v, jm_createPath_3__hSSO(this_v, StoreFront__sget_RESOURCES(), jgetf_CATEGORYPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_testHostNamePath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
+    StoreFront__uset_imagePath(this_v, jm_createPath_3__hSSO__xString_String_HashMap(this_v, StoreFront__sget_RESOURCES(), jgetf_IMAGEPATH(l_storeFrontData), l_storeHashMap))
+    StoreFront__uset_staticPath(this_v, jm_createPath_3__hSSO__xString_String_HashMap(this_v, jr_concat(jr_str(jr_lit("jls_023e68d58c2f941e")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), jgetf_STATICPATH(l_storeFrontData), l_storeHashMap))
+    StoreFront__uset_categoryPath(this_v, jm_createPath_3__hSSO__xString_String_HashMap(this_v, StoreFront__sget_RESOURCES(), jgetf_CATEGORYPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_inventoryControl(this_v, jm_get_1__hS(l_storeHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_subStores(this_v, jm_get_1__hS(l_storeHashMap, jgetf_SUBSTORES(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_tagLocation(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TAGLOCATION(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_packageLocation(this_v, jm_get_1__hS(l_storeHashMap, jgetf_PACKAGELOCATION(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftp(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTP(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_ftpPath(this_v, jm_createPath_2__hSO(this_v, jgetf_FTPPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_ftpPath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_FTPPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_ftpUserName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTPUSERNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_ftpPassword(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTPPASSWORD(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtp(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTP(l_storeFrontData)))
-    if (jexc != 0) then return 0
-    StoreFront__uset_testFtpPath(this_v, jm_createPath_2__hSO(this_v, jgetf_TESTFTPPATH(l_storeFrontData), l_storeHashMap))
-    if (jexc != 0) then return 0
+    StoreFront__uset_testFtpPath(this_v, jm_createPath_2__hSO__xString_HashMap(this_v, jgetf_TESTFTPPATH(l_storeFrontData), l_storeHashMap))
     StoreFront__uset_testFtpUserName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_testFtpPassword(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData)))
-    if (jexc != 0) then return 0
     StoreFront__uset_timeCreated(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     StoreFront__uset_lastModified(this_v, jm_get_1__hS(l_storeHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_isNameValid_0 = (this_v) ->
@@ -278,28 +202,21 @@ StoreFront__m_isNameValid_0 = (this_v) ->
     else
         l_isEscapedCharactersContained = 0
         l_storeNameEscaped = StringEscapeUtils__s_escapeHtml3_1__hS(StoreFront__uget_name(this_v))
-        if (jexc != 0) then return 0
         if ((if (jm_compareTo_1__hS(StoreFront__uget_name(this_v), l_storeNameEscaped) != 0) then 1 else 0) != 0) then l_isEscapedCharactersContained = 1
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_isSpacesContained = 0
         if (jm_containsSpaces_1__hS(l_stringValidationUtil, StoreFront__uget_name(this_v)) != 0) then l_isSpacesContained = 1
         if ((if ((l_isSpacesContained != 0) || (l_isEscapedCharactersContained != 0)) then 1 else 0) != 0)
             l_hashMap = SpecialCharacterUtil__s_getHashMap_0()
-            if (jexc != 0) then return 0
-            jm_put_2__hAA(l_hashMap, jr_arrayOfL([jgetf_SPACE(CommonSeps__s_getInstance_0())]), StoreFront__uget_ONE_EMPTY_STRING_ARRAY(this_v))
-            if (jexc != 0) then return 0
+            jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([jgetf_SPACE(CommonSeps__s_getInstance_0())]), StoreFront__uget_ONE_EMPTY_STRING_ARRAY(this_v))
             StoreFront__uset_name(this_v, jm_all_1__hS(Replace__new_1(l_hashMap), StoreFront__uget_name(this_v)))
-            if (jexc != 0) then return 0
     return 1
     return 0
     0
 StoreFront__m_isValid_0 = (this_v) ->
     l_valid = 1
     l_valid = jm_isNameValid_0(this_v)
-    if (jexc != 0) then return 0
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then l_valid = 0
     if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then l_valid = 0
     if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then l_valid = 0
@@ -332,144 +249,82 @@ StoreFront__m_isValid_0 = (this_v) ->
     0
 StoreFront__m_nameValidationInfo_0 = (this_v) ->
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_name(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ea1e4a406a7f1b68")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-        if (jexc != 0) then return 0
         return jm_toString_0(l_stringBuffer)
     return StoreFront__uget_EMPTY_STRING(this_v)
     return 0
     0
 StoreFront__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1(l_stringBuffer, jr_strOf(jm_nameValidationInfo_0(this_v)))
-        if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_97fd95f836392eb0")))
-            if (jexc != 0) then break
-            jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c44990d9144c4a84")))
-            if (jexc != 0) then break
-            jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_43c9704dede0befe")))
-            if (jexc != 0) then break
-            jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1f7af461af700a62")))
-            if (jexc != 0) then break
-            jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_571cfbc543a538f3")))
-            if (jexc != 0) then break
-            jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_838f9fe9e32191b2")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_a31d6469a8d907ab")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_fb23ec8605726e4a")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_733fe979c54e6b79")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_452d858e7f912f80")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_0b34b6d066697244")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_ee59b6350ace8e94")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_88ac573ba8d309f7")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_ddb1b6153ee32b29")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_580dc244fb82593a")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_5b3f7a144069feee")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_524e9aecb3f2847d")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9b5ae3dd475691a2")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9a4ceab1ebc85526")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_c832685431bdab81")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_6d35305efc24dbe5")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_5bb27c6fa4ea90b0")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9a7f15b137d77a46")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_bfaf0bd35c91214f")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jm_nameValidationInfo_0(this_v))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_basketName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_97fd95f836392eb0")))
+                jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_homeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c44990d9144c4a84")))
+                jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_43c9704dede0befe")))
+                jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_hostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1f7af461af700a62")))
+                jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_hostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_571cfbc543a538f3")))
+                jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f06c0d3fcf537a0")))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHomeHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_838f9fe9e32191b2")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_a31d6469a8d907ab")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testHostName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_fb23ec8605726e4a")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_733fe979c54e6b79")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_imagePath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_452d858e7f912f80")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_staticPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_0b34b6d066697244")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_categoryPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_ee59b6350ace8e94")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_inventoryControl(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_88ac573ba8d309f7")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_subStores(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_ddb1b6153ee32b29")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_tagLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_580dc244fb82593a")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_packageLocation(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_5b3f7a144069feee")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_524e9aecb3f2847d")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_ftpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9b5ae3dd475691a2")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9a4ceab1ebc85526")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_ftpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_c832685431bdab81")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtp(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_6d35305efc24dbe5")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, jm_toString_0(StoreFront__uget_testFtpPath(this_v)), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_5bb27c6fa4ea90b0")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpUserName(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_9a7f15b137d77a46")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            if (jnot(jm_isValidNotRequired_3__hSII(l_stringValidationUtil, StoreFront__uget_testFtpPassword(this_v), StoreFront__uget_MINCHAR(this_v), StoreFront__uget_MAXCHAR(this_v))) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str(jr_lit("jls_bfaf0bd35c91214f")), jr_strOfLong(StoreFront__uget_MAXCHAR(this_v))), jr_str(jr_lit("jls_7f06c0d3fcf537a0"))))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N85724
+        jr_caught(jx_N85724)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFront_String_Exception(StoreFront__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreFront__m_getTestHtmlPath_0 = (this_v) ->
-    return jladd(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this_v))
+    return jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this_v))
     return 0
     0
 StoreFront__m_getCurrentHostName_0 = (this_v) ->
     l_location = StoreFront__uget_EMPTY_STRING(this_v)
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHostName_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHostName_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -477,10 +332,8 @@ StoreFront__m_getCurrentHostNamePath_0 = (this_v) ->
     l_location = StoreFront__uget_EMPTY_STRING(this_v)
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -488,10 +341,8 @@ StoreFront__m_getCurrentHomeHostName_0 = (this_v) ->
     l_location = StoreFront__uget_EMPTY_STRING(this_v)
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHomeHostName_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHomeHostName_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -499,10 +350,8 @@ StoreFront__m_getCurrentHomeHostNamePath_0 = (this_v) ->
     l_location = StoreFront__uget_EMPTY_STRING(this_v)
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHomeHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHomeHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -559,19 +408,19 @@ StoreFront__m_getInventoryControl_0 = (this_v) ->
     return 0
     0
 StoreFront__m_getSubStores_0 = (this_v) ->
-    loop
-        l_tokenizer = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_subStoreVector = jm_getTokensFromString_2__hSO(l_tokenizer, StoreFront__uget_subStores(this_v), BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        return l_subStoreVector
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_tokenizer = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
+            l_subStoreVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD(l_tokenizer, StoreFront__uget_subStores(this_v), BasicArrayListD__new_0())
+            return l_subStoreVector
+            break
+    catch jx_N90612
+        jr_caught(jx_N90612)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreFront__m_getTagLocation_0 = (this_v) ->
@@ -640,7 +489,6 @@ StoreFront__m_setHomeHostName_1__pS = (this_v, p_value) ->
 StoreFront__m_setHomeHostNamePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_homeHostNamePath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setHostName_1__pS = (this_v, p_value) ->
@@ -651,7 +499,6 @@ StoreFront__m_setHostName_1__pS = (this_v, p_value) ->
 StoreFront__m_setHostNamePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_hostNamePath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setTestHomeHostName_1__pS = (this_v, p_value) ->
@@ -662,7 +509,6 @@ StoreFront__m_setTestHomeHostName_1__pS = (this_v, p_value) ->
 StoreFront__m_setTestHomeHostNamePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_testHomeHostNamePath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setTestHostName_1__pS = (this_v, p_value) ->
@@ -673,25 +519,21 @@ StoreFront__m_setTestHostName_1__pS = (this_v, p_value) ->
 StoreFront__m_setTestHostNamePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_testHostNamePath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setImagePath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_imagePath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setStaticPath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_staticPath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setCategoryPath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_categoryPath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setSubStores_1__pS = (this_v, p_value) ->
@@ -762,301 +604,184 @@ StoreFront__m_setLastModified_1__pS = (this_v, p_value) ->
 StoreFront__m_setFtpPath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_ftpPath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_setTestFtpPath_1__pS = (this_v, p_value) ->
     l_value = p_value
     StoreFront__uset_testFtpPath(this_v, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFront__m_createDirectories_0 = (this_v) ->
-    l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jr_strOf(jm_getCurrentHomeHostNamePath_0(this_v))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if (jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_storeAbPath)) != 0) then return 0
-    if (jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jladd(l_storeAbPath, jm_getCategoryPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0) then return 0
-    if (jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), AbPath__new_2(jladd(l_storeAbPath, jm_getStaticPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0) then return 0
+    l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_getCurrentHomeHostNamePath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    if (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this_v), l_storeAbPath)) != 0) then return 0
+    if (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getCategoryPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0) then return 0
+    if (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this_v), AbPath__new_2(jr_concat(jr_strOf(l_storeAbPath), jm_getStaticPath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))) != 0) then return 0
     return 1
     return 0
     0
 StoreFront__m_install_2__pII = (this_v, p_current, p_total) ->
     l_current = p_current
     l_total = p_total
-    loop
-        if (jnot(jm_createDirectories_0(this_v)) != 0)
-            jthrow(Exception__new_1(jr_str(jr_lit("jls_01dd133f468bec4a"))))
-            if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_viewPath = jm_toString_0(l_stringBuffer)
-        if (jexc != 0) then break
-        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, l_viewPath)
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_fromDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, l_viewPath)
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b30fdfe78c6e47d1")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_fromSpecialDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, l_viewPath)
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_toDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        if ((if (l_current == 0) then 1 else 0) != 0)
-            if (jnot(jm_create_1__hO(StoreFront__uget_directory(this_v), l_toDirectoryAbPath)) != 0)
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_756e4876829cfe94")), jm_toString_0(l_toDirectoryAbPath))))
-                if (jexc != 0) then break
-        l_viewTotal = jidiv((ji(jr_imul(l_total, 85))), 100)
-        l_installTotal = jidiv((ji(jr_imul(l_total, 93))), 100)
-        if ((if (l_current < l_viewTotal) then 1 else 0) != 0)
-            l_file = AbFile__s_createAbFileFromAbPath_1__hO(l_fromSpecialDirectoryAbPath)
-            if (jexc != 0) then break
-            if (jm_isDirectory_0(l_file) != 0)
-                l_halfViewTotal = jidiv(l_viewTotal, 2)
-                if ((if (l_current < l_halfViewTotal) then 1 else 0) != 0)
-                    jm_installViews_4__hOOII(this_v, l_fromSpecialDirectoryAbPath, l_toDirectoryAbPath, l_current, l_halfViewTotal)
-                    if (jexc != 0) then break
-                else if ((if (l_current < l_viewTotal) then 1 else 0) != 0)
-                    jm_installViews_4__hOOII(this_v, l_fromDirectoryAbPath, l_toDirectoryAbPath, ji((l_current - l_halfViewTotal)), ji((l_viewTotal - l_halfViewTotal)))
-                    if (jexc != 0) then break
+    try
+        loop
+            if (jnot(jm_createDirectories_0(this_v)) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_01dd133f468bec4a"))))
+            l_stringBuffer = StringMaker__new_0()
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+            jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+            jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            l_viewPath = jm_toString_0(l_stringBuffer)
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+            jm_append_1__hS(l_stringBuffer, l_viewPath)
+            jm_append_1__hS(l_stringBuffer, jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            l_fromDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+            jm_append_1__hS(l_stringBuffer, l_viewPath)
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b30fdfe78c6e47d1")))
+            jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+            l_fromSpecialDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+            jm_append_1__hS(l_stringBuffer, l_viewPath)
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
+            jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+            l_toDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            if ((if (l_current == 0) then 1 else 0) != 0)
+                if (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory(this_v), l_toDirectoryAbPath)) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_756e4876829cfe94")), jm_toString_0(l_toDirectoryAbPath))))
+            l_viewTotal = jidiv((ji(jr_imul(l_total, 85))), 100)
+            l_installTotal = jidiv((ji(jr_imul(l_total, 93))), 100)
+            if ((if (l_current < l_viewTotal) then 1 else 0) != 0)
+                l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_fromSpecialDirectoryAbPath)
+                if (jm_isDirectory_0(l_file) != 0)
+                    l_halfViewTotal = jidiv(l_viewTotal, 2)
+                    if ((if (l_current < l_halfViewTotal) then 1 else 0) != 0)
+                        jm_installViews_4__hOOII__xAbPath_AbPath_int_int(this_v, l_fromSpecialDirectoryAbPath, l_toDirectoryAbPath, l_current, l_halfViewTotal)
+                    else if ((if (l_current < l_viewTotal) then 1 else 0) != 0)
+                        jm_installViews_4__hOOII__xAbPath_AbPath_int_int(this_v, l_fromDirectoryAbPath, l_toDirectoryAbPath, ji((l_current - l_halfViewTotal)), ji((l_viewTotal - l_halfViewTotal)))
+                else
+                    jm_installViews_4__hOOII__xAbPath_AbPath_int_int(this_v, l_fromDirectoryAbPath, l_toDirectoryAbPath, l_current, l_viewTotal)
+            else if ((if (l_current < l_installTotal) then 1 else 0) != 0)
+                jm_installResources_3__hOII__xAbPath_int_int(this_v, l_fromDirectoryAbPath, ji((l_current - l_viewTotal)), ji((l_installTotal - l_viewTotal)))
             else
-                jm_installViews_4__hOOII(this_v, l_fromDirectoryAbPath, l_toDirectoryAbPath, l_current, l_viewTotal)
-                if (jexc != 0) then break
-        else if ((if (l_current < l_installTotal) then 1 else 0) != 0)
-            jm_installResources_3__hOII(this_v, l_fromDirectoryAbPath, ji((l_current - l_viewTotal)), ji((l_installTotal - l_viewTotal)))
-            if (jexc != 0) then break
-        else
-            jm_installMedia_3__hOII(this_v, l_fromDirectoryAbPath, ji((l_current - l_installTotal)), ji((l_total - l_installTotal)))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+                jm_installMedia_3__hOII__xAbPath_int_int(this_v, l_fromDirectoryAbPath, ji((l_current - l_installTotal)), ji((l_total - l_installTotal)))
+            break
+    catch jx_N94355
+        jr_caught(jx_N94355)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFront__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFront__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1855d41a84d6044c")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFront_String_Exception(StoreFront__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFront__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1855d41a84d6044c")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-StoreFront__m_installViews_4__pOOII = (this_v, p_fromDirectoryAbPath, p_toDirectoryAbPath, p_current, p_total) ->
+StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int = (this_v, p_fromDirectoryAbPath, p_toDirectoryAbPath, p_current, p_total) ->
     l_fromDirectoryAbPath = p_fromDirectoryAbPath
     l_toDirectoryAbPath = p_toDirectoryAbPath
     l_current = p_current
     l_total = p_total
-    jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_fromDirectoryAbPath, l_toDirectoryAbPath, 1, 0, l_current, l_total)
-    if (jexc != 0) then return 0
+    jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_fromDirectoryAbPath, l_toDirectoryAbPath, 1, 0, l_current, l_total)
     return 0
     0
-StoreFront__m_installResources_3__pOII = (this_v, p_fromDirectoryAbPath, p_current, p_total) ->
+StoreFront__m_installResources_3__pOII__xAbPath_int_int = (this_v, p_fromDirectoryAbPath, p_current, p_total) ->
     l_fromDirectoryAbPath = p_fromDirectoryAbPath
     l_current = p_current
     l_total = p_total
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fe4edfa3f17ef5f2")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_installCategoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getCurrentHomeHostNamePath_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getCurrentHomeHostNamePath_0(this_v))
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getCategoryPath_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getCategoryPath_0(this_v))
     l_categoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_installCategoryAbPath, l_categoryAbPath, 1, 0, l_current, l_total)
-    if (jexc != 0) then return 0
+    jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_installCategoryAbPath, l_categoryAbPath, 1, 0, l_current, l_total)
     return 0
     0
-StoreFront__m_installMedia_3__pOII = (this_v, p_fromDirectoryAbPath, p_current, p_total) ->
+StoreFront__m_installMedia_3__pOII__xAbPath_int_int = (this_v, p_fromDirectoryAbPath, p_current, p_total) ->
     l_fromDirectoryAbPath = p_fromDirectoryAbPath
     l_current = p_current
     l_total = p_total
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_TEMPLATEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3ad3fbb45ca42a19")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_viewStoreImagesDirectoryAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jr_strOf(jm_getCurrentHomeHostNamePath_0(this_v))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_viewStoreImagesDirectoryAbPath, l_storeAbPath, 1, 0, l_current, l_total)
-    if (jexc != 0) then return 0
+    l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_getCurrentHomeHostNamePath_0(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0(), l_viewStoreImagesDirectoryAbPath, l_storeAbPath, 1, 0, l_current, l_total)
     return 0
     0
 StoreFront__m_toVector_0 = (this_v) ->
     l_dataVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_homeHostName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_hostName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_hostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_testHomeHostName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_testHostName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_imagePath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_staticPath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_categoryPath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_inventoryControl(this_v))
-    if (jexc != 0) then return 0
     l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_subStores(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_tagLocation(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_packageLocation(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_ftp(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_ftpPath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_ftpUserName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_ftpPassword(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_testFtp(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testFtpPath(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpUserName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpPassword(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_dataVector, l_time)
-    if (jexc != 0) then return 0
     return l_dataVector
     return 0
     0
 StoreFront__m_toHashMap_0 = (this_v) ->
     l_storeFrontData = StoreFrontData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_dataHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_NAME(l_storeFrontData), StoreFront__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData), StoreFront__uget_homeHostName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_homeHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_HOSTNAME(l_storeFrontData), StoreFront__uget_hostName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_HOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_hostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData), StoreFront__uget_testHomeHostName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testHomeHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOSTNAME(l_storeFrontData), StoreFront__uget_testHostName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testHostNamePath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_IMAGEPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_imagePath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_STATICPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_staticPath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_CATEGORYPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_categoryPath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData), StoreFront__uget_inventoryControl(this_v))
-    if (jexc != 0) then return 0
     l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_CONFIGURATION(l_storeFrontData), jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_SUBSTORES(l_storeFrontData), StoreFront__uget_subStores(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TAGLOCATION(l_storeFrontData), StoreFront__uget_tagLocation(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_PACKAGELOCATION(l_storeFrontData), StoreFront__uget_packageLocation(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_FTP(l_storeFrontData), StoreFront__uget_ftp(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_FTPPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_ftpPath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_FTPUSERNAME(l_storeFrontData), StoreFront__uget_ftpUserName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_FTPPASSWORD(l_storeFrontData), StoreFront__uget_ftpPassword(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTP(l_storeFrontData), StoreFront__uget_testFtp(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPPATH(l_storeFrontData), jm_toString_0(StoreFront__uget_testFtpPath(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData), StoreFront__uget_testFtpUserName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData), StoreFront__uget_testFtpPassword(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_dataHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     return l_dataHashMap
     return 0
     0
@@ -1068,7 +793,7 @@ StoreFront__m_getContextConfigurationInterface_0 = (this_v) ->
     return StoreFront__uget_contextConfigurationInterface(this_v)
     return 0
     0
-StoreFront__m_setContextConfigurationInterface_1__pO = (this_v, p_contextConfigurationInterface) ->
+StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface = (this_v, p_contextConfigurationInterface) ->
     l_contextConfigurationInterface = p_contextConfigurationInterface
     StoreFront__uset_contextConfigurationInterface(this_v, l_contextConfigurationInterface)
     return 0

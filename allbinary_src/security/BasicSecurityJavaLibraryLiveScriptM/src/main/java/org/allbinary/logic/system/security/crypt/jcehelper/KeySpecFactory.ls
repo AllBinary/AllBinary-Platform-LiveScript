@@ -28,19 +28,21 @@ KeySpecFactory__sset_instance = (v) ->
     return v
     0
 KeySpecFactory__clinit = ->
+    if (KeySpecFactory__sinit == 2) then return jr_clinitErroneous(jcid_KeySpecFactory)
     if (KeySpecFactory__sinit != 0) then return 0
     KeySpecFactory__sinit := 1
-    Object__clinit()
-    KeySpecFactory__sv_instance := KeySpecFactory__new_0()
+    try
+        Object__clinit()
+        KeySpecFactory__sv_instance := KeySpecFactory__new_0()
+    catch jx_clinit
+        KeySpecFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeySpecFactory__initFields = (this_v) ->
     KeySpecFactory__uset_DES(this_v, jr_str(jr_lit("jls_2f9e13de0f0a3d20")))
-    if (jexc != 0) then return 0
     KeySpecFactory__uset_DESEDE(this_v, jr_str(jr_lit("jls_01d092d8f8398f60")))
-    if (jexc != 0) then return 0
     KeySpecFactory__uset_BLOWFISH(this_v, jr_str(jr_lit("jls_818c020dbcfa9007")))
-    if (jexc != 0) then return 0
     return 0
     0
 KeySpecFactory__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ KeySpecFactory__s_getInstance_0 = ->
     0
 KeySpecFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     KeySpecFactory__initFields(this_v)
     return 0
     0
@@ -58,33 +59,30 @@ KeySpecFactory__new_0 = ->
     KeySpecFactory__clinit()
     this_v = jnew(jcid_KeySpecFactory, jsize_KeySpecFactory)
     KeySpecFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-KeySpecFactory__m_getInstance_2__pSA = (this_v, p_algorithm, p_keyData) ->
+KeySpecFactory__m_getInstance_2__pSA__xString_byteA = (this_v, p_algorithm, p_keyData) ->
     l_algorithm = p_algorithm
     l_keyData = p_keyData
-    loop
-        l_tsUtil = TsUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this_v)) == 0) then 1 else 0) != 0)
-            return DESKeySpec__new_1(l_keyData)
-        else if ((if (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this_v)) == 0) then 1 else 0) != 0)
-            return DESedeKeySpec__new_1(l_keyData)
-        else
-            jthrow(RuntimeException__new_0())
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_tsUtil = TsUtil__s_getInstance_0()
+            if ((if (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this_v)) == 0) then 1 else 0) != 0)
+                return DESKeySpec__new_1(l_keyData)
+            else if ((if (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this_v)) == 0) then 1 else 0) != 0)
+                return DESedeKeySpec__new_1(l_keyData)
+            else
+                jthrow(RuntimeException__new_0())
+            break
+    catch jx_N66861
+        jr_caught(jx_N66861)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_KeySpecFactory_String_Exception(jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         jthrow(RuntimeException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -30,8 +30,14 @@
 # jabstract AdvertisementSearchInterface setSearchParams_1
 AdvertisementSearchInterface__sinit = 0
 AdvertisementSearchInterface__clinit = ->
+    if (AdvertisementSearchInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementSearchInterface)
     if (AdvertisementSearchInterface__sinit != 0) then return 0
     AdvertisementSearchInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementSearchInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

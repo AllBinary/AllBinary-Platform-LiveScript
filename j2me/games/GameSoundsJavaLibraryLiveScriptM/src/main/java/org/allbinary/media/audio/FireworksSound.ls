@@ -27,10 +27,15 @@ FireworksSound__sset_soundInterface = (v) ->
     return v
     0
 FireworksSound__clinit = ->
+    if (FireworksSound__sinit == 2) then return jr_clinitErroneous(jcid_FireworksSound)
     if (FireworksSound__sinit != 0) then return 0
     FireworksSound__sinit := 1
-    CompositeSound__clinit()
-    FireworksSound__sv_soundInterface := FireworksSound__new_0()
+    try
+        CompositeSound__clinit()
+        FireworksSound__sv_soundInterface := FireworksSound__new_0()
+    catch jx_clinit
+        FireworksSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FireworksSound__initFields = (this_v) ->
@@ -38,7 +43,6 @@ FireworksSound__initFields = (this_v) ->
     0
 FireworksSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_2dde43ceb3f7bdaf")))
-    if (jexc != 0) then return 0
     FireworksSound__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ FireworksSound__new_0 = ->
     FireworksSound__clinit()
     this_v = jnew(jcid_FireworksSound, jsize_FireworksSound)
     FireworksSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FireworksSound__s_getInstance_0 = ->

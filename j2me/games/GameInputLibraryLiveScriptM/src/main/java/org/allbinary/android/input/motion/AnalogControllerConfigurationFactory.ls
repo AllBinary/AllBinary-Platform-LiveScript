@@ -28,19 +28,21 @@ AnalogControllerConfigurationFactory__sset_instance = (v) ->
     return v
     0
 AnalogControllerConfigurationFactory__clinit = ->
+    if (AnalogControllerConfigurationFactory__sinit == 2) then return jr_clinitErroneous(jcid_AnalogControllerConfigurationFactory)
     if (AnalogControllerConfigurationFactory__sinit != 0) then return 0
     AnalogControllerConfigurationFactory__sinit := 1
-    Object__clinit()
-    AnalogControllerConfigurationFactory__sv_instance := AnalogControllerConfigurationFactory__new_0()
+    try
+        Object__clinit()
+        AnalogControllerConfigurationFactory__sv_instance := AnalogControllerConfigurationFactory__new_0()
+    catch jx_clinit
+        AnalogControllerConfigurationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogControllerConfigurationFactory__initFields = (this_v) ->
     AnalogControllerConfigurationFactory__uset_SCALE_FACTOR(this_v, jgetf_DEFAULT_SCALE_FACTOR(ScaleFactorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     AnalogControllerConfigurationFactory__uset_SCALE_VALUE(this_v, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     AnalogControllerConfigurationFactory__uset_analogControllerConfigurationEvent(this_v, AnalogControllerConfigurationEvent__new_1(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AnalogControllerConfigurationFactory__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ AnalogControllerConfigurationFactory__s_getInstance_0 = ->
     0
 AnalogControllerConfigurationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AnalogControllerConfigurationFactory__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ AnalogControllerConfigurationFactory__new_0 = ->
     AnalogControllerConfigurationFactory__clinit()
     this_v = jnew(jcid_AnalogControllerConfigurationFactory, jsize_AnalogControllerConfigurationFactory)
     AnalogControllerConfigurationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnalogControllerConfigurationFactory__m_isAvailable_0 = (this_v) ->
@@ -68,8 +68,7 @@ AnalogControllerConfigurationFactory__m_isAvailable_0 = (this_v) ->
 AnalogControllerConfigurationFactory__m_setAvailable_1__pZ = (this_v, p_available) ->
     l_available = p_available
     AnalogControllerConfigurationFactory__uset_available(this_v, l_available)
-    jm_fireEvent_1__hO(AnalogControllerConfigurationEventHandler__s_getInstance_0(), AnalogControllerConfigurationFactory__uget_analogControllerConfigurationEvent(this_v))
-    if (jexc != 0) then return 0
+    jm_fireEvent_1__hO__xAnalogControllerConfigurationEvent(AnalogControllerConfigurationEventHandler__s_getInstance_0(), AnalogControllerConfigurationFactory__uget_analogControllerConfigurationEvent(this_v))
     return 0
     0
 

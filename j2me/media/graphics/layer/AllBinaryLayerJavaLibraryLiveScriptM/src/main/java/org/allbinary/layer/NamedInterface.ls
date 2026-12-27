@@ -18,8 +18,14 @@
 # jabstract NamedInterface getName_0
 NamedInterface__sinit = 0
 NamedInterface__clinit = ->
+    if (NamedInterface__sinit == 2) then return jr_clinitErroneous(jcid_NamedInterface)
     if (NamedInterface__sinit != 0) then return 0
     NamedInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        NamedInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

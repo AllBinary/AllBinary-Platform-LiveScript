@@ -28,50 +28,49 @@ ReleaseTouchInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 ReleaseTouchInputToGameKeyEventAction__clinit = ->
+    if (ReleaseTouchInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_ReleaseTouchInputToGameKeyEventAction)
     if (ReleaseTouchInputToGameKeyEventAction__sinit != 0) then return 0
     ReleaseTouchInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    ReleaseTouchInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        ReleaseTouchInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        ReleaseTouchInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ReleaseTouchInputToGameKeyEventAction__initFields = (this_v) ->
     ReleaseTouchInputToGameKeyEventAction__uset_NONE(this_v, jgetf_NONE(GameKeyFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = ->
     ReleaseTouchInputToGameKeyEventAction__clinit()
-    if ((if (ReleaseTouchInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        ReleaseTouchInputToGameKeyEventAction__sset_instance(ReleaseTouchInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (ReleaseTouchInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then ReleaseTouchInputToGameKeyEventAction__sset_instance(ReleaseTouchInputToGameKeyEventAction__new_0())
     return ReleaseTouchInputToGameKeyEventAction__sget_instance()
     return 0
     0
 ReleaseTouchInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_007a76cdfe3b4974")), jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     ReleaseTouchInputToGameKeyEventAction__initFields(this_v)
-    loop
-        jm_setGameKey_1__hO(this_v, ReleaseTouchInputToGameKeyEventAction__uget_NONE(this_v))
-        if (jexc != 0) then break
-        jm_setGameKeyEvent_1__hU(this_v, jm_getInstanceForInput_2__hOO(GameKeyEventFactory__s_getInstance_0(), this_v, ReleaseTouchInputToGameKeyEventAction__uget_NONE(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_setGameKey_1__hO__xGameKey(this_v, ReleaseTouchInputToGameKeyEventAction__uget_NONE(this_v))
+            jm_setGameKeyEvent_1__hO__xGameKeyEvent(this_v, jm_getInstanceForInput_2__hOO__xReleaseTouchInputToGameKeyEventAction_GameKey(GameKeyEventFactory__s_getInstance_0(), this_v, ReleaseTouchInputToGameKeyEventAction__uget_NONE(this_v)))
+            break
+    catch jx_N68236
+        jr_caught(jx_N68236)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(ReleaseTouchInputToGameKeyEventAction__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ReleaseTouchInputToGameKeyEventAction_String_Exception(ReleaseTouchInputToGameKeyEventAction__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ReleaseTouchInputToGameKeyEventAction__new_0 = ->
     ReleaseTouchInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_ReleaseTouchInputToGameKeyEventAction, jsize_ReleaseTouchInputToGameKeyEventAction)
     ReleaseTouchInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ReleaseTouchInputToGameKeyEventAction__m_update_0 = (this_v) ->

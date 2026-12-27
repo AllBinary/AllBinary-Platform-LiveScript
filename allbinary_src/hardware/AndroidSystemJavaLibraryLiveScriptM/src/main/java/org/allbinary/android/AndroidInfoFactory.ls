@@ -28,27 +28,29 @@ AndroidInfoFactory__sset_instance = (v) ->
     return v
     0
 AndroidInfoFactory__clinit = ->
+    if (AndroidInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_AndroidInfoFactory)
     if (AndroidInfoFactory__sinit != 0) then return 0
     AndroidInfoFactory__sinit := 1
-    Object__clinit()
-    AndroidInfoFactory__sv_instance := AndroidInfoFactory__new_0()
+    try
+        Object__clinit()
+        AndroidInfoFactory__sv_instance := AndroidInfoFactory__new_0()
+    catch jx_clinit
+        AndroidInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidInfoFactory__initFields = (this_v) ->
     AndroidInfoFactory__uset_version(this_v, Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION())))
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AndroidInfoFactory__initFields(this_v)
     0
 AndroidInfoFactory__new_0 = ->
     AndroidInfoFactory__clinit()
     this_v = jnew(jcid_AndroidInfoFactory, jsize_AndroidInfoFactory)
     AndroidInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidInfoFactory__s_getInstance_0 = ->

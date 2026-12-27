@@ -28,27 +28,29 @@ LogConfigsData__sset_instance = (v) ->
     return v
     0
 LogConfigsData__clinit = ->
+    if (LogConfigsData__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigsData)
     if (LogConfigsData__sinit != 0) then return 0
     LogConfigsData__sinit := 1
-    Object__clinit()
-    LogConfigsData__sv_instance := LogConfigsData__new_0()
+    try
+        Object__clinit()
+        LogConfigsData__sv_instance := LogConfigsData__new_0()
+    catch jx_clinit
+        LogConfigsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigsData__initFields = (this_v) ->
     LogConfigsData__uset_NAME(this_v, jr_str(jr_lit("jls_f7773b9136d9ec64")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogConfigsData__initFields(this_v)
     0
 LogConfigsData__new_0 = ->
     LogConfigsData__clinit()
     this_v = jnew(jcid_LogConfigsData, jsize_LogConfigsData)
     LogConfigsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfigsData__s_getInstance_0 = ->

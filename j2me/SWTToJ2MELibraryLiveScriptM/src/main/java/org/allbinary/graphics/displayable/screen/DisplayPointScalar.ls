@@ -27,10 +27,15 @@ DisplayPointScalar__sset_instance = (v) ->
     return v
     0
 DisplayPointScalar__clinit = ->
+    if (DisplayPointScalar__sinit == 2) then return jr_clinitErroneous(jcid_DisplayPointScalar)
     if (DisplayPointScalar__sinit != 0) then return 0
     DisplayPointScalar__sinit := 1
-    Object__clinit()
-    DisplayPointScalar__sv_instance := DisplayPointScalar__new_0()
+    try
+        Object__clinit()
+        DisplayPointScalar__sv_instance := DisplayPointScalar__new_0()
+    catch jx_clinit
+        DisplayPointScalar__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DisplayPointScalar__initFields = (this_v) ->
@@ -43,7 +48,6 @@ DisplayPointScalar__s_getInstance_0 = ->
     0
 DisplayPointScalar__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DisplayPointScalar__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ DisplayPointScalar__new_0 = ->
     DisplayPointScalar__clinit()
     this_v = jnew(jcid_DisplayPointScalar, jsize_DisplayPointScalar)
     DisplayPointScalar__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DisplayPointScalar__m_processX_1__pI = (this_v, p_value) ->
@@ -64,7 +67,7 @@ DisplayPointScalar__m_processY_1__pI = (this_v, p_value) ->
     return l_value
     return 0
     0
-DisplayPointScalar__m_process_1__pO = (this_v, p_point) ->
+DisplayPointScalar__m_process_1__pO__xGPoint = (this_v, p_point) ->
     l_point = p_point
     return l_point
     return 0

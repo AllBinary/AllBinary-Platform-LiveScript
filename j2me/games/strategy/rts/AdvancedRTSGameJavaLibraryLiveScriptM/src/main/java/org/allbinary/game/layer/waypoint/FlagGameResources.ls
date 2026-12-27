@@ -58,31 +58,30 @@ FlagGameResources__sset_ICON_BUILD = (v) ->
     return v
     0
 FlagGameResources__clinit = ->
+    if (FlagGameResources__sinit == 2) then return jr_clinitErroneous(jcid_FlagGameResources)
     if (FlagGameResources__sinit != 0) then return 0
     FlagGameResources__sinit := 1
-    BasicGameResources__clinit()
-    FlagGameResources__sv_ICON := jr_str(jr_lit("jls_5a136bd33e774863"))
-    FlagGameResources__sv_BUILD := jr_str(jr_lit("jls_1fbbd7cc5533a549"))
-    FlagGameResources__sv_DESTROY := jr_str(jr_lit("jls_876be9b8a6191be5"))
-    FlagGameResources__sv_ICON_BUILD := jr_concat(jr_str(jr_lit("jls_5a136bd33e774863")), FlagGameResources__sget_BUILD())
+    try
+        BasicGameResources__clinit()
+        FlagGameResources__sv_ICON := jr_str(jr_lit("jls_5a136bd33e774863"))
+        FlagGameResources__sv_BUILD := jr_str(jr_lit("jls_1fbbd7cc5533a549"))
+        FlagGameResources__sv_DESTROY := jr_str(jr_lit("jls_876be9b8a6191be5"))
+        FlagGameResources__sv_ICON_BUILD := jr_concat(jr_str(jr_lit("jls_5a136bd33e774863")), FlagGameResources__sget_BUILD())
+    catch jx_clinit
+        FlagGameResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FlagGameResources__initFields = (this_v) ->
     FlagGameResources__uset_NAME(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON_ANIMATION(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON_BUILD(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_ICON_SIZE(this_v, jr_str(jr_lit("jls_3ce1d70e1edaf1a8")))
-    if (jexc != 0) then return 0
     return 0
     0
 FlagGameResources__init_0 = (this_v) ->
     BasicGameResources__init_0(this_v)
-    if (jexc != 0) then return 0
     FlagGameResources__initFields(this_v)
     return 0
     0
@@ -90,60 +89,35 @@ FlagGameResources__new_0 = ->
     FlagGameResources__clinit()
     this_v = jnew(jcid_FlagGameResources, jsize_FlagGameResources)
     FlagGameResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FlagGameResources__m_append_2__pSS = (this_v, p_ROOT, p_sizeString) ->
     l_ROOT = p_ROOT
     l_sizeString = p_sizeString
     BasicGameResources__m_append_2__hSS(this_v, l_ROOT, l_sizeString)
-    if (jexc != 0) then return 0
     l_string = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_DESTROY())
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_DESTROY(this_v, jm_toString_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON())
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON_ANIMATION(this_v, jm_toString_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON())
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__uget_ICON_SIZE(this_v))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON(this_v, jm_toString_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(BasicGameResources__sget_stringBuffer(), 0, jm_length_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__sget_ICON_BUILD())
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
-    if (jexc != 0) then return 0
     jm_append_1__hS(BasicGameResources__sget_stringBuffer(), FlagGameResources__uget_ICON_SIZE(this_v))
-    if (jexc != 0) then return 0
     FlagGameResources__uset_RESOURCE_ICON_BUILD(this_v, jm_toString_0(BasicGameResources__sget_stringBuffer()))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

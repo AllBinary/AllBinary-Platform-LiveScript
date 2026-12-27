@@ -27,10 +27,15 @@ RootTransformInfoData__sset_NAME = (v) ->
     return v
     0
 RootTransformInfoData__clinit = ->
+    if (RootTransformInfoData__sinit == 2) then return jr_clinitErroneous(jcid_RootTransformInfoData)
     if (RootTransformInfoData__sinit != 0) then return 0
     RootTransformInfoData__sinit := 1
-    Object__clinit()
-    RootTransformInfoData__sv_NAME := jr_str(jr_lit("jls_522bd7832ef99cae"))
+    try
+        Object__clinit()
+        RootTransformInfoData__sv_NAME := jr_str(jr_lit("jls_522bd7832ef99cae"))
+    catch jx_clinit
+        RootTransformInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RootTransformInfoData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ RootTransformInfoData__initFields = (this_v) ->
     0
 RootTransformInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootTransformInfoData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ RootTransformInfoData__new_0 = ->
     RootTransformInfoData__clinit()
     this_v = jnew(jcid_RootTransformInfoData, jsize_RootTransformInfoData)
     RootTransformInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

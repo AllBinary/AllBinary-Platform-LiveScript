@@ -21,8 +21,14 @@
 # jabstract DirectionalInterface adjustFrame_1
 DirectionalInterface__sinit = 0
 DirectionalInterface__clinit = ->
+    if (DirectionalInterface__sinit == 2) then return jr_clinitErroneous(jcid_DirectionalInterface)
     if (DirectionalInterface__sinit != 0) then return 0
     DirectionalInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DirectionalInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -48,17 +48,21 @@ RawKeyEventHandler__sset_LISTENER_LABEL = (v) ->
     return v
     0
 RawKeyEventHandler__clinit = ->
+    if (RawKeyEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_RawKeyEventHandler)
     if (RawKeyEventHandler__sinit != 0) then return 0
     RawKeyEventHandler__sinit := 1
-    Object__clinit()
-    RawKeyEventHandler__sv_instance := RawKeyEventHandler__new_0()
-    RawKeyEventHandler__sv_TOTAL_LISTENERS := jr_str(jr_lit("jls_3de369829468f169"))
-    RawKeyEventHandler__sv_LISTENER_LABEL := jr_str(jr_lit("jls_8ce2d422c1cccaf4"))
+    try
+        Object__clinit()
+        RawKeyEventHandler__sv_instance := RawKeyEventHandler__new_0()
+        RawKeyEventHandler__sv_TOTAL_LISTENERS := jr_str(jr_lit("jls_3de369829468f169"))
+        RawKeyEventHandler__sv_LISTENER_LABEL := jr_str(jr_lit("jls_8ce2d422c1cccaf4"))
+    catch jx_clinit
+        RawKeyEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RawKeyEventHandler__initFields = (this_v) ->
     RawKeyEventHandler__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RawKeyEventHandler__s_getInstance_0 = ->
@@ -68,29 +72,24 @@ RawKeyEventHandler__s_getInstance_0 = ->
     0
 RawKeyEventHandler__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RawKeyEventHandler__initFields(this_v)
     RawKeyEventHandler__uset_eventListenerInterfaceList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RawKeyEventHandler__new_0 = ->
     RawKeyEventHandler__clinit()
     this_v = jnew(jcid_RawKeyEventHandler, jsize_RawKeyEventHandler)
     RawKeyEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RawKeyEventHandler__m_removeAllListeners_0 = (this_v) ->
     RawKeyEventHandler__uset_eventListenerInterfaceList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-RawKeyEventHandler__m_addListeners_1__pO = (this_v, p_vector) ->
+RawKeyEventHandler__m_addListeners_1__pO__xBasicArrayList = (this_v, p_vector) ->
     l_vector = p_vector
     l_eventListenerInterface = 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N68223 = 1
     loop
@@ -98,36 +97,27 @@ RawKeyEventHandler__m_addListeners_1__pO = (this_v, p_vector) ->
         jfirst_N68223 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_eventListenerInterface = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_addListener_1__hO(this_v, l_eventListenerInterface)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_addListener_1__hO__xRawKeyEventListener(this_v, l_eventListenerInterface)
     return 0
     0
-RawKeyEventHandler__m_addListenerSingleThreaded_1__pO = (this_v, p_eventListenerInterface) ->
+RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener = (this_v, p_eventListenerInterface) ->
     l_eventListenerInterface = p_eventListenerInterface
-    if (jnot(jm_contains_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0)
-        jm_add_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0) then jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
     return 0
     0
-RawKeyEventHandler__m_addListener_1__pO = (this_v, p_eventListenerInterface) ->
+RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener = (this_v, p_eventListenerInterface) ->
     l_eventListenerInterface = p_eventListenerInterface
-    if (jnot(jm_contains_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0)
-        jm_add_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)) != 0) then jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
     return 0
     0
-RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO = (this_v, p_eventListenerInterface) ->
+RawKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xRawKeyEventListener = (this_v, p_eventListenerInterface) ->
     l_eventListenerInterface = p_eventListenerInterface
-    jm_remove_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
     return 0
     0
-RawKeyEventHandler__m_removeListener_1__pO = (this_v, p_eventListenerInterface) ->
+RawKeyEventHandler__m_removeListener_1__pO__xRawKeyEventListener = (this_v, p_eventListenerInterface) ->
     l_eventListenerInterface = p_eventListenerInterface
-    jm_remove_1__hO(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_eventListenerInterface)
     return 0
     0
 RawKeyEventHandler__m_fireEvent_3__pIIZ = (this_v, p_keyCode, p_deviceId, p_repeated) ->
@@ -137,31 +127,28 @@ RawKeyEventHandler__m_fireEvent_3__pIIZ = (this_v, p_keyCode, p_deviceId, p_repe
     l_eventListenerInterface = 0
     l_index = 0
     while ((if (l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v))) then 1 else 0) != 0)
-        loop
-            l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_index)
-            if (jexc != 0) then break
-            jm_process_4__hIIZO(this_v, l_keyCode, l_deviceId, l_repeated, l_eventListenerInterface)
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_index)
+                jm_process_4__hIIZO__xint_int_boolean_RawKeyEventListener(this_v, l_keyCode, l_deviceId, l_repeated, l_eventListenerInterface)
+                break
+        catch jx_N68941
+            jr_caught(jx_N68941)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then break
-            jm_put_4__hSOSU(RawKeyEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
+            jm_put_4__hSOSO__xString_RawKeyEventHandler_String_Exception(RawKeyEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+        if (jexc != 0) then jr_rethrow()
         l_index = ji((l_index + 1))
-    if (jexc != 0) then return 0
     return 0
     0
-RawKeyEventHandler__m_process_4__pIIZO = (this_v, p_keyCode, p_deviceId, p_repeated, p_eventListenerInterface) ->
+RawKeyEventHandler__m_process_4__pIIZO__xint_int_boolean_RawKeyEventListener = (this_v, p_keyCode, p_deviceId, p_repeated, p_eventListenerInterface) ->
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
     l_repeated = p_repeated
     l_eventListenerInterface = p_eventListenerInterface
     jm_onEventRaw_3__hIIZ(l_eventListenerInterface, l_keyCode, l_deviceId, l_repeated)
-    if (jexc != 0) then return 0
     return 0
     0
 RawKeyEventHandler__m_getEventListenerInterfaceListP_0 = (this_v) ->
@@ -170,32 +157,26 @@ RawKeyEventHandler__m_getEventListenerInterfaceListP_0 = (this_v) ->
     0
 RawKeyEventHandler__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, RawKeyEventHandler__sget_TOTAL_LISTENERS())
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v)))
-    if (jexc != 0) then return 0
     l_eventListenerInterface = 0
     l_index = 0
     while ((if (l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v))) then 1 else 0) != 0)
-        loop
-            l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_index)
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, RawKeyEventHandler__sget_LISTENER_LABEL())
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_eventListenerInterface))
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList(this_v), l_index)
+                jm_append_1__hS(l_stringBuffer, RawKeyEventHandler__sget_LISTENER_LABEL())
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_eventListenerInterface))
+                break
+        catch jx_N69858
+            jr_caught(jx_N69858)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then break
-            jm_put_4__hSOSU(RawKeyEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_TOSTRING(l_commonStrings), l_e)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
+            jm_put_4__hSOSO__xString_RawKeyEventHandler_String_Exception(RawKeyEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_TOSTRING(l_commonStrings), l_e)
+        if (jexc != 0) then jr_rethrow()
         l_index = ji((l_index + 1))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -18,100 +18,91 @@
 # jfield AdminConfigurationRequestHelper logUtil request
 AdminConfigurationRequestHelper__sinit = 0
 AdminConfigurationRequestHelper__clinit = ->
+    if (AdminConfigurationRequestHelper__sinit == 2) then return jr_clinitErroneous(jcid_AdminConfigurationRequestHelper)
     if (AdminConfigurationRequestHelper__sinit != 0) then return 0
     AdminConfigurationRequestHelper__sinit := 1
-    ModifyTable__clinit()
+    try
+        ModifyTable__clinit()
+    catch jx_clinit
+        AdminConfigurationRequestHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdminConfigurationRequestHelper__initFields = (this_v) ->
     AdminConfigurationRequestHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AdminConfigurationRequestHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     ModifyTable__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminConfigurationRequestHelper__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AdminConfigurationRequestHelper_String(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this_v)))
     AdminConfigurationRequestHelper__uset_request(this_v, jm_getRequest_0(l_pageContext))
-    if (jexc != 0) then return 0
     return 0
     0
 AdminConfigurationRequestHelper__new_2 = (p_hashMap, p_pageContext) ->
     AdminConfigurationRequestHelper__clinit()
     this_v = jnew(jcid_AdminConfigurationRequestHelper, jsize_AdminConfigurationRequestHelper)
     AdminConfigurationRequestHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdminConfigurationRequestHelper__m_insert_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_START(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_274fc5376d614a66"))
-        l_adminConfigurationInterface = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this_v))
-        if (jexc != 0) then break
-        jm_write_0(l_adminConfigurationInterface)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AdminConfigurationRequestHelper_String(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_START(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            l_success = jr_str(jr_lit("jls_274fc5376d614a66"))
+            l_adminConfigurationInterface = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this_v))
+            jm_write_0(l_adminConfigurationInterface)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AdminConfigurationRequestHelper_String(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            return l_success
+            break
+    catch jx_N68872
+        jr_caught(jx_N68872)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_f9ebd47fe2b89ac0"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AdminConfigurationRequestHelper_String_Exception(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AdminConfigurationRequestHelper__m_delete_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_50a2f18982f29f5c"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_50a2f18982f29f5c"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AdminConfigurationRequestHelper_String(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
+            return l_success
+            break
+    catch jx_N69454
+        jr_caught(jx_N69454)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_c8401f85620e5321"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AdminConfigurationRequestHelper_String_Exception(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AdminConfigurationRequestHelper__m_update_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_433d65bddeab4221"))
-        l_adminConfigurationInterface = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_433d65bddeab4221"))
+            l_adminConfigurationInterface = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AdminConfigurationRequestHelper_String(AdminConfigurationRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return l_success
+            break
+    catch jx_N69837
+        jr_caught(jx_N69837)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_d79de11f239b3f51"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AdminConfigurationRequestHelper_String_Exception(AdminConfigurationRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

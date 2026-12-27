@@ -14,95 +14,63 @@ SqlStrings__sset_instance = (v) ->
     return v
     0
 SqlStrings__clinit = ->
+    if (SqlStrings__sinit == 2) then return jr_clinitErroneous(jcid_SqlStrings)
     if (SqlStrings__sinit != 0) then return 0
     SqlStrings__sinit := 1
-    Object__clinit()
-    SqlStrings__sv_instance := SqlStrings__new_0()
+    try
+        Object__clinit()
+        SqlStrings__sv_instance := SqlStrings__new_0()
+    catch jx_clinit
+        SqlStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SqlStrings__initFields = (this_v) ->
     SqlStrings__uset_CREATE_DATABASE(this_v, jr_str(jr_lit("jls_0cdf5850a555c5a3")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_DROP_TABLE(this_v, jr_str(jr_lit("jls_9edd128fd3ff522e")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_CREATE_TABLE(this_v, jr_str(jr_lit("jls_cd23a6f54e3e4d93")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_START(this_v, jr_str(jr_lit("jls_7ab623058270858a")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SELECT(this_v, jr_str(jr_lit("jls_4ad829ad8d8e39d6")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_FROM(this_v, jr_str(jr_lit("jls_935a24cd1b15e339")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SELECT_ALL(this_v, jr_str(jr_lit("jls_3bd36f0c6b521c13")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_WHERE(this_v, jr_str(jr_lit("jls_034be9af3e16ec04")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_AND(this_v, jr_str(jr_lit("jls_a90d750cdefb6978")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_UPDATE(this_v, jr_str(jr_lit("jls_7b4498ae4e16940b")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SET(this_v, jr_str(jr_lit("jls_79fef7d0d33f1888")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SELECT_ALL_FROM(this_v, jr_concat(SqlStrings__uget_SELECT_ALL(this_v), SqlStrings__uget_FROM(this_v)))
-    if (jexc != 0) then return 0
     SqlStrings__uset_DELETE(this_v, jr_str(jr_lit("jls_0285e4296835e5dc")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_LIKE_QUOTE(this_v, jr_str(jr_lit("jls_277d859a84a24d41")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_INSERT_INTO(this_v, jr_str(jr_lit("jls_7db0c1015e799c9f")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_VALUES(this_v, jr_str(jr_lit("jls_4eed0f16081e92e6")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_ORDER_BY(this_v, jr_str(jr_lit("jls_441916925aaa90b1")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_COUNT(this_v, jr_str(jr_lit("jls_b4c6003ec0c13b1d")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_ASC(this_v, jr_str(jr_lit("jls_515e751a5295d134")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_DESC(this_v, jr_str(jr_lit("jls_8251ded531a9b4bc")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_PRIMARY_KEY(this_v, jr_str(jr_lit("jls_e36da700bf628230")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_END(this_v, jr_str(jr_lit("jls_da258b742b2b8181")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_EQUAL_QUOTE(this_v, jr_str(jr_lit("jls_78135fdf139b382d")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_CLOSE_QUOTE(this_v, jgetf_QUOTE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     SqlStrings__uset_EQUAL_QUOTE_NO_SPACE(this_v, jr_str(jr_lit("jls_0477fc9d21efa2ec")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_ESCAPE(this_v, jr_str(jr_lit("jls_d646a899ef00959c")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_DOUBLE_ESCAPE(this_v, jr_str(jr_lit("jls_3f724fb7413b6454")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_MORE_THAN_QUOTE(this_v, jr_str(jr_lit("jls_79847c27808115cb")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_LESS_THAN_QUOTE(this_v, jr_str(jr_lit("jls_2276506c5e45278d")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SINGLE_QUOTE_COMMA_SEP(this_v, jr_str(jr_lit("jls_5acb3cf04e63ade6")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_ID(this_v, jr_str(jr_lit("jls_07805bbe9612ee36")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_SQL_STATEMENT_LABEL(this_v, jr_str(jr_lit("jls_45fe5eae1f44107b")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_COLUMN_VALUE(this_v, jr_str(jr_lit("jls_8124aa82d5b452db")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_CREATE_RETURN(this_v, jr_str(jr_lit("jls_97cb2408b6890860")))
-    if (jexc != 0) then return 0
     SqlStrings__uset_FIELD_VALUE(this_v, jr_str(jr_lit("jls_73e71ec3ca17c587")))
-    if (jexc != 0) then return 0
     return 0
     0
 SqlStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SqlStrings__initFields(this_v)
     0
 SqlStrings__new_0 = ->
     SqlStrings__clinit()
     this_v = jnew(jcid_SqlStrings, jsize_SqlStrings)
     SqlStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SqlStrings__s_getInstance_0 = ->

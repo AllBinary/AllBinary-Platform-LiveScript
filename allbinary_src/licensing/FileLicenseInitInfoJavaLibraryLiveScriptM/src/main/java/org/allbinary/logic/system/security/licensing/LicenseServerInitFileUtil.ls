@@ -18,94 +18,84 @@
 # jfield LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
 LicenseServerInitFileUtil__sinit = 0
 LicenseServerInitFileUtil__clinit = ->
+    if (LicenseServerInitFileUtil__sinit == 2) then return jr_clinitErroneous(jcid_LicenseServerInitFileUtil)
     if (LicenseServerInitFileUtil__sinit != 0) then return 0
     LicenseServerInitFileUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseServerInitFileUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseServerInitFileUtil__initFields = (this_v) ->
     LicenseServerInitFileUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LicenseServerInitFileUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     LicenseServerInitFileUtil__uset_NULL_OUTPUT_STREAM(this_v, SimpleFileUtil__s_nullOutputStream_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseServerInitFileUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseServerInitFileUtil__initFields(this_v)
     0
 LicenseServerInitFileUtil__new_0 = ->
     LicenseServerInitFileUtil__clinit()
     this_v = jnew(jcid_LicenseServerInitFileUtil, jsize_LicenseServerInitFileUtil)
     LicenseServerInitFileUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseServerInitFileUtil__m_init_0 = (this_v) ->
-    loop
-        l_filePath = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        if (jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath) != 0)
-            jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_c75e7e1d4e75f530")), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        else
-            jm_write_0(this_v)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_filePath = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+            jm_setFilePath_1__hS(LicenseInitInfoUtil__s_getInstance_0(), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            if (jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath) != 0)
+                jm_putF_3__hSOS__xString_LicenseServerInitFileUtil_String(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_c75e7e1d4e75f530")), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
+            else
+                jm_write_0(this_v)
+            break
+    catch jx_N73493
+        jr_caught(jx_N73493)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this_v)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_LicenseServerInitFileUtil_String_Exception(LicenseServerInitFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this_v)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LicenseServerInitFileUtil__m_write_0 = (this_v) ->
     l_fileOutputStream = LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM(this_v)
-    loop
-        l_resourceUtil = ResourceUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_filePath = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_inputStream = jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_0d975182465d9b74")), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        l_fileStreamFactory = FileStreamFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
-        if (jexc != 0) then break
-        l_b = 0
-        l_index = 0
-        while (1 != 0)
-            l_b = jm_read_0(l_inputStream)
-            if (jexc != 0) then break
-            if ((if (l_b == ((0 - 1))) then 1 else 0) != 0) then break
-            jm_write_1__hI(l_fileOutputStream, l_b)
-            if (jexc != 0) then break
-            l_index = ji((l_index + 1))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4cc31ad7b7ff5a78")), jr_strOfLong(l_index)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_flush_0(l_fileOutputStream)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
+    try
+        try
+            loop
+                l_resourceUtil = ResourceUtil__s_getInstance_0()
+                l_filePath = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+                l_inputStream = jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath)
+                jm_putF_3__hSOS__xString_LicenseServerInitFileUtil_String(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_0d975182465d9b74")), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
+                l_fileStreamFactory = FileStreamFactory__s_getInstance_0()
+                l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+                l_b = 0
+                l_index = 0
+                while (1 != 0)
+                    l_b = jm_read_0(l_inputStream)
+                    if ((if (l_b == (0 - 1)) then 1 else 0) != 0) then break
+                    jm_write_1__hI(l_fileOutputStream, l_b)
+                    l_index = ji((l_index + 1))
+                jm_putF_3__hSOS__xString_LicenseServerInitFileUtil_String(LicenseServerInitFileUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4cc31ad7b7ff5a78")), jr_strOfLong(l_index)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)))
+                jm_flush_0(l_fileOutputStream)
+                break
+        catch jx_N73918
+            jr_caught(jx_N73918)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            jm_put_4__hSOSO__xString_LicenseServerInitFileUtil_String_Exception(LicenseServerInitFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this_v)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)), l_e)
+    finally
+        jsave_N73918 = jexc
         jexc := 0
-        jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this_v)), this_v, jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    jsave_N71670 = jexc
-    jexc := 0
-    jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream)
-    if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N71670
-    if (jexc != 0) then return 0
+        jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0(), l_fileOutputStream)
+        if (jexc == 0) then jexc := jsave_N73918
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

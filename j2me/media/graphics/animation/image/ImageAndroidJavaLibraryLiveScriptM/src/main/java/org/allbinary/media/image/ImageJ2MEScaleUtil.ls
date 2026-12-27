@@ -27,10 +27,15 @@ ImageJ2MEScaleUtil__sset_instance = (v) ->
     return v
     0
 ImageJ2MEScaleUtil__clinit = ->
+    if (ImageJ2MEScaleUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageJ2MEScaleUtil)
     if (ImageJ2MEScaleUtil__sinit != 0) then return 0
     ImageJ2MEScaleUtil__sinit := 1
-    Object__clinit()
-    ImageJ2MEScaleUtil__sv_instance := ImageJ2MEScaleUtil__new_0()
+    try
+        Object__clinit()
+        ImageJ2MEScaleUtil__sv_instance := ImageJ2MEScaleUtil__new_0()
+    catch jx_clinit
+        ImageJ2MEScaleUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageJ2MEScaleUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ImageJ2MEScaleUtil__s_getInstance_0 = ->
     0
 ImageJ2MEScaleUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageJ2MEScaleUtil__initFields(this_v)
     return 0
     0
@@ -51,32 +55,28 @@ ImageJ2MEScaleUtil__new_0 = ->
     ImageJ2MEScaleUtil__clinit()
     this_v = jnew(jcid_ImageJ2MEScaleUtil, jsize_ImageJ2MEScaleUtil)
     ImageJ2MEScaleUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageJ2MEScaleUtil__m_scaleArray_3__pAII = (this_v, p_images, p_width, p_height) ->
+ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = (this_v, p_images, p_width, p_height) ->
     l_images = p_images
     l_width = p_width
     l_height = p_height
     l_index = 0
-    jfirst_N71834 = 1
+    jfirst_N71902 = 1
     loop
-        if (!(jfirst_N71834 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71834 = 0
+        if (!(jfirst_N71902 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71902 = 0
         if (!((if (l_index < jr_alen(l_images)) then 1 else 0) != 0)) then break
         l_image = jr_aget(l_images, l_index)
-        if (jexc != 0) then break
-        jr_aset(l_images, l_index, jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0(), GameFeatureImageCacheFactory__s_getInstance_0(), l_image, jr_f32((jr_f32(l_width) / 2.0)), jr_f32(jm_getWidth_0(l_image)), jr_f32(l_height), jr_f32(jm_getHeight_0(l_image)), 0))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jr_aset(l_images, l_index, jm_createImage2_7__hOODDDDZ__xImageCache_Image_float_float_float_float_boolean(ImageScaleUtil__s_getInstance_0(), GameFeatureImageCacheFactory__s_getInstance_0(), l_image, jr_f32((jr_f32(l_width) / 2.0)), jr_f32(jm_getWidth_0(l_image)), jr_f32(l_height), jr_f32(jm_getHeight_0(l_image)), 0))
     return l_images
     return 0
     0
-ImageJ2MEScaleUtil__m_scale_3__pOII = (this_v, p_image, p_width, p_height) ->
+ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = (this_v, p_image, p_width, p_height) ->
     l_image = p_image
     l_width = p_width
     l_height = p_height
-    return jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0(), GameFeatureImageCacheFactory__s_getInstance_0(), l_image, jr_f32(l_width), jr_f32(jm_getWidth_0(l_image)), jr_f32(l_height), jr_f32(jm_getHeight_0(l_image)), 0)
+    return jm_createImage2_7__hOODDDDZ__xImageCache_Image_float_float_float_float_boolean(ImageScaleUtil__s_getInstance_0(), GameFeatureImageCacheFactory__s_getInstance_0(), l_image, jr_f32(l_width), jr_f32(jm_getWidth_0(l_image)), jr_f32(l_height), jr_f32(jm_getHeight_0(l_image)), 0)
     return 0
     0
 

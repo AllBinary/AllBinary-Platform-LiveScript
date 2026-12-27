@@ -28,10 +28,15 @@ SavedCaptureGenericProfileDataWorkerType__sset_SAVED_CAPTURE = (v) ->
     return v
     0
 SavedCaptureGenericProfileDataWorkerType__clinit = ->
+    if (SavedCaptureGenericProfileDataWorkerType__sinit == 2) then return jr_clinitErroneous(jcid_SavedCaptureGenericProfileDataWorkerType)
     if (SavedCaptureGenericProfileDataWorkerType__sinit != 0) then return 0
     SavedCaptureGenericProfileDataWorkerType__sinit := 1
-    GenericProfileDataWorkerType__clinit()
-    SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE := SavedCaptureGenericProfileDataWorkerType__new_3(jr_concat(jr_str(jr_lit("jls_c35bb6dd8f91a282")), jm_getName_0(InputImageType__sget_CAPTURE())), jr_str(jr_lit("jls_8b3d3a558768dbf8")), 100)
+    try
+        GenericProfileDataWorkerType__clinit()
+        SavedCaptureGenericProfileDataWorkerType__sv_SAVED_CAPTURE := SavedCaptureGenericProfileDataWorkerType__new_3(jr_concat(jr_str(jr_lit("jls_c35bb6dd8f91a282")), jm_getName_0(InputImageType__sget_CAPTURE())), jr_str(jr_lit("jls_8b3d3a558768dbf8")), 100)
+    catch jx_clinit
+        SavedCaptureGenericProfileDataWorkerType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SavedCaptureGenericProfileDataWorkerType__initFields = (this_v) ->
@@ -42,19 +47,15 @@ SavedCaptureGenericProfileDataWorkerType__init_3 = (this_v, p_name, p_path, p_la
     l_path = p_path
     l_lastFrame = p_lastFrame
     GenericProfileDataWorkerType__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     SavedCaptureGenericProfileDataWorkerType__initFields(this_v)
     jm_setPath_1__hS(this_v, l_path)
-    if (jexc != 0) then return 0
     jm_setLastFrame_1__hI(this_v, l_lastFrame)
-    if (jexc != 0) then return 0
     return 0
     0
 SavedCaptureGenericProfileDataWorkerType__new_3 = (p_name, p_path, p_lastFrame) ->
     SavedCaptureGenericProfileDataWorkerType__clinit()
     this_v = jnew(jcid_SavedCaptureGenericProfileDataWorkerType, jsize_SavedCaptureGenericProfileDataWorkerType)
     SavedCaptureGenericProfileDataWorkerType__init_3(this_v, p_name, p_path, p_lastFrame)
-    if (jexc != 0) then return 0
     return this_v
     0
 SavedCaptureGenericProfileDataWorkerType__m_getPath_0 = (this_v) ->

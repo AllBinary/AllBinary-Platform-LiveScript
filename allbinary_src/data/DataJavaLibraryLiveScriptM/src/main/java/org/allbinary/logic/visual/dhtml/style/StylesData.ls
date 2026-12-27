@@ -28,15 +28,19 @@ StylesData__sset_instance = (v) ->
     return v
     0
 StylesData__clinit = ->
+    if (StylesData__sinit == 2) then return jr_clinitErroneous(jcid_StylesData)
     if (StylesData__sinit != 0) then return 0
     StylesData__sinit := 1
-    Object__clinit()
-    StylesData__sv_instance := StylesData__new_0()
+    try
+        Object__clinit()
+        StylesData__sv_instance := StylesData__new_0()
+    catch jx_clinit
+        StylesData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StylesData__initFields = (this_v) ->
     StylesData__uset_NAME(this_v, jr_str(jr_lit("jls_8d172b29df984f13")))
-    if (jexc != 0) then return 0
     return 0
     0
 StylesData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ StylesData__s_getInstance_0 = ->
     0
 StylesData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StylesData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ StylesData__new_0 = ->
     StylesData__clinit()
     this_v = jnew(jcid_StylesData, jsize_StylesData)
     StylesData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

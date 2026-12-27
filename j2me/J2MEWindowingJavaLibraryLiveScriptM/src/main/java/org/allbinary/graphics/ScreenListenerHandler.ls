@@ -28,27 +28,29 @@ ScreenListenerHandler__sset_instance = (v) ->
     return v
     0
 ScreenListenerHandler__clinit = ->
+    if (ScreenListenerHandler__sinit == 2) then return jr_clinitErroneous(jcid_ScreenListenerHandler)
     if (ScreenListenerHandler__sinit != 0) then return 0
     ScreenListenerHandler__sinit := 1
-    Object__clinit()
-    ScreenListenerHandler__sv_instance := ScreenListenerHandler__new_0()
+    try
+        Object__clinit()
+        ScreenListenerHandler__sv_instance := ScreenListenerHandler__new_0()
+    catch jx_clinit
+        ScreenListenerHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenListenerHandler__initFields = (this_v) ->
     ScreenListenerHandler__uset_screenListenerInterface(this_v, ScreenEmptyListener__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ScreenListenerHandler__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenListenerHandler__initFields(this_v)
     0
 ScreenListenerHandler__new_0 = ->
     ScreenListenerHandler__clinit()
     this_v = jnew(jcid_ScreenListenerHandler, jsize_ScreenListenerHandler)
     ScreenListenerHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenListenerHandler__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ ScreenListenerHandler__s_getInstance_0 = ->
     return ScreenListenerHandler__sget_instance()
     return 0
     0
-ScreenListenerHandler__m_setListener_1__pO = (this_v, p_screenListenerInterface) ->
+ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface = (this_v, p_screenListenerInterface) ->
     l_screenListenerInterface = p_screenListenerInterface
     ScreenListenerHandler__uset_screenListenerInterface(this_v, l_screenListenerInterface)
     return 0
@@ -64,12 +66,10 @@ ScreenListenerHandler__m_setListener_1__pO = (this_v, p_screenListenerInterface)
 ScreenListenerHandler__m_fireWithState_1__pZ = (this_v, p_isFullScreen) ->
     l_isFullScreen = p_isFullScreen
     jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface(this_v), l_isFullScreen)
-    if (jexc != 0) then return 0
     return 0
     0
 ScreenListenerHandler__m_fire_0 = (this_v) ->
     jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -18,14 +18,18 @@
 # jfield LoadGameForm meUtil areChoices
 LoadGameForm__sinit = 0
 LoadGameForm__clinit = ->
+    if (LoadGameForm__sinit == 2) then return jr_clinitErroneous(jcid_LoadGameForm)
     if (LoadGameForm__sinit != 0) then return 0
     LoadGameForm__sinit := 1
-    CommandForm__clinit()
+    try
+        CommandForm__clinit()
+    catch jx_clinit
+        LoadGameForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LoadGameForm__initFields = (this_v) ->
     LoadGameForm__uset_meUtil(this_v, MIDPUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LoadGameForm__init_4 = (this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) ->
@@ -34,113 +38,84 @@ LoadGameForm__init_4 = (this_v, p_commandListener, p_title, p_backgrounBasicColo
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     CommandForm__init_4(this_v, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     LoadGameForm__initFields(this_v)
-    jm_putF_3__hSOS(LoadGameForm__uget_logUtil(this_v), jgetf_START(LoadGameForm__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(LoadGameForm__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_LoadGameForm_String(LoadGameForm__uget_logUtil(this_v), jgetf_START(LoadGameForm__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(LoadGameForm__uget_commonStrings(this_v)))
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
-    jm_initCommands_1__hO(this_v, l_commandListener)
-    if (jexc != 0) then return 0
+    jm_initCommands_1__hO__xCommandListener(this_v, l_commandListener)
     return 0
     0
 LoadGameForm__new_4 = (p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor) ->
     LoadGameForm__clinit()
     this_v = jnew(jcid_LoadGameForm, jsize_LoadGameForm)
     LoadGameForm__init_4(this_v, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-LoadGameForm__m_initCommands_1__pO = (this_v, p_cmdListener) ->
+LoadGameForm__m_initCommands_1__pO__xCommandListener = (this_v, p_cmdListener) ->
     l_cmdListener = p_cmdListener
     l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_removeAllCommands_0(this_v)
-    if (jexc != 0) then return 0
-    jm_addCommand_1__hU(this_v, jgetf_LOAD_FILE(l_gameCommandsFactory))
-    if (jexc != 0) then return 0
-    jm_addCommand_1__hU(this_v, jgetf_DELETE_FILE(l_gameCommandsFactory))
-    if (jexc != 0) then return 0
-    jm_addCommand_1__hU(this_v, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))
-    if (jexc != 0) then return 0
-    jm_setCommandListener_1__hO(this_v, l_cmdListener)
-    if (jexc != 0) then return 0
+    jm_addCommand_1__hO__xCommand(this_v, jgetf_LOAD_FILE(l_gameCommandsFactory))
+    jm_addCommand_1__hO__xCommand(this_v, jgetf_DELETE_FILE(l_gameCommandsFactory))
+    jm_addCommand_1__hO__xCommand(this_v, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))
+    jm_setCommandListener_1__hO__xCommandListener(this_v, l_cmdListener)
     return 0
     0
 LoadGameForm__m_update_0 = (this_v) ->
     l_list = jm_getIds_0(GamePersistanceSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_deleteAll_0(this_v)
-    if (jexc != 0) then return 0
     if ((if (jm_size_0(l_list) > 0) then 1 else 0) != 0)
-        jm_add_3__hOSI(this_v, l_list, jr_str(jr_lit("jls_42f6c435eac3d83b")), Choice__sget_EXCLUSIVE())
-        if (jexc != 0) then return 0
+        jm_add_3__hOSI__xBasicArrayList_String_int(this_v, l_list, jr_str(jr_lit("jls_42f6c435eac3d83b")), Choice__sget_EXCLUSIVE())
         LoadGameForm__uset_areChoices(this_v, 1)
     else
-        jm_appendItem_2__hOO(LoadGameForm__uget_meUtil(this_v), this_v, StringItem__new_3(jr_str(jr_lit("jls_a009317d0f116041")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), LcduiItem__sget_PLAIN()))
-        if (jexc != 0) then return 0
+        jm_appendItem_2__hOO__xLoadGameForm_StringItem(LoadGameForm__uget_meUtil(this_v), this_v, StringItem__new_3(jr_str(jr_lit("jls_a009317d0f116041")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), LcduiItem__sget_PLAIN()))
         LoadGameForm__uset_areChoices(this_v, 0)
     CommandForm__m_update_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-LoadGameForm__m_add_3__pOSI = (this_v, p_list, p_name, p_option) ->
+LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = (this_v, p_list, p_name, p_option) ->
     l_list = p_list
     l_name = p_name
     l_option = p_option
-    l_choiceGroup = jm_getChoiceGroup_3__hOSI(this_v, l_list, l_name, l_option)
-    if (jexc != 0) then return 0
-    if ((if (jm_size_0(l_list) > 0) then 1 else 0) != 0)
-        jm_setSelectedIndex_2__hIZ(l_choiceGroup, 0, 1)
-        if (jexc != 0) then return 0
-    jm_appendItem_2__hOO(LoadGameForm__uget_meUtil(this_v), this_v, l_choiceGroup)
-    if (jexc != 0) then return 0
+    l_choiceGroup = jm_getChoiceGroup_3__hOSI__xBasicArrayList_String_int(this_v, l_list, l_name, l_option)
+    if ((if (jm_size_0(l_list) > 0) then 1 else 0) != 0) then jm_setSelectedIndex_2__hIZ(l_choiceGroup, 0, 1)
+    jm_appendItem_2__hOO__xLoadGameForm_ChoiceGroup(LoadGameForm__uget_meUtil(this_v), this_v, l_choiceGroup)
     return 0
     0
-LoadGameForm__m_getChoiceGroup_3__pOSI = (this_v, p_list, p_name, p_option) ->
+LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = (this_v, p_list, p_name, p_option) ->
     l_list = p_list
     l_name = p_name
     l_option = p_option
     l_METHOD_NAME = jr_str(jr_lit("jls_082eb3b1e4186e6b"))
     l_ADDING_CHOICE = jr_str(jr_lit("jls_e6285e891209f61d"))
     l_choiceGroup = ChoiceGroup__new_4(l_name, l_option, jm_getArrayInstance_0(StringUtil__s_getInstance_0()), NullImage__sget_NULL_IMAGE_ARRAY())
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N80747 = 1
+    jfirst_N81285 = 1
     loop
-        if (!(jfirst_N80747 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N80747 = 0
+        if (!(jfirst_N81285 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N81285 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_anyType = jr_aget(jgetf_objectArray(l_list), l_index)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(LoadGameForm__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_ADDING_CHOICE), jm_toString_0(l_anyType))), this_v, l_METHOD_NAME)
-        if (jexc != 0) then break
-        jm_append_2__hSU(l_choiceGroup, jm_toString_0(l_anyType), NullImage__sget_NULL_IMAGE())
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_LoadGameForm_String(LoadGameForm__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_ADDING_CHOICE), jm_toString_0(l_anyType))), this_v, l_METHOD_NAME)
+        jm_append_2__hSO__xString_Image(l_choiceGroup, jm_toString_0(l_anyType), NullImage__sget_NULL_IMAGE())
     return l_choiceGroup
     return 0
     0
 LoadGameForm__m_getSelectedId_0 = (this_v) ->
     if (LoadGameForm__uget_areChoices(this_v) != 0)
         l_choiceGroup = jm_get_1__hI(this_v, 0)
-        if (jexc != 0) then return 0
         return jm_getSelectedIndex_0(l_choiceGroup)
     else
-        return ((0 - 1))
+        return (0 - 1)
     return 0
     0
 LoadGameForm__m_getSelectedText_0 = (this_v) ->
     if (LoadGameForm__uget_areChoices(this_v) != 0)
         l_choiceGroup = jm_get_1__hI(this_v, 0)
-        if (jexc != 0) then return 0
         l_value = jm_intValue_0(Integer__s_valueOfString_1(jm_getString_1__hI(l_choiceGroup, jm_getSelectedIndex_0(l_choiceGroup))))
-        if (jexc != 0) then return 0
         return l_value
     else
-        return ((0 - 1))
+        return (0 - 1)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ LicenseLevelUtil__sset_instance = (v) ->
     return v
     0
 LicenseLevelUtil__clinit = ->
+    if (LicenseLevelUtil__sinit == 2) then return jr_clinitErroneous(jcid_LicenseLevelUtil)
     if (LicenseLevelUtil__sinit != 0) then return 0
     LicenseLevelUtil__sinit := 1
-    Object__clinit()
-    LicenseLevelUtil__sv_instance := LicenseLevelUtil__new_0()
+    try
+        Object__clinit()
+        LicenseLevelUtil__sv_instance := LicenseLevelUtil__new_0()
+    catch jx_clinit
+        LicenseLevelUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseLevelUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LicenseLevelUtil__initFields = (this_v) ->
     0
 LicenseLevelUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseLevelUtil__initFields(this_v)
     0
 LicenseLevelUtil__new_0 = ->
     LicenseLevelUtil__clinit()
     this_v = jnew(jcid_LicenseLevelUtil, jsize_LicenseLevelUtil)
     LicenseLevelUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseLevelUtil__s_getInstance_0 = ->

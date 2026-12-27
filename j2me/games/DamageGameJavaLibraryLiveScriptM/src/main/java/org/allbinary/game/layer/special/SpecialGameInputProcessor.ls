@@ -18,9 +18,14 @@
 # jfield SpecialGameInputProcessor collidableDestroyableDamageableLayer
 SpecialGameInputProcessor__sinit = 0
 SpecialGameInputProcessor__clinit = ->
+    if (SpecialGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialGameInputProcessor)
     if (SpecialGameInputProcessor__sinit != 0) then return 0
     SpecialGameInputProcessor__sinit := 1
-    GameInputProcessor__clinit()
+    try
+        GameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialGameInputProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SpecialGameInputProcessor__initFields = (this_v) ->
 SpecialGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     GameInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     SpecialGameInputProcessor__initFields(this_v)
     SpecialGameInputProcessor__uset_collidableDestroyableDamageableLayer(this_v, l_collidableDestroyableDamageableLayer)
     return 0
@@ -38,7 +42,6 @@ SpecialGameInputProcessor__new_1 = (p_collidableDestroyableDamageableLayer) ->
     SpecialGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialGameInputProcessor, jsize_SpecialGameInputProcessor)
     SpecialGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -27,10 +27,15 @@ DamageFloaters__sset_SINGLETON = (v) ->
     return v
     0
 DamageFloaters__clinit = ->
+    if (DamageFloaters__sinit == 2) then return jr_clinitErroneous(jcid_DamageFloaters)
     if (DamageFloaters__sinit != 0) then return 0
     DamageFloaters__sinit := 1
-    Paintable__clinit()
-    DamageFloaters__sv_SINGLETON := DamageFloaters__new_0()
+    try
+        Paintable__clinit()
+        DamageFloaters__sv_SINGLETON := DamageFloaters__new_0()
+    catch jx_clinit
+        DamageFloaters__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DamageFloaters__initFields = (this_v) ->
@@ -38,14 +43,12 @@ DamageFloaters__initFields = (this_v) ->
     0
 DamageFloaters__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return DamageFloaters__initFields(this_v)
     0
 DamageFloaters__new_0 = ->
     DamageFloaters__clinit()
     this_v = jnew(jcid_DamageFloaters, jsize_DamageFloaters)
     DamageFloaters__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DamageFloaters__s_getInstance_0 = ->

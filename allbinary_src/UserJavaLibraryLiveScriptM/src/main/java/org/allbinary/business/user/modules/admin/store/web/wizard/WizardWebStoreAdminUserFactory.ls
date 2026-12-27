@@ -17,9 +17,14 @@
 # jclass WizardWebStoreAdminUserFactory extends Object implements UserFactoryInterface
 WizardWebStoreAdminUserFactory__sinit = 0
 WizardWebStoreAdminUserFactory__clinit = ->
+    if (WizardWebStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_WizardWebStoreAdminUserFactory)
     if (WizardWebStoreAdminUserFactory__sinit != 0) then return 0
     WizardWebStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WizardWebStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WizardWebStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ WizardWebStoreAdminUserFactory__initFields = (this_v) ->
     0
 WizardWebStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WizardWebStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ WizardWebStoreAdminUserFactory__new_0 = ->
     WizardWebStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_WizardWebStoreAdminUserFactory, jsize_WizardWebStoreAdminUserFactory)
     WizardWebStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WizardWebStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return WizardWebStoreAdminUser__new_0()
     return 0
     0
-WizardWebStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+WizardWebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return WizardWebStoreAdminUser__new_1(l_hashMap)
     return 0

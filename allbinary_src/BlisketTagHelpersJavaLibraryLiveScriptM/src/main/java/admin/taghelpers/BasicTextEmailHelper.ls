@@ -18,21 +18,24 @@
 # jfield BasicTextEmailHelper abeClientInformation hashMap pageContext
 BasicTextEmailHelper__sinit = 0
 BasicTextEmailHelper__clinit = ->
+    if (BasicTextEmailHelper__sinit == 2) then return jr_clinitErroneous(jcid_BasicTextEmailHelper)
     if (BasicTextEmailHelper__sinit != 0) then return 0
     BasicTextEmailHelper__sinit := 1
-    TagHelper__clinit()
+    try
+        TagHelper__clinit()
+    catch jx_clinit
+        BasicTextEmailHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTextEmailHelper__initFields = (this_v) ->
     BasicTextEmailHelper__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTextEmailHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicTextEmailHelper__initFields(this_v)
     BasicTextEmailHelper__uset_pageContext(this_v, l_pageContext)
     BasicTextEmailHelper__uset_hashMap(this_v, l_hashMap)
@@ -42,22 +45,15 @@ BasicTextEmailHelper__new_2 = (p_hashMap, p_pageContext) ->
     BasicTextEmailHelper__clinit()
     this_v = jnew(jcid_BasicTextEmailHelper, jsize_BasicTextEmailHelper)
     BasicTextEmailHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTextEmailHelper__m_send_0 = (this_v) ->
     l_adminEmailSubject = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this_v), jr_str(jr_lit("jls_4de6d3773bdf6403")))
-    if (jexc != 0) then return 0
     l_adminEmailTextBody = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this_v), jr_str(jr_lit("jls_480d753369c210de")))
-    if (jexc != 0) then return 0
     l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
-    if (jexc != 0) then return 0
     l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo)
-    if (jexc != 0) then return 0
-    l_adminUserEmailEventHandler = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), BasicTextEmailHelper__uget_abeClientInformation(this_v), UserEmailEventNameData__sget_INSTALLER())
-    if (jexc != 0) then return 0
-    jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_INSTALLER(), l_adminEmailInfo)
-    if (jexc != 0) then return 0
+    l_adminUserEmailEventHandler = jm_getInstance_2__hOO__xAbeClientInformationInterface_UserEmailEventNameData(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), BasicTextEmailHelper__uget_abeClientInformation(this_v), UserEmailEventNameData__sget_INSTALLER())
+    jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_INSTALLER(), l_adminEmailInfo)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

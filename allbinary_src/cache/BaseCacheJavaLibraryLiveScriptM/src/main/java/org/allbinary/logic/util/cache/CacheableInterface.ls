@@ -18,8 +18,14 @@
 # jabstract CacheableInterface getKey_0
 CacheableInterface__sinit = 0
 CacheableInterface__clinit = ->
+    if (CacheableInterface__sinit == 2) then return jr_clinitErroneous(jcid_CacheableInterface)
     if (CacheableInterface__sinit != 0) then return 0
     CacheableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CacheableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,31 +28,31 @@ ThreadPoolStrings__sset_instance = (v) ->
     return v
     0
 ThreadPoolStrings__clinit = ->
+    if (ThreadPoolStrings__sinit == 2) then return jr_clinitErroneous(jcid_ThreadPoolStrings)
     if (ThreadPoolStrings__sinit != 0) then return 0
     ThreadPoolStrings__sinit := 1
-    Object__clinit()
-    ThreadPoolStrings__sv_instance := ThreadPoolStrings__new_0()
+    try
+        Object__clinit()
+        ThreadPoolStrings__sv_instance := ThreadPoolStrings__new_0()
+    catch jx_clinit
+        ThreadPoolStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThreadPoolStrings__initFields = (this_v) ->
     ThreadPoolStrings__uset_ADD_TASK(this_v, jr_str(jr_lit("jls_cd9c9f4c8ed7797c")))
-    if (jexc != 0) then return 0
     ThreadPoolStrings__uset_START_TASK(this_v, jr_str(jr_lit("jls_192c2dbbbe1bd7d3")))
-    if (jexc != 0) then return 0
     ThreadPoolStrings__uset_COMPLETE_TASK(this_v, jr_str(jr_lit("jls_466ba0738328ce41")))
-    if (jexc != 0) then return 0
     return 0
     0
 ThreadPoolStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThreadPoolStrings__initFields(this_v)
     0
 ThreadPoolStrings__new_0 = ->
     ThreadPoolStrings__clinit()
     this_v = jnew(jcid_ThreadPoolStrings, jsize_ThreadPoolStrings)
     ThreadPoolStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThreadPoolStrings__s_getInstance_0 = ->

@@ -28,26 +28,26 @@ PointsResources__sset_SINGLETON = (v) ->
     return v
     0
 PointsResources__clinit = ->
+    if (PointsResources__sinit == 2) then return jr_clinitErroneous(jcid_PointsResources)
     if (PointsResources__sinit != 0) then return 0
     PointsResources__sinit := 1
-    Object__clinit()
-    PointsResources__sv_SINGLETON := PointsResources__new_0()
+    try
+        Object__clinit()
+        PointsResources__sv_SINGLETON := PointsResources__new_0()
+    catch jx_clinit
+        PointsResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PointsResources__initFields = (this_v) ->
     PointsResources__uset_RESOURCE(this_v, jr_str(jr_lit("jls_b1c23e93f963fbe0")))
-    if (jexc != 0) then return 0
     PointsResources__uset_RESOURCE_2(this_v, jr_str(jr_lit("jls_5793101e282d9395")))
-    if (jexc != 0) then return 0
     PointsResources__uset_RESOURCE_3(this_v, jr_str(jr_lit("jls_3b1f842e012d7c93")))
-    if (jexc != 0) then return 0
     PointsResources__uset_RESOURCE_4(this_v, jr_str(jr_lit("jls_c09be109b61338fb")))
-    if (jexc != 0) then return 0
     return 0
     0
 PointsResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PointsResources__initFields(this_v)
     return 0
     0
@@ -55,7 +55,6 @@ PointsResources__new_0 = ->
     PointsResources__clinit()
     this_v = jnew(jcid_PointsResources, jsize_PointsResources)
     PointsResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PointsResources__s_getInstance_0 = ->

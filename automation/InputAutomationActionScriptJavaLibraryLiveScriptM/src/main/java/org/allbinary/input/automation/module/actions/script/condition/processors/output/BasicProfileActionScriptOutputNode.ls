@@ -17,9 +17,14 @@
 # jclass BasicProfileActionScriptOutputNode extends Object
 BasicProfileActionScriptOutputNode__sinit = 0
 BasicProfileActionScriptOutputNode__clinit = ->
+    if (BasicProfileActionScriptOutputNode__sinit == 2) then return jr_clinitErroneous(jcid_BasicProfileActionScriptOutputNode)
     if (BasicProfileActionScriptOutputNode__sinit != 0) then return 0
     BasicProfileActionScriptOutputNode__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicProfileActionScriptOutputNode__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicProfileActionScriptOutputNode__initFields = (this_v) ->
@@ -28,22 +33,18 @@ BasicProfileActionScriptOutputNode__initFields = (this_v) ->
 BasicProfileActionScriptOutputNode__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptOutputNode__initFields(this_v)
     l_actionNode = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionScriptOutputData__sget_NAME(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicProfileActionScriptOutputNode__new_1 = (p_node) ->
     BasicProfileActionScriptOutputNode__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptOutputNode, jsize_BasicProfileActionScriptOutputNode)
     BasicProfileActionScriptOutputNode__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicProfileActionScriptOutputNode__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptOutputNode__initFields(this_v)
     return 0
     0
@@ -51,13 +52,11 @@ BasicProfileActionScriptOutputNode__new_0 = ->
     BasicProfileActionScriptOutputNode__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptOutputNode, jsize_BasicProfileActionScriptOutputNode)
     BasicProfileActionScriptOutputNode__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicProfileActionScriptOutputNode__m_toXmlNode_1__pO = (this_v, p_document) ->
+BasicProfileActionScriptOutputNode__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, GenericProfileActionScriptOutputData__sget_NAME())
-    if (jexc != 0) then return 0
     return l_node
     return 0
     0

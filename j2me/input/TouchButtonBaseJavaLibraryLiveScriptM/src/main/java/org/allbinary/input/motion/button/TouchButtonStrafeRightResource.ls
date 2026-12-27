@@ -27,10 +27,15 @@ TouchButtonStrafeRightResource__sset_instance = (v) ->
     return v
     0
 TouchButtonStrafeRightResource__clinit = ->
+    if (TouchButtonStrafeRightResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonStrafeRightResource)
     if (TouchButtonStrafeRightResource__sinit != 0) then return 0
     TouchButtonStrafeRightResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonStrafeRightResource__sv_instance := TouchButtonStrafeRightResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonStrafeRightResource__sv_instance := TouchButtonStrafeRightResource__new_0()
+    catch jx_clinit
+        TouchButtonStrafeRightResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonStrafeRightResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonStrafeRightResource__s_getInstance_0 = ->
     0
 TouchButtonStrafeRightResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_620a6127cf6c8c04")), jr_str(jr_lit("jls_1ab04161eab21b3e")))
-    if (jexc != 0) then return 0
     TouchButtonStrafeRightResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonStrafeRightResource__new_0 = ->
     TouchButtonStrafeRightResource__clinit()
     this_v = jnew(jcid_TouchButtonStrafeRightResource, jsize_TouchButtonStrafeRightResource)
     TouchButtonStrafeRightResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -25,8 +25,14 @@
 # jabstract EmailServerConfigurationInterface toString_0
 EmailServerConfigurationInterface__sinit = 0
 EmailServerConfigurationInterface__clinit = ->
+    if (EmailServerConfigurationInterface__sinit == 2) then return jr_clinitErroneous(jcid_EmailServerConfigurationInterface)
     if (EmailServerConfigurationInterface__sinit != 0) then return 0
     EmailServerConfigurationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        EmailServerConfigurationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

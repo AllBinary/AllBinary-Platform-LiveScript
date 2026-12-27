@@ -18,9 +18,14 @@
 # jfield ResourceLoadingLevel name level
 ResourceLoadingLevel__sinit = 0
 ResourceLoadingLevel__clinit = ->
+    if (ResourceLoadingLevel__sinit == 2) then return jr_clinitErroneous(jcid_ResourceLoadingLevel)
     if (ResourceLoadingLevel__sinit != 0) then return 0
     ResourceLoadingLevel__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ResourceLoadingLevel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ResourceLoadingLevel__initFields = (this_v) ->
@@ -30,7 +35,6 @@ ResourceLoadingLevel__init_2 = (this_v, p_name, p_level) ->
     l_name = p_name
     l_level = p_level
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ResourceLoadingLevel__initFields(this_v)
     ResourceLoadingLevel__uset_name(this_v, l_name)
     ResourceLoadingLevel__uset_level(this_v, l_level)
@@ -40,7 +44,6 @@ ResourceLoadingLevel__new_2 = (p_name, p_level) ->
     ResourceLoadingLevel__clinit()
     this_v = jnew(jcid_ResourceLoadingLevel, jsize_ResourceLoadingLevel)
     ResourceLoadingLevel__init_2(this_v, p_name, p_level)
-    if (jexc != 0) then return 0
     return this_v
     0
 ResourceLoadingLevel__m_getLevel_0 = (this_v) ->

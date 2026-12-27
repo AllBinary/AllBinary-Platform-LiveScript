@@ -18,9 +18,14 @@
 # jfield VectorInfo width height points totalFrames
 VectorInfo__sinit = 0
 VectorInfo__clinit = ->
+    if (VectorInfo__sinit == 2) then return jr_clinitErroneous(jcid_VectorInfo)
     if (VectorInfo__sinit != 0) then return 0
     VectorInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VectorInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorInfo__initFields = (this_v) ->
@@ -32,7 +37,6 @@ VectorInfo__init_4 = (this_v, p_width, p_height, p_points, p_totalFrames) ->
     l_points = p_points
     l_totalFrames = p_totalFrames
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VectorInfo__initFields(this_v)
     VectorInfo__uset_width(this_v, l_width)
     VectorInfo__uset_height(this_v, l_height)
@@ -44,7 +48,6 @@ VectorInfo__new_4 = (p_width, p_height, p_points, p_totalFrames) ->
     VectorInfo__clinit()
     this_v = jnew(jcid_VectorInfo, jsize_VectorInfo)
     VectorInfo__init_4(this_v, p_width, p_height, p_points, p_totalFrames)
-    if (jexc != 0) then return 0
     return this_v
     0
 VectorInfo__m_getWidth_0 = (this_v) ->
@@ -69,7 +72,7 @@ VectorInfo__m_getPoints_0 = (this_v) ->
     return VectorInfo__uget_points(this_v)
     return 0
     0
-VectorInfo__m_setPoints_1__pA = (this_v, p_points) ->
+VectorInfo__m_setPoints_1__pA__xintAA = (this_v, p_points) ->
     l_points = p_points
     VectorInfo__uset_points(this_v, l_points)
     return 0

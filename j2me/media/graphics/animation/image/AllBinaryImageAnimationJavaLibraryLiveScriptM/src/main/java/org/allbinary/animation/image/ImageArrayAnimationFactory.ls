@@ -18,16 +18,19 @@
 # jfield ImageArrayAnimationFactory dx dy imageArray animationBehaviorFactory
 ImageArrayAnimationFactory__sinit = 0
 ImageArrayAnimationFactory__clinit = ->
+    if (ImageArrayAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_ImageArrayAnimationFactory)
     if (ImageArrayAnimationFactory__sinit != 0) then return 0
     ImageArrayAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageArrayAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArrayAnimationFactory__initFields = (this_v) ->
     ImageArrayAnimationFactory__uset_dx(this_v, 0)
-    if (jexc != 0) then return 0
     ImageArrayAnimationFactory__uset_dy(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 ImageArrayAnimationFactory__init_4 = (this_v, p_imageArray, p_dx, p_dy, p_animationBehaviorFactory) ->
@@ -36,7 +39,6 @@ ImageArrayAnimationFactory__init_4 = (this_v, p_imageArray, p_dx, p_dy, p_animat
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageArrayAnimationFactory__initFields(this_v)
     ImageArrayAnimationFactory__uset_imageArray(this_v, l_imageArray)
     ImageArrayAnimationFactory__uset_animationBehaviorFactory(this_v, l_animationBehaviorFactory)
@@ -48,7 +50,6 @@ ImageArrayAnimationFactory__new_4 = (p_imageArray, p_dx, p_dy, p_animationBehavi
     ImageArrayAnimationFactory__clinit()
     this_v = jnew(jcid_ImageArrayAnimationFactory, jsize_ImageArrayAnimationFactory)
     ImageArrayAnimationFactory__init_4(this_v, p_imageArray, p_dx, p_dy, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageArrayAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
@@ -59,7 +60,7 @@ ImageArrayAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
         return ImageArrayAnimation__new_2(ImageArrayAnimationFactory__uget_imageArray(this_v), AnimationBehavior__s_getInstance_0())
     return 0
     0
-ImageArrayAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+ImageArrayAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

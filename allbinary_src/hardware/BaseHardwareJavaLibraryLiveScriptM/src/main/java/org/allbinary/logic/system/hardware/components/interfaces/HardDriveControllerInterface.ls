@@ -17,8 +17,14 @@
 # jinterface HardDriveControllerInterface
 HardDriveControllerInterface__sinit = 0
 HardDriveControllerInterface__clinit = ->
+    if (HardDriveControllerInterface__sinit == 2) then return jr_clinitErroneous(jcid_HardDriveControllerInterface)
     if (HardDriveControllerInterface__sinit != 0) then return 0
     HardDriveControllerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HardDriveControllerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

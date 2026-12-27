@@ -20,10 +20,15 @@ JTreeInterfaceFactory__sset_instance = (v) ->
     return v
     0
 JTreeInterfaceFactory__clinit = ->
+    if (JTreeInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_JTreeInterfaceFactory)
     if (JTreeInterfaceFactory__sinit != 0) then return 0
     JTreeInterfaceFactory__sinit := 1
-    Object__clinit()
-    JTreeInterfaceFactory__sv_instance := JTreeInterfaceFactory__new_0()
+    try
+        Object__clinit()
+        JTreeInterfaceFactory__sv_instance := JTreeInterfaceFactory__new_0()
+    catch jx_clinit
+        JTreeInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JTreeInterfaceFactory__initFields = (this_v) ->
@@ -31,14 +36,12 @@ JTreeInterfaceFactory__initFields = (this_v) ->
     0
 JTreeInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return JTreeInterfaceFactory__initFields(this_v)
     0
 JTreeInterfaceFactory__new_0 = ->
     JTreeInterfaceFactory__clinit()
     this_v = jnew(jcid_JTreeInterfaceFactory, jsize_JTreeInterfaceFactory)
     JTreeInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 JTreeInterfaceFactory__s_getInstance_0 = ->
@@ -46,7 +49,7 @@ JTreeInterfaceFactory__s_getInstance_0 = ->
     return JTreeInterfaceFactory__sget_instance()
     return 0
     0
-JTreeInterfaceFactory__m_set_1__pO = (this_v, p_jTreeInterface) ->
+JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface = (this_v, p_jTreeInterface) ->
     l_jTreeInterface = p_jTreeInterface
     JTreeInterfaceFactory__uset_jTreeInterface(this_v, l_jTreeInterface)
     return 0

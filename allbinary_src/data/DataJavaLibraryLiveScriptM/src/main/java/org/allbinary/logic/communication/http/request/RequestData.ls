@@ -57,13 +57,18 @@ RequestData__sset_VISITORS = (v) ->
     return v
     0
 RequestData__clinit = ->
+    if (RequestData__sinit == 2) then return jr_clinitErroneous(jcid_RequestData)
     if (RequestData__sinit != 0) then return 0
     RequestData__sinit := 1
-    Object__clinit()
-    RequestData__sv_REQUEST := jr_str(jr_lit("jls_e788ee0670ad293e"))
-    RequestData__sv_PARAMETER := jr_str(jr_lit("jls_6f36dacaddbd30eb"))
-    RequestData__sv_VIEWS := jr_str(jr_lit("jls_ab77a7de3a1b5d7c"))
-    RequestData__sv_VISITORS := jr_str(jr_lit("jls_9ac9ac80d054023d"))
+    try
+        Object__clinit()
+        RequestData__sv_REQUEST := jr_str(jr_lit("jls_e788ee0670ad293e"))
+        RequestData__sv_PARAMETER := jr_str(jr_lit("jls_6f36dacaddbd30eb"))
+        RequestData__sv_VIEWS := jr_str(jr_lit("jls_ab77a7de3a1b5d7c"))
+        RequestData__sv_VISITORS := jr_str(jr_lit("jls_9ac9ac80d054023d"))
+    catch jx_clinit
+        RequestData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RequestData__initFields = (this_v) ->
@@ -71,7 +76,6 @@ RequestData__initFields = (this_v) ->
     0
 RequestData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RequestData__initFields(this_v)
     return 0
     0
@@ -79,7 +83,6 @@ RequestData__new_0 = ->
     RequestData__clinit()
     this_v = jnew(jcid_RequestData, jsize_RequestData)
     RequestData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

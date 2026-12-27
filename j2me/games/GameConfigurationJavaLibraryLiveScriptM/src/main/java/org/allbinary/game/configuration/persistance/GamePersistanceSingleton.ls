@@ -27,10 +27,15 @@ GamePersistanceSingleton__sset_GAME_PERSISTANCE = (v) ->
     return v
     0
 GamePersistanceSingleton__clinit = ->
+    if (GamePersistanceSingleton__sinit == 2) then return jr_clinitErroneous(jcid_GamePersistanceSingleton)
     if (GamePersistanceSingleton__sinit != 0) then return 0
     GamePersistanceSingleton__sinit := 1
-    KeyValuePersistance__clinit()
-    GamePersistanceSingleton__sv_GAME_PERSISTANCE := GamePersistanceSingleton__new_0()
+    try
+        KeyValuePersistance__clinit()
+        GamePersistanceSingleton__sv_GAME_PERSISTANCE := GamePersistanceSingleton__new_0()
+    catch jx_clinit
+        GamePersistanceSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GamePersistanceSingleton__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GamePersistanceSingleton__s_getInstance_0 = ->
     0
 GamePersistanceSingleton__init_0 = (this_v) ->
     KeyValuePersistance__init_1(this_v, jgetf_SAVED_GAME_RECORD_ID(GamePersistanceStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GamePersistanceSingleton__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ GamePersistanceSingleton__new_0 = ->
     GamePersistanceSingleton__clinit()
     this_v = jnew(jcid_GamePersistanceSingleton, jsize_GamePersistanceSingleton)
     GamePersistanceSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

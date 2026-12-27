@@ -27,10 +27,15 @@ NullWaitGameRunnable__sset_instance = (v) ->
     return v
     0
 NullWaitGameRunnable__clinit = ->
+    if (NullWaitGameRunnable__sinit == 2) then return jr_clinitErroneous(jcid_NullWaitGameRunnable)
     if (NullWaitGameRunnable__sinit != 0) then return 0
     NullWaitGameRunnable__sinit := 1
-    GameRunnable__clinit()
-    NullWaitGameRunnable__sv_instance := NullWaitGameRunnable__new_0()
+    try
+        GameRunnable__clinit()
+        NullWaitGameRunnable__sv_instance := NullWaitGameRunnable__new_0()
+    catch jx_clinit
+        NullWaitGameRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullWaitGameRunnable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullWaitGameRunnable__initFields = (this_v) ->
     0
 NullWaitGameRunnable__init_0 = (this_v) ->
     GameRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullWaitGameRunnable__initFields(this_v)
     0
 NullWaitGameRunnable__new_0 = ->
     NullWaitGameRunnable__clinit()
     this_v = jnew(jcid_NullWaitGameRunnable, jsize_NullWaitGameRunnable)
     NullWaitGameRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullWaitGameRunnable__s_getInstance_0 = ->

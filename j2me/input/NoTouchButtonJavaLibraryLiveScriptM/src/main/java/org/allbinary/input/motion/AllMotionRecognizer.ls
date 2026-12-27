@@ -28,10 +28,15 @@ AllMotionRecognizer__sset_index = (v) ->
     return v
     0
 AllMotionRecognizer__clinit = ->
+    if (AllMotionRecognizer__sinit == 2) then return jr_clinitErroneous(jcid_AllMotionRecognizer)
     if (AllMotionRecognizer__sinit != 0) then return 0
     AllMotionRecognizer__sinit := 1
-    Object__clinit()
-    AllMotionRecognizer__sv_index := 0
+    try
+        Object__clinit()
+        AllMotionRecognizer__sv_index := 0
+    catch jx_clinit
+        AllMotionRecognizer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllMotionRecognizer__initFields = (this_v) ->
@@ -39,7 +44,6 @@ AllMotionRecognizer__initFields = (this_v) ->
     0
 AllMotionRecognizer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllMotionRecognizer__initFields(this_v)
     AllMotionRecognizer__uset_id(this_v, ji((AllMotionRecognizer__sset_index(ji((AllMotionRecognizer__sget_index() + 1))) - 1)))
     return 0
@@ -48,7 +52,6 @@ AllMotionRecognizer__new_0 = ->
     AllMotionRecognizer__clinit()
     this_v = jnew(jcid_AllMotionRecognizer, jsize_AllMotionRecognizer)
     AllMotionRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->

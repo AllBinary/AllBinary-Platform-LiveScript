@@ -28,45 +28,38 @@ NullUtil__sset_instance = (v) ->
     return v
     0
 NullUtil__clinit = ->
+    if (NullUtil__sinit == 2) then return jr_clinitErroneous(jcid_NullUtil)
     if (NullUtil__sinit != 0) then return 0
     NullUtil__sinit := 1
-    Object__clinit()
-    NullUtil__sv_instance := NullUtil__new_0()
+    try
+        Object__clinit()
+        NullUtil__sv_instance := NullUtil__new_0()
+    catch jx_clinit
+        NullUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullUtil__initFields = (this_v) ->
     NullUtil__uset_NULL_OBJECT(this_v, Object__new_0())
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_CLASS(this_v, jr_classNameOf(NullUtil__uget_NULL_OBJECT(this_v)))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_OBJECT_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_CHAR_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_BYTE_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_SHORT_ARRAY_ARRAY(this_v, jr_newArray2(0, 0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_INT_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_INT_ARRAY_ARRAY(this_v, jr_newArray2(0, 0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_INT_ARRAY_ARRAY_ARRAY(this_v, jr_newArray3(0, 0, 0))
-    if (jexc != 0) then return 0
     NullUtil__uset_NULL_FLOAT_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 NullUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullUtil__initFields(this_v)
     0
 NullUtil__new_0 = ->
     NullUtil__clinit()
     this_v = jnew(jcid_NullUtil, jsize_NullUtil)
     NullUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullUtil__s_getInstance_0 = ->

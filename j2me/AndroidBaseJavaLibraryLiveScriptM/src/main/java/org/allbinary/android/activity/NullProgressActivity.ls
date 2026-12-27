@@ -27,10 +27,15 @@ NullProgressActivity__sset_NULL_PROGRESS_ACTIVITY = (v) ->
     return v
     0
 NullProgressActivity__clinit = ->
+    if (NullProgressActivity__sinit == 2) then return jr_clinitErroneous(jcid_NullProgressActivity)
     if (NullProgressActivity__sinit != 0) then return 0
     NullProgressActivity__sinit := 1
-    Object__clinit()
-    NullProgressActivity__sv_NULL_PROGRESS_ACTIVITY := NullProgressActivity__new_0()
+    try
+        Object__clinit()
+        NullProgressActivity__sv_NULL_PROGRESS_ACTIVITY := NullProgressActivity__new_0()
+    catch jx_clinit
+        NullProgressActivity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullProgressActivity__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullProgressActivity__initFields = (this_v) ->
     0
 NullProgressActivity__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullProgressActivity__initFields(this_v)
     0
 NullProgressActivity__new_0 = ->
     NullProgressActivity__clinit()
     this_v = jnew(jcid_NullProgressActivity, jsize_NullProgressActivity)
     NullProgressActivity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullProgressActivity__m_runOnUiThread_1__pO = (this_v, p_action) ->
+NullProgressActivity__m_runOnUiThread_1__pO__xRunnable = (this_v, p_action) ->
     l_action = p_action
     return 0
     0

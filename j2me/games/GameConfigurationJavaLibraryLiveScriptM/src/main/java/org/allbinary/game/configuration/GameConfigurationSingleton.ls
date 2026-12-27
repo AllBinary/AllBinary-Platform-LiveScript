@@ -28,10 +28,15 @@ GameConfigurationSingleton__sset_SINGLETON = (v) ->
     return v
     0
 GameConfigurationSingleton__clinit = ->
+    if (GameConfigurationSingleton__sinit == 2) then return jr_clinitErroneous(jcid_GameConfigurationSingleton)
     if (GameConfigurationSingleton__sinit != 0) then return 0
     GameConfigurationSingleton__sinit := 1
-    Object__clinit()
-    GameConfigurationSingleton__sv_SINGLETON := GameConfigurationSingleton__new_0()
+    try
+        Object__clinit()
+        GameConfigurationSingleton__sv_SINGLETON := GameConfigurationSingleton__new_0()
+    catch jx_clinit
+        GameConfigurationSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameConfigurationSingleton__initFields = (this_v) ->
@@ -44,19 +49,15 @@ GameConfigurationSingleton__s_getInstance_0 = ->
     0
 GameConfigurationSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameConfigurationSingleton__initFields(this_v)
     GameConfigurationSingleton__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     GameConfigurationSingleton__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameConfigurationSingleton__new_0 = ->
     GameConfigurationSingleton__clinit()
     this_v = jnew(jcid_GameConfigurationSingleton, jsize_GameConfigurationSingleton)
     GameConfigurationSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameConfigurationSingleton__m_getInstanceByName_1__pS = (this_v, p_name) ->
@@ -68,10 +69,9 @@ GameConfigurationSingleton__m_getOptionsBasicArrayList_0 = (this_v) ->
     return GameConfigurationSingleton__uget_list(this_v)
     return 0
     0
-GameConfigurationSingleton__m_add_1__pO = (this_v, p_gameConfiguration) ->
+GameConfigurationSingleton__m_add_1__pO__xGameConfiguration = (this_v, p_gameConfiguration) ->
     l_gameConfiguration = p_gameConfiguration
-    jm_add_1__hO(GameConfigurationSingleton__uget_list(this_v), l_gameConfiguration)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xGameConfiguration(GameConfigurationSingleton__uget_list(this_v), l_gameConfiguration)
     return 0
     0
 GameConfigurationSingleton__m_getHashtable_0 = (this_v) ->

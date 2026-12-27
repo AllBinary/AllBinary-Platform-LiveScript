@@ -17,9 +17,14 @@
 # jclass ProfileActionScriptInputFactory extends Object
 ProfileActionScriptInputFactory__sinit = 0
 ProfileActionScriptInputFactory__clinit = ->
+    if (ProfileActionScriptInputFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptInputFactory)
     if (ProfileActionScriptInputFactory__sinit != 0) then return 0
     ProfileActionScriptInputFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ProfileActionScriptInputFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProfileActionScriptInputFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ProfileActionScriptInputFactory__initFields = (this_v) ->
     0
 ProfileActionScriptInputFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProfileActionScriptInputFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ProfileActionScriptInputFactory__new_0 = ->
     ProfileActionScriptInputFactory__clinit()
     this_v = jnew(jcid_ProfileActionScriptInputFactory, jsize_ProfileActionScriptInputFactory)
     ProfileActionScriptInputFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProfileActionScriptInputFactory__s_getInstance_1__pO = (p_node) ->
@@ -44,13 +47,10 @@ ProfileActionScriptInputFactory__s_getInstance_1__pO = (p_node) ->
     l_profileActionScriptInputInterface = 0
     if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(KeyboardActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptInputInterface = KeyboardActionScriptInput__new_1(l_node)
-        if (jexc != 0) then return 0
     else if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(MouseActionScriptInputData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptInputInterface = MouseActionScriptInput__new_1(l_node)
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_4a40be6d2c150a63"))))
-        if (jexc != 0) then return 0
     return l_profileActionScriptInputInterface
     return 0
     0

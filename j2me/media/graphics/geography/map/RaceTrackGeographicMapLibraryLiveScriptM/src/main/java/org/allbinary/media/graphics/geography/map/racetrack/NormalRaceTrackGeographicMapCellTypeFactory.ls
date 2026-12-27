@@ -27,10 +27,15 @@ NormalRaceTrackGeographicMapCellTypeFactory__sset_instanceC = (v) ->
     return v
     0
 NormalRaceTrackGeographicMapCellTypeFactory__clinit = ->
+    if (NormalRaceTrackGeographicMapCellTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_NormalRaceTrackGeographicMapCellTypeFactory)
     if (NormalRaceTrackGeographicMapCellTypeFactory__sinit != 0) then return 0
     NormalRaceTrackGeographicMapCellTypeFactory__sinit := 1
-    RaceTrackGeographicMapCellTypeFactory__clinit()
-    NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC := NormalRaceTrackGeographicMapCellTypeFactory__new_0()
+    try
+        RaceTrackGeographicMapCellTypeFactory__clinit()
+        NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC := NormalRaceTrackGeographicMapCellTypeFactory__new_0()
+    catch jx_clinit
+        NormalRaceTrackGeographicMapCellTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NormalRaceTrackGeographicMapCellTypeFactory__initFields = (this_v) ->
@@ -43,10 +48,8 @@ NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = ->
     0
 NormalRaceTrackGeographicMapCellTypeFactory__init_0 = (this_v) ->
     RaceTrackGeographicMapCellTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     NormalRaceTrackGeographicMapCellTypeFactory__initFields(this_v)
     NormalRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE(this_v, jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     NormalRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE(this_v, NormalRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE(this_v))
     NormalRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE(this_v, NormalRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE(this_v))
     return 0
@@ -55,7 +58,6 @@ NormalRaceTrackGeographicMapCellTypeFactory__new_0 = ->
     NormalRaceTrackGeographicMapCellTypeFactory__clinit()
     this_v = jnew(jcid_NormalRaceTrackGeographicMapCellTypeFactory, jsize_NormalRaceTrackGeographicMapCellTypeFactory)
     NormalRaceTrackGeographicMapCellTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

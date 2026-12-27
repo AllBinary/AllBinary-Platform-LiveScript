@@ -18,9 +18,14 @@
 # jfield ContextConfigurationTableMapping contextConfigurationInterface
 ContextConfigurationTableMapping__sinit = 0
 ContextConfigurationTableMapping__clinit = ->
+    if (ContextConfigurationTableMapping__sinit == 2) then return jr_clinitErroneous(jcid_ContextConfigurationTableMapping)
     if (ContextConfigurationTableMapping__sinit != 0) then return 0
     ContextConfigurationTableMapping__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ContextConfigurationTableMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextConfigurationTableMapping__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ContextConfigurationTableMapping__initFields = (this_v) ->
 ContextConfigurationTableMapping__init_1 = (this_v, p_contextConfigurationInterface) ->
     l_contextConfigurationInterface = p_contextConfigurationInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ContextConfigurationTableMapping__initFields(this_v)
     ContextConfigurationTableMapping__uset_contextConfigurationInterface(this_v, l_contextConfigurationInterface)
     return 0
@@ -38,12 +42,10 @@ ContextConfigurationTableMapping__new_1 = (p_contextConfigurationInterface) ->
     ContextConfigurationTableMapping__clinit()
     this_v = jnew(jcid_ContextConfigurationTableMapping, jsize_ContextConfigurationTableMapping)
     ContextConfigurationTableMapping__init_1(this_v, p_contextConfigurationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ContextConfigurationTableMapping__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
@@ -53,7 +55,6 @@ ContextConfigurationTableMapping__m_getKey_0 = (this_v) ->
     0
 ContextConfigurationTableMapping__m_toVector_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     return l_vector
     return 0
     0

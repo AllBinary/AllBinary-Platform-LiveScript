@@ -18,26 +18,28 @@
 # jfield SteeringVisitor list
 SteeringVisitor__sinit = 0
 SteeringVisitor__clinit = ->
+    if (SteeringVisitor__sinit == 2) then return jr_clinitErroneous(jcid_SteeringVisitor)
     if (SteeringVisitor__sinit != 0) then return 0
     SteeringVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        SteeringVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SteeringVisitor__initFields = (this_v) ->
     SteeringVisitor__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SteeringVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return SteeringVisitor__initFields(this_v)
     0
 SteeringVisitor__new_0 = ->
     SteeringVisitor__clinit()
     this_v = jnew(jcid_SteeringVisitor, jsize_SteeringVisitor)
     SteeringVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SteeringVisitor__m_getList_0 = (this_v) ->

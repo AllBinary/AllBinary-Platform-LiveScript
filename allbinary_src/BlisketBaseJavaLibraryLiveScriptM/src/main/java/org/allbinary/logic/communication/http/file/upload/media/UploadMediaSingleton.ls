@@ -28,99 +28,75 @@ UploadMediaSingleton__sset_uploadMedia = (v) ->
     return v
     0
 UploadMediaSingleton__clinit = ->
+    if (UploadMediaSingleton__sinit == 2) then return jr_clinitErroneous(jcid_UploadMediaSingleton)
     if (UploadMediaSingleton__sinit != 0) then return 0
     UploadMediaSingleton__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UploadMediaSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UploadMediaSingleton__initFields = (this_v) ->
     UploadMediaSingleton__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     UploadMediaSingleton__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 UploadMediaSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UploadMediaSingleton__initFields(this_v)
     UploadMediaSingleton__uset_readerFileTypesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UploadMediaSingleton__uset_writerFileTypesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_hashMap = MediaData__s_toHashMap_0()
-    if (jexc != 0) then return 0
     l_set = jm_keySet_0(l_hashMap)
-    if (jexc != 0) then return 0
     l_mediaDataNameArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_mediaDataNameArray)
     l_index = 0
-    jfirst_N70017 = 1
+    jfirst_N70368 = 1
     loop
-        if (!(jfirst_N70017 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70017 = 0
+        if (!(jfirst_N70368 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70368 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_mediaDataName = jr_aget(l_mediaDataNameArray, l_index)
-        if (jexc != 0) then break
         l_mediaData = jm_get_1__hS(l_hashMap, l_mediaDataName)
-        if (jexc != 0) then break
         jm_put_2__hSS(UploadMediaSingleton__uget_readerFileTypesHashMap(this_v), jm_getName_0(l_mediaData), jm_getType_0(l_mediaData))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     l_mediaIOUtil = MediaIOUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_RESIZABLE_MEDIA = jgetf_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_readerFileTypes = jm_getReaderFormatNames_0(l_mediaIOUtil)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70423 = 1
+    jfirst_N70774 = 1
     loop
-        if (!(jfirst_N70423 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70423 = 0
+        if (!(jfirst_N70774 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70774 = 0
         if (!((if (l_index < jr_alen(l_readerFileTypes)) then 1 else 0) != 0)) then break
         jm_put_2__hSS(UploadMediaSingleton__uget_readerFileTypesHashMap(this_v), jr_aget(l_readerFileTypes, l_index), l_RESIZABLE_MEDIA)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     l_writerFileTypes = jm_getWriterFormatNames_0(l_mediaIOUtil)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70611 = 1
+    jfirst_N70962 = 1
     loop
-        if (!(jfirst_N70611 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70611 = 0
+        if (!(jfirst_N70962 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70962 = 0
         if (!((if (l_index < jr_alen(l_writerFileTypes)) then 1 else 0) != 0)) then break
         jm_put_2__hSS(UploadMediaSingleton__uget_writerFileTypesHashMap(this_v), jr_aget(l_writerFileTypes, l_index), l_RESIZABLE_MEDIA)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b492c38c56a84513")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_readerFileTypesHashMap(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_226138538870d124")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(UploadMediaSingleton__uget_writerFileTypesHashMap(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(UploadMediaSingleton__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(UploadMediaSingleton__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_UploadMediaSingleton_String(UploadMediaSingleton__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(UploadMediaSingleton__uget_commonStrings(this_v)))
     return 0
     0
 UploadMediaSingleton__new_0 = ->
     UploadMediaSingleton__clinit()
     this_v = jnew(jcid_UploadMediaSingleton, jsize_UploadMediaSingleton)
     UploadMediaSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UploadMediaSingleton__s_getInstance_0 = ->
     UploadMediaSingleton__clinit()
-    if ((if (UploadMediaSingleton__sget_uploadMedia() == 0) then 1 else 0) != 0)
-        UploadMediaSingleton__sset_uploadMedia(UploadMediaSingleton__new_0())
-        if (jexc != 0) then return 0
+    if ((if (UploadMediaSingleton__sget_uploadMedia() == 0) then 1 else 0) != 0) then UploadMediaSingleton__sset_uploadMedia(UploadMediaSingleton__new_0())
     return UploadMediaSingleton__sget_uploadMedia()
     return 0
     0
@@ -148,22 +124,21 @@ UploadMediaSingleton__m_isMedia_2__pSS = (this_v, p_mediaFileType, p_aMediaType)
 UploadMediaSingleton__m_isReaderMedia_2__pSS = (this_v, p_mediaFileType, p_aMediaType) ->
     l_mediaFileType = p_mediaFileType
     l_aMediaType = p_aMediaType
-    return jm_isMedia_3__hSSO(this_v, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this_v))
+    return jm_isMedia_3__hSSO__xString_String_HashMap(this_v, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_readerFileTypesHashMap(this_v))
     return 0
     0
 UploadMediaSingleton__m_isWriterMedia_2__pSS = (this_v, p_mediaFileType, p_aMediaType) ->
     l_mediaFileType = p_mediaFileType
     l_aMediaType = p_aMediaType
-    return jm_isMedia_3__hSSO(this_v, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this_v))
+    return jm_isMedia_3__hSSO__xString_String_HashMap(this_v, l_mediaFileType, l_aMediaType, UploadMediaSingleton__uget_writerFileTypesHashMap(this_v))
     return 0
     0
-UploadMediaSingleton__m_isMedia_3__pSSO = (this_v, p_mediaFileType, p_aMediaType, p_hashMap) ->
+UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = (this_v, p_mediaFileType, p_aMediaType, p_hashMap) ->
     l_mediaFileType = p_mediaFileType
     l_aMediaType = p_aMediaType
     l_hashMap = p_hashMap
     if (jm_containsKey_1__hS(l_hashMap, l_mediaFileType) != 0)
         l_mediaType = jm_get_1__hS(l_hashMap, l_mediaFileType)
-        if (jexc != 0) then return 0
         if ((if (jm_compareTo_1__hS(l_mediaType, l_aMediaType) == 0) then 1 else 0) != 0)
             return 1
         else

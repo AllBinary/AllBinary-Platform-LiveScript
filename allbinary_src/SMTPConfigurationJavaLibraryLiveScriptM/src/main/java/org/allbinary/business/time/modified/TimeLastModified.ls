@@ -17,9 +17,14 @@
 # jclass TimeLastModified extends Time
 TimeLastModified__sinit = 0
 TimeLastModified__clinit = ->
+    if (TimeLastModified__sinit == 2) then return jr_clinitErroneous(jcid_TimeLastModified)
     if (TimeLastModified__sinit != 0) then return 0
     TimeLastModified__sinit := 1
-    Time__clinit()
+    try
+        Time__clinit()
+    catch jx_clinit
+        TimeLastModified__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeLastModified__initFields = (this_v) ->
@@ -28,7 +33,6 @@ TimeLastModified__initFields = (this_v) ->
 TimeLastModified__init_1 = (this_v, p_time) ->
     l_time = p_time
     Time__init_1(this_v, Long__s_parseLong_1__hS(l_time))
-    if (jexc != 0) then return 0
     TimeLastModified__initFields(this_v)
     return 0
     0
@@ -36,13 +40,11 @@ TimeLastModified__new_1 = (p_time) ->
     TimeLastModified__clinit()
     this_v = jnew(jcid_TimeLastModified, jsize_TimeLastModified)
     TimeLastModified__init_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeLastModified__init_b_1 = (this_v, p_time) ->
     l_time = p_time
     Time__init_1(this_v, l_time)
-    if (jexc != 0) then return 0
     TimeLastModified__initFields(this_v)
     return 0
     0
@@ -50,7 +52,6 @@ TimeLastModified__new_b_1 = (p_time) ->
     TimeLastModified__clinit()
     this_v = jnew(jcid_TimeLastModified, jsize_TimeLastModified)
     TimeLastModified__init_b_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -27,10 +27,15 @@ ImageCompleteUtil__sset_instance = (v) ->
     return v
     0
 ImageCompleteUtil__clinit = ->
+    if (ImageCompleteUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageCompleteUtil)
     if (ImageCompleteUtil__sinit != 0) then return 0
     ImageCompleteUtil__sinit := 1
-    Object__clinit()
-    ImageCompleteUtil__sv_instance := ImageCompleteUtil__new_0()
+    try
+        Object__clinit()
+        ImageCompleteUtil__sv_instance := ImageCompleteUtil__new_0()
+    catch jx_clinit
+        ImageCompleteUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCompleteUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ImageCompleteUtil__initFields = (this_v) ->
     0
 ImageCompleteUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageCompleteUtil__initFields(this_v)
     0
 ImageCompleteUtil__new_0 = ->
     ImageCompleteUtil__clinit()
     this_v = jnew(jcid_ImageCompleteUtil, jsize_ImageCompleteUtil)
     ImageCompleteUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageCompleteUtil__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ImageCompleteUtil__s_getInstance_0 = ->
     return ImageCompleteUtil__sget_instance()
     return 0
     0
-ImageCompleteUtil__m_waitForImage_2__pOS = (this_v, p_image, p_name) ->
+ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = (this_v, p_image, p_name) ->
     l_image = p_image
     l_name = p_name
     return 0

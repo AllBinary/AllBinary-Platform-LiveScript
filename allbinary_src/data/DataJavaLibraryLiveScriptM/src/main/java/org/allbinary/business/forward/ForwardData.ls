@@ -28,24 +28,25 @@ ForwardData__sset_instance = (v) ->
     return v
     0
 ForwardData__clinit = ->
+    if (ForwardData__sinit == 2) then return jr_clinitErroneous(jcid_ForwardData)
     if (ForwardData__sinit != 0) then return 0
     ForwardData__sinit := 1
-    Object__clinit()
-    ForwardData__sv_instance := ForwardData__new_0()
+    try
+        Object__clinit()
+        ForwardData__sv_instance := ForwardData__new_0()
+    catch jx_clinit
+        ForwardData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ForwardData__initFields = (this_v) ->
     ForwardData__uset_PAGE(this_v, jr_str(jr_lit("jls_9f68b0a4d3882726")))
-    if (jexc != 0) then return 0
     ForwardData__uset_NAME(this_v, jr_str(jr_lit("jls_4d3f3c9593f5c4c0")))
-    if (jexc != 0) then return 0
     ForwardData__uset_VALUE(this_v, jr_str(jr_lit("jls_df54e51b69942f79")))
-    if (jexc != 0) then return 0
     return 0
     0
 ForwardData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ForwardData__initFields(this_v)
     return 0
     0
@@ -53,7 +54,6 @@ ForwardData__new_0 = ->
     ForwardData__clinit()
     this_v = jnew(jcid_ForwardData, jsize_ForwardData)
     ForwardData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ForwardData__s_getInstance_0 = ->

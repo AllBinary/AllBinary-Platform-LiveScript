@@ -17,9 +17,14 @@
 # jclass ExceptionFactory extends Object
 ExceptionFactory__sinit = 0
 ExceptionFactory__clinit = ->
+    if (ExceptionFactory__sinit == 2) then return jr_clinitErroneous(jcid_ExceptionFactory)
     if (ExceptionFactory__sinit != 0) then return 0
     ExceptionFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ExceptionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExceptionFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ExceptionFactory__initFields = (this_v) ->
     0
 ExceptionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ExceptionFactory__initFields(this_v)
     0
 ExceptionFactory__new_0 = ->
     ExceptionFactory__clinit()
     this_v = jnew(jcid_ExceptionFactory, jsize_ExceptionFactory)
     ExceptionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ExceptionFactory__s_createThrowable_1__pS = (p_message) ->

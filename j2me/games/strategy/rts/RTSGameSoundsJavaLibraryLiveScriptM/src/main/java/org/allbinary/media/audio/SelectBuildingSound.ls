@@ -26,10 +26,15 @@ SelectBuildingSound__sset_soundInterface = (v) ->
     return v
     0
 SelectBuildingSound__clinit = ->
+    if (SelectBuildingSound__sinit == 2) then return jr_clinitErroneous(jcid_SelectBuildingSound)
     if (SelectBuildingSound__sinit != 0) then return 0
     SelectBuildingSound__sinit := 1
-    CompositeSound__clinit()
-    SelectBuildingSound__sv_soundInterface := SelectBuildingSound__new_0()
+    try
+        CompositeSound__clinit()
+        SelectBuildingSound__sv_soundInterface := SelectBuildingSound__new_0()
+    catch jx_clinit
+        SelectBuildingSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectBuildingSound__initFields = (this_v) ->
@@ -37,7 +42,6 @@ SelectBuildingSound__initFields = (this_v) ->
     0
 SelectBuildingSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_86156f7df49d841c")))
-    if (jexc != 0) then return 0
     SelectBuildingSound__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ SelectBuildingSound__new_0 = ->
     SelectBuildingSound__clinit()
     this_v = jnew(jcid_SelectBuildingSound, jsize_SelectBuildingSound)
     SelectBuildingSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SelectBuildingSound__s_getInstance_0 = ->

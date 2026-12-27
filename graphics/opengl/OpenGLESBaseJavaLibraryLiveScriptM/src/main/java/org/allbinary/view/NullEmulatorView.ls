@@ -27,10 +27,15 @@ NullEmulatorView__sset_NULL_EMULATOR_VIEW = (v) ->
     return v
     0
 NullEmulatorView__clinit = ->
+    if (NullEmulatorView__sinit == 2) then return jr_clinitErroneous(jcid_NullEmulatorView)
     if (NullEmulatorView__sinit != 0) then return 0
     NullEmulatorView__sinit := 1
-    Object__clinit()
-    NullEmulatorView__sv_NULL_EMULATOR_VIEW := NullEmulatorView__new_0()
+    try
+        Object__clinit()
+        NullEmulatorView__sv_NULL_EMULATOR_VIEW := NullEmulatorView__new_0()
+    catch jx_clinit
+        NullEmulatorView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullEmulatorView__initFields = (this_v) ->
@@ -38,25 +43,23 @@ NullEmulatorView__initFields = (this_v) ->
     0
 NullEmulatorView__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullEmulatorView__initFields(this_v)
     0
 NullEmulatorView__new_0 = ->
     NullEmulatorView__clinit()
     this_v = jnew(jcid_NullEmulatorView, jsize_NullEmulatorView)
     NullEmulatorView__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullEmulatorView__m_setMidlet_1__pO = (this_v, p_midlet) ->
+NullEmulatorView__m_setMidlet_1__pO__xMIDlet = (this_v, p_midlet) ->
     l_midlet = p_midlet
     return 0
     0
-NullEmulatorView__m_onEmulatorInitComplete_1__pO = (this_v, p_midletActivity) ->
+NullEmulatorView__m_onEmulatorInitComplete_1__pO__xAny = (this_v, p_midletActivity) ->
     l_midletActivity = p_midletActivity
     return 0
     0
-NullEmulatorView__m_onSetDisplayable_1__pO = (this_v, p_displayable) ->
+NullEmulatorView__m_onSetDisplayable_1__pO__xDisplayable = (this_v, p_displayable) ->
     l_displayable = p_displayable
     return 0
     0

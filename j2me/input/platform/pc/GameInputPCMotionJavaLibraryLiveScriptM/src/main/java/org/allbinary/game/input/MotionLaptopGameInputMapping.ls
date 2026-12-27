@@ -17,9 +17,14 @@
 # jclass MotionLaptopGameInputMapping extends PCGameInputMapping
 MotionLaptopGameInputMapping__sinit = 0
 MotionLaptopGameInputMapping__clinit = ->
+    if (MotionLaptopGameInputMapping__sinit == 2) then return jr_clinitErroneous(jcid_MotionLaptopGameInputMapping)
     if (MotionLaptopGameInputMapping__sinit != 0) then return 0
     MotionLaptopGameInputMapping__sinit := 1
-    PCGameInputMapping__clinit()
+    try
+        PCGameInputMapping__clinit()
+    catch jx_clinit
+        MotionLaptopGameInputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionLaptopGameInputMapping__initFields = (this_v) ->
@@ -27,14 +32,12 @@ MotionLaptopGameInputMapping__initFields = (this_v) ->
     0
 MotionLaptopGameInputMapping__init_0 = (this_v) ->
     PCGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return MotionLaptopGameInputMapping__initFields(this_v)
     0
 MotionLaptopGameInputMapping__new_0 = ->
     MotionLaptopGameInputMapping__clinit()
     this_v = jnew(jcid_MotionLaptopGameInputMapping, jsize_MotionLaptopGameInputMapping)
     MotionLaptopGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionLaptopGameInputMapping__m_getDefault_0 = (this_v) ->

@@ -17,9 +17,14 @@
 # jclass LinuxHardware extends Object implements HardwareInterface
 LinuxHardware__sinit = 0
 LinuxHardware__clinit = ->
+    if (LinuxHardware__sinit == 2) then return jr_clinitErroneous(jcid_LinuxHardware)
     if (LinuxHardware__sinit != 0) then return 0
     LinuxHardware__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LinuxHardware__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LinuxHardware__initFields = (this_v) ->
@@ -27,7 +32,6 @@ LinuxHardware__initFields = (this_v) ->
     0
 LinuxHardware__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LinuxHardware__initFields(this_v)
     return 0
     0
@@ -35,91 +39,78 @@ LinuxHardware__new_0 = ->
     LinuxHardware__clinit()
     this_v = jnew(jcid_LinuxHardware, jsize_LinuxHardware)
     LinuxHardware__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LinuxHardware__m_getMultimedia_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getBridge_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getCpu_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getEthernet_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getFireWire_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getHardDriveController_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getHardDrive_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getMachineAccessControlAddress_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getMonitor_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getUsb_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getVideo_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_getComponent_1__pI = (this_v, p_index) ->
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__m_toString_0 = (this_v) ->
     return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
     return 0
     0
-LinuxHardware__m_compareTo_1__pO = (this_v, p_hardwareInterface) ->
+LinuxHardware__m_compareTo_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return 1
     return 0
     0
-LinuxHardware__m_difference_1__pO = (this_v, p_hardwareInterface) ->
+LinuxHardware__m_difference_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
     return 0

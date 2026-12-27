@@ -28,31 +28,31 @@ MusicStrings__sset_instance = (v) ->
     return v
     0
 MusicStrings__clinit = ->
+    if (MusicStrings__sinit == 2) then return jr_clinitErroneous(jcid_MusicStrings)
     if (MusicStrings__sinit != 0) then return 0
     MusicStrings__sinit := 1
-    Object__clinit()
-    MusicStrings__sv_instance := MusicStrings__new_0()
+    try
+        Object__clinit()
+        MusicStrings__sv_instance := MusicStrings__new_0()
+    catch jx_clinit
+        MusicStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MusicStrings__initFields = (this_v) ->
     MusicStrings__uset_SONG_EXTRA(this_v, jr_str(jr_lit("jls_4d1287321b016632")))
-    if (jexc != 0) then return 0
     MusicStrings__uset_LEFT_VOLUME(this_v, jr_str(jr_lit("jls_ae0ab8cd69fb77af")))
-    if (jexc != 0) then return 0
     MusicStrings__uset_RIGHT_VOLUME(this_v, jr_str(jr_lit("jls_e4ec4de1b14785de")))
-    if (jexc != 0) then return 0
     return 0
     0
 MusicStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MusicStrings__initFields(this_v)
     0
 MusicStrings__new_0 = ->
     MusicStrings__clinit()
     this_v = jnew(jcid_MusicStrings, jsize_MusicStrings)
     MusicStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MusicStrings__s_getInstance_0 = ->

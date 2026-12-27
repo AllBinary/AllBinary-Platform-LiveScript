@@ -28,10 +28,15 @@ ScaleProperties__sset_instance = (v) ->
     return v
     0
 ScaleProperties__clinit = ->
+    if (ScaleProperties__sinit == 2) then return jr_clinitErroneous(jcid_ScaleProperties)
     if (ScaleProperties__sinit != 0) then return 0
     ScaleProperties__sinit := 1
-    Object__clinit()
-    ScaleProperties__sv_instance := ScaleProperties__new_0()
+    try
+        Object__clinit()
+        ScaleProperties__sv_instance := ScaleProperties__new_0()
+    catch jx_clinit
+        ScaleProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScaleProperties__initFields = (this_v) ->
@@ -39,14 +44,12 @@ ScaleProperties__initFields = (this_v) ->
     0
 ScaleProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScaleProperties__initFields(this_v)
     0
 ScaleProperties__new_0 = ->
     ScaleProperties__clinit()
     this_v = jnew(jcid_ScaleProperties, jsize_ScaleProperties)
     ScaleProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScaleProperties__m_toString_0 = (this_v) ->

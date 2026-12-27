@@ -18,9 +18,14 @@
 # jfield HealthBar animationInterface healthInterface allbinaryLayer
 HealthBar__sinit = 0
 HealthBar__clinit = ->
+    if (HealthBar__sinit == 2) then return jr_clinitErroneous(jcid_HealthBar)
     if (HealthBar__sinit != 0) then return 0
     HealthBar__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        HealthBar__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthBar__initFields = (this_v) ->
@@ -32,39 +37,32 @@ HealthBar__init_4 = (this_v, p_layerInterface, p_healthInterface, p_animationInt
     l_animationInterface = p_animationInterface
     l_direction = p_direction
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     HealthBar__initFields(this_v)
     HealthBar__uset_allbinaryLayer(this_v, l_layerInterface)
     HealthBar__uset_animationInterface(this_v, l_animationInterface)
     HealthBar__uset_healthInterface(this_v, l_healthInterface)
-    jm_addListener_1__hO(HealthBar__uget_healthInterface(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_addListener_1__hO__xHealthBar(HealthBar__uget_healthInterface(this_v), this_v)
     jm_onHealthChange_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 HealthBar__new_4 = (p_layerInterface, p_healthInterface, p_animationInterface, p_direction) ->
     HealthBar__clinit()
     this_v = jnew(jcid_HealthBar, jsize_HealthBar)
     HealthBar__init_4(this_v, p_layerInterface, p_healthInterface, p_animationInterface, p_direction)
-    if (jexc != 0) then return 0
     return this_v
     0
 HealthBar__m_onHealthChange_0 = (this_v) ->
     jm_onHealthChange_1__hI(HealthBar__uget_animationInterface(this_v), jidiv(ji(jr_imul(jm_getHealth_0(HealthBar__uget_healthInterface(this_v)), jm_getWidth_0(HealthBar__uget_allbinaryLayer(this_v)))), jm_getMaxHealth_0(HealthBar__uget_healthInterface(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-HealthBar__m_paint_1__pO = (this_v, p_graphics) ->
+HealthBar__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintXY_3__hOII(HealthBar__uget_animationInterface(this_v), l_graphics, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(HealthBar__uget_animationInterface(this_v), l_graphics, 0, 0)
     return 0
     0
-HealthBar__m_paintThreed_1__pO = (this_v, p_graphics) ->
+HealthBar__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintThreedXYZ_4__hOIII(HealthBar__uget_animationInterface(this_v), l_graphics, 0, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(HealthBar__uget_animationInterface(this_v), l_graphics, 0, 0, 0)
     return 0
     0
 

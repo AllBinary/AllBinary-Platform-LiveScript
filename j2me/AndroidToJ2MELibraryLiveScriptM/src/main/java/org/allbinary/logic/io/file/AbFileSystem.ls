@@ -28,29 +28,30 @@ AbFileSystem__sset_instance = (v) ->
     return v
     0
 AbFileSystem__clinit = ->
+    if (AbFileSystem__sinit == 2) then return jr_clinitErroneous(jcid_AbFileSystem)
     if (AbFileSystem__sinit != 0) then return 0
     AbFileSystem__sinit := 1
-    Object__clinit()
-    AbFileSystem__sv_instance := AbFileSystem__new_0()
+    try
+        Object__clinit()
+        AbFileSystem__sv_instance := AbFileSystem__new_0()
+    catch jx_clinit
+        AbFileSystem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileSystem__initFields = (this_v) ->
     AbFileSystem__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbFileSystem__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileSystem__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AbFileSystem__initFields(this_v)
     0
 AbFileSystem__new_0 = ->
     AbFileSystem__clinit()
     this_v = jnew(jcid_AbFileSystem, jsize_AbFileSystem)
     AbFileSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFileSystem__s_getInstance_0 = ->
@@ -61,7 +62,6 @@ AbFileSystem__s_getInstance_0 = ->
 AbFileSystem__m_isDirectoryOrFile_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_file = File__new_1(l_path)
-    if (jexc != 0) then return 0
     return (if ((jm_isDirectory_0(l_file) != 0) || (jm_isFile_0(l_file) != 0)) then 1 else 0)
     return 0
     0
@@ -73,7 +73,6 @@ AbFileSystem__m_isDirectory_1__pS = (this_v, p_path) ->
 AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = (this_v, p_currentDirPath) ->
     l_currentDirPath = p_currentDirPath
     l_file = File__new_1(l_currentDirPath)
-    if (jexc != 0) then return 0
     if (jm_exists_0(l_file) != 0)
         return jm_list_0(l_file)
     else
@@ -83,53 +82,53 @@ AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = (this_v, p_currentDirPath) 
 AbFileSystem__m_readAsString_1__pS = (this_v, p_fileName) ->
     l_fileName = p_fileName
     l_bytes = jr_newArray(1000000)
-    if (jexc != 0) then return 0
-    return jm_readAsString_2__hSA(this_v, l_fileName, l_bytes)
+    return jm_readAsString_2__hSA__xString_byteA(this_v, l_fileName, l_bytes)
     return 0
     0
-AbFileSystem__m_readAsString_2__pSA = (this_v, p_fileName, p_bytes) ->
+AbFileSystem__m_readAsString_2__pSA__xString_byteA = (this_v, p_fileName, p_bytes) ->
     l_fileName = p_fileName
     l_bytes = p_bytes
     l_closeable = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    loop
-        l_idFile = FileInputStream__new_1(l_fileName)
-        if (jexc != 0) then break
-        l_closeable = l_idFile
-        l_size = jm_read_1__hA(l_idFile, l_bytes)
-        if (jexc != 0) then break
-        if ((if (l_size > 0) then 1 else 0) != 0) then return jr_newString3(l_bytes, 0, l_size)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
+    try
+        try
+            loop
+                l_idFile = FileInputStream__new_1(l_fileName)
+                l_closeable = l_idFile
+                l_size = jm_read_1__hA__xbyteA(l_idFile, l_bytes)
+                if ((if (l_size > 0) then 1 else 0) != 0) then return jr_newString3(l_bytes, 0, l_size)
+                break
+        catch jx_N70382
+            jr_caught(jx_N70382)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            jm_put_4__hSOSO__xString_AbFileSystem_String_Exception(AbFileSystem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_44caf6cd209b48f2")), l_e)
+    finally
+        jsave_N70382 = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbFileSystem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_44caf6cd209b48f2")), l_e)
-        if (jexc != 0) then return 0
-    jsave_N70261 = jexc
-    jexc := 0
-    jm_close_1__hO(this_v, l_closeable)
-    if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N70261
-    if (jexc != 0) then return 0
+        jm_close_1__hO__xAny(this_v, l_closeable)
+        if (jexc == 0) then jexc := jsave_N70382
+    if (jexc != 0) then jr_rethrow()
     return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
     return 0
     0
-AbFileSystem__m_close_1__pO = (this_v, p_closeable) ->
+AbFileSystem__m_close_1__pO__xAny = (this_v, p_closeable) ->
     l_closeable = p_closeable
-    loop
-        if ((if (l_closeable != 0) then 1 else 0) != 0)
-            l_inputStream = (l_closeable)
-            jm_close_0(l_inputStream)
-            if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (l_closeable != 0) then 1 else 0) != 0)
+                l_inputStream = (l_closeable)
+                jm_close_0(l_inputStream)
+            return 1
+            break
+    catch jx_N70837
+        jr_caught(jx_N70837)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbFileSystem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this_v)), this_v, jgetf_CLOSE(AbFileSystem__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AbFileSystem_String_Exception(AbFileSystem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this_v)), this_v, jgetf_CLOSE(AbFileSystem__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

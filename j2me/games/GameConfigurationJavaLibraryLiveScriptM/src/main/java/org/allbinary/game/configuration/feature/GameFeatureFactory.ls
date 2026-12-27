@@ -28,45 +28,34 @@ GameFeatureFactory__sset_instance = (v) ->
     return v
     0
 GameFeatureFactory__clinit = ->
+    if (GameFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureFactory)
     if (GameFeatureFactory__sinit != 0) then return 0
     GameFeatureFactory__sinit := 1
-    Object__clinit()
-    GameFeatureFactory__sv_instance := GameFeatureFactory__new_0()
+    try
+        Object__clinit()
+        GameFeatureFactory__sv_instance := GameFeatureFactory__new_0()
+    catch jx_clinit
+        GameFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeatureFactory__initFields = (this_v) ->
     GameFeatureFactory__uset_SOUND(this_v, GameFeature__new_1(jr_str(jr_lit("jls_34ae315a1e5c44ce"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_MUSIC(this_v, GameFeature__new_1(jr_str(jr_lit("jls_38a5a31e9075bb41"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_SCREEN_SHAKE(this_v, Feature__new_1(jr_str(jr_lit("jls_790355a9a59903cd"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_POST_IMAGE_LOADING_MODIFICATION(this_v, Feature__new_1(jr_str(jr_lit("jls_6f607caec5a0cd09"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_HEALTH_BARS(this_v, GameFeature__new_1(jr_str(jr_lit("jls_2f5c383810d1d946"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_DAMAGE_FLOATERS(this_v, GameFeature__new_1(jr_str(jr_lit("jls_3a08f43b93885241"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_GAME_INPUT_LAYER_PROCESSOR(this_v, GameFeature__new_1(jr_str(jr_lit("jls_6cbfd7c6b98d0325"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_ARTIFICIAL_INTELLEGENCE_PROCESSOR(this_v, GameFeature__new_1(jr_str(jr_lit("jls_e2d73c25c5cfd935"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_COLLIDABLE_INTERFACE_LAYER_PROCESSOR(this_v, GameFeature__new_1(jr_str(jr_lit("jls_bbd78fdbf2b04ca0"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_TICKABLE_LAYER_PROCESSOR(this_v, GameFeature__new_1(jr_str(jr_lit("jls_18e66af608c59084"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_CHEATING(this_v, GameFeature__new_1(jr_str(jr_lit("jls_e48f7cda07e3fdae"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_DROPPED_ITEMS(this_v, GameFeature__new_1(jr_str(jr_lit("jls_7d3547db63e66598"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_DROPPED_ITEMS_FROM_DEATH(this_v, GameFeature__new_1(jr_str(jr_lit("jls_4880806e6b4c041f"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_TEST_DESTROYED_LAYER_PROCESSOR(this_v, GameFeature__new_1(jr_str(jr_lit("jls_71533e17bed0747e"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_COLLISIONS_WITH_SOURCE(this_v, GameFeature__new_1(jr_str(jr_lit("jls_d0bc73df9c251740"))))
-    if (jexc != 0) then return 0
     GameFeatureFactory__uset_COLLISIONS_FORCED_TWO_DIMENSIONAL(this_v, GameFeature__new_1(jr_str(jr_lit("jls_d3bceb6b9e9f7e3f"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GameFeatureFactory__s_getInstance_0 = ->
@@ -76,7 +65,6 @@ GameFeatureFactory__s_getInstance_0 = ->
     0
 GameFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameFeatureFactory__initFields(this_v)
     return 0
     0
@@ -84,7 +72,6 @@ GameFeatureFactory__new_0 = ->
     GameFeatureFactory__clinit()
     this_v = jnew(jcid_GameFeatureFactory, jsize_GameFeatureFactory)
     GameFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

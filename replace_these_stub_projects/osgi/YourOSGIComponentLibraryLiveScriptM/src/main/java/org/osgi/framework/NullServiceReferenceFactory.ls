@@ -28,27 +28,29 @@ NullServiceReferenceFactory__sset_instance = (v) ->
     return v
     0
 NullServiceReferenceFactory__clinit = ->
+    if (NullServiceReferenceFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullServiceReferenceFactory)
     if (NullServiceReferenceFactory__sinit != 0) then return 0
     NullServiceReferenceFactory__sinit := 1
-    Object__clinit()
-    NullServiceReferenceFactory__sv_instance := NullServiceReferenceFactory__new_0()
+    try
+        Object__clinit()
+        NullServiceReferenceFactory__sv_instance := NullServiceReferenceFactory__new_0()
+    catch jx_clinit
+        NullServiceReferenceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullServiceReferenceFactory__initFields = (this_v) ->
     NullServiceReferenceFactory__uset_NULL_SERVICE_REFERENCE(this_v, NullServiceReference__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullServiceReferenceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullServiceReferenceFactory__initFields(this_v)
     0
 NullServiceReferenceFactory__new_0 = ->
     NullServiceReferenceFactory__clinit()
     this_v = jnew(jcid_NullServiceReferenceFactory, jsize_NullServiceReferenceFactory)
     NullServiceReferenceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullServiceReferenceFactory__s_getInstance_0 = ->

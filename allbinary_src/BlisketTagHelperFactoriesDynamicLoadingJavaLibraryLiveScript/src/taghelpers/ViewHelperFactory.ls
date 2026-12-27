@@ -37,11 +37,16 @@ ViewHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 ViewHelperFactory__clinit = ->
+    if (ViewHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_ViewHelperFactory)
     if (ViewHelperFactory__sinit != 0) then return 0
     ViewHelperFactory__sinit := 1
-    Object__clinit()
-    ViewHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_41ff9ee73e2311e0"))
-    ViewHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_1249caa62c000a52"))
+    try
+        Object__clinit()
+        ViewHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_41ff9ee73e2311e0"))
+        ViewHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_1249caa62c000a52"))
+    catch jx_clinit
+        ViewHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ ViewHelperFactory__initFields = (this_v) ->
     0
 ViewHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ViewHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ ViewHelperFactory__new_0 = ->
     ViewHelperFactory__clinit()
     this_v = jnew(jcid_ViewHelperFactory, jsize_ViewHelperFactory)
     ViewHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ViewHelperFactory__m_getInstance_2__pOO = (this_v, p_propertiesHashMap, p_pageContext) ->
+ViewHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(ViewHelperFactory__uget_FACTORYNAME(this_v), ViewHelperFactory__uget_CLASSNAME(this_v), l_propertiesHashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(ViewHelperFactory__uget_FACTORYNAME(this_v), ViewHelperFactory__uget_CLASSNAME(this_v), l_propertiesHashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

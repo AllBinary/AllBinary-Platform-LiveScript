@@ -18,21 +18,24 @@
 # jfield MyGraphicItemEventSource command treeNode angle
 MyGraphicItemEventSource__sinit = 0
 MyGraphicItemEventSource__clinit = ->
+    if (MyGraphicItemEventSource__sinit == 2) then return jr_clinitErroneous(jcid_MyGraphicItemEventSource)
     if (MyGraphicItemEventSource__sinit != 0) then return 0
     MyGraphicItemEventSource__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MyGraphicItemEventSource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyGraphicItemEventSource__initFields = (this_v) ->
     MyGraphicItemEventSource__uset_angle(this_v, 0.0)
-    if (jexc != 0) then return 0
     return 0
     0
 MyGraphicItemEventSource__init_2 = (this_v, p_command, p_treeNode) ->
     l_command = p_command
     l_treeNode = p_treeNode
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyGraphicItemEventSource__initFields(this_v)
     MyGraphicItemEventSource__uset_command(this_v, l_command)
     MyGraphicItemEventSource__uset_treeNode(this_v, l_treeNode)
@@ -42,7 +45,6 @@ MyGraphicItemEventSource__new_2 = (p_command, p_treeNode) ->
     MyGraphicItemEventSource__clinit()
     this_v = jnew(jcid_MyGraphicItemEventSource, jsize_MyGraphicItemEventSource)
     MyGraphicItemEventSource__init_2(this_v, p_command, p_treeNode)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyGraphicItemEventSource__init_3 = (this_v, p_command, p_angle, p_treeNode) ->
@@ -50,19 +52,16 @@ MyGraphicItemEventSource__init_3 = (this_v, p_command, p_angle, p_treeNode) ->
     l_angle = p_angle
     l_treeNode = p_treeNode
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyGraphicItemEventSource__initFields(this_v)
     MyGraphicItemEventSource__uset_command(this_v, l_command)
     MyGraphicItemEventSource__uset_treeNode(this_v, l_treeNode)
     jm_setAngle_1__hD(this_v, l_angle)
-    if (jexc != 0) then return 0
     return 0
     0
 MyGraphicItemEventSource__new_3 = (p_command, p_angle, p_treeNode) ->
     MyGraphicItemEventSource__clinit()
     this_v = jnew(jcid_MyGraphicItemEventSource, jsize_MyGraphicItemEventSource)
     MyGraphicItemEventSource__init_3(this_v, p_command, p_angle, p_treeNode)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyGraphicItemEventSource__m_getCommand_0 = (this_v) ->

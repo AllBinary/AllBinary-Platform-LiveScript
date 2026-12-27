@@ -17,8 +17,14 @@
 # jinterface PartInterface extends PaintableInterface AnimationInterfaceCompositeInterface
 PartInterface__sinit = 0
 PartInterface__clinit = ->
+    if (PartInterface__sinit == 2) then return jr_clinitErroneous(jcid_PartInterface)
     if (PartInterface__sinit != 0) then return 0
     PartInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PartInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

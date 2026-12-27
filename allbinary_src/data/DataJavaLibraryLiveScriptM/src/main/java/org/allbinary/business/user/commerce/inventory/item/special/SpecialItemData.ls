@@ -37,11 +37,16 @@ SpecialItemData__sset_END_TIME = (v) ->
     return v
     0
 SpecialItemData__clinit = ->
+    if (SpecialItemData__sinit == 2) then return jr_clinitErroneous(jcid_SpecialItemData)
     if (SpecialItemData__sinit != 0) then return 0
     SpecialItemData__sinit := 1
-    Object__clinit()
-    SpecialItemData__sv_START_TIME := jr_str(jr_lit("jls_b69faaaf95bcb612"))
-    SpecialItemData__sv_END_TIME := jr_str(jr_lit("jls_1bffc4fa35c493df"))
+    try
+        Object__clinit()
+        SpecialItemData__sv_START_TIME := jr_str(jr_lit("jls_b69faaaf95bcb612"))
+        SpecialItemData__sv_END_TIME := jr_str(jr_lit("jls_1bffc4fa35c493df"))
+    catch jx_clinit
+        SpecialItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialItemData__initFields = (this_v) ->
@@ -49,14 +54,12 @@ SpecialItemData__initFields = (this_v) ->
     0
 SpecialItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpecialItemData__initFields(this_v)
     0
 SpecialItemData__new_0 = ->
     SpecialItemData__clinit()
     this_v = jnew(jcid_SpecialItemData, jsize_SpecialItemData)
     SpecialItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass PoolInterfaceFactory extends Object
 PoolInterfaceFactory__sinit = 0
 PoolInterfaceFactory__clinit = ->
+    if (PoolInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_PoolInterfaceFactory)
     if (PoolInterfaceFactory__sinit != 0) then return 0
     PoolInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PoolInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PoolInterfaceFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ PoolInterfaceFactory__initFields = (this_v) ->
     0
 PoolInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PoolInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ PoolInterfaceFactory__new_0 = ->
     PoolInterfaceFactory__clinit()
     this_v = jnew(jcid_PoolInterfaceFactory, jsize_PoolInterfaceFactory)
     PoolInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PoolInterfaceFactory__s_getInstance_3__pOOO = (p_cacheableInterfaceFactoryInterface, p_poolType, p_cachePolicy) ->
@@ -44,7 +47,6 @@ PoolInterfaceFactory__s_getInstance_3__pOOO = (p_cacheableInterfaceFactoryInterf
     l_poolType = p_poolType
     l_cachePolicy = p_cachePolicy
     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_7b3e2764cb63b23d")), jm_toString_0(l_poolType))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

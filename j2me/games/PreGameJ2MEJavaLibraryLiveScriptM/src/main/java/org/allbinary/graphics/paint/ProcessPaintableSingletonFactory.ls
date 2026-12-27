@@ -27,10 +27,15 @@ ProcessPaintableSingletonFactory__sset_SINGLETON = (v) ->
     return v
     0
 ProcessPaintableSingletonFactory__clinit = ->
+    if (ProcessPaintableSingletonFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProcessPaintableSingletonFactory)
     if (ProcessPaintableSingletonFactory__sinit != 0) then return 0
     ProcessPaintableSingletonFactory__sinit := 1
-    Object__clinit()
-    ProcessPaintableSingletonFactory__sv_SINGLETON := ProcessPaintable__new_0()
+    try
+        Object__clinit()
+        ProcessPaintableSingletonFactory__sv_SINGLETON := ProcessPaintable__new_0()
+    catch jx_clinit
+        ProcessPaintableSingletonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProcessPaintableSingletonFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ ProcessPaintableSingletonFactory__initFields = (this_v) ->
     0
 ProcessPaintableSingletonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProcessPaintableSingletonFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ ProcessPaintableSingletonFactory__new_0 = ->
     ProcessPaintableSingletonFactory__clinit()
     this_v = jnew(jcid_ProcessPaintableSingletonFactory, jsize_ProcessPaintableSingletonFactory)
     ProcessPaintableSingletonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProcessPaintableSingletonFactory__s_getInstance_0 = ->

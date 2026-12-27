@@ -18,28 +18,29 @@
 # jfield CustomTagSupport commonStrings tagStrings
 CustomTagSupport__sinit = 0
 CustomTagSupport__clinit = ->
+    if (CustomTagSupport__sinit == 2) then return jr_clinitErroneous(jcid_CustomTagSupport)
     if (CustomTagSupport__sinit != 0) then return 0
     CustomTagSupport__sinit := 1
-    TagSupport__clinit()
+    try
+        TagSupport__clinit()
+    catch jx_clinit
+        CustomTagSupport__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomTagSupport__initFields = (this_v) ->
     CustomTagSupport__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     CustomTagSupport__uset_tagStrings(this_v, TagStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomTagSupport__init_0 = (this_v) ->
     TagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     return CustomTagSupport__initFields(this_v)
     0
 CustomTagSupport__new_0 = ->
     CustomTagSupport__clinit()
     this_v = jnew(jcid_CustomTagSupport, jsize_CustomTagSupport)
     CustomTagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

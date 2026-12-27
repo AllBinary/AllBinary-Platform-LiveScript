@@ -18,8 +18,14 @@
 # jabstract ColorCompositeInterface getBasicColorP_0
 ColorCompositeInterface__sinit = 0
 ColorCompositeInterface__clinit = ->
+    if (ColorCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_ColorCompositeInterface)
     if (ColorCompositeInterface__sinit != 0) then return 0
     ColorCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ColorCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

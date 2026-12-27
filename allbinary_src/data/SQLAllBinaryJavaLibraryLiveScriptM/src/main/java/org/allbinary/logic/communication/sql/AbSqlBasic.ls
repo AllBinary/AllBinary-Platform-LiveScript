@@ -18,62 +18,44 @@
 # jfield AbSqlBasic logUtil sqlConnectionPool databaseConnectionInfoInterface connectAttemptCounter conn stringUtil commonStrings commonSeps stdUtil sqlTypeStrings sqlStrings INSERT UPDATE FAILED_SQL_STATEMENT SUCCESS_SQL_STATEMENT METHOD_EXECUTED_SQL_STATEMENT METHOD_CREATE DATABASE_CREATED_LABEL DATABASE_CREATION_FAILED_LABEL SQL_CONNECTION_FAILED SQL_CONNECTION_RETRYING SQL_CONNECTION_RETRY METHOD_CREATE_CONNECTION METHOD_INITIALIZE LOAD_JDBC_DRIVER_FAILED_LABEL
 AbSqlBasic__sinit = 0
 AbSqlBasic__clinit = ->
+    if (AbSqlBasic__sinit == 2) then return jr_clinitErroneous(jcid_AbSqlBasic)
     if (AbSqlBasic__sinit != 0) then return 0
     AbSqlBasic__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbSqlBasic__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbSqlBasic__initFields = (this_v) ->
     AbSqlBasic__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_sqlConnectionPool(this_v, SqlConnectionPool__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_stdUtil(this_v, StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_sqlTypeStrings(this_v, SqlTypeStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_sqlStrings(this_v, SqlStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_INSERT(this_v, jr_str(jr_lit("jls_78249a5fad75b893")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_UPDATE(this_v, jr_str(jr_lit("jls_59d9346e5db0e70c")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_FAILED_SQL_STATEMENT(this_v, jr_str(jr_lit("jls_1b6210893b27ffa3")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_SUCCESS_SQL_STATEMENT(this_v, jr_str(jr_lit("jls_9dae11b7275305a1")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_METHOD_EXECUTED_SQL_STATEMENT(this_v, jr_str(jr_lit("jls_7743690ba47eef21")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_METHOD_CREATE(this_v, jr_str(jr_lit("jls_5063fe67fa58a8c7")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_DATABASE_CREATED_LABEL(this_v, jr_str(jr_lit("jls_1752eef0b5527e04")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_DATABASE_CREATION_FAILED_LABEL(this_v, jr_str(jr_lit("jls_57a50a77c440bde5")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_SQL_CONNECTION_FAILED(this_v, jr_str(jr_lit("jls_2e1d3c32cdec6603")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_SQL_CONNECTION_RETRYING(this_v, jr_str(jr_lit("jls_b26bc04edbf78ebd")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_SQL_CONNECTION_RETRY(this_v, jr_str(jr_lit("jls_fe4374016983200a")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_METHOD_CREATE_CONNECTION(this_v, jr_str(jr_lit("jls_516f9540b0005a07")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_METHOD_INITIALIZE(this_v, jr_str(jr_lit("jls_1eae30236159109e")))
-    if (jexc != 0) then return 0
     AbSqlBasic__uset_LOAD_JDBC_DRIVER_FAILED_LABEL(this_v, jr_str(jr_lit("jls_5b6f1a5ae0d3ce24")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbSqlBasic__init_1 = (this_v, p_databaseConnectionInfoInterface) ->
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbSqlBasic__initFields(this_v)
     AbSqlBasic__uset_databaseConnectionInfoInterface(this_v, l_databaseConnectionInfoInterface)
     AbSqlBasic__uset_connectAttemptCounter(this_v, 0)
@@ -84,125 +66,112 @@ AbSqlBasic__new_1 = (p_databaseConnectionInfoInterface) ->
     AbSqlBasic__clinit()
     this_v = jnew(jcid_AbSqlBasic, jsize_AbSqlBasic)
     AbSqlBasic__init_1(this_v, p_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbSqlBasic__m_executeSQLStatement_1__pS = (this_v, p_statement) ->
     l_statement = p_statement
-    loop
-        jm_initialize_0(this_v)
-        if (jexc != 0) then break
-        l_stmt = jm_createStatement_0(AbSqlBasic__uget_conn(this_v))
-        if (jexc != 0) then break
-        jm_execute_1__hS(l_stmt, l_statement)
-        if (jexc != 0) then break
-        l_rset = jm_getResultSet_0(l_stmt)
-        if (jexc != 0) then break
-        jm_close_0(l_stmt)
-        if (jexc != 0) then break
-        l_tempConnection = AbSqlBasic__uget_conn(this_v)
-        AbSqlBasic__uset_conn(this_v, 0)
-        jm_add_2__hSO(AbSqlBasic__uget_sqlConnectionPool(this_v), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this_v)), l_tempConnection)
-        if (jexc != 0) then break
-        return l_rset
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_SQLException)) != 0))
+    try
+        loop
+            jm_initialize_0(this_v)
+            l_stmt = jm_createStatement_0(AbSqlBasic__uget_conn(this_v))
+            jm_execute_1__hS(l_stmt, l_statement)
+            l_rset = jm_getResultSet_0(l_stmt)
+            jm_close_0(l_stmt)
+            l_tempConnection = AbSqlBasic__uget_conn(this_v)
+            AbSqlBasic__uset_conn(this_v, 0)
+            jm_add_2__hSO__xString_Connection(AbSqlBasic__uget_sqlConnectionPool(this_v), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this_v)), l_tempConnection)
+            return l_rset
+            break
+    catch jx_N76203
+        jr_caught(jx_N76203)
+    if ((jexc != 0) && ((jr_catch(jcid_SQLException) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_FAILED_SQL_STATEMENT(this_v), l_statement), this_v, AbSqlBasic__uget_METHOD_EXECUTED_SQL_STATEMENT(this_v), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_SQLException(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_FAILED_SQL_STATEMENT(this_v), l_statement), this_v, AbSqlBasic__uget_METHOD_EXECUTED_SQL_STATEMENT(this_v), l_e)
         jm_close_0(AbSqlBasic__uget_conn(this_v))
-        if (jexc != 0) then return 0
         AbSqlBasic__uset_conn(this_v, 0)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbSqlBasic__m_create_1__pS = (this_v, p_databaseName) ->
     l_databaseName = p_databaseName
-    loop
-        jm_executeSQLStatement_1__hS(this_v, jr_concat(jgetf_CREATE_DATABASE(AbSqlBasic__uget_sqlStrings(this_v)), l_databaseName))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_DATABASE_CREATED_LABEL(this_v), l_databaseName), this_v, AbSqlBasic__uget_METHOD_CREATE(this_v))
-            if (jexc != 0) then break
-        return jr_concat(l_databaseName, jgetf_CREATE_RETURN(AbSqlBasic__uget_sqlStrings(this_v)))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_executeSQLStatement_1__hS(this_v, jr_concat(jgetf_CREATE_DATABASE(AbSqlBasic__uget_sqlStrings(this_v)), l_databaseName))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AbSqlBasic_String(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_DATABASE_CREATED_LABEL(this_v), l_databaseName), this_v, AbSqlBasic__uget_METHOD_CREATE(this_v))
+            return jr_concat(l_databaseName, jgetf_CREATE_RETURN(AbSqlBasic__uget_sqlStrings(this_v)))
+            break
+    catch jx_N76799
+        jr_caught(jx_N76799)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this_v), l_databaseName), this_v, AbSqlBasic__uget_METHOD_CREATE(this_v), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_Exception(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this_v), l_databaseName), this_v, AbSqlBasic__uget_METHOD_CREATE(this_v), l_e)
         return jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL(this_v), l_databaseName)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbSqlBasic__m_createConnection_0 = (this_v) ->
-    loop
-        AbSqlBasic__uset_conn(this_v, jm_get_1__hS(AbSqlBasic__uget_sqlConnectionPool(this_v), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this_v))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_SQLException)) != 0))
+    try
+        loop
+            AbSqlBasic__uset_conn(this_v, jm_get_1__hS(AbSqlBasic__uget_sqlConnectionPool(this_v), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0(this_v))))
+            break
+    catch jx_N77272
+        jr_caught(jx_N77272)
+    if ((jexc != 0) && ((jr_catch(jcid_SQLException) != 0)))
         l_se = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), AbSqlBasic__uget_SQL_CONNECTION_RETRYING(this_v), this_v, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this_v), l_se)
-            if (jexc != 0) then return 0
-        loop
-            jm_sleep_1__hI(Thread__s_currentThread_0(), 2000)
-            if (jexc != 0) then break
-            if ((if (AbSqlBasic__uget_connectAttemptCounter(this_v) < 10) then 1 else 0) != 0)
-                AbSqlBasic__uset_connectAttemptCounter(this_v, ji((AbSqlBasic__uget_connectAttemptCounter(this_v) + 1)))
-                jm_initialize_0(this_v)
-                if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_SQLException(AbSqlBasic__uget_logUtil(this_v), AbSqlBasic__uget_SQL_CONNECTION_RETRYING(this_v), this_v, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this_v), l_se)
+        try
+            loop
+                jm_sleep_1__hI(Thread__s_currentThread_0(), 2000)
+                if ((if (AbSqlBasic__uget_connectAttemptCounter(this_v) < 10) then 1 else 0) != 0)
+                    AbSqlBasic__uset_connectAttemptCounter(this_v, ji((AbSqlBasic__uget_connectAttemptCounter(this_v) + 1)))
+                    jm_initialize_0(this_v)
+                break
+        catch jx_N77475
+            jr_caught(jx_N77475)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_SQL_CONNECTION_RETRY(this_v), jm_getMessage_0(l_se)), this_v, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this_v), l_e)
-                if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_Exception(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_SQL_CONNECTION_RETRY(this_v), jm_getMessage_0(l_se)), this_v, AbSqlBasic__uget_METHOD_CREATE_CONNECTION(this_v), l_e)
+        if (jexc != 0) then jr_rethrow()
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbSqlBasic__m_initialize_0 = (this_v) ->
-    loop
+    try
         loop
-            l_loader = jm_getContextClassLoader_0(Thread__s_currentThread_0())
-            if (jexc != 0) then break
-            l_jdbcDriverClass = jm_loadClass_1__hS(l_loader, jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this_v)))
-            if (jexc != 0) then break
-            jm_newInstance_0(l_jdbcDriverClass)
-            if (jexc != 0) then break
+            try
+                loop
+                    l_loader = jm_getContextClassLoader_0(Thread__s_currentThread_0())
+                    l_jdbcDriverClass = jm_loadClass_1__hS(l_loader, jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this_v)))
+                    jm_newInstance_0(l_jdbcDriverClass)
+                    break
+            catch jx_N77832
+                jr_caught(jx_N77832)
+            if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+                l_e = jexc
+                jexc := 0
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_Exception(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_LOAD_JDBC_DRIVER_FAILED_LABEL(this_v), jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this_v))), this_v, AbSqlBasic__uget_METHOD_INITIALIZE(this_v), l_e)
+            if (jexc != 0) then jr_rethrow()
+            jm_createConnection_0(this_v)
             break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-            l_e = jexc
-            jexc := 0
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), jr_concat(AbSqlBasic__uget_LOAD_JDBC_DRIVER_FAILED_LABEL(this_v), jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0(this_v))), this_v, AbSqlBasic__uget_METHOD_INITIALIZE(this_v), l_e)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_createConnection_0(this_v)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    catch jx_N77815
+        jr_caught(jx_N77815)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_se = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlBasic__uget_logUtil(this_v), AbSqlBasic__uget_SQL_CONNECTION_FAILED(this_v), this_v, AbSqlBasic__uget_METHOD_INITIALIZE(this_v), l_se)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlBasic_String_Exception(AbSqlBasic__uget_logUtil(this_v), AbSqlBasic__uget_SQL_CONNECTION_FAILED(this_v), this_v, AbSqlBasic__uget_METHOD_INITIALIZE(this_v), l_se)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbSqlBasic__m_getDatabaseConnectionInfoInterface_0 = (this_v) ->
     return AbSqlBasic__uget_databaseConnectionInfoInterface(this_v)
     return 0
     0
-AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO = (this_v, p_databaseConnectionInfoInterface) ->
+AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo = (this_v, p_databaseConnectionInfoInterface) ->
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     AbSqlBasic__uset_databaseConnectionInfoInterface(this_v, l_databaseConnectionInfoInterface)
     return 0

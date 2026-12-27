@@ -18,9 +18,14 @@
 # jfield ColorRange minRed maxRed minGreen maxGreen minBlue maxBlue
 ColorRange__sinit = 0
 ColorRange__clinit = ->
+    if (ColorRange__sinit == 2) then return jr_clinitErroneous(jcid_ColorRange)
     if (ColorRange__sinit != 0) then return 0
     ColorRange__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ColorRange__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorRange__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ColorRange__initFields = (this_v) ->
     0
 ColorRange__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorRange__initFields(this_v)
     ColorRange__uset_minRed(this_v, 0)
     ColorRange__uset_maxRed(this_v, 0)
@@ -42,7 +46,6 @@ ColorRange__new_0 = ->
     ColorRange__clinit()
     this_v = jnew(jcid_ColorRange, jsize_ColorRange)
     ColorRange__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorRange__m_getMinRed_0 = (this_v) ->
@@ -99,7 +102,7 @@ ColorRange__m_setMaxBlue_1__pI = (this_v, p_maxBlue) ->
     ColorRange__uset_maxBlue(this_v, l_maxBlue)
     return 0
     0
-ColorRange__m_isInRange_1__pO = (this_v, p_color) ->
+ColorRange__m_isInRange_1__pO__xColor = (this_v, p_color) ->
     l_color = p_color
     if ((if (((if (((if (((if (((if (((if (jm_getRed_0(l_color) >= jm_getMinRed_0(this_v)) then 1 else 0) != 0) && ((if (jm_getRed_0(l_color) <= jm_getMaxRed_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getGreen_0(l_color) >= jm_getMinGreen_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getGreen_0(l_color) <= jm_getMaxGreen_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getBlue_0(l_color) >= jm_getMinBlue_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getBlue_0(l_color) <= jm_getMaxBlue_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
         return 1
@@ -109,41 +112,23 @@ ColorRange__m_isInRange_1__pO = (this_v, p_color) ->
     0
 ColorRange__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_109d1dc1046f59b6")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMinRed_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f0b3d64a66b19986")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMaxRed_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_8e4a7e956ee64acd")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMinGreen_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1ff166fd776dc768")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMaxGreen_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_784b4cc8f882bbcd")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMinGreen_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_35658a46b98b39b2")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMaxBlue_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

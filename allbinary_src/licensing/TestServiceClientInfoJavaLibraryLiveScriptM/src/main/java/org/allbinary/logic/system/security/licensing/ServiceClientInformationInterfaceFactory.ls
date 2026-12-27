@@ -27,10 +27,15 @@ ServiceClientInformationInterfaceFactory__sset_instance = (v) ->
     return v
     0
 ServiceClientInformationInterfaceFactory__clinit = ->
+    if (ServiceClientInformationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_ServiceClientInformationInterfaceFactory)
     if (ServiceClientInformationInterfaceFactory__sinit != 0) then return 0
     ServiceClientInformationInterfaceFactory__sinit := 1
-    Object__clinit()
-    ServiceClientInformationInterfaceFactory__sv_instance := TestClientInformation__new_0()
+    try
+        Object__clinit()
+        ServiceClientInformationInterfaceFactory__sv_instance := TestClientInformation__new_0()
+    catch jx_clinit
+        ServiceClientInformationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ServiceClientInformationInterfaceFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ServiceClientInformationInterfaceFactory__initFields = (this_v) ->
     0
 ServiceClientInformationInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ServiceClientInformationInterfaceFactory__initFields(this_v)
     0
 ServiceClientInformationInterfaceFactory__new_0 = ->
     ServiceClientInformationInterfaceFactory__clinit()
     this_v = jnew(jcid_ServiceClientInformationInterfaceFactory, jsize_ServiceClientInformationInterfaceFactory)
     ServiceClientInformationInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ServiceClientInformationInterfaceFactory__s_getInstance_0 = ->

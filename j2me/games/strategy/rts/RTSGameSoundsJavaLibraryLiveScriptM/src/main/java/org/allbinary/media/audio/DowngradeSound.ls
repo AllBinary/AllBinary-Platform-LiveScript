@@ -26,10 +26,15 @@ DowngradeSound__sset_soundInterface = (v) ->
     return v
     0
 DowngradeSound__clinit = ->
+    if (DowngradeSound__sinit == 2) then return jr_clinitErroneous(jcid_DowngradeSound)
     if (DowngradeSound__sinit != 0) then return 0
     DowngradeSound__sinit := 1
-    CompositeSound__clinit()
-    DowngradeSound__sv_soundInterface := DowngradeSound__new_0()
+    try
+        CompositeSound__clinit()
+        DowngradeSound__sv_soundInterface := DowngradeSound__new_0()
+    catch jx_clinit
+        DowngradeSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DowngradeSound__initFields = (this_v) ->
@@ -37,7 +42,6 @@ DowngradeSound__initFields = (this_v) ->
     0
 DowngradeSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_ba620d3d064255b7")))
-    if (jexc != 0) then return 0
     DowngradeSound__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ DowngradeSound__new_0 = ->
     DowngradeSound__clinit()
     this_v = jnew(jcid_DowngradeSound, jsize_DowngradeSound)
     DowngradeSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DowngradeSound__s_getInstance_0 = ->

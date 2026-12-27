@@ -17,9 +17,14 @@
 # jclass BaseScalable extends Object implements ScalableListener
 BaseScalable__sinit = 0
 BaseScalable__clinit = ->
+    if (BaseScalable__sinit == 2) then return jr_clinitErroneous(jcid_BaseScalable)
     if (BaseScalable__sinit != 0) then return 0
     BaseScalable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseScalable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseScalable__initFields = (this_v) ->
@@ -27,14 +32,12 @@ BaseScalable__initFields = (this_v) ->
     0
 BaseScalable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseScalable__initFields(this_v)
     0
 BaseScalable__new_0 = ->
     BaseScalable__clinit()
     this_v = jnew(jcid_BaseScalable, jsize_BaseScalable)
     BaseScalable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseScalable__m_getRatio_1__pD = (this_v, p_ratio) ->
@@ -44,12 +47,12 @@ BaseScalable__m_getRatio_1__pD = (this_v, p_ratio) ->
     0
 BaseScalable__m_getLeft_1__pI = (this_v, p_xOffset) ->
     l_xOffset = p_xOffset
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 BaseScalable__m_getTop_1__pI = (this_v, p_yOffset) ->
     l_yOffset = p_yOffset
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 BaseScalable__m_scale_1__pD = (this_v, p_ratio) ->

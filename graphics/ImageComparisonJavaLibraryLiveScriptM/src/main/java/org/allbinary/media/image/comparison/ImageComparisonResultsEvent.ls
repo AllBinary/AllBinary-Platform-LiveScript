@@ -18,9 +18,14 @@
 # jfield ImageComparisonResultsEvent imageComparisonResult
 ImageComparisonResultsEvent__sinit = 0
 ImageComparisonResultsEvent__clinit = ->
+    if (ImageComparisonResultsEvent__sinit == 2) then return jr_clinitErroneous(jcid_ImageComparisonResultsEvent)
     if (ImageComparisonResultsEvent__sinit != 0) then return 0
     ImageComparisonResultsEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        ImageComparisonResultsEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageComparisonResultsEvent__initFields = (this_v) ->
@@ -30,24 +35,21 @@ ImageComparisonResultsEvent__init_2 = (this_v, p_anyType, p_imageComparisonInfo)
     l_anyType = p_anyType
     l_imageComparisonInfo = p_imageComparisonInfo
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     ImageComparisonResultsEvent__initFields(this_v)
-    jm_setImageComparisonResult_1__hO(this_v, l_imageComparisonInfo)
-    if (jexc != 0) then return 0
+    jm_setImageComparisonResult_1__hO__xImageComparisonResult(this_v, l_imageComparisonInfo)
     return 0
     0
 ImageComparisonResultsEvent__new_2 = (p_anyType, p_imageComparisonInfo) ->
     ImageComparisonResultsEvent__clinit()
     this_v = jnew(jcid_ImageComparisonResultsEvent, jsize_ImageComparisonResultsEvent)
     ImageComparisonResultsEvent__init_2(this_v, p_anyType, p_imageComparisonInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageComparisonResultsEvent__m_getImageComparisonResult_0 = (this_v) ->
     return ImageComparisonResultsEvent__uget_imageComparisonResult(this_v)
     return 0
     0
-ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO = (this_v, p_imageComparisonResult) ->
+ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO__xImageComparisonResult = (this_v, p_imageComparisonResult) ->
     l_imageComparisonResult = p_imageComparisonResult
     ImageComparisonResultsEvent__uset_imageComparisonResult(this_v, l_imageComparisonResult)
     return 0

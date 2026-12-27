@@ -18,9 +18,14 @@
 # jfield PathFinderGraphHackVisitorFactory edgeMinimum minPathWeight maxPathWeight
 PathFinderGraphHackVisitorFactory__sinit = 0
 PathFinderGraphHackVisitorFactory__clinit = ->
+    if (PathFinderGraphHackVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_PathFinderGraphHackVisitorFactory)
     if (PathFinderGraphHackVisitorFactory__sinit != 0) then return 0
     PathFinderGraphHackVisitorFactory__sinit := 1
-    PathFinderGraphVisitorFactoryBase__clinit()
+    try
+        PathFinderGraphVisitorFactoryBase__clinit()
+    catch jx_clinit
+        PathFinderGraphHackVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFinderGraphHackVisitorFactory__initFields = (this_v) ->
@@ -31,7 +36,6 @@ PathFinderGraphHackVisitorFactory__init_3 = (this_v, p_edgeMinimum, p_minPathWei
     l_minPathWeight = p_minPathWeight
     l_maxPathWeight = p_maxPathWeight
     PathFinderGraphVisitorFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     PathFinderGraphHackVisitorFactory__initFields(this_v)
     PathFinderGraphHackVisitorFactory__uset_edgeMinimum(this_v, l_edgeMinimum)
     PathFinderGraphHackVisitorFactory__uset_minPathWeight(this_v, l_minPathWeight)
@@ -42,10 +46,9 @@ PathFinderGraphHackVisitorFactory__new_3 = (p_edgeMinimum, p_minPathWeight, p_ma
     PathFinderGraphHackVisitorFactory__clinit()
     this_v = jnew(jcid_PathFinderGraphHackVisitorFactory, jsize_PathFinderGraphHackVisitorFactory)
     PathFinderGraphHackVisitorFactory__init_3(this_v, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathFinderGraphHackVisitorFactory__m_getInstance_1__pO = (this_v, p_geographicMapInterface) ->
+PathFinderGraphHackVisitorFactory__m_getInstance_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
     return PathFinderGraphHackVisitor__new_4(l_geographicMapInterface, PathFinderGraphHackVisitorFactory__uget_edgeMinimum(this_v), PathFinderGraphHackVisitorFactory__uget_minPathWeight(this_v), PathFinderGraphHackVisitorFactory__uget_maxPathWeight(this_v))
     return 0

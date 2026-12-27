@@ -27,10 +27,15 @@ AnimationEventHandler__sset_eventHandler = (v) ->
     return v
     0
 AnimationEventHandler__clinit = ->
+    if (AnimationEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_AnimationEventHandler)
     if (AnimationEventHandler__sinit != 0) then return 0
     AnimationEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    AnimationEventHandler__sv_eventHandler := AnimationEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        AnimationEventHandler__sv_eventHandler := AnimationEventHandler__new_0()
+    catch jx_clinit
+        AnimationEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ AnimationEventHandler__initFields = (this_v) ->
     0
 AnimationEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     AnimationEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ AnimationEventHandler__new_0 = ->
     AnimationEventHandler__clinit()
     this_v = jnew(jcid_AnimationEventHandler, jsize_AnimationEventHandler)
     AnimationEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationEventHandler__s_getInstance_0 = ->

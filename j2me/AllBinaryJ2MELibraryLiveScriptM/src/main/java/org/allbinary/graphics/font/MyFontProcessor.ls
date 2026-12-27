@@ -27,10 +27,15 @@ MyFontProcessor__sset_instance = (v) ->
     return v
     0
 MyFontProcessor__clinit = ->
+    if (MyFontProcessor__sinit == 2) then return jr_clinitErroneous(jcid_MyFontProcessor)
     if (MyFontProcessor__sinit != 0) then return 0
     MyFontProcessor__sinit := 1
-    Object__clinit()
-    MyFontProcessor__sv_instance := MyFontProcessor__new_0()
+    try
+        Object__clinit()
+        MyFontProcessor__sv_instance := MyFontProcessor__new_0()
+    catch jx_clinit
+        MyFontProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyFontProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ MyFontProcessor__initFields = (this_v) ->
     0
 MyFontProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MyFontProcessor__initFields(this_v)
     0
 MyFontProcessor__new_0 = ->
     MyFontProcessor__clinit()
     this_v = jnew(jcid_MyFontProcessor, jsize_MyFontProcessor)
     MyFontProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyFontProcessor__s_defaultCharWidth_1__pO = (p_font) ->
@@ -58,7 +61,7 @@ MyFontProcessor__s_defaultStringWidth_2__pOI = (p_font, p_size) ->
     MyFontProcessor__clinit()
     l_font = p_font
     l_size = p_size
-    return ji(jr_imul(MyFontProcessor__s_defaultCharWidth_1__hO(l_font), l_size))
+    return ji(jr_imul(MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font), l_size))
     return 0
     0
 MyFontProcessor__s_getInstance_0 = ->
@@ -66,7 +69,7 @@ MyFontProcessor__s_getInstance_0 = ->
     return MyFontProcessor__sget_instance()
     return 0
     0
-MyFontProcessor__m_process_1__pO = (this_v, p_graphics) ->
+MyFontProcessor__m_process_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

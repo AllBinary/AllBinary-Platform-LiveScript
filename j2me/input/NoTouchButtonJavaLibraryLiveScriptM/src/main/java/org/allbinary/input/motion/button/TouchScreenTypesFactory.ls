@@ -28,33 +28,32 @@ TouchScreenTypesFactory__sset_instance = (v) ->
     return v
     0
 TouchScreenTypesFactory__clinit = ->
+    if (TouchScreenTypesFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchScreenTypesFactory)
     if (TouchScreenTypesFactory__sinit != 0) then return 0
     TouchScreenTypesFactory__sinit := 1
-    Object__clinit()
-    TouchScreenTypesFactory__sv_instance := TouchScreenTypesFactory__new_0()
+    try
+        Object__clinit()
+        TouchScreenTypesFactory__sv_instance := TouchScreenTypesFactory__new_0()
+    catch jx_clinit
+        TouchScreenTypesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchScreenTypesFactory__initFields = (this_v) ->
     TouchScreenTypesFactory__uset_FINGER(this_v, TouchScreenType__new_1(jr_str(jr_lit("jls_ad596e09c448719e"))))
-    if (jexc != 0) then return 0
     TouchScreenTypesFactory__uset_NOTOUCH(this_v, TouchScreenType__new_1(jr_str(jr_lit("jls_c0c6092ef2bbb950"))))
-    if (jexc != 0) then return 0
     TouchScreenTypesFactory__uset_STYLUS(this_v, TouchScreenType__new_1(jr_str(jr_lit("jls_34e50f961b991c04"))))
-    if (jexc != 0) then return 0
     TouchScreenTypesFactory__uset_UNDEFINED(this_v, TouchScreenType__new_1(jr_str(jr_lit("jls_6c492cb72fa99b49"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TouchScreenTypesFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TouchScreenTypesFactory__initFields(this_v)
     0
 TouchScreenTypesFactory__new_0 = ->
     TouchScreenTypesFactory__clinit()
     this_v = jnew(jcid_TouchScreenTypesFactory, jsize_TouchScreenTypesFactory)
     TouchScreenTypesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchScreenTypesFactory__s_getInstance_0 = ->

@@ -19,8 +19,14 @@
 # jabstract RootCategoryPropertiesInterface getRootFilePath_0
 RootCategoryPropertiesInterface__sinit = 0
 RootCategoryPropertiesInterface__clinit = ->
+    if (RootCategoryPropertiesInterface__sinit == 2) then return jr_clinitErroneous(jcid_RootCategoryPropertiesInterface)
     if (RootCategoryPropertiesInterface__sinit != 0) then return 0
     RootCategoryPropertiesInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RootCategoryPropertiesInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -25,8 +25,14 @@
 # jabstract AbeLicenseInterface toString_0
 AbeLicenseInterface__sinit = 0
 AbeLicenseInterface__clinit = ->
+    if (AbeLicenseInterface__sinit == 2) then return jr_clinitErroneous(jcid_AbeLicenseInterface)
     if (AbeLicenseInterface__sinit != 0) then return 0
     AbeLicenseInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AbeLicenseInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

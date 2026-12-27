@@ -28,21 +28,22 @@ LogoData__sset_instance = (v) ->
     return v
     0
 LogoData__clinit = ->
+    if (LogoData__sinit == 2) then return jr_clinitErroneous(jcid_LogoData)
     if (LogoData__sinit != 0) then return 0
     LogoData__sinit := 1
-    Object__clinit()
-    LogoData__sv_instance := LogoData__new_0()
+    try
+        Object__clinit()
+        LogoData__sv_instance := LogoData__new_0()
+    catch jx_clinit
+        LogoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogoData__initFields = (this_v) ->
     LogoData__uset_NAME(this_v, jr_str(jr_lit("jls_156849e652a4c29e")))
-    if (jexc != 0) then return 0
     LogoData__uset_IMAGEPATH(this_v, jr_str(jr_lit("jls_b52697de39843d4c")))
-    if (jexc != 0) then return 0
     LogoData__uset_IMAGEFILENAME(this_v, jr_str(jr_lit("jls_bc4ce780b9b919f4")))
-    if (jexc != 0) then return 0
     LogoData__uset_IMAGE(this_v, jr_str(jr_lit("jls_8ea638b8da6502cd")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogoData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ LogoData__s_getInstance_0 = ->
     0
 LogoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogoData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ LogoData__new_0 = ->
     LogoData__clinit()
     this_v = jnew(jcid_LogoData, jsize_LogoData)
     LogoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

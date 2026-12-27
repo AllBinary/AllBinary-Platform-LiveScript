@@ -187,26 +187,31 @@ BillingAddressData__sset_COUNTRY = (v) ->
     return v
     0
 BillingAddressData__clinit = ->
+    if (BillingAddressData__sinit == 2) then return jr_clinitErroneous(jcid_BillingAddressData)
     if (BillingAddressData__sinit != 0) then return 0
     BillingAddressData__sinit := 1
-    Object__clinit()
-    BillingAddressData__sv_MAX := 255
-    BillingAddressData__sv_MIN := 0
-    BillingAddressData__sv_MULTIPLE := jr_str(jr_lit("jls_39b0e5e5526442d3"))
-    BillingAddressData__sv_STATES := jr_str(jr_lit("jls_3085c863724d14dd"))
-    BillingAddressData__sv_SETTOSHIPPINGADDRESS := jr_str(jr_lit("jls_975537cb26b82c2e"))
-    BillingAddressData__sv_SELECT := jr_str(jr_lit("jls_e6bbbad6f2efaf59"))
-    BillingAddressData__sv_SETTOSHIPPINGADDRESSNAME := jr_str(jr_lit("jls_e5506f03761bb8a8"))
-    BillingAddressData__sv_BILLINGADDRESSES := jr_str(jr_lit("jls_39b0e5e5526442d3"))
-    BillingAddressData__sv_BILLINGADDRESS := jr_str(jr_lit("jls_c061c78474fb1890"))
-    BillingAddressData__sv_ID := jr_str(jr_lit("jls_b5f855d82cea47eb"))
-    BillingAddressData__sv_ADDRESS := jr_str(jr_lit("jls_a4462b7ded6e0a5a"))
-    BillingAddressData__sv_NAME := jr_str(jr_lit("jls_ffc4c44a73b3f9e4"))
-    BillingAddressData__sv_STREET := jr_str(jr_lit("jls_8587568439210e43"))
-    BillingAddressData__sv_CITY := jr_str(jr_lit("jls_f87dd175277c7fab"))
-    BillingAddressData__sv_STATE := jr_str(jr_lit("jls_eb8ea52485bbb68a"))
-    BillingAddressData__sv_CODE := jr_str(jr_lit("jls_fcfb9ec20d4057db"))
-    BillingAddressData__sv_COUNTRY := jr_str(jr_lit("jls_1cc22ced35af8344"))
+    try
+        Object__clinit()
+        BillingAddressData__sv_MAX := 255
+        BillingAddressData__sv_MIN := 0
+        BillingAddressData__sv_MULTIPLE := jr_str(jr_lit("jls_39b0e5e5526442d3"))
+        BillingAddressData__sv_STATES := jr_str(jr_lit("jls_3085c863724d14dd"))
+        BillingAddressData__sv_SETTOSHIPPINGADDRESS := jr_str(jr_lit("jls_975537cb26b82c2e"))
+        BillingAddressData__sv_SELECT := jr_str(jr_lit("jls_e6bbbad6f2efaf59"))
+        BillingAddressData__sv_SETTOSHIPPINGADDRESSNAME := jr_str(jr_lit("jls_e5506f03761bb8a8"))
+        BillingAddressData__sv_BILLINGADDRESSES := jr_str(jr_lit("jls_39b0e5e5526442d3"))
+        BillingAddressData__sv_BILLINGADDRESS := jr_str(jr_lit("jls_c061c78474fb1890"))
+        BillingAddressData__sv_ID := jr_str(jr_lit("jls_b5f855d82cea47eb"))
+        BillingAddressData__sv_ADDRESS := jr_str(jr_lit("jls_a4462b7ded6e0a5a"))
+        BillingAddressData__sv_NAME := jr_str(jr_lit("jls_ffc4c44a73b3f9e4"))
+        BillingAddressData__sv_STREET := jr_str(jr_lit("jls_8587568439210e43"))
+        BillingAddressData__sv_CITY := jr_str(jr_lit("jls_f87dd175277c7fab"))
+        BillingAddressData__sv_STATE := jr_str(jr_lit("jls_eb8ea52485bbb68a"))
+        BillingAddressData__sv_CODE := jr_str(jr_lit("jls_fcfb9ec20d4057db"))
+        BillingAddressData__sv_COUNTRY := jr_str(jr_lit("jls_1cc22ced35af8344"))
+    catch jx_clinit
+        BillingAddressData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BillingAddressData__initFields = (this_v) ->
@@ -214,7 +219,6 @@ BillingAddressData__initFields = (this_v) ->
     0
 BillingAddressData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BillingAddressData__initFields(this_v)
     return 0
     0
@@ -222,7 +226,6 @@ BillingAddressData__new_0 = ->
     BillingAddressData__clinit()
     this_v = jnew(jcid_BillingAddressData, jsize_BillingAddressData)
     BillingAddressData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,9 +18,14 @@
 # jfield StoreAppClientInformation longArrayIdentifier
 StoreAppClientInformation__sinit = 0
 StoreAppClientInformation__clinit = ->
+    if (StoreAppClientInformation__sinit == 2) then return jr_clinitErroneous(jcid_StoreAppClientInformation)
     if (StoreAppClientInformation__sinit != 0) then return 0
     StoreAppClientInformation__sinit := 1
-    AbeClientInformation__clinit()
+    try
+        AbeClientInformation__clinit()
+    catch jx_clinit
+        StoreAppClientInformation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreAppClientInformation__initFields = (this_v) ->
@@ -33,7 +38,6 @@ StoreAppClientInformation__init_5 = (this_v, p_name, p_version, p_specialName, p
     l_shortName = p_shortName
     l_longArrayIdentifier = p_longArrayIdentifier
     AbeClientInformation__init_4(this_v, l_name, l_version, l_specialName, l_shortName)
-    if (jexc != 0) then return 0
     StoreAppClientInformation__initFields(this_v)
     StoreAppClientInformation__uset_longArrayIdentifier(this_v, l_longArrayIdentifier)
     return 0
@@ -42,7 +46,6 @@ StoreAppClientInformation__new_5 = (p_name, p_version, p_specialName, p_shortNam
     StoreAppClientInformation__clinit()
     this_v = jnew(jcid_StoreAppClientInformation, jsize_StoreAppClientInformation)
     StoreAppClientInformation__init_5(this_v, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreAppClientInformation__m_getLongArrayIdentifier_0 = (this_v) ->

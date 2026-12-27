@@ -17,9 +17,14 @@
 # jclass TransformInfoCustomUriTransformer extends BasicTransformer
 TransformInfoCustomUriTransformer__sinit = 0
 TransformInfoCustomUriTransformer__clinit = ->
+    if (TransformInfoCustomUriTransformer__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoCustomUriTransformer)
     if (TransformInfoCustomUriTransformer__sinit != 0) then return 0
     TransformInfoCustomUriTransformer__sinit := 1
-    BasicTransformer__clinit()
+    try
+        BasicTransformer__clinit()
+    catch jx_clinit
+        TransformInfoCustomUriTransformer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoCustomUriTransformer__initFields = (this_v) ->
@@ -29,19 +34,15 @@ TransformInfoCustomUriTransformer__init_2 = (this_v, p_abeClientInformation, p_t
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     BasicTransformer__init_2(this_v, l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     TransformInfoCustomUriTransformer__initFields(this_v)
-    l_transformInfoObjectConfigInterface = jm_getInstance_2__hOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
-    jm_setURIResolver_1__hO(this_v, CustomUriResolver__new_2(jm_getImportUriPath_0(l_transformInfoObjectConfigInterface), jm_getURIResolver_0(this_v)))
-    if (jexc != 0) then return 0
+    l_transformInfoObjectConfigInterface = jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
+    jm_setURIResolver_1__hO__xURIResolver(this_v, CustomUriResolver__new_2(jm_getImportUriPath_0(l_transformInfoObjectConfigInterface), jm_getURIResolver_0(this_v)))
     return 0
     0
 TransformInfoCustomUriTransformer__new_2 = (p_abeClientInformation, p_transformInfoInterface) ->
     TransformInfoCustomUriTransformer__clinit()
     this_v = jnew(jcid_TransformInfoCustomUriTransformer, jsize_TransformInfoCustomUriTransformer)
     TransformInfoCustomUriTransformer__init_2(this_v, p_abeClientInformation, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 

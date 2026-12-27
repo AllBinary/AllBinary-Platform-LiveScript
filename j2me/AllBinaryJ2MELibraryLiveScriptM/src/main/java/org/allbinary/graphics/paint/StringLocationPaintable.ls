@@ -18,9 +18,14 @@
 # jfield StringLocationPaintable value
 StringLocationPaintable__sinit = 0
 StringLocationPaintable__clinit = ->
+    if (StringLocationPaintable__sinit == 2) then return jr_clinitErroneous(jcid_StringLocationPaintable)
     if (StringLocationPaintable__sinit != 0) then return 0
     StringLocationPaintable__sinit := 1
-    LocationPaintable__clinit()
+    try
+        LocationPaintable__clinit()
+    catch jx_clinit
+        StringLocationPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StringLocationPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ StringLocationPaintable__initFields = (this_v) ->
 StringLocationPaintable__init_1 = (this_v, p_value) ->
     l_value = p_value
     LocationPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     StringLocationPaintable__initFields(this_v)
     StringLocationPaintable__uset_value(this_v, l_value)
     return 0
@@ -38,15 +42,13 @@ StringLocationPaintable__new_1 = (p_value) ->
     StringLocationPaintable__clinit()
     this_v = jnew(jcid_StringLocationPaintable, jsize_StringLocationPaintable)
     StringLocationPaintable__init_1(this_v, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
-StringLocationPaintable__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+StringLocationPaintable__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     jm_drawString_4__hSIII(l_graphics, StringLocationPaintable__uget_value(this_v), l_x, l_y, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 

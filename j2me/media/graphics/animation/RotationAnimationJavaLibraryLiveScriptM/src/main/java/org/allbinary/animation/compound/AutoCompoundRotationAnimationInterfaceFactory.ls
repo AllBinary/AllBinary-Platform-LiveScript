@@ -17,9 +17,14 @@
 # jclass AutoCompoundRotationAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 AutoCompoundRotationAnimationInterfaceFactory__sinit = 0
 AutoCompoundRotationAnimationInterfaceFactory__clinit = ->
+    if (AutoCompoundRotationAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_AutoCompoundRotationAnimationInterfaceFactory)
     if (AutoCompoundRotationAnimationInterfaceFactory__sinit != 0) then return 0
     AutoCompoundRotationAnimationInterfaceFactory__sinit := 1
-    CompoundAnimationInterfaceFactory__clinit()
+    try
+        CompoundAnimationInterfaceFactory__clinit()
+    catch jx_clinit
+        AutoCompoundRotationAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AutoCompoundRotationAnimationInterfaceFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AutoCompoundRotationAnimationInterfaceFactory__init_2 = (this_v, p_basicAnimatio
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
     CompoundAnimationInterfaceFactory__init_2(this_v, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     AutoCompoundRotationAnimationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ AutoCompoundRotationAnimationInterfaceFactory__new_2 = (p_basicAnimationInterfac
     AutoCompoundRotationAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_AutoCompoundRotationAnimationInterfaceFactory, jsize_AutoCompoundRotationAnimationInterfaceFactory)
     AutoCompoundRotationAnimationInterfaceFactory__init_2(this_v, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size) ->
@@ -45,7 +48,7 @@ AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_
     return jr_newArray(l_size)
     return 0
     0
-AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = (this_v, p_animationInterfaceArray) ->
+AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = (this_v, p_animationInterfaceArray) ->
     l_animationInterfaceArray = p_animationInterfaceArray
     return AutoCompoundRotationAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0

@@ -14,29 +14,30 @@ TimeTypeUtil__sset_instance = (v) ->
     return v
     0
 TimeTypeUtil__clinit = ->
+    if (TimeTypeUtil__sinit == 2) then return jr_clinitErroneous(jcid_TimeTypeUtil)
     if (TimeTypeUtil__sinit != 0) then return 0
     TimeTypeUtil__sinit := 1
-    Object__clinit()
-    TimeTypeUtil__sv_instance := TimeTypeUtil__new_0()
+    try
+        Object__clinit()
+        TimeTypeUtil__sv_instance := TimeTypeUtil__new_0()
+    catch jx_clinit
+        TimeTypeUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeTypeUtil__initFields = (this_v) ->
     TimeTypeUtil__uset_NIGHT(this_v, jr_str(jr_lit("jls_af452a4c12a55322")))
-    if (jexc != 0) then return 0
     TimeTypeUtil__uset_DAY(this_v, jr_str(jr_lit("jls_495aaa8a9fe28794")))
-    if (jexc != 0) then return 0
     return 0
     0
 TimeTypeUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TimeTypeUtil__initFields(this_v)
     0
 TimeTypeUtil__new_0 = ->
     TimeTypeUtil__clinit()
     this_v = jnew(jcid_TimeTypeUtil, jsize_TimeTypeUtil)
     TimeTypeUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeTypeUtil__s_getInstance_0 = ->
@@ -46,13 +47,11 @@ TimeTypeUtil__s_getInstance_0 = ->
     0
 TimeTypeUtil__m_isNight_0 = (this_v) ->
     l_hoursOfDay = jm_getHourOfDay_0(this_v)
-    if (jexc != 0) then return 0
     return (if (((if (l_hoursOfDay < 6) then 1 else 0) != 0) || ((if (l_hoursOfDay > 18) then 1 else 0) != 0)) then 1 else 0)
     return 0
     0
 TimeTypeUtil__m_getHourOfDay_0 = (this_v) ->
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
     return 0
     0
@@ -63,16 +62,13 @@ TimeTypeUtil__m_getNightOrDay_0 = (this_v) ->
 TimeTypeUtil__m_getHourOfDay_1__pL = (this_v, p_timeInMillis) ->
     l_timeInMillis = p_timeInMillis
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setTimeInMillis_1__hL(l_calendar, l_timeInMillis)
-    if (jexc != 0) then return 0
     return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
     return 0
     0
 TimeTypeUtil__m_isNight_1__pL = (this_v, p_timeInMillis) ->
     l_timeInMillis = p_timeInMillis
     l_hoursOfDay = jm_getHourOfDay_1__hL(this_v, l_timeInMillis)
-    if (jexc != 0) then return 0
     return (if (((if (l_hoursOfDay < 6) then 1 else 0) != 0) || ((if (l_hoursOfDay > 18) then 1 else 0) != 0)) then 1 else 0)
     return 0
     0

@@ -28,10 +28,15 @@ CreditCardType__sset_MAXLEN = (v) ->
     return v
     0
 CreditCardType__clinit = ->
+    if (CreditCardType__sinit == 2) then return jr_clinitErroneous(jcid_CreditCardType)
     if (CreditCardType__sinit != 0) then return 0
     CreditCardType__sinit := 1
-    Object__clinit()
-    CreditCardType__sv_MAXLEN := 19
+    try
+        Object__clinit()
+        CreditCardType__sv_MAXLEN := 19
+    catch jx_clinit
+        CreditCardType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CreditCardType__initFields = (this_v) ->
@@ -40,7 +45,6 @@ CreditCardType__initFields = (this_v) ->
 CreditCardType__init_1 = (this_v, p_cardType) ->
     l_cardType = p_cardType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CreditCardType__initFields(this_v)
     CreditCardType__uset_name(this_v, l_cardType)
     return 0
@@ -49,7 +53,6 @@ CreditCardType__new_1 = (p_cardType) ->
     CreditCardType__clinit()
     this_v = jnew(jcid_CreditCardType, jsize_CreditCardType)
     CreditCardType__init_1(this_v, p_cardType)
-    if (jexc != 0) then return 0
     return this_v
     0
 CreditCardType__m_toString_0 = (this_v) ->

@@ -17,9 +17,14 @@
 # jclass SpecialCharacterUtil extends Object
 SpecialCharacterUtil__sinit = 0
 SpecialCharacterUtil__clinit = ->
+    if (SpecialCharacterUtil__sinit == 2) then return jr_clinitErroneous(jcid_SpecialCharacterUtil)
     if (SpecialCharacterUtil__sinit != 0) then return 0
     SpecialCharacterUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SpecialCharacterUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialCharacterUtil__initFields = (this_v) ->
@@ -27,74 +32,44 @@ SpecialCharacterUtil__initFields = (this_v) ->
     0
 SpecialCharacterUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpecialCharacterUtil__initFields(this_v)
     0
 SpecialCharacterUtil__new_0 = ->
     SpecialCharacterUtil__clinit()
     this_v = jnew(jcid_SpecialCharacterUtil, jsize_SpecialCharacterUtil)
     SpecialCharacterUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpecialCharacterUtil__s_getHashMap_0 = ->
     SpecialCharacterUtil__clinit()
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_cb8cae050cffaad6")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_c77028ed7aef3949")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_POUND(l_commonPhoneStrings), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_d39da613f96695e4")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_79849975473505fd")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_d51ffb8bdceaf327")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_AMPERSAND(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_STAR(l_commonPhoneStrings), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PARENTHESIS_OPEN(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PARENTHESIS_CLOSE(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_DASH(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_UNDERSCORE(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PLUS(MathData__s_getInstance_0()), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_EQUALS(l_commonSeps), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_d646a899ef00959c")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_dbdd4bdfb4316daf")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_13edf26cbccaba68")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_a6ccbd9f07424f42")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_60f0933a262c16b7")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_1b759226eb6991d1")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SEPARATOR(AbPathData__s_getInstance_0()), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_d9597743233abcfa")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jr_str(jr_lit("jls_333e4515526b614d")), jgetf_EMPTY_STRING(l_stringUtil))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0

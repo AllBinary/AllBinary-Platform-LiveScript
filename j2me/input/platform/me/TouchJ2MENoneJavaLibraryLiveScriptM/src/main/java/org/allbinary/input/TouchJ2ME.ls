@@ -17,9 +17,14 @@
 # jclass TouchJ2ME extends Object
 TouchJ2ME__sinit = 0
 TouchJ2ME__clinit = ->
+    if (TouchJ2ME__sinit == 2) then return jr_clinitErroneous(jcid_TouchJ2ME)
     if (TouchJ2ME__sinit != 0) then return 0
     TouchJ2ME__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TouchJ2ME__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchJ2ME__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TouchJ2ME__initFields = (this_v) ->
     0
 TouchJ2ME__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchJ2ME__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TouchJ2ME__new_0 = ->
     TouchJ2ME__clinit()
     this_v = jnew(jcid_TouchJ2ME, jsize_TouchJ2ME)
     TouchJ2ME__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchJ2ME__m_pointerDragged_2__pII = (this_v, p_x, p_y) ->

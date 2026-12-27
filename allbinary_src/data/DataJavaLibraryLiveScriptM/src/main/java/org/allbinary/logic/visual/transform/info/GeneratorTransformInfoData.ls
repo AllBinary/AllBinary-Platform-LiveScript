@@ -27,10 +27,15 @@ GeneratorTransformInfoData__sset_NAME = (v) ->
     return v
     0
 GeneratorTransformInfoData__clinit = ->
+    if (GeneratorTransformInfoData__sinit == 2) then return jr_clinitErroneous(jcid_GeneratorTransformInfoData)
     if (GeneratorTransformInfoData__sinit != 0) then return 0
     GeneratorTransformInfoData__sinit := 1
-    Object__clinit()
-    GeneratorTransformInfoData__sv_NAME := jr_str(jr_lit("jls_7d08b35cd276c4b0"))
+    try
+        Object__clinit()
+        GeneratorTransformInfoData__sv_NAME := jr_str(jr_lit("jls_7d08b35cd276c4b0"))
+    catch jx_clinit
+        GeneratorTransformInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeneratorTransformInfoData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GeneratorTransformInfoData__initFields = (this_v) ->
     0
 GeneratorTransformInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GeneratorTransformInfoData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GeneratorTransformInfoData__new_0 = ->
     GeneratorTransformInfoData__clinit()
     this_v = jnew(jcid_GeneratorTransformInfoData, jsize_GeneratorTransformInfoData)
     GeneratorTransformInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

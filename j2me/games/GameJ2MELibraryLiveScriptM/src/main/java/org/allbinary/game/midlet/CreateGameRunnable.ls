@@ -18,64 +18,57 @@
 # jfield CreateGameRunnable logUtil commonStrings demoGameMidlet hashtable startGameMidletEvent
 CreateGameRunnable__sinit = 0
 CreateGameRunnable__clinit = ->
+    if (CreateGameRunnable__sinit == 2) then return jr_clinitErroneous(jcid_CreateGameRunnable)
     if (CreateGameRunnable__sinit != 0) then return 0
     CreateGameRunnable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CreateGameRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CreateGameRunnable__initFields = (this_v) ->
     CreateGameRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CreateGameRunnable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CreateGameRunnable__init_2 = (this_v, p_demoGameMidlet, p_hashtable) ->
     l_demoGameMidlet = p_demoGameMidlet
     l_hashtable = p_hashtable
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CreateGameRunnable__initFields(this_v)
     CreateGameRunnable__uset_demoGameMidlet(this_v, l_demoGameMidlet)
     CreateGameRunnable__uset_hashtable(this_v, l_hashtable)
     CreateGameRunnable__uset_startGameMidletEvent(this_v, DemoGameMidletEvent__new_2(this_v, jgetf_START_GAME(DemoGameMidletStateFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 CreateGameRunnable__new_2 = (p_demoGameMidlet, p_hashtable) ->
     CreateGameRunnable__clinit()
     this_v = jnew(jcid_CreateGameRunnable, jsize_CreateGameRunnable)
     CreateGameRunnable__init_2(this_v, p_demoGameMidlet, p_hashtable)
-    if (jexc != 0) then return 0
     return this_v
     0
 CreateGameRunnable__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(CreateGameRunnable__uget_logUtil(this_v), jgetf_START_RUNNABLE(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        l_progressCanvas = ProgressCanvasFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        jm_commandAction_2__hUO(CreateGameRunnable__uget_demoGameMidlet(this_v), jgetf_SET_DISPLAYABLE(MyCommandsFactory__s_getInstance_0()), l_progressCanvas)
-        if (jexc != 0) then break
-        jm_stopGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v))
-        if (jexc != 0) then break
-        jm_setGameCanvasRunnableInterface_1__hU(CreateGameRunnable__uget_demoGameMidlet(this_v), jm_createGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v)))
-        if (jexc != 0) then break
-        jm_setLoadStateHashtable_1__hO(jm_getGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v)), CreateGameRunnable__uget_hashtable(this_v))
-        if (jexc != 0) then break
-        jm_startGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v))
-        if (jexc != 0) then break
-        jm_fireEvent_1__hO(DemoGameMidletEventHandler__s_getInstance_0(), CreateGameRunnable__uget_startGameMidletEvent(this_v))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(CreateGameRunnable__uget_logUtil(this_v), jgetf_END_RUNNABLE(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_CreateGameRunnable_String(CreateGameRunnable__uget_logUtil(this_v), jgetf_START_RUNNABLE(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)))
+            l_progressCanvas = ProgressCanvasFactory__s_getInstance_0()
+            jm_commandAction_2__hOO__xCommand_ProgressCanvas(CreateGameRunnable__uget_demoGameMidlet(this_v), jgetf_SET_DISPLAYABLE(MyCommandsFactory__s_getInstance_0()), l_progressCanvas)
+            jm_stopGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v))
+            jm_setGameCanvasRunnableInterface_1__hO__xGameCanvasRunnableInterface(CreateGameRunnable__uget_demoGameMidlet(this_v), jm_createGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v)))
+            jm_setLoadStateHashtable_1__hO__xABHashtable(jm_getGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v)), CreateGameRunnable__uget_hashtable(this_v))
+            jm_startGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this_v))
+            jm_fireEvent_1__hO__xDemoGameMidletEvent(DemoGameMidletEventHandler__s_getInstance_0(), CreateGameRunnable__uget_startGameMidletEvent(this_v))
+            jm_putF_3__hSOS__xString_CreateGameRunnable_String(CreateGameRunnable__uget_logUtil(this_v), jgetf_END_RUNNABLE(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)))
+            break
+    catch jx_N84247
+        jr_caught(jx_N84247)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(CreateGameRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_CreateGameRunnable_String_Exception(CreateGameRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(CreateGameRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(CreateGameRunnable__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

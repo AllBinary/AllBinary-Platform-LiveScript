@@ -117,19 +117,24 @@ BasicGroupItemData__sset_ITEM_TEN = (v) ->
     return v
     0
 BasicGroupItemData__clinit = ->
+    if (BasicGroupItemData__sinit == 2) then return jr_clinitErroneous(jcid_BasicGroupItemData)
     if (BasicGroupItemData__sinit != 0) then return 0
     BasicGroupItemData__sinit := 1
-    Object__clinit()
-    BasicGroupItemData__sv_ITEM_ONE := jr_str(jr_lit("jls_e5cfa2c293c31d1f"))
-    BasicGroupItemData__sv_ITEM_TWO := jr_str(jr_lit("jls_572603209b31d4b2"))
-    BasicGroupItemData__sv_ITEM_THREE := jr_str(jr_lit("jls_fb7bdaab5a21b8c0"))
-    BasicGroupItemData__sv_ITEM_FOUR := jr_str(jr_lit("jls_4933404609d7f059"))
-    BasicGroupItemData__sv_ITEM_FIVE := jr_str(jr_lit("jls_2ef5a09cbc2fdcbe"))
-    BasicGroupItemData__sv_ITEM_SIX := jr_str(jr_lit("jls_6810ee0e3f73c01c"))
-    BasicGroupItemData__sv_ITEM_SEVEN := jr_str(jr_lit("jls_e28b0f7fc49f26a7"))
-    BasicGroupItemData__sv_ITEM_EIGHT := jr_str(jr_lit("jls_c724fdc62a918d3a"))
-    BasicGroupItemData__sv_ITEM_NINE := jr_str(jr_lit("jls_01f9e669e2595937"))
-    BasicGroupItemData__sv_ITEM_TEN := jr_str(jr_lit("jls_2b5b1fe6d87ecab1"))
+    try
+        Object__clinit()
+        BasicGroupItemData__sv_ITEM_ONE := jr_str(jr_lit("jls_e5cfa2c293c31d1f"))
+        BasicGroupItemData__sv_ITEM_TWO := jr_str(jr_lit("jls_572603209b31d4b2"))
+        BasicGroupItemData__sv_ITEM_THREE := jr_str(jr_lit("jls_fb7bdaab5a21b8c0"))
+        BasicGroupItemData__sv_ITEM_FOUR := jr_str(jr_lit("jls_4933404609d7f059"))
+        BasicGroupItemData__sv_ITEM_FIVE := jr_str(jr_lit("jls_2ef5a09cbc2fdcbe"))
+        BasicGroupItemData__sv_ITEM_SIX := jr_str(jr_lit("jls_6810ee0e3f73c01c"))
+        BasicGroupItemData__sv_ITEM_SEVEN := jr_str(jr_lit("jls_e28b0f7fc49f26a7"))
+        BasicGroupItemData__sv_ITEM_EIGHT := jr_str(jr_lit("jls_c724fdc62a918d3a"))
+        BasicGroupItemData__sv_ITEM_NINE := jr_str(jr_lit("jls_01f9e669e2595937"))
+        BasicGroupItemData__sv_ITEM_TEN := jr_str(jr_lit("jls_2b5b1fe6d87ecab1"))
+    catch jx_clinit
+        BasicGroupItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGroupItemData__initFields = (this_v) ->
@@ -137,14 +142,12 @@ BasicGroupItemData__initFields = (this_v) ->
     0
 BasicGroupItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicGroupItemData__initFields(this_v)
     0
 BasicGroupItemData__new_0 = ->
     BasicGroupItemData__clinit()
     this_v = jnew(jcid_BasicGroupItemData, jsize_BasicGroupItemData)
     BasicGroupItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

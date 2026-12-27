@@ -37,11 +37,16 @@ CustomLoaderHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 CustomLoaderHelperFactory__clinit = ->
+    if (CustomLoaderHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_CustomLoaderHelperFactory)
     if (CustomLoaderHelperFactory__sinit != 0) then return 0
     CustomLoaderHelperFactory__sinit := 1
-    Object__clinit()
-    CustomLoaderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_fcc0c2ec6bfd9f24"))
-    CustomLoaderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d60953f3c88034cb"))
+    try
+        Object__clinit()
+        CustomLoaderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_fcc0c2ec6bfd9f24"))
+        CustomLoaderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d60953f3c88034cb"))
+    catch jx_clinit
+        CustomLoaderHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomLoaderHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ CustomLoaderHelperFactory__initFields = (this_v) ->
     0
 CustomLoaderHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CustomLoaderHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,20 +61,18 @@ CustomLoaderHelperFactory__new_0 = ->
     CustomLoaderHelperFactory__clinit()
     this_v = jnew(jcid_CustomLoaderHelperFactory, jsize_CustomLoaderHelperFactory)
     CustomLoaderHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CustomLoaderHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+CustomLoaderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     l_abeClientInformation = ServiceClientInformationInterfaceFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    return HelperFactory__s_getInstance_5__hOSSOO(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this_v), CustomLoaderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_5__hOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this_v), CustomLoaderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
-CustomLoaderHelperFactory__m_getInstance_1__pO = (this_v, p_abeClientInformation) ->
+CustomLoaderHelperFactory__m_getInstance_1__pO__xAbeClientInformationInterface = (this_v, p_abeClientInformation) ->
     l_abeClientInformation = p_abeClientInformation
-    return HelperFactory__s_getInstance_3__hOSS(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this_v), CustomLoaderHelperFactory__sget_CLASSNAME())
+    return HelperFactory__s_getInstance_3__hOSS__xAbeClientInformationInterface_String_String(l_abeClientInformation, CustomLoaderHelperFactory__uget_FACTORYNAME(this_v), CustomLoaderHelperFactory__sget_CLASSNAME())
     return 0
     0
 # The String literals (UTF-16 code units) of this file

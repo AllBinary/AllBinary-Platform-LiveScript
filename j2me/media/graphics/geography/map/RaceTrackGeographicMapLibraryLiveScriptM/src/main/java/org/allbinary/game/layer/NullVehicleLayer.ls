@@ -27,10 +27,15 @@ NullVehicleLayer__sset_NULL_VEHICLE_LAYER = (v) ->
     return v
     0
 NullVehicleLayer__clinit = ->
+    if (NullVehicleLayer__sinit == 2) then return jr_clinitErroneous(jcid_NullVehicleLayer)
     if (NullVehicleLayer__sinit != 0) then return 0
     NullVehicleLayer__sinit := 1
-    Object__clinit()
-    NullVehicleLayer__sv_NULL_VEHICLE_LAYER := NullVehicleLayer__new_0()
+    try
+        Object__clinit()
+        NullVehicleLayer__sv_NULL_VEHICLE_LAYER := NullVehicleLayer__new_0()
+    catch jx_clinit
+        NullVehicleLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullVehicleLayer__initFields = (this_v) ->
@@ -38,24 +43,20 @@ NullVehicleLayer__initFields = (this_v) ->
     0
 NullVehicleLayer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullVehicleLayer__initFields(this_v)
     0
 NullVehicleLayer__new_0 = ->
     NullVehicleLayer__clinit()
     this_v = jnew(jcid_NullVehicleLayer, jsize_NullVehicleLayer)
     NullVehicleLayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullVehicleLayer__m_getName_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getGroupInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_setPosition_3__pIII = (this_v, p_x, p_y, p_z) ->
@@ -63,62 +64,50 @@ NullVehicleLayer__m_setPosition_3__pIII = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getHeight_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getWidth_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getHalfHeight_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getHalfWidth_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getXP_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getYP_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getZP_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getX2_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getY2_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getZ2_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_isVisible_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_moveDXYZ_3__pIII = (this_v, p_dx, p_dy, p_dz) ->
@@ -126,112 +115,92 @@ NullVehicleLayer__m_moveDXYZ_3__pIII = (this_v, p_dx, p_dy, p_dz) ->
     l_dy = p_dy
     l_dz = p_dz
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_setVisible_1__pZ = (this_v, p_visible) ->
     l_visible = p_visible
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_implmentsTickableInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_implmentsCollidableInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_implmentsGameInputInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_implmentsArtificialIntelligenceCompositeInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getType_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getVehicleProperties_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getGameKeyEventList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getSpeedBasicDecimal_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_isReadyForExplosion_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getRotationAnimationInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullVehicleLayer__m_setRotationAnimationInterface_1__pO = (this_v, p_animationInterface) ->
+NullVehicleLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_isDestroyed_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_isFinish_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getFinalPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_handleFinish_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getGeographicMapCellPositionTracking_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullVehicleLayer__m_getGeographicMapCellHistoryArray_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA = (this_v, p_geographicMapCellHistory) ->
+NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA__xGeographicMapCellHistoryA = (this_v, p_geographicMapCellHistory) ->
     l_geographicMapCellHistory = p_geographicMapCellHistory
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullVehicleLayer__m_paint_1__pO = (this_v, p_graphics) ->
+NullVehicleLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-NullVehicleLayer__m_paintThreed_1__pO = (this_v, p_graphics) ->
+NullVehicleLayer__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

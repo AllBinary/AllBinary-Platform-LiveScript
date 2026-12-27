@@ -28,27 +28,29 @@ FullScreenPaintableFactory__sset_instance = (v) ->
     return v
     0
 FullScreenPaintableFactory__clinit = ->
+    if (FullScreenPaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_FullScreenPaintableFactory)
     if (FullScreenPaintableFactory__sinit != 0) then return 0
     FullScreenPaintableFactory__sinit := 1
-    Object__clinit()
-    FullScreenPaintableFactory__sv_instance := FullScreenPaintableFactory__new_0()
+    try
+        Object__clinit()
+        FullScreenPaintableFactory__sv_instance := FullScreenPaintableFactory__new_0()
+    catch jx_clinit
+        FullScreenPaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FullScreenPaintableFactory__initFields = (this_v) ->
     FullScreenPaintableFactory__uset_paintable(this_v, NullPaintable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 FullScreenPaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FullScreenPaintableFactory__initFields(this_v)
     0
 FullScreenPaintableFactory__new_0 = ->
     FullScreenPaintableFactory__clinit()
     this_v = jnew(jcid_FullScreenPaintableFactory, jsize_FullScreenPaintableFactory)
     FullScreenPaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FullScreenPaintableFactory__s_getInstance_0 = ->

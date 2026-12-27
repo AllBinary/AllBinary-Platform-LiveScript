@@ -18,53 +18,47 @@
 # jfield GenericProfileActionScriptJPanel logUtil commonStrings defaultMutableTreeNode genericProfileActionScript actionScriptJTree jScrollPane1
 GenericProfileActionScriptJPanel__sinit = 0
 GenericProfileActionScriptJPanel__clinit = ->
+    if (GenericProfileActionScriptJPanel__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActionScriptJPanel)
     if (GenericProfileActionScriptJPanel__sinit != 0) then return 0
     GenericProfileActionScriptJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        GenericProfileActionScriptJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActionScriptJPanel__initFields = (this_v) ->
     GenericProfileActionScriptJPanel__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GenericProfileActionScriptJPanel__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     GenericProfileActionScriptJPanel__uset_defaultMutableTreeNode(this_v, DefaultMutableTreeNode__new_1(jr_str(jr_lit("jls_b70039e725d9fbcb"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActionScriptJPanel__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionScriptJPanel__initFields(this_v)
-    jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(this_v), jgetf_START(GenericProfileActionScriptJPanel__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(GenericProfileActionScriptJPanel__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionScriptJPanel_String(GenericProfileActionScriptJPanel__uget_logUtil(this_v), jgetf_START(GenericProfileActionScriptJPanel__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(GenericProfileActionScriptJPanel__uget_commonStrings(this_v)))
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActionScriptJPanel__new_0 = ->
     GenericProfileActionScriptJPanel__clinit()
     this_v = jnew(jcid_GenericProfileActionScriptJPanel, jsize_GenericProfileActionScriptJPanel)
     GenericProfileActionScriptJPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileActionScriptJPanel__m_updateJTree_0 = (this_v) ->
     l_defaultTreeModel = DefaultTreeModel__new_1(jm_getGenericProfileActionScript_0(this_v))
-    if (jexc != 0) then return 0
-    jm_setModel_1__hO(jm_getActionScriptJTree_0(this_v), l_defaultTreeModel)
-    if (jexc != 0) then return 0
+    jm_setModel_1__hO__xDefaultTreeModel(jm_getActionScriptJTree_0(this_v), l_defaultTreeModel)
     jm_repaint_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_7931f5f58d5a246b")), this_v, jr_str(jr_lit("jls_e2b666908c2edc25")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionScriptJPanel_String(GenericProfileActionScriptJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_7931f5f58d5a246b")), this_v, jr_str(jr_lit("jls_e2b666908c2edc25")))
     return 0
     0
 GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0 = (this_v) ->
     return GenericProfileActionScriptJPanel__uget_genericProfileActionScript(this_v)
     return 0
     0
-GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO = (this_v, p_genericProfileActionScript) ->
+GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript = (this_v, p_genericProfileActionScript) ->
     l_genericProfileActionScript = p_genericProfileActionScript
     GenericProfileActionScriptJPanel__uset_genericProfileActionScript(this_v, l_genericProfileActionScript)
     return 0
@@ -73,47 +67,35 @@ GenericProfileActionScriptJPanel__m_getActionScriptJTree_0 = (this_v) ->
     return GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v)
     return 0
     0
-GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO = (this_v, p_actionScriptJTree) ->
+GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO__xJTree = (this_v, p_actionScriptJTree) ->
     l_actionScriptJTree = p_actionScriptJTree
     GenericProfileActionScriptJPanel__uset_actionScriptJTree(this_v, l_actionScriptJTree)
     return 0
     0
 GenericProfileActionScriptJPanel__m_initComponents_0 = (this_v) ->
     GenericProfileActionScriptJPanel__uset_jScrollPane1(this_v, JScrollPane__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionScriptJPanel__uset_actionScriptJTree(this_v, JTree__new_0())
-    if (jexc != 0) then return 0
-    GenericProfileActionScriptJPanel__u_setLayout_1__hO(this_v, GridLayout__new_2(1, 0))
-    if (jexc != 0) then return 0
-    jm_setPreferredSize_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v), Dimension__new_2(500, 500))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v), GenericProfileActionScriptJPanel_1__new_1(this_v))
-    if (jexc != 0) then return 0
-    jm_setViewportView_1__hO(GenericProfileActionScriptJPanel__uget_jScrollPane1(this_v), GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v))
-    if (jexc != 0) then return 0
-    GenericProfileActionScriptJPanel__u_add_1__hO(this_v, GenericProfileActionScriptJPanel__uget_jScrollPane1(this_v))
-    if (jexc != 0) then return 0
+    GenericProfileActionScriptJPanel__u_setLayout_1__hO__xGridLayout(this_v, GridLayout__new_2(1, 0))
+    jm_setPreferredSize_1__hO__xDimension(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v), Dimension__new_2(500, 500))
+    jm_addMouseListener_1__hO__xMouseAdapter(GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v), GenericProfileActionScriptJPanel_1__new_1(this_v))
+    jm_setViewportView_1__hO__xJTree(GenericProfileActionScriptJPanel__uget_jScrollPane1(this_v), GenericProfileActionScriptJPanel__uget_actionScriptJTree(this_v))
+    GenericProfileActionScriptJPanel__u_add_1__hO__xJScrollPane(this_v, GenericProfileActionScriptJPanel__uget_jScrollPane1(this_v))
     return 0
     0
-GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = (this_v, p_evt) ->
+GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     l_button = jm_getButton_0(l_evt)
-    if (jexc != 0) then return 0
     if ((if (l_button == MouseEvent__sget_BUTTON3()) then 1 else 0) != 0)
         l_treePath = jm_getSelectionPath_0(jm_getActionScriptJTree_0(this_v))
-        if (jexc != 0) then return 0
         if ((if (l_treePath != 0) then 1 else 0) != 0)
             l_anyType = jm_getLastPathComponent_0(l_treePath)
-            if (jexc != 0) then return 0
             if (jisa(jclass(l_anyType), jcid_CustomTreeNodeInterface) != 0)
                 l_customTreeNodeInterface = l_anyType
                 l_jPopupMenu = jm_getJPopupMenu_0(l_customTreeNodeInterface)
-                if (jexc != 0) then return 0
                 jm_show_3__hOUU(l_jPopupMenu, jm_getSource_0(l_evt), jm_getX_0(l_evt), jm_getY_0(l_evt))
-                if (jexc != 0) then return 0
     return 0
     0
-GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO = (this_v, p_evt) ->
+GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     return 0
     0
@@ -130,21 +112,17 @@ GenericProfileActionScriptJPanel_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_GenericProfileActionScriptJPanel_1, jsize_GenericProfileActionScriptJPanel_1)
     GenericProfileActionScriptJPanel_1__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionScriptJPanel_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO = (this_v, p_evt) ->
+GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
-GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO = (this_v, p_evt) ->
+GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

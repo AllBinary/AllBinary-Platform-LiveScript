@@ -37,11 +37,16 @@ AndroidUtil__sset_version = (v) ->
     return v
     0
 AndroidUtil__clinit = ->
+    if (AndroidUtil__sinit == 2) then return jr_clinitErroneous(jcid_AndroidUtil)
     if (AndroidUtil__sinit != 0) then return 0
     AndroidUtil__sinit := 1
-    Object__clinit()
-    AndroidUtil__sv_NULL_ACTIVITY := Activity__new_0()
-    AndroidUtil__sv_version := Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
+    try
+        Object__clinit()
+        AndroidUtil__sv_NULL_ACTIVITY := Activity__new_0()
+        AndroidUtil__sv_version := Integer__s_parseInt_1__hU(jgetf_SDK(Build__sget_VERSION()))
+    catch jx_clinit
+        AndroidUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidUtil__initFields = (this_v) ->
@@ -49,14 +54,12 @@ AndroidUtil__initFields = (this_v) ->
     0
 AndroidUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AndroidUtil__initFields(this_v)
     0
 AndroidUtil__new_0 = ->
     AndroidUtil__clinit()
     this_v = jnew(jcid_AndroidUtil, jsize_AndroidUtil)
     AndroidUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidUtil__s_isMemoryRestrictive_0 = ->

@@ -17,9 +17,14 @@
 # jclass RandomTranslation extends Object
 RandomTranslation__sinit = 0
 RandomTranslation__clinit = ->
+    if (RandomTranslation__sinit == 2) then return jr_clinitErroneous(jcid_RandomTranslation)
     if (RandomTranslation__sinit != 0) then return 0
     RandomTranslation__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RandomTranslation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RandomTranslation__initFields = (this_v) ->
@@ -27,14 +32,12 @@ RandomTranslation__initFields = (this_v) ->
     0
 RandomTranslation__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RandomTranslation__initFields(this_v)
     0
 RandomTranslation__new_0 = ->
     RandomTranslation__clinit()
     this_v = jnew(jcid_RandomTranslation, jsize_RandomTranslation)
     RandomTranslation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RandomTranslation__s_getInstance_2__pOI = (p_vector, p_howMuch) ->
@@ -42,17 +45,11 @@ RandomTranslation__s_getInstance_2__pOI = (p_vector, p_howMuch) ->
     l_vector = p_vector
     l_howMuch = p_howMuch
     l_myRandomFactory = MyRandomFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_x = ji((0 - jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch)))
-    if (jexc != 0) then return 0
     l_y = jm_getNextInt_1__hI(l_myRandomFactory, l_howMuch)
-    if (jexc != 0) then return 0
     l_graphicsPipe = BasicGraphicsPipeline__new_1(l_vector)
-    if (jexc != 0) then return 0
     jm_createMatrix_0(l_graphicsPipe)
-    if (jexc != 0) then return 0
     jm_translate_2__hII(l_graphicsPipe, l_x, l_y)
-    if (jexc != 0) then return 0
     return jm_getMatrix_0(l_graphicsPipe)
     return 0
     0

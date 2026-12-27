@@ -28,25 +28,24 @@ QuoteRequestData__sset_instance = (v) ->
     return v
     0
 QuoteRequestData__clinit = ->
+    if (QuoteRequestData__sinit == 2) then return jr_clinitErroneous(jcid_QuoteRequestData)
     if (QuoteRequestData__sinit != 0) then return 0
     QuoteRequestData__sinit := 1
-    Object__clinit()
-    QuoteRequestData__sv_instance := QuoteRequestData__new_0()
+    try
+        Object__clinit()
+        QuoteRequestData__sv_instance := QuoteRequestData__new_0()
+    catch jx_clinit
+        QuoteRequestData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 QuoteRequestData__initFields = (this_v) ->
     QuoteRequestData__uset_ID(this_v, jr_str(jr_lit("jls_6a7bb173f8691edc")))
-    if (jexc != 0) then return 0
     QuoteRequestData__uset_PROJECT_INFO(this_v, jr_str(jr_lit("jls_9b3e7d16769b7250")))
-    if (jexc != 0) then return 0
     QuoteRequestData__uset_CUSTOMER_COMMENTS(this_v, jr_str(jr_lit("jls_fd5e9569e3e67714")))
-    if (jexc != 0) then return 0
     QuoteRequestData__uset_BUDGET(this_v, jr_str(jr_lit("jls_270f4693dbf63537")))
-    if (jexc != 0) then return 0
     QuoteRequestData__uset_TIMEFRAME(this_v, jr_str(jr_lit("jls_20408e65c10b039c")))
-    if (jexc != 0) then return 0
     QuoteRequestData__uset_COMMENTS(this_v, jr_str(jr_lit("jls_af640cbd927411e0")))
-    if (jexc != 0) then return 0
     return 0
     0
 QuoteRequestData__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ QuoteRequestData__s_getInstance_0 = ->
     0
 QuoteRequestData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     QuoteRequestData__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ QuoteRequestData__new_0 = ->
     QuoteRequestData__clinit()
     this_v = jnew(jcid_QuoteRequestData, jsize_QuoteRequestData)
     QuoteRequestData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

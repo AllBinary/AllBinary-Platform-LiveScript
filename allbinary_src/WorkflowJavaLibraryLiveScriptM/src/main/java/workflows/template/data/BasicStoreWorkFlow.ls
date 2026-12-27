@@ -17,9 +17,14 @@
 # jclass BasicStoreWorkFlow extends BasicWorkFlow implements StoreWorkFlowInterface
 BasicStoreWorkFlow__sinit = 0
 BasicStoreWorkFlow__clinit = ->
+    if (BasicStoreWorkFlow__sinit == 2) then return jr_clinitErroneous(jcid_BasicStoreWorkFlow)
     if (BasicStoreWorkFlow__sinit != 0) then return 0
     BasicStoreWorkFlow__sinit := 1
-    BasicWorkFlow__clinit()
+    try
+        BasicWorkFlow__clinit()
+    catch jx_clinit
+        BasicStoreWorkFlow__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicStoreWorkFlow__initFields = (this_v) ->
@@ -29,7 +34,6 @@ BasicStoreWorkFlow__init_2 = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     BasicWorkFlow__init_2(this_v, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     BasicStoreWorkFlow__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ BasicStoreWorkFlow__new_2 = (p_propertiesHashMap, p_pageContext) ->
     BasicStoreWorkFlow__clinit()
     this_v = jnew(jcid_BasicStoreWorkFlow, jsize_BasicStoreWorkFlow)
     BasicStoreWorkFlow__init_2(this_v, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicStoreWorkFlow__m_getStoreName_0 = (this_v) ->

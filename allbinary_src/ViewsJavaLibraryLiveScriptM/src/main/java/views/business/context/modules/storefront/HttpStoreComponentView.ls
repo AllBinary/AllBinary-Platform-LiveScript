@@ -18,59 +18,52 @@
 # jfield HttpStoreComponentView logUtil commonStrings
 HttpStoreComponentView__sinit = 0
 HttpStoreComponentView__clinit = ->
+    if (HttpStoreComponentView__sinit == 2) then return jr_clinitErroneous(jcid_HttpStoreComponentView)
     if (HttpStoreComponentView__sinit != 0) then return 0
     HttpStoreComponentView__sinit := 1
-    HttpComponentView__clinit()
+    try
+        HttpComponentView__clinit()
+    catch jx_clinit
+        HttpStoreComponentView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpStoreComponentView__initFields = (this_v) ->
     HttpStoreComponentView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     HttpStoreComponentView__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HttpStoreComponentView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     HttpStoreComponentView__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(HttpStoreComponentView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(HttpStoreComponentView__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    jm_setTransformDocumentInterface_1__hU(this_v, TransformStoreDocumentFactory__s_getInstance_2__hUU(jm_getPageContext_0(this_v), jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpStoreComponentView_String(HttpStoreComponentView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(HttpStoreComponentView__uget_commonStrings(this_v)))
+    jm_setTransformDocumentInterface_1__hO__xTransformDocumentInterface(this_v, TransformStoreDocumentFactory__s_getInstance_2__hOO__xPageContext_WeblisketSession(jm_getPageContext_0(this_v), jm_getWeblisketSession_0(this_v)))
     return 0
     0
 HttpStoreComponentView__new_1 = (p_transformInfoInterface) ->
     HttpStoreComponentView__clinit()
     this_v = jnew(jcid_HttpStoreComponentView, jsize_HttpStoreComponentView)
     HttpStoreComponentView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 HttpStoreComponentView__m_view_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(HttpStoreComponentView__uget_logUtil(this_v), jgetf_START(HttpStoreComponentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
-            if (jexc != 0) then break
-        jm_toXmlDoc_0(this_v)
-        if (jexc != 0) then break
-        l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(this_v))
-        if (jexc != 0) then break
-        l_result = jm_translate_1__hS(StoreTransformer__new_2(HttpStoreComponentView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v)), l_success)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpStoreComponentView_String(HttpStoreComponentView__uget_logUtil(this_v), jgetf_START(HttpStoreComponentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
+            jm_toXmlDoc_0(this_v)
+            l_success = XmlDocumentHelper__s_toString_1__hO__xDocument(jm_getDoc_0(this_v))
+            l_result = jm_translate_1__hS(StoreTransformer__new_2(HttpStoreComponentView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v)), l_success)
+            return l_result
+            break
+    catch jx_N70574
+        jr_caught(jx_N70574)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(HttpStoreComponentView__uget_logUtil(this_v), jgetf_EXCEPTION(HttpStoreComponentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_HttpStoreComponentView_String_Exception(HttpStoreComponentView__uget_logUtil(this_v), jgetf_EXCEPTION(HttpStoreComponentView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

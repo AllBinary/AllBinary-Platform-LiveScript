@@ -20,8 +20,14 @@
 # jabstract AdminConfigurationInterface setContextConfigurationInterface_1
 AdminConfigurationInterface__sinit = 0
 AdminConfigurationInterface__clinit = ->
+    if (AdminConfigurationInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdminConfigurationInterface)
     if (AdminConfigurationInterface__sinit != 0) then return 0
     AdminConfigurationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdminConfigurationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

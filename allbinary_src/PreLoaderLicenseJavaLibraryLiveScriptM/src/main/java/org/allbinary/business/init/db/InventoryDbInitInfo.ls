@@ -27,10 +27,15 @@ InventoryDbInitInfo__sset_INITFILE = (v) ->
     return v
     0
 InventoryDbInitInfo__clinit = ->
+    if (InventoryDbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_InventoryDbInitInfo)
     if (InventoryDbInitInfo__sinit != 0) then return 0
     InventoryDbInitInfo__sinit := 1
-    DbInitInfo__clinit()
-    InventoryDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_1933d473a0883339"))
+    try
+        DbInitInfo__clinit()
+        InventoryDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_1933d473a0883339"))
+    catch jx_clinit
+        InventoryDbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryDbInitInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ InventoryDbInitInfo__initFields = (this_v) ->
     0
 InventoryDbInitInfo__init_0 = (this_v) ->
     DbInitInfo__init_2(this_v, InventoryDbInitInfo__uget_INITFILE(this_v), 1)
-    if (jexc != 0) then return 0
     InventoryDbInitInfo__initFields(this_v)
     return 0
     0
@@ -46,13 +50,11 @@ InventoryDbInitInfo__new_0 = ->
     InventoryDbInitInfo__clinit()
     this_v = jnew(jcid_InventoryDbInitInfo, jsize_InventoryDbInitInfo)
     InventoryDbInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventoryDbInitInfo__init_1 = (this_v, p_read) ->
     l_read = p_read
     DbInitInfo__init_2(this_v, InventoryDbInitInfo__uget_INITFILE(this_v), l_read)
-    if (jexc != 0) then return 0
     InventoryDbInitInfo__initFields(this_v)
     return 0
     0
@@ -60,7 +62,6 @@ InventoryDbInitInfo__new_1 = (p_read) ->
     InventoryDbInitInfo__clinit()
     this_v = jnew(jcid_InventoryDbInitInfo, jsize_InventoryDbInitInfo)
     InventoryDbInitInfo__init_1(this_v, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

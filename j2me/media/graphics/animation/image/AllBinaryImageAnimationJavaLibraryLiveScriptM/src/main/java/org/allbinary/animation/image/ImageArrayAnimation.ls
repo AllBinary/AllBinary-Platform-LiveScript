@@ -18,35 +18,34 @@
 # jfield ImageArrayAnimation imageArray totalFrames circularIndexUtil anchor
 ImageArrayAnimation__sinit = 0
 ImageArrayAnimation__clinit = ->
+    if (ImageArrayAnimation__sinit == 2) then return jr_clinitErroneous(jcid_ImageArrayAnimation)
     if (ImageArrayAnimation__sinit != 0) then return 0
     ImageArrayAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        ImageArrayAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArrayAnimation__initFields = (this_v) ->
     ImageArrayAnimation__uset_imageArray(this_v, NullImage__sget_NULL_IMAGE_ARRAY())
-    if (jexc != 0) then return 0
     ImageArrayAnimation__uset_circularIndexUtil(this_v, CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL())
-    if (jexc != 0) then return 0
     ImageArrayAnimation__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageArrayAnimation__init_2 = (this_v, p_imageArray, p_animationBehavior) ->
     l_imageArray = p_imageArray
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     ImageArrayAnimation__initFields(this_v)
-    jm_setImageArray_1__hA(this_v, l_imageArray)
-    if (jexc != 0) then return 0
+    jm_setImageArray_1__hA__xImageA(this_v, l_imageArray)
     return 0
     0
 ImageArrayAnimation__new_2 = (p_imageArray, p_animationBehavior) ->
     ImageArrayAnimation__clinit()
     this_v = jnew(jcid_ImageArrayAnimation, jsize_ImageArrayAnimation)
     ImageArrayAnimation__init_2(this_v, p_imageArray, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageArrayAnimation__m_getAnimationSize_0 = (this_v) ->
@@ -55,18 +54,15 @@ ImageArrayAnimation__m_getAnimationSize_0 = (this_v) ->
     0
 ImageArrayAnimation__m_nextFrame_0 = (this_v) ->
     jm_next_0(ImageArrayAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageArrayAnimation__m_previousFrame_0 = (this_v) ->
     jm_previous_0(ImageArrayAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageArrayAnimation__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     jm_setIndex_1__hI(ImageArrayAnimation__uget_circularIndexUtil(this_v), l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 ImageArrayAnimation__m_getFrame_0 = (this_v) ->
@@ -77,7 +73,7 @@ ImageArrayAnimation__m_getSize_0 = (this_v) ->
     return ImageArrayAnimation__uget_totalFrames(this_v)
     return 0
     0
-ImageArrayAnimation__m_setSequence_1__pA = (this_v, p_sequence) ->
+ImageArrayAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequence) ->
     l_sequence = p_sequence
     return 0
     0
@@ -94,20 +90,18 @@ ImageArrayAnimation__m_getImageArray_0 = (this_v) ->
     return ImageArrayAnimation__uget_imageArray(this_v)
     return 0
     0
-ImageArrayAnimation__m_setImageArray_1__pA = (this_v, p_imageArray) ->
+ImageArrayAnimation__m_setImageArray_1__pA__xImageA = (this_v, p_imageArray) ->
     l_imageArray = p_imageArray
     ImageArrayAnimation__uset_imageArray(this_v, l_imageArray)
     ImageArrayAnimation__uset_totalFrames(this_v, jr_alen(l_imageArray))
     ImageArrayAnimation__uset_circularIndexUtil(this_v, CircularIndexUtil__s_createInstance_1__hI(ImageArrayAnimation__uget_totalFrames(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ImageArrayAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ImageArrayAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_drawImage_4__hOIII(l_graphics, jr_aget(ImageArrayAnimation__uget_imageArray(this_v), jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil(this_v))), l_x, l_y, ImageArrayAnimation__uget_anchor(this_v))
-    if (jexc != 0) then return 0
+    jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, jr_aget(ImageArrayAnimation__uget_imageArray(this_v), jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil(this_v))), l_x, l_y, ImageArrayAnimation__uget_anchor(this_v))
     return 0
     0
 

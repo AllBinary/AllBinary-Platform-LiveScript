@@ -4,34 +4,36 @@
 # jfield OpenGLObject3dProcessor commonStrings
 OpenGLObject3dProcessor__sinit = 0
 OpenGLObject3dProcessor__clinit = ->
+    if (OpenGLObject3dProcessor__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLObject3dProcessor)
     if (OpenGLObject3dProcessor__sinit != 0) then return 0
     OpenGLObject3dProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OpenGLObject3dProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLObject3dProcessor__initFields = (this_v) ->
     OpenGLObject3dProcessor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLObject3dProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLObject3dProcessor__initFields(this_v)
     0
 OpenGLObject3dProcessor__new_0 = ->
     OpenGLObject3dProcessor__clinit()
     this_v = jnew(jcid_OpenGLObject3dProcessor, jsize_OpenGLObject3dProcessor)
     OpenGLObject3dProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLObject3dProcessor__m_process_2__pOO = (this_v, p_gl, p_object3d) ->
+OpenGLObject3dProcessor__m_process_2__pOO__xGL10_Any = (this_v, p_gl, p_object3d) ->
     l_gl = p_gl
     l_object3d = p_object3d
     return 0
     0
-OpenGLObject3dProcessor__m_process_3__pOOI = (this_v, p_gl, p_object3d, p_index) ->
+OpenGLObject3dProcessor__m_process_3__pOOI__xGL10_Any_int = (this_v, p_gl, p_object3d, p_index) ->
     l_gl = p_gl
     l_object3d = p_object3d
     l_index = p_index

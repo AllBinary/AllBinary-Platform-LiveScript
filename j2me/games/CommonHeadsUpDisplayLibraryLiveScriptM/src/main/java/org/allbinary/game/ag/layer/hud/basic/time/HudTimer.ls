@@ -18,31 +18,29 @@
 # jfield HudTimer startTime hundredthTime maxTime modifier hundrethsString totalDigits primitiveLongUtil MAX gameTickTimeDelayHelper
 HudTimer__sinit = 0
 HudTimer__clinit = ->
+    if (HudTimer__sinit == 2) then return jr_clinitErroneous(jcid_HudTimer)
     if (HudTimer__sinit != 0) then return 0
     HudTimer__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HudTimer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HudTimer__initFields = (this_v) ->
-    HudTimer__uset_startTime(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
+    HudTimer__uset_startTime(this_v, (0 - 1))
     HudTimer__uset_hundrethsString(this_v, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()))
-    if (jexc != 0) then return 0
     HudTimer__uset_totalDigits(this_v, 1)
-    if (jexc != 0) then return 0
     HudTimer__uset_MAX(this_v, jr_arrayOfL([76, 79, 76]))
-    if (jexc != 0) then return 0
     HudTimer__uset_gameTickTimeDelayHelper(this_v, GameTickTimeDelayHelperFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HudTimer__init_1 = (this_v, p_maxTime) ->
     l_maxTime = p_maxTime
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HudTimer__initFields(this_v)
     HudTimer__uset_primitiveLongUtil(this_v, PrimitiveLongUtil__s_createPowerOfTen_1__hI(l_maxTime))
-    if (jexc != 0) then return 0
     HudTimer__uset_maxTime(this_v, l_maxTime)
     return 0
     0
@@ -50,7 +48,6 @@ HudTimer__new_1 = (p_maxTime) ->
     HudTimer__clinit()
     this_v = jnew(jcid_HudTimer, jsize_HudTimer)
     HudTimer__init_1(this_v, p_maxTime)
-    if (jexc != 0) then return 0
     return this_v
     0
 HudTimer__m_start_0 = (this_v) ->
@@ -71,9 +68,7 @@ HudTimer__m_update_0 = (this_v) ->
         if ((if (HudTimer__uget_startTime(this_v) > 0) then 1 else 0) != 0) then HudTimer__uset_hundrethsString(this_v, HudTimer__uget_MAX(this_v))
     else if ((if (l_lastLowerTime != HudTimer__uget_hundredthTime(this_v)) then 1 else 0) != 0)
         HudTimer__uset_hundrethsString(this_v, jm_getCharArray_1__hI(HudTimer__uget_primitiveLongUtil(this_v), ji(HudTimer__uget_hundredthTime(this_v))))
-        if (jexc != 0) then return 0
         HudTimer__uset_totalDigits(this_v, jm_getCurrentTotalDigits_0(HudTimer__uget_primitiveLongUtil(this_v)))
-        if (jexc != 0) then return 0
     return 0
     0
 HudTimer__m_reduce_1__pI = (this_v, p_value) ->

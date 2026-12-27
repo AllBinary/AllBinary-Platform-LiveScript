@@ -27,10 +27,15 @@ MovedMotionGesturesHandler__sset_SINGLETON = (v) ->
     return v
     0
 MovedMotionGesturesHandler__clinit = ->
+    if (MovedMotionGesturesHandler__sinit == 2) then return jr_clinitErroneous(jcid_MovedMotionGesturesHandler)
     if (MovedMotionGesturesHandler__sinit != 0) then return 0
     MovedMotionGesturesHandler__sinit := 1
-    BasicEventHandler__clinit()
-    MovedMotionGesturesHandler__sv_SINGLETON := MovedMotionGesturesHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        MovedMotionGesturesHandler__sv_SINGLETON := MovedMotionGesturesHandler__new_0()
+    catch jx_clinit
+        MovedMotionGesturesHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MovedMotionGesturesHandler__initFields = (this_v) ->
@@ -43,7 +48,6 @@ MovedMotionGesturesHandler__s_getInstance_0 = ->
     0
 MovedMotionGesturesHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     MovedMotionGesturesHandler__initFields(this_v)
     return 0
     0
@@ -51,15 +55,13 @@ MovedMotionGesturesHandler__new_0 = ->
     MovedMotionGesturesHandler__clinit()
     this_v = jnew(jcid_MovedMotionGesturesHandler, jsize_MovedMotionGesturesHandler)
     MovedMotionGesturesHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MovedMotionGesturesHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+MovedMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_baseMotionGestureEventListener = l_eventListenerInterface
-    jm_onMotionGestureEvent_1__hO(l_baseMotionGestureEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onMotionGestureEvent_1__hO__xMotionGestureEvent(l_baseMotionGestureEventListener, l_eventObject)
     return 0
     0
 

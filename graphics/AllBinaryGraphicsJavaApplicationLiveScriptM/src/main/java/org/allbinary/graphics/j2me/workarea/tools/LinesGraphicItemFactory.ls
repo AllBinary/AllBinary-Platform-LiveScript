@@ -17,9 +17,14 @@
 # jclass LinesGraphicItemFactory extends Object implements GraphicsItemInterfaceFactoryInterface
 LinesGraphicItemFactory__sinit = 0
 LinesGraphicItemFactory__clinit = ->
+    if (LinesGraphicItemFactory__sinit == 2) then return jr_clinitErroneous(jcid_LinesGraphicItemFactory)
     if (LinesGraphicItemFactory__sinit != 0) then return 0
     LinesGraphicItemFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LinesGraphicItemFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LinesGraphicItemFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ LinesGraphicItemFactory__initFields = (this_v) ->
     0
 LinesGraphicItemFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LinesGraphicItemFactory__initFields(this_v)
     0
 LinesGraphicItemFactory__new_0 = ->
     LinesGraphicItemFactory__clinit()
     this_v = jnew(jcid_LinesGraphicItemFactory, jsize_LinesGraphicItemFactory)
     LinesGraphicItemFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LinesGraphicItemFactory__m_getInstance_1__pO = (this_v, p_canvasJPanel) ->
+LinesGraphicItemFactory__m_getInstance_1__pO__xCanvasJPanel = (this_v, p_canvasJPanel) ->
     l_canvasJPanel = p_canvasJPanel
     return LinesGraphicItem__new_0()
     return 0

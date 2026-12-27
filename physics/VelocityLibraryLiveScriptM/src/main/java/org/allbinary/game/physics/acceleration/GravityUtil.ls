@@ -28,29 +28,30 @@ GravityUtil__sset_instance = (v) ->
     return v
     0
 GravityUtil__clinit = ->
+    if (GravityUtil__sinit == 2) then return jr_clinitErroneous(jcid_GravityUtil)
     if (GravityUtil__sinit != 0) then return 0
     GravityUtil__sinit := 1
-    Object__clinit()
-    GravityUtil__sv_instance := GravityUtil__new_0()
+    try
+        Object__clinit()
+        GravityUtil__sv_instance := GravityUtil__new_0()
+    catch jx_clinit
+        GravityUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GravityUtil__initFields = (this_v) ->
     GravityUtil__uset_GAME_GRAVITY_VELOCITY(this_v, 1800)
-    if (jexc != 0) then return 0
     GravityUtil__uset_MAX_GAME_VELOCITY(this_v, 18000)
-    if (jexc != 0) then return 0
     return 0
     0
 GravityUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GravityUtil__initFields(this_v)
     0
 GravityUtil__new_0 = ->
     GravityUtil__clinit()
     this_v = jnew(jcid_GravityUtil, jsize_GravityUtil)
     GravityUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GravityUtil__s_getInstance_0 = ->
@@ -58,11 +59,10 @@ GravityUtil__s_getInstance_0 = ->
     return GravityUtil__sget_instance()
     return 0
     0
-GravityUtil__m_process_2__pOI = (this_v, p_velocityProperties, p_customGravity) ->
+GravityUtil__m_process_2__pOI__xBasicVelocityProperties_int = (this_v, p_velocityProperties, p_customGravity) ->
     l_velocityProperties = p_velocityProperties
     l_customGravity = p_customGravity
     jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(l_velocityProperties), l_customGravity)
-    if (jexc != 0) then return 0
     return 0
     0
 

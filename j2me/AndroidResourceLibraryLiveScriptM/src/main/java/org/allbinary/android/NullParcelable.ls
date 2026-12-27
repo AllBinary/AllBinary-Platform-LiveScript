@@ -27,10 +27,15 @@ NullParcelable__sset_NULL_PARCELABLE = (v) ->
     return v
     0
 NullParcelable__clinit = ->
+    if (NullParcelable__sinit == 2) then return jr_clinitErroneous(jcid_NullParcelable)
     if (NullParcelable__sinit != 0) then return 0
     NullParcelable__sinit := 1
-    Object__clinit()
-    NullParcelable__sv_NULL_PARCELABLE := NullParcelable__new_0()
+    try
+        Object__clinit()
+        NullParcelable__sv_NULL_PARCELABLE := NullParcelable__new_0()
+    catch jx_clinit
+        NullParcelable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullParcelable__initFields = (this_v) ->
@@ -38,22 +43,19 @@ NullParcelable__initFields = (this_v) ->
     0
 NullParcelable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullParcelable__initFields(this_v)
     0
 NullParcelable__new_0 = ->
     NullParcelable__clinit()
     this_v = jnew(jcid_NullParcelable, jsize_NullParcelable)
     NullParcelable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullParcelable__m_describeContents_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullParcelable__m_writeToParcel_2__pOI = (this_v, p_dest, p_flags) ->
+NullParcelable__m_writeToParcel_2__pOI__xParcel_int = (this_v, p_dest, p_flags) ->
     l_dest = p_dest
     l_flags = p_flags
     return 0

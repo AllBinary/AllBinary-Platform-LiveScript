@@ -28,10 +28,15 @@ RelativeRelationship__sset_NULL_RELATIVE_RELATIONSHIP = (v) ->
     return v
     0
 RelativeRelationship__clinit = ->
+    if (RelativeRelationship__sinit == 2) then return jr_clinitErroneous(jcid_RelativeRelationship)
     if (RelativeRelationship__sinit != 0) then return 0
     RelativeRelationship__sinit := 1
-    Object__clinit()
-    RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP := RelativeRelationship__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP := RelativeRelationship__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+    catch jx_clinit
+        RelativeRelationship__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RelativeRelationship__initFields = (this_v) ->
@@ -41,14 +46,10 @@ RelativeRelationship__init_2 = (this_v, p_point, p_typesAllowedList) ->
     l_point = p_point
     l_typesAllowedList = p_typesAllowedList
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RelativeRelationship__initFields(this_v)
     RelativeRelationship__uset_x(this_v, jm_getX_0(l_point))
-    if (jexc != 0) then return 0
     RelativeRelationship__uset_y(this_v, jm_getY_0(l_point))
-    if (jexc != 0) then return 0
     RelativeRelationship__uset_z(this_v, jm_getZ_0(l_point))
-    if (jexc != 0) then return 0
     RelativeRelationship__uset_typesAllowedList(this_v, l_typesAllowedList)
     return 0
     0
@@ -56,7 +57,6 @@ RelativeRelationship__new_2 = (p_point, p_typesAllowedList) ->
     RelativeRelationship__clinit()
     this_v = jnew(jcid_RelativeRelationship, jsize_RelativeRelationship)
     RelativeRelationship__init_2(this_v, p_point, p_typesAllowedList)
-    if (jexc != 0) then return 0
     return this_v
     0
 RelativeRelationship__m_getX_0 = (this_v) ->
@@ -75,7 +75,7 @@ RelativeRelationship__m_getTypesAllowedList_0 = (this_v) ->
     return RelativeRelationship__uget_typesAllowedList(this_v)
     return 0
     0
-RelativeRelationship__m_setTypesAllowedList_1__pO = (this_v, p_typesAllowedList) ->
+RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList = (this_v, p_typesAllowedList) ->
     l_typesAllowedList = p_typesAllowedList
     RelativeRelationship__uset_typesAllowedList(this_v, l_typesAllowedList)
     return 0

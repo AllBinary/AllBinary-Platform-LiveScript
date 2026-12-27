@@ -27,10 +27,15 @@ PathFindingNodeCostInfoFactoryBase__sset_NULL_PATH_FINDING_NODE_COST_INFO_FACTOR
     return v
     0
 PathFindingNodeCostInfoFactoryBase__clinit = ->
+    if (PathFindingNodeCostInfoFactoryBase__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingNodeCostInfoFactoryBase)
     if (PathFindingNodeCostInfoFactoryBase__sinit != 0) then return 0
     PathFindingNodeCostInfoFactoryBase__sinit := 1
-    Object__clinit()
-    PathFindingNodeCostInfoFactoryBase__sv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE := PathFindingNodeCostInfoFactoryBase__new_0()
+    try
+        Object__clinit()
+        PathFindingNodeCostInfoFactoryBase__sv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE := PathFindingNodeCostInfoFactoryBase__new_0()
+    catch jx_clinit
+        PathFindingNodeCostInfoFactoryBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingNodeCostInfoFactoryBase__initFields = (this_v) ->
@@ -38,32 +43,28 @@ PathFindingNodeCostInfoFactoryBase__initFields = (this_v) ->
     0
 PathFindingNodeCostInfoFactoryBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PathFindingNodeCostInfoFactoryBase__initFields(this_v)
     0
 PathFindingNodeCostInfoFactoryBase__new_0 = ->
     PathFindingNodeCostInfoFactoryBase__clinit()
     this_v = jnew(jcid_PathFindingNodeCostInfoFactoryBase, jsize_PathFindingNodeCostInfoFactoryBase)
     PathFindingNodeCostInfoFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = (this_v, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) ->
+PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long = (this_v, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition
     l_geographicMapCellPosition = p_geographicMapCellPosition
     l_costFromStart = p_costFromStart
     l_costToEnd = p_costToEnd
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = (this_v, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) ->
+PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = (this_v, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition
     l_geographicMapCellPosition = p_geographicMapCellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

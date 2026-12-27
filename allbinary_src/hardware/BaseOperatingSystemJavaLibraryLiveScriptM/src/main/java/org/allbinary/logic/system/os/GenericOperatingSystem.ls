@@ -18,50 +18,45 @@
 # jfield GenericOperatingSystem osName osArch osVersion characterSet scalable
 GenericOperatingSystem__sinit = 0
 GenericOperatingSystem__clinit = ->
+    if (GenericOperatingSystem__sinit == 2) then return jr_clinitErroneous(jcid_GenericOperatingSystem)
     if (GenericOperatingSystem__sinit != 0) then return 0
     GenericOperatingSystem__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GenericOperatingSystem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericOperatingSystem__initFields = (this_v) ->
     GenericOperatingSystem__uset_characterSet(this_v, CharacterSet__new_0())
-    if (jexc != 0) then return 0
     GenericOperatingSystem__uset_scalable(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericOperatingSystem__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericOperatingSystem__initFields(this_v)
     l_systemProperties = SystemProperties__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(l_stringValidationUtil, jm_getName_0(l_systemProperties)) != 0)
         GenericOperatingSystem__uset_osName(this_v, l_EMPTY_STRING)
     else
         GenericOperatingSystem__uset_osName(this_v, jm_getName_0(l_systemProperties))
-        if (jexc != 0) then return 0
-    if (jm_isEmpty_1__hU(l_stringValidationUtil, jm_getArch_0(l_systemProperties)) != 0)
+    if (jm_isEmpty_1__hS(l_stringValidationUtil, jm_getArch_0(l_systemProperties)) != 0)
         GenericOperatingSystem__uset_osArch(this_v, l_EMPTY_STRING)
     else
         GenericOperatingSystem__uset_osArch(this_v, jm_getArch_0(l_systemProperties))
-        if (jexc != 0) then return 0
-    if (jm_isEmpty_1__hU(l_stringValidationUtil, jm_getVersion_0(l_systemProperties)) != 0)
+    if (jm_isEmpty_1__hS(l_stringValidationUtil, jm_getVersion_0(l_systemProperties)) != 0)
         GenericOperatingSystem__uset_osVersion(this_v, l_EMPTY_STRING)
     else
         GenericOperatingSystem__uset_osVersion(this_v, jm_getVersion_0(l_systemProperties))
-        if (jexc != 0) then return 0
     return 0
     0
 GenericOperatingSystem__new_0 = ->
     GenericOperatingSystem__clinit()
     this_v = jnew(jcid_GenericOperatingSystem, jsize_GenericOperatingSystem)
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericOperatingSystem__m_getName_0 = (this_v) ->
@@ -102,27 +97,16 @@ GenericOperatingSystem__m_isAutoHide_0 = (this_v) ->
     0
 GenericOperatingSystem__m_toString_0 = (this_v) ->
     l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_osBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, jr_str(jr_lit("jls_2c59ebf6311acac3")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, l_NEW_LINE)
-    if (jexc != 0) then return 0
-    jm_append_1(l_osBuffer, jr_strOf(jm_getArch_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_osBuffer, jm_getArch_0(this_v))
     jm_append_1__hS(l_osBuffer, l_NEW_LINE)
-    if (jexc != 0) then return 0
-    jm_append_1(l_osBuffer, jr_strOf(jm_getVersion_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_osBuffer, jm_getVersion_0(this_v))
     jm_append_1__hS(l_osBuffer, l_NEW_LINE)
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_osBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getCharacterSet_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_osBuffer, jm_toString_1__hO__xCharacterSet(StringUtil__s_getInstance_0(), jm_getCharacterSet_0(this_v)))
     jm_append_1__hS(l_osBuffer, l_NEW_LINE)
-    if (jexc != 0) then return 0
     return jm_toString_0(l_osBuffer)
     return 0
     0

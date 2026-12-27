@@ -28,19 +28,21 @@ LogConfigData__sset_instance = (v) ->
     return v
     0
 LogConfigData__clinit = ->
+    if (LogConfigData__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigData)
     if (LogConfigData__sinit != 0) then return 0
     LogConfigData__sinit := 1
-    Object__clinit()
-    LogConfigData__sv_instance := LogConfigData__new_0()
+    try
+        Object__clinit()
+        LogConfigData__sv_instance := LogConfigData__new_0()
+    catch jx_clinit
+        LogConfigData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigData__initFields = (this_v) ->
     LogConfigData__uset_NAME(this_v, jr_str(jr_lit("jls_2d7f7d6a4c5c2dbd")))
-    if (jexc != 0) then return 0
     LogConfigData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_e4480c4beea4f915")))
-    if (jexc != 0) then return 0
     LogConfigData__uset_FILE(this_v, jr_str(jr_lit("jls_d4da59e9c7df090b")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ LogConfigData__s_getInstance_0 = ->
     0
 LogConfigData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ LogConfigData__new_0 = ->
     LogConfigData__clinit()
     this_v = jnew(jcid_LogConfigData, jsize_LogConfigData)
     LogConfigData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

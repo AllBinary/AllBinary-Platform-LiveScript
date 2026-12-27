@@ -27,10 +27,15 @@ ModifierBaseProcessor__sset_instance = (v) ->
     return v
     0
 ModifierBaseProcessor__clinit = ->
+    if (ModifierBaseProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ModifierBaseProcessor)
     if (ModifierBaseProcessor__sinit != 0) then return 0
     ModifierBaseProcessor__sinit := 1
-    Object__clinit()
-    ModifierBaseProcessor__sv_instance := ModifierBaseProcessor__new_0()
+    try
+        Object__clinit()
+        ModifierBaseProcessor__sv_instance := ModifierBaseProcessor__new_0()
+    catch jx_clinit
+        ModifierBaseProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ModifierBaseProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ModifierBaseProcessor__initFields = (this_v) ->
     0
 ModifierBaseProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ModifierBaseProcessor__initFields(this_v)
     0
 ModifierBaseProcessor__new_0 = ->
     ModifierBaseProcessor__clinit()
     this_v = jnew(jcid_ModifierBaseProcessor, jsize_ModifierBaseProcessor)
     ModifierBaseProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ModifierBaseProcessor__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ModifierBaseProcessor__s_getInstance_0 = ->
     return ModifierBaseProcessor__sget_instance()
     return 0
     0
-ModifierBaseProcessor__m_updateColor_5__pOOOIO = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_basicColor) ->
+ModifierBaseProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_basicColor) ->
     l_imageModifierUtil = p_imageModifierUtil
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow
@@ -61,7 +64,7 @@ ModifierBaseProcessor__m_updateColor_5__pOOOIO = (this_v, p_imageModifierUtil, p
     l_basicColor = p_basicColor
     return 0
     0
-ModifierBaseProcessor__m_updateAlpha_5__pOOOII = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_alpha) ->
+ModifierBaseProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Image_int_int = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_alpha) ->
     l_imageModifierUtil = p_imageModifierUtil
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow

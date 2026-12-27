@@ -17,9 +17,14 @@
 # jclass ShakeAnimationListenerFactory extends Object
 ShakeAnimationListenerFactory__sinit = 0
 ShakeAnimationListenerFactory__clinit = ->
+    if (ShakeAnimationListenerFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShakeAnimationListenerFactory)
     if (ShakeAnimationListenerFactory__sinit != 0) then return 0
     ShakeAnimationListenerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ShakeAnimationListenerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShakeAnimationListenerFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ShakeAnimationListenerFactory__initFields = (this_v) ->
     0
 ShakeAnimationListenerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShakeAnimationListenerFactory__initFields(this_v)
     0
 ShakeAnimationListenerFactory__new_0 = ->
     ShakeAnimationListenerFactory__clinit()
     this_v = jnew(jcid_ShakeAnimationListenerFactory, jsize_ShakeAnimationListenerFactory)
     ShakeAnimationListenerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShakeAnimationListenerFactory__s_getInstance_0 = ->

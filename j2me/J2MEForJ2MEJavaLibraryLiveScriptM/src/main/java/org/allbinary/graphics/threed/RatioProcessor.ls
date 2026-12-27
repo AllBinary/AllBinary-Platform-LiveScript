@@ -17,9 +17,14 @@
 # jclass RatioProcessor extends Object
 RatioProcessor__sinit = 0
 RatioProcessor__clinit = ->
+    if (RatioProcessor__sinit == 2) then return jr_clinitErroneous(jcid_RatioProcessor)
     if (RatioProcessor__sinit != 0) then return 0
     RatioProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RatioProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RatioProcessor__initFields = (this_v) ->
@@ -27,14 +32,12 @@ RatioProcessor__initFields = (this_v) ->
     0
 RatioProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RatioProcessor__initFields(this_v)
     0
 RatioProcessor__new_0 = ->
     RatioProcessor__clinit()
     this_v = jnew(jcid_RatioProcessor, jsize_RatioProcessor)
     RatioProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RatioProcessor__m_setCustom_3__pIID = (this_v, p_width, p_height, p_ratio) ->

@@ -18,9 +18,14 @@
 # jfield AdjustedVectorAnimation dx dy
 AdjustedVectorAnimation__sinit = 0
 AdjustedVectorAnimation__clinit = ->
+    if (AdjustedVectorAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AdjustedVectorAnimation)
     if (AdjustedVectorAnimation__sinit != 0) then return 0
     AdjustedVectorAnimation__sinit := 1
-    VectorAnimation__clinit()
+    try
+        VectorAnimation__clinit()
+    catch jx_clinit
+        AdjustedVectorAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdjustedVectorAnimation__initFields = (this_v) ->
@@ -33,7 +38,6 @@ AdjustedVectorAnimation__init_5 = (this_v, p_currentPoints, p_basicColor, p_dx, 
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     VectorAnimation__init_3(this_v, l_currentPoints, l_basicColor, l_animationBehavior)
-    if (jexc != 0) then return 0
     AdjustedVectorAnimation__initFields(this_v)
     AdjustedVectorAnimation__uset_dx(this_v, l_dx)
     AdjustedVectorAnimation__uset_dy(this_v, l_dy)
@@ -43,15 +47,13 @@ AdjustedVectorAnimation__new_5 = (p_currentPoints, p_basicColor, p_dx, p_dy, p_a
     AdjustedVectorAnimation__clinit()
     this_v = jnew(jcid_AdjustedVectorAnimation, jsize_AdjustedVectorAnimation)
     AdjustedVectorAnimation__init_5(this_v, p_currentPoints, p_basicColor, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
-AdjustedVectorAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AdjustedVectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    VectorAnimation__m_paintXY_3__hOII(this_v, l_graphics, ji((l_x + AdjustedVectorAnimation__uget_dx(this_v))), ji((l_y + AdjustedVectorAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    VectorAnimation__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, ji((l_x + AdjustedVectorAnimation__uget_dx(this_v))), ji((l_y + AdjustedVectorAnimation__uget_dy(this_v))))
     return 0
     0
 

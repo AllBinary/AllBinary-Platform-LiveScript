@@ -18,87 +18,83 @@
 # jfield LineReader logUtil commonStrings fileName string index idFile idData
 LineReader__sinit = 0
 LineReader__clinit = ->
+    if (LineReader__sinit == 2) then return jr_clinitErroneous(jcid_LineReader)
     if (LineReader__sinit != 0) then return 0
     LineReader__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LineReader__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LineReader__initFields = (this_v) ->
     LineReader__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LineReader__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     LineReader__uset_index(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 LineReader__init_1 = (this_v, p_fileName) ->
     l_fileName = p_fileName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LineReader__initFields(this_v)
-    loop
-        l_bytes = jr_newArray(100000)
-        if (jexc != 0) then break
-        LineReader__uset_fileName(this_v, l_fileName)
-        LineReader__uset_idFile(this_v, AbFileInputStream__new_1(l_fileName))
-        if (jexc != 0) then break
-        jm_read_1__hA(LineReader__uget_idFile(this_v), l_bytes)
-        if (jexc != 0) then break
-        LineReader__uset_string(this_v, jr_newString1(l_bytes))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_bytes = jr_newArray(100000)
+            LineReader__uset_fileName(this_v, l_fileName)
+            LineReader__uset_idFile(this_v, AbFileInputStream__new_b_1(l_fileName))
+            jm_read_1__hA__xbyteA(LineReader__uget_idFile(this_v), l_bytes)
+            LineReader__uset_string(this_v, jr_newString1(l_bytes))
+            break
+    catch jx_N69261
+        jr_caught(jx_N69261)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7140518dbd0003e")), l_fileName), this_v, jr_str(jr_lit("jls_ae570da925ea3c4e")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_LineReader_String_Exception(LineReader__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7140518dbd0003e")), l_fileName), this_v, jr_str(jr_lit("jls_ae570da925ea3c4e")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LineReader__new_1 = (p_fileName) ->
     LineReader__clinit()
     this_v = jnew(jcid_LineReader, jsize_LineReader)
     LineReader__init_1(this_v, p_fileName)
-    if (jexc != 0) then return 0
     return this_v
     0
 LineReader__m_hasNext_0 = (this_v) ->
-    loop
-        l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v))
-        if (jexc != 0) then break
-        if ((if (l_nextIndex == ((0 - 1))) then 1 else 0) != 0) then return 0
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v))
+            if ((if (l_nextIndex == (0 - 1)) then 1 else 0) != 0) then return 0
+            return 1
+            break
+    catch jx_N69613
+        jr_caught(jx_N69613)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b877575267489d35")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_LineReader_String_Exception(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b877575267489d35")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LineReader__m_next_0 = (this_v) ->
-    loop
-        l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v))
-        if (jexc != 0) then break
-        if ((if (l_nextIndex == ((0 - 1))) then 1 else 0) != 0)
-            jthrow(Exception__new_1(jr_str(jr_lit("jls_25dcad5c8df08f82"))))
-            if (jexc != 0) then break
-        l_temp = jm_substring_2__hII(LineReader__uget_string(this_v), LineReader__uget_index(this_v), l_nextIndex)
-        if (jexc != 0) then break
-        LineReader__uset_index(this_v, ji((l_nextIndex + 1)))
-        return l_temp
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_nextIndex = jm_indexOf_2__hSI(LineReader__uget_string(this_v), jgetf_NEW_LINE(CommonSeps__s_getInstance_0()), LineReader__uget_index(this_v))
+            if ((if (l_nextIndex == (0 - 1)) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_25dcad5c8df08f82"))))
+            l_temp = jm_substring_2__hII(LineReader__uget_string(this_v), LineReader__uget_index(this_v), l_nextIndex)
+            LineReader__uset_index(this_v, ji((l_nextIndex + 1)))
+            return l_temp
+            break
+    catch jx_N69887
+        jr_caught(jx_N69887)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_fd7bc6b7c1856a14")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_LineReader_String_Exception(LineReader__uget_logUtil(this_v), jgetf_EXCEPTION(LineReader__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_fd7bc6b7c1856a14")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

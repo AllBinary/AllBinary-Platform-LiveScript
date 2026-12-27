@@ -18,25 +18,25 @@
 # jfield InputMapping logUtil commonStrings hashtable mappedList
 InputMapping__sinit = 0
 InputMapping__clinit = ->
+    if (InputMapping__sinit == 2) then return jr_clinitErroneous(jcid_InputMapping)
     if (InputMapping__sinit != 0) then return 0
     InputMapping__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputMapping__initFields = (this_v) ->
     InputMapping__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputMapping__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputMapping__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     InputMapping__uset_mappedList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputMapping__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputMapping__initFields(this_v)
     return 0
     0
@@ -44,7 +44,6 @@ InputMapping__new_0 = ->
     InputMapping__clinit()
     this_v = jnew(jcid_InputMapping, jsize_InputMapping)
     InputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputMapping__m_getTotalMapped_0 = (this_v) ->
@@ -61,94 +60,63 @@ InputMapping__m_getDefault_0 = (this_v) ->
     0
 InputMapping__m_removeAll_0 = (this_v) ->
     jm_clear_0(InputMapping__uget_hashtable(this_v))
-    if (jexc != 0) then return 0
     jm_clear_0(InputMapping__uget_mappedList(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
-InputMapping__m_remove_2__pOO = (this_v, p_input, p_mappedToInput) ->
+InputMapping__m_remove_2__pOO__xInput_Input = (this_v, p_input, p_mappedToInput) ->
     l_input = p_input
     l_mappedToInput = p_mappedToInput
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_START_LABEL(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_input))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_input))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b94c0891000282f6")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_mappedToInput))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
-    if (jexc != 0) then return 0
-    l_list = jm_getMappedInput_1__hO(this_v, l_input)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hO(l_list, l_mappedToInput) != 0)
-        jm_remove_1__hO(l_list, l_mappedToInput)
-        if (jexc != 0) then return 0
-        jm_remove_1__hO(InputMapping__uget_mappedList(this_v), l_mappedToInput)
-        if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_mappedToInput))
+    jm_putF_3__hSOS__xString_InputMapping_String(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
+    l_list = jm_getMappedInput_1__hO__xInput(this_v, l_input)
+    if (jm_contains_1__hO__xInput(l_list, l_mappedToInput) != 0)
+        jm_remove_1__hO__xInput(l_list, l_mappedToInput)
+        jm_remove_1__hO__xInput(InputMapping__uget_mappedList(this_v), l_mappedToInput)
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_369d7b4b413e51f6")))
-        if (jexc != 0) then return 0
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_input))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_input))
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b94c0891000282f6")))
-        if (jexc != 0) then return 0
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_mappedToInput))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_mappedToInput))
+        jm_putF_3__hSOS__xString_InputMapping_String(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
     else
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0b86e18ba190b64d")))
-        if (jexc != 0) then return 0
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_input))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_input))
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b94c0891000282f6")))
-        if (jexc != 0) then return 0
-        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, l_mappedToInput))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xInput(l_stringUtil, l_mappedToInput))
+        jm_putF_3__hSOS__xString_InputMapping_String(InputMapping__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_c2b6d66bd90dd495")))
     return 0
     0
-InputMapping__m_addMapping_1__pO = (this_v, p_inputToGameKeyMapping) ->
+InputMapping__m_addMapping_1__pO__xInputToGameKeyMapping = (this_v, p_inputToGameKeyMapping) ->
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(InputMapping__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-InputMapping__m_add_2__pOO = (this_v, p_input, p_mappedToInput) ->
+InputMapping__m_add_2__pOO__xInput_Input = (this_v, p_input, p_mappedToInput) ->
     l_input = p_input
     l_mappedToInput = p_mappedToInput
-    l_list = jm_getMappedInput_1__hO(this_v, l_input)
-    if (jexc != 0) then return 0
-    if (jnot(jm_contains_1__hO(l_list, l_mappedToInput)) != 0)
-        jm_add_1__hO(l_list, l_mappedToInput)
-        if (jexc != 0) then return 0
-        jm_add_1__hO(InputMapping__uget_mappedList(this_v), l_mappedToInput)
-        if (jexc != 0) then return 0
+    l_list = jm_getMappedInput_1__hO__xInput(this_v, l_input)
+    if (jnot(jm_contains_1__hO__xInput(l_list, l_mappedToInput)) != 0)
+        jm_add_1__hO__xInput(l_list, l_mappedToInput)
+        jm_add_1__hO__xInput(InputMapping__uget_mappedList(this_v), l_mappedToInput)
     return 0
     0
-InputMapping__m_isMapped_1__pO = (this_v, p_input) ->
+InputMapping__m_isMapped_1__pO__xInput = (this_v, p_input) ->
     l_input = p_input
-    return jm_contains_1__hO(InputMapping__uget_mappedList(this_v), l_input)
+    return jm_contains_1__hO__xInput(InputMapping__uget_mappedList(this_v), l_input)
     return 0
     0
-InputMapping__m_getMappedInput_1__pO = (this_v, p_id) ->
+InputMapping__m_getMappedInput_1__pO__xInput = (this_v, p_id) ->
     l_id = p_id
-    l_mappingInputCanBeNullList = jm_get_1__hO(InputMapping__uget_hashtable(this_v), l_id)
-    if (jexc != 0) then return 0
+    l_mappingInputCanBeNullList = jm_get_1__hO__xInput(InputMapping__uget_hashtable(this_v), l_id)
     if ((if (l_mappingInputCanBeNullList == 0) then 1 else 0) != 0)
         l_list = BasicArrayListD__new_0()
-        if (jexc != 0) then return 0
-        jm_put_2__hOO(InputMapping__uget_hashtable(this_v), l_id, l_list)
-        if (jexc != 0) then return 0
+        jm_put_2__hOO__xInput_BasicArrayList(InputMapping__uget_hashtable(this_v), l_id, l_list)
         return l_list
     return l_mappingInputCanBeNullList
     return 0

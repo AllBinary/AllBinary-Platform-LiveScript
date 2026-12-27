@@ -28,29 +28,30 @@ OpenGLImageSpecificFactory__sset_instance = (v) ->
     return v
     0
 OpenGLImageSpecificFactory__clinit = ->
+    if (OpenGLImageSpecificFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageSpecificFactory)
     if (OpenGLImageSpecificFactory__sinit != 0) then return 0
     OpenGLImageSpecificFactory__sinit := 1
-    Object__clinit()
-    OpenGLImageSpecificFactory__sv_instance := OpenGLImageSpecificFactory__new_0()
+    try
+        Object__clinit()
+        OpenGLImageSpecificFactory__sv_instance := OpenGLImageSpecificFactory__new_0()
+    catch jx_clinit
+        OpenGLImageSpecificFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageSpecificFactory__initFields = (this_v) ->
     OpenGLImageSpecificFactory__uset_imageFactory(this_v, OpenGLImageFactory__sget_NULL_OPENGL_IMAGE_FACTORY())
-    if (jexc != 0) then return 0
     OpenGLImageSpecificFactory__uset_updating(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLImageSpecificFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageSpecificFactory__initFields(this_v)
     0
 OpenGLImageSpecificFactory__new_0 = ->
     OpenGLImageSpecificFactory__clinit()
     this_v = jnew(jcid_OpenGLImageSpecificFactory, jsize_OpenGLImageSpecificFactory)
     OpenGLImageSpecificFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLImageSpecificFactory__s_getInstance_0 = ->
@@ -58,11 +59,10 @@ OpenGLImageSpecificFactory__s_getInstance_0 = ->
     return OpenGLImageSpecificFactory__sget_instance()
     return 0
     0
-OpenGLImageSpecificFactory__m_setImageFactory_1__pO = (this_v, p_imageFactory) ->
+OpenGLImageSpecificFactory__m_setImageFactory_1__pO__xOpenGLImageFactory = (this_v, p_imageFactory) ->
     l_imageFactory = p_imageFactory
     OpenGLImageSpecificFactory__uset_imageFactory(this_v, l_imageFactory)
-    PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3cf6b729d2f169c0"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), OpenGLImageSpecificFactory__uget_imageFactory(this_v)))), this_v, jr_str(jr_lit("jls_c37b5579ce46b0fb")))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_OpenGLImageSpecificFactory_String(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3cf6b729d2f169c0"))), jm_toString_1__hO__xOpenGLImageFactory(StringUtil__s_getInstance_0(), OpenGLImageSpecificFactory__uget_imageFactory(this_v)))), this_v, jr_str(jr_lit("jls_c37b5579ce46b0fb")))
     return 0
     0
 OpenGLImageSpecificFactory__m_getImageFactory_0 = (this_v) ->

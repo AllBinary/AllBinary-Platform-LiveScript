@@ -34,8 +34,14 @@
 # jabstract AdvertisementsInterface toString_0
 AdvertisementsInterface__sinit = 0
 AdvertisementsInterface__clinit = ->
+    if (AdvertisementsInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementsInterface)
     if (AdvertisementsInterface__sinit != 0) then return 0
     AdvertisementsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass ValidationView extends ShippingAddressesView implements ValidationComponentInterface
 ValidationView__sinit = 0
 ValidationView__clinit = ->
+    if (ValidationView__sinit == 2) then return jr_clinitErroneous(jcid_ValidationView)
     if (ValidationView__sinit != 0) then return 0
     ValidationView__sinit := 1
-    ShippingAddressesView__clinit()
+    try
+        ShippingAddressesView__clinit()
+    catch jx_clinit
+        ValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ValidationView__initFields = (this_v) ->
 ValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     ShippingAddressesView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     ValidationView__initFields(this_v)
     return 0
     0
@@ -36,29 +40,21 @@ ValidationView__new_1 = (p_transformInfoInterface) ->
     ValidationView__clinit()
     this_v = jnew(jcid_ValidationView, jsize_ValidationView)
     ValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ValidationView__m_isValid_0 = (this_v) ->
     l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
     ValidationView__uset_streetAddressList(this_v, jm_get_0(l_billingAddressesEntity))
-    if (jexc != 0) then return 0
     if ((if (ValidationView__uget_streetAddressList(this_v) == 0) then 1 else 0) != 0) then return 0
     l_size = jm_size_0(ValidationView__uget_streetAddressList(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N72273 = 1
+    jfirst_N73401 = 1
     loop
-        if (!(jfirst_N72273 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N72273 = 0
+        if (!(jfirst_N73401 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73401 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_streetAddress = jm_get_1__hI(ValidationView__uget_streetAddressList(this_v), l_index)
-        if (jexc != 0) then break
-        if ((if (jm_isValid_0(l_streetAddress) == 0) then 1 else 0) != 0)
-            jm_remove_1__hO(ValidationView__uget_streetAddressList(this_v), l_streetAddress)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (jm_isValid_0(l_streetAddress) == 0) then 1 else 0) != 0) then jm_remove_1__hO__xStreetAddress(ValidationView__uget_streetAddressList(this_v), l_streetAddress)
     if ((if (jm_size_0(ValidationView__uget_streetAddressList(this_v)) < 1) then 1 else 0) != 0) then return 0
     return 1
     return 0
@@ -71,7 +67,7 @@ ValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-ValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+ValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

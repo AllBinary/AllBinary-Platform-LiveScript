@@ -28,33 +28,32 @@ EventStrings__sset_instance = (v) ->
     return v
     0
 EventStrings__clinit = ->
+    if (EventStrings__sinit == 2) then return jr_clinitErroneous(jcid_EventStrings)
     if (EventStrings__sinit != 0) then return 0
     EventStrings__sinit := 1
-    Object__clinit()
-    EventStrings__sv_instance := EventStrings__new_0()
+    try
+        Object__clinit()
+        EventStrings__sv_instance := EventStrings__new_0()
+    catch jx_clinit
+        EventStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EventStrings__initFields = (this_v) ->
     EventStrings__uset_PERFORMANCE_MESSAGE(this_v, jr_str(jr_lit("jls_5f769069c36bc5b8")))
-    if (jexc != 0) then return 0
     EventStrings__uset_TOTAL_LISTENERS(this_v, jr_str(jr_lit("jls_3de369829468f169")))
-    if (jexc != 0) then return 0
     EventStrings__uset_LISTENER_LABEL(this_v, jr_str(jr_lit("jls_8ce2d422c1cccaf4")))
-    if (jexc != 0) then return 0
     EventStrings__uset_FIRE_EVENT(this_v, jr_str(jr_lit("jls_469c9b34869baff7")))
-    if (jexc != 0) then return 0
     return 0
     0
 EventStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return EventStrings__initFields(this_v)
     0
 EventStrings__new_0 = ->
     EventStrings__clinit()
     this_v = jnew(jcid_EventStrings, jsize_EventStrings)
     EventStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EventStrings__s_getInstance_0 = ->

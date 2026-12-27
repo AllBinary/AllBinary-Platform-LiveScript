@@ -3,9 +3,14 @@
 # jclass AndroidGameKey extends Input
 AndroidGameKey__sinit = 0
 AndroidGameKey__clinit = ->
+    if (AndroidGameKey__sinit == 2) then return jr_clinitErroneous(jcid_AndroidGameKey)
     if (AndroidGameKey__sinit != 0) then return 0
     AndroidGameKey__sinit := 1
-    Input__clinit()
+    try
+        Input__clinit()
+    catch jx_clinit
+        AndroidGameKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidGameKey__initFields = (this_v) ->
@@ -15,19 +20,15 @@ AndroidGameKey__init_2 = (this_v, p_keyCode, p_name) ->
     l_keyCode = p_keyCode
     l_name = p_name
     Input__init_2(this_v, l_keyCode, l_name)
-    if (jexc != 0) then return 0
     AndroidGameKey__initFields(this_v)
     l_inputFactory = InputFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jr_aset(jgetf_inputIntegerArray(l_inputFactory), jm_getId_0(this_v), this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidGameKey__new_2 = (p_keyCode, p_name) ->
     AndroidGameKey__clinit()
     this_v = jnew(jcid_AndroidGameKey, jsize_AndroidGameKey)
     AndroidGameKey__init_2(this_v, p_keyCode, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidGameKey__m_toString_0 = (this_v) ->
@@ -38,7 +39,6 @@ AndroidGameKey__s_getString_1__pI = (p_keyCode) ->
     AndroidGameKey__clinit()
     l_keyCode = p_keyCode
     l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
-    if (jexc != 0) then return 0
     if ((if (l_input != 0) then 1 else 0) != 0)
         return jm_getName_0(l_input)
     else

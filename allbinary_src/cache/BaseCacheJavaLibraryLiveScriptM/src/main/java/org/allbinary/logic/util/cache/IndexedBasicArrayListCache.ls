@@ -18,33 +18,32 @@
 # jfield IndexedBasicArrayListCache commonStrings size index
 IndexedBasicArrayListCache__sinit = 0
 IndexedBasicArrayListCache__clinit = ->
+    if (IndexedBasicArrayListCache__sinit == 2) then return jr_clinitErroneous(jcid_IndexedBasicArrayListCache)
     if (IndexedBasicArrayListCache__sinit != 0) then return 0
     IndexedBasicArrayListCache__sinit := 1
-    BaseBasicArrayListCache__clinit()
+    try
+        BaseBasicArrayListCache__clinit()
+    catch jx_clinit
+        IndexedBasicArrayListCache__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IndexedBasicArrayListCache__initFields = (this_v) ->
     IndexedBasicArrayListCache__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     IndexedBasicArrayListCache__uset_size(this_v, 0)
-    if (jexc != 0) then return 0
     IndexedBasicArrayListCache__uset_index(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 IndexedBasicArrayListCache__s_createCache_1__pI = (p_size) ->
     IndexedBasicArrayListCache__clinit()
     l_size = p_size
     l_indexedBasicArrayListCache = IndexedBasicArrayListCache__new_0()
-    if (jexc != 0) then return 0
     jm_init_1__hI(l_indexedBasicArrayListCache, l_size)
-    if (jexc != 0) then return 0
     return l_indexedBasicArrayListCache
     return 0
     0
 IndexedBasicArrayListCache__init_0 = (this_v) ->
     BaseBasicArrayListCache__init_0(this_v)
-    if (jexc != 0) then return 0
     IndexedBasicArrayListCache__initFields(this_v)
     return 0
     0
@@ -52,14 +51,12 @@ IndexedBasicArrayListCache__new_0 = ->
     IndexedBasicArrayListCache__clinit()
     this_v = jnew(jcid_IndexedBasicArrayListCache, jsize_IndexedBasicArrayListCache)
     IndexedBasicArrayListCache__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 IndexedBasicArrayListCache__m_init_1__pI = (this_v, p_size) ->
     l_size = p_size
     if ((if (IndexedBasicArrayListCache__uget_size(this_v) < l_size) then 1 else 0) != 0)
         jm_ensureCapacity_1__hI(IndexedBasicArrayListCache__uget_list(this_v), l_size)
-        if (jexc != 0) then return 0
         l_index = ji((l_size - 1))
         jfirst_N67157 = 1
         loop
@@ -67,8 +64,6 @@ IndexedBasicArrayListCache__m_init_1__pI = (this_v, p_size) ->
             jfirst_N67157 = 0
             if (!((if (l_index >= IndexedBasicArrayListCache__uget_size(this_v)) then 1 else 0) != 0)) then break
             jm_addDefault_0(this_v)
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
         IndexedBasicArrayListCache__uset_size(this_v, l_size)
     return 0
     0
@@ -80,22 +75,19 @@ IndexedBasicArrayListCache__m_getAt_1__pI = (this_v, p_index) ->
 IndexedBasicArrayListCache__m_addDefault_0 = (this_v) ->
     return 0
     0
-IndexedBasicArrayListCache__m_addObject_1__pO = (this_v, p_anyType) ->
+IndexedBasicArrayListCache__m_addObject_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(this_v), l_anyType)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xAny(IndexedBasicArrayListCache__uget_list(this_v), l_anyType)
     return 0
     0
-IndexedBasicArrayListCache__m_add_1__pO = (this_v, p_cacheableInterface) ->
+IndexedBasicArrayListCache__m_add_1__pO__xCacheableInterface = (this_v, p_cacheableInterface) ->
     l_cacheableInterface = p_cacheableInterface
-    jm_add_1__hO(IndexedBasicArrayListCache__uget_list(this_v), l_cacheableInterface)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xCacheableInterface(IndexedBasicArrayListCache__uget_list(this_v), l_cacheableInterface)
     return 0
     0
-IndexedBasicArrayListCache__m_addArray_1__pA = (this_v, p_cacheableInterfaces) ->
+IndexedBasicArrayListCache__m_addArray_1__pA__xCacheableInterfaceA = (this_v, p_cacheableInterfaces) ->
     l_cacheableInterfaces = p_cacheableInterfaces
     jthrow(Exception__new_1(jr_str(jr_lit("jls_59649f3bb15f1af2"))))
-    if (jexc != 0) then return 0
     return 0
     0
 IndexedBasicArrayListCache__m_clear_0 = (this_v) ->

@@ -18,8 +18,14 @@
 # jabstract GroupInterfaceCompositeInterface getGroupInterface_0
 GroupInterfaceCompositeInterface__sinit = 0
 GroupInterfaceCompositeInterface__clinit = ->
+    if (GroupInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_GroupInterfaceCompositeInterface)
     if (GroupInterfaceCompositeInterface__sinit != 0) then return 0
     GroupInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GroupInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

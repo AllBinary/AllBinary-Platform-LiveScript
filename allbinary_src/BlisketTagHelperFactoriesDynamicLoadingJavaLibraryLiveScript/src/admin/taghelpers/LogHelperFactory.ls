@@ -37,11 +37,16 @@ LogHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 LogHelperFactory__clinit = ->
+    if (LogHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogHelperFactory)
     if (LogHelperFactory__sinit != 0) then return 0
     LogHelperFactory__sinit := 1
-    Object__clinit()
-    LogHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_1fc8017151b18118"))
-    LogHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7b4c682890716644"))
+    try
+        Object__clinit()
+        LogHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_1fc8017151b18118"))
+        LogHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7b4c682890716644"))
+    catch jx_clinit
+        LogHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ LogHelperFactory__initFields = (this_v) ->
     0
 LogHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ LogHelperFactory__new_0 = ->
     LogHelperFactory__clinit()
     this_v = jnew(jcid_LogHelperFactory, jsize_LogHelperFactory)
     LogHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+LogHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(LogHelperFactory__uget_FACTORYNAME(this_v), LogHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(LogHelperFactory__uget_FACTORYNAME(this_v), LogHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

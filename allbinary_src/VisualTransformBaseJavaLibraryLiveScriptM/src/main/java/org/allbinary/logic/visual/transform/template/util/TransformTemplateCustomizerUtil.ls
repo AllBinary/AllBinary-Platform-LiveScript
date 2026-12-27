@@ -28,15 +28,19 @@ TransformTemplateCustomizerUtil__sset_instance = (v) ->
     return v
     0
 TransformTemplateCustomizerUtil__clinit = ->
+    if (TransformTemplateCustomizerUtil__sinit == 2) then return jr_clinitErroneous(jcid_TransformTemplateCustomizerUtil)
     if (TransformTemplateCustomizerUtil__sinit != 0) then return 0
     TransformTemplateCustomizerUtil__sinit := 1
-    Object__clinit()
-    TransformTemplateCustomizerUtil__sv_instance := TransformTemplateCustomizerUtil__new_0()
+    try
+        Object__clinit()
+        TransformTemplateCustomizerUtil__sv_instance := TransformTemplateCustomizerUtil__new_0()
+    catch jx_clinit
+        TransformTemplateCustomizerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformTemplateCustomizerUtil__initFields = (this_v) ->
     TransformTemplateCustomizerUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformTemplateCustomizerUtil__s_getInstance_0 = ->
@@ -46,17 +50,12 @@ TransformTemplateCustomizerUtil__s_getInstance_0 = ->
     0
 TransformTemplateCustomizerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformTemplateCustomizerUtil__initFields(this_v)
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_SPACE = jgetf_SPACE(CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     TransformTemplateCustomizerUtil__uset_CUSTOMIZER_NAME(this_v, jr_concat(l_SPACE, CustomizerTransformInfoData__sget_NAME()))
     TransformTemplateCustomizerUtil__uset_BODY_VIEWNAMEKEY(this_v, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     TransformTemplateCustomizerUtil__uset_TITLE_VIEWNAMEKEY(this_v, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     TransformTemplateCustomizerUtil__uset_GLOBALS_NEW(this_v, jr_concat(GLOBALS2__sget_NEW(), l_SPACE))
     TransformTemplateCustomizerUtil__uset_GLOBALS_INSERT(this_v, jr_concat(jgetf_INSERT(l_commonStrings), l_SPACE))
     TransformTemplateCustomizerUtil__uset_GLOBALS_DELETE(this_v, jr_concat(jgetf_DELETE(l_commonStrings), l_SPACE))
@@ -68,44 +67,27 @@ TransformTemplateCustomizerUtil__new_0 = ->
     TransformTemplateCustomizerUtil__clinit()
     this_v = jnew(jcid_TransformTemplateCustomizerUtil, jsize_TransformTemplateCustomizerUtil)
     TransformTemplateCustomizerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = (this_v, p_viewName, p_storeName) ->
     l_viewName = p_viewName
     l_storeName = p_storeName
     l_SPACE = jgetf_SPACE(CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_ONE_EMPTY_STRING_ARRAY = jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([jr_concat(l_viewName, l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([jr_concat(l_storeName, l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_NEW(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
-    if (jexc != 0) then return 0
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([jr_concat(l_viewName, l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([jr_concat(l_storeName, l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_NEW(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
+    jm_put_2__hAA__xStringA_StringA(l_hashMap, jr_arrayOfL([TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE(this_v)]), l_ONE_EMPTY_STRING_ARRAY)
     l_replace = 0
     l_rootViewName = jm_all_1__hS(l_replace, l_viewName)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(TransformTemplateCustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b542285e0b4f535e")), l_rootViewName), this_v, jr_str(jr_lit("jls_db92ec94de042f49")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformTemplateCustomizerUtil_String(TransformTemplateCustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b542285e0b4f535e")), l_rootViewName), this_v, jr_str(jr_lit("jls_db92ec94de042f49")))
     return l_rootViewName
     return 0
     0

@@ -80,8 +80,14 @@
 # jabstract StoreFrontInterface install_2
 StoreFrontInterface__sinit = 0
 StoreFrontInterface__clinit = ->
+    if (StoreFrontInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontInterface)
     if (StoreFrontInterface__sinit != 0) then return 0
     StoreFrontInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreFrontInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

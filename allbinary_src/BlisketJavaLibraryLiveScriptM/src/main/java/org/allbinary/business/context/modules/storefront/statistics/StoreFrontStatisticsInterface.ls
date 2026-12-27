@@ -21,8 +21,14 @@
 # jabstract StoreFrontStatisticsInterface getOrders_0
 StoreFrontStatisticsInterface__sinit = 0
 StoreFrontStatisticsInterface__clinit = ->
+    if (StoreFrontStatisticsInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontStatisticsInterface)
     if (StoreFrontStatisticsInterface__sinit != 0) then return 0
     StoreFrontStatisticsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreFrontStatisticsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

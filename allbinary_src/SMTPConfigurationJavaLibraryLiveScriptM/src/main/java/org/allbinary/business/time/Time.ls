@@ -18,9 +18,14 @@
 # jfield Time timeLong
 Time__sinit = 0
 Time__clinit = ->
+    if (Time__sinit == 2) then return jr_clinitErroneous(jcid_Time)
     if (Time__sinit != 0) then return 0
     Time__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Time__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Time__initFields = (this_v) ->
@@ -29,33 +34,27 @@ Time__initFields = (this_v) ->
 Time__init_1 = (this_v, p_time) ->
     l_time = p_time
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Time__initFields(this_v)
     Time__uset_timeLong(this_v, Long__new_1(l_time))
-    if (jexc != 0) then return 0
     return 0
     0
 Time__new_1 = (p_time) ->
     Time__clinit()
     this_v = jnew(jcid_Time, jsize_Time)
     Time__init_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 Time__init_b_1 = (this_v, p_time) ->
     l_time = p_time
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Time__initFields(this_v)
     Time__uset_timeLong(this_v, Long__new_1(l_time))
-    if (jexc != 0) then return 0
     return 0
     0
 Time__new_b_1 = (p_time) ->
     Time__clinit()
     this_v = jnew(jcid_Time, jsize_Time)
     Time__init_b_1(this_v, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 Time__m_getLong_0 = (this_v) ->

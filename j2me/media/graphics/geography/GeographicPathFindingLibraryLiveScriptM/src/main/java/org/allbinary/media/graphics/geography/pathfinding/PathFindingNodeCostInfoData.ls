@@ -28,17 +28,20 @@ PathFindingNodeCostInfoData__sset_instance = (v) ->
     return v
     0
 PathFindingNodeCostInfoData__clinit = ->
+    if (PathFindingNodeCostInfoData__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingNodeCostInfoData)
     if (PathFindingNodeCostInfoData__sinit != 0) then return 0
     PathFindingNodeCostInfoData__sinit := 1
-    Object__clinit()
-    PathFindingNodeCostInfoData__sv_instance := PathFindingNodeCostInfoData__new_0()
+    try
+        Object__clinit()
+        PathFindingNodeCostInfoData__sv_instance := PathFindingNodeCostInfoData__new_0()
+    catch jx_clinit
+        PathFindingNodeCostInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingNodeCostInfoData__initFields = (this_v) ->
     PathFindingNodeCostInfoData__uset_MAX_TOTAL_COST(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     PathFindingNodeCostInfoData__uset_MAX_NODE_COST(this_v, jidiv(Integer__sget_MAX_VALUE(), 10000))
-    if (jexc != 0) then return 0
     return 0
     0
 PathFindingNodeCostInfoData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ PathFindingNodeCostInfoData__s_getInstance_0 = ->
     0
 PathFindingNodeCostInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PathFindingNodeCostInfoData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ PathFindingNodeCostInfoData__new_0 = ->
     PathFindingNodeCostInfoData__clinit()
     this_v = jnew(jcid_PathFindingNodeCostInfoData, jsize_PathFindingNodeCostInfoData)
     PathFindingNodeCostInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

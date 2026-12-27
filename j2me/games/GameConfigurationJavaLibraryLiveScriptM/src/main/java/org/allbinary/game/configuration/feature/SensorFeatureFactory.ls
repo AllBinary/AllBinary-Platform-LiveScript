@@ -28,29 +28,26 @@ SensorFeatureFactory__sset_instance = (v) ->
     return v
     0
 SensorFeatureFactory__clinit = ->
+    if (SensorFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_SensorFeatureFactory)
     if (SensorFeatureFactory__sinit != 0) then return 0
     SensorFeatureFactory__sinit := 1
-    Object__clinit()
-    SensorFeatureFactory__sv_instance := SensorFeatureFactory__new_0()
+    try
+        Object__clinit()
+        SensorFeatureFactory__sv_instance := SensorFeatureFactory__new_0()
+    catch jx_clinit
+        SensorFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SensorFeatureFactory__initFields = (this_v) ->
     SensorFeatureFactory__uset_NO_ORIENTATION(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_14a5a36d395ed183"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_ORIENTATION_SENSORS(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_44d77e0a1563093f"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_SIMULATED_ORIENTATION_SENSORS(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_717ada319d19efb1"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_YAW(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_827b7edfffb6ca8e"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_YAW_MINUS_RIGHT_PLUS_LEFT(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_f61e7b15e3b8060f"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_YAW_MINUS_LEFT_PLUS_RIGHT(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_c81f0983255a008e"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_PITCH(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_aa2b04558cad848b"))))
-    if (jexc != 0) then return 0
     SensorFeatureFactory__uset_ROLL(this_v, SensorFeature__new_1(jr_str(jr_lit("jls_123a8a7e527d0c3b"))))
-    if (jexc != 0) then return 0
     return 0
     0
 SensorFeatureFactory__s_getInstance_0 = ->
@@ -60,7 +57,6 @@ SensorFeatureFactory__s_getInstance_0 = ->
     0
 SensorFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SensorFeatureFactory__initFields(this_v)
     return 0
     0
@@ -68,7 +64,6 @@ SensorFeatureFactory__new_0 = ->
     SensorFeatureFactory__clinit()
     this_v = jnew(jcid_SensorFeatureFactory, jsize_SensorFeatureFactory)
     SensorFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

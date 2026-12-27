@@ -17,9 +17,14 @@
 # jclass PreLogUtil extends Object
 PreLogUtil__sinit = 0
 PreLogUtil__clinit = ->
+    if (PreLogUtil__sinit == 2) then return jr_clinitErroneous(jcid_PreLogUtil)
     if (PreLogUtil__sinit != 0) then return 0
     PreLogUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PreLogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreLogUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ PreLogUtil__initFields = (this_v) ->
     0
 PreLogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PreLogUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ PreLogUtil__new_0 = ->
     PreLogUtil__clinit()
     this_v = jnew(jcid_PreLogUtil, jsize_PreLogUtil)
     PreLogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PreLogUtil__s_put_3__pSOS = (p_specialMessage, p_anyType, p_functionName) ->
@@ -43,8 +46,7 @@ PreLogUtil__s_put_3__pSOS = (p_specialMessage, p_anyType, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    PreLogUtil__s_putOE_4__hSOSU(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_putOE_4__hSOSO__xString_Any_String_Any(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     return 0
     0
 PreLogUtil__s_putOE_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_exception) ->
@@ -54,7 +56,6 @@ PreLogUtil__s_putOE_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_e
     l_functionName = p_functionName
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PreLogUtil__s_putSE_4__pSSSO = (p_specialMessage, p_className, p_functionName, p_exception) ->
@@ -64,7 +65,6 @@ PreLogUtil__s_putSE_4__pSSSO = (p_specialMessage, p_className, p_functionName, p
     l_functionName = p_functionName
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

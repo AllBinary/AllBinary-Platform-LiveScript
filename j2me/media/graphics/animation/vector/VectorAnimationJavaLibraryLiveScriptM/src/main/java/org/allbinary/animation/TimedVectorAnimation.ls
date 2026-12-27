@@ -18,14 +18,18 @@
 # jfield TimedVectorAnimation timeElapsedHelper
 TimedVectorAnimation__sinit = 0
 TimedVectorAnimation__clinit = ->
+    if (TimedVectorAnimation__sinit == 2) then return jr_clinitErroneous(jcid_TimedVectorAnimation)
     if (TimedVectorAnimation__sinit != 0) then return 0
     TimedVectorAnimation__sinit := 1
-    VectorAnimation__clinit()
+    try
+        VectorAnimation__clinit()
+    catch jx_clinit
+        TimedVectorAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimedVectorAnimation__initFields = (this_v) ->
     TimedVectorAnimation__uset_timeElapsedHelper(this_v, TimeDelayHelper__new_1(200))
-    if (jexc != 0) then return 0
     return 0
     0
 TimedVectorAnimation__init_3 = (this_v, p_currentPoints, p_basicColor, p_animationBehavior) ->
@@ -33,7 +37,6 @@ TimedVectorAnimation__init_3 = (this_v, p_currentPoints, p_basicColor, p_animati
     l_basicColor = p_basicColor
     l_animationBehavior = p_animationBehavior
     VectorAnimation__init_3(this_v, l_currentPoints, l_basicColor, l_animationBehavior)
-    if (jexc != 0) then return 0
     TimedVectorAnimation__initFields(this_v)
     return 0
     0
@@ -41,13 +44,10 @@ TimedVectorAnimation__new_3 = (p_currentPoints, p_basicColor, p_animationBehavio
     TimedVectorAnimation__clinit()
     this_v = jnew(jcid_TimedVectorAnimation, jsize_TimedVectorAnimation)
     TimedVectorAnimation__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimedVectorAnimation__m_nextFrame_0 = (this_v) ->
-    if (jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0)
-        VectorAnimation__m_nextFrame_0(this_v)
-        if (jexc != 0) then return 0
+    if (jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0) then VectorAnimation__m_nextFrame_0(this_v)
     return 0
     0
 

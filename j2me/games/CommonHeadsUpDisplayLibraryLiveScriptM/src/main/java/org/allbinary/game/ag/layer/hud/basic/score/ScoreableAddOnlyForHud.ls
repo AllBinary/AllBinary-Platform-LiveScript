@@ -18,9 +18,14 @@
 # jfield ScoreableAddOnlyForHud scoreHudWidget
 ScoreableAddOnlyForHud__sinit = 0
 ScoreableAddOnlyForHud__clinit = ->
+    if (ScoreableAddOnlyForHud__sinit == 2) then return jr_clinitErroneous(jcid_ScoreableAddOnlyForHud)
     if (ScoreableAddOnlyForHud__sinit != 0) then return 0
     ScoreableAddOnlyForHud__sinit := 1
-    Scoreable__clinit()
+    try
+        Scoreable__clinit()
+    catch jx_clinit
+        ScoreableAddOnlyForHud__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScoreableAddOnlyForHud__initFields = (this_v) ->
@@ -29,18 +34,15 @@ ScoreableAddOnlyForHud__initFields = (this_v) ->
 ScoreableAddOnlyForHud__init_1 = (this_v, p_scoreVectorGraphic) ->
     l_scoreVectorGraphic = p_scoreVectorGraphic
     Scoreable__init_1(this_v, 0)
-    if (jexc != 0) then return 0
     ScoreableAddOnlyForHud__initFields(this_v)
     ScoreableAddOnlyForHud__uset_scoreHudWidget(this_v, l_scoreVectorGraphic)
     jm_set_1__hI(jm_getScoreHudWidget_0(this_v), 0)
-    if (jexc != 0) then return 0
     return 0
     0
 ScoreableAddOnlyForHud__new_1 = (p_scoreVectorGraphic) ->
     ScoreableAddOnlyForHud__clinit()
     this_v = jnew(jcid_ScoreableAddOnlyForHud, jsize_ScoreableAddOnlyForHud)
     ScoreableAddOnlyForHud__init_1(this_v, p_scoreVectorGraphic)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScoreableAddOnlyForHud__m_removePoints_1__pI = (this_v, p_points) ->
@@ -50,9 +52,7 @@ ScoreableAddOnlyForHud__m_removePoints_1__pI = (this_v, p_points) ->
 ScoreableAddOnlyForHud__m_addPoints_1__pI = (this_v, p_points) ->
     l_points = p_points
     Scoreable__m_addPoints_1__hI(this_v, l_points)
-    if (jexc != 0) then return 0
     jm_add_1__hI(jm_getScoreHudWidget_0(this_v), l_points)
-    if (jexc != 0) then return 0
     return 0
     0
 ScoreableAddOnlyForHud__m_getScoreHudWidget_0 = (this_v) ->

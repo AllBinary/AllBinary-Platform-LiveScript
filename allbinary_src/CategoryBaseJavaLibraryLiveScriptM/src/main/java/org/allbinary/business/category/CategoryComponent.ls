@@ -18,20 +18,23 @@
 # jfield CategoryComponent NO_TYPE
 CategoryComponent__sinit = 0
 CategoryComponent__clinit = ->
+    if (CategoryComponent__sinit == 2) then return jr_clinitErroneous(jcid_CategoryComponent)
     if (CategoryComponent__sinit != 0) then return 0
     CategoryComponent__sinit := 1
-    CategoryView__clinit()
+    try
+        CategoryView__clinit()
+    catch jx_clinit
+        CategoryComponent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryComponent__initFields = (this_v) ->
     CategoryComponent__uset_NO_TYPE(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryComponent__init_1 = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     CategoryView__init_1(this_v, l_categoryInterface)
-    if (jexc != 0) then return 0
     CategoryComponent__initFields(this_v)
     return 0
     0
@@ -39,7 +42,6 @@ CategoryComponent__new_1 = (p_categoryInterface) ->
     CategoryComponent__clinit()
     this_v = jnew(jcid_CategoryComponent, jsize_CategoryComponent)
     CategoryComponent__init_1(this_v, p_categoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryComponent__m_getTypeId_0 = (this_v) ->
@@ -54,15 +56,13 @@ CategoryComponent__m_getTransformInfoInterface_0 = (this_v) ->
     return 0
     return 0
     0
-CategoryComponent__m_setTransformDocumentInterface_1__pO = (this_v, p_viewDocumentInterface) ->
+CategoryComponent__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = (this_v, p_viewDocumentInterface) ->
     l_viewDocumentInterface = p_viewDocumentInterface
     return 0
     0
 CategoryComponent__m_toXmlDoc_0 = (this_v) ->
     l_document = DomDocumentHelper__s_create_0()
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_document, jm_toXmlNode_1__hO(CategoryView__new_1(jm_getCategoryInterface_0(this_v)), l_document))
-    if (jexc != 0) then return 0
+    jm_appendChild_1__hO__xNode(l_document, jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(jm_getCategoryInterface_0(this_v)), l_document))
     return l_document
     return 0
     0

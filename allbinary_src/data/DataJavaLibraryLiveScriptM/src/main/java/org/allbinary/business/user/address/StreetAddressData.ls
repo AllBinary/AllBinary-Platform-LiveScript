@@ -157,23 +157,28 @@ StreetAddressData__sset_COUNTRY = (v) ->
     return v
     0
 StreetAddressData__clinit = ->
+    if (StreetAddressData__sinit == 2) then return jr_clinitErroneous(jcid_StreetAddressData)
     if (StreetAddressData__sinit != 0) then return 0
     StreetAddressData__sinit := 1
-    Object__clinit()
-    StreetAddressData__sv_MAX := 255
-    StreetAddressData__sv_MIN := 0
-    StreetAddressData__sv_FORM := jr_str(jr_lit("jls_c083b293e3eace43"))
-    StreetAddressData__sv_STATES := jr_str(jr_lit("jls_5eb3abcdc7a15bd2"))
-    StreetAddressData__sv_NUMBEROFADDRESSES := jr_str(jr_lit("jls_1604463370a669dc"))
-    StreetAddressData__sv_ID := jr_str(jr_lit("jls_6b4d3f80207eafc9"))
-    StreetAddressData__sv_DEFAULT := jr_str(jr_lit("jls_260020833e7e6bdc"))
-    StreetAddressData__sv_ADDRESS := jr_str(jr_lit("jls_5986109580b948f6"))
-    StreetAddressData__sv_NAME := jr_str(jr_lit("jls_fe35200b49661163"))
-    StreetAddressData__sv_STREET := jr_str(jr_lit("jls_afaf6f669c572573"))
-    StreetAddressData__sv_CITY := jr_str(jr_lit("jls_df45d20cd22cd9be"))
-    StreetAddressData__sv_STATE := jr_str(jr_lit("jls_cf7360fa276e1a93"))
-    StreetAddressData__sv_CODE := jr_str(jr_lit("jls_9c1af9891ba03642"))
-    StreetAddressData__sv_COUNTRY := jr_str(jr_lit("jls_ca518ecf9b6a6d6b"))
+    try
+        Object__clinit()
+        StreetAddressData__sv_MAX := 255
+        StreetAddressData__sv_MIN := 0
+        StreetAddressData__sv_FORM := jr_str(jr_lit("jls_c083b293e3eace43"))
+        StreetAddressData__sv_STATES := jr_str(jr_lit("jls_5eb3abcdc7a15bd2"))
+        StreetAddressData__sv_NUMBEROFADDRESSES := jr_str(jr_lit("jls_1604463370a669dc"))
+        StreetAddressData__sv_ID := jr_str(jr_lit("jls_6b4d3f80207eafc9"))
+        StreetAddressData__sv_DEFAULT := jr_str(jr_lit("jls_260020833e7e6bdc"))
+        StreetAddressData__sv_ADDRESS := jr_str(jr_lit("jls_5986109580b948f6"))
+        StreetAddressData__sv_NAME := jr_str(jr_lit("jls_fe35200b49661163"))
+        StreetAddressData__sv_STREET := jr_str(jr_lit("jls_afaf6f669c572573"))
+        StreetAddressData__sv_CITY := jr_str(jr_lit("jls_df45d20cd22cd9be"))
+        StreetAddressData__sv_STATE := jr_str(jr_lit("jls_cf7360fa276e1a93"))
+        StreetAddressData__sv_CODE := jr_str(jr_lit("jls_9c1af9891ba03642"))
+        StreetAddressData__sv_COUNTRY := jr_str(jr_lit("jls_ca518ecf9b6a6d6b"))
+    catch jx_clinit
+        StreetAddressData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StreetAddressData__initFields = (this_v) ->
@@ -181,7 +186,6 @@ StreetAddressData__initFields = (this_v) ->
     0
 StreetAddressData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StreetAddressData__initFields(this_v)
     return 0
     0
@@ -189,7 +193,6 @@ StreetAddressData__new_0 = ->
     StreetAddressData__clinit()
     this_v = jnew(jcid_StreetAddressData, jsize_StreetAddressData)
     StreetAddressData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

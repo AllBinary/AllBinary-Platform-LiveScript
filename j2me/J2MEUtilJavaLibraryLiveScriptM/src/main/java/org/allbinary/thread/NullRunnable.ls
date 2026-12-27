@@ -27,10 +27,15 @@ NullRunnable__sset_instance = (v) ->
     return v
     0
 NullRunnable__clinit = ->
+    if (NullRunnable__sinit == 2) then return jr_clinitErroneous(jcid_NullRunnable)
     if (NullRunnable__sinit != 0) then return 0
     NullRunnable__sinit := 1
-    ARunnable__clinit()
-    NullRunnable__sv_instance := NullRunnable__new_0()
+    try
+        ARunnable__clinit()
+        NullRunnable__sv_instance := NullRunnable__new_0()
+    catch jx_clinit
+        NullRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRunnable__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NullRunnable__s_getInstance_0 = ->
     0
 NullRunnable__init_0 = (this_v) ->
     ARunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     NullRunnable__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ NullRunnable__new_0 = ->
     NullRunnable__clinit()
     this_v = jnew(jcid_NullRunnable, jsize_NullRunnable)
     NullRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

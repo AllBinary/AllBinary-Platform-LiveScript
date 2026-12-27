@@ -17,9 +17,14 @@
 # jclass CharacterSet extends Object
 CharacterSet__sinit = 0
 CharacterSet__clinit = ->
+    if (CharacterSet__sinit == 2) then return jr_clinitErroneous(jcid_CharacterSet)
     if (CharacterSet__sinit != 0) then return 0
     CharacterSet__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CharacterSet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CharacterSet__initFields = (this_v) ->
@@ -27,7 +32,6 @@ CharacterSet__initFields = (this_v) ->
     0
 CharacterSet__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CharacterSet__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ CharacterSet__new_0 = ->
     CharacterSet__clinit()
     this_v = jnew(jcid_CharacterSet, jsize_CharacterSet)
     CharacterSet__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CharacterSet__m_toString_0 = (this_v) ->

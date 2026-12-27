@@ -18,20 +18,23 @@
 # jfield CollidableDestroyableDamageableBehavior damageUtil
 CollidableDestroyableDamageableBehavior__sinit = 0
 CollidableDestroyableDamageableBehavior__clinit = ->
+    if (CollidableDestroyableDamageableBehavior__sinit == 2) then return jr_clinitErroneous(jcid_CollidableDestroyableDamageableBehavior)
     if (CollidableDestroyableDamageableBehavior__sinit != 0) then return 0
     CollidableDestroyableDamageableBehavior__sinit := 1
-    CollidableBaseBehavior__clinit()
+    try
+        CollidableBaseBehavior__clinit()
+    catch jx_clinit
+        CollidableDestroyableDamageableBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableDestroyableDamageableBehavior__initFields = (this_v) ->
     CollidableDestroyableDamageableBehavior__uset_damageUtil(this_v, DamageUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CollidableDestroyableDamageableBehavior__init_1 = (this_v, p_collidable) ->
     l_collidable = p_collidable
     CollidableBaseBehavior__init_1(this_v, l_collidable)
-    if (jexc != 0) then return 0
     CollidableDestroyableDamageableBehavior__initFields(this_v)
     return 0
     0
@@ -39,38 +42,34 @@ CollidableDestroyableDamageableBehavior__new_1 = (p_collidable) ->
     CollidableDestroyableDamageableBehavior__clinit()
     this_v = jnew(jcid_CollidableDestroyableDamageableBehavior, jsize_CollidableDestroyableDamageableBehavior)
     CollidableDestroyableDamageableBehavior__init_1(this_v, p_collidable)
-    if (jexc != 0) then return 0
     return this_v
     0
-CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = (this_v, p_ownerLayer, p_collisionLayer) ->
+CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_collisionLayer) ->
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-    if ((if (jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0)) then 1 else 0) != 0) then return CollidableBaseBehavior__m_isCollision_2__hOO(this_v, l_ownerLayer, l_collisionLayer)
+    if ((if (jr_aget(jm_getGroupInterface_0(l_ownerLayer), 0) != jr_aget(jm_getGroupInterface_0(l_collisionLayer), 0)) then 1 else 0) != 0) then return CollidableBaseBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer(this_v, l_ownerLayer, l_collisionLayer)
     return 0
     return 0
     0
-CollidableDestroyableDamageableBehavior__m_collide_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableDestroyableDamageableBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     l_ownerCollidableDestroyableDamageableLayer = l_ownerLayer
     l_collidableDestroyableDamageableLayer = l_collidableInterfaceCompositeInterface
     jm_damage_2__hII(l_ownerCollidableDestroyableDamageableLayer, jm_getDamage_1__hI(l_collidableDestroyableDamageableLayer, 0), 0)
-    if (jexc != 0) then return 0
     return 0
     0
-CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_156c905bd3ffc8ce")), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_CollidableDestroyableDamageableBehavior(jr_str(jr_lit("jls_156c905bd3ffc8ce")), this_v)
     return 0
     return 0
     0
-CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_156c905bd3ffc8ce")), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_CollidableDestroyableDamageableBehavior(jr_str(jr_lit("jls_156c905bd3ffc8ce")), this_v)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

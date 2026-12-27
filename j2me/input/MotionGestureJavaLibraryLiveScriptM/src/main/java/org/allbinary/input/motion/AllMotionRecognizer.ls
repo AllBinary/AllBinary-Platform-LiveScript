@@ -38,36 +38,35 @@ AllMotionRecognizer__sset_pointCircularPool = (v) ->
     return v
     0
 AllMotionRecognizer__clinit = ->
+    if (AllMotionRecognizer__sinit == 2) then return jr_clinitErroneous(jcid_AllMotionRecognizer)
     if (AllMotionRecognizer__sinit != 0) then return 0
     AllMotionRecognizer__sinit := 1
-    MotionRecognizer__clinit()
-    AllMotionRecognizer__sv_index := 0
-    AllMotionRecognizer__sv_pointCircularPool := GPointCircularPool__new_1(40)
+    try
+        MotionRecognizer__clinit()
+        AllMotionRecognizer__sv_index := 0
+        AllMotionRecognizer__sv_pointCircularPool := GPointCircularPool__new_1(40)
+    catch jx_clinit
+        AllMotionRecognizer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllMotionRecognizer__initFields = (this_v) ->
     AllMotionRecognizer__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllMotionRecognizer__uset_touchButtonProcessing(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 AllMotionRecognizer__init_0 = (this_v) ->
     MotionRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     AllMotionRecognizer__initFields(this_v)
     AllMotionRecognizer__uset_id(this_v, ji((AllMotionRecognizer__sset_index(ji((AllMotionRecognizer__sget_index() + 1))) - 1)))
     AllMotionRecognizer__uset_motionGestureRecognizer(this_v, MotionGestureRecognizer__new_1(AllMotionRecognizer__uget_id(this_v)))
-    if (jexc != 0) then return 0
     AllMotionRecognizer__uset_touchButtonRecognizer(this_v, TouchButtonRecognizer__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllMotionRecognizer__new_0 = ->
     AllMotionRecognizer__clinit()
     this_v = jnew(jcid_AllMotionRecognizer, jsize_AllMotionRecognizer)
     AllMotionRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->
@@ -78,13 +77,9 @@ AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = (this_v, p_x, p_y, p_d
     if (jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId) != 0) then AllMotionRecognizer__uset_touchButtonProcessing(this_v, 1)
     if (jnot(AllMotionRecognizer__uget_touchButtonProcessing(this_v)) != 0)
         l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool())
-        if (jexc != 0) then return 0
         jm_setX_1__hI(l_point, l_x)
-        if (jexc != 0) then return 0
         jm_setY_1__hI(l_point, l_y)
-        if (jexc != 0) then return 0
-        jm_processPressedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
-        if (jexc != 0) then return 0
+        jm_processPressedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
     return 0
     0
 AllMotionRecognizer__m_processEndMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->
@@ -95,13 +90,9 @@ AllMotionRecognizer__m_processEndMotionEvent_4__pIIII = (this_v, p_x, p_y, p_dev
     if (jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId) != 0) then 0
     if (jnot(AllMotionRecognizer__uget_touchButtonProcessing(this_v)) != 0)
         l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool())
-        if (jexc != 0) then return 0
         jm_setX_1__hI(l_point, l_x)
-        if (jexc != 0) then return 0
         jm_setY_1__hI(l_point, l_y)
-        if (jexc != 0) then return 0
-        jm_processReleasedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
-        if (jexc != 0) then return 0
+        jm_processReleasedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
     if (AllMotionRecognizer__uget_touchButtonProcessing(this_v) != 0) then AllMotionRecognizer__uset_touchButtonProcessing(this_v, 0)
     return 0
     0
@@ -110,18 +101,12 @@ AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = (this_v, p_x, p_y, p
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    if (AllMotionRecognizer__uget_touchButtonProcessing(this_v) != 0)
-        jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId)
-        if (jexc != 0) then return 0
+    if (AllMotionRecognizer__uget_touchButtonProcessing(this_v) != 0) then jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId)
     if (jnot(AllMotionRecognizer__uget_touchButtonProcessing(this_v)) != 0)
         l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool())
-        if (jexc != 0) then return 0
         jm_setX_1__hI(l_point, l_x)
-        if (jexc != 0) then return 0
         jm_setY_1__hI(l_point, l_y)
-        if (jexc != 0) then return 0
-        jm_processDraggedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
-        if (jexc != 0) then return 0
+        jm_processDraggedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
     return 0
     0
 AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->
@@ -133,13 +118,9 @@ AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII = (this_v, p_x, p_y, p_d
         AllMotionRecognizer__uset_lastX(this_v, l_x)
         AllMotionRecognizer__uset_lastY(this_v, l_y)
         l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool())
-        if (jexc != 0) then return 0
         jm_setX_1__hI(l_point, l_x)
-        if (jexc != 0) then return 0
         jm_setY_1__hI(l_point, l_y)
-        if (jexc != 0) then return 0
-        jm_processMovedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
-        if (jexc != 0) then return 0
+        jm_processMovedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
     return 0
     0
 AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->
@@ -148,13 +129,9 @@ AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII = (this_v, p_x, p_y, 
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
     l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool())
-    if (jexc != 0) then return 0
     jm_setX_1__hI(l_point, l_x)
-    if (jexc != 0) then return 0
     jm_setY_1__hI(l_point, l_y)
-    if (jexc != 0) then return 0
-    jm_processScrolledMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
-    if (jexc != 0) then return 0
+    jm_processScrolledMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer(this_v), l_point, l_deviceId, l_modifiers)
     return 0
     0
 AllMotionRecognizer__m_getMotionGestureRecognizer_0 = (this_v) ->

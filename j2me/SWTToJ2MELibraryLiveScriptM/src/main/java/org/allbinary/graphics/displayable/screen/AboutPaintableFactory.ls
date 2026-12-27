@@ -28,15 +28,19 @@ AboutPaintableFactory__sset_instance = (v) ->
     return v
     0
 AboutPaintableFactory__clinit = ->
+    if (AboutPaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_AboutPaintableFactory)
     if (AboutPaintableFactory__sinit != 0) then return 0
     AboutPaintableFactory__sinit := 1
-    Object__clinit()
-    AboutPaintableFactory__sv_instance := AboutPaintableFactory__new_0()
+    try
+        Object__clinit()
+        AboutPaintableFactory__sv_instance := AboutPaintableFactory__new_0()
+    catch jx_clinit
+        AboutPaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AboutPaintableFactory__initFields = (this_v) ->
     AboutPaintableFactory__uset_paintableArray(this_v, jr_arrayOfL([NullPaintable__s_getInstance_0()]))
-    if (jexc != 0) then return 0
     return 0
     0
 AboutPaintableFactory__s_getInstance_0 = ->
@@ -46,20 +50,16 @@ AboutPaintableFactory__s_getInstance_0 = ->
     0
 AboutPaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AboutPaintableFactory__initFields(this_v)
     l_INFO = jr_arrayOfL([jr_str(jr_lit("jls_c5c8ecc0b105b8f0")), jr_str(jr_lit("jls_5bc16626a29ecc49")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_str(jr_lit("jls_1eca7602cdd5ca0b")), jr_str(jr_lit("jls_3e12e9e2bf67b73a"))])
-    if (jexc != 0) then return 0
     l_DEVELOPERS = jr_arrayOfL([jr_str(jr_lit("jls_abe8ae2389e1b860")), jr_str(jr_lit("jls_e70c855a557ce186"))])
-    AboutPaintableFactory__uset_paintableArray(this_v, jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA(l_INFO, l_DEVELOPERS)))
-    if (jexc != 0) then return 0
+    AboutPaintableFactory__uset_paintableArray(this_v, jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA__xStringA_StringA(l_INFO, l_DEVELOPERS)))
     return 0
     0
 AboutPaintableFactory__new_0 = ->
     AboutPaintableFactory__clinit()
     this_v = jnew(jcid_AboutPaintableFactory, jsize_AboutPaintableFactory)
     AboutPaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

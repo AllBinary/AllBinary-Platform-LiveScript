@@ -27,10 +27,15 @@ HeadingData__sset_NAME = (v) ->
     return v
     0
 HeadingData__clinit = ->
+    if (HeadingData__sinit == 2) then return jr_clinitErroneous(jcid_HeadingData)
     if (HeadingData__sinit != 0) then return 0
     HeadingData__sinit := 1
-    Object__clinit()
-    HeadingData__sv_NAME := jr_str(jr_lit("jls_c83a2d287301081b"))
+    try
+        Object__clinit()
+        HeadingData__sv_NAME := jr_str(jr_lit("jls_c83a2d287301081b"))
+    catch jx_clinit
+        HeadingData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HeadingData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ HeadingData__initFields = (this_v) ->
     0
 HeadingData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HeadingData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ HeadingData__new_0 = ->
     HeadingData__clinit()
     this_v = jnew(jcid_HeadingData, jsize_HeadingData)
     HeadingData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

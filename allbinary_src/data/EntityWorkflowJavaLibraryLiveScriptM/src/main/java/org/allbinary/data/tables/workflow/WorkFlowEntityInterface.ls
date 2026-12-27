@@ -22,8 +22,14 @@
 # jabstract WorkFlowEntityInterface update_1
 WorkFlowEntityInterface__sinit = 0
 WorkFlowEntityInterface__clinit = ->
+    if (WorkFlowEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_WorkFlowEntityInterface)
     if (WorkFlowEntityInterface__sinit != 0) then return 0
     WorkFlowEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        WorkFlowEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

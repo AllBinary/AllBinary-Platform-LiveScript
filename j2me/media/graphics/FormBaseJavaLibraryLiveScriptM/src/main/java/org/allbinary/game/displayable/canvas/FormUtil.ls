@@ -27,10 +27,15 @@ FormUtil__sset_instance = (v) ->
     return v
     0
 FormUtil__clinit = ->
+    if (FormUtil__sinit == 2) then return jr_clinitErroneous(jcid_FormUtil)
     if (FormUtil__sinit != 0) then return 0
     FormUtil__sinit := 1
-    Object__clinit()
-    FormUtil__sv_instance := FormUtil__new_0()
+    try
+        Object__clinit()
+        FormUtil__sv_instance := FormUtil__new_0()
+    catch jx_clinit
+        FormUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FormUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ FormUtil__initFields = (this_v) ->
     0
 FormUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FormUtil__initFields(this_v)
     0
 FormUtil__new_0 = ->
     FormUtil__clinit()
     this_v = jnew(jcid_FormUtil, jsize_FormUtil)
     FormUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FormUtil__s_getInstance_0 = ->
@@ -55,11 +58,8 @@ FormUtil__s_getInstance_0 = ->
     0
 FormUtil__m_createFormRectangle_0 = (this_v) ->
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_pointFactory = PointFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_rectangle = Rectangle__new_3(jm_createXY_2__hII(l_pointFactory, 30, 10), ji((jm_getLastWidth_0(l_displayInfo) - 30)), ji((jm_getLastHeight_0(l_displayInfo) - 35)))
-    if (jexc != 0) then return 0
     return l_rectangle
     return 0
     0

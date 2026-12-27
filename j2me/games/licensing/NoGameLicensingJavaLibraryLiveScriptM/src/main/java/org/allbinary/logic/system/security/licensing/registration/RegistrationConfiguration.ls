@@ -28,22 +28,24 @@ RegistrationConfiguration__sset_SINGLETON = (v) ->
     return v
     0
 RegistrationConfiguration__clinit = ->
+    if (RegistrationConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_RegistrationConfiguration)
     if (RegistrationConfiguration__sinit != 0) then return 0
     RegistrationConfiguration__sinit := 1
-    Object__clinit()
-    RegistrationConfiguration__sv_SINGLETON := RegistrationConfiguration__new_0()
+    try
+        Object__clinit()
+        RegistrationConfiguration__sv_SINGLETON := RegistrationConfiguration__new_0()
+    catch jx_clinit
+        RegistrationConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RegistrationConfiguration__initFields = (this_v) ->
     RegistrationConfiguration__uset_registrationCode(this_v, jr_str(jr_lit("jls_e3d0619ab103ed40")))
-    if (jexc != 0) then return 0
     RegistrationConfiguration__uset_NAME(this_v, jr_str(jr_lit("jls_48e3c415f337daf3")))
-    if (jexc != 0) then return 0
     return 0
     0
 RegistrationConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RegistrationConfiguration__initFields(this_v)
     return 0
     0
@@ -51,7 +53,6 @@ RegistrationConfiguration__new_0 = ->
     RegistrationConfiguration__clinit()
     this_v = jnew(jcid_RegistrationConfiguration, jsize_RegistrationConfiguration)
     RegistrationConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RegistrationConfiguration__s_getInstance_0 = ->
@@ -66,7 +67,7 @@ RegistrationConfiguration__m_write_0 = (this_v) ->
     return 0
     0
 RegistrationConfiguration__m_toString_0 = (this_v) ->
-    return jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3b63dd50e795ef73"))), jr_strOf(jm_getRegistrationCode_0(this_v))))
+    return jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_3b63dd50e795ef73"))), jm_getRegistrationCode_0(this_v)))
     return 0
     0
 RegistrationConfiguration__m_setRegistrationCode_1__pS = (this_v, p_registrationCode) ->

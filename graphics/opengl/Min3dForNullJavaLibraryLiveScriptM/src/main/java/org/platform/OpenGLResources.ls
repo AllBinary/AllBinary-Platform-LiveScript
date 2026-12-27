@@ -13,10 +13,15 @@ OpenGLResources__sset_instance = (v) ->
     return v
     0
 OpenGLResources__clinit = ->
+    if (OpenGLResources__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLResources)
     if (OpenGLResources__sinit != 0) then return 0
     OpenGLResources__sinit := 1
-    Object__clinit()
-    OpenGLResources__sv_instance := OpenGLResources__new_0()
+    try
+        Object__clinit()
+        OpenGLResources__sv_instance := OpenGLResources__new_0()
+    catch jx_clinit
+        OpenGLResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLResources__initFields = (this_v) ->
@@ -24,14 +29,12 @@ OpenGLResources__initFields = (this_v) ->
     0
 OpenGLResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLResources__initFields(this_v)
     0
 OpenGLResources__new_0 = ->
     OpenGLResources__clinit()
     this_v = jnew(jcid_OpenGLResources, jsize_OpenGLResources)
     OpenGLResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLResources__s_getInstance_0 = ->
@@ -45,7 +48,6 @@ OpenGLResources__m_init_0 = (this_v) ->
 OpenGLResources__m_isExcluded_1__pS = (this_v, p_name) ->
     l_name = p_name
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLResources__m_getIdentifier_3__pSSS = (this_v, p_name, p_defType, p_defPackage) ->
@@ -53,30 +55,25 @@ OpenGLResources__m_getIdentifier_3__pSSS = (this_v, p_name, p_defType, p_defPack
     l_defType = p_defType
     l_defPackage = p_defPackage
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLResources__m_openRawResource_1__pI = (this_v, p_id) ->
     l_id = p_id
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLResources__m_openRawResourceFromName_1__pS = (this_v, p_resourceName) ->
     l_resourceName = p_resourceName
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLResources__m_getResourceAsStream_1__pS = (this_v, p_resourceName) ->
     l_resourceName = p_resourceName
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLResources__m_getPackageName_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -27,10 +27,15 @@ NullCloseable__sset_NULL_CLOSEABLE = (v) ->
     return v
     0
 NullCloseable__clinit = ->
+    if (NullCloseable__sinit == 2) then return jr_clinitErroneous(jcid_NullCloseable)
     if (NullCloseable__sinit != 0) then return 0
     NullCloseable__sinit := 1
-    Object__clinit()
-    NullCloseable__sv_NULL_CLOSEABLE := NullCloseable__new_0()
+    try
+        Object__clinit()
+        NullCloseable__sv_NULL_CLOSEABLE := NullCloseable__new_0()
+    catch jx_clinit
+        NullCloseable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullCloseable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullCloseable__initFields = (this_v) ->
     0
 NullCloseable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullCloseable__initFields(this_v)
     0
 NullCloseable__new_0 = ->
     NullCloseable__clinit()
     this_v = jnew(jcid_NullCloseable, jsize_NullCloseable)
     NullCloseable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullCloseable__m_close_0 = (this_v) ->

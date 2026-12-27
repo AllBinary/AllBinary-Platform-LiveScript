@@ -17,8 +17,14 @@
 # jinterface CaptureWorkerInterface extends RunnableInterface BasicEventHandlerInterface
 CaptureWorkerInterface__sinit = 0
 CaptureWorkerInterface__clinit = ->
+    if (CaptureWorkerInterface__sinit == 2) then return jr_clinitErroneous(jcid_CaptureWorkerInterface)
     if (CaptureWorkerInterface__sinit != 0) then return 0
     CaptureWorkerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CaptureWorkerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

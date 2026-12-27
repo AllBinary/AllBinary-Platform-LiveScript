@@ -18,9 +18,14 @@
 # jfield AuthorizationType name
 AuthorizationType__sinit = 0
 AuthorizationType__clinit = ->
+    if (AuthorizationType__sinit == 2) then return jr_clinitErroneous(jcid_AuthorizationType)
     if (AuthorizationType__sinit != 0) then return 0
     AuthorizationType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AuthorizationType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthorizationType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AuthorizationType__initFields = (this_v) ->
 AuthorizationType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthorizationType__initFields(this_v)
     AuthorizationType__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ AuthorizationType__new_1 = (p_name) ->
     AuthorizationType__clinit()
     this_v = jnew(jcid_AuthorizationType, jsize_AuthorizationType)
     AuthorizationType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 AuthorizationType__m_toString_0 = (this_v) ->

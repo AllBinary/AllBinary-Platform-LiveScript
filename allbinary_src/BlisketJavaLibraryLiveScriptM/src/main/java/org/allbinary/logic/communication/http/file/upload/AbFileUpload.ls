@@ -17,9 +17,14 @@
 # jclass AbFileUpload extends FileUpload
 AbFileUpload__sinit = 0
 AbFileUpload__clinit = ->
+    if (AbFileUpload__sinit == 2) then return jr_clinitErroneous(jcid_AbFileUpload)
     if (AbFileUpload__sinit != 0) then return 0
     AbFileUpload__sinit := 1
-    FileUpload__clinit()
+    try
+        FileUpload__clinit()
+    catch jx_clinit
+        AbFileUpload__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileUpload__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AbFileUpload__initFields = (this_v) ->
 AbFileUpload__init_1 = (this_v, p_fileItemFactory) ->
     l_fileItemFactory = p_fileItemFactory
     FileUpload__init_1(this_v, l_fileItemFactory)
-    if (jexc != 0) then return 0
     AbFileUpload__initFields(this_v)
     return 0
     0
@@ -36,12 +40,11 @@ AbFileUpload__new_1 = (p_fileItemFactory) ->
     AbFileUpload__clinit()
     this_v = jnew(jcid_AbFileUpload, jsize_AbFileUpload)
     AbFileUpload__init_1(this_v, p_fileItemFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
-AbFileUpload__m_getItemIterator_1__pO = (this_v, p_request) ->
+AbFileUpload__m_getItemIterator_1__pO__xHttpServletRequest = (this_v, p_request) ->
     l_request = p_request
-    return FileUpload__m_getItemIterator_1__hO(this_v, ServletRequestContext__new_1(l_request))
+    return FileUpload__m_getItemIterator_1__hO__xServletRequestContext(this_v, ServletRequestContext__new_1(l_request))
     return 0
     0
 

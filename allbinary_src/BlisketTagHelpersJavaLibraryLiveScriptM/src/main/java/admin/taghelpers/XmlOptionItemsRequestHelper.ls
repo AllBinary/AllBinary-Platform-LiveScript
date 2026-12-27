@@ -18,147 +18,119 @@
 # jfield XmlOptionItemsRequestHelper logUtil basicItemData request id xmlFileStatus optionXmlFile timeEntered lastModified
 XmlOptionItemsRequestHelper__sinit = 0
 XmlOptionItemsRequestHelper__clinit = ->
+    if (XmlOptionItemsRequestHelper__sinit == 2) then return jr_clinitErroneous(jcid_XmlOptionItemsRequestHelper)
     if (XmlOptionItemsRequestHelper__sinit != 0) then return 0
     XmlOptionItemsRequestHelper__sinit := 1
-    ModifyTable__clinit()
+    try
+        ModifyTable__clinit()
+    catch jx_clinit
+        XmlOptionItemsRequestHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlOptionItemsRequestHelper__initFields = (this_v) ->
     XmlOptionItemsRequestHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 XmlOptionItemsRequestHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     ModifyTable__init_0(this_v)
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__initFields(this_v)
     XmlOptionItemsRequestHelper__uset_request(this_v, jm_getRequest_0(l_pageContext))
-    if (jexc != 0) then return 0
     jm_getFormData_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 XmlOptionItemsRequestHelper__new_2 = (p_hashMap, p_pageContext) ->
     XmlOptionItemsRequestHelper__clinit()
     this_v = jnew(jcid_XmlOptionItemsRequestHelper, jsize_XmlOptionItemsRequestHelper)
     XmlOptionItemsRequestHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 XmlOptionItemsRequestHelper__m_getFormData_0 = (this_v) ->
     XmlOptionItemsRequestHelper__uset_id(this_v, jm_getParameter_1__hS(XmlOptionItemsRequestHelper__uget_request(this_v), jgetf_ID(XmlOptionItemsRequestHelper__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__uset_xmlFileStatus(this_v, jm_getParameter_1__hS(XmlOptionItemsRequestHelper__uget_request(this_v), XmlOptionItemData__sget_XML_FILE_STATUS()))
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__uset_optionXmlFile(this_v, jm_getParameter_1__hS(XmlOptionItemsRequestHelper__uget_request(this_v), XmlOptionItemData__sget_OPTION_XML_FILE()))
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__uset_timeEntered(this_v, jm_getParameter_1__hS(XmlOptionItemsRequestHelper__uget_request(this_v), jgetf_TIMECREATED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelper__uset_lastModified(this_v, jm_getParameter_1__hS(XmlOptionItemsRequestHelper__uget_request(this_v), jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 XmlOptionItemsRequestHelper__m_getHashMap_0 = (this_v) ->
     l_values = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, jgetf_ID(XmlOptionItemsRequestHelper__uget_basicItemData(this_v)), XmlOptionItemsRequestHelper__uget_id(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, XmlOptionItemData__sget_XML_FILE_STATUS(), XmlOptionItemsRequestHelper__uget_xmlFileStatus(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, XmlOptionItemData__sget_OPTION_XML_FILE(), XmlOptionItemsRequestHelper__uget_optionXmlFile(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0
 XmlOptionItemsRequestHelper__m_insert_0 = (this_v) ->
-    loop
-        l_calendar = Calendar__s_getInstance_0()
-        if (jexc != 0) then break
-        l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-        if (jexc != 0) then break
-        l_values = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_id(this_v))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_xmlFileStatus(this_v))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_optionXmlFile(this_v))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, l_time)
-        if (jexc != 0) then break
-        jm_add_1__hS(l_values, l_time)
-        if (jexc != 0) then break
-        jm_insert_1__hO(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), l_values)
-        if (jexc != 0) then break
-        l_success = jr_concat(jr_concat(jr_str(jr_lit("jls_f235eccd5bc59fa5")), XmlOptionItemsRequestHelper__uget_id(this_v)), jr_str(jr_lit("jls_3438f22973eb60b3")))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(XmlOptionItemsRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_calendar = Calendar__s_getInstance_0()
+            l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+            l_values = BasicArrayListD__new_0()
+            jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_id(this_v))
+            jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_xmlFileStatus(this_v))
+            jm_add_1__hS(l_values, XmlOptionItemsRequestHelper__uget_optionXmlFile(this_v))
+            jm_add_1__hS(l_values, l_time)
+            jm_add_1__hS(l_values, l_time)
+            jm_insert_1__hO__xBasicArrayList(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), l_values)
+            l_success = jr_concat(jr_concat(jr_str(jr_lit("jls_f235eccd5bc59fa5")), XmlOptionItemsRequestHelper__uget_id(this_v)), jr_str(jr_lit("jls_3438f22973eb60b3")))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_XmlOptionItemsRequestHelper_String(XmlOptionItemsRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            return l_success
+            break
+    catch jx_N72642
+        jr_caught(jx_N72642)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_concat(jr_concat(jr_str(jr_lit("jls_30f8764552b70b11")), XmlOptionItemsRequestHelper__uget_id(this_v)), jr_str(jr_lit("jls_3438f22973eb60b3")))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_db224780db715752")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_XmlOptionItemsRequestHelper_String_Exception(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_db224780db715752")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 XmlOptionItemsRequestHelper__m_delete_0 = (this_v) ->
-    loop
-        jm_delete_1__hS(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), XmlOptionItemsRequestHelper__uget_id(this_v))
-        if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_9450281c91ac8895"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(XmlOptionItemsRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_delete_1__hS(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), XmlOptionItemsRequestHelper__uget_id(this_v))
+            l_success = jr_str(jr_lit("jls_9450281c91ac8895"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_XmlOptionItemsRequestHelper_String(XmlOptionItemsRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
+            return l_success
+            break
+    catch jx_N73449
+        jr_caught(jx_N73449)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_c8401f85620e5321"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_XmlOptionItemsRequestHelper_String_Exception(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 XmlOptionItemsRequestHelper__m_update_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_ebd8bea368deccdf"))
-        l_values = jm_getHashMap_0(this_v)
-        if (jexc != 0) then break
-        jm_update_1__hO(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), XmlOptionItemsRequestHelper__uget_id(this_v)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_success)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_ebd8bea368deccdf"))
+            l_values = jm_getHashMap_0(this_v)
+            jm_update_1__hO__xHashMap(jm_getXmlOptionItemsEntityInstance_0(XmlOptionItemsEntityFactory__s_getInstance_0()), l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_XmlOptionItemsRequestHelper_String(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), XmlOptionItemsRequestHelper__uget_id(this_v)), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_success)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return l_success
+            break
+    catch jx_N73882
+        jr_caught(jx_N73882)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_concat(jr_str(jr_lit("jls_88ec6e7b5b9c2b1f")), XmlOptionItemsRequestHelper__uget_id(this_v))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_XmlOptionItemsRequestHelper_String_Exception(XmlOptionItemsRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(XmlOptionItemsRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

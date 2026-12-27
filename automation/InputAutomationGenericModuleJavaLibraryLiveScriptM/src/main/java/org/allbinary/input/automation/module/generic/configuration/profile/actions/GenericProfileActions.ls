@@ -28,38 +28,36 @@ GenericProfileActions__sset_DEFAULT_PROFILE_ACTIONS_PATH = (v) ->
     return v
     0
 GenericProfileActions__clinit = ->
+    if (GenericProfileActions__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActions)
     if (GenericProfileActions__sinit != 0) then return 0
     GenericProfileActions__sinit := 1
-    Object__clinit()
-    GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_ca8c80ebcce374a2")))
+    try
+        Object__clinit()
+        GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_ca8c80ebcce374a2")))
+    catch jx_clinit
+        GenericProfileActions__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActions__initFields = (this_v) ->
     GenericProfileActions__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GenericProfileActions__uset_commonFileStrings(this_v, CommonDataFileStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__init_2 = (this_v, p_genericProfileActionsJPanel, p_name) ->
     l_genericProfileActionsJPanel = p_genericProfileActionsJPanel
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActions__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_init_1__hO(this_v, l_genericProfileActionsJPanel)
-    if (jexc != 0) then return 0
+    jm_init_1__hO__xGenericProfileActionsJPanel(this_v, l_genericProfileActionsJPanel)
     jm_load_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__new_2 = (p_genericProfileActionsJPanel, p_name) ->
     GenericProfileActions__clinit()
     this_v = jnew(jcid_GenericProfileActions, jsize_GenericProfileActions)
     GenericProfileActions__init_2(this_v, p_genericProfileActionsJPanel, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileActions__init_3 = (this_v, p_genericProfileActionsJPanel, p_abPath, p_name) ->
@@ -67,21 +65,16 @@ GenericProfileActions__init_3 = (this_v, p_genericProfileActionsJPanel, p_abPath
     l_abPath = p_abPath
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActions__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_init_1__hO(this_v, l_genericProfileActionsJPanel)
-    if (jexc != 0) then return 0
+    jm_init_1__hO__xGenericProfileActionsJPanel(this_v, l_genericProfileActionsJPanel)
     jm_load_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__new_3 = (p_genericProfileActionsJPanel, p_abPath, p_name) ->
     GenericProfileActions__clinit()
     this_v = jnew(jcid_GenericProfileActions, jsize_GenericProfileActions)
     GenericProfileActions__init_3(this_v, p_genericProfileActionsJPanel, p_abPath, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileActions__init_b_3 = (this_v, p_genericProfileActionsJPanel, p_fileInputStream, p_name) ->
@@ -89,40 +82,29 @@ GenericProfileActions__init_b_3 = (this_v, p_genericProfileActionsJPanel, p_file
     l_fileInputStream = p_fileInputStream
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActions__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_init_1__hO(this_v, l_genericProfileActionsJPanel)
-    if (jexc != 0) then return 0
-    jm_fileInit_1__hO(this_v, l_fileInputStream)
-    if (jexc != 0) then return 0
+    jm_init_1__hO__xGenericProfileActionsJPanel(this_v, l_genericProfileActionsJPanel)
+    jm_fileInit_1__hO__xFileInputStream(this_v, l_fileInputStream)
     return 0
     0
 GenericProfileActions__new_b_3 = (p_genericProfileActionsJPanel, p_fileInputStream, p_name) ->
     GenericProfileActions__clinit()
     this_v = jnew(jcid_GenericProfileActions, jsize_GenericProfileActions)
     GenericProfileActions__init_b_3(this_v, p_genericProfileActionsJPanel, p_fileInputStream, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfileActions__m_init_1__pO = (this_v, p_genericProfileActionsJPanel) ->
+GenericProfileActions__m_init_1__pO__xGenericProfileActionsJPanel = (this_v, p_genericProfileActionsJPanel) ->
     l_genericProfileActionsJPanel = p_genericProfileActionsJPanel
-    jm_setGenericProfileActionsJPanel_1__hO(this_v, l_genericProfileActionsJPanel)
-    if (jexc != 0) then return 0
+    jm_setGenericProfileActionsJPanel_1__hO__xGenericProfileActionsJPanel(this_v, l_genericProfileActionsJPanel)
     GenericProfileActions__uset_actionsDefaultListModelHelper(this_v, DefaultListModelHelper__new_0())
-    if (jexc != 0) then return 0
-    jm_setHashMap_1__hO(this_v, HashMap__new_0())
-    if (jexc != 0) then return 0
+    jm_setHashMap_1__hO__xHashMap(this_v, HashMap__new_0())
     return 0
     0
 GenericProfileActions__m_save_0 = (this_v) ->
     l_idFile = FileOutputStream__new_1(jr_concat(jr_concat(GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH(), GenericProfileActions__u_getName_0(this_v)), jgetf__XML(GenericProfileActions__uget_commonFileStrings(this_v))))
-    if (jexc != 0) then return 0
     l_idOutData = DataOutputStream__new_1(l_idFile)
-    if (jexc != 0) then return 0
-    jm_writeBytes_1__hS(l_idOutData, XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_writeBytes_1__hS(l_idOutData, XmlDocumentHelper__s_toString_1__hO__xDocument(jm_toXmlDoc_0(this_v)))
     return 0
     0
 GenericProfileActions__m_getFile_1__pS = (this_v, p_name) ->
@@ -133,77 +115,53 @@ GenericProfileActions__m_getFile_1__pS = (this_v, p_name) ->
     0
 GenericProfileActions__m_load_0 = (this_v) ->
     l_file = jm_getFile_1__hS(this_v, GenericProfileActions__u_getName_0(this_v))
-    if (jexc != 0) then return 0
     if (jm_isFile_0(l_file) != 0)
         l_idFile = FileInputStream__new_1(l_file)
-        if (jexc != 0) then return 0
-        jm_fileInit_1__hO(this_v, l_idFile)
-        if (jexc != 0) then return 0
+        jm_fileInit_1__hO__xFileInputStream(this_v, l_idFile)
     else
-        jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab93fb97eddcee6a")), jr_strOf(jm_getAbsolutePath_0(l_file))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericProfileActions_String(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab93fb97eddcee6a")), jr_strOf(jm_getAbsolutePath_0(l_file))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     return 0
     0
-GenericProfileActions__m_fileInit_1__pO = (this_v, p_fileInputStream) ->
+GenericProfileActions__m_fileInit_1__pO__xFileInputStream = (this_v, p_fileInputStream) ->
     l_fileInputStream = p_fileInputStream
     l_bytes = jr_newArray(100000)
-    if (jexc != 0) then return 0
-    l_length = jm_read_1__hA(l_fileInputStream, l_bytes)
-    if (jexc != 0) then return 0
+    l_length = jm_read_1__hA__xbyteA(l_fileInputStream, l_bytes)
     l_data = jr_newString1(l_bytes)
-    if (jexc != 0) then return 0
     l_endIndex = String__m_lastIndexOfChar_1(l_data, 62)
-    if (jexc != 0) then return 0
     l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji((l_endIndex + 1))))
-    if (jexc != 0) then return 0
     l_nameNodeList = jm_getElementsByTagName_1__hS(l_document, GenericProfileActionsData__sget_NAME())
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c9378410b9b7330b")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActions_String(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c9378410b9b7330b")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     l_index = 0
-    jfirst_N74138 = 1
+    jfirst_N75894 = 1
     loop
-        if (!(jfirst_N74138 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74138 = 0
+        if (!(jfirst_N75894 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75894 = 0
         if (!((if (l_index < jm_getLength_0(l_nameNodeList)) then 1 else 0) != 0)) then break
         l_node = jm_item_1__hI(l_nameNodeList, l_index)
-        if (jexc != 0) then break
         l_nodeList = jm_getChildNodes_0(l_node)
-        if (jexc != 0) then break
         if ((if (l_nodeList != 0) then 1 else 0) != 0)
-            jm_initActions_1__hO(this_v, l_nodeList)
-            if (jexc != 0) then break
+            jm_initActions_1__hO__xNodeList(this_v, l_nodeList)
         else
             jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(jr_lit("jls_ecf23e197836945b")))))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_ee807fff3fb46ebd")), jr_strOfLong(jm_size_0(jm_getHashMap_0(this_v)))), jr_str(jr_lit("jls_250bb38fd397e7d0"))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActions_String(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_ee807fff3fb46ebd")), jr_strOfLong(jm_size_0(jm_getHashMap_0(this_v)))), jr_str(jr_lit("jls_250bb38fd397e7d0"))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
-GenericProfileActions__m_initActions_1__pO = (this_v, p_nodeList) ->
+GenericProfileActions__m_initActions_1__pO__xNodeList = (this_v, p_nodeList) ->
     l_nodeList = p_nodeList
     l_index = 0
-    jfirst_N74570 = 1
+    jfirst_N76326 = 1
     loop
-        if (!(jfirst_N74570 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74570 = 0
+        if (!(jfirst_N76326 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76326 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_actionNode = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
         if ((if (l_actionNode != 0) then 1 else 0) != 0)
             l_genericConfigurationProfileAction = GenericProfileAction__new_2(jm_getGenericProfileActionJPanel_0(jm_getGenericProfileActionsJPanel_0(this_v)), l_actionNode)
-            if (jexc != 0) then break
-            jm_put_2__hSO(jm_getHashMap_0(this_v), jm_getName_0(l_genericConfigurationProfileAction), l_genericConfigurationProfileAction)
-            if (jexc != 0) then break
+            jm_put_2__hSO__xString_GenericProfileAction(jm_getHashMap_0(this_v), jm_getName_0(l_genericConfigurationProfileAction), l_genericConfigurationProfileAction)
             jm_add_1__hS(jm_getDefaultListModelHelper_0(this_v), jm_getName_0(l_genericConfigurationProfileAction))
-            if (jexc != 0) then break
         else
             jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(jr_lit("jls_8d878072454a9e57")))))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__m_getDefaultListModelHelper_0 = (this_v) ->
@@ -218,69 +176,48 @@ GenericProfileActions__m_getAction_1__pS = (this_v, p_string) ->
 GenericProfileActions__m_add_1__pS = (this_v, p_name) ->
     l_name = p_name
     l_genericProfileAction = GenericProfileAction__new_1(l_name)
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(jm_getHashMap_0(this_v), jm_getName_0(l_genericProfileAction), l_genericProfileAction)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_GenericProfileAction(jm_getHashMap_0(this_v), jm_getName_0(l_genericProfileAction), l_genericProfileAction)
     jm_add_1__hS(jm_getDefaultListModelHelper_0(this_v), jm_getName_0(l_genericProfileAction))
-    if (jexc != 0) then return 0
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     jm_save_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__m_remove_1__pS = (this_v, p_name) ->
     l_name = p_name
     jm_remove_1__hS(jm_getHashMap_0(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_remove_1__hS(jm_getDefaultListModelHelper_0(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     jm_save_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActions__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActions_String(GenericProfileActions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
     return l_hashMap
     return 0
     0
-GenericProfileActions__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericProfileActions__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, GenericProfileActionsData__sget_NAME())
-    if (jexc != 0) then return 0
     l_set = jm_keySet_0(jm_getHashMap_0(this_v))
-    if (jexc != 0) then return 0
     l_actionNameArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_actionNameArray)
     l_index = 0
-    jfirst_N75904 = 1
+    jfirst_N77660 = 1
     loop
-        if (!(jfirst_N75904 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75904 = 0
+        if (!(jfirst_N77660 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N77660 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextActionName = jr_aget(l_actionNameArray, l_index)
-        if (jexc != 0) then break
         l_nextGenericProfileAction = jm_getAction_1__hS(this_v, l_nextActionName)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_nextGenericProfileAction, l_document))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_nextGenericProfileAction, l_document))
     return l_node
     return 0
     0
 GenericProfileActions__m_toXmlDoc_0 = (this_v) ->
     l_document = DomDocumentHelper__s_create_0()
-    if (jexc != 0) then return 0
-    l_node = jm_toXmlNode_1__hO(this_v, l_document)
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_document, l_node)
-    if (jexc != 0) then return 0
+    l_node = jm_toXmlNode_1__hO__xDocument(this_v, l_document)
+    jm_appendChild_1__hO__xNode(l_document, l_node)
     return l_document
     return 0
     0
@@ -288,7 +225,7 @@ GenericProfileActions__m_getGenericProfileActionsJPanel_0 = (this_v) ->
     return GenericProfileActions__uget_genericProfileActionsJPanel(this_v)
     return 0
     0
-GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO = (this_v, p_genericProfileActionsJPanel) ->
+GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO__xGenericProfileActionsJPanel = (this_v, p_genericProfileActionsJPanel) ->
     l_genericProfileActionsJPanel = p_genericProfileActionsJPanel
     GenericProfileActions__uset_genericProfileActionsJPanel(this_v, l_genericProfileActionsJPanel)
     return 0
@@ -297,7 +234,7 @@ GenericProfileActions__m_getHashMap_0 = (this_v) ->
     return GenericProfileActions__uget_hashMap(this_v)
     return 0
     0
-GenericProfileActions__m_setHashMap_1__pO = (this_v, p_hashMap) ->
+GenericProfileActions__m_setHashMap_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     GenericProfileActions__uset_hashMap(this_v, l_hashMap)
     return 0

@@ -19,8 +19,14 @@
 # jabstract RestGameObjectInterface isAGoodTimeToRest_0
 RestGameObjectInterface__sinit = 0
 RestGameObjectInterface__clinit = ->
+    if (RestGameObjectInterface__sinit == 2) then return jr_clinitErroneous(jcid_RestGameObjectInterface)
     if (RestGameObjectInterface__sinit != 0) then return 0
     RestGameObjectInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RestGameObjectInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

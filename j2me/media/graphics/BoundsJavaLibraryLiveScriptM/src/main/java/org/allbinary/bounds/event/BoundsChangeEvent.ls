@@ -17,9 +17,14 @@
 # jclass BoundsChangeEvent extends AllBinaryEventObject
 BoundsChangeEvent__sinit = 0
 BoundsChangeEvent__clinit = ->
+    if (BoundsChangeEvent__sinit == 2) then return jr_clinitErroneous(jcid_BoundsChangeEvent)
     if (BoundsChangeEvent__sinit != 0) then return 0
     BoundsChangeEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        BoundsChangeEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BoundsChangeEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ BoundsChangeEvent__initFields = (this_v) ->
 BoundsChangeEvent__init_1 = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     AllBinaryEventObject__init_1(this_v, l_rectangle)
-    if (jexc != 0) then return 0
     BoundsChangeEvent__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ BoundsChangeEvent__new_1 = (p_rectangle) ->
     BoundsChangeEvent__clinit()
     this_v = jnew(jcid_BoundsChangeEvent, jsize_BoundsChangeEvent)
     BoundsChangeEvent__init_1(this_v, p_rectangle)
-    if (jexc != 0) then return 0
     return this_v
     0
 BoundsChangeEvent__m_getRectangle_0 = (this_v) ->

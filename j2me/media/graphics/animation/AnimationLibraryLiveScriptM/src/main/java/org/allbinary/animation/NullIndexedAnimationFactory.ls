@@ -38,21 +38,24 @@ NullIndexedAnimationFactory__sset_NULL_INDEXED_ANIMATION_FACTORY = (v) ->
     return v
     0
 NullIndexedAnimationFactory__clinit = ->
+    if (NullIndexedAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullIndexedAnimationFactory)
     if (NullIndexedAnimationFactory__sinit != 0) then return 0
     NullIndexedAnimationFactory__sinit := 1
-    Object__clinit()
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY := jr_newArray(0)
-    NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY := NullIndexedAnimationFactory__new_0()
+    try
+        Object__clinit()
+        NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_ARRAY := jr_newArray(0)
+        NullIndexedAnimationFactory__sv_NULL_INDEXED_ANIMATION_FACTORY := NullIndexedAnimationFactory__new_0()
+    catch jx_clinit
+        NullIndexedAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullIndexedAnimationFactory__initFields = (this_v) ->
     NullIndexedAnimationFactory__uset_NULL_ANIMATION(this_v, NullIndexedAnimationInner__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullIndexedAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullIndexedAnimationFactory__initFields(this_v)
     return 0
     0
@@ -60,7 +63,6 @@ NullIndexedAnimationFactory__new_0 = ->
     NullIndexedAnimationFactory__clinit()
     this_v = jnew(jcid_NullIndexedAnimationFactory, jsize_NullIndexedAnimationFactory)
     NullIndexedAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullIndexedAnimationFactory__s_getFactoryInstance_0 = ->
@@ -73,12 +75,12 @@ NullIndexedAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     return NullIndexedAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return NullIndexedAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullIndexedAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+NullIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

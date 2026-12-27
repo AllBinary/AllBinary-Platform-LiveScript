@@ -18,16 +18,19 @@
 # jfield RotationAnimation frameUtil directionUtil angleInfo circularIndexUtil
 RotationAnimation__sinit = 0
 RotationAnimation__clinit = ->
+    if (RotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_RotationAnimation)
     if (RotationAnimation__sinit != 0) then return 0
     RotationAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        RotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RotationAnimation__initFields = (this_v) ->
     RotationAnimation__uset_frameUtil(this_v, FrameUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RotationAnimation__uset_directionUtil(this_v, DirectionUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RotationAnimation__init_3 = (this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior) ->
@@ -35,7 +38,6 @@ RotationAnimation__init_3 = (this_v, p_angleInfo, p_circularIndexUtil, p_animati
     l_circularIndexUtil = p_circularIndexUtil
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     RotationAnimation__initFields(this_v)
     RotationAnimation__uset_angleInfo(this_v, l_angleInfo)
     RotationAnimation__uset_circularIndexUtil(this_v, l_circularIndexUtil)
@@ -45,7 +47,6 @@ RotationAnimation__new_3 = (p_angleInfo, p_circularIndexUtil, p_animationBehavio
     RotationAnimation__clinit()
     this_v = jnew(jcid_RotationAnimation, jsize_RotationAnimation)
     RotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 RotationAnimation__m_nextRotationX_0 = (this_v) ->
@@ -56,12 +57,10 @@ RotationAnimation__m_previousRotationX_0 = (this_v) ->
     0
 RotationAnimation__m_nextRotation_0 = (this_v) ->
     jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), jm_next_0(RotationAnimation__uget_circularIndexUtil(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 RotationAnimation__m_previousRotation_0 = (this_v) ->
     jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), jm_previous_0(RotationAnimation__uget_circularIndexUtil(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 RotationAnimation__m_nextRotationZ_0 = (this_v) ->
@@ -73,37 +72,29 @@ RotationAnimation__m_previousRotationZ_0 = (this_v) ->
 RotationAnimation__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil(this_v), l_index)
-    if (jexc != 0) then return 0
     l_newFrame = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this_v), l_newFrame)
-    if (jexc != 0) then return 0
     return 0
     0
-RotationAnimation__m_setFrameByDirection_1__pO = (this_v, p_direction) ->
+RotationAnimation__m_setFrameByDirection_1__pO__xDirection = (this_v, p_direction) ->
     l_direction = p_direction
-    l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil(this_v), l_direction)
-    if (jexc != 0) then return 0
-    jm_adjustFrameToAngle_1__hO(this_v, l_angle)
-    if (jexc != 0) then return 0
+    l_angle = jm_getFrameAngle_1__hO__xDirection(RotationAnimation__uget_directionUtil(this_v), l_direction)
+    jm_adjustFrameToAngle_1__hO__xAngle(this_v, l_angle)
     return 0
     0
-RotationAnimation__m_setFrameToAngle_1__pO = (this_v, p_angle) ->
+RotationAnimation__m_setFrameToAngle_1__pO__xAngle = (this_v, p_angle) ->
     l_angle = p_angle
-    jm_adjustFrameToAngle_1__hO(this_v, l_angle)
-    if (jexc != 0) then return 0
+    jm_adjustFrameToAngle_1__hO__xAngle(this_v, l_angle)
     return 0
     0
-RotationAnimation__m_adjustFrameToAngle_1__pO = (this_v, p_angle) ->
+RotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = (this_v, p_angle) ->
     l_angle = p_angle
     jm_adjustFrame_1__hI(this_v, jm_getValue_0(l_angle))
-    if (jexc != 0) then return 0
     return 0
     0
 RotationAnimation__m_adjustFrame_1__pI = (this_v, p_angle) ->
     l_angle = p_angle
     jm_setFrame_1__hI(this_v, jm_getFrameForAngle_2__hII(RotationAnimation__uget_frameUtil(this_v), l_angle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo(this_v)))))
-    if (jexc != 0) then return 0
     return 0
     0
 RotationAnimation__m_getFrame_0 = (this_v) ->

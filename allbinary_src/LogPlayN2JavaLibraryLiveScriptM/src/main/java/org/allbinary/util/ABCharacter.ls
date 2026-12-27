@@ -17,9 +17,14 @@
 # jclass ABCharacter extends Object
 ABCharacter__sinit = 0
 ABCharacter__clinit = ->
+    if (ABCharacter__sinit == 2) then return jr_clinitErroneous(jcid_ABCharacter)
     if (ABCharacter__sinit != 0) then return 0
     ABCharacter__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ABCharacter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABCharacter__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABCharacter__initFields = (this_v) ->
     0
 ABCharacter__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABCharacter__initFields(this_v)
     0
 ABCharacter__new_0 = ->
     ABCharacter__clinit()
     this_v = jnew(jcid_ABCharacter, jsize_ABCharacter)
     ABCharacter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABCharacter__s_toString_1__pC = (p_ch) ->

@@ -28,29 +28,30 @@ ImageStrings__sset_instance = (v) ->
     return v
     0
 ImageStrings__clinit = ->
+    if (ImageStrings__sinit == 2) then return jr_clinitErroneous(jcid_ImageStrings)
     if (ImageStrings__sinit != 0) then return 0
     ImageStrings__sinit := 1
-    Object__clinit()
-    ImageStrings__sv_instance := ImageStrings__new_0()
+    try
+        Object__clinit()
+        ImageStrings__sv_instance := ImageStrings__new_0()
+    catch jx_clinit
+        ImageStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageStrings__initFields = (this_v) ->
     ImageStrings__uset_PNG(this_v, jr_str(jr_lit("jls_7656fef108bb0aa6")))
-    if (jexc != 0) then return 0
     ImageStrings__uset_PNG_EXTENSION(this_v, jr_str(jr_lit("jls_e0876fdacbeecbc2")))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageStrings__initFields(this_v)
     0
 ImageStrings__new_0 = ->
     ImageStrings__clinit()
     this_v = jnew(jcid_ImageStrings, jsize_ImageStrings)
     ImageStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageStrings__s_getInstance_0 = ->

@@ -28,77 +28,54 @@ CommonSeps__sset_instance = (v) ->
     return v
     0
 CommonSeps__clinit = ->
+    if (CommonSeps__sinit == 2) then return jr_clinitErroneous(jcid_CommonSeps)
     if (CommonSeps__sinit != 0) then return 0
     CommonSeps__sinit := 1
-    Object__clinit()
-    CommonSeps__sv_instance := CommonSeps__new_0()
+    try
+        Object__clinit()
+        CommonSeps__sv_instance := CommonSeps__new_0()
+    catch jx_clinit
+        CommonSeps__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonSeps__initFields = (this_v) ->
     CommonSeps__uset_NEW_LINE(this_v, jr_str(jr_lit("jls_8f7cbbbe0e8f898a")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_SEMICOLON(this_v, jr_str(jr_lit("jls_ae915e2c4a21c7f4")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_EQUALS(this_v, jr_str(jr_lit("jls_f83ba479f0a70ee1")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_SPACE(this_v, jr_str(jr_lit("jls_9286618fe0b2c104")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_COMMA(this_v, jr_str(jr_lit("jls_13edf26cbccaba68")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_COLON(this_v, jr_str(jr_lit("jls_42d582097bc31476")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_PERIOD(this_v, jr_str(jr_lit("jls_270628ab0d80ee42")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_UNDERSCORE(this_v, jr_str(jr_lit("jls_adbeef139f086582")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_COLON_SEP(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CommonSeps__uget_COLON(this_v)), CommonSeps__uget_SPACE(this_v))))
-    if (jexc != 0) then return 0
     CommonSeps__uset_COMMA_SEP(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), CommonSeps__uget_COMMA(this_v)), CommonSeps__uget_SPACE(this_v))))
-    if (jexc != 0) then return 0
     CommonSeps__uset_PARENTHESIS_OPEN(this_v, jr_str(jr_lit("jls_7844db5a54f906c1")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_PARENTHESIS_CLOSE(this_v, jr_str(jr_lit("jls_bd89b0f8193f8c54")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_BRACE_OPEN(this_v, jr_str(jr_lit("jls_c0dbca29cc1164c4")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_BRACE_CLOSE(this_v, jr_str(jr_lit("jls_e1542bf1157a45fa")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_BRACKET_OPEN(this_v, jr_str(jr_lit("jls_a885273c8732bd3b")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_BRACKET_CLOSE(this_v, jr_str(jr_lit("jls_d368224758b103b0")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_DASH(this_v, jr_str(jr_lit("jls_910f29381ac9dd24")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_PERCENT(this_v, jr_str(jr_lit("jls_79849975473505fd")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_AMPERSAND(this_v, jr_str(jr_lit("jls_2167d59269eec304")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_FORWARD_SLASH(this_v, jr_str(jr_lit("jls_885bf69dc0168f36")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_BACK_SLASH(this_v, jr_str(jr_lit("jls_d646a899ef00959c")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_QUESTION(this_v, jr_str(jr_lit("jls_1b759226eb6991d1")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_QUOTE(this_v, jr_str(jr_lit("jls_98f8608787a58a16")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_QUOTE_END(this_v, jr_str(jr_lit("jls_8c0529971a1f7ce5")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_COMMENT(this_v, jr_str(jr_lit("jls_0bc4046927757250")))
-    if (jexc != 0) then return 0
     CommonSeps__uset_INDENT(this_v, jr_str(jr_lit("jls_1259f068b31329fb")))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonSeps__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommonSeps__initFields(this_v)
     0
 CommonSeps__new_0 = ->
     CommonSeps__clinit()
     this_v = jnew(jcid_CommonSeps, jsize_CommonSeps)
     CommonSeps__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommonSeps__s_getInstance_0 = ->

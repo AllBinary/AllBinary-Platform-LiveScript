@@ -17,9 +17,14 @@
 # jclass WorkFlowsTag extends StoreValidationTransformTag
 WorkFlowsTag__sinit = 0
 WorkFlowsTag__clinit = ->
+    if (WorkFlowsTag__sinit == 2) then return jr_clinitErroneous(jcid_WorkFlowsTag)
     if (WorkFlowsTag__sinit != 0) then return 0
     WorkFlowsTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        WorkFlowsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkFlowsTag__initFields = (this_v) ->
@@ -27,7 +32,6 @@ WorkFlowsTag__initFields = (this_v) ->
     0
 WorkFlowsTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkFlowsTag__initFields(this_v)
     return 0
     0
@@ -35,68 +39,51 @@ WorkFlowsTag__new_0 = ->
     WorkFlowsTag__clinit()
     this_v = jnew(jcid_WorkFlowsTag, jsize_WorkFlowsTag)
     WorkFlowsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WorkFlowsTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_NEW()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_1a181aa64cb98392")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4ebc2fd1ce96fb0d")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_e57490eb4ed66286")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4cb27894eb7dd04b")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_0840a0028b56db86")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_d8b3f8c8c84eb122")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_0840a0028b56db86")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_539c8b18ffea60bb")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_UPDATE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_c093327f3e1b8ca4")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_c8a36ae01dbe5da2")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_635b291856cc3eef")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_926d77c247f3ebbf")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_NEW()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_1a181aa64cb98392")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4ebc2fd1ce96fb0d")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_e57490eb4ed66286")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_4cb27894eb7dd04b")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_0840a0028b56db86")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_d8b3f8c8c84eb122")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_0840a0028b56db86")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_539c8b18ffea60bb")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_UPDATE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_c093327f3e1b8ca4")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_c8a36ae01dbe5da2")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_635b291856cc3eef")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_926d77c247f3ebbf")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(WorkFlowsTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N67372
+        jr_caught(jx_N67372)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(WorkFlowsTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(WorkFlowsTag__uget_pageContext(this_v), l_e)
         return WorkFlowsTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

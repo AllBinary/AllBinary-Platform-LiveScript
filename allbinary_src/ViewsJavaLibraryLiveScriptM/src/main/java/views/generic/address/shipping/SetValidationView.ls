@@ -17,9 +17,14 @@
 # jclass SetValidationView extends ShippingAddressView implements ValidationComponentInterface
 SetValidationView__sinit = 0
 SetValidationView__clinit = ->
+    if (SetValidationView__sinit == 2) then return jr_clinitErroneous(jcid_SetValidationView)
     if (SetValidationView__sinit != 0) then return 0
     SetValidationView__sinit := 1
-    ShippingAddressView__clinit()
+    try
+        ShippingAddressView__clinit()
+    catch jx_clinit
+        SetValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SetValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SetValidationView__initFields = (this_v) ->
 SetValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     ShippingAddressView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     SetValidationView__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ SetValidationView__new_1 = (p_transformInfoInterface) ->
     SetValidationView__clinit()
     this_v = jnew(jcid_SetValidationView, jsize_SetValidationView)
     SetValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 SetValidationView__m_isValid_0 = (this_v) ->
@@ -51,7 +54,7 @@ SetValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-SetValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+SetValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

@@ -18,9 +18,14 @@
 # jfield AdvertisementCampaign hashMap
 AdvertisementCampaign__sinit = 0
 AdvertisementCampaign__clinit = ->
+    if (AdvertisementCampaign__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementCampaign)
     if (AdvertisementCampaign__sinit != 0) then return 0
     AdvertisementCampaign__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvertisementCampaign__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementCampaign__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AdvertisementCampaign__initFields = (this_v) ->
 AdvertisementCampaign__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementCampaign__initFields(this_v)
     AdvertisementCampaign__uset_hashMap(this_v, l_hashMap)
     return 0
@@ -38,7 +42,6 @@ AdvertisementCampaign__new_1 = (p_hashMap) ->
     AdvertisementCampaign__clinit()
     this_v = jnew(jcid_AdvertisementCampaign, jsize_AdvertisementCampaign)
     AdvertisementCampaign__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementCampaign__m_getComponent_0 = (this_v) ->
@@ -52,16 +55,14 @@ AdvertisementCampaign__m_getName_0 = (this_v) ->
 AdvertisementCampaign__m_setComponentName_1__pS = (this_v, p_name) ->
     l_name = p_name
     jm_put_2__hSS(AdvertisementCampaign__uget_hashMap(this_v), DynamicObjectData__sget_NAME(), l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 AdvertisementCampaign__m_setName_1__pS = (this_v, p_name) ->
     l_name = p_name
     jm_put_2__hSS(AdvertisementCampaign__uget_hashMap(this_v), jgetf_NAME(AdvertisementCampaignData__s_getInstance_0()), l_name)
-    if (jexc != 0) then return 0
     return 0
     0
-AdvertisementCampaign__m_search_1__pO = (this_v, p_advertisementSearchInterface) ->
+AdvertisementCampaign__m_search_1__pO__xAdvertisementSearchInterface = (this_v, p_advertisementSearchInterface) ->
     l_advertisementSearchInterface = p_advertisementSearchInterface
     return 0
     return 0

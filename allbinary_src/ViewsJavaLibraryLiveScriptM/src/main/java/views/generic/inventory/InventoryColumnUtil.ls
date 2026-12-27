@@ -28,29 +28,30 @@ InventoryColumnUtil__sset_instance = (v) ->
     return v
     0
 InventoryColumnUtil__clinit = ->
+    if (InventoryColumnUtil__sinit == 2) then return jr_clinitErroneous(jcid_InventoryColumnUtil)
     if (InventoryColumnUtil__sinit != 0) then return 0
     InventoryColumnUtil__sinit := 1
-    Object__clinit()
-    InventoryColumnUtil__sv_instance := InventoryColumnUtil__new_0()
+    try
+        Object__clinit()
+        InventoryColumnUtil__sv_instance := InventoryColumnUtil__new_0()
+    catch jx_clinit
+        InventoryColumnUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryColumnUtil__initFields = (this_v) ->
     InventoryColumnUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InventoryColumnUtil__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InventoryColumnUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InventoryColumnUtil__initFields(this_v)
     0
 InventoryColumnUtil__new_0 = ->
     InventoryColumnUtil__clinit()
     this_v = jnew(jcid_InventoryColumnUtil, jsize_InventoryColumnUtil)
     InventoryColumnUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventoryColumnUtil__s_getInstance_0 = ->
@@ -58,32 +59,23 @@ InventoryColumnUtil__s_getInstance_0 = ->
     return InventoryColumnUtil__sget_instance()
     return 0
     0
-InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = (this_v, p_inventoryEntity, p_category, p_column) ->
+InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = (this_v, p_inventoryEntity, p_category, p_column) ->
     l_inventoryEntity = p_inventoryEntity
     l_category = p_category
     l_column = p_column
-    jm_putF_3__hSOS(InventoryColumnUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ea1d2fa6552b171e")), l_category), this_v, jr_str(jr_lit("jls_b1d13cd5d90ef3da")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InventoryColumnUtil_String(InventoryColumnUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ea1d2fa6552b171e")), l_category), this_v, jr_str(jr_lit("jls_b1d13cd5d90ef3da")))
     l_keywords = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_vectorOfHashMaps = jm_getAllRows_0(l_inventoryEntity)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vectorOfHashMaps)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N71716 = 1
+    jfirst_N73038 = 1
     loop
-        if (!(jfirst_N71716 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71716 = 0
+        if (!(jfirst_N73038 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73038 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_hashMap = jm_get_1__hI(l_vectorOfHashMaps, l_index)
-        if (jexc != 0) then break
         l_categoryName = jm_get_1__hS(l_hashMap, jgetf_CATEGORY(InventoryColumnUtil__uget_basicItemData(this_v)))
-        if (jexc != 0) then break
-        if ((if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_categoryName)) != 0) && (jm_startsWith_1__hS(l_categoryName, l_category) != 0)) then 1 else 0) != 0)
-            jm_add_1__hU(l_keywords, jm_get_1__hS(l_hashMap, l_column))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_categoryName)) != 0) && (jm_startsWith_1__hS(l_categoryName, l_category) != 0)) then 1 else 0) != 0) then jm_add_1__hO__xObject(l_keywords, jm_get_1__hS(l_hashMap, l_column))
     return l_keywords
     return 0
     0

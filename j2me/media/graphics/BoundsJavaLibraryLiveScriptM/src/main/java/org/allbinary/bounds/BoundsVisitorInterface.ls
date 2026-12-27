@@ -23,8 +23,14 @@
 # jabstract BoundsVisitorInterface minY_0
 BoundsVisitorInterface__sinit = 0
 BoundsVisitorInterface__clinit = ->
+    if (BoundsVisitorInterface__sinit == 2) then return jr_clinitErroneous(jcid_BoundsVisitorInterface)
     if (BoundsVisitorInterface__sinit != 0) then return 0
     BoundsVisitorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BoundsVisitorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

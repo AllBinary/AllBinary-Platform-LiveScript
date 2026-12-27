@@ -10,58 +10,42 @@
 # jfield AbDatabaseManagement logUtil commonStrings sqlCommandLog GRANT_ALL DOT_STAR TO AT_LOCALHOST IDENTIFIED_BY WITH_GRANT_OPTION FAILED GET_HOST_NAME METHOD_ADD_USER METHOD_ADD_USERS METHOD_ADD_DB METHOD_ADD_DATABASES METHOD_ADD_TABLES UNABLE_TO_CREATE_USER UNABLE_TO_CREATE_DATABASE UNABLE_TO_CREATE_TABLES ADD_TABLES_RESULTS_LABEL
 AbDatabaseManagement__sinit = 0
 AbDatabaseManagement__clinit = ->
+    if (AbDatabaseManagement__sinit == 2) then return jr_clinitErroneous(jcid_AbDatabaseManagement)
     if (AbDatabaseManagement__sinit != 0) then return 0
     AbDatabaseManagement__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        AbDatabaseManagement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbDatabaseManagement__initFields = (this_v) ->
     AbDatabaseManagement__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_sqlCommandLog(this_v, StringMaker__new_0())
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_GRANT_ALL(this_v, jr_str(jr_lit("jls_5d10b8b946f94326")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_DOT_STAR(this_v, jr_str(jr_lit("jls_7280f6c33af05be9")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_TO(this_v, jr_str(jr_lit("jls_62ed6cb1fd3b3101")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_AT_LOCALHOST(this_v, jr_str(jr_lit("jls_5ad0dd750789a171")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_IDENTIFIED_BY(this_v, jr_str(jr_lit("jls_c45da3d64b8cd9cf")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_WITH_GRANT_OPTION(this_v, jr_str(jr_lit("jls_741993557f41502f")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_FAILED(this_v, jr_str(jr_lit("jls_8c016918c402658d")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_GET_HOST_NAME(this_v, jr_str(jr_lit("jls_dc3283c541406b54")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_METHOD_ADD_USER(this_v, jr_str(jr_lit("jls_c97ef150e302c2f5")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_METHOD_ADD_USERS(this_v, jr_str(jr_lit("jls_d8197bad09065c3a")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_METHOD_ADD_DB(this_v, jr_str(jr_lit("jls_9e6b25d7194420ae")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_METHOD_ADD_DATABASES(this_v, jr_str(jr_lit("jls_28b26c3345447d34")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_METHOD_ADD_TABLES(this_v, jr_str(jr_lit("jls_21ff5c1a24463794")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_UNABLE_TO_CREATE_USER(this_v, jr_str(jr_lit("jls_b53c0fb85fe28204")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_UNABLE_TO_CREATE_DATABASE(this_v, jr_str(jr_lit("jls_de49822cf547dec5")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_UNABLE_TO_CREATE_TABLES(this_v, jr_str(jr_lit("jls_4611738f729b7706")))
-    if (jexc != 0) then return 0
     AbDatabaseManagement__uset_ADD_TABLES_RESULTS_LABEL(this_v, jr_str(jr_lit("jls_d5c4dd5877da7ffe")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbDatabaseManagement__init_1 = (this_v, p_databaseConnectionInfoInterface) ->
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     AbSqlBean__init_1(this_v, l_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     AbDatabaseManagement__initFields(this_v)
     return 0
     0
@@ -69,13 +53,11 @@ AbDatabaseManagement__new_1 = (p_databaseConnectionInfoInterface) ->
     AbDatabaseManagement__clinit()
     this_v = jnew(jcid_AbDatabaseManagement, jsize_AbDatabaseManagement)
     AbDatabaseManagement__init_1(this_v, p_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbDatabaseManagement__init_b_1 = (this_v, p_connectionInfo) ->
     l_connectionInfo = p_connectionInfo
     AbSqlBean__init_1(this_v, l_connectionInfo)
-    if (jexc != 0) then return 0
     AbDatabaseManagement__initFields(this_v)
     return 0
     0
@@ -83,22 +65,22 @@ AbDatabaseManagement__new_b_1 = (p_connectionInfo) ->
     AbDatabaseManagement__clinit()
     this_v = jnew(jcid_AbDatabaseManagement, jsize_AbDatabaseManagement)
     AbDatabaseManagement__init_b_1(this_v, p_connectionInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbDatabaseManagement__m_getHostName_0 = (this_v) ->
-    loop
-        l_addr = InetAddress__s_getLocalHost_0()
-        if (jexc != 0) then break
-        return jm_getHostName_0(l_addr)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_addr = InetAddress__s_getLocalHost_0()
+            return jm_getHostName_0(l_addr)
+            break
+    catch jx_N71333
+        jr_caught(jx_N71333)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this_v), AbDatabaseManagement__uget_FAILED(this_v), this_v, AbDatabaseManagement__uget_GET_HOST_NAME(this_v), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AbDatabaseManagement_String_Exception(AbDatabaseManagement__uget_logUtil(this_v), AbDatabaseManagement__uget_FAILED(this_v), this_v, AbDatabaseManagement__uget_GET_HOST_NAME(this_v), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbDatabaseManagement__m_addDbUser_4__pSSSS = (this_v, p_hostName, p_db, p_userName, p_password) ->
@@ -107,33 +89,19 @@ AbDatabaseManagement__m_addDbUser_4__pSSSS = (this_v, p_hostName, p_db, p_userNa
     l_userName = p_userName
     l_password = p_password
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_GRANT_ALL(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_db)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_DOT_STAR(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_TO(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_userName)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_hostName)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_IDENTIFIED_BY(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_password)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AbDatabaseManagement__uget_WITH_GRANT_OPTION(this_v))
-    if (jexc != 0) then return 0
     l_sqlStatement = jm_toString_0(l_stringBuffer)
-    if (jexc != 0) then return 0
     jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), l_sqlStatement)
-    if (jexc != 0) then return 0
     jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     AbSqlBean__m_executeSQLStatement_1__hS(this_v, l_sqlStatement)
-    if (jexc != 0) then return 0
     return 1
     return 0
     0
@@ -141,44 +109,41 @@ AbDatabaseManagement__m_addDbUser_3__pSSS = (this_v, p_db, p_userName, p_passwor
     l_db = p_db
     l_userName = p_userName
     l_password = p_password
-    loop
-        jm_addDbUser_4__hSSSS(this_v, AbDatabaseManagement__uget_AT_LOCALHOST(this_v), l_db, l_userName, l_password)
-        if (jexc != 0) then break
-        l_hostName = jm_getHostName_0(this_v)
-        if (jexc != 0) then break
-        if ((if (l_hostName != 0) then 1 else 0) != 0)
-            jm_addDbUser_4__hSSSS(this_v, l_hostName, l_db, l_userName, l_password)
-            if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDbUser_4__hSSSS(this_v, AbDatabaseManagement__uget_AT_LOCALHOST(this_v), l_db, l_userName, l_password)
+            l_hostName = jm_getHostName_0(this_v)
+            if ((if (l_hostName != 0) then 1 else 0) != 0) then jm_addDbUser_4__hSSSS(this_v, l_hostName, l_db, l_userName, l_password)
+            return 1
+            break
+    catch jx_N72135
+        jr_caught(jx_N72135)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this_v), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER(this_v), l_userName), this_v, AbDatabaseManagement__uget_METHOD_ADD_USER(this_v), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AbDatabaseManagement_String_Exception(AbDatabaseManagement__uget_logUtil(this_v), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER(this_v), l_userName), this_v, AbDatabaseManagement__uget_METHOD_ADD_USER(this_v), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbDatabaseManagement__m_addDb_1__pS = (this_v, p_db) ->
     l_db = p_db
-    loop
-        l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this_v)), l_db)
-        jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), l_sqlStatement)
-        if (jexc != 0) then break
-        jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps(this_v)))
-        if (jexc != 0) then break
-        AbSqlBean__m_executeSQLStatement_1__hS(this_v, l_sqlStatement)
-        if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings(this_v)), l_db)
+            jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), l_sqlStatement)
+            jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog(this_v), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps(this_v)))
+            AbSqlBean__m_executeSQLStatement_1__hS(this_v, l_sqlStatement)
+            return 1
+            break
+    catch jx_N72513
+        jr_caught(jx_N72513)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil(this_v), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE(this_v), l_db), this_v, AbDatabaseManagement__uget_METHOD_ADD_DB(this_v), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AbDatabaseManagement_String_Exception(AbDatabaseManagement__uget_logUtil(this_v), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE(this_v), l_db), this_v, AbDatabaseManagement__uget_METHOD_ADD_DB(this_v), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

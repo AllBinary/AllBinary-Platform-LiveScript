@@ -47,12 +47,17 @@ UserConfigurationData__sset_ENCRYPTED_EXTENSION = (v) ->
     return v
     0
 UserConfigurationData__clinit = ->
+    if (UserConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_UserConfigurationData)
     if (UserConfigurationData__sinit != 0) then return 0
     UserConfigurationData__sinit := 1
-    Object__clinit()
-    UserConfigurationData__sv_NAME := jr_str(jr_lit("jls_b50193c356b42886"))
-    UserConfigurationData__sv_UNCRYPTED_EXTENSION := jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
-    UserConfigurationData__sv_ENCRYPTED_EXTENSION := jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+    try
+        Object__clinit()
+        UserConfigurationData__sv_NAME := jr_str(jr_lit("jls_b50193c356b42886"))
+        UserConfigurationData__sv_UNCRYPTED_EXTENSION := jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+        UserConfigurationData__sv_ENCRYPTED_EXTENSION := jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+    catch jx_clinit
+        UserConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserConfigurationData__initFields = (this_v) ->
@@ -60,7 +65,6 @@ UserConfigurationData__initFields = (this_v) ->
     0
 UserConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserConfigurationData__initFields(this_v)
     return 0
     0
@@ -68,7 +72,6 @@ UserConfigurationData__new_0 = ->
     UserConfigurationData__clinit()
     this_v = jnew(jcid_UserConfigurationData, jsize_UserConfigurationData)
     UserConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

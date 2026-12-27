@@ -17,9 +17,14 @@
 # jclass ValidationView extends BillingAddressesView implements ValidationComponentInterface
 ValidationView__sinit = 0
 ValidationView__clinit = ->
+    if (ValidationView__sinit == 2) then return jr_clinitErroneous(jcid_ValidationView)
     if (ValidationView__sinit != 0) then return 0
     ValidationView__sinit := 1
-    BillingAddressesView__clinit()
+    try
+        BillingAddressesView__clinit()
+    catch jx_clinit
+        ValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ValidationView__initFields = (this_v) ->
 ValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     BillingAddressesView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     ValidationView__initFields(this_v)
     return 0
     0
@@ -36,14 +40,11 @@ ValidationView__new_1 = (p_transformInfoInterface) ->
     ValidationView__clinit()
     this_v = jnew(jcid_ValidationView, jsize_ValidationView)
     ValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ValidationView__m_isValid_0 = (this_v) ->
     l_billingAddressesEntity = BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
     ValidationView__uset_streetAddresses(this_v, jm_get_0(l_billingAddressesEntity))
-    if (jexc != 0) then return 0
     if ((if (ValidationView__uget_streetAddresses(this_v) == 0) then 1 else 0) != 0) then return 0
     if ((if (jm_size_0(ValidationView__uget_streetAddresses(this_v)) < 1) then 1 else 0) != 0) then return 0
     return 1
@@ -57,7 +58,7 @@ ValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-ValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+ValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

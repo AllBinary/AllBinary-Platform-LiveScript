@@ -28,25 +28,24 @@ StringUtil__sset_instance = (v) ->
     return v
     0
 StringUtil__clinit = ->
+    if (StringUtil__sinit == 2) then return jr_clinitErroneous(jcid_StringUtil)
     if (StringUtil__sinit != 0) then return 0
     StringUtil__sinit := 1
-    Object__clinit()
-    StringUtil__sv_instance := StringUtil__new_0()
+    try
+        Object__clinit()
+        StringUtil__sv_instance := StringUtil__new_0()
+    catch jx_clinit
+        StringUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StringUtil__initFields = (this_v) ->
     StringUtil__uset_INIT_STRING(this_v, jr_newString1(jr_str(jr_lit("jls_d41d8cd98f00b204"))))
-    if (jexc != 0) then return 0
     StringUtil__uset_NULL_STRING(this_v, jr_str(jr_lit("jls_996790c0ce101632")))
-    if (jexc != 0) then return 0
     StringUtil__uset_EMPTY_STRING(this_v, jr_str(jr_lit("jls_d41d8cd98f00b204")))
-    if (jexc != 0) then return 0
     StringUtil__uset_ONE_EMPTY_STRING_ARRAY(this_v, jr_arrayOfL([StringUtil__uget_EMPTY_STRING(this_v)]))
-    if (jexc != 0) then return 0
     StringUtil__uset_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS(this_v, jr_newArray2(0, 0))
-    if (jexc != 0) then return 0
     StringUtil__uset_stringArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 StringUtil__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ StringUtil__s_getInstance_0 = ->
     0
 StringUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StringUtil__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ StringUtil__new_0 = ->
     StringUtil__clinit()
     this_v = jnew(jcid_StringUtil, jsize_StringUtil)
     StringUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StringUtil__m_getNonNull_1__pS = (this_v, p_string) ->
@@ -81,7 +78,6 @@ StringUtil__m_count_2__pSC = (this_v, p_string, p_aChar) ->
     l_aChar = p_aChar
     l_count = 0
     l_size = jm_length_0(l_string)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N66891 = 1
     loop
@@ -89,11 +85,10 @@ StringUtil__m_count_2__pSC = (this_v, p_string, p_aChar) ->
         jfirst_N66891 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         if ((if (jm_charAt_1__hI(l_string, l_index) == l_aChar) then 1 else 0) != 0) then l_count = ji((l_count + 1))
-    if (jexc != 0) then return 0
     return l_count
     return 0
     0
-StringUtil__m_toString_1__pO = (this_v, p_anyType) ->
+StringUtil__m_toString_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     if ((if (l_anyType != 0) then 1 else 0) != 0)
         return jm_toString_0(l_anyType)

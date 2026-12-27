@@ -28,17 +28,20 @@ FilePathData__sset_instance = (v) ->
     return v
     0
 FilePathData__clinit = ->
+    if (FilePathData__sinit == 2) then return jr_clinitErroneous(jcid_FilePathData)
     if (FilePathData__sinit != 0) then return 0
     FilePathData__sinit := 1
-    Object__clinit()
-    FilePathData__sv_instance := FilePathData__new_0()
+    try
+        Object__clinit()
+        FilePathData__sv_instance := FilePathData__new_0()
+    catch jx_clinit
+        FilePathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FilePathData__initFields = (this_v) ->
     FilePathData__uset_SEPARATORCHAR(this_v, File__sget_separatorChar())
-    if (jexc != 0) then return 0
     FilePathData__uset_PATH_START(this_v, File__sget_separator())
-    if (jexc != 0) then return 0
     return 0
     0
 FilePathData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ FilePathData__s_getInstance_0 = ->
     0
 FilePathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FilePathData__initFields(this_v)
     if ((if (File__sget_separatorChar() == 92) then 1 else 0) != 0) then FilePathData__uset_PATH_START(this_v, jr_concat(File__sget_separator(), File__sget_separator()))
     return 0
@@ -57,7 +59,6 @@ FilePathData__new_0 = ->
     FilePathData__clinit()
     this_v = jnew(jcid_FilePathData, jsize_FilePathData)
     FilePathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

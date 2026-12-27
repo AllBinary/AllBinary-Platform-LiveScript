@@ -17,9 +17,14 @@
 # jclass NoGeographicMapCellPositionFactoryInitVisitor extends Object implements GeographicMapCellPositionFactoryInitVisitorInterface
 NoGeographicMapCellPositionFactoryInitVisitor__sinit = 0
 NoGeographicMapCellPositionFactoryInitVisitor__clinit = ->
+    if (NoGeographicMapCellPositionFactoryInitVisitor__sinit == 2) then return jr_clinitErroneous(jcid_NoGeographicMapCellPositionFactoryInitVisitor)
     if (NoGeographicMapCellPositionFactoryInitVisitor__sinit != 0) then return 0
     NoGeographicMapCellPositionFactoryInitVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NoGeographicMapCellPositionFactoryInitVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoGeographicMapCellPositionFactoryInitVisitor__initFields = (this_v) ->
@@ -27,17 +32,15 @@ NoGeographicMapCellPositionFactoryInitVisitor__initFields = (this_v) ->
     0
 NoGeographicMapCellPositionFactoryInitVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoGeographicMapCellPositionFactoryInitVisitor__initFields(this_v)
     0
 NoGeographicMapCellPositionFactoryInitVisitor__new_0 = ->
     NoGeographicMapCellPositionFactoryInitVisitor__clinit()
     this_v = jnew(jcid_NoGeographicMapCellPositionFactoryInitVisitor, jsize_NoGeographicMapCellPositionFactoryInitVisitor)
     NoGeographicMapCellPositionFactoryInitVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = (this_v, p_tiledLayer, p_cellPosition) ->
+NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__xAllBinaryTiledLayer_GeographicMapCellPosition = (this_v, p_tiledLayer, p_cellPosition) ->
     l_tiledLayer = p_tiledLayer
     l_cellPosition = p_cellPosition
     return 0

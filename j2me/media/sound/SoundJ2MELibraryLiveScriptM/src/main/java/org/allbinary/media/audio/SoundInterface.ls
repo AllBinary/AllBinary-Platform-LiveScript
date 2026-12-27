@@ -20,8 +20,14 @@
 # jabstract SoundInterface init_0
 SoundInterface__sinit = 0
 SoundInterface__clinit = ->
+    if (SoundInterface__sinit == 2) then return jr_clinitErroneous(jcid_SoundInterface)
     if (SoundInterface__sinit != 0) then return 0
     SoundInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SoundInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

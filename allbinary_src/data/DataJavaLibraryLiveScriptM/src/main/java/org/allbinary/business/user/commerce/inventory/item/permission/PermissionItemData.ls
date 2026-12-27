@@ -77,15 +77,20 @@ PermissionItemData__sset_REMOTE_ADDR = (v) ->
     return v
     0
 PermissionItemData__clinit = ->
+    if (PermissionItemData__sinit == 2) then return jr_clinitErroneous(jcid_PermissionItemData)
     if (PermissionItemData__sinit != 0) then return 0
     PermissionItemData__sinit := 1
-    Object__clinit()
-    PermissionItemData__sv_WHO := jr_str(jr_lit("jls_a7dd7357f586158f"))
-    PermissionItemData__sv_WHAT := jr_str(jr_lit("jls_9052e0503b7480f7"))
-    PermissionItemData__sv_TYPE := jr_str(jr_lit("jls_2105e9fd558566e4"))
-    PermissionItemData__sv_START_TIME := jr_str(jr_lit("jls_d95163e3e31c52af"))
-    PermissionItemData__sv_END_TIME := jr_str(jr_lit("jls_3f866056352c4ade"))
-    PermissionItemData__sv_REMOTE_ADDR := jr_str(jr_lit("jls_43b042de469ff456"))
+    try
+        Object__clinit()
+        PermissionItemData__sv_WHO := jr_str(jr_lit("jls_a7dd7357f586158f"))
+        PermissionItemData__sv_WHAT := jr_str(jr_lit("jls_9052e0503b7480f7"))
+        PermissionItemData__sv_TYPE := jr_str(jr_lit("jls_2105e9fd558566e4"))
+        PermissionItemData__sv_START_TIME := jr_str(jr_lit("jls_d95163e3e31c52af"))
+        PermissionItemData__sv_END_TIME := jr_str(jr_lit("jls_3f866056352c4ade"))
+        PermissionItemData__sv_REMOTE_ADDR := jr_str(jr_lit("jls_43b042de469ff456"))
+    catch jx_clinit
+        PermissionItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PermissionItemData__initFields = (this_v) ->
@@ -93,14 +98,12 @@ PermissionItemData__initFields = (this_v) ->
     0
 PermissionItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PermissionItemData__initFields(this_v)
     0
 PermissionItemData__new_0 = ->
     PermissionItemData__clinit()
     this_v = jnew(jcid_PermissionItemData, jsize_PermissionItemData)
     PermissionItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

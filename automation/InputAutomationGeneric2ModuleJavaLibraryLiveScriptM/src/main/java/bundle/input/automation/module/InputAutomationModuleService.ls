@@ -18,9 +18,14 @@
 # jfield InputAutomationModuleService inputAutomationModuleInterfaceArray
 InputAutomationModuleService__sinit = 0
 InputAutomationModuleService__clinit = ->
+    if (InputAutomationModuleService__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationModuleService)
     if (InputAutomationModuleService__sinit != 0) then return 0
     InputAutomationModuleService__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationModuleService__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationModuleService__initFields = (this_v) ->
@@ -29,24 +34,21 @@ InputAutomationModuleService__initFields = (this_v) ->
 InputAutomationModuleService__init_1 = (this_v, p_inputAutomationModuleInterfaceArray) ->
     l_inputAutomationModuleInterfaceArray = p_inputAutomationModuleInterfaceArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModuleService__initFields(this_v)
-    jm_setInputAutomationModuleInterfaceArray_1__hA(this_v, l_inputAutomationModuleInterfaceArray)
-    if (jexc != 0) then return 0
+    jm_setInputAutomationModuleInterfaceArray_1__hA__xInputAutomationModuleFactoryInterfaceA(this_v, l_inputAutomationModuleInterfaceArray)
     return 0
     0
 InputAutomationModuleService__new_1 = (p_inputAutomationModuleInterfaceArray) ->
     InputAutomationModuleService__clinit()
     this_v = jnew(jcid_InputAutomationModuleService, jsize_InputAutomationModuleService)
     InputAutomationModuleService__init_1(this_v, p_inputAutomationModuleInterfaceArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationModuleService__m_getInputAutomationModuleInterfaceArray_0 = (this_v) ->
     return InputAutomationModuleService__uget_inputAutomationModuleInterfaceArray(this_v)
     return 0
     0
-InputAutomationModuleService__m_setInputAutomationModuleInterfaceArray_1__pA = (this_v, p_inputAutomationModuleInterfaceArray) ->
+InputAutomationModuleService__m_setInputAutomationModuleInterfaceArray_1__pA__xInputAutomationModuleFactoryInterfaceA = (this_v, p_inputAutomationModuleInterfaceArray) ->
     l_inputAutomationModuleInterfaceArray = p_inputAutomationModuleInterfaceArray
     InputAutomationModuleService__uset_inputAutomationModuleInterfaceArray(this_v, l_inputAutomationModuleInterfaceArray)
     return 0

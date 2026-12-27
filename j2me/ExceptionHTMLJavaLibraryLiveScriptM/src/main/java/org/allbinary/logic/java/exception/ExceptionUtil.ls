@@ -38,16 +38,20 @@ ExceptionUtil__sset_PRETEND_EXCEPTION = (v) ->
     return v
     0
 ExceptionUtil__clinit = ->
+    if (ExceptionUtil__sinit == 2) then return jr_clinitErroneous(jcid_ExceptionUtil)
     if (ExceptionUtil__sinit != 0) then return 0
     ExceptionUtil__sinit := 1
-    Object__clinit()
-    ExceptionUtil__sv_instance := ExceptionUtil__new_0()
-    ExceptionUtil__sv_PRETEND_EXCEPTION := Exception__new_1(jr_str(jr_lit("jls_53e6509602514db1")))
+    try
+        Object__clinit()
+        ExceptionUtil__sv_instance := ExceptionUtil__new_0()
+        ExceptionUtil__sv_PRETEND_EXCEPTION := Exception__new_1(jr_str(jr_lit("jls_53e6509602514db1")))
+    catch jx_clinit
+        ExceptionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExceptionUtil__initFields = (this_v) ->
     ExceptionUtil__uset_NONE(this_v, jr_str(jr_lit("jls_9ef989fb7646336d")))
-    if (jexc != 0) then return 0
     return 0
     0
 ExceptionUtil__s_getInstance_0 = ->
@@ -57,7 +61,6 @@ ExceptionUtil__s_getInstance_0 = ->
     0
 ExceptionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ExceptionUtil__initFields(this_v)
     return 0
     0
@@ -65,13 +68,11 @@ ExceptionUtil__new_0 = ->
     ExceptionUtil__clinit()
     this_v = jnew(jcid_ExceptionUtil, jsize_ExceptionUtil)
     ExceptionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ExceptionUtil__m_getStackTrace_1__pO = (this_v, p_e) ->
+ExceptionUtil__m_getStackTrace_1__pO__xThrowable = (this_v, p_e) ->
     l_e = p_e
-    jm_printStackTrace_0(l_e)
-    if (jexc != 0) then return 0
+    if ((if (l_e != 0) then 1 else 0) != 0) then jm_printStackTrace_0(l_e)
     return ExceptionUtil__uget_NONE(this_v)
     return 0
     0

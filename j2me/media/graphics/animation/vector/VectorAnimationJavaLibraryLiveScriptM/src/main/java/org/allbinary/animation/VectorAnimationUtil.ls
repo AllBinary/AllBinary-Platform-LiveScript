@@ -27,10 +27,15 @@ VectorAnimationUtil__sset_instance = (v) ->
     return v
     0
 VectorAnimationUtil__clinit = ->
+    if (VectorAnimationUtil__sinit == 2) then return jr_clinitErroneous(jcid_VectorAnimationUtil)
     if (VectorAnimationUtil__sinit != 0) then return 0
     VectorAnimationUtil__sinit := 1
-    Object__clinit()
-    VectorAnimationUtil__sv_instance := VectorAnimationUtil__new_0()
+    try
+        Object__clinit()
+        VectorAnimationUtil__sv_instance := VectorAnimationUtil__new_0()
+    catch jx_clinit
+        VectorAnimationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorAnimationUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ VectorAnimationUtil__s_getInstance_0 = ->
     0
 VectorAnimationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VectorAnimationUtil__initFields(this_v)
     return 0
     0
@@ -51,16 +55,13 @@ VectorAnimationUtil__new_0 = ->
     VectorAnimationUtil__clinit()
     this_v = jnew(jcid_VectorAnimationUtil, jsize_VectorAnimationUtil)
     VectorAnimationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = (this_v, p_vector, p_pointsPerFrame) ->
+VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = (this_v, p_vector, p_pointsPerFrame) ->
     l_vector = p_vector
     l_pointsPerFrame = p_pointsPerFrame
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_points = jr_newArray3(l_size, l_pointsPerFrame, 2)
-    if (jexc != 0) then return 0
     l_nextBasicArrayList = 0
     l_framePoints = 0
     l_index = 0
@@ -70,9 +71,7 @@ VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__
         jfirst_N66680 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
-        if (jexc != 0) then break
-        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this_v, l_nextBasicArrayList)
-        if (jexc != 0) then break
+        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this_v, l_nextBasicArrayList)
         l_pointIndex = 0
         jfirst_N66784 = 1
         loop
@@ -80,20 +79,14 @@ VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__
             jfirst_N66784 = 0
             if (!((if (l_pointIndex < jr_alen(l_framePoints)) then 1 else 0) != 0)) then break
             jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 0, jr_aget(jr_aget(l_framePoints, l_pointIndex), 0))
-            if (jexc != 0) then break
             jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 1, jr_aget(jr_aget(l_framePoints, l_pointIndex), 1))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return l_points
     return 0
     0
-VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = (this_v, p_vector) ->
+VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = (this_v, p_vector) ->
     l_vector = p_vector
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_points = jr_newArray3(l_size, 0, 0)
-    if (jexc != 0) then return 0
     l_nextBasicArrayList = 0
     l_framePoints = 0
     l_index = 0
@@ -103,11 +96,8 @@ VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = (this_v, p_ve
         jfirst_N67376 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
-        if (jexc != 0) then break
-        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this_v, l_nextBasicArrayList)
-        if (jexc != 0) then break
+        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList(this_v, l_nextBasicArrayList)
         jr_aset(l_points, l_index, jr_newArray2(jr_alen(l_framePoints), 2))
-        if (jexc != 0) then break
         l_pointIndex = 0
         jfirst_N67548 = 1
         loop
@@ -115,20 +105,14 @@ VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = (this_v, p_ve
             jfirst_N67548 = 0
             if (!((if (l_pointIndex < jr_alen(l_framePoints)) then 1 else 0) != 0)) then break
             jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 0, jr_aget(jr_aget(l_framePoints, l_pointIndex), 0))
-            if (jexc != 0) then break
             jr_aset(jr_aget(jr_aget(l_points, l_index), l_pointIndex), 1, jr_aget(jr_aget(l_framePoints, l_pointIndex), 1))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return l_points
     return 0
     0
-VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = (this_v, p_list) ->
+VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
     l_points = jr_newArray2(jm_size_0(l_list), 2)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N68045 = 1
     loop
@@ -136,12 +120,8 @@ VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = (this_v, p_li
         jfirst_N68045 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextPoint = jr_aget(jgetf_objectArray(l_list), l_index)
-        if (jexc != 0) then break
         jr_aset(jr_aget(l_points, l_index), 0, jm_getX_0(l_nextPoint))
-        if (jexc != 0) then break
         jr_aset(jr_aget(l_points, l_index), 1, jm_getY_0(l_nextPoint))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return l_points
     return 0
     0

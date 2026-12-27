@@ -48,12 +48,17 @@ WorkAreaDom__sset_FRAMES = (v) ->
     return v
     0
 WorkAreaDom__clinit = ->
+    if (WorkAreaDom__sinit == 2) then return jr_clinitErroneous(jcid_WorkAreaDom)
     if (WorkAreaDom__sinit != 0) then return 0
     WorkAreaDom__sinit := 1
-    Object__clinit()
-    WorkAreaDom__sv_WORKAREA := jr_str(jr_lit("jls_08d0ab8b58982ac8"))
-    WorkAreaDom__sv_NAME := jr_str(jr_lit("jls_6d3180078c082563"))
-    WorkAreaDom__sv_FRAMES := jr_str(jr_lit("jls_cc09be81aa83b97b"))
+    try
+        Object__clinit()
+        WorkAreaDom__sv_WORKAREA := jr_str(jr_lit("jls_08d0ab8b58982ac8"))
+        WorkAreaDom__sv_NAME := jr_str(jr_lit("jls_6d3180078c082563"))
+        WorkAreaDom__sv_FRAMES := jr_str(jr_lit("jls_cc09be81aa83b97b"))
+    catch jx_clinit
+        WorkAreaDom__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkAreaDom__initFields = (this_v) ->
@@ -62,37 +67,26 @@ WorkAreaDom__initFields = (this_v) ->
 WorkAreaDom__init_1 = (this_v, p_document) ->
     l_document = p_document
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkAreaDom__initFields(this_v)
     l_workAreaNodeList = jm_getElementsByTagName_1__hS(l_document, WorkAreaDom__uget_WORKAREA(this_v))
-    if (jexc != 0) then return 0
     if ((if (l_workAreaNodeList != 0) then 1 else 0) != 0)
         l_numberOfworkAreas = jm_getLength_0(l_workAreaNodeList)
-        if (jexc != 0) then return 0
         if ((if (l_numberOfworkAreas == 1) then 1 else 0) != 0)
             l_numberOfNodes = jm_getLength_0(l_workAreaNodeList)
-            if (jexc != 0) then return 0
             l_nameNode = jm_searchNodeList_2__hSU(DomHelper__s_getInstance_0(), WorkAreaDom__uget_NAME(this_v), jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0)))
-            if (jexc != 0) then return 0
             l_nameTextNode = jm_getFirstChild_0(l_nameNode)
-            if (jexc != 0) then return 0
             WorkAreaDom__uset_name(this_v, jm_getNodeValue_0(l_nameTextNode))
-            if (jexc != 0) then return 0
         else
             jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_c1c3b73e8ded2f1d")), jr_strOfLong(l_numberOfworkAreas))))
-            if (jexc != 0) then return 0
         WorkAreaDom__uset_canvasNodeList(this_v, jm_getChildrenWithoutTextNodes_2__hSU(DomHelper__s_getInstance_0(), WorkAreaDom__sget_FRAMES(), jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0))))
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_e4477ff0affd09d4"))))
-        if (jexc != 0) then return 0
     return 0
     0
 WorkAreaDom__new_1 = (p_document) ->
     WorkAreaDom__clinit()
     this_v = jnew(jcid_WorkAreaDom, jsize_WorkAreaDom)
     WorkAreaDom__init_1(this_v, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 WorkAreaDom__m_getName_0 = (this_v) ->

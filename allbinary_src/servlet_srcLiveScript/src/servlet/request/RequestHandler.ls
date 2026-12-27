@@ -18,86 +18,75 @@
 # jfield RequestHandler logUtil
 RequestHandler__sinit = 0
 RequestHandler__clinit = ->
+    if (RequestHandler__sinit == 2) then return jr_clinitErroneous(jcid_RequestHandler)
     if (RequestHandler__sinit != 0) then return 0
     RequestHandler__sinit := 1
-    HttpServlet__clinit()
+    try
+        HttpServlet__clinit()
+    catch jx_clinit
+        RequestHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RequestHandler__initFields = (this_v) ->
     RequestHandler__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RequestHandler__init_0 = (this_v) ->
     HttpServlet__init_0(this_v)
-    if (jexc != 0) then return 0
     return RequestHandler__initFields(this_v)
     0
 RequestHandler__new_0 = ->
     RequestHandler__clinit()
     this_v = jnew(jcid_RequestHandler, jsize_RequestHandler)
     RequestHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RequestHandler__m_init_1__pO = (this_v, p_config) ->
+RequestHandler__m_init_1__pO__xServletConfig = (this_v, p_config) ->
     l_config = p_config
-    HttpServlet__m_init_1__hO(this_v, l_config)
-    if (jexc != 0) then return 0
+    HttpServlet__m_init_1__hO__xServletConfig(this_v, l_config)
     return 0
     0
 RequestHandler__m_destroy_0 = (this_v) ->
     return 0
     0
-RequestHandler__m_processRequest_2__pOO = (this_v, p_request, p_response) ->
+RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    loop
-        jm_setContentType_1__hS(l_response, jr_str(jr_lit("jls_de3c08f84290d64c")))
-        if (jexc != 0) then break
-        l_out = jm_getWriter_0(l_response)
-        if (jexc != 0) then break
-        l_workflowInterface = RequestWorkFlowFactory__s_getInstance_4__hOOUU(l_request, l_response, jm_getServletConfig_0(this_v), jm_getServletContext_0(this_v))
-        if (jexc != 0) then break
-        if ((if (l_workflowInterface != 0) then 1 else 0) != 0)
-            jm_print_1__hU(l_out, jm_process_0(l_workflowInterface))
-            if (jexc != 0) then break
-        jm_flush_0(l_out)
-        if (jexc != 0) then break
-        jm_close_0(l_out)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            jm_setContentType_1__hS(l_response, jr_str(jr_lit("jls_de3c08f84290d64c")))
+            l_out = jm_getWriter_0(l_response)
+            l_workflowInterface = RequestWorkFlowFactory__s_getInstance_4__hOOUU(l_request, l_response, jm_getServletConfig_0(this_v), jm_getServletContext_0(this_v))
+            if ((if (l_workflowInterface != 0) then 1 else 0) != 0) then jm_print_1(l_out, jr_strOf(jm_process_0(l_workflowInterface)))
+            jm_flush_0(l_out)
+            jm_close_0(l_out)
+            break
+    catch jx_N68452
+        jr_caught(jx_N68452)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_531fa6280e9ae682")), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
-            if (jexc != 0) then return 0
-        jm_sendRedirect_1__hU(l_response, jgetf_LICENSEERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs(this_v)))))
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_RequestHandler_String_LicensingException(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_531fa6280e9ae682")), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
+        jm_sendRedirect_1__hU(l_response, URLGLOBALS__sget_LICENSEERRORPAGE())
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_2ad86cf2e0c72883")), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
-            if (jexc != 0) then return 0
-        jm_sendRedirect_1__hU(l_response, jgetf_ERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs(this_v)))))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_RequestHandler_String_Exception(RequestHandler__uget_logUtil(this_v), jr_str(jr_lit("jls_2ad86cf2e0c72883")), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
+        jm_sendRedirect_1__hU(l_response, URLGLOBALS__sget_ERRORPAGE())
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-RequestHandler__m_doGet_2__pOO = (this_v, p_request, p_response) ->
+RequestHandler__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
-RequestHandler__m_doPost_2__pOO = (this_v, p_request, p_response) ->
+RequestHandler__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
 RequestHandler__m_getServletInfo_0 = (this_v) ->

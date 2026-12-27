@@ -20,8 +20,14 @@
 # jabstract DemoGameMidletEventListener onDemoGameMidletEvent_1
 DemoGameMidletEventListener__sinit = 0
 DemoGameMidletEventListener__clinit = ->
+    if (DemoGameMidletEventListener__sinit == 2) then return jr_clinitErroneous(jcid_DemoGameMidletEventListener)
     if (DemoGameMidletEventListener__sinit != 0) then return 0
     DemoGameMidletEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DemoGameMidletEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

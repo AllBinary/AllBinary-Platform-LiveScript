@@ -49,8 +49,14 @@
 # jabstract BasicStoreFrontInterface getLastModified_0
 BasicStoreFrontInterface__sinit = 0
 BasicStoreFrontInterface__clinit = ->
+    if (BasicStoreFrontInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicStoreFrontInterface)
     if (BasicStoreFrontInterface__sinit != 0) then return 0
     BasicStoreFrontInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicStoreFrontInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield InputAutomationRobotInterfaceWrapper inputRobotInterface
 InputAutomationRobotInterfaceWrapper__sinit = 0
 InputAutomationRobotInterfaceWrapper__clinit = ->
+    if (InputAutomationRobotInterfaceWrapper__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotInterfaceWrapper)
     if (InputAutomationRobotInterfaceWrapper__sinit != 0) then return 0
     InputAutomationRobotInterfaceWrapper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationRobotInterfaceWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationRobotInterfaceWrapper__initFields = (this_v) ->
@@ -29,24 +34,21 @@ InputAutomationRobotInterfaceWrapper__initFields = (this_v) ->
 InputAutomationRobotInterfaceWrapper__init_1 = (this_v, p_inputRobotInterface) ->
     l_inputRobotInterface = p_inputRobotInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationRobotInterfaceWrapper__initFields(this_v)
-    jm_setInputRobotInterface_1__hO(this_v, l_inputRobotInterface)
-    if (jexc != 0) then return 0
+    jm_setInputRobotInterface_1__hO__xInputRobotInterface(this_v, l_inputRobotInterface)
     return 0
     0
 InputAutomationRobotInterfaceWrapper__new_1 = (p_inputRobotInterface) ->
     InputAutomationRobotInterfaceWrapper__clinit()
     this_v = jnew(jcid_InputAutomationRobotInterfaceWrapper, jsize_InputAutomationRobotInterfaceWrapper)
     InputAutomationRobotInterfaceWrapper__init_1(this_v, p_inputRobotInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationRobotInterfaceWrapper__m_getInputRobotInterface_0 = (this_v) ->
     return InputAutomationRobotInterfaceWrapper__uget_inputRobotInterface(this_v)
     return 0
     0
-InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO = (this_v, p_inputRobotInterface) ->
+InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO__xInputRobotInterface = (this_v, p_inputRobotInterface) ->
     l_inputRobotInterface = p_inputRobotInterface
     InputAutomationRobotInterfaceWrapper__uset_inputRobotInterface(this_v, l_inputRobotInterface)
     return 0

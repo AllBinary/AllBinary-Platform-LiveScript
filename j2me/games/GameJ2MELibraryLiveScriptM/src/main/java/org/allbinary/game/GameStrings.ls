@@ -28,45 +28,38 @@ GameStrings__sset_instance = (v) ->
     return v
     0
 GameStrings__clinit = ->
+    if (GameStrings__sinit == 2) then return jr_clinitErroneous(jcid_GameStrings)
     if (GameStrings__sinit != 0) then return 0
     GameStrings__sinit := 1
-    Object__clinit()
-    GameStrings__sv_instance := GameStrings__new_0()
+    try
+        Object__clinit()
+        GameStrings__sv_instance := GameStrings__new_0()
+    catch jx_clinit
+        GameStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameStrings__initFields = (this_v) ->
     GameStrings__uset_PROCESS_TICK(this_v, jr_str(jr_lit("jls_7aa250d1cde0b946")))
-    if (jexc != 0) then return 0
     GameStrings__uset_ON_GAME_INITIALIZED(this_v, jr_str(jr_lit("jls_b86d241cc8034a80")))
-    if (jexc != 0) then return 0
     GameStrings__uset_UPDATESURFACE(this_v, jr_str(jr_lit("jls_12d25b884e7c866c")))
-    if (jexc != 0) then return 0
     GameStrings__uset_ON_SET_DISPLAYABLE(this_v, jr_str(jr_lit("jls_f9e53fe7d6310af1")))
-    if (jexc != 0) then return 0
     GameStrings__uset_UNPAUSE(this_v, jr_str(jr_lit("jls_b5e08147607ee06a")))
-    if (jexc != 0) then return 0
     GameStrings__uset_TOGGLE_MENU(this_v, jr_str(jr_lit("jls_182cc78998756431")))
-    if (jexc != 0) then return 0
     GameStrings__uset_SET_GAME_OVER(this_v, jr_str(jr_lit("jls_5d33235d935bfb90")))
-    if (jexc != 0) then return 0
     GameStrings__uset_GAME_STATE(this_v, jr_str(jr_lit("jls_680cbd97a92df578")))
-    if (jexc != 0) then return 0
     GameStrings__uset_SET_GAME_STATE(this_v, jr_str(jr_lit("jls_33b5f03079ba4535")))
-    if (jexc != 0) then return 0
     GameStrings__uset_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(this_v, jr_str(jr_lit("jls_feb936e24b6f6493")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameStrings__initFields(this_v)
     0
 GameStrings__new_0 = ->
     GameStrings__clinit()
     this_v = jnew(jcid_GameStrings, jsize_GameStrings)
     GameStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameStrings__s_getInstance_0 = ->

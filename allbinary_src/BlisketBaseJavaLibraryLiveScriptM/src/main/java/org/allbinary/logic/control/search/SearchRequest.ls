@@ -18,9 +18,14 @@
 # jfield SearchRequest xslFile pageName contentType searchParams storeFront
 SearchRequest__sinit = 0
 SearchRequest__clinit = ->
+    if (SearchRequest__sinit == 2) then return jr_clinitErroneous(jcid_SearchRequest)
     if (SearchRequest__sinit != 0) then return 0
     SearchRequest__sinit := 1
-    AbContext__clinit()
+    try
+        AbContext__clinit()
+    catch jx_clinit
+        SearchRequest__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SearchRequest__initFields = (this_v) ->
@@ -34,7 +39,6 @@ SearchRequest__init_6 = (this_v, p_storeFront, p_searchParams, p_xslFile, p_cont
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     AbContext__init_2(this_v, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     SearchRequest__initFields(this_v)
     SearchRequest__uset_storeFront(this_v, l_storeFront)
     SearchRequest__uset_searchParams(this_v, l_searchParams)
@@ -47,15 +51,14 @@ SearchRequest__new_6 = (p_storeFront, p_searchParams, p_xslFile, p_contentType, 
     SearchRequest__clinit()
     this_v = jnew(jcid_SearchRequest, jsize_SearchRequest)
     SearchRequest__init_6(this_v, p_storeFront, p_searchParams, p_xslFile, p_contentType, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
-SearchRequest__m_setStoreFront_1__pO = (this_v, p_storeFront) ->
+SearchRequest__m_setStoreFront_1__pO__xStoreFrontInterface = (this_v, p_storeFront) ->
     l_storeFront = p_storeFront
     SearchRequest__uset_storeFront(this_v, l_storeFront)
     return 0
     0
-SearchRequest__m_setParams_1__pO = (this_v, p_searchParams) ->
+SearchRequest__m_setParams_1__pO__xSearchParams = (this_v, p_searchParams) ->
     l_searchParams = p_searchParams
     SearchRequest__uset_searchParams(this_v, l_searchParams)
     return 0
@@ -95,9 +98,9 @@ SearchRequest__m_getContentType_0 = (this_v) ->
     return SearchRequest__uget_contentType(this_v)
     return 0
     0
-SearchRequest__m_getFileBaseNameNode_1__pO = (this_v, p_document) ->
+SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(this_v))
+    return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_FILENAME(), jm_getFileBaseName_0(this_v))
     return 0
     0
 

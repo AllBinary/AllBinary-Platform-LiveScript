@@ -18,32 +18,31 @@
 # jfield WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
 WaypointPathRunnableBase__sinit = 0
 WaypointPathRunnableBase__clinit = ->
+    if (WaypointPathRunnableBase__sinit == 2) then return jr_clinitErroneous(jcid_WaypointPathRunnableBase)
     if (WaypointPathRunnableBase__sinit != 0) then return 0
     WaypointPathRunnableBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WaypointPathRunnableBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointPathRunnableBase__initFields = (this_v) ->
     WaypointPathRunnableBase__uset_layerDistanceUtil(this_v, LayerDistanceUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     WaypointPathRunnableBase__uset_pathFindingLayer(this_v, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
-    if (jexc != 0) then return 0
     WaypointPathRunnableBase__uset_targetPathFindingLayer(this_v, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
-    if (jexc != 0) then return 0
     WaypointPathRunnableBase__uset_priorityP(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointPathRunnableBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return WaypointPathRunnableBase__initFields(this_v)
     0
 WaypointPathRunnableBase__new_0 = ->
     WaypointPathRunnableBase__clinit()
     this_v = jnew(jcid_WaypointPathRunnableBase, jsize_WaypointPathRunnableBase)
     WaypointPathRunnableBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointPathRunnableBase__m_isRunning_0 = (this_v) ->
@@ -55,23 +54,21 @@ WaypointPathRunnableBase__m_setRunning_1__pZ = (this_v, p_isRunning) ->
     WaypointPathRunnableBase__uset_runningP(this_v, l_isRunning)
     return 0
     0
-WaypointPathRunnableBase__m_setThread_1__pO = (this_v, p_thread) ->
+WaypointPathRunnableBase__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     return 0
     0
-WaypointPathRunnableBase__m_setTargetLayer_1__pO = (this_v, p_waypointLayer) ->
+WaypointPathRunnableBase__m_setTargetLayer_1__pO__xPathFindingLayerInterface = (this_v, p_waypointLayer) ->
     l_waypointLayer = p_waypointLayer
     WaypointPathRunnableBase__uset_targetPathFindingLayer(this_v, l_waypointLayer)
     jm_setPriority_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointPathRunnableBase__m_setPriority_0 = (this_v) ->
     l_pathFindingLayer = WaypointPathRunnableBase__uget_pathFindingLayer(this_v)
     l_targetLayer = WaypointPathRunnableBase__uget_targetPathFindingLayer(this_v)
     if ((if (l_targetLayer != 0) then 1 else 0) != 0)
-        l_distance = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil(this_v), l_targetLayer, l_pathFindingLayer)
-        if (jexc != 0) then return 0
+        l_distance = jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer(WaypointPathRunnableBase__uget_layerDistanceUtil(this_v), l_targetLayer, l_pathFindingLayer)
         l_distanceCategory = jidiv(l_distance, 70)
         WaypointPathRunnableBase__uset_priorityP(this_v, l_distanceCategory)
     return 0
@@ -80,7 +77,7 @@ WaypointPathRunnableBase__m_getTargetLayer_0 = (this_v) ->
     return WaypointPathRunnableBase__uget_targetPathFindingLayer(this_v)
     return 0
     0
-WaypointPathRunnableBase__m_setUnitLayer_1__pO = (this_v, p_unitLayer) ->
+WaypointPathRunnableBase__m_setUnitLayer_1__pO__xPathFindingLayerInterface = (this_v, p_unitLayer) ->
     l_unitLayer = p_unitLayer
     WaypointPathRunnableBase__uset_pathFindingLayer(this_v, l_unitLayer)
     return 0

@@ -18,21 +18,24 @@
 # jfield MyCanvasEventSource command treeNode angle
 MyCanvasEventSource__sinit = 0
 MyCanvasEventSource__clinit = ->
+    if (MyCanvasEventSource__sinit == 2) then return jr_clinitErroneous(jcid_MyCanvasEventSource)
     if (MyCanvasEventSource__sinit != 0) then return 0
     MyCanvasEventSource__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MyCanvasEventSource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyCanvasEventSource__initFields = (this_v) ->
     MyCanvasEventSource__uset_angle(this_v, 0.0)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvasEventSource__init_2 = (this_v, p_command, p_treeNode) ->
     l_command = p_command
     l_treeNode = p_treeNode
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyCanvasEventSource__initFields(this_v)
     MyCanvasEventSource__uset_command(this_v, l_command)
     MyCanvasEventSource__uset_treeNode(this_v, l_treeNode)
@@ -42,7 +45,6 @@ MyCanvasEventSource__new_2 = (p_command, p_treeNode) ->
     MyCanvasEventSource__clinit()
     this_v = jnew(jcid_MyCanvasEventSource, jsize_MyCanvasEventSource)
     MyCanvasEventSource__init_2(this_v, p_command, p_treeNode)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyCanvasEventSource__init_3 = (this_v, p_command, p_angle, p_treeNode) ->
@@ -50,19 +52,16 @@ MyCanvasEventSource__init_3 = (this_v, p_command, p_angle, p_treeNode) ->
     l_angle = p_angle
     l_treeNode = p_treeNode
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyCanvasEventSource__initFields(this_v)
     MyCanvasEventSource__uset_command(this_v, l_command)
     MyCanvasEventSource__uset_treeNode(this_v, l_treeNode)
     jm_setAngle_1__hD(this_v, l_angle)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvasEventSource__new_3 = (p_command, p_angle, p_treeNode) ->
     MyCanvasEventSource__clinit()
     this_v = jnew(jcid_MyCanvasEventSource, jsize_MyCanvasEventSource)
     MyCanvasEventSource__init_3(this_v, p_command, p_angle, p_treeNode)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyCanvasEventSource__m_getCommand_0 = (this_v) ->

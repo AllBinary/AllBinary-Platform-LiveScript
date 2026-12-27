@@ -18,9 +18,14 @@
 # jfield UserEmailEventsConfigurationMapping userEmailEventsConfigurationInterface
 UserEmailEventsConfigurationMapping__sinit = 0
 UserEmailEventsConfigurationMapping__clinit = ->
+    if (UserEmailEventsConfigurationMapping__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventsConfigurationMapping)
     if (UserEmailEventsConfigurationMapping__sinit != 0) then return 0
     UserEmailEventsConfigurationMapping__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserEmailEventsConfigurationMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventsConfigurationMapping__initFields = (this_v) ->
@@ -29,7 +34,6 @@ UserEmailEventsConfigurationMapping__initFields = (this_v) ->
 UserEmailEventsConfigurationMapping__init_1 = (this_v, p_userEmailEventsConfigurationInterface) ->
     l_userEmailEventsConfigurationInterface = p_userEmailEventsConfigurationInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventsConfigurationMapping__initFields(this_v)
     UserEmailEventsConfigurationMapping__uset_userEmailEventsConfigurationInterface(this_v, l_userEmailEventsConfigurationInterface)
     return 0
@@ -38,12 +42,10 @@ UserEmailEventsConfigurationMapping__new_1 = (p_userEmailEventsConfigurationInte
     UserEmailEventsConfigurationMapping__clinit()
     this_v = jnew(jcid_UserEmailEventsConfigurationMapping, jsize_UserEmailEventsConfigurationMapping)
     UserEmailEventsConfigurationMapping__init_1(this_v, p_userEmailEventsConfigurationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventsConfigurationMapping__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
@@ -53,7 +55,6 @@ UserEmailEventsConfigurationMapping__m_getKey_0 = (this_v) ->
     0
 UserEmailEventsConfigurationMapping__m_toVector_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     return l_vector
     return 0
     0

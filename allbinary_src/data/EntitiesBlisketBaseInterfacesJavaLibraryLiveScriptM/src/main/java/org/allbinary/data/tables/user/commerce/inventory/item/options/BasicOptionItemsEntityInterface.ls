@@ -20,8 +20,14 @@
 # jabstract BasicOptionItemsEntityInterface update_1
 BasicOptionItemsEntityInterface__sinit = 0
 BasicOptionItemsEntityInterface__clinit = ->
+    if (BasicOptionItemsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicOptionItemsEntityInterface)
     if (BasicOptionItemsEntityInterface__sinit != 0) then return 0
     BasicOptionItemsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicOptionItemsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

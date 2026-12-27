@@ -18,8 +18,14 @@
 # jabstract TransformInfoObjectConfigGeneratorFactoryInterface getInstance_1
 TransformInfoObjectConfigGeneratorFactoryInterface__sinit = 0
 TransformInfoObjectConfigGeneratorFactoryInterface__clinit = ->
+    if (TransformInfoObjectConfigGeneratorFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigGeneratorFactoryInterface)
     if (TransformInfoObjectConfigGeneratorFactoryInterface__sinit != 0) then return 0
     TransformInfoObjectConfigGeneratorFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoObjectConfigGeneratorFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

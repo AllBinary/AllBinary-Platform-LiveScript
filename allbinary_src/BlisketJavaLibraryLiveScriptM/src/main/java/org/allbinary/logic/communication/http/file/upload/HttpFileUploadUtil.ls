@@ -28,15 +28,19 @@ HttpFileUploadUtil__sset_instance = (v) ->
     return v
     0
 HttpFileUploadUtil__clinit = ->
+    if (HttpFileUploadUtil__sinit == 2) then return jr_clinitErroneous(jcid_HttpFileUploadUtil)
     if (HttpFileUploadUtil__sinit != 0) then return 0
     HttpFileUploadUtil__sinit := 1
-    Object__clinit()
-    HttpFileUploadUtil__sv_instance := HttpFileUploadUtil__new_0()
+    try
+        Object__clinit()
+        HttpFileUploadUtil__sv_instance := HttpFileUploadUtil__new_0()
+    catch jx_clinit
+        HttpFileUploadUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpFileUploadUtil__initFields = (this_v) ->
     HttpFileUploadUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HttpFileUploadUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ HttpFileUploadUtil__s_getInstance_0 = ->
     0
 HttpFileUploadUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HttpFileUploadUtil__initFields(this_v)
     return 0
     0
@@ -54,98 +57,60 @@ HttpFileUploadUtil__new_0 = ->
     HttpFileUploadUtil__clinit()
     this_v = jnew(jcid_HttpFileUploadUtil, jsize_HttpFileUploadUtil)
     HttpFileUploadUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HttpFileUploadUtil__m_isValid_1__pO = (this_v, p_anyType) ->
+HttpFileUploadUtil__m_isValid_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     if ((if (((if (l_anyType != 0) then 1 else 0) != 0) && (jnot((jisa(jclass(l_anyType), jcid_String))) != 0)) then 1 else 0) != 0)
         if (jisa(jclass(l_anyType), jcid_FileItem) != 0)
             return 1
         else
-            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_3f8f0207559f932b")), ClassUtil__s_viewAll_2__hOS(l_anyType, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))))
-            if (jexc != 0) then return 0
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_3f8f0207559f932b")), ClassUtil__s_viewAll_2__hOS__xAny_String(l_anyType, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))))
     return 0
     return 0
     0
-HttpFileUploadUtil__s_log_1__pO = (p_fileItem) ->
+HttpFileUploadUtil__s_log_1__pO__xFileItemStream = (p_fileItem) ->
     HttpFileUploadUtil__clinit()
     l_fileItem = p_fileItem
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b17e07bf8000aad5")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1755bf1f0af811a2")))
-    if (jexc != 0) then return 0
     jm_append_1__hU(l_stringBuffer, jm_getContentType_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ccf59a91bcd8363f")))
-    if (jexc != 0) then return 0
     jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d9aceb7d02a14b61")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_603b2f1e388cb39b")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_00239b9e1069e431")))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str(jr_lit("jls_475e6636f03757e3")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpFileUploadUtil_String(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str(jr_lit("jls_475e6636f03757e3")))
     return 0
     0
-HttpFileUploadUtil__s_log_1__pO = (p_fileItem) ->
+HttpFileUploadUtil__s_log_1__pO__xFileItem = (p_fileItem) ->
     HttpFileUploadUtil__clinit()
     l_fileItem = p_fileItem
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b17e07bf8000aad5")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1755bf1f0af811a2")))
-    if (jexc != 0) then return 0
     jm_append_1__hU(l_stringBuffer, jm_getContentType_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ccf59a91bcd8363f")))
-    if (jexc != 0) then return 0
     jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d9aceb7d02a14b61")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_603b2f1e388cb39b")))
-    if (jexc != 0) then return 0
-    jm_appendlong_1__hU(l_stringBuffer, jm_getSize_0(l_fileItem))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str(jr_lit("jls_475e6636f03757e3")))
-        if (jexc != 0) then return 0
+    jm_appendlong_1__hU(l_stringBuffer, jx2l(jm_getSize_0(l_fileItem)))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpFileUploadUtil_String(l_logUtil, jm_toString_0(l_stringBuffer), HttpFileUploadUtil__s_getInstance_0(), jr_str(jr_lit("jls_475e6636f03757e3")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ NoDragVelocityBehavior__sset_instance = (v) ->
     return v
     0
 NoDragVelocityBehavior__clinit = ->
+    if (NoDragVelocityBehavior__sinit == 2) then return jr_clinitErroneous(jcid_NoDragVelocityBehavior)
     if (NoDragVelocityBehavior__sinit != 0) then return 0
     NoDragVelocityBehavior__sinit := 1
-    VelocityBehaviorBase__clinit()
-    NoDragVelocityBehavior__sv_instance := NoDragVelocityBehavior__new_0()
+    try
+        VelocityBehaviorBase__clinit()
+        NoDragVelocityBehavior__sv_instance := NoDragVelocityBehavior__new_0()
+    catch jx_clinit
+        NoDragVelocityBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoDragVelocityBehavior__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoDragVelocityBehavior__initFields = (this_v) ->
     0
 NoDragVelocityBehavior__init_0 = (this_v) ->
     VelocityBehaviorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoDragVelocityBehavior__initFields(this_v)
     0
 NoDragVelocityBehavior__new_0 = ->
     NoDragVelocityBehavior__clinit()
     this_v = jnew(jcid_NoDragVelocityBehavior, jsize_NoDragVelocityBehavior)
     NoDragVelocityBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -67,14 +67,19 @@ DomData__sset_INDEX = (v) ->
     return v
     0
 DomData__clinit = ->
+    if (DomData__sinit == 2) then return jr_clinitErroneous(jcid_DomData)
     if (DomData__sinit != 0) then return 0
     DomData__sinit := 1
-    Object__clinit()
-    DomData__sv_ID := jr_str(jr_lit("jls_4b68129f6621c419"))
-    DomData__sv_CHILD := jr_str(jr_lit("jls_75689e0ec408c2cd"))
-    DomData__sv_NAME := jr_str(jr_lit("jls_6d3180078c082563"))
-    DomData__sv_VALUE := jr_str(jr_lit("jls_248f804c1dca767b"))
-    DomData__sv_INDEX := jr_str(jr_lit("jls_e1bdda4185f0b95e"))
+    try
+        Object__clinit()
+        DomData__sv_ID := jr_str(jr_lit("jls_4b68129f6621c419"))
+        DomData__sv_CHILD := jr_str(jr_lit("jls_75689e0ec408c2cd"))
+        DomData__sv_NAME := jr_str(jr_lit("jls_6d3180078c082563"))
+        DomData__sv_VALUE := jr_str(jr_lit("jls_248f804c1dca767b"))
+        DomData__sv_INDEX := jr_str(jr_lit("jls_e1bdda4185f0b95e"))
+    catch jx_clinit
+        DomData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DomData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ DomData__initFields = (this_v) ->
     0
 DomData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DomData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ DomData__new_0 = ->
     DomData__clinit()
     this_v = jnew(jcid_DomData, jsize_DomData)
     DomData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

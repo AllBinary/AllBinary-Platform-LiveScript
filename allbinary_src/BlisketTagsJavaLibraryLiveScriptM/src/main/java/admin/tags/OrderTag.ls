@@ -18,19 +18,22 @@
 # jfield OrderTag logUtil command storeName propertiesHashMap
 OrderTag__sinit = 0
 OrderTag__clinit = ->
+    if (OrderTag__sinit == 2) then return jr_clinitErroneous(jcid_OrderTag)
     if (OrderTag__sinit != 0) then return 0
     OrderTag__sinit := 1
-    CustomTagSupport__clinit()
+    try
+        CustomTagSupport__clinit()
+    catch jx_clinit
+        OrderTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderTag__initFields = (this_v) ->
     OrderTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OrderTag__init_0 = (this_v) ->
     CustomTagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     OrderTag__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ OrderTag__new_0 = ->
     OrderTag__clinit()
     this_v = jnew(jcid_OrderTag, jsize_OrderTag)
     OrderTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OrderTag__m_setCommand_1__pS = (this_v, p_command) ->
@@ -52,88 +54,78 @@ OrderTag__m_setStoreName_1__pS = (this_v, p_value) ->
     return 0
     0
 OrderTag__m_process_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hOU(OrderHelperFactory__new_0(), OrderTag__uget_propertiesHashMap(this_v), OrderTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_helperClass = jr_classNameOf(l_anyType)
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(OrderTag__uget_commonStrings(this_v)), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(OrderHelperFactory__new_0(), OrderTag__uget_propertiesHashMap(this_v), OrderTag__uget_pageContext(this_v))
+            l_helperClass = jr_classNameOf(l_anyType)
+            l_method = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(OrderTag__uget_commonStrings(this_v)), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N71710
+        jr_caught(jx_N71710)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_b6fa569a77eb57c3"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(OrderTag__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_OrderTag_String_Exception(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(OrderTag__uget_commonStrings(this_v)), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 OrderTag__m_setPaymentGateway_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hOU(OrderHelperFactory__new_0(), OrderTag__uget_propertiesHashMap(this_v), OrderTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_addressHelperClass = jr_classNameOf(l_anyType)
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_addressHelperClass, jr_str(jr_lit("jls_b78719a46c89c388")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(OrderHelperFactory__new_0(), OrderTag__uget_propertiesHashMap(this_v), OrderTag__uget_pageContext(this_v))
+            l_addressHelperClass = jr_classNameOf(l_anyType)
+            l_method = jm_getMethod_2__hSN(l_addressHelperClass, jr_str(jr_lit("jls_b78719a46c89c388")), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N72274
+        jr_caught(jx_N72274)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_c460ab207fd18f7e"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1162964b5af04770")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_OrderTag_String_Exception(OrderTag__uget_logUtil(this_v), jgetf_EXCEPTION(OrderTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1162964b5af04770")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 OrderTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (OrderTag__uget_command(this_v) != 0) then 1 else 0) != 0)
-            OrderTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-            if (jexc != 0) then break
-            jm_put_2__hUS(OrderTag__uget_propertiesHashMap(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), OrderTag__uget_storeName(this_v))
-            if (jexc != 0) then break
-            if ((if (jm_compareTo_1__hS(OrderTag__uget_command(this_v), GLOBALS2__sget_PROCESS()) == 0) then 1 else 0) != 0)
-                jm_process_0(this_v)
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(OrderTag__uget_command(this_v), jm_toString_0(PaymentGatewayData__sget_NAME())) == 0) then 1 else 0) != 0)
-                if ((if (jm_setPaymentGateway_0(this_v) == 1) then 1 else 0) != 0) then return TagSupport__sget_EVAL_BODY_INCLUDE()
-        return TagSupport__sget_SKIP_BODY()
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if ((if (OrderTag__uget_command(this_v) != 0) then 1 else 0) != 0)
+                OrderTag__uset_propertiesHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+                jm_put_2__hSS(OrderTag__uget_propertiesHashMap(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), OrderTag__uget_storeName(this_v))
+                if ((if (jm_compareTo_1__hS(OrderTag__uget_command(this_v), GLOBALS2__sget_PROCESS()) == 0) then 1 else 0) != 0)
+                    jm_process_0(this_v)
+                else if ((if (jm_compareTo_1__hS(OrderTag__uget_command(this_v), jm_toString_0(PaymentGatewayData__sget_NAME())) == 0) then 1 else 0) != 0)
+                    if ((if (jm_setPaymentGateway_0(this_v) == 1) then 1 else 0) != 0) then return TagSupport__sget_EVAL_BODY_INCLUDE()
+            return TagSupport__sget_SKIP_BODY()
+            break
+    catch jx_N72819
+        jr_caught(jx_N72819)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(OrderTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(OrderTag__uget_pageContext(this_v), l_e)
         return OrderTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(OrderTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(OrderTag__uget_pageContext(this_v), l_e)
         return OrderTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

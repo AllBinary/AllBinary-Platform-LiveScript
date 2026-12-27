@@ -28,33 +28,32 @@ ShaderStrings__sset_instance = (v) ->
     return v
     0
 ShaderStrings__clinit = ->
+    if (ShaderStrings__sinit == 2) then return jr_clinitErroneous(jcid_ShaderStrings)
     if (ShaderStrings__sinit != 0) then return 0
     ShaderStrings__sinit := 1
-    Object__clinit()
-    ShaderStrings__sv_instance := ShaderStrings__new_0()
+    try
+        Object__clinit()
+        ShaderStrings__sv_instance := ShaderStrings__new_0()
+    catch jx_clinit
+        ShaderStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShaderStrings__initFields = (this_v) ->
     ShaderStrings__uset_NO_PROGRAM_HANDLE(this_v, jr_str(jr_lit("jls_7a5ccd097f10bc15")))
-    if (jexc != 0) then return 0
     ShaderStrings__uset_UNIFORM_BLOCK_HANDLE(this_v, jr_str(jr_lit("jls_0813a41ee0ff3a0a")))
-    if (jexc != 0) then return 0
     ShaderStrings__uset_UNIFORM_HANDLE(this_v, jr_str(jr_lit("jls_9d288ce1d40a81a0")))
-    if (jexc != 0) then return 0
     ShaderStrings__uset_UNIFORM_ATTRIBUTE_HANDLE(this_v, jr_str(jr_lit("jls_656b6b8ebab18099")))
-    if (jexc != 0) then return 0
     return 0
     0
 ShaderStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShaderStrings__initFields(this_v)
     0
 ShaderStrings__new_0 = ->
     ShaderStrings__clinit()
     this_v = jnew(jcid_ShaderStrings, jsize_ShaderStrings)
     ShaderStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShaderStrings__s_getInstance_0 = ->

@@ -28,45 +28,34 @@ FileData__sset_instance = (v) ->
     return v
     0
 FileData__clinit = ->
+    if (FileData__sinit == 2) then return jr_clinitErroneous(jcid_FileData)
     if (FileData__sinit != 0) then return 0
     FileData__sinit := 1
-    Object__clinit()
-    FileData__sv_instance := FileData__new_0()
+    try
+        Object__clinit()
+        FileData__sv_instance := FileData__new_0()
+    catch jx_clinit
+        FileData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileData__initFields = (this_v) ->
     FileData__uset_NAME(this_v, jr_str(jr_lit("jls_3eecd00f96db266a")))
-    if (jexc != 0) then return 0
     FileData__uset_ISFILE(this_v, jr_str(jr_lit("jls_48962100e8227c4f")))
-    if (jexc != 0) then return 0
     FileData__uset_ISDIRECTORY(this_v, jr_str(jr_lit("jls_332b427d7c34e862")))
-    if (jexc != 0) then return 0
     FileData__uset_ISHIDDEN(this_v, jr_str(jr_lit("jls_c95e9e9f434c9395")))
-    if (jexc != 0) then return 0
     FileData__uset_ISABSOLUTE(this_v, jr_str(jr_lit("jls_7f426a08ac8b4472")))
-    if (jexc != 0) then return 0
     FileData__uset_ROOT_NAME(this_v, jr_str(jr_lit("jls_173b54767276683f")))
-    if (jexc != 0) then return 0
     FileData__uset_PATH(this_v, jr_str(jr_lit("jls_a9c2244785f0938a")))
-    if (jexc != 0) then return 0
     FileData__uset_ABSOLUTE_PATH(this_v, jr_str(jr_lit("jls_493388907d7d92a5")))
-    if (jexc != 0) then return 0
     FileData__uset_CANONICAL_PATH(this_v, jr_str(jr_lit("jls_b2c17ab56f09eda3")))
-    if (jexc != 0) then return 0
     FileData__uset_PARENT(this_v, jr_str(jr_lit("jls_3345cdb213f164fa")))
-    if (jexc != 0) then return 0
     FileData__uset_MINLEN(this_v, 1)
-    if (jexc != 0) then return 0
     FileData__uset_MAXLEN(this_v, 120)
-    if (jexc != 0) then return 0
     FileData__uset_MAXIMAGEFILESIZE(this_v, 1048576)
-    if (jexc != 0) then return 0
     FileData__uset_MINIMAGEFILESIZE(this_v, 32)
-    if (jexc != 0) then return 0
     FileData__uset_MAXDOWNLOADABLEFILESIZE(this_v, ji(jr_imul(1048576, 20)))
-    if (jexc != 0) then return 0
     FileData__uset_MINDOWNLOADABLEFILESIZE(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 FileData__s_getInstance_0 = ->
@@ -76,7 +65,6 @@ FileData__s_getInstance_0 = ->
     0
 FileData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FileData__initFields(this_v)
     return 0
     0
@@ -84,7 +72,6 @@ FileData__new_0 = ->
     FileData__clinit()
     this_v = jnew(jcid_FileData, jsize_FileData)
     FileData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

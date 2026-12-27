@@ -28,10 +28,15 @@ VelocityProperties__sset_NULL_VELOCITY_PROPERTIES = (v) ->
     return v
     0
 VelocityProperties__clinit = ->
+    if (VelocityProperties__sinit == 2) then return jr_clinitErroneous(jcid_VelocityProperties)
     if (VelocityProperties__sinit != 0) then return 0
     VelocityProperties__sinit := 1
-    BasicVelocityProperties__clinit()
-    VelocityProperties__sv_NULL_VELOCITY_PROPERTIES := VelocityProperties__new_2(0, 0)
+    try
+        BasicVelocityProperties__clinit()
+        VelocityProperties__sv_NULL_VELOCITY_PROPERTIES := VelocityProperties__new_2(0, 0)
+    catch jx_clinit
+        VelocityProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VelocityProperties__initFields = (this_v) ->
@@ -41,19 +46,15 @@ VelocityProperties__init_2 = (this_v, p_maxForwardVelocity, p_maxReverseVelocity
     l_maxForwardVelocity = p_maxForwardVelocity
     l_maxReverseVelocity = p_maxReverseVelocity
     BasicVelocityProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     VelocityProperties__initFields(this_v)
     jm_setMaxForwardVelocity_1__hI(this_v, l_maxForwardVelocity)
-    if (jexc != 0) then return 0
     jm_setMaxReverseVelocity_1__hI(this_v, l_maxReverseVelocity)
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__new_2 = (p_maxForwardVelocity, p_maxReverseVelocity) ->
     VelocityProperties__clinit()
     this_v = jnew(jcid_VelocityProperties, jsize_VelocityProperties)
     VelocityProperties__init_2(this_v, p_maxForwardVelocity, p_maxReverseVelocity)
-    if (jexc != 0) then return 0
     return this_v
     0
 VelocityProperties__m_getMaxForwardVelocity_0 = (this_v) ->
@@ -76,32 +77,26 @@ VelocityProperties__m_setMaxReverseVelocity_1__pI = (this_v, p_maxReverseVelocit
     0
 VelocityProperties__m_limitMaxXYForwardVelocity_0 = (this_v) ->
     jm_limitMaxXYVelocity_1__hI(this_v, jm_getMaxForwardVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxXYReverseVelocity_0 = (this_v) ->
     jm_limitMaxXYVelocity_1__hI(this_v, jm_getMaxReverseVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxYForwardVelocity_0 = (this_v) ->
     jm_limitMaxYVelocity_1__hI(this_v, jm_getMaxForwardVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxYReverseVelocity_0 = (this_v) ->
     jm_limitMaxYVelocity_1__hI(this_v, jm_getMaxReverseVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxXForwardVelocity_0 = (this_v) ->
     jm_limitMaxXVelocity_1__hI(this_v, jm_getMaxForwardVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxXReverseVelocity_0 = (this_v) ->
     jm_limitMaxXVelocity_1__hI(this_v, jm_getMaxReverseVelocity_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_isOverXYMaxForwardVelocity_0 = (this_v) ->
@@ -114,49 +109,35 @@ VelocityProperties__m_isOverXYMaxReverseVelocity_0 = (this_v) ->
     0
 VelocityProperties__m_limitXYToForwardAndReverseMaxVelocity_0 = (this_v) ->
     jm_limitMaxXYForwardVelocity_0(this_v)
-    if (jexc != 0) then return 0
     jm_limitMaxXYReverseVelocity_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxXYVelocity_1__pI = (this_v, p_maxVelocity) ->
     l_maxVelocity = p_maxVelocity
     jm_limitMaxXVelocity_1__hI(this_v, l_maxVelocity)
-    if (jexc != 0) then return 0
     jm_limitMaxYVelocity_1__hI(this_v, l_maxVelocity)
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxPositiveYVelocity_1__pI = (this_v, p_maxVelocity) ->
     l_maxVelocity = p_maxVelocity
-    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) then 1 else 0) != 0)
-        jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), l_maxVelocity)
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) > l_maxVelocity) then 1 else 0) != 0) then jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), l_maxVelocity)
     return 0
     0
 VelocityProperties__m_limitMaxNegativeYVelocity_1__pI = (this_v, p_maxVelocity) ->
     l_maxVelocity = p_maxVelocity
-    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0 - l_maxVelocity))) then 1 else 0) != 0)
-        jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), ji((0 - l_maxVelocity)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this_v)) < ji((0 - l_maxVelocity))) then 1 else 0) != 0) then jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this_v), ji((0 - l_maxVelocity)))
     return 0
     0
 VelocityProperties__m_limitMaxYVelocity_1__pI = (this_v, p_maxVelocity) ->
     l_maxVelocity = p_maxVelocity
     jm_limitMaxPositiveYVelocity_1__hI(this_v, l_maxVelocity)
-    if (jexc != 0) then return 0
     jm_limitMaxNegativeYVelocity_1__hI(this_v, l_maxVelocity)
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_limitMaxXVelocity_1__pI = (this_v, p_maxVelocity) ->
     l_maxVelocity = p_maxVelocity
-    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) then 1 else 0) != 0)
-        jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), l_maxVelocity)
-        if (jexc != 0) then return 0
-    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0 - l_maxVelocity))) then 1 else 0) != 0)
-        jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), ji((0 - l_maxVelocity)))
-        if (jexc != 0) then return 0
+    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) > l_maxVelocity) then 1 else 0) != 0) then jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), l_maxVelocity)
+    if ((if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this_v)) < ji((0 - l_maxVelocity))) then 1 else 0) != 0) then jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this_v), ji((0 - l_maxVelocity)))
     return 0
     0
 VelocityProperties__m_isOverXYMaxVelocity_1__pI = (this_v, p_maxVelocity) ->
@@ -173,9 +154,7 @@ VelocityProperties__m_setVelocityi_3__pLII = (this_v, p_magnitude, p_angle, p_ot
     l_angle = p_angle
     l_otherAngle = p_otherAngle
     BasicVelocityProperties__m_setVelocityi_3__hLII(this_v, l_magnitude, l_angle, l_otherAngle)
-    if (jexc != 0) then return 0
     jm_limitXYToForwardAndReverseMaxVelocity_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 VelocityProperties__m_addVelocityi_3__pLII = (this_v, p_magnitude, p_angle, p_otherAngle) ->
@@ -183,9 +162,7 @@ VelocityProperties__m_addVelocityi_3__pLII = (this_v, p_magnitude, p_angle, p_ot
     l_angle = p_angle
     l_otherAngle = p_otherAngle
     BasicVelocityProperties__m_addVelocityi_3__hLII(this_v, l_magnitude, l_angle, l_otherAngle)
-    if (jexc != 0) then return 0
     jm_limitXYToForwardAndReverseMaxVelocity_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 

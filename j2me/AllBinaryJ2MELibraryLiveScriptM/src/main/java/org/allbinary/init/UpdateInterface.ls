@@ -18,8 +18,14 @@
 # jabstract UpdateInterface update_0
 UpdateInterface__sinit = 0
 UpdateInterface__clinit = ->
+    if (UpdateInterface__sinit == 2) then return jr_clinitErroneous(jcid_UpdateInterface)
     if (UpdateInterface__sinit != 0) then return 0
     UpdateInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UpdateInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

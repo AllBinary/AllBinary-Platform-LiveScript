@@ -28,27 +28,29 @@ GameStatisticsFactory__sset_SINGLETON = (v) ->
     return v
     0
 GameStatisticsFactory__clinit = ->
+    if (GameStatisticsFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameStatisticsFactory)
     if (GameStatisticsFactory__sinit != 0) then return 0
     GameStatisticsFactory__sinit := 1
-    AndroidGameStatistics__clinit()
-    GameStatisticsFactory__sv_SINGLETON := GameStatisticsFactory__new_0()
+    try
+        AndroidGameStatistics__clinit()
+        GameStatisticsFactory__sv_SINGLETON := GameStatisticsFactory__new_0()
+    catch jx_clinit
+        GameStatisticsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameStatisticsFactory__initFields = (this_v) ->
     GameStatisticsFactory__uset_stringBuffer(this_v, StringMaker__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GameStatisticsFactory__init_0 = (this_v) ->
     AndroidGameStatistics__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameStatisticsFactory__initFields(this_v)
     0
 GameStatisticsFactory__new_0 = ->
     GameStatisticsFactory__clinit()
     this_v = jnew(jcid_GameStatisticsFactory, jsize_GameStatisticsFactory)
     GameStatisticsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameStatisticsFactory__s_getInstance_0 = ->
@@ -60,11 +62,8 @@ GameStatisticsFactory__m_add_1__pS = (this_v, p_string) ->
     l_string = p_string
     if ((if (jm_length_0(GameStatisticsFactory__uget_stringBuffer(this_v)) > 12000) then 1 else 0) != 0)
         jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer(this_v), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this_v), jr_str(jr_lit("jls_6a41468944e46e4a")))
-        if (jexc != 0) then return 0
     jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer(this_v), l_string)
-    if (jexc != 0) then return 0
     return 0
     0
 GameStatisticsFactory__m_toString_0 = (this_v) ->

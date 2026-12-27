@@ -28,27 +28,29 @@ InitEmulatorFactory__sset_instance = (v) ->
     return v
     0
 InitEmulatorFactory__clinit = ->
+    if (InitEmulatorFactory__sinit == 2) then return jr_clinitErroneous(jcid_InitEmulatorFactory)
     if (InitEmulatorFactory__sinit != 0) then return 0
     InitEmulatorFactory__sinit := 1
-    Object__clinit()
-    InitEmulatorFactory__sv_instance := InitEmulatorFactory__new_0()
+    try
+        Object__clinit()
+        InitEmulatorFactory__sv_instance := InitEmulatorFactory__new_0()
+    catch jx_clinit
+        InitEmulatorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitEmulatorFactory__initFields = (this_v) ->
     InitEmulatorFactory__uset_initEmulator(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 InitEmulatorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InitEmulatorFactory__initFields(this_v)
     0
 InitEmulatorFactory__new_0 = ->
     InitEmulatorFactory__clinit()
     this_v = jnew(jcid_InitEmulatorFactory, jsize_InitEmulatorFactory)
     InitEmulatorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InitEmulatorFactory__s_getInstance_0 = ->

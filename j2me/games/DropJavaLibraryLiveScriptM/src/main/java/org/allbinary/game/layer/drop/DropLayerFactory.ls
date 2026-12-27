@@ -28,22 +28,24 @@ DropLayerFactory__sset_DROP_LAYER_FACTORY = (v) ->
     return v
     0
 DropLayerFactory__clinit = ->
+    if (DropLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_DropLayerFactory)
     if (DropLayerFactory__sinit != 0) then return 0
     DropLayerFactory__sinit := 1
-    Object__clinit()
-    DropLayerFactory__sv_DROP_LAYER_FACTORY := DropLayerFactory__new_0()
+    try
+        Object__clinit()
+        DropLayerFactory__sv_DROP_LAYER_FACTORY := DropLayerFactory__new_0()
+    catch jx_clinit
+        DropLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DropLayerFactory__initFields = (this_v) ->
     DropLayerFactory__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     DropLayerFactory__uset_basicArrayListUtil(this_v, BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DropLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DropLayerFactory__initFields(this_v)
     return 0
     0
@@ -51,12 +53,10 @@ DropLayerFactory__new_0 = ->
     DropLayerFactory__clinit()
     this_v = jnew(jcid_DropLayerFactory, jsize_DropLayerFactory)
     DropLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DropLayerFactory__m_clear_0 = (this_v) ->
     jm_clear_0(DropLayerFactory__uget_list(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 DropLayerFactory__s_getInstance_0 = ->
@@ -69,13 +69,12 @@ DropLayerFactory__m_getSize_0 = (this_v) ->
     return 0
     0
 DropLayerFactory__m_getRandomInstance_0 = (this_v) ->
-    return jm_getRandom_1__hO(DropLayerFactory__uget_basicArrayListUtil(this_v), DropLayerFactory__uget_list(this_v))
+    return jm_getRandom_1__hO__xBasicArrayList(DropLayerFactory__uget_basicArrayListUtil(this_v), DropLayerFactory__uget_list(this_v))
     return 0
     0
-DropLayerFactory__m_add_1__pO = (this_v, p_layerInterfaceFactoryInterface) ->
+DropLayerFactory__m_add_1__pO__xPickedUpLayerInterfaceFactoryInterface = (this_v, p_layerInterfaceFactoryInterface) ->
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-    jm_add_1__hO(DropLayerFactory__uget_list(this_v), l_layerInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPickedUpLayerInterfaceFactoryInterface(DropLayerFactory__uget_list(this_v), l_layerInterfaceFactoryInterface)
     return 0
     0
 DropLayerFactory__m_getList_0 = (this_v) ->

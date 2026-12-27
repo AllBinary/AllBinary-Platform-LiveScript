@@ -18,14 +18,18 @@
 # jfield PacePatrolAI trackingList firingDistance isFollowLimitedByTerrain
 PacePatrolAI__sinit = 0
 PacePatrolAI__clinit = ->
+    if (PacePatrolAI__sinit == 2) then return jr_clinitErroneous(jcid_PacePatrolAI)
     if (PacePatrolAI__sinit != 0) then return 0
     PacePatrolAI__sinit := 1
-    BasePatrolAI__clinit()
+    try
+        BasePatrolAI__clinit()
+    catch jx_clinit
+        PacePatrolAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PacePatrolAI__initFields = (this_v) ->
     PacePatrolAI__uset_isFollowLimitedByTerrain(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 PacePatrolAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
@@ -33,112 +37,82 @@ PacePatrolAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     BasePatrolAI__init_3(this_v, l_hashtable, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     PacePatrolAI__initFields(this_v)
-    jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xPacePatrolAI(TrackingEventHandler__s_getInstance_0(), this_v)
     PacePatrolAI__uset_trackingList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PacePatrolAI__new_3 = (p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     PacePatrolAI__clinit()
     this_v = jnew(jcid_PacePatrolAI, jsize_PacePatrolAI)
     PacePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-PacePatrolAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     l_direction = jm_setFiringDirectionForTargetIfInRange_0(this_v)
-    if (jexc != 0) then return 0
     l_directionFactory = DirectionFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_direction == jgetf_LEFT(l_directionFactory)) then 1 else 0) != 0)
-        if ((if (((if (PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) then 1 else 0) != 0) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0)) then 1 else 0) != 0)
-            BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_LEFT())
-            if (jexc != 0) then return 0
+        if ((if (((if (PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) then 1 else 0) != 0) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0)) then 1 else 0) != 0) then BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_LEFT())
         PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_LEFT())
         PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v))
         PacePatrolAI__uset_xTotalDistance(this_v, 0)
         BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1())
-        if (jexc != 0) then return 0
     else if ((if (l_direction == jgetf_RIGHT(l_directionFactory)) then 1 else 0) != 0)
-        if ((if (((if (PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) then 1 else 0) != 0) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0)) then 1 else 0) != 0)
-            BasePatrolAI__m_processKeyAI_1__hU(this_v, Canvas__sget_RIGHT())
-            if (jexc != 0) then return 0
+        if ((if (((if (PacePatrolAI__uget_lastKeyDirection(this_v) != PacePatrolAI__uget_keyDirection(this_v)) then 1 else 0) != 0) || (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain(this_v)) != 0)) then 1 else 0) != 0) then BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_RIGHT())
         PacePatrolAI__uset_keyDirection(this_v, Canvas__sget_RIGHT())
         PacePatrolAI__uset_lastKeyDirection(this_v, PacePatrolAI__uget_keyDirection(this_v))
         PacePatrolAI__uset_xTotalDistance(this_v, 0)
         BasePatrolAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1())
-        if (jexc != 0) then return 0
     else
-        BasePatrolAI__m_processKeyAI_1__hU(this_v, PacePatrolAI__uget_keyDirection(this_v))
-        if (jexc != 0) then return 0
+        BasePatrolAI__m_processKeyAI_1__hI(this_v, PacePatrolAI__uget_keyDirection(this_v))
     return 0
     0
 PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0 = (this_v) ->
     l_directionFactory = DirectionFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v)
-    if (jexc != 0) then return 0
     l_direction = jgetf_NOT_BORDERED_WITH(l_directionFactory)
     l_lastTrackingEvent = 0
     l_lastTrackingLayerInterface = 0
     l_directionCompositeInterface = 0
     l_size = jm_size_0(PacePatrolAI__uget_trackingList(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N79276 = 1
+    jfirst_N79418 = 1
     loop
-        if (!(jfirst_N79276 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N79276 = 0
+        if (!(jfirst_N79418 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N79418 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_lastTrackingEvent = jm_get_1__hI(PacePatrolAI__uget_trackingList(this_v), 0)
-        if (jexc != 0) then break
         l_lastTrackingLayerInterface = jm_getLayerInterface_0(l_lastTrackingEvent)
-        if (jexc != 0) then break
         l_x = jm_getXP_0(l_lastTrackingLayerInterface)
-        if (jexc != 0) then break
         l_y = jm_getYP_0(l_lastTrackingLayerInterface)
-        if (jexc != 0) then break
         l_yDistance = ji((ji((jm_getYP_0(l_ownerLayerInterface) - l_y)) - jm_getHeight_0(l_ownerLayerInterface)))
-        if (jexc != 0) then break
         l_xDistance = ji((ji((jm_getXP_0(l_ownerLayerInterface) - l_x)) - jm_getWidth_0(l_ownerLayerInterface)))
-        if (jexc != 0) then break
         l_absXDistance = jr_iabs(l_xDistance)
-        if (jexc != 0) then break
         l_absYDistance = jr_iabs(l_yDistance)
-        if (jexc != 0) then break
         if ((if (l_absYDistance <= 100) then 1 else 0) != 0)
             if ((if (l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0(this_v), 2)) then 1 else 0) != 0)
                 l_directionCompositeInterface = jm_getOwnerLayerInterface_0(this_v)
-                if (jexc != 0) then break
                 if ((if (((if (l_xDistance < 0) then 1 else 0) != 0) && ((if (jm_getDirection_0(l_directionCompositeInterface) == jgetf_RIGHT(l_directionFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
                     l_direction = jgetf_RIGHT(l_directionFactory)
                 else if ((if (((if (l_xDistance > 0) then 1 else 0) != 0) && ((if (jm_getDirection_0(l_directionCompositeInterface) == jgetf_LEFT(l_directionFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
                     l_direction = jgetf_LEFT(l_directionFactory)
-    if (jexc != 0) then return 0
     return l_direction
     return 0
     0
 PacePatrolAI__m_disable_0 = (this_v) ->
     return 0
     0
-PacePatrolAI__m_onEvent_1__pO = (this_v, p_eventObject) ->
+PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_PacePatrolAI(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-PacePatrolAI__m_onMovement_1__pO = (this_v, p_trackingEvent) ->
+PacePatrolAI__m_onMovement_1__pO__xTrackingEvent = (this_v, p_trackingEvent) ->
     l_trackingEvent = p_trackingEvent
     jm_clear_0(PacePatrolAI__uget_trackingList(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PacePatrolAI__uget_trackingList(this_v), l_trackingEvent)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xTrackingEvent(PacePatrolAI__uget_trackingList(this_v), l_trackingEvent)
     return 0
     0
 PacePatrolAI__m_getFiringDistance_0 = (this_v) ->

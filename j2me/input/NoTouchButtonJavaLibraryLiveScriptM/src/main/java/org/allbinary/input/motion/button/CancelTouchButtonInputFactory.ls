@@ -28,31 +28,31 @@ CancelTouchButtonInputFactory__sset_instance = (v) ->
     return v
     0
 CancelTouchButtonInputFactory__clinit = ->
+    if (CancelTouchButtonInputFactory__sinit == 2) then return jr_clinitErroneous(jcid_CancelTouchButtonInputFactory)
     if (CancelTouchButtonInputFactory__sinit != 0) then return 0
     CancelTouchButtonInputFactory__sinit := 1
-    Object__clinit()
-    CancelTouchButtonInputFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        CancelTouchButtonInputFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        CancelTouchButtonInputFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CancelTouchButtonInputFactory__initFields = (this_v) ->
     CancelTouchButtonInputFactory__uset_cancelInputArray(this_v, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 CancelTouchButtonInputFactory__s_getInstance_0 = ->
     CancelTouchButtonInputFactory__clinit()
-    if ((if (CancelTouchButtonInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (CancelTouchButtonInputFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
     return CancelTouchButtonInputFactory__sget_instance()
     return 0
     0
 CancelTouchButtonInputFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CancelTouchButtonInputFactory__initFields(this_v)
     l_basicTouchInputFactory = BasicTouchInputFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_index = ji((jr_alen(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v)) - 1))
     jfirst_N67580 = 1
     loop
@@ -60,26 +60,19 @@ CancelTouchButtonInputFactory__init_0 = (this_v) ->
         jfirst_N67580 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), l_index, jgetf_NONE(l_basicTouchInputFactory))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), jm_getId_0(jgetf_UP(l_basicTouchInputFactory)), jgetf_DOWN(l_basicTouchInputFactory))
-    if (jexc != 0) then return 0
     jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), jm_getId_0(jgetf_DOWN(l_basicTouchInputFactory)), jgetf_UP(l_basicTouchInputFactory))
-    if (jexc != 0) then return 0
     jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), jm_getId_0(jgetf_LEFT(l_basicTouchInputFactory)), jgetf_RIGHT(l_basicTouchInputFactory))
-    if (jexc != 0) then return 0
     jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), jm_getId_0(jgetf_RIGHT(l_basicTouchInputFactory)), jgetf_LEFT(l_basicTouchInputFactory))
-    if (jexc != 0) then return 0
     return 0
     0
 CancelTouchButtonInputFactory__new_0 = ->
     CancelTouchButtonInputFactory__clinit()
     this_v = jnew(jcid_CancelTouchButtonInputFactory, jsize_CancelTouchButtonInputFactory)
     CancelTouchButtonInputFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CancelTouchButtonInputFactory__m_getCancel_1__pO = (this_v, p_touchButtonInput) ->
+CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput = (this_v, p_touchButtonInput) ->
     l_touchButtonInput = p_touchButtonInput
     return jr_aget(CancelTouchButtonInputFactory__uget_cancelInputArray(this_v), jm_getId_0(l_touchButtonInput))
     return 0

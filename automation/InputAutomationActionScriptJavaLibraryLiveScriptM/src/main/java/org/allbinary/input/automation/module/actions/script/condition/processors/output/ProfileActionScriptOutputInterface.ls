@@ -17,8 +17,14 @@
 # jinterface ProfileActionScriptOutputInterface extends ProfileActionScriptProcessorInterface
 ProfileActionScriptOutputInterface__sinit = 0
 ProfileActionScriptOutputInterface__clinit = ->
+    if (ProfileActionScriptOutputInterface__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptOutputInterface)
     if (ProfileActionScriptOutputInterface__sinit != 0) then return 0
     ProfileActionScriptOutputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ProfileActionScriptOutputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

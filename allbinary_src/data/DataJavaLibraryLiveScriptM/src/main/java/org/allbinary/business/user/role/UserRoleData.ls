@@ -27,10 +27,15 @@ UserRoleData__sset_NAME = (v) ->
     return v
     0
 UserRoleData__clinit = ->
+    if (UserRoleData__sinit == 2) then return jr_clinitErroneous(jcid_UserRoleData)
     if (UserRoleData__sinit != 0) then return 0
     UserRoleData__sinit := 1
-    Object__clinit()
-    UserRoleData__sv_NAME := jr_str(jr_lit("jls_284c0cf6656707b9"))
+    try
+        Object__clinit()
+        UserRoleData__sv_NAME := jr_str(jr_lit("jls_284c0cf6656707b9"))
+    catch jx_clinit
+        UserRoleData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserRoleData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ UserRoleData__initFields = (this_v) ->
     0
 UserRoleData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserRoleData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ UserRoleData__new_0 = ->
     UserRoleData__clinit()
     this_v = jnew(jcid_UserRoleData, jsize_UserRoleData)
     UserRoleData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

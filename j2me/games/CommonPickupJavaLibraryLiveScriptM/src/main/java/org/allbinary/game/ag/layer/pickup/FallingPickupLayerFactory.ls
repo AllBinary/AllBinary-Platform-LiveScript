@@ -17,9 +17,14 @@
 # jclass FallingPickupLayerFactory extends Object implements AllBinaryLayerFactoryInterface
 FallingPickupLayerFactory__sinit = 0
 FallingPickupLayerFactory__clinit = ->
+    if (FallingPickupLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_FallingPickupLayerFactory)
     if (FallingPickupLayerFactory__sinit != 0) then return 0
     FallingPickupLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FallingPickupLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FallingPickupLayerFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ FallingPickupLayerFactory__initFields = (this_v) ->
     0
 FallingPickupLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FallingPickupLayerFactory__initFields(this_v)
     0
 FallingPickupLayerFactory__new_0 = ->
     FallingPickupLayerFactory__clinit()
     this_v = jnew(jcid_FallingPickupLayerFactory, jsize_FallingPickupLayerFactory)
     FallingPickupLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FallingPickupLayerFactory__m_getInstance_0 = (this_v) ->

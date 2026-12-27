@@ -28,42 +28,38 @@ AngleIncrementInfo__sset_INCREMENT = (v) ->
     return v
     0
 AngleIncrementInfo__clinit = ->
+    if (AngleIncrementInfo__sinit == 2) then return jr_clinitErroneous(jcid_AngleIncrementInfo)
     if (AngleIncrementInfo__sinit != 0) then return 0
     AngleIncrementInfo__sinit := 1
-    Object__clinit()
-    AngleIncrementInfo__sv_INCREMENT := jr_str(jr_lit("jls_71674ce23d8146f6"))
+    try
+        Object__clinit()
+        AngleIncrementInfo__sv_INCREMENT := jr_str(jr_lit("jls_71674ce23d8146f6"))
+    catch jx_clinit
+        AngleIncrementInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AngleIncrementInfo__initFields = (this_v) ->
     AngleIncrementInfo__uset_frameUtil(this_v, FrameUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AngleIncrementInfo__init_1 = (this_v, p_angleIncrement) ->
     l_angleIncrement = p_angleIncrement
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AngleIncrementInfo__initFields(this_v)
     AngleIncrementInfo__uset_angleIncrement(this_v, l_angleIncrement)
     l_angleFactory = AngleFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     AngleIncrementInfo__uset_DOWN_FRAME(this_v, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_DOWN(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this_v))))
-    if (jexc != 0) then return 0
     AngleIncrementInfo__uset_UP_FRAME(this_v, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_getValue_0(jgetf_UP(l_angleFactory))))
-    if (jexc != 0) then return 0
     AngleIncrementInfo__uset_LEFT_FRAME(this_v, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_LEFT(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this_v))))
-    if (jexc != 0) then return 0
     AngleIncrementInfo__uset_RIGHT_FRAME(this_v, jm_getAt_1__hI(l_smallIntegerSingletonFactory, jidiv(jm_getValue_0(jgetf_RIGHT(l_angleFactory)), AngleIncrementInfo__uget_angleIncrement(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 AngleIncrementInfo__new_1 = (p_angleIncrement) ->
     AngleIncrementInfo__clinit()
     this_v = jnew(jcid_AngleIncrementInfo, jsize_AngleIncrementInfo)
     AngleIncrementInfo__init_1(this_v, p_angleIncrement)
-    if (jexc != 0) then return 0
     return this_v
     0
 AngleIncrementInfo__m_getFrameAngle_1__pI = (this_v, p_frame) ->
@@ -82,7 +78,6 @@ AngleIncrementInfo__m_toString_0 = (this_v) ->
 AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = (this_v, p_angle) ->
     l_angle = p_angle
     l_closestDirection = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 360)
-    if (jexc != 0) then return 0
     if ((if (ji((jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) then 1 else 0) != 0) then l_closestDirection = AngleIncrementInfo__uget_UP_FRAME(this_v)
     if ((if (ji((jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) then 1 else 0) != 0) then l_closestDirection = AngleIncrementInfo__uget_DOWN_FRAME(this_v)
     if ((if (ji((jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME(this_v)) - l_angle)) < ji((jm_intValue_0(l_closestDirection) - l_angle))) then 1 else 0) != 0) then l_closestDirection = AngleIncrementInfo__uget_LEFT_FRAME(this_v)

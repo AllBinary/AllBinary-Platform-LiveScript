@@ -28,129 +28,80 @@ CommonStrings__sset_instance = (v) ->
     return v
     0
 CommonStrings__clinit = ->
+    if (CommonStrings__sinit == 2) then return jr_clinitErroneous(jcid_CommonStrings)
     if (CommonStrings__sinit != 0) then return 0
     CommonStrings__sinit := 1
-    Object__clinit()
-    CommonStrings__sv_instance := CommonStrings__new_0()
+    try
+        Object__clinit()
+        CommonStrings__sv_instance := CommonStrings__new_0()
+    catch jx_clinit
+        CommonStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonStrings__initFields = (this_v) ->
     CommonStrings__uset_EMPTY(this_v, jr_str(jr_lit("jls_e17d8a419d2c1e18")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_CREATE_IMAGE(this_v, jr_str(jr_lit("jls_8669453ad58809df")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_PLEASE_WAIT(this_v, jr_str(jr_lit("jls_6798c4f445927c6a")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_PLEASE_WAIT_FOR_SERVER(this_v, jr_str(jr_lit("jls_8c1cb012ad2ba4e0")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_PERIODS(this_v, jr_str(jr_lit("jls_bbd46efbf2cfadb7")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_LOADING(this_v, jr_str(jr_lit("jls_811931b28b65423d")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_CONSTRUCTOR(this_v, jr_str(jr_lit("jls_e5f7f030b3a923cf")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_START(this_v, jr_str(jr_lit("jls_687440108dd24b2a")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_END(this_v, jr_str(jr_lit("jls_ccffabd5d910bdf3")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_EXCEPTION(this_v, jr_str(jr_lit("jls_82eed2f6a2917b28")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_EXCEPTION_LABEL(this_v, jr_str(jr_lit("jls_4c99d54b452638f7")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_CLEANUP(this_v, jr_str(jr_lit("jls_f10750e0dc13af27")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_INIT(this_v, jr_str(jr_lit("jls_88005600f875d48a")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_CLOSE(this_v, jr_str(jr_lit("jls_6c30ea9f4eafea9b")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_UP(this_v, jr_str(jr_lit("jls_14b2cc837d46a562")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_DOWN(this_v, jr_str(jr_lit("jls_dab3fd97860f11da")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_LEFT(this_v, jr_str(jr_lit("jls_954ccbc84c160cdd")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_RIGHT(this_v, jr_str(jr_lit("jls_7a4c2f23eec49287")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_DIRECTION_NAME(this_v, jr_arrayOfL([CommonStrings__uget_DOWN(this_v), CommonStrings__uget_LEFT(this_v), CommonStrings__uget_RIGHT(this_v), CommonStrings__uget_UP(this_v)]))
-    if (jexc != 0) then return 0
     CommonStrings__uset_CREATE(this_v, jr_str(jr_lit("jls_1a74a86b468ebe0e")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_REMOVE(this_v, jr_str(jr_lit("jls_e9a4157a6256a29e")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_UPDATE(this_v, jr_str(jr_lit("jls_f3a3e591d8002187")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_DELETE(this_v, jr_str(jr_lit("jls_c4e50c49ffe8a0da")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_delete(this_v, jr_str(jr_lit("jls_1b85f341c1c5e1dc")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_LOAD(this_v, jr_str(jr_lit("jls_58a4f298f80dc5e4")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_SAVE(this_v, jr_str(jr_lit("jls_bb189c8585f8a4e4")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_ADD(this_v, jr_str(jr_lit("jls_916842c75e45df1f")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_DROP(this_v, jr_str(jr_lit("jls_fa8e4829e1811a54")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_INSERT(this_v, jr_str(jr_lit("jls_cd5d6ae991ab922f")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_VISIT(this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_START_METHOD_NAME(this_v, CommonStrings__uget_START(this_v))
-    if (jexc != 0) then return 0
     CommonStrings__uset_END_METHOD_NAME(this_v, jr_str(jr_lit("jls_d32ca846902aba3c")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_GET(this_v, jr_str(jr_lit("jls_532969f5ef47f582")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_PROCESS(this_v, jr_str(jr_lit("jls_2f87bba8eb4a1e52")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_GET_INSTANCE(this_v, jr_str(jr_lit("jls_a1d7c9f42119517b")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_GET_LIST(this_v, jr_str(jr_lit("jls_3d5c8d90a6d3918e")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_RUN(this_v, jr_str(jr_lit("jls_d972d20c69bbc75d")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_START_RUNNABLE(this_v, jr_str(jr_lit("jls_7d944a86abf0cb13")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_RUNNING(this_v, jr_str(jr_lit("jls_16cf09a265d02847")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_END_RUNNABLE(this_v, jr_str(jr_lit("jls_a2f512d2cbf70e04")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_DISABLE(this_v, jr_str(jr_lit("jls_72fe33ea64ceecc7")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_ENABLE(this_v, jr_str(jr_lit("jls_421dc7d8cc27ff5c")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_SUCCESS(this_v, jr_str(jr_lit("jls_bc539b8e66d56085")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_FAILURE(this_v, jr_str(jr_lit("jls_8a0c600466181d87")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_NOT_IMPLEMENTED(this_v, jr_str(jr_lit("jls_f473ced12f7fec6b")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_UNKNOWN(this_v, jr_str(jr_lit("jls_8a5344634db4594c")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_ON_EVENT(this_v, jr_str(jr_lit("jls_83f7c317d3bd9cbf")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_IS_VALID(this_v, jr_str(jr_lit("jls_ff5f718e0195a0b0")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_TOSTRING(this_v, jr_str(jr_lit("jls_61900689fe60f887")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_ADD_LISTENER(this_v, jr_str(jr_lit("jls_13d74f821b4c55e3")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_REMOVE_LISTENER(this_v, jr_str(jr_lit("jls_1ada091aa22383c0")))
-    if (jexc != 0) then return 0
     CommonStrings__uset_SIZE(this_v, jr_str(jr_lit("jls_cd2e518297ad37c3")))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommonStrings__initFields(this_v)
     0
 CommonStrings__new_0 = ->
     CommonStrings__clinit()
     this_v = jnew(jcid_CommonStrings, jsize_CommonStrings)
     CommonStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommonStrings__s_getInstance_0 = ->

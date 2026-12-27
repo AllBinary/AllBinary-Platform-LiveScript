@@ -19,8 +19,14 @@
 # jabstract SequenceInterface getSequence_0
 SequenceInterface__sinit = 0
 SequenceInterface__clinit = ->
+    if (SequenceInterface__sinit == 2) then return jr_clinitErroneous(jcid_SequenceInterface)
     if (SequenceInterface__sinit != 0) then return 0
     SequenceInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SequenceInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

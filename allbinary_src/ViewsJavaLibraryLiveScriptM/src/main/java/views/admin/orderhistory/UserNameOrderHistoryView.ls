@@ -18,125 +18,99 @@
 # jfield UserNameOrderHistoryView logUtil request userName shipped partiallyShipped processing preprocessing cancelled ON
 UserNameOrderHistoryView__sinit = 0
 UserNameOrderHistoryView__clinit = ->
+    if (UserNameOrderHistoryView__sinit == 2) then return jr_clinitErroneous(jcid_UserNameOrderHistoryView)
     if (UserNameOrderHistoryView__sinit != 0) then return 0
     UserNameOrderHistoryView__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        UserNameOrderHistoryView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserNameOrderHistoryView__initFields = (this_v) ->
     UserNameOrderHistoryView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_ON(this_v, jr_str(jr_lit("jls_75dc21ccc718618b")))
-    if (jexc != 0) then return 0
     return 0
     0
 UserNameOrderHistoryView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__initFields(this_v)
     UserNameOrderHistoryView__uset_request(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_userName(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), UserData__sget_USERNAME()))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_preprocessing(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PREPROCESSINGNAME()))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_shipped(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_SHIPPEDNAME()))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_partiallyShipped(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME()))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_processing(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PROCESSINGNAME()))
-    if (jexc != 0) then return 0
     UserNameOrderHistoryView__uset_cancelled(this_v, jm_getParameter_1__hS(UserNameOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_CANCELLEDNAME()))
-    if (jexc != 0) then return 0
     return 0
     0
 UserNameOrderHistoryView__new_1 = (p_transformInfoInterface) ->
     UserNameOrderHistoryView__clinit()
     this_v = jnew(jcid_UserNameOrderHistoryView, jsize_UserNameOrderHistoryView)
     UserNameOrderHistoryView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserNameOrderHistoryView__m_addDomNodeInterfaces_0 = (this_v) ->
-    jm_addDomNodeInterface_1__hO(this_v, this_v)
-    if (jexc != 0) then return 0
+    jm_addDomNodeInterface_1__hO__xDomNodeInterface(this_v, this_v)
     return 0
     0
 UserNameOrderHistoryView__m_view_0 = (this_v) ->
-    loop
-        jm_addDomNodeInterfaces_0(this_v)
-        if (jexc != 0) then break
-        return HttpStoreComponentView__m_view_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDomNodeInterfaces_0(this_v)
+            return HttpStoreComponentView__m_view_0(this_v)
+            break
+    catch jx_N77852
+        jr_caught(jx_N77852)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(this_v), jgetf_EXCEPTION(UserNameOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UserNameOrderHistoryView_String_Exception(UserNameOrderHistoryView__uget_logUtil(this_v), jgetf_EXCEPTION(UserNameOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-UserNameOrderHistoryView__m_toXmlNode_1__pO = (this_v, p_document) ->
+UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    loop
-        l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
-        if (jexc != 0) then break
-        l_orderHistoryEntity = OrderHistoryEntity__new_0()
-        if (jexc != 0) then break
-        l_orderReviewVector = jm_getOrders_1__hS(l_orderHistoryEntity, UserNameOrderHistoryView__uget_userName(this_v))
-        if (jexc != 0) then break
-        l_size = jm_size_0(l_orderReviewVector)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N77180 = 1
+    try
         loop
-            if (!(jfirst_N77180 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N77180 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_orderHistory = jm_get_1__hI(l_orderReviewVector, l_index)
-            if (jexc != 0) then break
-            l_orderHistoryNode = jm_toXmlNode_1__hO(l_orderHistory, l_document)
-            if (jexc != 0) then break
-            l_orderNode = jm_createElement_1__hS(l_document, jm_getPaymentMethod_0(l_orderHistory))
-            if (jexc != 0) then break
-            jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_cd2eb5d160aa33b5")), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
-            if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
-        if (jexc != 0) then break
-        return l_node
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
+            l_orderHistoryEntity = OrderHistoryEntity__new_0()
+            l_orderReviewVector = jm_getOrders_1__hS(l_orderHistoryEntity, UserNameOrderHistoryView__uget_userName(this_v))
+            l_size = jm_size_0(l_orderReviewVector)
+            l_index = 0
+            jfirst_N78308 = 1
+            loop
+                if (!(jfirst_N78308 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N78308 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_orderHistory = jm_get_1__hI(l_orderReviewVector, l_index)
+                l_orderHistoryNode = jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document)
+                l_orderNode = jm_createElement_1__hS(l_document, jm_getPaymentMethod_0(l_orderHistory))
+                jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserNameOrderHistoryView_String(UserNameOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_cd2eb5d160aa33b5")), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
+            return l_node
+            break
+    catch jx_N78099
+        jr_caught(jx_N78099)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil(this_v), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UserNameOrderHistoryView_String_Exception(UserNameOrderHistoryView__uget_logUtil(this_v), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UserNameOrderHistoryView__m_isValid_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_1eb8d5bb09e96eee")), this_v, jgetf_IS_VALID(UserNameOrderHistoryView__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserNameOrderHistoryView_String(UserNameOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_1eb8d5bb09e96eee")), this_v, jgetf_IS_VALID(UserNameOrderHistoryView__uget_commonStrings(this_v)))
     if ((if (jm_isValid_1__hS(UserName__s_getInstance_0(), UserNameOrderHistoryView__uget_userName(this_v)) == 1) then 1 else 0) != 0) then return 1
     return 0
     return 0
@@ -145,7 +119,7 @@ UserNameOrderHistoryView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-UserNameOrderHistoryView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+UserNameOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

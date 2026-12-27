@@ -22,8 +22,14 @@
 # jabstract SecuredNativeLibraryInterface getName_0
 SecuredNativeLibraryInterface__sinit = 0
 SecuredNativeLibraryInterface__clinit = ->
+    if (SecuredNativeLibraryInterface__sinit == 2) then return jr_clinitErroneous(jcid_SecuredNativeLibraryInterface)
     if (SecuredNativeLibraryInterface__sinit != 0) then return 0
     SecuredNativeLibraryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SecuredNativeLibraryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -20,8 +20,14 @@
 # jabstract ModifyTableInterface update_0
 ModifyTableInterface__sinit = 0
 ModifyTableInterface__clinit = ->
+    if (ModifyTableInterface__sinit == 2) then return jr_clinitErroneous(jcid_ModifyTableInterface)
     if (ModifyTableInterface__sinit != 0) then return 0
     ModifyTableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ModifyTableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

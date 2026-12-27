@@ -27,10 +27,15 @@ TextChangeListener__sset_instance = (v) ->
     return v
     0
 TextChangeListener__clinit = ->
+    if (TextChangeListener__sinit == 2) then return jr_clinitErroneous(jcid_TextChangeListener)
     if (TextChangeListener__sinit != 0) then return 0
     TextChangeListener__sinit := 1
-    Object__clinit()
-    TextChangeListener__sv_instance := TextChangeListener__new_0()
+    try
+        Object__clinit()
+        TextChangeListener__sv_instance := TextChangeListener__new_0()
+    catch jx_clinit
+        TextChangeListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextChangeListener__initFields = (this_v) ->
@@ -38,14 +43,12 @@ TextChangeListener__initFields = (this_v) ->
     0
 TextChangeListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TextChangeListener__initFields(this_v)
     0
 TextChangeListener__new_0 = ->
     TextChangeListener__clinit()
     this_v = jnew(jcid_TextChangeListener, jsize_TextChangeListener)
     TextChangeListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TextChangeListener__s_getInstance_0 = ->

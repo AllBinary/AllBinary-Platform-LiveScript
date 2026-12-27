@@ -27,10 +27,15 @@ UsersData__sset_NAME = (v) ->
     return v
     0
 UsersData__clinit = ->
+    if (UsersData__sinit == 2) then return jr_clinitErroneous(jcid_UsersData)
     if (UsersData__sinit != 0) then return 0
     UsersData__sinit := 1
-    Object__clinit()
-    UsersData__sv_NAME := jr_str(jr_lit("jls_52640263bbf72d2f"))
+    try
+        Object__clinit()
+        UsersData__sv_NAME := jr_str(jr_lit("jls_52640263bbf72d2f"))
+    catch jx_clinit
+        UsersData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UsersData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ UsersData__initFields = (this_v) ->
     0
 UsersData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UsersData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ UsersData__new_0 = ->
     UsersData__clinit()
     this_v = jnew(jcid_UsersData, jsize_UsersData)
     UsersData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

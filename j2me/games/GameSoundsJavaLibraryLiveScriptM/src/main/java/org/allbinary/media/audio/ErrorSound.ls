@@ -27,10 +27,15 @@ ErrorSound__sset_soundInterface = (v) ->
     return v
     0
 ErrorSound__clinit = ->
+    if (ErrorSound__sinit == 2) then return jr_clinitErroneous(jcid_ErrorSound)
     if (ErrorSound__sinit != 0) then return 0
     ErrorSound__sinit := 1
-    CompositeSound__clinit()
-    ErrorSound__sv_soundInterface := ErrorSound__new_0()
+    try
+        CompositeSound__clinit()
+        ErrorSound__sv_soundInterface := ErrorSound__new_0()
+    catch jx_clinit
+        ErrorSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ErrorSound__initFields = (this_v) ->
@@ -38,7 +43,6 @@ ErrorSound__initFields = (this_v) ->
     0
 ErrorSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_4a45a6180e88a234")))
-    if (jexc != 0) then return 0
     ErrorSound__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ ErrorSound__new_0 = ->
     ErrorSound__clinit()
     this_v = jnew(jcid_ErrorSound, jsize_ErrorSound)
     ErrorSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ErrorSound__s_getInstance_0 = ->

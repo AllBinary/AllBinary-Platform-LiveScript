@@ -18,9 +18,14 @@
 # jfield BaseAnimationInterfaceFactoryInterfaceComposite basicAnimationInterfaceFactoryInterfaceArray
 BaseAnimationInterfaceFactoryInterfaceComposite__sinit = 0
 BaseAnimationInterfaceFactoryInterfaceComposite__clinit = ->
+    if (BaseAnimationInterfaceFactoryInterfaceComposite__sinit == 2) then return jr_clinitErroneous(jcid_BaseAnimationInterfaceFactoryInterfaceComposite)
     if (BaseAnimationInterfaceFactoryInterfaceComposite__sinit != 0) then return 0
     BaseAnimationInterfaceFactoryInterfaceComposite__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseAnimationInterfaceFactoryInterfaceComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseAnimationInterfaceFactoryInterfaceComposite__initFields = (this_v) ->
@@ -29,7 +34,6 @@ BaseAnimationInterfaceFactoryInterfaceComposite__initFields = (this_v) ->
 BaseAnimationInterfaceFactoryInterfaceComposite__init_1 = (this_v, p_basicAnimationInterfaceFactoryInterfaceArray) ->
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BaseAnimationInterfaceFactoryInterfaceComposite__initFields(this_v)
     BaseAnimationInterfaceFactoryInterfaceComposite__uset_basicAnimationInterfaceFactoryInterfaceArray(this_v, l_basicAnimationInterfaceFactoryInterfaceArray)
     return 0
@@ -38,7 +42,6 @@ BaseAnimationInterfaceFactoryInterfaceComposite__new_1 = (p_basicAnimationInterf
     BaseAnimationInterfaceFactoryInterfaceComposite__clinit()
     this_v = jnew(jcid_BaseAnimationInterfaceFactoryInterfaceComposite, jsize_BaseAnimationInterfaceFactoryInterfaceComposite)
     BaseAnimationInterfaceFactoryInterfaceComposite__init_1(this_v, p_basicAnimationInterfaceFactoryInterfaceArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseAnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI = (this_v, p_instanceId) ->
@@ -50,12 +53,12 @@ BaseAnimationInterfaceFactoryInterfaceComposite__m_getBasicAnimationInterfaceFac
     return BaseAnimationInterfaceFactoryInterfaceComposite__uget_basicAnimationInterfaceFactoryInterfaceArray(this_v)
     return 0
     0
-BaseAnimationInterfaceFactoryInterfaceComposite__m_setBasicAnimationInterfaceFactoryInterfaceArray_1__pA = (this_v, p_basicAnimationInterfaceFactoryInterfaceArray) ->
+BaseAnimationInterfaceFactoryInterfaceComposite__m_setBasicAnimationInterfaceFactoryInterfaceArray_1__pA__xBasicAnimationInterfaceFactoryInterfaceA = (this_v, p_basicAnimationInterfaceFactoryInterfaceArray) ->
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     BaseAnimationInterfaceFactoryInterfaceComposite__uset_basicAnimationInterfaceFactoryInterfaceArray(this_v, l_basicAnimationInterfaceFactoryInterfaceArray)
     return 0
     0
-BaseAnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+BaseAnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

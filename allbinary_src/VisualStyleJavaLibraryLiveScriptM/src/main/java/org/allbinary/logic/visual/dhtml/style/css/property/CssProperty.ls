@@ -18,56 +18,49 @@
 # jfield CssProperty logUtil propertyName cssPropertyValues
 CssProperty__sinit = 0
 CssProperty__clinit = ->
+    if (CssProperty__sinit == 2) then return jr_clinitErroneous(jcid_CssProperty)
     if (CssProperty__sinit != 0) then return 0
     CssProperty__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CssProperty__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssProperty__initFields = (this_v) ->
     CssProperty__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CssProperty__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssProperty__initFields(this_v)
     CssProperty__uset_propertyName(this_v, l_name)
     CssProperty__uset_cssPropertyValues(this_v, CssPropertyValues__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CssProperty__new_1 = (p_name) ->
     CssProperty__clinit()
     this_v = jnew(jcid_CssProperty, jsize_CssProperty)
     CssProperty__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssProperty__init_b_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssProperty__initFields(this_v)
     l_propertyNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    CssProperty__uset_propertyName(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_propertyNode))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CssProperty__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_435d727904d8f763")))
-        if (jexc != 0) then return 0
-    l_propertyValuesNode = DomSearchHelper__s_getNode_2__hUU(jgetf_VALUES(CssPropertyData__s_getInstance_0()), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
+    CssProperty__uset_propertyName(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_propertyNode))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CssProperty_String(CssProperty__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_435d727904d8f763")))
+    l_propertyValuesNode = DomSearchHelper__s_getNode_2__hSU(jgetf_VALUES(CssPropertyData__s_getInstance_0()), jm_getChildNodes_0(l_node))
     CssProperty__uset_cssPropertyValues(this_v, CssPropertyValues__new_1(l_propertyValuesNode))
-    if (jexc != 0) then return 0
     return 0
     0
 CssProperty__new_b_1 = (p_node) ->
     CssProperty__clinit()
     this_v = jnew(jcid_CssProperty, jsize_CssProperty)
     CssProperty__init_b_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssProperty__m_getName_0 = (this_v) ->
@@ -76,23 +69,16 @@ CssProperty__m_getName_0 = (this_v) ->
     0
 CssProperty__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NAME(CssPropertyData__s_getInstance_0()), CssProperty__uget_propertyName(this_v))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
-CssProperty__m_toXmlNode_1__pO = (this_v, p_document) ->
+CssProperty__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_hashMap = jm_toHashMap_0(this_v)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CssProperty__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5a540bc383fb9a48")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_dd783253a05324a0")))
-        if (jexc != 0) then return 0
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_NAME(CssPropertyData__s_getInstance_0()), CssProperty__uget_propertyName(this_v))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(CssProperty__uget_cssPropertyValues(this_v), l_document))
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CssProperty_String(CssProperty__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5a540bc383fb9a48")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_dd783253a05324a0")))
+    l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(CssPropertyData__s_getInstance_0()), CssProperty__uget_propertyName(this_v))
+    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(CssProperty__uget_cssPropertyValues(this_v), l_document))
     return l_node
     return 0
     0

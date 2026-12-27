@@ -25,8 +25,14 @@
 # jabstract OrderHistoryEntityInterface update_2
 OrderHistoryEntityInterface__sinit = 0
 OrderHistoryEntityInterface__clinit = ->
+    if (OrderHistoryEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_OrderHistoryEntityInterface)
     if (OrderHistoryEntityInterface__sinit != 0) then return 0
     OrderHistoryEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OrderHistoryEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

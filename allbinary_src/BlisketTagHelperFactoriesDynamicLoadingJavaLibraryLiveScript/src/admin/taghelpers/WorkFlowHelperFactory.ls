@@ -37,11 +37,16 @@ WorkFlowHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 WorkFlowHelperFactory__clinit = ->
+    if (WorkFlowHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_WorkFlowHelperFactory)
     if (WorkFlowHelperFactory__sinit != 0) then return 0
     WorkFlowHelperFactory__sinit := 1
-    Object__clinit()
-    WorkFlowHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_d40b719804c355a9"))
-    WorkFlowHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_11cd487d96cc635b"))
+    try
+        Object__clinit()
+        WorkFlowHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_d40b719804c355a9"))
+        WorkFlowHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_11cd487d96cc635b"))
+    catch jx_clinit
+        WorkFlowHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkFlowHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ WorkFlowHelperFactory__initFields = (this_v) ->
     0
 WorkFlowHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkFlowHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ WorkFlowHelperFactory__new_0 = ->
     WorkFlowHelperFactory__clinit()
     this_v = jnew(jcid_WorkFlowHelperFactory, jsize_WorkFlowHelperFactory)
     WorkFlowHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-WorkFlowHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(WorkFlowHelperFactory__uget_FACTORYNAME(this_v), WorkFlowHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(WorkFlowHelperFactory__uget_FACTORYNAME(this_v), WorkFlowHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

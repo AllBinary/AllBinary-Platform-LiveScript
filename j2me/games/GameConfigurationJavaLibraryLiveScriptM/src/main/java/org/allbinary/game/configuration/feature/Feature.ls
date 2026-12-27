@@ -28,10 +28,15 @@ Feature__sset_hashtable = (v) ->
     return v
     0
 Feature__clinit = ->
+    if (Feature__sinit == 2) then return jr_clinitErroneous(jcid_Feature)
     if (Feature__sinit != 0) then return 0
     Feature__sinit := 1
-    Object__clinit()
-    Feature__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        Feature__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
+    catch jx_clinit
+        Feature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Feature__initFields = (this_v) ->
@@ -40,20 +45,16 @@ Feature__initFields = (this_v) ->
 Feature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Feature__initFields(this_v)
     Feature__uset_name(this_v, l_name)
-    Feature__s_add_2__hSO(l_name, this_v)
-    if (jexc != 0) then return 0
-    jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    Feature__s_add_2__hSO__xString_Feature(l_name, this_v)
+    jm_add_1__hO__xFeature(ChangedGameFeatureListener__s_getInstance_0(), this_v)
     return 0
     0
 Feature__new_1 = (p_name) ->
     Feature__clinit()
     this_v = jnew(jcid_Feature, jsize_Feature)
     Feature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 Feature__s_getInstance_1__pS = (p_name) ->
@@ -66,8 +67,7 @@ Feature__s_add_2__pSO = (p_name, p_gameFeature) ->
     Feature__clinit()
     l_name = p_name
     l_gameFeature = p_gameFeature
-    jm_put_2__hSO(Feature__sget_hashtable(), l_name, l_gameFeature)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_Feature(Feature__sget_hashtable(), l_name, l_gameFeature)
     return 0
     0
 Feature__m_toString_0 = (this_v) ->

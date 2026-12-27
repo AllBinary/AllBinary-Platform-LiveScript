@@ -18,21 +18,23 @@
 # jfield InputAutomationRobotOSGIServiceVisitor logUtil commonStrings
 InputAutomationRobotOSGIServiceVisitor__sinit = 0
 InputAutomationRobotOSGIServiceVisitor__clinit = ->
+    if (InputAutomationRobotOSGIServiceVisitor__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotOSGIServiceVisitor)
     if (InputAutomationRobotOSGIServiceVisitor__sinit != 0) then return 0
     InputAutomationRobotOSGIServiceVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationRobotOSGIServiceVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationRobotOSGIServiceVisitor__initFields = (this_v) ->
     InputAutomationRobotOSGIServiceVisitor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationRobotOSGIServiceVisitor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationRobotOSGIServiceVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationRobotOSGIServiceVisitor__initFields(this_v)
     return 0
     0
@@ -40,42 +42,38 @@ InputAutomationRobotOSGIServiceVisitor__new_0 = ->
     InputAutomationRobotOSGIServiceVisitor__clinit()
     this_v = jnew(jcid_InputAutomationRobotOSGIServiceVisitor, jsize_InputAutomationRobotOSGIServiceVisitor)
     InputAutomationRobotOSGIServiceVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = (this_v, p_anyType) ->
+InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    return jm_visit_1__hO(this_v, l_anyType)
+    return jm_visit_1__hO__xOSGIServiceInterface(this_v, l_anyType)
     return 0
     0
-InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = (this_v, p_osgiServiceInterface) ->
+InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = (this_v, p_osgiServiceInterface) ->
     l_osgiServiceInterface = p_osgiServiceInterface
-    loop
-        jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jgetf_START(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
-        if (jexc != 0) then break
-        l_inputAutomationRobotServiceInterface = l_osgiServiceInterface
-        l_inputRobotInterfaceArray = jm_getInputRobotInterfaceArray_0(l_inputAutomationRobotServiceInterface)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N68955 = 1
+    try
         loop
-            if (!(jfirst_N68955 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N68955 = 0
-            if (!((if (l_index < jr_alen(l_inputRobotInterfaceArray)) then 1 else 0) != 0)) then break
-            jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4532221ac64acce7")), jm_getName_0(jr_aget(l_inputRobotInterfaceArray, l_index))), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
-            if (jexc != 0) then break
-            jm_add_1__hO(InputRobotFactory__s_getInstance_0(), jr_aget(l_inputRobotInterfaceArray, l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            jm_putF_3__hSOS__xString_InputAutomationRobotOSGIServiceVisitor_String(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jgetf_START(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
+            l_inputAutomationRobotServiceInterface = l_osgiServiceInterface
+            l_inputRobotInterfaceArray = jm_getInputRobotInterfaceArray_0(l_inputAutomationRobotServiceInterface)
+            l_index = 0
+            jfirst_N68969 = 1
+            loop
+                if (!(jfirst_N68969 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N68969 = 0
+                if (!((if (l_index < jr_alen(l_inputRobotInterfaceArray)) then 1 else 0) != 0)) then break
+                jm_putF_3__hSOS__xString_InputAutomationRobotOSGIServiceVisitor_String(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4532221ac64acce7")), jm_getName_0(jr_aget(l_inputRobotInterfaceArray, l_index))), this_v, jr_str(jr_lit("jls_e246c779473efd5b")))
+                jm_add_1__hO__xInputRobotInterface(InputRobotFactory__s_getInstance_0(), jr_aget(l_inputRobotInterfaceArray, l_index))
+            return 1
+            break
+    catch jx_N68800
+        jr_caught(jx_N68800)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e246c779473efd5b")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_InputAutomationRobotOSGIServiceVisitor_String_Exception(InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e246c779473efd5b")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,29 +27,31 @@ ColorCacheFactory__sset_cacheInterface = (v) ->
     return v
     0
 ColorCacheFactory__clinit = ->
+    if (ColorCacheFactory__sinit == 2) then return jr_clinitErroneous(jcid_ColorCacheFactory)
     if (ColorCacheFactory__sinit != 0) then return 0
     ColorCacheFactory__sinit := 1
-    Object__clinit()
-    ColorCacheFactory__sv_cacheInterface := 0
-    l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_STATIC_BLOCK = jr_str(jr_lit("jls_f42c51e765af93c8"))
-    loop
-        jm_putF_3__hSUS(l_logUtil, jgetf_START(l_commonStrings), jr_str(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK)
-        if (jexc != 0) then break
-        ColorCacheFactory__sset_cacheInterface(AutomaticCacheInterfaceFactory__s_getInstance_3__hOUU(ColorCacheableFactory__new_0(), jgetf_CACHE(CacheTypeFactory__s_getInstance_0()), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
-        if (jexc != 0) then break
-        jm_putF_3__hSUS(l_logUtil, jgetf_END(l_commonStrings), jr_str(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
-        jexc := 0
-        jm_put_4__hSUSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK, l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    try
+        Object__clinit()
+        ColorCacheFactory__sv_cacheInterface := 0
+        l_logUtil = LogUtil__s_getInstance_0()
+        l_commonStrings = CommonStrings__s_getInstance_0()
+        l_STATIC_BLOCK = jr_str(jr_lit("jls_f42c51e765af93c8"))
+        try
+            loop
+                jm_putF_3__hSOS__xString_Class_String(l_logUtil, jgetf_START(l_commonStrings), jr_classLiteral(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK)
+                ColorCacheFactory__sset_cacheInterface(AutomaticCacheInterfaceFactory__s_getInstance_3__hOOO__xColorCacheableFactory_CacheType_CachePolicy(ColorCacheableFactory__new_0(), jgetf_CACHE(CacheTypeFactory__s_getInstance_0()), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0())))
+                jm_putF_3__hSOS__xString_Class_String(l_logUtil, jgetf_END(l_commonStrings), jr_classLiteral(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK)
+                break
+        catch jx_N67866
+            jr_caught(jx_N67866)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            jm_put_4__hSOSO__xString_Class_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_classLiteral(jr_lit("jls_fab3c2445f7d7ce4")), l_STATIC_BLOCK, l_e)
+        if (jexc != 0) then jr_rethrow()
+    catch jx_clinit
+        ColorCacheFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorCacheFactory__initFields = (this_v) ->
@@ -57,7 +59,6 @@ ColorCacheFactory__initFields = (this_v) ->
     0
 ColorCacheFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorCacheFactory__initFields(this_v)
     return 0
     0
@@ -65,7 +66,6 @@ ColorCacheFactory__new_0 = ->
     ColorCacheFactory__clinit()
     this_v = jnew(jcid_ColorCacheFactory, jsize_ColorCacheFactory)
     ColorCacheFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorCacheFactory__s_getInstance_0 = ->

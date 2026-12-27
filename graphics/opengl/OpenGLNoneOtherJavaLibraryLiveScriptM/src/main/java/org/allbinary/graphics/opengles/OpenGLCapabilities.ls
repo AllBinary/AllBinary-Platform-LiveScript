@@ -28,37 +28,30 @@ OpenGLCapabilities__sset_instance = (v) ->
     return v
     0
 OpenGLCapabilities__clinit = ->
+    if (OpenGLCapabilities__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLCapabilities)
     if (OpenGLCapabilities__sinit != 0) then return 0
     OpenGLCapabilities__sinit := 1
-    Object__clinit()
-    OpenGLCapabilities__sv_instance := OpenGLCapabilities__new_0()
+    try
+        Object__clinit()
+        OpenGLCapabilities__sv_instance := OpenGLCapabilities__new_0()
+    catch jx_clinit
+        OpenGLCapabilities__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLCapabilities__initFields = (this_v) ->
     OpenGLCapabilities__uset_CUSTOM_GL_SURFACE_VIEW(this_v, 1)
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_1_0(this_v, jr_str(jr_lit("jls_5b636640afa5aa68")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_1_1(this_v, jr_str(jr_lit("jls_a1ef1692795cc0bf")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_2_0(this_v, jr_str(jr_lit("jls_7dd77b763caadff6")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_3_0(this_v, jr_str(jr_lit("jls_35df230b8e7b7b09")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_3_1(this_v, jr_str(jr_lit("jls_f3965c1a540ff099")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_3_2(this_v, jr_str(jr_lit("jls_2b3fc55dbd3066bb")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_VERSION_HIGHER_THAN_EXISTS(this_v, jr_str(jr_lit("jls_79c28f309d386b23")))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_glVersion(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_shaderVersion(this_v, 0)
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_glInstanceVersion(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OpenGLCapabilities__uset_maxTextureSize(this_v, 64)
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLCapabilities__s_getInstance_0 = ->
@@ -68,7 +61,6 @@ OpenGLCapabilities__s_getInstance_0 = ->
     0
 OpenGLCapabilities__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLCapabilities__initFields(this_v)
     return 0
     0
@@ -76,14 +68,13 @@ OpenGLCapabilities__new_0 = ->
     OpenGLCapabilities__clinit()
     this_v = jnew(jcid_OpenGLCapabilities, jsize_OpenGLCapabilities)
     OpenGLCapabilities__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLCapabilities__m_isInitialized_0 = (this_v) ->
     return 1
     return 0
     0
-OpenGLCapabilities__m_initCapabilities_1__pO = (this_v, p_gl) ->
+OpenGLCapabilities__m_initCapabilities_1__pO__xAny = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0

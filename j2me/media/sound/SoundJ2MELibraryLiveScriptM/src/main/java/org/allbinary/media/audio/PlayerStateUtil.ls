@@ -28,37 +28,34 @@ PlayerStateUtil__sset_instance = (v) ->
     return v
     0
 PlayerStateUtil__clinit = ->
+    if (PlayerStateUtil__sinit == 2) then return jr_clinitErroneous(jcid_PlayerStateUtil)
     if (PlayerStateUtil__sinit != 0) then return 0
     PlayerStateUtil__sinit := 1
-    Object__clinit()
-    PlayerStateUtil__sv_instance := PlayerStateUtil__new_0()
+    try
+        Object__clinit()
+        PlayerStateUtil__sv_instance := PlayerStateUtil__new_0()
+    catch jx_clinit
+        PlayerStateUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerStateUtil__initFields = (this_v) ->
     PlayerStateUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     PlayerStateUtil__uset_UNREALIZED(this_v, jr_str(jr_lit("jls_f9db607bdd5605ce")))
-    if (jexc != 0) then return 0
     PlayerStateUtil__uset_REALIZED(this_v, jr_str(jr_lit("jls_026598a71ca84b14")))
-    if (jexc != 0) then return 0
     PlayerStateUtil__uset_PREFETCHED(this_v, jr_str(jr_lit("jls_a44438ae58e78073")))
-    if (jexc != 0) then return 0
     PlayerStateUtil__uset_STARTED(this_v, jr_str(jr_lit("jls_7831d01cf01bc1dd")))
-    if (jexc != 0) then return 0
     PlayerStateUtil__uset_CLOSED(this_v, jr_str(jr_lit("jls_b8dcad9291bf20c0")))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerStateUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlayerStateUtil__initFields(this_v)
     0
 PlayerStateUtil__new_0 = ->
     PlayerStateUtil__clinit()
     this_v = jnew(jcid_PlayerStateUtil, jsize_PlayerStateUtil)
     PlayerStateUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlayerStateUtil__s_getInstance_0 = ->

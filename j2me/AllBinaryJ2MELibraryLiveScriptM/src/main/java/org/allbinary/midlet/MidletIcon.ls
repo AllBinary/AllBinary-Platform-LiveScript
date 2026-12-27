@@ -27,10 +27,15 @@ MidletIcon__sset_RESOURCE = (v) ->
     return v
     0
 MidletIcon__clinit = ->
+    if (MidletIcon__sinit == 2) then return jr_clinitErroneous(jcid_MidletIcon)
     if (MidletIcon__sinit != 0) then return 0
     MidletIcon__sinit := 1
-    Object__clinit()
-    MidletIcon__sv_RESOURCE := jr_str(jr_lit("jls_d263ffc21d10a2b9"))
+    try
+        Object__clinit()
+        MidletIcon__sv_RESOURCE := jr_str(jr_lit("jls_d263ffc21d10a2b9"))
+    catch jx_clinit
+        MidletIcon__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MidletIcon__initFields = (this_v) ->
@@ -38,14 +43,12 @@ MidletIcon__initFields = (this_v) ->
     0
 MidletIcon__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MidletIcon__initFields(this_v)
     0
 MidletIcon__new_0 = ->
     MidletIcon__clinit()
     this_v = jnew(jcid_MidletIcon, jsize_MidletIcon)
     MidletIcon__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -67,14 +67,19 @@ ChangedPixelsUtil__sset_CLEAR_INT_ARRAY = (v) ->
     return v
     0
 ChangedPixelsUtil__clinit = ->
+    if (ChangedPixelsUtil__sinit == 2) then return jr_clinitErroneous(jcid_ChangedPixelsUtil)
     if (ChangedPixelsUtil__sinit != 0) then return 0
     ChangedPixelsUtil__sinit := 1
-    Object__clinit()
-    ChangedPixelsUtil__sv_START_X := 0
-    ChangedPixelsUtil__sv_START_Y := 0
-    ChangedPixelsUtil__sv_OFFSET := 0
-    ChangedPixelsUtil__sv_SCAN_SIZE := 0
-    ChangedPixelsUtil__sv_CLEAR_INT_ARRAY := jr_newArray(ji(jr_imul(1800, 1600)))
+    try
+        Object__clinit()
+        ChangedPixelsUtil__sv_START_X := 0
+        ChangedPixelsUtil__sv_START_Y := 0
+        ChangedPixelsUtil__sv_OFFSET := 0
+        ChangedPixelsUtil__sv_SCAN_SIZE := 0
+        ChangedPixelsUtil__sv_CLEAR_INT_ARRAY := jr_newArray(ji(jr_imul(1800, 1600)))
+    catch jx_clinit
+        ChangedPixelsUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ChangedPixelsUtil__initFields = (this_v) ->
@@ -82,7 +87,6 @@ ChangedPixelsUtil__initFields = (this_v) ->
     0
 ChangedPixelsUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ChangedPixelsUtil__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ ChangedPixelsUtil__new_0 = ->
     ChangedPixelsUtil__clinit()
     this_v = jnew(jcid_ChangedPixelsUtil, jsize_ChangedPixelsUtil)
     ChangedPixelsUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO = (p_imageComparisonInfo) ->
@@ -98,48 +101,32 @@ ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO = (p_imageComparison
     l_imageComparisonInfo = p_imageComparisonInfo
     l_bufferedImageCacheables = 0
     l_originalBufferedImage = jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0)
-    if (jexc != 0) then return 0
     l_bufferedImageCacheables = jr_newArray(2)
-    if (jexc != 0) then return 0
     l_bufferedImageInfo = BufferedImageInfoFactory__s_getInstance_3__hIII(jgetf_imageWidth(l_imageComparisonInfo), jgetf_imageHeight(l_imageComparisonInfo), jm_getType_0(l_originalBufferedImage))
-    if (jexc != 0) then return 0
     l_poolInterface = BufferedImagePoolSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68472 = 1
+    jfirst_N68715 = 1
     loop
-        if (!(jfirst_N68472 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68472 = 0
+        if (!(jfirst_N68715 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68715 = 0
         if (!((if (l_index < jr_alen(l_bufferedImageCacheables)) then 1 else 0) != 0)) then break
-        l_bufferedImageCacheable = jm_remove_1__hO(l_poolInterface, l_bufferedImageInfo)
-        if (jexc != 0) then break
+        l_bufferedImageCacheable = jm_remove_1__hO__xBufferedImageInfo(l_poolInterface, l_bufferedImageInfo)
         jr_aset(l_bufferedImageCacheables, l_index, l_bufferedImageCacheable)
-        if (jexc != 0) then break
-        jm_setRGB_7__hIIIIAII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index)), ChangedPixelsUtil__sget_START_X(), ChangedPixelsUtil__sget_START_Y(), jm_getWidth_0(l_bufferedImageInfo), jm_getHeight_0(l_bufferedImageInfo), ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(), ChangedPixelsUtil__sget_OFFSET(), ChangedPixelsUtil__sget_SCAN_SIZE())
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_setRGB_7__hIIIIAII__xint_int_int_int_intA_int_int(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index)), ChangedPixelsUtil__sget_START_X(), ChangedPixelsUtil__sget_START_Y(), jm_getWidth_0(l_bufferedImageInfo), jm_getHeight_0(l_bufferedImageInfo), ChangedPixelsUtil__sget_CLEAR_INT_ARRAY(), ChangedPixelsUtil__sget_OFFSET(), ChangedPixelsUtil__sget_SCAN_SIZE())
     l_vector = jm_getNonMatchingPixelVector_0(l_imageComparisonInfo)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68912 = 1
+    jfirst_N69155 = 1
     loop
-        if (!(jfirst_N68912 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68912 = 0
+        if (!(jfirst_N69155 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69155 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_pixelDelta = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
         if ((if (jm_getColorDelta_0(l_pixelDelta) == 0) then 1 else 0) != 0)
             jr_print(jr_str(jr_lit("jls_e18908bf0f832f04")))
-            if (jexc != 0) then break
             System__s_exit_1__hI(0)
-            if (jexc != 0) then break
         jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb1_0(jm_getColorDelta_0(l_pixelDelta)))
-        if (jexc != 0) then break
         jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)), jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), jm_getRgb2_0(jm_getColorDelta_0(l_pixelDelta)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return l_bufferedImageCacheables
     return 0
     0

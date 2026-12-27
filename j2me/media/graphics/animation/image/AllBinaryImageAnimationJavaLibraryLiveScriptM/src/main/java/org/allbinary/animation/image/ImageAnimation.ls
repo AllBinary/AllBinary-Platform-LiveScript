@@ -18,21 +18,24 @@
 # jfield ImageAnimation image anchor
 ImageAnimation__sinit = 0
 ImageAnimation__clinit = ->
+    if (ImageAnimation__sinit == 2) then return jr_clinitErroneous(jcid_ImageAnimation)
     if (ImageAnimation__sinit != 0) then return 0
     ImageAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        ImageAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageAnimation__initFields = (this_v) ->
     ImageAnimation__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageAnimation__init_2 = (this_v, p_image, p_animationBehavior) ->
     l_image = p_image
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     ImageAnimation__initFields(this_v)
     ImageAnimation__uset_image(this_v, l_image)
     return 0
@@ -41,7 +44,6 @@ ImageAnimation__new_2 = (p_image, p_animationBehavior) ->
     ImageAnimation__clinit()
     this_v = jnew(jcid_ImageAnimation, jsize_ImageAnimation)
     ImageAnimation__init_2(this_v, p_image, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageAnimation__m_getAnimationSize_0 = (this_v) ->
@@ -66,7 +68,7 @@ ImageAnimation__m_getSize_0 = (this_v) ->
     return 1
     return 0
     0
-ImageAnimation__m_setSequence_1__pA = (this_v, p_sequence) ->
+ImageAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequence) ->
     l_sequence = p_sequence
     return 0
     0
@@ -74,12 +76,11 @@ ImageAnimation__m_getSequence_0 = (this_v) ->
     return PrimitiveIntUtil__s_getArrayInstance_0()
     return 0
     0
-ImageAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_drawImage_4__hOIII(l_graphics, ImageAnimation__uget_image(this_v), l_x, l_y, ImageAnimation__uget_anchor(this_v))
-    if (jexc != 0) then return 0
+    jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, ImageAnimation__uget_image(this_v), l_x, l_y, ImageAnimation__uget_anchor(this_v))
     return 0
     0
 ImageAnimation__m_getImage_0 = (this_v) ->
@@ -87,13 +88,11 @@ ImageAnimation__m_getImage_0 = (this_v) ->
     return 0
     0
 ImageAnimation__m_close_0 = (this_v) ->
-    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), ImageAnimation__uget_image(this_v))
-    if (jexc != 0) then return 0
+    jm_disposeImage_1__hO__xImage(DisposalUtil__s_getInstance_0(), ImageAnimation__uget_image(this_v))
     return 0
     0
 ImageAnimation__m_finalize_0 = (this_v) ->
-    jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0(), ImageAnimation__uget_image(this_v))
-    if (jexc != 0) then return 0
+    jm_disposeImage_1__hO__xImage(DisposalUtil__s_getInstance_0(), ImageAnimation__uget_image(this_v))
     return 0
     0
 

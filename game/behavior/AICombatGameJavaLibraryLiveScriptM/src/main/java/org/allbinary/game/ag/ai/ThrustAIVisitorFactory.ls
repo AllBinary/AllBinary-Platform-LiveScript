@@ -27,10 +27,15 @@ ThrustAIVisitorFactory__sset_instance = (v) ->
     return v
     0
 ThrustAIVisitorFactory__clinit = ->
+    if (ThrustAIVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_ThrustAIVisitorFactory)
     if (ThrustAIVisitorFactory__sinit != 0) then return 0
     ThrustAIVisitorFactory__sinit := 1
-    Object__clinit()
-    ThrustAIVisitorFactory__sv_instance := ThrustAIVisitor__new_0()
+    try
+        Object__clinit()
+        ThrustAIVisitorFactory__sv_instance := ThrustAIVisitor__new_0()
+    catch jx_clinit
+        ThrustAIVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThrustAIVisitorFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ThrustAIVisitorFactory__initFields = (this_v) ->
     0
 ThrustAIVisitorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThrustAIVisitorFactory__initFields(this_v)
     0
 ThrustAIVisitorFactory__new_0 = ->
     ThrustAIVisitorFactory__clinit()
     this_v = jnew(jcid_ThrustAIVisitorFactory, jsize_ThrustAIVisitorFactory)
     ThrustAIVisitorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThrustAIVisitorFactory__s_getInstance_0 = ->

@@ -28,25 +28,24 @@ StoreFrontOrdersHistoryStatisticsData__sset_instance = (v) ->
     return v
     0
 StoreFrontOrdersHistoryStatisticsData__clinit = ->
+    if (StoreFrontOrdersHistoryStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontOrdersHistoryStatisticsData)
     if (StoreFrontOrdersHistoryStatisticsData__sinit != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__sinit := 1
-    Object__clinit()
-    StoreFrontOrdersHistoryStatisticsData__sv_instance := StoreFrontOrdersHistoryStatisticsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontOrdersHistoryStatisticsData__sv_instance := StoreFrontOrdersHistoryStatisticsData__new_0()
+    catch jx_clinit
+        StoreFrontOrdersHistoryStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontOrdersHistoryStatisticsData__initFields = (this_v) ->
     StoreFrontOrdersHistoryStatisticsData__uset_NAME(this_v, jr_str(jr_lit("jls_1b0e70ed66a3ffc1")))
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__uset_NUMBEROFORDERS(this_v, jr_str(jr_lit("jls_04256b19010c8797")))
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__uset_SUBTOTAL(this_v, jr_str(jr_lit("jls_df0888e84f71c175")))
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__uset_SHIPPINGCOST(this_v, jr_str(jr_lit("jls_2fb47115cd55132b")))
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__uset_TAXES(this_v, jr_str(jr_lit("jls_3bc0b02ea86e95d4")))
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__uset_TOTAL(this_v, jr_str(jr_lit("jls_faee8de79f2d51cd")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontOrdersHistoryStatisticsData__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ StoreFrontOrdersHistoryStatisticsData__s_getInstance_0 = ->
     0
 StoreFrontOrdersHistoryStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsData__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ StoreFrontOrdersHistoryStatisticsData__new_0 = ->
     StoreFrontOrdersHistoryStatisticsData__clinit()
     this_v = jnew(jcid_StoreFrontOrdersHistoryStatisticsData, jsize_StoreFrontOrdersHistoryStatisticsData)
     StoreFrontOrdersHistoryStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

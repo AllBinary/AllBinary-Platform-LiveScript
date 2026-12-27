@@ -18,32 +18,33 @@
 # jfield TransformInfoObjectConfigGenerator commonStrings
 TransformInfoObjectConfigGenerator__sinit = 0
 TransformInfoObjectConfigGenerator__clinit = ->
+    if (TransformInfoObjectConfigGenerator__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigGenerator)
     if (TransformInfoObjectConfigGenerator__sinit != 0) then return 0
     TransformInfoObjectConfigGenerator__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoObjectConfigGenerator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoObjectConfigGenerator__initFields = (this_v) ->
     TransformInfoObjectConfigGenerator__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoObjectConfigGenerator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TransformInfoObjectConfigGenerator__initFields(this_v)
     0
 TransformInfoObjectConfigGenerator__new_0 = ->
     TransformInfoObjectConfigGenerator__clinit()
     this_v = jnew(jcid_TransformInfoObjectConfigGenerator, jsize_TransformInfoObjectConfigGenerator)
     TransformInfoObjectConfigGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoObjectConfigGenerator__m_process_1__pS = (this_v, p_input) ->
     l_input = p_input
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

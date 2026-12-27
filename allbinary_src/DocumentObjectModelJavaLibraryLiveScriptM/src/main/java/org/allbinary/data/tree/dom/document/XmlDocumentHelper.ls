@@ -28,17 +28,20 @@ XmlDocumentHelper__sset_instance = (v) ->
     return v
     0
 XmlDocumentHelper__clinit = ->
+    if (XmlDocumentHelper__sinit == 2) then return jr_clinitErroneous(jcid_XmlDocumentHelper)
     if (XmlDocumentHelper__sinit != 0) then return 0
     XmlDocumentHelper__sinit := 1
-    Object__clinit()
-    XmlDocumentHelper__sv_instance := XmlDocumentHelper__new_0()
+    try
+        Object__clinit()
+        XmlDocumentHelper__sv_instance := XmlDocumentHelper__new_0()
+    catch jx_clinit
+        XmlDocumentHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlDocumentHelper__initFields = (this_v) ->
     XmlDocumentHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     XmlDocumentHelper__uset_INDENT_NUMBER(this_v, jr_str(jr_lit("jls_e65b6a99de500770")))
-    if (jexc != 0) then return 0
     return 0
     0
 XmlDocumentHelper__s_getInstance_0 = ->
@@ -48,17 +51,14 @@ XmlDocumentHelper__s_getInstance_0 = ->
     0
 XmlDocumentHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     XmlDocumentHelper__initFields(this_v)
     jm_init_2__hIZ(this_v, 4, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 XmlDocumentHelper__new_0 = ->
     XmlDocumentHelper__clinit()
     this_v = jnew(jcid_XmlDocumentHelper, jsize_XmlDocumentHelper)
     XmlDocumentHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 XmlDocumentHelper__m_init_2__pIZ = (this_v, p_indent, p_ignoreDeclaration) ->
@@ -72,19 +72,21 @@ XmlDocumentHelper__m_createTransformer_2__pIZ = (this_v, p_indent, p_ignoreDecla
     l_indent = p_indent
     l_ignoreDeclaration = p_ignoreDeclaration
     l_booleanFactory = BooleanFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_transformerFactory = TransformerFactory__s_newInstance_0()
-    if (jexc != 0) then return 0
-    jm_setAttribute_2__hSI(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this_v), l_indent)
-    if (jexc != 0) then return 0
+    l_transformerFactory = jm_newTransformerFactory_0(XslHelper__s_getInstance_0())
+    try
+        loop
+            jm_setAttribute_2__hSI(l_transformerFactory, XmlDocumentHelper__uget_INDENT_NUMBER(this_v), l_indent)
+            break
+    catch jx_N70704
+        jr_caught(jx_N70704)
+    if ((jexc != 0) && ((jr_catch(jcid_IllegalArgumentException) != 0)))
+        l_e = jexc
+        jexc := 0
+    if (jexc != 0) then jr_rethrow()
     l_transformer = jm_newTransformer_0(l_transformerFactory)
-    if (jexc != 0) then return 0
     jm_setOutputProperty_2__hUS(l_transformer, OutputKeys__sget_ENCODING(), jgetf_UTF_8(CharacterSetData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_setOutputProperty_2__hUU(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), (if (l_ignoreDeclaration != 0) then jgetf_YES(l_booleanFactory) else jgetf_NO(l_booleanFactory)))
-    if (jexc != 0) then return 0
+    jm_setOutputProperty_2__hUS(l_transformer, OutputKeys__sget_OMIT_XML_DECLARATION(), (if (l_ignoreDeclaration != 0) then jgetf_YES(l_booleanFactory) else jgetf_NO(l_booleanFactory)))
     jm_setOutputProperty_2__hSS(l_transformer, OutputKeys__sget_INDENT(), jgetf_YES(l_booleanFactory))
-    if (jexc != 0) then return 0
     return l_transformer
     return 0
     0
@@ -98,47 +100,39 @@ XmlDocumentHelper__m_createTransformer_0 = (this_v) ->
     0
 XmlDocumentHelper__m_format_1__pS = (this_v, p_xmlString) ->
     l_xmlString = p_xmlString
-    return jm_formatWithTransformer_2__hSO(this_v, l_xmlString, jm_createTransformer_0(this_v))
+    return jm_formatWithTransformer_2__hSO__xString_Transformer(this_v, l_xmlString, jm_createTransformer_0(this_v))
     return 0
     0
-XmlDocumentHelper__m_formatWithTransformer_2__pSO = (this_v, p_xmlString, p_transformer) ->
+XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = (this_v, p_xmlString, p_transformer) ->
     l_xmlString = p_xmlString
     l_transformer = p_transformer
     l_src = InputSource__new_1(StringReader__new_1(l_xmlString))
-    if (jexc != 0) then return 0
-    l_document = jm_parse_1__hO(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0()), l_src)
-    if (jexc != 0) then return 0
+    l_document = jm_parse_1__hO__xInputSource(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0()), l_src)
     l_out = StringWriter__new_0()
-    if (jexc != 0) then return 0
-    jm_transform_2__hOO(l_transformer, DOMSource__new_1(l_document), StreamResult__new_1(l_out))
-    if (jexc != 0) then return 0
+    jm_transform_2__hOO__xDOMSource_StreamResult(l_transformer, DOMSource__new_1(l_document), StreamResult__new_1(l_out))
     return jm_toString_0(l_out)
     return 0
     0
 XmlDocumentHelper__s_toString_1__pO = (p_document) ->
     XmlDocumentHelper__clinit()
     l_document = p_document
-    loop
-        l_domSource = DOMSource__new_1(l_document)
-        if (jexc != 0) then break
-        l_byteArrayOutputStream = ByteArrayOutputStream__new_0()
-        if (jexc != 0) then break
-        l_streamResult = StreamResult__new_1(l_byteArrayOutputStream)
-        if (jexc != 0) then break
-        l_copyTransformerFactory = TransformerFactory__s_newInstance_0()
-        if (jexc != 0) then break
-        l_copyTransformer = jm_newTransformer_0(l_copyTransformerFactory)
-        if (jexc != 0) then break
-        jm_transform_2__hOO(l_copyTransformer, l_domSource, l_streamResult)
-        if (jexc != 0) then break
-        return jm_toString_0(l_byteArrayOutputStream)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_domSource = DOMSource__new_1(l_document)
+            l_byteArrayOutputStream = ByteArrayOutputStream__new_0()
+            l_streamResult = StreamResult__new_1(l_byteArrayOutputStream)
+            l_copyTransformerFactory = jm_newTransformerFactory_0(XslHelper__s_getInstance_0())
+            l_copyTransformer = jm_newTransformer_0(l_copyTransformerFactory)
+            jm_transform_2__hOO__xDOMSource_StreamResult(l_copyTransformer, l_domSource, l_streamResult)
+            return jm_toString_0(l_byteArrayOutputStream)
+            break
+    catch jx_N71817
+        jr_caught(jx_N71817)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

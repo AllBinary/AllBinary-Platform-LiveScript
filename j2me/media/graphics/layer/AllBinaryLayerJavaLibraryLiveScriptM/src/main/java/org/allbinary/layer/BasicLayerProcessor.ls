@@ -28,22 +28,24 @@ BasicLayerProcessor__sset_NULL_LAYER_PROCESSOR = (v) ->
     return v
     0
 BasicLayerProcessor__clinit = ->
+    if (BasicLayerProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BasicLayerProcessor)
     if (BasicLayerProcessor__sinit != 0) then return 0
     BasicLayerProcessor__sinit := 1
-    Object__clinit()
-    BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR := BasicLayerProcessor__new_0()
+    try
+        Object__clinit()
+        BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR := BasicLayerProcessor__new_0()
+    catch jx_clinit
+        BasicLayerProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicLayerProcessor__initFields = (this_v) ->
     BasicLayerProcessor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicLayerProcessor__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicLayerProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicLayerProcessor__initFields(this_v)
     return 0
     0
@@ -51,20 +53,16 @@ BasicLayerProcessor__new_0 = ->
     BasicLayerProcessor__clinit()
     this_v = jnew(jcid_BasicLayerProcessor, jsize_BasicLayerProcessor)
     BasicLayerProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicLayerProcessor__m_add_1__pO = (this_v, p_layerInterface) ->
+BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
-    if (jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list(this_v), l_layerInterface)) != 0)
-        jm_add_1__hO(BasicLayerProcessor__uget_list(this_v), l_layerInterface)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list(this_v), l_layerInterface)) != 0) then jm_add_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list(this_v), l_layerInterface)
     return 0
     0
-BasicLayerProcessor__m_process_1__pO = (this_v, p_allBinaryLayerManager) ->
+BasicLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicLayerProcessor__m_getList_0 = (this_v) ->

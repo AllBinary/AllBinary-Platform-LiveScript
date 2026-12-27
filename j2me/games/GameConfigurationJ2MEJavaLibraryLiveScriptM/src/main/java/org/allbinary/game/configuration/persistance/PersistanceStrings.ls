@@ -28,47 +28,39 @@ PersistanceStrings__sset_instance = (v) ->
     return v
     0
 PersistanceStrings__clinit = ->
+    if (PersistanceStrings__sinit == 2) then return jr_clinitErroneous(jcid_PersistanceStrings)
     if (PersistanceStrings__sinit != 0) then return 0
     PersistanceStrings__sinit := 1
-    Object__clinit()
-    PersistanceStrings__sv_instance := PersistanceStrings__new_0()
+    try
+        Object__clinit()
+        PersistanceStrings__sv_instance := PersistanceStrings__new_0()
+    catch jx_clinit
+        PersistanceStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PersistanceStrings__initFields = (this_v) ->
     PersistanceStrings__uset_SAVING(this_v, jr_str(jr_lit("jls_efc14d861a9870f1")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_NUMBER_OF_RECORDS(this_v, jr_str(jr_lit("jls_5953f8cec5ea56e3")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_LOADING_ID(this_v, jr_str(jr_lit("jls_fa0b46134e47dc73")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_LOAD_ALL(this_v, jr_str(jr_lit("jls_c4d86ad77a66e4de")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_DELETING_WITH_ID(this_v, jr_str(jr_lit("jls_ed4ea0fb47d9a67e")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_CLOSING_RECORDSTORE(this_v, jr_str(jr_lit("jls_a32d9b266c7d3474")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_NOT_SAVING(this_v, jr_str(jr_lit("jls_8c67b39b3114c048")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_ERROR_LOADING(this_v, jr_str(jr_lit("jls_ec7e88909ea62ab9")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_ERROR_LOADING_ID(this_v, jr_str(jr_lit("jls_7e0f569d82b6e9ab")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_ID(this_v, jr_str(jr_lit("jls_7942659750e2946b")))
-    if (jexc != 0) then return 0
     PersistanceStrings__uset_GAME_ACTION_INPUT(this_v, jr_str(jr_lit("jls_d401d3040c71955a")))
-    if (jexc != 0) then return 0
     return 0
     0
 PersistanceStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PersistanceStrings__initFields(this_v)
     0
 PersistanceStrings__new_0 = ->
     PersistanceStrings__clinit()
     this_v = jnew(jcid_PersistanceStrings, jsize_PersistanceStrings)
     PersistanceStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PersistanceStrings__s_getInstance_0 = ->

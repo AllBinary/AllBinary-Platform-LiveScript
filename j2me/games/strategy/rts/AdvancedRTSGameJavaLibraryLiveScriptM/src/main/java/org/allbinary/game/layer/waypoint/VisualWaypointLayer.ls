@@ -16,9 +16,14 @@
 # jclass VisualWaypointLayer extends WaypointLayer
 VisualWaypointLayer__sinit = 0
 VisualWaypointLayer__clinit = ->
+    if (VisualWaypointLayer__sinit == 2) then return jr_clinitErroneous(jcid_VisualWaypointLayer)
     if (VisualWaypointLayer__sinit != 0) then return 0
     VisualWaypointLayer__sinit := 1
-    WaypointLayer__clinit()
+    try
+        WaypointLayer__clinit()
+    catch jx_clinit
+        VisualWaypointLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VisualWaypointLayer__initFields = (this_v) ->
@@ -36,7 +41,6 @@ VisualWaypointLayer__init_10 = (this_v, p_remoteInfo, p_parentLayer, p_groupInte
     l_x = p_x
     l_y = p_y
     WaypointLayer__init_10(this_v, l_remoteInfo, l_parentLayer, l_groupInterface, l_rootName, l_name, l_animationInterfaceFactoryInterface, l_proceduralAnimationInterfaceFactoryInterface, l_rectangle, l_x, l_y)
-    if (jexc != 0) then return 0
     VisualWaypointLayer__initFields(this_v)
     return 0
     0
@@ -44,22 +48,17 @@ VisualWaypointLayer__new_10 = (p_remoteInfo, p_parentLayer, p_groupInterface, p_
     VisualWaypointLayer__clinit()
     this_v = jnew(jcid_VisualWaypointLayer, jsize_VisualWaypointLayer)
     VisualWaypointLayer__init_10(this_v, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y)
-    if (jexc != 0) then return 0
     return this_v
     0
 VisualWaypointLayer__m_createHudPaintable_0 = (this_v) ->
     l_rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_1__hU(l_rtsLayerHudPaintable, jm_getForegroundBasicColor_0(VisualWaypointLayer__uget_allBinaryGameLayerManagerP(this_v)))
-    if (jexc != 0) then return 0
-    jm_setRtsLayer_1__hO(l_rtsLayerHudPaintable, this_v)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(l_rtsLayerHudPaintable, jm_getForegroundBasicColor_0(VisualWaypointLayer__uget_allBinaryGameLayerManagerP(this_v)))
+    jm_setRtsLayer_1__hO__xVisualWaypointLayer(l_rtsLayerHudPaintable, this_v)
     return l_rtsLayerHudPaintable
     return 0
     0
 VisualWaypointLayer__m_getHudPaintable_0 = (this_v) ->
     l_rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     return l_rtsLayerHudPaintable
     return 0
     0

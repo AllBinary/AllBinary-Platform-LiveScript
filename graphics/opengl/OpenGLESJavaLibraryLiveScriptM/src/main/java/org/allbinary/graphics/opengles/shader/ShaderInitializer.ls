@@ -28,27 +28,29 @@ ShaderInitializer__sset_instance = (v) ->
     return v
     0
 ShaderInitializer__clinit = ->
+    if (ShaderInitializer__sinit == 2) then return jr_clinitErroneous(jcid_ShaderInitializer)
     if (ShaderInitializer__sinit != 0) then return 0
     ShaderInitializer__sinit := 1
-    Object__clinit()
-    ShaderInitializer__sv_instance := ShaderInitializer__new_0()
+    try
+        Object__clinit()
+        ShaderInitializer__sv_instance := ShaderInitializer__new_0()
+    catch jx_clinit
+        ShaderInitializer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShaderInitializer__initFields = (this_v) ->
     ShaderInitializer__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ShaderInitializer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShaderInitializer__initFields(this_v)
     0
 ShaderInitializer__new_0 = ->
     ShaderInitializer__clinit()
     this_v = jnew(jcid_ShaderInitializer, jsize_ShaderInitializer)
     ShaderInitializer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShaderInitializer__s_getInstance_0 = ->
@@ -56,11 +58,11 @@ ShaderInitializer__s_getInstance_0 = ->
     return ShaderInitializer__sget_instance()
     return 0
     0
-ShaderInitializer__m_init_3__pOAA = (this_v, p_gl, p_shader, p_attributeArray) ->
+ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA = (this_v, p_gl, p_shader, p_attributeArray) ->
     l_gl = p_gl
     l_shader = p_shader
     l_attributeArray = p_attributeArray
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 

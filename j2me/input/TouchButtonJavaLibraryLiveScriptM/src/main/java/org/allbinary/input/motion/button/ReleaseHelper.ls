@@ -18,9 +18,14 @@
 # jfield ReleaseHelper touchButtonRecognizer
 ReleaseHelper__sinit = 0
 ReleaseHelper__clinit = ->
+    if (ReleaseHelper__sinit == 2) then return jr_clinitErroneous(jcid_ReleaseHelper)
     if (ReleaseHelper__sinit != 0) then return 0
     ReleaseHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ReleaseHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ReleaseHelper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ReleaseHelper__initFields = (this_v) ->
 ReleaseHelper__init_1 = (this_v, p_touchButtonRecognizer) ->
     l_touchButtonRecognizer = p_touchButtonRecognizer
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ReleaseHelper__initFields(this_v)
     ReleaseHelper__uset_touchButtonRecognizer(this_v, l_touchButtonRecognizer)
     return 0
@@ -38,10 +42,9 @@ ReleaseHelper__new_1 = (p_touchButtonRecognizer) ->
     ReleaseHelper__clinit()
     this_v = jnew(jcid_ReleaseHelper, jsize_ReleaseHelper)
     ReleaseHelper__init_1(this_v, p_touchButtonRecognizer)
-    if (jexc != 0) then return 0
     return this_v
     0
-ReleaseHelper__m_release_2__pOI = (this_v, p_touchButtonInput, p_deviceId) ->
+ReleaseHelper__m_release_2__pOI__xTouchButtonInput_int = (this_v, p_touchButtonInput, p_deviceId) ->
     l_touchButtonInput = p_touchButtonInput
     l_deviceId = p_deviceId
     l_nextTouchButtonInput = 0
@@ -53,16 +56,10 @@ ReleaseHelper__m_release_2__pOI = (this_v, p_touchButtonInput, p_deviceId) ->
         jfirst_N67207 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index)
-        if (jexc != 0) then break
         l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput)
-        if (jexc != 0) then break
-        jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_gameKeyEvent)
-        if (jexc != 0) then break
-        jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_deviceId), l_gameKeyEvent)
-        if (jexc != 0) then break
+        jm_fireEvent_1__hO__xGameKeyEvent(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_gameKeyEvent)
+        jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_deviceId), l_gameKeyEvent)
         jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 

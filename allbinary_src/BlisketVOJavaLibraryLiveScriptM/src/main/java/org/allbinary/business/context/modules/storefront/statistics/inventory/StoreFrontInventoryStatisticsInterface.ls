@@ -19,8 +19,14 @@
 # jabstract StoreFrontInventoryStatisticsInterface getTotal_0
 StoreFrontInventoryStatisticsInterface__sinit = 0
 StoreFrontInventoryStatisticsInterface__clinit = ->
+    if (StoreFrontInventoryStatisticsInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontInventoryStatisticsInterface)
     if (StoreFrontInventoryStatisticsInterface__sinit != 0) then return 0
     StoreFrontInventoryStatisticsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreFrontInventoryStatisticsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,323 +18,220 @@
 # jfield ProductListing logUtil directory basicItemData storeFronts staticPages inventory searchRequest INVENTORY
 ProductListing__sinit = 0
 ProductListing__clinit = ->
+    if (ProductListing__sinit == 2) then return jr_clinitErroneous(jcid_ProductListing)
     if (ProductListing__sinit != 0) then return 0
     ProductListing__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ProductListing__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProductListing__initFields = (this_v) ->
     ProductListing__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProductListing__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProductListing__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProductListing__uset_INVENTORY(this_v, jr_str(jr_lit("jls_f024d22c3be6371f")))
-    if (jexc != 0) then return 0
     return 0
     0
 ProductListing__init_1 = (this_v, p_searchRequest) ->
     l_searchRequest = p_searchRequest
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProductListing__initFields(this_v)
     ProductListing__uset_searchRequest(this_v, l_searchRequest)
     ProductListing__uset_storeFronts(this_v, StoreFrontsEntity__new_0())
-    if (jexc != 0) then return 0
     ProductListing__uset_staticPages(this_v, StaticPagesEntity__new_0())
-    if (jexc != 0) then return 0
     ProductListing__uset_inventory(this_v, InventoryEntity__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ProductListing__new_1 = (p_searchRequest) ->
     ProductListing__clinit()
     this_v = jnew(jcid_ProductListing, jsize_ProductListing)
     ProductListing__init_1(this_v, p_searchRequest)
-    if (jexc != 0) then return 0
     return this_v
     0
-ProductListing__m_getHashSet_1__pO = (this_v, p_storeFront) ->
+ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = (this_v, p_storeFront) ->
     l_storeFront = p_storeFront
     l_inventoryColumnUtil = InventoryColumnUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_keywords = jm_getColumnWhereLike_3__hOSS(l_inventoryColumnUtil, ProductListing__uget_inventory(this_v), jm_getCategoryPath_0(l_storeFront), jgetf_KEYWORDS(ProductListing__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
+    l_keywords = jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String(l_inventoryColumnUtil, ProductListing__uget_inventory(this_v), jm_getCategoryPath_0(l_storeFront), jgetf_KEYWORDS(ProductListing__uget_basicItemData(this_v)))
     l_subStoreVector = jm_getSubStores_0(l_storeFront)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_subStoreVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N79390 = 1
+    jfirst_N81100 = 1
     loop
-        if (!(jfirst_N79390 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N79390 = 0
+        if (!(jfirst_N81100 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N81100 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_subStore = jm_get_1__hI(l_subStoreVector, l_index)
-        if (jexc != 0) then break
-        l_substoreKeywords = jm_getColumnWhereLike_3__hOSU(l_inventoryColumnUtil, ProductListing__uget_inventory(this_v), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0()), l_subStore), jgetf_CATEGORY(ProductListing__uget_basicItemData(this_v)))
-        if (jexc != 0) then break
-        jm_addAllList_1__hO(l_keywords, l_substoreKeywords)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_substoreKeywords = jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String(l_inventoryColumnUtil, ProductListing__uget_inventory(this_v), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0()), l_subStore), jgetf_CATEGORY(ProductListing__uget_basicItemData(this_v)))
+        jm_addAllList_1__hO__xBasicArrayList(l_keywords, l_substoreKeywords)
     l_uniqueTokens = UniqueTokens__new_0()
-    if (jexc != 0) then return 0
-    l_keywordHashSet = jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO(l_uniqueTokens, l_keywords)
-    if (jexc != 0) then return 0
+    l_keywordHashSet = jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO__xBasicArrayList(l_uniqueTokens, l_keywords)
     return l_keywordHashSet
     return 0
     0
 ProductListing__m_savePage_2__pSS = (this_v, p_file, p_data) ->
     l_file = p_file
     l_data = p_data
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_cc40e9cc4f235a1c")), l_file), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ProductListing_String(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_cc40e9cc4f235a1c")), l_file), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
     l_newFile = AbFile__s_createAbFile_1__hS(l_file)
-    if (jexc != 0) then return 0
-    if (jm_exists_0(l_newFile) != 0)
-        jm_delete_0(l_newFile)
-        if (jexc != 0) then return 0
+    if (jm_exists_0(l_newFile) != 0) then jm_delete_0(l_newFile)
     jm_createNewFile_0(l_newFile)
-    if (jexc != 0) then return 0
     if (jm_exists_0(l_newFile) != 0)
-        l_idOutData = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
-        if (jexc != 0) then return 0
+        l_idOutData = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
         jm_writeBytes_1__hS(l_idOutData, l_data)
-        if (jexc != 0) then return 0
         jm_flush_0(l_idOutData)
-        if (jexc != 0) then return 0
-        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idOutData)
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b8dd33be04f0e95c")), jr_strOfLong(jm_length_0(l_newFile))), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
-            if (jexc != 0) then return 0
+        jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_idOutData)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ProductListing_String(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b8dd33be04f0e95c")), jr_strOfLong(jm_length_0(l_newFile))), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
     else
         jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_8f8868afe9be5bd2")), l_file)))
-        if (jexc != 0) then return 0
     return 0
     0
-ProductListing__m_create_4__pSOOO = (this_v, p_keywordData, p_keywordFilenameHashMap, p_vector, p_staticPath) ->
+ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = (this_v, p_keywordData, p_keywordFilenameHashMap, p_vector, p_staticPath) ->
     l_keywordData = p_keywordData
     l_keywordFilenameHashMap = p_keywordFilenameHashMap
     l_vector = p_vector
     l_staticPath = p_staticPath
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_hashMap = SpecialCharacterUtil__s_getHashMap_0()
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SPACE(CommonSeps__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_pageName = jm_all_1__hS(Replace__new_1(l_hashMap), l_keywordData)
-    if (jexc != 0) then return 0
     l_searchParams = jm_getParams_0(ProductListing__uget_searchRequest(this_v))
-    if (jexc != 0) then return 0
     jm_add_2__hSS(l_searchParams, jgetf_KEYWORDS(ProductListing__uget_basicItemData(this_v)), l_keywordData)
-    if (jexc != 0) then return 0
     jm_setStartPage_1__hS(l_searchParams, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_setParams_1__hO(ProductListing__uget_searchRequest(this_v), l_searchParams)
-    if (jexc != 0) then return 0
+    jm_setParams_1__hO__xSearchParams(ProductListing__uget_searchRequest(this_v), l_searchParams)
     jm_setFileBaseName_1__hS(ProductListing__uget_searchRequest(this_v), l_pageName)
-    if (jexc != 0) then return 0
     l_abeClientInformation = ServiceClientInformationInterfaceFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_productListingPages = jm_search_3__hOOO(l_inventorySearchUtil, l_abeClientInformation, ProductListing__uget_searchRequest(this_v), l_vector)
-    if (jexc != 0) then return 0
+    l_productListingPages = jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList(l_inventorySearchUtil, l_abeClientInformation, ProductListing__uget_searchRequest(this_v), l_vector)
     l_index = 0
-    jfirst_N81118 = 1
+    jfirst_N82828 = 1
     loop
-        if (!(jfirst_N81118 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N81118 = 0
+        if (!(jfirst_N82828 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N82828 = 0
         if (!((if (l_index < jr_alen(l_productListingPages)) then 1 else 0) != 0)) then break
         if ((if (jr_aget(l_productListingPages, l_index) == 0) then 1 else 0) != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3a088503c0371909")), jr_strOfLong(l_index)), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
-            if (jexc != 0) then break
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ProductListing_String(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3a088503c0371909")), jr_strOfLong(l_index)), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
         l_indexStr = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        if ((if (l_index > 0) then 1 else 0) != 0)
-            l_indexStr = jm_toString_0(Integer__new_1(l_index))
-            if (jexc != 0) then break
+        if ((if (l_index > 0) then 1 else 0) != 0) then l_indexStr = jm_toString_0(Integer__new_1(l_index))
         jm_put_2__hSS(l_keywordFilenameHashMap, l_keywordData, jr_concat(l_pageName, l_indexStr))
-        if (jexc != 0) then break
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_staticPath))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_pageName)
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_indexStr)
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jgetf_DEFAULT(InputOutputTypeData__s_getInstance_0()))
-        if (jexc != 0) then break
         l_file = jm_toString_0(l_stringBuffer)
-        if (jexc != 0) then break
-        if (jnot(jm_create_1__hO(ProductListing__uget_directory(this_v), l_staticPath)) != 0)
-            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_4e77ee6d8d95b2aa")), jr_strOf(l_staticPath))))
-            if (jexc != 0) then break
+        if (jnot(jm_create_1__hO__xAbPath(ProductListing__uget_directory(this_v), l_staticPath)) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_4e77ee6d8d95b2aa")), jr_strOf(l_staticPath))))
         jm_savePage_2__hSS(this_v, l_file, jr_aget(l_productListingPages, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
-ProductListing__m_addStaticPageInfoToDatabase_2__pOO = (this_v, p_storeFront, p_keywordFilenameHashMap) ->
+ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = (this_v, p_storeFront, p_keywordFilenameHashMap) ->
     l_storeFront = p_storeFront
     l_keywordFilenameHashMap = p_keywordFilenameHashMap
     l_keywordHashSet = jm_keySet_0(l_keywordFilenameHashMap)
-    if (jexc != 0) then return 0
     l_keywordArray = jm_toArray_0(l_keywordHashSet)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_keywordArray)
     l_index = 0
-    jfirst_N82201 = 1
+    jfirst_N83911 = 1
     loop
-        if (!(jfirst_N82201 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N82201 = 0
+        if (!(jfirst_N83911 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N83911 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_insertVector = BasicArrayListD__new_0()
-        if (jexc != 0) then break
         l_keywordData = jr_aget(l_keywordArray, l_index)
-        if (jexc != 0) then break
         l_fileName = jm_get_1__hS(l_keywordFilenameHashMap, l_keywordData)
-        if (jexc != 0) then break
         jm_add_1__hS(l_insertVector, jm_getName_0(l_storeFront))
-        if (jexc != 0) then break
         jm_add_1__hS(l_insertVector, l_keywordData)
-        if (jexc != 0) then break
         jm_add_1__hS(l_insertVector, l_fileName)
-        if (jexc != 0) then break
-        jm_insert_1__hO(ProductListing__uget_staticPages(this_v), l_insertVector)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_insert_1__hO__xBasicArrayList(ProductListing__uget_staticPages(this_v), l_insertVector)
     return 0
     0
 ProductListing__m_generateAll_0 = (this_v) ->
-    loop
-        l_storeFront = jm_getStoreFront_0(ProductListing__uget_searchRequest(this_v))
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getStaticPath_0(l_storeFront))
-        if (jexc != 0) then break
-        l_staticPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a15762718798a747")), jr_strOf(l_staticPath)), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
-            if (jexc != 0) then break
-        l_keywordHashSet = jm_getHashSet_1__hO(this_v, l_storeFront)
-        if (jexc != 0) then break
-        l_keywordArray = jm_toArray_0(l_keywordHashSet)
-        if (jexc != 0) then break
-        l_size = jr_alen(l_keywordArray)
-        l_keywordFilenameHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        if ((if (l_size == 0) then 1 else 0) != 0)
-            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4a1e2aa6dce9c2d9")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9e461eb907aacd87")))
-            if (jexc != 0) then break
-            return jm_toString_0(l_stringBuffer)
-        l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_vector = jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, ProductListing__uget_searchRequest(this_v))
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N83626 = 1
+    try
         loop
-            if (!(jfirst_N83626 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N83626 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_keywordData = jr_aget(l_keywordArray, l_index)
-            if (jexc != 0) then break
-            if ((if (jm_length_0(l_keywordData) > 1) then 1 else 0) != 0)
-                jm_create_4__hSOOO(this_v, l_keywordData, l_keywordFilenameHashMap, l_vector, l_staticPath)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_addStaticPageInfoToDatabase_2__hOO(this_v, l_storeFront, l_keywordFilenameHashMap)
-        if (jexc != 0) then break
-        jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5f7a2f2ed38e5f77")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_38812ddf8464c2b0")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jm_getPackageLocation_0(l_storeFront))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, ProductListing__uget_INVENTORY(this_v))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_storeFront = jm_getStoreFront_0(ProductListing__uget_searchRequest(this_v))
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
+            jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+            jm_append_1__hS(l_stringBuffer, jm_getStaticPath_0(l_storeFront))
+            l_staticPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ProductListing_String(ProductListing__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a15762718798a747")), jr_strOf(l_staticPath)), this_v, jr_str(jr_lit("jls_51834ac45d2ab181")))
+            l_keywordHashSet = jm_getHashSet_1__hO__xStoreFrontInterface(this_v, l_storeFront)
+            l_keywordArray = jm_toArray_0(l_keywordHashSet)
+            l_size = jr_alen(l_keywordArray)
+            l_keywordFilenameHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            if ((if (l_size == 0) then 1 else 0) != 0)
+                jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4a1e2aa6dce9c2d9")))
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9e461eb907aacd87")))
+                return jm_toString_0(l_stringBuffer)
+            l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0()
+            l_vector = jm_getBasicItemIdColumn_1__hO__xSearchRequest(l_inventorySearchUtil, ProductListing__uget_searchRequest(this_v))
+            l_index = 0
+            jfirst_N85336 = 1
+            loop
+                if (!(jfirst_N85336 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N85336 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_keywordData = jr_aget(l_keywordArray, l_index)
+                if ((if (jm_length_0(l_keywordData) > 1) then 1 else 0) != 0) then jm_create_4__hSOOO__xString_HashMap_BasicArrayList_AbPath(this_v, l_keywordData, l_keywordFilenameHashMap, l_vector, l_staticPath)
+            jm_addStaticPageInfoToDatabase_2__hOO__xStoreFrontInterface_HashMap(this_v, l_storeFront, l_keywordFilenameHashMap)
+            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5f7a2f2ed38e5f77")))
+            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFront))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_38812ddf8464c2b0")))
+            jm_append_1__hS(l_stringBuffer, jm_getPackageLocation_0(l_storeFront))
+            jm_append_1__hS(l_stringBuffer, ProductListing__uget_INVENTORY(this_v))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N84346
+        jr_caught(jx_N84346)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ProductListing__m_generateAll_1__pS = (this_v, p_storeName) ->
     l_storeName = p_storeName
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (l_storeName != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(l_storeName, GLOBALS2__sget_GENERATEALLSTORES()) != 0) then 1 else 0) != 0)
-                jm_setStoreFront_1__hU(ProductListing__uget_searchRequest(this_v), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this_v), l_storeName))
-                if (jexc != 0) then break
-                jm_append_1(l_stringBuffer, jr_strOf(jm_generateAll_0(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
-                if (jexc != 0) then break
-            else
-                l_storeFrontVector = jm_getStoreFrontNames_0(ProductListing__uget_storeFronts(this_v))
-                if (jexc != 0) then break
-                l_size = jm_size_0(l_storeFrontVector)
-                if (jexc != 0) then break
-                l_index = 0
-                jfirst_N84425 = 1
-                loop
-                    if (!(jfirst_N84425 != 0)) then l_index = ji((l_index + 1))
-                    jfirst_N84425 = 0
-                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                    l_storeName = jm_get_1__hI(l_storeFrontVector, l_index)
-                    if (jexc != 0) then break
-                    jm_setStoreFront_1__hU(ProductListing__uget_searchRequest(this_v), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this_v), l_storeName))
-                    if (jexc != 0) then break
-                    jm_append_1(l_stringBuffer, jr_strOf(jm_generateAll_0(this_v)))
-                    if (jexc != 0) then break
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (l_storeName != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(l_storeName, GLOBALS2__sget_GENERATEALLSTORES()) != 0) then 1 else 0) != 0)
+                    jm_setStoreFront_1__hO__xStoreFront(ProductListing__uget_searchRequest(this_v), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this_v), l_storeName))
+                    jm_append_1__hS(l_stringBuffer, jm_generateAll_0(this_v))
                     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
-                    if (jexc != 0) then break
-                if (jexc != 0) then break
-        else
-            return jr_str(jr_lit("jls_4be99ca739e5b294"))
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_be9a647e215ef410")))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+                else
+                    l_storeFrontVector = jm_getStoreFrontNames_0(ProductListing__uget_storeFronts(this_v))
+                    l_size = jm_size_0(l_storeFrontVector)
+                    l_index = 0
+                    jfirst_N86135 = 1
+                    loop
+                        if (!(jfirst_N86135 != 0)) then l_index = ji((l_index + 1))
+                        jfirst_N86135 = 0
+                        if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                        l_storeName = jm_get_1__hI(l_storeFrontVector, l_index)
+                        jm_setStoreFront_1__hO__xStoreFront(ProductListing__uget_searchRequest(this_v), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts(this_v), l_storeName))
+                        jm_append_1__hS(l_stringBuffer, jm_generateAll_0(this_v))
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
+            else
+                return jr_str(jr_lit("jls_4be99ca739e5b294"))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_be9a647e215ef410")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N85905
+        jr_caught(jx_N85905)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

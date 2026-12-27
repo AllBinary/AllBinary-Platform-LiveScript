@@ -18,9 +18,14 @@
 # jfield TileLayerItem tiledLayer
 TileLayerItem__sinit = 0
 TileLayerItem__clinit = ->
+    if (TileLayerItem__sinit == 2) then return jr_clinitErroneous(jcid_TileLayerItem)
     if (TileLayerItem__sinit != 0) then return 0
     TileLayerItem__sinit := 1
-    ABCustomItem__clinit()
+    try
+        ABCustomItem__clinit()
+    catch jx_clinit
+        TileLayerItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TileLayerItem__initFields = (this_v) ->
@@ -34,7 +39,6 @@ TileLayerItem__init_6 = (this_v, p_label, p_tiledLayer, p_layout, p_altText, p_b
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABCustomItem__init_3(this_v, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     TileLayerItem__initFields(this_v)
     TileLayerItem__uset_tiledLayer(this_v, l_tiledLayer)
     return 0
@@ -43,10 +47,9 @@ TileLayerItem__new_6 = (p_label, p_tiledLayer, p_layout, p_altText, p_background
     TileLayerItem__clinit()
     this_v = jnew(jcid_TileLayerItem, jsize_TileLayerItem)
     TileLayerItem__init_6(this_v, p_label, p_tiledLayer, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-TileLayerItem__m_setOwner_1__pO = (this_v, p_owner) ->
+TileLayerItem__m_setOwner_1__pO__xScreen = (this_v, p_owner) ->
     l_owner = p_owner
     return 0
     0
@@ -76,17 +79,15 @@ TileLayerItem__m_getPrefContentWidth_1__pI = (this_v, p_height) ->
     return jm_getWidth_0(TileLayerItem__uget_tiledLayer(this_v))
     return 0
     0
-TileLayerItem__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+TileLayerItem__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     jm_setPosition_3__hIII(TileLayerItem__uget_tiledLayer(this_v), l_x, l_y, jm_getZP_0(TileLayerItem__uget_tiledLayer(this_v)))
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(TileLayerItem__uget_tiledLayer(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(TileLayerItem__uget_tiledLayer(this_v), l_graphics)
     return 0
     0
-TileLayerItem__m_paintUnselected_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+TileLayerItem__m_paintUnselected_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

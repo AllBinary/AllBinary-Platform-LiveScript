@@ -17,9 +17,14 @@
 # jclass DiveAndDirectionalTrackingAICompositeVisitorFactory extends Object
 DiveAndDirectionalTrackingAICompositeVisitorFactory__sinit = 0
 DiveAndDirectionalTrackingAICompositeVisitorFactory__clinit = ->
+    if (DiveAndDirectionalTrackingAICompositeVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_DiveAndDirectionalTrackingAICompositeVisitorFactory)
     if (DiveAndDirectionalTrackingAICompositeVisitorFactory__sinit != 0) then return 0
     DiveAndDirectionalTrackingAICompositeVisitorFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DiveAndDirectionalTrackingAICompositeVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DiveAndDirectionalTrackingAICompositeVisitorFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ DiveAndDirectionalTrackingAICompositeVisitorFactory__initFields = (this_v) ->
     0
 DiveAndDirectionalTrackingAICompositeVisitorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DiveAndDirectionalTrackingAICompositeVisitorFactory__initFields(this_v)
     0
 DiveAndDirectionalTrackingAICompositeVisitorFactory__new_0 = ->
     DiveAndDirectionalTrackingAICompositeVisitorFactory__clinit()
     this_v = jnew(jcid_DiveAndDirectionalTrackingAICompositeVisitorFactory, jsize_DiveAndDirectionalTrackingAICompositeVisitorFactory)
     DiveAndDirectionalTrackingAICompositeVisitorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO = (this_v, p_diveBombAI) ->
+DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO__xDiveAndDirectionalTrackingAI = (this_v, p_diveBombAI) ->
     l_diveBombAI = p_diveBombAI
     return Visitor__s_getInstance_0()
     return 0

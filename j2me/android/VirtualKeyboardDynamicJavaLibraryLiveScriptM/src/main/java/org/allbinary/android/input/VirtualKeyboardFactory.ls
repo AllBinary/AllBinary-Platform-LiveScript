@@ -27,10 +27,15 @@ VirtualKeyboardFactory__sset_virtualKeyboard = (v) ->
     return v
     0
 VirtualKeyboardFactory__clinit = ->
+    if (VirtualKeyboardFactory__sinit == 2) then return jr_clinitErroneous(jcid_VirtualKeyboardFactory)
     if (VirtualKeyboardFactory__sinit != 0) then return 0
     VirtualKeyboardFactory__sinit := 1
-    Object__clinit()
-    VirtualKeyboardFactory__sv_virtualKeyboard := VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD()
+    try
+        Object__clinit()
+        VirtualKeyboardFactory__sv_virtualKeyboard := VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD()
+    catch jx_clinit
+        VirtualKeyboardFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VirtualKeyboardFactory__initFields = (this_v) ->
@@ -38,27 +43,22 @@ VirtualKeyboardFactory__initFields = (this_v) ->
     0
 VirtualKeyboardFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return VirtualKeyboardFactory__initFields(this_v)
     0
 VirtualKeyboardFactory__new_0 = ->
     VirtualKeyboardFactory__clinit()
     this_v = jnew(jcid_VirtualKeyboardFactory, jsize_VirtualKeyboardFactory)
     VirtualKeyboardFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 VirtualKeyboardFactory__s_init_1__pO = (p_activity) ->
     VirtualKeyboardFactory__clinit()
     l_activity = p_activity
     l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if ((if (l_SDK_VERSION <= 2) then 1 else 0) != 0)
         VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1(l_activity))
-        if (jexc != 0) then return 0
     else
         VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1(l_activity))
-        if (jexc != 0) then return 0
     return 0
     0
 VirtualKeyboardFactory__s_getInstance_0 = ->

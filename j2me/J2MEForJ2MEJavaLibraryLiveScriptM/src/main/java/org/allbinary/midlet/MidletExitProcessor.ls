@@ -18,9 +18,14 @@
 # jfield MidletExitProcessor midlet
 MidletExitProcessor__sinit = 0
 MidletExitProcessor__clinit = ->
+    if (MidletExitProcessor__sinit == 2) then return jr_clinitErroneous(jcid_MidletExitProcessor)
     if (MidletExitProcessor__sinit != 0) then return 0
     MidletExitProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        MidletExitProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MidletExitProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ MidletExitProcessor__initFields = (this_v) ->
 MidletExitProcessor__init_1 = (this_v, p_midlet) ->
     l_midlet = p_midlet
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     MidletExitProcessor__initFields(this_v)
     MidletExitProcessor__uset_midlet(this_v, l_midlet)
     return 0
@@ -38,7 +42,6 @@ MidletExitProcessor__new_1 = (p_midlet) ->
     MidletExitProcessor__clinit()
     this_v = jnew(jcid_MidletExitProcessor, jsize_MidletExitProcessor)
     MidletExitProcessor__init_1(this_v, p_midlet)
-    if (jexc != 0) then return 0
     return this_v
     0
 MidletExitProcessor__m_process_0 = (this_v) ->

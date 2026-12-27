@@ -27,10 +27,15 @@ ActivityFractureUtilAPI1__sset_instance = (v) ->
     return v
     0
 ActivityFractureUtilAPI1__clinit = ->
+    if (ActivityFractureUtilAPI1__sinit == 2) then return jr_clinitErroneous(jcid_ActivityFractureUtilAPI1)
     if (ActivityFractureUtilAPI1__sinit != 0) then return 0
     ActivityFractureUtilAPI1__sinit := 1
-    ActivityFractureUtil__clinit()
-    ActivityFractureUtilAPI1__sv_instance := ActivityFractureUtilAPI1__new_0()
+    try
+        ActivityFractureUtil__clinit()
+        ActivityFractureUtilAPI1__sv_instance := ActivityFractureUtilAPI1__new_0()
+    catch jx_clinit
+        ActivityFractureUtilAPI1__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ActivityFractureUtilAPI1__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ActivityFractureUtilAPI1__initFields = (this_v) ->
     0
 ActivityFractureUtilAPI1__init_0 = (this_v) ->
     ActivityFractureUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return ActivityFractureUtilAPI1__initFields(this_v)
     0
 ActivityFractureUtilAPI1__new_0 = ->
     ActivityFractureUtilAPI1__clinit()
     this_v = jnew(jcid_ActivityFractureUtilAPI1, jsize_ActivityFractureUtilAPI1)
     ActivityFractureUtilAPI1__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ActivityFractureUtilAPI1__s_getInstance_0 = ->
@@ -53,14 +56,13 @@ ActivityFractureUtilAPI1__s_getInstance_0 = ->
     return ActivityFractureUtilAPI1__sget_instance()
     return 0
     0
-ActivityFractureUtilAPI1__m_process_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI1__m_process_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     return 0
     0
-ActivityFractureUtilAPI1__m_setFullScreen_1__pO = (this_v, p_activity) ->
+ActivityFractureUtilAPI1__m_setFullScreen_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     jm_setFlags_2__hUU(jm_getWindow_0(l_activity), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams()), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams()))
-    if (jexc != 0) then return 0
     return 0
     0
 

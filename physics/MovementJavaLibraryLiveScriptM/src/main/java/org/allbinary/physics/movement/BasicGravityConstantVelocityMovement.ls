@@ -18,20 +18,23 @@
 # jfield BasicGravityConstantVelocityMovement gravityUtil
 BasicGravityConstantVelocityMovement__sinit = 0
 BasicGravityConstantVelocityMovement__clinit = ->
+    if (BasicGravityConstantVelocityMovement__sinit == 2) then return jr_clinitErroneous(jcid_BasicGravityConstantVelocityMovement)
     if (BasicGravityConstantVelocityMovement__sinit != 0) then return 0
     BasicGravityConstantVelocityMovement__sinit := 1
-    BasicConstantVelocityMovement__clinit()
+    try
+        BasicConstantVelocityMovement__clinit()
+    catch jx_clinit
+        BasicGravityConstantVelocityMovement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGravityConstantVelocityMovement__initFields = (this_v) ->
     BasicGravityConstantVelocityMovement__uset_gravityUtil(this_v, GravityUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicGravityConstantVelocityMovement__init_1 = (this_v, p_speedBasicDecimal) ->
     l_speedBasicDecimal = p_speedBasicDecimal
     BasicConstantVelocityMovement__init_2(this_v, l_speedBasicDecimal, VelocityProperties__new_2(ji(jm_getUnscaled_0(l_speedBasicDecimal)), ji(jm_getUnscaled_0(l_speedBasicDecimal))))
-    if (jexc != 0) then return 0
     BasicGravityConstantVelocityMovement__initFields(this_v)
     return 0
     0
@@ -39,15 +42,12 @@ BasicGravityConstantVelocityMovement__new_1 = (p_speedBasicDecimal) ->
     BasicGravityConstantVelocityMovement__clinit()
     this_v = jnew(jcid_BasicGravityConstantVelocityMovement, jsize_BasicGravityConstantVelocityMovement)
     BasicGravityConstantVelocityMovement__init_1(this_v, p_speedBasicDecimal)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicGravityConstantVelocityMovement__m_process_1__pO = (this_v, p_layer) ->
+BasicGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = (this_v, p_layer) ->
     l_layer = p_layer
-    BasicConstantVelocityMovement__m_process_1__hO(this_v, l_layer)
-    if (jexc != 0) then return 0
-    jm_process_2__hUI(BasicGravityConstantVelocityMovement__uget_gravityUtil(this_v), jm_getVelocityProperties_0(this_v), jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil(this_v)))
-    if (jexc != 0) then return 0
+    BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer(this_v, l_layer)
+    jm_process_2__hOI__xBasicVelocityProperties_int(BasicGravityConstantVelocityMovement__uget_gravityUtil(this_v), jm_getVelocityProperties_0(this_v), jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil(this_v)))
     return 0
     0
 

@@ -27,10 +27,15 @@ NullAIFactory__sset_NULL_AI = (v) ->
     return v
     0
 NullAIFactory__clinit = ->
+    if (NullAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullAIFactory)
     if (NullAIFactory__sinit != 0) then return 0
     NullAIFactory__sinit := 1
-    Object__clinit()
-    NullAIFactory__sv_NULL_AI := NullAI__new_0()
+    try
+        Object__clinit()
+        NullAIFactory__sv_NULL_AI := NullAI__new_0()
+    catch jx_clinit
+        NullAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullAIFactory__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullAIFactory__initFields = (this_v) ->
     0
 NullAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullAIFactory__initFields(this_v)
     0
 NullAIFactory__new_0 = ->
     NullAIFactory__clinit()
     this_v = jnew(jcid_NullAIFactory, jsize_NullAIFactory)
     NullAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+NullAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput

@@ -18,33 +18,32 @@
 # jfield WaypointBehaviorBase ownedWaypointList waypointOverridesAttacking waypoint steeringVisitorList
 WaypointBehaviorBase__sinit = 0
 WaypointBehaviorBase__clinit = ->
+    if (WaypointBehaviorBase__sinit == 2) then return jr_clinitErroneous(jcid_WaypointBehaviorBase)
     if (WaypointBehaviorBase__sinit != 0) then return 0
     WaypointBehaviorBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WaypointBehaviorBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointBehaviorBase__initFields = (this_v) ->
     WaypointBehaviorBase__uset_waypointOverridesAttacking(this_v, 1)
-    if (jexc != 0) then return 0
     WaypointBehaviorBase__uset_waypoint(this_v, WaypointBase__sget_NULL_WAYPOINT_BASE())
-    if (jexc != 0) then return 0
     WaypointBehaviorBase__uset_steeringVisitorList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WaypointBehaviorBase__initFields(this_v)
     WaypointBehaviorBase__uset_ownedWaypointList(this_v, BasicArrayListS__new_1(1))
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__new_0 = ->
     WaypointBehaviorBase__clinit()
     this_v = jnew(jcid_WaypointBehaviorBase, jsize_WaypointBehaviorBase)
     WaypointBehaviorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointBehaviorBase__m_getName_0 = (this_v) ->
@@ -55,7 +54,7 @@ WaypointBehaviorBase__m_isRunning_0 = (this_v) ->
     return 0
     return 0
     0
-WaypointBehaviorBase__m_processTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+WaypointBehaviorBase__m_processTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     return 0
     0
@@ -67,7 +66,7 @@ WaypointBehaviorBase__m_getWaypoint_0 = (this_v) ->
     return WaypointBehaviorBase__uget_waypoint(this_v)
     return 0
     0
-WaypointBehaviorBase__m_setWaypoint_1__pO = (this_v, p_waypoint) ->
+WaypointBehaviorBase__m_setWaypoint_1__pO__xWaypointBase = (this_v, p_waypoint) ->
     l_waypoint = p_waypoint
     WaypointBehaviorBase__uset_waypoint(this_v, l_waypoint)
     return 0
@@ -78,44 +77,36 @@ WaypointBehaviorBase__m_getSteeringVisitorList_0 = (this_v) ->
     0
 WaypointBehaviorBase__m_getMovementLogicAsString_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_isWaypointListEmptyOrOnlyTargets_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-WaypointBehaviorBase__m_isInSensorRange_2__pOI = (this_v, p_layerInterface, p_targetDistance) ->
+WaypointBehaviorBase__m_isInSensorRange_2__pOI__xCollidableDestroyableDamageableLayer_int = (this_v, p_layerInterface, p_targetDistance) ->
     l_layerInterface = p_layerInterface
     l_targetDistance = p_targetDistance
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_getCurrentTargetLayerInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_getCurrentTargetingStateString_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_isTrackingWaypoint_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_getCurrentPathGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_getCurrentGeographicMapCellHistory_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_isWaypointOverridesAttacking_0 = (this_v) ->
@@ -124,41 +115,34 @@ WaypointBehaviorBase__m_isWaypointOverridesAttacking_0 = (this_v) ->
     0
 WaypointBehaviorBase__m_getNextUnvisitedPathGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_needToMove_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-WaypointBehaviorBase__m_setWaypointPathsList_1__pO = (this_v, p_waypointPathsList) ->
+WaypointBehaviorBase__m_setWaypointPathsList_1__pO__xBasicArrayList = (this_v, p_waypointPathsList) ->
     l_waypointPathsList = p_waypointPathsList
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_getWaypointPathsList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-WaypointBehaviorBase__m_setTarget_1__pO = (this_v, p_layerInterface) ->
+WaypointBehaviorBase__m_setTarget_1__pO__xPathFindingLayerInterface = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-WaypointBehaviorBase__m_setTargetWithDistance_2__pOI = (this_v, p_layerInterface, p_anotherTargetDistance) ->
+WaypointBehaviorBase__m_setTargetWithDistance_2__pOI__xPathFindingLayerInterface_int = (this_v, p_layerInterface, p_anotherTargetDistance) ->
     l_layerInterface = p_layerInterface
     l_anotherTargetDistance = p_anotherTargetDistance
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_clearTarget_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WaypointBehaviorBase__m_updatePathOnTargetMove_1__pS = (this_v, p_reason) ->

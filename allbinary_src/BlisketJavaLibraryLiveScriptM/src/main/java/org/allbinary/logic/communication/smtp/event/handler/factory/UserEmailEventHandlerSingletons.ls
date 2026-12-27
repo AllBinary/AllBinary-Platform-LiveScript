@@ -28,19 +28,21 @@ UserEmailEventHandlerSingletons__sset_instance = (v) ->
     return v
     0
 UserEmailEventHandlerSingletons__clinit = ->
+    if (UserEmailEventHandlerSingletons__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventHandlerSingletons)
     if (UserEmailEventHandlerSingletons__sinit != 0) then return 0
     UserEmailEventHandlerSingletons__sinit := 1
-    Object__clinit()
-    UserEmailEventHandlerSingletons__sv_instance := UserEmailEventHandlerSingletons__new_0()
+    try
+        Object__clinit()
+        UserEmailEventHandlerSingletons__sv_instance := UserEmailEventHandlerSingletons__new_0()
+    catch jx_clinit
+        UserEmailEventHandlerSingletons__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventHandlerSingletons__initFields = (this_v) ->
     UserEmailEventHandlerSingletons__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserEmailEventHandlerSingletons__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserEmailEventHandlerSingletons__uset_userEmailEventHandlerHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 UserEmailEventHandlerSingletons__s_getInstance_0 = ->
@@ -50,48 +52,32 @@ UserEmailEventHandlerSingletons__s_getInstance_0 = ->
     0
 UserEmailEventHandlerSingletons__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventHandlerSingletons__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventHandlerSingletons_String(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
     return 0
     0
 UserEmailEventHandlerSingletons__new_0 = ->
     UserEmailEventHandlerSingletons__clinit()
     this_v = jnew(jcid_UserEmailEventHandlerSingletons, jsize_UserEmailEventHandlerSingletons)
     UserEmailEventHandlerSingletons__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_userEmailEventNameData, p_userInterface) ->
+UserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface = (this_v, p_abeClientInformation, p_userEmailEventNameData, p_userInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_userEmailEventNameData = p_userEmailEventNameData
     l_userInterface = p_userInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    l_userEmailEventHandler = jm_get_1__hO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData)
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventHandlerSingletons_String(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
+    l_userEmailEventHandler = jm_get_1__hO__xUserEmailEventNameData(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData)
     if ((if (l_userEmailEventHandler == 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_2c03f6839445555b")), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventHandlerSingletons_String(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_2c03f6839445555b")), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
         l_newUserEmailEventHandler = UserEmailEventHandler__new_0()
-        if (jexc != 0) then return 0
-        l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO(l_abeClientInformation, l_userEmailEventNameData, l_userInterface)
-        if (jexc != 0) then return 0
-        jm_addListener_1__hO(l_newUserEmailEventHandler, l_vector)
-        if (jexc != 0) then return 0
-        jm_addListener_1__hO(l_newUserEmailEventHandler, LogUserEmailEventListenerModule__new_0())
-        if (jexc != 0) then return 0
-        jm_put_2__hOO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData, l_newUserEmailEventHandler)
-        if (jexc != 0) then return 0
+        l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(l_abeClientInformation, l_userEmailEventNameData, l_userInterface)
+        jm_addListener_1__hO__xBasicArrayList(l_newUserEmailEventHandler, l_vector)
+        jm_addListener_1__hO__xLogUserEmailEventListenerModule(l_newUserEmailEventHandler, LogUserEmailEventListenerModule__new_0())
+        jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData, l_newUserEmailEventHandler)
         return l_newUserEmailEventHandler
     else
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_fa89a453aade56d1")), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventHandlerSingletons_String(UserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_fa89a453aade56d1")), this_v, jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
         return l_userEmailEventHandler
     return 0
     0

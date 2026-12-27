@@ -63,7 +63,7 @@
         <module>../../../../worklivescript/j2me/media/graphics/FormJSEJavaLibraryLiveScriptM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryLiveScriptM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryLiveScriptM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryLiveScriptM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryLiveScriptM</module>-->
 

@@ -18,16 +18,19 @@
 # jfield BaseImageAnimationFactory animationFactoryImageScaleUtil image animationBehaviorFactory sequenceArray animationFactoryInitializationVisitor scaleProperties
 BaseImageAnimationFactory__sinit = 0
 BaseImageAnimationFactory__clinit = ->
+    if (BaseImageAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_BaseImageAnimationFactory)
     if (BaseImageAnimationFactory__sinit != 0) then return 0
     BaseImageAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseImageAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseImageAnimationFactory__initFields = (this_v) ->
     BaseImageAnimationFactory__uset_animationFactoryImageScaleUtil(this_v, AnimationFactoryImageScaleUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BaseImageAnimationFactory__uset_scaleProperties(this_v, ScaleProperties__sget_instance())
-    if (jexc != 0) then return 0
     return 0
     0
 BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO = (p_image, p_sequenceArray, p_width, p_height, p_animationBehaviorFactory) ->
@@ -49,10 +52,8 @@ BaseImageAnimationFactory__init_7 = (this_v, p_image, p_sequenceArray, p_width, 
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BaseImageAnimationFactory__initFields(this_v)
     BaseImageAnimationFactory__uset_animationFactoryInitializationVisitor(this_v, AnimationFactoryInitializationVisitor__new_0())
-    if (jexc != 0) then return 0
     BaseImageAnimationFactory__uset_image(this_v, l_image)
     jsetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), l_width)
     jsetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), l_height)
@@ -66,7 +67,6 @@ BaseImageAnimationFactory__new_7 = (p_image, p_sequenceArray, p_width, p_height,
     BaseImageAnimationFactory__clinit()
     this_v = jnew(jcid_BaseImageAnimationFactory, jsize_BaseImageAnimationFactory)
     BaseImageAnimationFactory__init_7(this_v, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseImageAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
@@ -82,7 +82,7 @@ BaseImageAnimationFactory__m_getSequenceArray_0 = (this_v) ->
     return BaseImageAnimationFactory__uget_sequenceArray(this_v)
     return 0
     0
-BaseImageAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     BaseImageAnimationFactory__uset_scaleProperties(this_v, l_scaleProperties)
     if (jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties(this_v)) != 0)
@@ -102,21 +102,13 @@ BaseImageAnimationFactory__m_getScalePropertiesP_0 = (this_v) ->
     0
 BaseImageAnimationFactory__m_toString_0 = (this_v) ->
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonLabels = CommonLabels__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, Object__m_toString_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(BaseImageAnimationFactory__uget_image(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

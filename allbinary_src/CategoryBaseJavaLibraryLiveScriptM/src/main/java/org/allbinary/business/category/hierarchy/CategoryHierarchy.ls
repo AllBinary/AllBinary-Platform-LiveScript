@@ -18,9 +18,14 @@
 # jfield CategoryHierarchy rootCategoryInterface parentCategoryInterface level
 CategoryHierarchy__sinit = 0
 CategoryHierarchy__clinit = ->
+    if (CategoryHierarchy__sinit == 2) then return jr_clinitErroneous(jcid_CategoryHierarchy)
     if (CategoryHierarchy__sinit != 0) then return 0
     CategoryHierarchy__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CategoryHierarchy__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryHierarchy__initFields = (this_v) ->
@@ -30,20 +35,16 @@ CategoryHierarchy__init_2 = (this_v, p_rootCategoryInterface, p_parentCategoryIn
     l_rootCategoryInterface = p_rootCategoryInterface
     l_parentCategoryInterface = p_parentCategoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryHierarchy__initFields(this_v)
     CategoryHierarchy__uset_level(this_v, 0)
-    jm_setRoot_1__hO(this_v, l_rootCategoryInterface)
-    if (jexc != 0) then return 0
-    jm_setParent_1__hO(this_v, l_parentCategoryInterface)
-    if (jexc != 0) then return 0
+    jm_setRoot_1__hO__xCategoryInterface(this_v, l_rootCategoryInterface)
+    jm_setParent_1__hO__xCategoryInterface(this_v, l_parentCategoryInterface)
     return 0
     0
 CategoryHierarchy__new_2 = (p_rootCategoryInterface, p_parentCategoryInterface) ->
     CategoryHierarchy__clinit()
     this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy)
     CategoryHierarchy__init_2(this_v, p_rootCategoryInterface, p_parentCategoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryHierarchy__init_3 = (this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_level) ->
@@ -51,20 +52,16 @@ CategoryHierarchy__init_3 = (this_v, p_rootCategoryInterface, p_parentCategoryIn
     l_parentCategoryInterface = p_parentCategoryInterface
     l_level = p_level
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryHierarchy__initFields(this_v)
     CategoryHierarchy__uset_level(this_v, l_level)
-    jm_setRoot_1__hO(this_v, l_rootCategoryInterface)
-    if (jexc != 0) then return 0
-    jm_setParent_1__hO(this_v, l_parentCategoryInterface)
-    if (jexc != 0) then return 0
+    jm_setRoot_1__hO__xCategoryInterface(this_v, l_rootCategoryInterface)
+    jm_setParent_1__hO__xCategoryInterface(this_v, l_parentCategoryInterface)
     return 0
     0
 CategoryHierarchy__new_3 = (p_rootCategoryInterface, p_parentCategoryInterface, p_level) ->
     CategoryHierarchy__clinit()
     this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy)
     CategoryHierarchy__init_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_level)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryHierarchy__init_b_3 = (this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) ->
@@ -72,23 +69,17 @@ CategoryHierarchy__init_b_3 = (this_v, p_rootCategoryInterface, p_parentCategory
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryPropertiesHashMap = p_categoryPropertiesHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryHierarchy__initFields(this_v)
-    l_levelString = jm_getNonNull_1__hO(StringUtil__s_getInstance_0(), jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_LEVEL(CategoryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
+    l_levelString = jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_LEVEL(CategoryData__s_getInstance_0())))
     CategoryHierarchy__uset_level(this_v, jm_intValue_0(Integer__s_valueOfString_1(l_levelString)))
-    if (jexc != 0) then return 0
-    jm_setRoot_1__hO(this_v, l_rootCategoryInterface)
-    if (jexc != 0) then return 0
-    jm_setParent_1__hO(this_v, l_parentCategoryInterface)
-    if (jexc != 0) then return 0
+    jm_setRoot_1__hO__xCategoryInterface(this_v, l_rootCategoryInterface)
+    jm_setParent_1__hO__xCategoryInterface(this_v, l_parentCategoryInterface)
     return 0
     0
 CategoryHierarchy__new_b_3 = (p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) ->
     CategoryHierarchy__clinit()
     this_v = jnew(jcid_CategoryHierarchy, jsize_CategoryHierarchy)
     CategoryHierarchy__init_b_3(this_v, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryHierarchy__m_getLevel_0 = (this_v) ->
@@ -104,12 +95,12 @@ CategoryHierarchy__m_setLevel_1__pI = (this_v, p_level) ->
     CategoryHierarchy__uset_level(this_v, l_level)
     return 0
     0
-CategoryHierarchy__m_setParent_1__pO = (this_v, p_categoryInterface) ->
+CategoryHierarchy__m_setParent_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     CategoryHierarchy__uset_parentCategoryInterface(this_v, l_categoryInterface)
     return 0
     0
-CategoryHierarchy__m_setRoot_1__pO = (this_v, p_categoryInterface) ->
+CategoryHierarchy__m_setRoot_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     CategoryHierarchy__uset_rootCategoryInterface(this_v, l_categoryInterface)
     return 0

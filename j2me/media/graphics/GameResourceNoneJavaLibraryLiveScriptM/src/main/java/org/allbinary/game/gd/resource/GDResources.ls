@@ -28,27 +28,29 @@ GDResources__sset_instance = (v) ->
     return v
     0
 GDResources__clinit = ->
+    if (GDResources__sinit == 2) then return jr_clinitErroneous(jcid_GDResources)
     if (GDResources__sinit != 0) then return 0
     GDResources__sinit := 1
-    Object__clinit()
-    GDResources__sv_instance := GDResources__new_0()
+    try
+        Object__clinit()
+        GDResources__sv_instance := GDResources__new_0()
+    catch jx_clinit
+        GDResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GDResources__initFields = (this_v) ->
     GDResources__uset_resourceStringArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 GDResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GDResources__initFields(this_v)
     0
 GDResources__new_0 = ->
     GDResources__clinit()
     this_v = jnew(jcid_GDResources, jsize_GDResources)
     GDResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GDResources__s_getInstance_0 = ->

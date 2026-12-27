@@ -18,167 +18,101 @@
 # jfield AndroidOS stringBuffer DEVICE_ID DEVICE_SOFTWARE_VERSION LINE_1_NUMBER OUYA
 AndroidOS__sinit = 0
 AndroidOS__clinit = ->
+    if (AndroidOS__sinit == 2) then return jr_clinitErroneous(jcid_AndroidOS)
     if (AndroidOS__sinit != 0) then return 0
     AndroidOS__sinit := 1
-    GenericOperatingSystem__clinit()
+    try
+        GenericOperatingSystem__clinit()
+    catch jx_clinit
+        AndroidOS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidOS__initFields = (this_v) ->
     AndroidOS__uset_stringBuffer(this_v, StringMaker__new_0())
-    if (jexc != 0) then return 0
     AndroidOS__uset_DEVICE_ID(this_v, jr_str(jr_lit("jls_f346d006db43f10f")))
-    if (jexc != 0) then return 0
     AndroidOS__uset_DEVICE_SOFTWARE_VERSION(this_v, jr_str(jr_lit("jls_c097604555d75341")))
-    if (jexc != 0) then return 0
     AndroidOS__uset_LINE_1_NUMBER(this_v, jr_str(jr_lit("jls_db3f88e853451ad3")))
-    if (jexc != 0) then return 0
     AndroidOS__uset_OUYA(this_v, jr_str(jr_lit("jls_75221d320a83d0b6")))
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidOS__init_0 = (this_v) ->
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     AndroidOS__initFields(this_v)
     l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if ((if (l_SDK_VERSION > 10) then 1 else 0) != 0) then AndroidOS__uset_scalable(this_v, 1)
     l_properties = AndroidSystemProperties__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), AndroidOS__uget_DEVICE_ID(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getDeviceId_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), AndroidOS__uget_DEVICE_SOFTWARE_VERSION(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getDeviceSoftwareVersion_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), AndroidOS__uget_LINE_1_NUMBER(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getLine1Number_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_fe66e1ff3f30056d")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getNetworkCountryIso_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_98b201eff358ecbb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getNetworkOperator_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_dc89602d2e3a7915")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getNetworkOperatorName_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_a6270db2a6c96612")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(AndroidOS__uget_stringBuffer(this_v), jm_getNetworkType_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_46551aacc76e5e1c")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(AndroidOS__uget_stringBuffer(this_v), jm_getPhoneType_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_8beed33acd8edb13")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getSimCountryIso_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_fc019879bdb0f7d9")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getSimOperator_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_c8db87870fee0fab")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getSimOperatorName_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_4a995ee2a7490aee")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getSimSerialNumber_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_13e96c091e4ecf84")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getSubscriberId_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_f84b9dc30ab7af41")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getVoiceMailAlphaTag_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jr_str(jr_lit("jls_b00dca2633d78ecf")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_EQUALS(l_commonStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jm_getVoiceMailNumber_0(l_properties))
-    if (jexc != 0) then return 0
     jm_append_1__hS(AndroidOS__uget_stringBuffer(this_v), jgetf_SPACE(l_commonStrings))
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidOS__new_0 = ->
     AndroidOS__clinit()
     this_v = jnew(jcid_AndroidOS, jsize_AndroidOS)
     AndroidOS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidOS__m_isOverScan_0 = (this_v) ->
     l_properties = AndroidSystemProperties__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (jm_indexOf_1__hS(jm_toLowerCase_0(jm_getDevice_0(l_properties)), AndroidOS__uget_OUYA(this_v)) >= 0) then 1 else 0) != 0) then return 1
     return 0
     return 0
@@ -193,15 +127,10 @@ AndroidOS__m_getOverScanYPercent_0 = (this_v) ->
     0
 AndroidOS__m_toString_0 = (this_v) ->
     l_osBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, GenericOperatingSystem__m_toString_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, jr_str(jr_lit("jls_e6ca4a3a9d35b086")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_osBuffer, jm_toString_0(AndroidOS__uget_stringBuffer(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_osBuffer)
     return 0
     0

@@ -18,22 +18,24 @@
 # jfield WorkFlowWrapper logUtil commonStrings anyType
 WorkFlowWrapper__sinit = 0
 WorkFlowWrapper__clinit = ->
+    if (WorkFlowWrapper__sinit == 2) then return jr_clinitErroneous(jcid_WorkFlowWrapper)
     if (WorkFlowWrapper__sinit != 0) then return 0
     WorkFlowWrapper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WorkFlowWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkFlowWrapper__initFields = (this_v) ->
     WorkFlowWrapper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     WorkFlowWrapper__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WorkFlowWrapper__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkFlowWrapper__initFields(this_v)
     WorkFlowWrapper__uset_anyType(this_v, l_anyType)
     return 0
@@ -42,7 +44,6 @@ WorkFlowWrapper__new_1 = (p_anyType) ->
     WorkFlowWrapper__clinit()
     this_v = jnew(jcid_WorkFlowWrapper, jsize_WorkFlowWrapper)
     WorkFlowWrapper__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 WorkFlowWrapper__m_getWorkFlowObject_0 = (this_v) ->
@@ -50,69 +51,60 @@ WorkFlowWrapper__m_getWorkFlowObject_0 = (this_v) ->
     return 0
     0
 WorkFlowWrapper__m_getName_0 = (this_v) ->
-    loop
-        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_1c4cb3ad35faf026")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_1c4cb3ad35faf026")), 0)
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
+            return l_result
+            break
+    catch jx_N69506
+        jr_caught(jx_N69506)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_e9ed866bf811803c"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_837febb0fee8c468")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_WorkFlowWrapper_String_Exception(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_837febb0fee8c468")), l_e)
         jthrow(Exception__new_1(l_error))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 WorkFlowWrapper__m_getStoreName_0 = (this_v) ->
-    loop
-        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_c67a0fdc2f4d132c")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_c67a0fdc2f4d132c")), 0)
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
+            return l_result
+            break
+    catch jx_N69952
+        jr_caught(jx_N69952)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_e9ed866bf811803c"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26882788f0e9fb3b")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_WorkFlowWrapper_String_Exception(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26882788f0e9fb3b")), l_e)
         jthrow(Exception__new_1(l_error))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 WorkFlowWrapper__m_process_0 = (this_v) ->
-    loop
-        l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this_v)), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_helperClass = jr_classNameOf(WorkFlowWrapper__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this_v)), 0)
+            l_result = jm_invoke_2__hON(l_method, WorkFlowWrapper__uget_anyType(this_v), 0)
+            return l_result
+            break
+    catch jx_N70398
+        jr_caught(jx_N70398)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_e9ed866bf811803c"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_WorkFlowWrapper_String_Exception(WorkFlowWrapper__uget_logUtil(this_v), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings(this_v)), l_e)
         jthrow(Exception__new_1(l_error))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

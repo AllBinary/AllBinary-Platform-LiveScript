@@ -18,9 +18,14 @@
 # jfield SimultaneousCompoundIndexAnimationInterfaceFactory basicAnimationInterfaceFactoryInterfaceArray animationBehaviorFactory
 SimultaneousCompoundIndexAnimationInterfaceFactory__sinit = 0
 SimultaneousCompoundIndexAnimationInterfaceFactory__clinit = ->
+    if (SimultaneousCompoundIndexAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_SimultaneousCompoundIndexAnimationInterfaceFactory)
     if (SimultaneousCompoundIndexAnimationInterfaceFactory__sinit != 0) then return 0
     SimultaneousCompoundIndexAnimationInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SimultaneousCompoundIndexAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimultaneousCompoundIndexAnimationInterfaceFactory__initFields = (this_v) ->
@@ -30,7 +35,6 @@ SimultaneousCompoundIndexAnimationInterfaceFactory__init_2 = (this_v, p_basicAni
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SimultaneousCompoundIndexAnimationInterfaceFactory__initFields(this_v)
     SimultaneousCompoundIndexAnimationInterfaceFactory__uset_basicAnimationInterfaceFactoryInterfaceArray(this_v, l_basicAnimationInterfaceFactoryInterfaceArray)
     SimultaneousCompoundIndexAnimationInterfaceFactory__uset_animationBehaviorFactory(this_v, l_animationBehaviorFactory)
@@ -40,14 +44,12 @@ SimultaneousCompoundIndexAnimationInterfaceFactory__new_2 = (p_basicAnimationInt
     SimultaneousCompoundIndexAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_SimultaneousCompoundIndexAnimationInterfaceFactory, jsize_SimultaneousCompoundIndexAnimationInterfaceFactory)
     SimultaneousCompoundIndexAnimationInterfaceFactory__init_2(this_v, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     l_instanceId = p_instanceId
     l_size = jr_alen(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(this_v))
     l_animationInterfaceArray = jr_newArray(l_size)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N67747 = 1
     loop
@@ -55,12 +57,10 @@ SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = (this_
         jfirst_N67747 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         jr_aset(l_animationInterfaceArray, l_index, jm_getInstance_1__hI(jr_aget(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(this_v), l_index), l_instanceId))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    return jm_getOrCreate_1__hA(this_v, l_animationInterfaceArray)
+    return jm_getOrCreate_1__hA__xIndexedAnimationA(this_v, l_animationInterfaceArray)
     return 0
     0
-SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA = (this_v, p_animationInterfaceArray) ->
+SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA__xIndexedAnimationA = (this_v, p_animationInterfaceArray) ->
     l_animationInterfaceArray = p_animationInterfaceArray
     return SimultaneousCompoundIndexAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0
@@ -69,7 +69,7 @@ SimultaneousCompoundIndexAnimationInterfaceFactory__m_getBasicAnimationInterface
     return SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray(this_v)
     return 0
     0
-SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

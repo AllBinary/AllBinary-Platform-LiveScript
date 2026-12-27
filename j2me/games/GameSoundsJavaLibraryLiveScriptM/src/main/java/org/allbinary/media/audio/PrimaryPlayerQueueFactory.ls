@@ -27,10 +27,15 @@ PrimaryPlayerQueueFactory__sset_SINGLETON = (v) ->
     return v
     0
 PrimaryPlayerQueueFactory__clinit = ->
+    if (PrimaryPlayerQueueFactory__sinit == 2) then return jr_clinitErroneous(jcid_PrimaryPlayerQueueFactory)
     if (PrimaryPlayerQueueFactory__sinit != 0) then return 0
     PrimaryPlayerQueueFactory__sinit := 1
-    Object__clinit()
-    PrimaryPlayerQueueFactory__sv_SINGLETON := PlayerQueue__new_1(4)
+    try
+        Object__clinit()
+        PrimaryPlayerQueueFactory__sv_SINGLETON := PlayerQueue__new_1(4)
+    catch jx_clinit
+        PrimaryPlayerQueueFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimaryPlayerQueueFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PrimaryPlayerQueueFactory__initFields = (this_v) ->
     0
 PrimaryPlayerQueueFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PrimaryPlayerQueueFactory__initFields(this_v)
     0
 PrimaryPlayerQueueFactory__new_0 = ->
     PrimaryPlayerQueueFactory__clinit()
     this_v = jnew(jcid_PrimaryPlayerQueueFactory, jsize_PrimaryPlayerQueueFactory)
     PrimaryPlayerQueueFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimaryPlayerQueueFactory__s_getInstance_0 = ->

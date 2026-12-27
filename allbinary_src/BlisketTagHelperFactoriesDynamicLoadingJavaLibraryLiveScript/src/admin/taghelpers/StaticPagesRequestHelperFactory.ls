@@ -37,11 +37,16 @@ StaticPagesRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 StaticPagesRequestHelperFactory__clinit = ->
+    if (StaticPagesRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StaticPagesRequestHelperFactory)
     if (StaticPagesRequestHelperFactory__sinit != 0) then return 0
     StaticPagesRequestHelperFactory__sinit := 1
-    Object__clinit()
-    StaticPagesRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_07246f66754a0c17"))
-    StaticPagesRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_f8228cacd20aef75"))
+    try
+        Object__clinit()
+        StaticPagesRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_07246f66754a0c17"))
+        StaticPagesRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_f8228cacd20aef75"))
+    catch jx_clinit
+        StaticPagesRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StaticPagesRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StaticPagesRequestHelperFactory__initFields = (this_v) ->
     0
 StaticPagesRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StaticPagesRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ StaticPagesRequestHelperFactory__new_0 = ->
     StaticPagesRequestHelperFactory__clinit()
     this_v = jnew(jcid_StaticPagesRequestHelperFactory, jsize_StaticPagesRequestHelperFactory)
     StaticPagesRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StaticPagesRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+StaticPagesRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(StaticPagesRequestHelperFactory__uget_FACTORYNAME(this_v), StaticPagesRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StaticPagesRequestHelperFactory__uget_FACTORYNAME(this_v), StaticPagesRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

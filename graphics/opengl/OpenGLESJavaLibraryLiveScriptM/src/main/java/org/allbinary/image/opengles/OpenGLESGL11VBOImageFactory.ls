@@ -17,9 +17,14 @@
 # jclass OpenGLESGL11VBOImageFactory extends OpenGLImageFactory
 OpenGLESGL11VBOImageFactory__sinit = 0
 OpenGLESGL11VBOImageFactory__clinit = ->
+    if (OpenGLESGL11VBOImageFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESGL11VBOImageFactory)
     if (OpenGLESGL11VBOImageFactory__sinit != 0) then return 0
     OpenGLESGL11VBOImageFactory__sinit := 1
-    OpenGLImageFactory__clinit()
+    try
+        OpenGLImageFactory__clinit()
+    catch jx_clinit
+        OpenGLESGL11VBOImageFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESGL11VBOImageFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ OpenGLESGL11VBOImageFactory__initFields = (this_v) ->
     0
 OpenGLESGL11VBOImageFactory__init_0 = (this_v) ->
     OpenGLImageFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESGL11VBOImageFactory__initFields(this_v)
     0
 OpenGLESGL11VBOImageFactory__new_0 = ->
     OpenGLESGL11VBOImageFactory__clinit()
     this_v = jnew(jcid_OpenGLESGL11VBOImageFactory, jsize_OpenGLESGL11VBOImageFactory)
     OpenGLESGL11VBOImageFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
+OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory

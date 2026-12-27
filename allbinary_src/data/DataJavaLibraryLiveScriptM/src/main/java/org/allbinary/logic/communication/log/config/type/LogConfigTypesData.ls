@@ -28,29 +28,30 @@ LogConfigTypesData__sset_instance = (v) ->
     return v
     0
 LogConfigTypesData__clinit = ->
+    if (LogConfigTypesData__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigTypesData)
     if (LogConfigTypesData__sinit != 0) then return 0
     LogConfigTypesData__sinit := 1
-    Object__clinit()
-    LogConfigTypesData__sv_instance := LogConfigTypesData__new_0()
+    try
+        Object__clinit()
+        LogConfigTypesData__sv_instance := LogConfigTypesData__new_0()
+    catch jx_clinit
+        LogConfigTypesData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigTypesData__initFields = (this_v) ->
     LogConfigTypesData__uset_NAME(this_v, jr_str(jr_lit("jls_8fe38b9b4105e432")))
-    if (jexc != 0) then return 0
     LogConfigTypesData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_28463e8f201bb3f8")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigTypesData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogConfigTypesData__initFields(this_v)
     0
 LogConfigTypesData__new_0 = ->
     LogConfigTypesData__clinit()
     this_v = jnew(jcid_LogConfigTypesData, jsize_LogConfigTypesData)
     LogConfigTypesData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfigTypesData__s_getInstance_0 = ->

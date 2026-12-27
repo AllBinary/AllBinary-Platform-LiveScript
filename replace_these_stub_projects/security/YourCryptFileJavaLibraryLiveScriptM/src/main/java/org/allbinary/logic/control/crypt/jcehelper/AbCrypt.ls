@@ -17,9 +17,14 @@
 # jclass AbCrypt extends Object
 AbCrypt__sinit = 0
 AbCrypt__clinit = ->
+    if (AbCrypt__sinit == 2) then return jr_clinitErroneous(jcid_AbCrypt)
     if (AbCrypt__sinit != 0) then return 0
     AbCrypt__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbCrypt__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbCrypt__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AbCrypt__init_2 = (this_v, p_algorithm, p_key) ->
     l_algorithm = p_algorithm
     l_key = p_key
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbCrypt__initFields(this_v)
     return 0
     0
@@ -37,20 +41,19 @@ AbCrypt__new_2 = (p_algorithm, p_key) ->
     AbCrypt__clinit()
     this_v = jnew(jcid_AbCrypt, jsize_AbCrypt)
     AbCrypt__init_2(this_v, p_algorithm, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
-AbCrypt__m_encrypt_1__pA = (this_v, p_array) ->
+AbCrypt__m_encrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     return 0
     return 0
     0
-AbCrypt__m_decrypt_1__pA = (this_v, p_array) ->
+AbCrypt__m_decrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     return 0
     return 0
     0
-AbCrypt__m_mutilate_1__pA = (this_v, p_array) ->
+AbCrypt__m_mutilate_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     return 0
     return 0

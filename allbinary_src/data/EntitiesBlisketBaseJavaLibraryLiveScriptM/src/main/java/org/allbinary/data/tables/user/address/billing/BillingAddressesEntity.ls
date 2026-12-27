@@ -18,30 +18,31 @@
 # jfield BillingAddressesEntity TABLENAME
 BillingAddressesEntity__sinit = 0
 BillingAddressesEntity__clinit = ->
+    if (BillingAddressesEntity__sinit == 2) then return jr_clinitErroneous(jcid_BillingAddressesEntity)
     if (BillingAddressesEntity__sinit != 0) then return 0
     BillingAddressesEntity__sinit := 1
-    StreetAddressesEntity__clinit()
+    try
+        StreetAddressesEntity__clinit()
+    catch jx_clinit
+        BillingAddressesEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BillingAddressesEntity__initFields = (this_v) ->
     BillingAddressesEntity__uset_TABLENAME(this_v, jr_str(jr_lit("jls_91f334fd25a702e6")))
-    if (jexc != 0) then return 0
     return 0
     0
 BillingAddressesEntity__init_1 = (this_v, p_userName) ->
     l_userName = p_userName
     StreetAddressesEntity__init_1(this_v, l_userName)
-    if (jexc != 0) then return 0
     BillingAddressesEntity__initFields(this_v)
     BillingAddressesEntity__u_setTableName_1__hS(this_v, BillingAddressesEntity__uget_TABLENAME(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 BillingAddressesEntity__new_1 = (p_userName) ->
     BillingAddressesEntity__clinit()
     this_v = jnew(jcid_BillingAddressesEntity, jsize_BillingAddressesEntity)
     BillingAddressesEntity__init_1(this_v, p_userName)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

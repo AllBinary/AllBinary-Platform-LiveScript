@@ -18,9 +18,14 @@
 # jfield GeologicalGeographicMapCellPositionFactory resourcePerMapCellType
 GeologicalGeographicMapCellPositionFactory__sinit = 0
 GeologicalGeographicMapCellPositionFactory__clinit = ->
+    if (GeologicalGeographicMapCellPositionFactory__sinit == 2) then return jr_clinitErroneous(jcid_GeologicalGeographicMapCellPositionFactory)
     if (GeologicalGeographicMapCellPositionFactory__sinit != 0) then return 0
     GeologicalGeographicMapCellPositionFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GeologicalGeographicMapCellPositionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeologicalGeographicMapCellPositionFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ GeologicalGeographicMapCellPositionFactory__initFields = (this_v) ->
 GeologicalGeographicMapCellPositionFactory__init_1 = (this_v, p_resourcePerMapCellType) ->
     l_resourcePerMapCellType = p_resourcePerMapCellType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GeologicalGeographicMapCellPositionFactory__initFields(this_v)
     GeologicalGeographicMapCellPositionFactory__uset_resourcePerMapCellType(this_v, l_resourcePerMapCellType)
     return 0
@@ -38,10 +42,9 @@ GeologicalGeographicMapCellPositionFactory__new_1 = (p_resourcePerMapCellType) -
     GeologicalGeographicMapCellPositionFactory__clinit()
     this_v = jnew(jcid_GeologicalGeographicMapCellPositionFactory, jsize_GeologicalGeographicMapCellPositionFactory)
     GeologicalGeographicMapCellPositionFactory__init_1(this_v, p_resourcePerMapCellType)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = (this_v, p_geographicMapInterface, p_i_column, p_i_row, p_columns, p_rows, p_width, p_height) ->
+GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = (this_v, p_geographicMapInterface, p_i_column, p_i_row, p_columns, p_rows, p_width, p_height) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_i_column = p_i_column
     l_i_row = p_i_row
@@ -50,9 +53,7 @@ GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = (this_v,
     l_width = p_width
     l_height = p_height
     l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
-    if (jexc != 0) then return 0
     l_resources = ji((jr_aget(GeologicalGeographicMapCellPositionFactory__uget_resourcePerMapCellType(this_v), jm_getCell_2__hII(l_tiledLayer, l_i_column, l_i_row)) + jm_getAbsoluteNextInt_1__hI(MyRandomFactory__s_getInstance_0(), 1000)))
-    if (jexc != 0) then return 0
     return GeologicalGeographicMapCellPosition__new_7(l_i_column, l_i_row, l_columns, l_rows, l_width, l_height, GeologicalResource__new_1(l_resources))
     return 0
     0

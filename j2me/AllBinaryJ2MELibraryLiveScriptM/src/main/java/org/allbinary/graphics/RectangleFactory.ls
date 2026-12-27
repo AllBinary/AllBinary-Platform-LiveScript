@@ -37,11 +37,16 @@ RectangleFactory__sset_ARRAY_OF_ARRAYS = (v) ->
     return v
     0
 RectangleFactory__clinit = ->
+    if (RectangleFactory__sinit == 2) then return jr_clinitErroneous(jcid_RectangleFactory)
     if (RectangleFactory__sinit != 0) then return 0
     RectangleFactory__sinit := 1
-    Object__clinit()
-    RectangleFactory__sv_SINGLETON := Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0)
-    RectangleFactory__sv_ARRAY_OF_ARRAYS := jr_newArray2(0, 0)
+    try
+        Object__clinit()
+        RectangleFactory__sv_SINGLETON := Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0)
+        RectangleFactory__sv_ARRAY_OF_ARRAYS := jr_newArray2(0, 0)
+    catch jx_clinit
+        RectangleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RectangleFactory__initFields = (this_v) ->
@@ -49,14 +54,12 @@ RectangleFactory__initFields = (this_v) ->
     0
 RectangleFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RectangleFactory__initFields(this_v)
     0
 RectangleFactory__new_0 = ->
     RectangleFactory__clinit()
     this_v = jnew(jcid_RectangleFactory, jsize_RectangleFactory)
     RectangleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

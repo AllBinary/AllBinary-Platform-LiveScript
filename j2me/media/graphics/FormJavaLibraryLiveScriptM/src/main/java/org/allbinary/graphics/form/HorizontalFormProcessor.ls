@@ -18,9 +18,14 @@
 # jfield HorizontalFormProcessor scrollCurrentSelectionForm
 HorizontalFormProcessor__sinit = 0
 HorizontalFormProcessor__clinit = ->
+    if (HorizontalFormProcessor__sinit == 2) then return jr_clinitErroneous(jcid_HorizontalFormProcessor)
     if (HorizontalFormProcessor__sinit != 0) then return 0
     HorizontalFormProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        HorizontalFormProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HorizontalFormProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ HorizontalFormProcessor__initFields = (this_v) ->
 HorizontalFormProcessor__init_1 = (this_v, p_scrollCurrentSelectionForm) ->
     l_scrollCurrentSelectionForm = p_scrollCurrentSelectionForm
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     HorizontalFormProcessor__initFields(this_v)
     HorizontalFormProcessor__uset_scrollCurrentSelectionForm(this_v, l_scrollCurrentSelectionForm)
     return 0
@@ -38,14 +42,11 @@ HorizontalFormProcessor__new_1 = (p_scrollCurrentSelectionForm) ->
     HorizontalFormProcessor__clinit()
     this_v = jnew(jcid_HorizontalFormProcessor, jsize_HorizontalFormProcessor)
     HorizontalFormProcessor__init_1(this_v, p_scrollCurrentSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
 HorizontalFormProcessor__m_process_0 = (this_v) ->
     jm_processHorizontalForm_0(HorizontalFormProcessor__uget_scrollCurrentSelectionForm(this_v))
-    if (jexc != 0) then return 0
     jsetf_processor(HorizontalFormProcessor__uget_scrollCurrentSelectionForm(this_v), Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

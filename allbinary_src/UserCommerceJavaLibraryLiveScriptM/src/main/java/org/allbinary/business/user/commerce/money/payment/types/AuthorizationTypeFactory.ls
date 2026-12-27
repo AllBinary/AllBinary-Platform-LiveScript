@@ -28,39 +28,35 @@ AuthorizationTypeFactory__sset_instance = (v) ->
     return v
     0
 AuthorizationTypeFactory__clinit = ->
+    if (AuthorizationTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_AuthorizationTypeFactory)
     if (AuthorizationTypeFactory__sinit != 0) then return 0
     AuthorizationTypeFactory__sinit := 1
-    Object__clinit()
-    AuthorizationTypeFactory__sv_instance := AuthorizationTypeFactory__new_0()
+    try
+        Object__clinit()
+        AuthorizationTypeFactory__sv_instance := AuthorizationTypeFactory__new_0()
+    catch jx_clinit
+        AuthorizationTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthorizationTypeFactory__initFields = (this_v) ->
     AuthorizationTypeFactory__uset_NONE(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_94b29531397ac579"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_VOICE(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_e1660db083e2520b"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_RETINAL(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_05638529caa57c3e"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_IMAGE(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_8769790bd895387c"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_DNA(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_25fd6a0a902bcb4f"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_PRINT(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_8c1c285a7d9ad9c3"))))
-    if (jexc != 0) then return 0
     AuthorizationTypeFactory__uset_CHIP(this_v, AuthorizationType__new_1(jr_str(jr_lit("jls_632bfda41c69ef54"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AuthorizationTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AuthorizationTypeFactory__initFields(this_v)
     0
 AuthorizationTypeFactory__new_0 = ->
     AuthorizationTypeFactory__clinit()
     this_v = jnew(jcid_AuthorizationTypeFactory, jsize_AuthorizationTypeFactory)
     AuthorizationTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AuthorizationTypeFactory__s_getInstance_0 = ->

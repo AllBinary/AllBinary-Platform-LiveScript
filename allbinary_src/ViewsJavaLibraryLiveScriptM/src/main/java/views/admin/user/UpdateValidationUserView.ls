@@ -18,88 +18,83 @@
 # jfield UpdateValidationUserView logUtil user
 UpdateValidationUserView__sinit = 0
 UpdateValidationUserView__clinit = ->
+    if (UpdateValidationUserView__sinit == 2) then return jr_clinitErroneous(jcid_UpdateValidationUserView)
     if (UpdateValidationUserView__sinit != 0) then return 0
     UpdateValidationUserView__sinit := 1
-    HttpContextView__clinit()
+    try
+        HttpContextView__clinit()
+    catch jx_clinit
+        UpdateValidationUserView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateValidationUserView__initFields = (this_v) ->
     UpdateValidationUserView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 UpdateValidationUserView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpContextView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     UpdateValidationUserView__initFields(this_v)
-    UpdateValidationUserView__uset_user(this_v, NewUserFactory__s_getInstance_1__hO(l_transformInfoInterface))
-    if (jexc != 0) then return 0
+    UpdateValidationUserView__uset_user(this_v, NewUserFactory__s_getInstance_1__hO__xTransformInfoInterface(l_transformInfoInterface))
     return 0
     0
 UpdateValidationUserView__new_1 = (p_transformInfoInterface) ->
     UpdateValidationUserView__clinit()
     this_v = jnew(jcid_UpdateValidationUserView, jsize_UpdateValidationUserView)
     UpdateValidationUserView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UpdateValidationUserView__m_isValid_0 = (this_v) ->
-    loop
-        if ((if (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this_v))) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_498ccb96253268d8")), this_v, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-            return 0
-        if ((if (jm_isValid_0(UpdateValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0) then return 0
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this_v))) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UpdateValidationUserView_String(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_498ccb96253268d8")), this_v, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this_v)))
+                return 0
+            if ((if (jm_isValid_0(UpdateValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0) then return 0
+            return 1
+            break
+    catch jx_N72651
+        jr_caught(jx_N72651)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UpdateValidationUserView_String_Exception(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(UpdateValidationUserView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UpdateValidationUserView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this_v))) == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_498ccb96253268d8")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
-                if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e8022ce160c12a57")))
-            if (jexc != 0) then break
-        if ((if (jm_isValid_0(UpdateValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0)
-            jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(UpdateValidationUserView__uget_user(this_v)))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(UpdateValidationUserView__uget_user(this_v))) == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UpdateValidationUserView_String(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_498ccb96253268d8")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e8022ce160c12a57")))
+            if ((if (jm_isValid_0(UpdateValidationUserView__uget_user(this_v)) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(UpdateValidationUserView__uget_user(this_v)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N73155
+        jr_caught(jx_N73155)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UpdateValidationUserView_String_Exception(UpdateValidationUserView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UpdateValidationUserView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-UpdateValidationUserView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+UpdateValidationUserView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 UpdateValidationUserView__m_view_0 = (this_v) ->
-    return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this_v)
+    return jm_view_1__hO__xUpdateValidationUserView(ValidationOnlyTempUtil__s_getInstance_0(), this_v)
     return 0
     0
 UpdateValidationUserView__m_getTransformInfoInterface_0 = (this_v) ->

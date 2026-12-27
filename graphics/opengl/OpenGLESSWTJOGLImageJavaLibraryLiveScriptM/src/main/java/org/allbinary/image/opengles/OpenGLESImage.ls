@@ -48,25 +48,25 @@ OpenGLESImage__sset_TYPE = (v) ->
     return v
     0
 OpenGLESImage__clinit = ->
+    if (OpenGLESImage__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImage)
     if (OpenGLESImage__sinit != 0) then return 0
     OpenGLESImage__sinit := 1
-    Image__clinit()
-    OpenGLESImage__sv_NULL_OPENGL_IMAGE := OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
-    OpenGLESImage__sv_texture2dList := BasicArrayListD__new_0()
-    OpenGLESImage__sv_TYPE := 4
+    try
+        Image__clinit()
+        OpenGLESImage__sv_NULL_OPENGL_IMAGE := OpenGLESImage__new_3(NullImage__sget_NULL_IMAGE(), PlatformBitmapBaseFactory__sget_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory__sget_NULL_PLATFORM_TEXTURE_BASE_FACTORY())
+        OpenGLESImage__sv_texture2dList := BasicArrayListD__new_0()
+        OpenGLESImage__sv_TYPE := 4
+    catch jx_clinit
+        OpenGLESImage__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImage__initFields = (this_v) ->
     OpenGLESImage__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLESImage__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLESImage__uset_imageProcessor(this_v, OpenGLESImageProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLESImage__uset_openGLESImageTranslate(this_v, OpenGLESImageTranslate__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLESImage__uset_openGLESImageProperties(this_v, OpenGLESImageProperties__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESImage__init_3 = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
@@ -74,69 +74,52 @@ OpenGLESImage__init_3 = (this_v, p_image, p_bitmapFactory, p_textureFactory) ->
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
     Image__init_2(this_v, jm_getName_0(l_image), PostLoadImageProcessor__sget_NULL_POST_LOAD_IMAGE_PROCESSOR())
-    if (jexc != 0) then return 0
     OpenGLESImage__initFields(this_v)
-    OpenGLESImage__uset_openGLBitmap(this_v, jm_createBitmap_1__hO(l_bitmapFactory, l_image))
-    if (jexc != 0) then return 0
+    OpenGLESImage__uset_openGLBitmap(this_v, jm_createBitmap_1__hO__xImage(l_bitmapFactory, l_image))
     OpenGLESImage__uset_textureFactory(this_v, l_textureFactory)
-    jm_init_1__hO(OpenGLImageCacheFactory__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_init_1__hO__xOpenGLESImage(OpenGLImageCacheFactory__s_getInstance_0(), this_v)
     OpenGLESImage__uset_platformImage(this_v, OpenGLESPostLoadPlatformImage__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESImage__new_3 = (p_image, p_bitmapFactory, p_textureFactory) ->
     OpenGLESImage__clinit()
     this_v = jnew(jcid_OpenGLESImage, jsize_OpenGLESImage)
     OpenGLESImage__init_3(this_v, p_image, p_bitmapFactory, p_textureFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESImage__m_getHeight_0 = (this_v) ->
-    return ji((jr_f32((jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this_v)) * jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this_v))))))
+    return jr_d2i((jr_f32((jr_f32(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap(this_v))) * jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties(this_v))))))
     return 0
     0
 OpenGLESImage__m_getWidth_0 = (this_v) ->
-    return ji((jr_f32((jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this_v)) * jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this_v))))))
+    return jr_d2i((jr_f32((jr_f32(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap(this_v))) * jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties(this_v))))))
     return 0
     0
-OpenGLESImage__m_set_1__pO = (this_v, p_gl) ->
+OpenGLESImage__m_set_1__pO__xGL = (this_v, p_gl) ->
     l_gl = p_gl
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLESImage__m_initTexture_1__pO = (this_v, p_gl) ->
+OpenGLESImage__m_initTexture_1__pO__xGL10 = (this_v, p_gl) ->
     l_gl = p_gl
-    if (jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList(), this_v)) != 0)
-        jm_add_1__hO(OpenGLESImage__sget_texture2dList(), this_v)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xOpenGLESImage(OpenGLESImage__sget_texture2dList(), this_v)) != 0)
+        jm_add_1__hO__xOpenGLESImage(OpenGLESImage__sget_texture2dList(), this_v)
         l_textures = jr_newArray(1)
-        if (jexc != 0) then return 0
         jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
-        if (jexc != 0) then return 0
-        if ((if (jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)) != ((0 - 1))) then 1 else 0) != 0)
+        if ((if (jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)) != (0 - 1)) then 1 else 0) != 0)
             jr_aset(l_textures, 0, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)))
-            if (jexc != 0) then return 0
-            jm_glDeleteTextures_3__hIAI(l_gl, 1, l_textures, 0)
-            if (jexc != 0) then return 0
-        jm_glGenTextures_3__hIAI(l_gl, 1, l_textures, 0)
-        if (jexc != 0) then return 0
+            jm_glDeleteTextures_3__hIAI__xint_intA_int(l_gl, 1, l_textures, 0)
+        jm_glGenTextures_3__hIAI__xint_intA_int(l_gl, 1, l_textures, 0)
         jsetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v), jr_aget(l_textures, 0))
-        if (jexc != 0) then return 0
         jm_glBindTexture_2__hII(l_gl, GL10__sget_GL_TEXTURE_2D(), jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties(this_v)))
-        if (jexc != 0) then return 0
         jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_MIN_FILTER(), GL10__sget_GL_NEAREST())
-        if (jexc != 0) then return 0
         jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_S(), GL10__sget_GL_CLAMP_TO_EDGE())
-        if (jexc != 0) then return 0
         jm_glTexParameterf_3__hIII(l_gl, GL10__sget_GL_TEXTURE_2D(), GL10__sget_GL_TEXTURE_WRAP_T(), GL10__sget_GL_CLAMP_TO_EDGE())
-        if (jexc != 0) then return 0
         return 1
     return 0
     return 0
     0
-OpenGLESImage__m_drawRegion_9__pOIDDDDIII = (this_v, p_gl, p_viewHeight, p_x_src, p_y_src, p_width, p_height, p_x, p_y, p_z) ->
+OpenGLESImage__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = (this_v, p_gl, p_viewHeight, p_x_src, p_y_src, p_width, p_height, p_x, p_y, p_z) ->
     l_gl = p_gl
     l_viewHeight = p_viewHeight
     l_x_src = p_x_src
@@ -148,7 +131,7 @@ OpenGLESImage__m_drawRegion_9__pOIDDDDIII = (this_v, p_gl, p_viewHeight, p_x_src
     l_z = p_z
     return 0
     0
-OpenGLESImage__m_draw_4__pOIII = (this_v, p_gl, p_x, p_y, p_z) ->
+OpenGLESImage__m_draw_4__pOIII__xGL10_int_int_int = (this_v, p_gl, p_x, p_y, p_z) ->
     l_gl = p_gl
     l_x = p_x
     l_y = p_y
@@ -161,7 +144,6 @@ OpenGLESImage__m_getType_0 = (this_v) ->
     0
 OpenGLESImage__m_toString_0 = (this_v) ->
     l_graphicsStrings = GraphicsStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     return jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(this_v)), Image__m_toString_0(this_v)), jgetf_OPACITY(l_graphicsStrings)), jgetf_alphaf(OpenGLESImage__uget_openGLESImageProperties(this_v))))
     return 0
     0

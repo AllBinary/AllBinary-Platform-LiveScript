@@ -28,35 +28,29 @@ AdminRoleFactory__sset_instance = (v) ->
     return v
     0
 AdminRoleFactory__clinit = ->
+    if (AdminRoleFactory__sinit == 2) then return jr_clinitErroneous(jcid_AdminRoleFactory)
     if (AdminRoleFactory__sinit != 0) then return 0
     AdminRoleFactory__sinit := 1
-    Object__clinit()
-    AdminRoleFactory__sv_instance := AdminRoleFactory__new_0()
+    try
+        Object__clinit()
+        AdminRoleFactory__sv_instance := AdminRoleFactory__new_0()
+    catch jx_clinit
+        AdminRoleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdminRoleFactory__initFields = (this_v) ->
     AdminRoleFactory__uset_adminRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_storeAdminRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_storeManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_productManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_reviewManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_customerManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_workflowManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_orderManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_adjusterManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_shippingManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     AdminRoleFactory__uset_webManagementRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AdminRoleFactory__s_getInstance_0 = ->
@@ -66,87 +60,49 @@ AdminRoleFactory__s_getInstance_0 = ->
     0
 AdminRoleFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminRoleFactory__initFields(this_v)
     l_basicUserRoleFactory = BasicUserRoleFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_adminRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeAdminRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeAdminRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_ADJUSTER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_PRODUCTMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_REVIEWER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_SHIPPING(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_PRODUCTMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_REVIEWER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_orderManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_orderManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_ADJUSTER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_SHIPPING(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_WEBMANAGER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_VIEWEDITOR(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_adminRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeAdminRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeAdminRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_ADJUSTER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_PRODUCTMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_REVIEWER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_storeManagementRoles(this_v), jgetf_SHIPPING(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_productManagementRoles(this_v), jgetf_PRODUCTMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_reviewManagementRoles(this_v), jgetf_REVIEWER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_customerManagementRoles(this_v), jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_workflowManagementRoles(this_v), jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_orderManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_orderManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_adjusterManagementRoles(this_v), jgetf_ADJUSTER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_shippingManagementRoles(this_v), jgetf_SHIPPING(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_ADMINISTRATOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_STOREMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_WEBMANAGER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(AdminRoleFactory__uget_webManagementRoles(this_v), jgetf_VIEWEDITOR(l_basicUserRoleFactory))
     return 0
     0
 AdminRoleFactory__new_0 = ->
     AdminRoleFactory__clinit()
     this_v = jnew(jcid_AdminRoleFactory, jsize_AdminRoleFactory)
     AdminRoleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdminRoleFactory__m_getProductManagementRoles_0 = (this_v) ->

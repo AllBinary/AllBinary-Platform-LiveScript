@@ -28,29 +28,30 @@ ScaleFactorFactory__sset_instance = (v) ->
     return v
     0
 ScaleFactorFactory__clinit = ->
+    if (ScaleFactorFactory__sinit == 2) then return jr_clinitErroneous(jcid_ScaleFactorFactory)
     if (ScaleFactorFactory__sinit != 0) then return 0
     ScaleFactorFactory__sinit := 1
-    Object__clinit()
-    ScaleFactorFactory__sv_instance := ScaleFactorFactory__new_0()
+    try
+        Object__clinit()
+        ScaleFactorFactory__sv_instance := ScaleFactorFactory__new_0()
+    catch jx_clinit
+        ScaleFactorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScaleFactorFactory__initFields = (this_v) ->
     ScaleFactorFactory__uset_DEFAULT_SCALE_FACTOR(this_v, 10)
-    if (jexc != 0) then return 0
     ScaleFactorFactory__uset_DEFAULT_SCALE_VALUE(this_v, 1024)
-    if (jexc != 0) then return 0
     return 0
     0
 ScaleFactorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScaleFactorFactory__initFields(this_v)
     0
 ScaleFactorFactory__new_0 = ->
     ScaleFactorFactory__clinit()
     this_v = jnew(jcid_ScaleFactorFactory, jsize_ScaleFactorFactory)
     ScaleFactorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScaleFactorFactory__s_getInstance_0 = ->

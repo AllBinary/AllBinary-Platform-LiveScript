@@ -17,8 +17,14 @@
 # jabstract CapitalEventListenerInterface onCapitalChangeEvent_1
 CapitalEventListenerInterface__sinit = 0
 CapitalEventListenerInterface__clinit = ->
+    if (CapitalEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_CapitalEventListenerInterface)
     if (CapitalEventListenerInterface__sinit != 0) then return 0
     CapitalEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CapitalEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

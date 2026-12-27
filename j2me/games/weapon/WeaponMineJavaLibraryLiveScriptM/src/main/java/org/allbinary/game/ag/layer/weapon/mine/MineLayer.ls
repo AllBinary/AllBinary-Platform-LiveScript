@@ -28,21 +28,24 @@ MineLayer__sset_NAME = (v) ->
     return v
     0
 MineLayer__clinit = ->
+    if (MineLayer__sinit == 2) then return jr_clinitErroneous(jcid_MineLayer)
     if (MineLayer__sinit != 0) then return 0
     MineLayer__sinit := 1
-    SimpleWeaponLayer__clinit()
-    MineLayer__sv_NAME := jr_str(jr_lit("jls_70ecd7b9968a092d"))
+    try
+        SimpleWeaponLayer__clinit()
+        MineLayer__sv_NAME := jr_str(jr_lit("jls_70ecd7b9968a092d"))
+    catch jx_clinit
+        MineLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MineLayer__initFields = (this_v) ->
     MineLayer__uset_viewPositionEventHandler(this_v, ViewPositionEventHandler__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MineLayer__init_1 = (this_v, p_viewPosition) ->
     l_viewPosition = p_viewPosition
-    SimpleWeaponLayer__init_8(this_v, MineLayer__sget_NAME(), RemoteInfo__sget_REMOTE_INFO(), ((0 - 1)), jm_getMovmentInstance_0(NoMovementFactory__s_getInstance_0()), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(MineWeaponResources__s_getInstance_0())), 0), SimpleWeaponLayer__s_createDestroyed_0(), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 10, 10), l_viewPosition)
-    if (jexc != 0) then return 0
+    SimpleWeaponLayer__init_8(this_v, MineLayer__sget_NAME(), RemoteInfo__sget_REMOTE_INFO(), (0 - 1), jm_getMovmentInstance_0(NoMovementFactory__s_getInstance_0()), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(MineWeaponResources__s_getInstance_0())), 0), SimpleWeaponLayer__s_createDestroyed_0(), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 10, 10), l_viewPosition)
     MineLayer__initFields(this_v)
     return 0
     0
@@ -50,7 +53,6 @@ MineLayer__new_1 = (p_viewPosition) ->
     MineLayer__clinit()
     this_v = jnew(jcid_MineLayer, jsize_MineLayer)
     MineLayer__init_1(this_v, p_viewPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
 MineLayer__m_initXYZ_3__pIII = (this_v, p_x, p_y, p_z) ->
@@ -58,34 +60,26 @@ MineLayer__m_initXYZ_3__pIII = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     jm_setPosition_3__hIII(this_v, ji((l_x + 5)), ji((l_y + 5)), l_z)
-    if (jexc != 0) then return 0
-    jm_addListener_1__hO(MineLayer__uget_viewPositionEventHandler(this_v), this_v)
-    if (jexc != 0) then return 0
-    jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0(), DropWeaponSound__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_addListener_1__hO__xAllBinaryLayer(MineLayer__uget_viewPositionEventHandler(this_v), this_v)
+    jm_add_1__hO__xSound(SecondaryPlayerQueueFactory__s_getInstance_0(), DropWeaponSound__s_getInstance_0())
     return 0
     0
 MineLayer__m_damage_2__pII = (this_v, p_damage, p_damageType) ->
     l_damage = p_damage
     l_damageType = p_damageType
     MineLayer__uset_totalDamage(this_v, ji((jm_getInitDamage_0(this_v) + 1)))
-    if (jexc != 0) then return 0
     return 0
     0
 MineLayer__m_getDamage_1__pI = (this_v, p_damageType) ->
     l_damageType = p_damageType
     SimpleWeaponLayer__m_getDamage_1__hI(this_v, l_damageType)
-    if (jexc != 0) then return 0
     return jm_getInitDamage_0(this_v)
     return 0
     0
 MineLayer__m_setDestroyed_1__pZ = (this_v, p_destroyed) ->
     l_destroyed = p_destroyed
     SimpleWeaponLayer__m_setDestroyed_1__hZ(this_v, l_destroyed)
-    if (jexc != 0) then return 0
-    if (jm_isDestroyed_0(this_v) != 0)
-        jm_removeListener_1__hO(MineLayer__uget_viewPositionEventHandler(this_v), this_v)
-        if (jexc != 0) then return 0
+    if (jm_isDestroyed_0(this_v) != 0) then jm_removeListener_1__hO__xMineLayer(MineLayer__uget_viewPositionEventHandler(this_v), this_v)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

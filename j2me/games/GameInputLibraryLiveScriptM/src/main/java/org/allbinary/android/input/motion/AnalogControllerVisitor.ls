@@ -17,9 +17,14 @@
 # jclass AnalogControllerVisitor extends Object
 AnalogControllerVisitor__sinit = 0
 AnalogControllerVisitor__clinit = ->
+    if (AnalogControllerVisitor__sinit == 2) then return jr_clinitErroneous(jcid_AnalogControllerVisitor)
     if (AnalogControllerVisitor__sinit != 0) then return 0
     AnalogControllerVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AnalogControllerVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogControllerVisitor__initFields = (this_v) ->
@@ -27,17 +32,15 @@ AnalogControllerVisitor__initFields = (this_v) ->
     0
 AnalogControllerVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnalogControllerVisitor__initFields(this_v)
     0
 AnalogControllerVisitor__new_0 = ->
     AnalogControllerVisitor__clinit()
     this_v = jnew(jcid_AnalogControllerVisitor, jsize_AnalogControllerVisitor)
     AnalogControllerVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AnalogControllerVisitor__m_process_2__pOO = (this_v, p_allbinaryLayerManager, p_analogLocationInputProcessor) ->
+AnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = (this_v, p_allbinaryLayerManager, p_analogLocationInputProcessor) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
     return 0

@@ -18,8 +18,14 @@
 # jabstract CollidableInterfaceCompositeInterface getCollidableInferface_0
 CollidableInterfaceCompositeInterface__sinit = 0
 CollidableInterfaceCompositeInterface__clinit = ->
+    if (CollidableInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_CollidableInterfaceCompositeInterface)
     if (CollidableInterfaceCompositeInterface__sinit != 0) then return 0
     CollidableInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CollidableInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

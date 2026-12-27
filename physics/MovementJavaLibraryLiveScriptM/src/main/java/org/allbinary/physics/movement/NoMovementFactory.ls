@@ -28,27 +28,29 @@ NoMovementFactory__sset_instance = (v) ->
     return v
     0
 NoMovementFactory__clinit = ->
+    if (NoMovementFactory__sinit == 2) then return jr_clinitErroneous(jcid_NoMovementFactory)
     if (NoMovementFactory__sinit != 0) then return 0
     NoMovementFactory__sinit := 1
-    Object__clinit()
-    NoMovementFactory__sv_instance := NoMovementFactory__new_0()
+    try
+        Object__clinit()
+        NoMovementFactory__sv_instance := NoMovementFactory__new_0()
+    catch jx_clinit
+        NoMovementFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoMovementFactory__initFields = (this_v) ->
     NoMovementFactory__uset_movement(this_v, Movement__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NoMovementFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoMovementFactory__initFields(this_v)
     0
 NoMovementFactory__new_0 = ->
     NoMovementFactory__clinit()
     this_v = jnew(jcid_NoMovementFactory, jsize_NoMovementFactory)
     NoMovementFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoMovementFactory__s_getInstance_0 = ->

@@ -19,8 +19,14 @@
 # jabstract MyCommandInterface removeAllCommands_0
 MyCommandInterface__sinit = 0
 MyCommandInterface__clinit = ->
+    if (MyCommandInterface__sinit == 2) then return jr_clinitErroneous(jcid_MyCommandInterface)
     if (MyCommandInterface__sinit != 0) then return 0
     MyCommandInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MyCommandInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

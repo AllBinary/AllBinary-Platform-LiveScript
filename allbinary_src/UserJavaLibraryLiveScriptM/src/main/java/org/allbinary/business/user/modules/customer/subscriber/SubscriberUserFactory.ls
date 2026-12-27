@@ -17,9 +17,14 @@
 # jclass SubscriberUserFactory extends Object implements UserFactoryInterface
 SubscriberUserFactory__sinit = 0
 SubscriberUserFactory__clinit = ->
+    if (SubscriberUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_SubscriberUserFactory)
     if (SubscriberUserFactory__sinit != 0) then return 0
     SubscriberUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SubscriberUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SubscriberUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ SubscriberUserFactory__initFields = (this_v) ->
     0
 SubscriberUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SubscriberUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ SubscriberUserFactory__new_0 = ->
     SubscriberUserFactory__clinit()
     this_v = jnew(jcid_SubscriberUserFactory, jsize_SubscriberUserFactory)
     SubscriberUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SubscriberUserFactory__m_getInstance_0 = (this_v) ->
     return SubscriberUser__new_0()
     return 0
     0
-SubscriberUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+SubscriberUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return SubscriberUser__new_1(l_hashMap)
     return 0

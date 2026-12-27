@@ -28,10 +28,15 @@ CountedPickedUpLayerInterfaceFactory__sset_NULL_COUNTED_PICKUP_LAYER_FACTORY = (
     return v
     0
 CountedPickedUpLayerInterfaceFactory__clinit = ->
+    if (CountedPickedUpLayerInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_CountedPickedUpLayerInterfaceFactory)
     if (CountedPickedUpLayerInterfaceFactory__sinit != 0) then return 0
     CountedPickedUpLayerInterfaceFactory__sinit := 1
-    PickedUpLayerInterfaceFactory__clinit()
-    CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY := CountedPickedUpLayerInterfaceFactory__new_3(jgetf_NONE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayer__sget_NULL_ICON_LAYER(), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+    try
+        PickedUpLayerInterfaceFactory__clinit()
+        CountedPickedUpLayerInterfaceFactory__sv_NULL_COUNTED_PICKUP_LAYER_FACTORY := CountedPickedUpLayerInterfaceFactory__new_3(jgetf_NONE(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayer__sget_NULL_ICON_LAYER(), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+    catch jx_clinit
+        CountedPickedUpLayerInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CountedPickedUpLayerInterfaceFactory__initFields = (this_v) ->
@@ -42,34 +47,28 @@ CountedPickedUpLayerInterfaceFactory__init_3 = (this_v, p_pickeUpLayerType, p_ic
     l_iconLayer = p_iconLayer
     l_animationInterface = p_animationInterface
     PickedUpLayerInterfaceFactory__init_3(this_v, l_pickeUpLayerType, l_iconLayer, l_animationInterface)
-    if (jexc != 0) then return 0
     CountedPickedUpLayerInterfaceFactory__initFields(this_v)
     l_list = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0())
-    if (jexc != 0) then return 0
     CountedPickedUpLayerInterfaceFactory__uset_id(this_v, jm_size_0(l_list))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_list, this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xCountedPickedUpLayerInterfaceFactory(l_list, this_v)
     return 0
     0
 CountedPickedUpLayerInterfaceFactory__new_3 = (p_pickeUpLayerType, p_iconLayer, p_animationInterface) ->
     CountedPickedUpLayerInterfaceFactory__clinit()
     this_v = jnew(jcid_CountedPickedUpLayerInterfaceFactory, jsize_CountedPickedUpLayerInterfaceFactory)
     CountedPickedUpLayerInterfaceFactory__init_3(this_v, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = (this_v, p_hashtable, p_x, p_y, p_z) ->
+CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = (this_v, p_hashtable, p_x, p_y, p_z) ->
     l_hashtable = p_hashtable
     l_x = p_x
     l_y = p_y
     l_z = p_z
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 CountedPickedUpLayerInterfaceFactory__m_getTotal_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 CountedPickedUpLayerInterfaceFactory__m_getId_0 = (this_v) ->

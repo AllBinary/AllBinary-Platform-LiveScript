@@ -18,33 +18,33 @@
 # jfield Input id name
 Input__sinit = 0
 Input__clinit = ->
+    if (Input__sinit == 2) then return jr_clinitErroneous(jcid_Input)
     if (Input__sinit != 0) then return 0
     Input__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Input__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Input__initFields = (this_v) ->
     Input__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 Input__init_2 = (this_v, p_id, p_name) ->
     l_id = p_id
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Input__initFields(this_v)
     jm_setId_1__hI(this_v, l_id)
-    if (jexc != 0) then return 0
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 Input__new_2 = (p_id, p_name) ->
     Input__clinit()
     this_v = jnew(jcid_Input, jsize_Input)
     Input__init_2(this_v, p_id, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 Input__m_getId_0 = (this_v) ->
@@ -67,15 +67,10 @@ Input__m_setName_1__pS = (this_v, p_keyName) ->
     0
 Input__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5e76f9640107b2bb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_302c2597133427b3")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getId_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

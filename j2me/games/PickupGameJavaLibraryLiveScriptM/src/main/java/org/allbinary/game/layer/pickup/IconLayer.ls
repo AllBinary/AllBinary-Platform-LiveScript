@@ -28,10 +28,15 @@ IconLayer__sset_NULL_ICON_LAYER = (v) ->
     return v
     0
 IconLayer__clinit = ->
+    if (IconLayer__sinit == 2) then return jr_clinitErroneous(jcid_IconLayer)
     if (IconLayer__sinit != 0) then return 0
     IconLayer__sinit := 1
-    AllBinaryLayer__clinit()
-    IconLayer__sv_NULL_ICON_LAYER := IconLayer__new_3(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0), 0, 0)
+    try
+        AllBinaryLayer__clinit()
+        IconLayer__sv_NULL_ICON_LAYER := IconLayer__new_3(jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0), 0, 0)
+    catch jx_clinit
+        IconLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IconLayer__initFields = (this_v) ->
@@ -42,7 +47,6 @@ IconLayer__init_3 = (this_v, p_animationInterface, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     AllBinaryLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), l_width, l_height), ViewPosition__s_getInstanceD_0())
-    if (jexc != 0) then return 0
     IconLayer__initFields(this_v)
     IconLayer__uset_animationInterface(this_v, l_animationInterface)
     return 0
@@ -51,19 +55,16 @@ IconLayer__new_3 = (p_animationInterface, p_width, p_height) ->
     IconLayer__clinit()
     this_v = jnew(jcid_IconLayer, jsize_IconLayer)
     IconLayer__init_3(this_v, p_animationInterface, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
-IconLayer__m_paint_1__pO = (this_v, p_graphics) ->
+IconLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintXY_3__hOUU(IconLayer__uget_animationInterface(this_v), l_graphics, IconLayer__uget_x(this_v), IconLayer__uget_y(this_v))
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(IconLayer__uget_animationInterface(this_v), l_graphics, IconLayer__uget_x(this_v), IconLayer__uget_y(this_v))
     return 0
     0
-IconLayer__m_paintThreed_1__pO = (this_v, p_graphics) ->
+IconLayer__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintThreedXYZ_4__hOUUU(IconLayer__uget_animationInterface(this_v), l_graphics, IconLayer__uget_x(this_v), IconLayer__uget_y(this_v), IconLayer__uget_z(this_v))
-    if (jexc != 0) then return 0
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(IconLayer__uget_animationInterface(this_v), l_graphics, IconLayer__uget_x(this_v), IconLayer__uget_y(this_v), IconLayer__uget_z(this_v))
     return 0
     0
 IconLayer__m_getAnimationInterface_0 = (this_v) ->

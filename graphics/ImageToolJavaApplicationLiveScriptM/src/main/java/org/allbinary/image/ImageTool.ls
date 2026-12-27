@@ -18,19 +18,22 @@
 # jfield ImageTool logUtil
 ImageTool__sinit = 0
 ImageTool__clinit = ->
+    if (ImageTool__sinit == 2) then return jr_clinitErroneous(jcid_ImageTool)
     if (ImageTool__sinit != 0) then return 0
     ImageTool__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageTool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageTool__initFields = (this_v) ->
     ImageTool__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageTool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageTool__initFields(this_v)
     return 0
     0
@@ -38,14 +41,12 @@ ImageTool__new_0 = ->
     ImageTool__clinit()
     this_v = jnew(jcid_ImageTool, jsize_ImageTool)
     ImageTool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageTool__s_main_1__pA = (p_args) ->
     ImageTool__clinit()
     l_args = p_args
-    EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0))
-    if (jexc != 0) then return 0
+    EventQueue__s_invokeLater_1__hO__xARunnable(ImageTool_1__new_1(0))
     return 0
     0
 # jclass ImageTool_1 extends ARunnable
@@ -61,28 +62,24 @@ ImageTool_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ImageTool_1, jsize_ImageTool_1)
     ImageTool_1__uset_jouter(this_v, p_jouter)
     ARunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageTool_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageTool_1__m_run_0 = (this_v) ->
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), this_v, jgetf_RUN(l_commonStrings))
-        if (jexc != 0) then break
-        jm_setVisible_1__hZ(ImageToolJFrame__new_0(), 1)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS(l_logUtil, jgetf_START(l_commonStrings), this_v, jgetf_RUN(l_commonStrings))
+            jm_setVisible_1__hZ(ImageToolJFrame__new_0(), 1)
+            break
+    catch jx_N68118
+        jr_caught(jx_N68118)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO(l_logUtil, jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_RUN(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

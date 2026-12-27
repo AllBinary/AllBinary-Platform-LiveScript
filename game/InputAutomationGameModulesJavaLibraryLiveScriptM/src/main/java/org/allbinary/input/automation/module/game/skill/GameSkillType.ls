@@ -68,35 +68,36 @@ GameSkillType__sset_TRANSPORT = (v) ->
     return v
     0
 GameSkillType__clinit = ->
+    if (GameSkillType__sinit == 2) then return jr_clinitErroneous(jcid_GameSkillType)
     if (GameSkillType__sinit != 0) then return 0
     GameSkillType__sinit := 1
-    Object__clinit()
-    GameSkillType__sv_MANA := GameSkillType__new_1(jr_str(jr_lit("jls_0447138ee1a482de")))
-    GameSkillType__sv_REPLENISH := GameSkillType__new_1(jr_str(jr_lit("jls_02e158907ce379a2")))
-    GameSkillType__sv_TIMED := GameSkillType__new_1(jr_str(jr_lit("jls_5698be5e327f4d9f")))
-    GameSkillType__sv_ATTACK := GameSkillType__new_1(jr_str(jr_lit("jls_643afbe16b822e0b")))
-    GameSkillType__sv_TRANSPORT := GameSkillType__new_1(jr_str(jr_lit("jls_00f929675728c714")))
+    try
+        Object__clinit()
+        GameSkillType__sv_MANA := GameSkillType__new_1(jr_str(jr_lit("jls_0447138ee1a482de")))
+        GameSkillType__sv_REPLENISH := GameSkillType__new_1(jr_str(jr_lit("jls_02e158907ce379a2")))
+        GameSkillType__sv_TIMED := GameSkillType__new_1(jr_str(jr_lit("jls_5698be5e327f4d9f")))
+        GameSkillType__sv_ATTACK := GameSkillType__new_1(jr_str(jr_lit("jls_643afbe16b822e0b")))
+        GameSkillType__sv_TRANSPORT := GameSkillType__new_1(jr_str(jr_lit("jls_00f929675728c714")))
+    catch jx_clinit
+        GameSkillType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameSkillType__initFields = (this_v) ->
     GameSkillType__uset_SPELL_GAME_SKILL_TYPE(this_v, jr_str(jr_lit("jls_a2bc09e002b52550")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameSkillType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameSkillType__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 GameSkillType__new_1 = (p_name) ->
     GameSkillType__clinit()
     this_v = jnew(jcid_GameSkillType, jsize_GameSkillType)
     GameSkillType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameSkillType__m_getName_0 = (this_v) ->

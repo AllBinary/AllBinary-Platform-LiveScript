@@ -28,31 +28,31 @@ StdUtil__sset_instance = (v) ->
     return v
     0
 StdUtil__clinit = ->
+    if (StdUtil__sinit == 2) then return jr_clinitErroneous(jcid_StdUtil)
     if (StdUtil__sinit != 0) then return 0
     StdUtil__sinit := 1
-    Object__clinit()
-    StdUtil__sv_instance := StdUtil__new_0()
+    try
+        Object__clinit()
+        StdUtil__sv_instance := StdUtil__new_0()
+    catch jx_clinit
+        StdUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StdUtil__initFields = (this_v) ->
     StdUtil__uset_EMPTY_VECTOR(this_v, jm_createVector_0(this_v))
-    if (jexc != 0) then return 0
     StdUtil__uset_NULL_TABLE(this_v, jm_createHashtable_0(this_v))
-    if (jexc != 0) then return 0
     StdUtil__uset_NULL_MAP(this_v, jm_createHashMap_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 StdUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return StdUtil__initFields(this_v)
     0
 StdUtil__new_0 = ->
     StdUtil__clinit()
     this_v = jnew(jcid_StdUtil, jsize_StdUtil)
     StdUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StdUtil__s_getInstance_0 = ->

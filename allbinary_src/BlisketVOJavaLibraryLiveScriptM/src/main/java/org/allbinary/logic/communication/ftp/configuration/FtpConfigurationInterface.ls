@@ -25,8 +25,14 @@
 # jabstract FtpConfigurationInterface setPassword_1
 FtpConfigurationInterface__sinit = 0
 FtpConfigurationInterface__clinit = ->
+    if (FtpConfigurationInterface__sinit == 2) then return jr_clinitErroneous(jcid_FtpConfigurationInterface)
     if (FtpConfigurationInterface__sinit != 0) then return 0
     FtpConfigurationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        FtpConfigurationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

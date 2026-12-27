@@ -17,9 +17,14 @@
 # jclass BasicProfileActionScriptProcessorNode extends Object
 BasicProfileActionScriptProcessorNode__sinit = 0
 BasicProfileActionScriptProcessorNode__clinit = ->
+    if (BasicProfileActionScriptProcessorNode__sinit == 2) then return jr_clinitErroneous(jcid_BasicProfileActionScriptProcessorNode)
     if (BasicProfileActionScriptProcessorNode__sinit != 0) then return 0
     BasicProfileActionScriptProcessorNode__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicProfileActionScriptProcessorNode__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicProfileActionScriptProcessorNode__initFields = (this_v) ->
@@ -28,22 +33,18 @@ BasicProfileActionScriptProcessorNode__initFields = (this_v) ->
 BasicProfileActionScriptProcessorNode__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptProcessorNode__initFields(this_v)
     l_actionNode = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionScriptProcessorData__sget_NAME(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicProfileActionScriptProcessorNode__new_1 = (p_node) ->
     BasicProfileActionScriptProcessorNode__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptProcessorNode, jsize_BasicProfileActionScriptProcessorNode)
     BasicProfileActionScriptProcessorNode__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicProfileActionScriptProcessorNode__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptProcessorNode__initFields(this_v)
     return 0
     0
@@ -51,13 +52,11 @@ BasicProfileActionScriptProcessorNode__new_0 = ->
     BasicProfileActionScriptProcessorNode__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptProcessorNode, jsize_BasicProfileActionScriptProcessorNode)
     BasicProfileActionScriptProcessorNode__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = (this_v, p_document) ->
+BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, GenericProfileActionScriptProcessorData__sget_NAME())
-    if (jexc != 0) then return 0
     return l_node
     return 0
     0

@@ -28,37 +28,34 @@ TransactionTypeFactory__sset_instance = (v) ->
     return v
     0
 TransactionTypeFactory__clinit = ->
+    if (TransactionTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransactionTypeFactory)
     if (TransactionTypeFactory__sinit != 0) then return 0
     TransactionTypeFactory__sinit := 1
-    Object__clinit()
-    TransactionTypeFactory__sv_instance := TransactionTypeFactory__new_0()
+    try
+        Object__clinit()
+        TransactionTypeFactory__sv_instance := TransactionTypeFactory__new_0()
+    catch jx_clinit
+        TransactionTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransactionTypeFactory__initFields = (this_v) ->
     TransactionTypeFactory__uset_SALE(this_v, TransactionType__new_1(jr_str(jr_lit("jls_0c938a37243c04d5"))))
-    if (jexc != 0) then return 0
     TransactionTypeFactory__uset_CREDIT(this_v, TransactionType__new_1(jr_str(jr_lit("jls_02e58a505f97d373"))))
-    if (jexc != 0) then return 0
     TransactionTypeFactory__uset_AUTHORIZATION(this_v, TransactionType__new_1(jr_str(jr_lit("jls_cdf70e8b44e99c49"))))
-    if (jexc != 0) then return 0
     TransactionTypeFactory__uset_DELAYEDCAPTURE(this_v, TransactionType__new_1(jr_str(jr_lit("jls_74566f0fe8ae4b74"))))
-    if (jexc != 0) then return 0
     TransactionTypeFactory__uset_VOID(this_v, TransactionType__new_1(jr_str(jr_lit("jls_2a3bc5fae9442f4a"))))
-    if (jexc != 0) then return 0
     TransactionTypeFactory__uset_INQUIRY(this_v, TransactionType__new_1(jr_str(jr_lit("jls_0f67cc12d97fa2a6"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TransactionTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TransactionTypeFactory__initFields(this_v)
     0
 TransactionTypeFactory__new_0 = ->
     TransactionTypeFactory__clinit()
     this_v = jnew(jcid_TransactionTypeFactory, jsize_TransactionTypeFactory)
     TransactionTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransactionTypeFactory__s_getInstance_0 = ->

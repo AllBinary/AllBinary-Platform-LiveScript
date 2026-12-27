@@ -27,10 +27,15 @@ NullSpecialAnimationFactory__sset_NULL_SPECIAL_ANIMATION_FACTORY = (v) ->
     return v
     0
 NullSpecialAnimationFactory__clinit = ->
+    if (NullSpecialAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullSpecialAnimationFactory)
     if (NullSpecialAnimationFactory__sinit != 0) then return 0
     NullSpecialAnimationFactory__sinit := 1
-    Object__clinit()
-    NullSpecialAnimationFactory__sv_NULL_SPECIAL_ANIMATION_FACTORY := NullSpecialAnimationFactory__new_0()
+    try
+        Object__clinit()
+        NullSpecialAnimationFactory__sv_NULL_SPECIAL_ANIMATION_FACTORY := NullSpecialAnimationFactory__new_0()
+    catch jx_clinit
+        NullSpecialAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullSpecialAnimationFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NullSpecialAnimationFactory__initFields = (this_v) ->
     0
 NullSpecialAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullSpecialAnimationFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ NullSpecialAnimationFactory__new_0 = ->
     NullSpecialAnimationFactory__clinit()
     this_v = jnew(jcid_NullSpecialAnimationFactory, jsize_NullSpecialAnimationFactory)
     NullSpecialAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullSpecialAnimationFactory__s_getFactoryInstance_0 = ->
@@ -59,12 +62,12 @@ NullSpecialAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     return SpecialAnimation__s_getInstance_0()
     return 0
     0
-NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return SpecialAnimation__s_getInstance_0()
     return 0
     0
-NullSpecialAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+NullSpecialAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

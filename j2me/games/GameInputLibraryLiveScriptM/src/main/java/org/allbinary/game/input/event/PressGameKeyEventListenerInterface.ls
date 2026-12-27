@@ -18,8 +18,14 @@
 # jabstract PressGameKeyEventListenerInterface onPressGameKeyEvent_1
 PressGameKeyEventListenerInterface__sinit = 0
 PressGameKeyEventListenerInterface__clinit = ->
+    if (PressGameKeyEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_PressGameKeyEventListenerInterface)
     if (PressGameKeyEventListenerInterface__sinit != 0) then return 0
     PressGameKeyEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PressGameKeyEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

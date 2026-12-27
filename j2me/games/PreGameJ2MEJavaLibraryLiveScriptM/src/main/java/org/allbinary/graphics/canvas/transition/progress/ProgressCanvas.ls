@@ -18,46 +18,34 @@
 # jfield ProgressCanvas hasPainted backgroundBasicColor GAUGE_PAINTABLE maxValue gauge TEXT updateMyFontProcessor myFontProcessor allbinaryMidlet value text background paintable inProgress IN_GAME_PROCESSOR inGameProcessor progressEndListener backgroundLabel START_BACKGROUND ADD_PORTION ADD_EARLY_PORTION
 ProgressCanvas__sinit = 0
 ProgressCanvas__clinit = ->
+    if (ProgressCanvas__sinit == 2) then return jr_clinitErroneous(jcid_ProgressCanvas)
     if (ProgressCanvas__sinit != 0) then return 0
     ProgressCanvas__sinit := 1
-    RunnableCanvas__clinit()
+    try
+        RunnableCanvas__clinit()
+    catch jx_clinit
+        ProgressCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressCanvas__initFields = (this_v) ->
     ProgressCanvas__uset_GAUGE_PAINTABLE(this_v, ProgressPaintable__new_1(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_maxValue(this_v, 100.0)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_TEXT(this_v, jgetf_LOADING(ProgressCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_myFontProcessor(this_v, ProgressCanvas__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_allbinaryMidlet(this_v, AllBinaryMidlet__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_text(this_v, ProgressCanvas__uget_TEXT(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_background(this_v, 1)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_paintable(this_v, ProgressCanvas__uget_GAUGE_PAINTABLE(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inProgress(this_v, 0)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_IN_GAME_PROCESSOR(this_v, ProgressCanvas_1__new_1(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inGameProcessor(this_v, Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_progressEndListener(this_v, ProgressEndListener__sget_instance())
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_backgroundLabel(this_v, jr_str(jr_lit("jls_45c42f4082466db5")))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_START_BACKGROUND(this_v, jr_str(jr_lit("jls_8397ebf774605df0")))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_ADD_PORTION(this_v, jr_str(jr_lit("jls_221052d46f1ae480")))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_ADD_EARLY_PORTION(this_v, jr_str(jr_lit("jls_1c9df3c47e8e9968")))
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressCanvas__init_3 = (this_v, p_title, p_backgroundBasicColor, p_foregroundBasicColor) ->
@@ -65,40 +53,34 @@ ProgressCanvas__init_3 = (this_v, p_title, p_backgroundBasicColor, p_foregroundB
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     RunnableCanvas__init_3(this_v, NullCommandListener__sget_NULL_COMMAND_LISTENER(), jgetf_EMPTY_CHILD_NAME_LIST(CanvasStrings__s_getInstance_0()), 0)
-    if (jexc != 0) then return 0
     ProgressCanvas__initFields(this_v)
     ProgressCanvas__uset_backgroundBasicColor(this_v, l_backgroundBasicColor)
     ProgressCanvas__uset_gauge(this_v, ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_d2i(ProgressCanvas__uget_maxValue(this_v)), 0, l_backgroundBasicColor, l_foregroundBasicColor))
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressCanvas__new_3 = (p_title, p_backgroundBasicColor, p_foregroundBasicColor) ->
     ProgressCanvas__clinit()
     this_v = jnew(jcid_ProgressCanvas, jsize_ProgressCanvas)
     ProgressCanvas__init_3(this_v, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-ProgressCanvas__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+ProgressCanvas__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     jm_setHeight_1__hI(ProgressCanvas__uget_gauge(this_v), ji((jm_getHeight_0(l_font) + 2)))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-ProgressCanvas__m_init_1__pO = (this_v, p_gameMidlet) ->
+ProgressCanvas__m_init_1__pO__xAllBinaryMidlet = (this_v, p_gameMidlet) ->
     l_gameMidlet = p_gameMidlet
     ProgressCanvas__uset_allbinaryMidlet(this_v, l_gameMidlet)
     return 0
     0
-ProgressCanvas__m_update_1__pO = (this_v, p_graphics) ->
+ProgressCanvas__m_update_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-ProgressCanvas__m_initCommands_1__pO = (this_v, p_cmdListener) ->
+ProgressCanvas__m_initCommands_1__pO__xCommandListener = (this_v, p_cmdListener) ->
     l_cmdListener = p_cmdListener
     return 0
     0
@@ -107,72 +89,50 @@ ProgressCanvas__m_getMaxValue_0 = (this_v) ->
     return 0
     0
 ProgressCanvas__m_start_0 = (this_v) ->
-    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_START_METHOD_NAME(ProgressCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ProgressCanvas_String(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_START_METHOD_NAME(ProgressCanvas__uget_commonStrings(this_v)))
     jm_setBackground_1__hZ(this_v, 1)
-    if (jexc != 0) then return 0
     jm_setHeight_1__hI(ProgressCanvas__uget_gauge(this_v), 30)
-    if (jexc != 0) then return 0
     jm_setLabel_1__hS(ProgressCanvas__uget_gauge(this_v), jgetf_PLEASE_WAIT(ProgressCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(this_v, ProgressCanvas__uget_TEXT(this_v))
-    if (jexc != 0) then return 0
     jm_setValue_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inGameProcessor(this_v, Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_paintable(this_v, ProgressCanvas__uget_GAUGE_PAINTABLE(this_v))
     ProgressCanvas__uset_inProgress(this_v, 1)
     return 0
     0
 ProgressCanvas__m_startBackground_1__pZ = (this_v, p_background) ->
     l_background = p_background
-    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, ProgressCanvas__uget_START_BACKGROUND(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ProgressCanvas_String(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, ProgressCanvas__uget_START_BACKGROUND(this_v))
     jm_setBackground_1__hZ(this_v, l_background)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_myFontProcessor(this_v, ProgressCanvas__uget_updateMyFontProcessor(this_v))
     jm_setLabel_1__hS(ProgressCanvas__uget_gauge(this_v), ProgressCanvas__uget_backgroundLabel(this_v))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(this_v, ProgressCanvas__uget_TEXT(this_v))
-    if (jexc != 0) then return 0
     jm_setValue_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inGameProcessor(this_v, Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_paintable(this_v, ProgressCanvas__uget_GAUGE_PAINTABLE(this_v))
     return 0
     0
 ProgressCanvas__m_endActual_0 = (this_v) ->
-    jm_commandAction_2__hUU(ProgressCanvas__uget_allbinaryMidlet(this_v), jgetf_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()), NullCanvas__sget_NULL_CANVAS())
-    if (jexc != 0) then return 0
+    jm_commandAction_2__hOO__xCommand_NullCanvas(ProgressCanvas__uget_allbinaryMidlet(this_v), jgetf_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()), NullCanvas__sget_NULL_CANVAS())
     ProgressCanvas__uset_inProgress(this_v, 0)
     jm_inGame_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressCanvas__m_inGame_0 = (this_v) ->
     jm_onEndEvent_0(ProgressCanvas__uget_progressEndListener(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inGameProcessor(this_v, ProgressCanvas__uget_IN_GAME_PROCESSOR(this_v))
     return 0
     0
 ProgressCanvas__m_end_0 = (this_v) ->
-    jm_putF_3__hSOS(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_END_METHOD_NAME(ProgressCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ProgressCanvas_String(ProgressCanvas__uget_logUtil(this_v), jgetf_START(ProgressCanvas__uget_commonStrings(this_v)), this_v, jgetf_END_METHOD_NAME(ProgressCanvas__uget_commonStrings(this_v)))
     jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jm_getMaxValue_0(this_v))
-    if (jexc != 0) then return 0
     jm_endActual_0(this_v)
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_paintable(this_v, NullPaintable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressCanvas__m_endFromInitialLazyLoadingComplete_0 = (this_v) ->
     jm_onEndEvent_0(ProgressCanvas__uget_progressEndListener(this_v))
-    if (jexc != 0) then return 0
     jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jm_getMaxValue_0(this_v))
-    if (jexc != 0) then return 0
     ProgressCanvas__uset_inGameProcessor(this_v, ProgressCanvas__uget_IN_GAME_PROCESSOR(this_v))
     return 0
     0
@@ -189,9 +149,7 @@ ProgressCanvas__m_addEarlyPortion_3__pISI = (this_v, p_value, p_text, p_index) -
     l_text = p_text
     l_index = p_index
     jm_setText_1__hS(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_text), jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_index)))))
-    if (jexc != 0) then return 0
-    jm_setValue_1__hU(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
-    if (jexc != 0) then return 0
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
     return 0
     0
 ProgressCanvas__m_addPortion_3__pISI = (this_v, p_value, p_text, p_index) ->
@@ -199,52 +157,39 @@ ProgressCanvas__m_addPortion_3__pISI = (this_v, p_value, p_text, p_index) ->
     l_text = p_text
     l_index = p_index
     jm_setText_1__hS(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_text), jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_index)))))
-    if (jexc != 0) then return 0
-    PreLogUtil__s_put_3__hSOS(ProgressCanvas__uget_text(this_v), this_v, ProgressCanvas__uget_ADD_PORTION(this_v))
-    if (jexc != 0) then return 0
-    jm_setValue_1__hU(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_ProgressCanvas_String(ProgressCanvas__uget_text(this_v), this_v, ProgressCanvas__uget_ADD_PORTION(this_v))
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
     return 0
     0
 ProgressCanvas__m_addNormalPortion_2__pIS = (this_v, p_value, p_text) ->
     l_value = p_value
     l_text = p_text
-    if ((if (ProgressCanvas__uget_text(this_v) != l_text) then 1 else 0) != 0)
-        PreLogUtil__s_put_3__hSOS(l_text, this_v, ProgressCanvas__uget_ADD_PORTION(this_v))
-        if (jexc != 0) then return 0
+    if ((if (ProgressCanvas__uget_text(this_v) != l_text) then 1 else 0) != 0) then PreLogUtil__s_put_3__hSOS__xString_ProgressCanvas_String(l_text, this_v, ProgressCanvas__uget_ADD_PORTION(this_v))
     jm_setText_1__hS(this_v, l_text)
-    if (jexc != 0) then return 0
-    jm_setValue_1__hU(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
-    if (jexc != 0) then return 0
+    jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jr_f32((jm_getValue_0(ProgressCanvas__uget_gauge(this_v)) + jr_f32((jm_getMaxValue_0(this_v) / jr_f32(l_value))))))
     return 0
     0
 ProgressCanvas__m_setValue_1__pI = (this_v, p_value) ->
     l_value = p_value
     ProgressCanvas__uset_value(this_v, jr_f32(l_value))
     jm_setValue_1__hD(ProgressCanvas__uget_gauge(this_v), jr_f32(l_value))
-    if (jexc != 0) then return 0
     return 0
     0
-ProgressCanvas__m_paint_1__pO = (this_v, p_graphics) ->
+ProgressCanvas__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(ProgressCanvas__uget_paintable(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(ProgressCanvas__uget_paintable(this_v), l_graphics)
     return 0
     0
-ProgressCanvas__m_paint2_1__pO = (this_v, p_graphics) ->
+ProgressCanvas__m_paint2_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_process_1__hO(ProgressCanvas__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(ProgressCanvas__uget_myFontProcessor(this_v), l_graphics)
     jm_setColor_1__hI(l_graphics, jm_intValue_0(ProgressCanvas__uget_backgroundBasicColor(this_v)))
-    if (jexc != 0) then return 0
     jm_fillRect_4__hIIII(l_graphics, 0, 0, jm_getLastWidth_0(ProgressCanvas__uget_displayInfo(this_v)), jm_getLastHeight_0(ProgressCanvas__uget_displayInfo(this_v)))
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(ProgressCanvas__uget_gauge(this_v), l_graphics, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(ProgressCanvas__uget_gauge(this_v), l_graphics, 0, 0)
     ProgressCanvas__uset_hasPainted(this_v, 1)
     return 0
     0
-ProgressCanvas__m_paintThreed_1__pO = (this_v, p_graphics) ->
+ProgressCanvas__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
@@ -278,21 +223,17 @@ ProgressCanvas_1__clinit = ->
     0
 ProgressCanvas_1__initFields = (this_v) ->
     ProgressCanvas_1__uset_pathFindingThreadPool(this_v, PathFindingThreadPool__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ProgressCanvas_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ProgressCanvas_1, jsize_ProgressCanvas_1)
     ProgressCanvas_1__uset_jouter(this_v, p_jouter)
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     ProgressCanvas_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProgressCanvas_1__m_process_0 = (this_v) ->
     jm_runAPriorityTask_0(ProgressCanvas_1__uget_pathFindingThreadPool(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

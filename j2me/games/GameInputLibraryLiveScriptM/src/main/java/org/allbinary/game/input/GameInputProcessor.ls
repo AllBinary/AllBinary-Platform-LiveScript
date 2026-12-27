@@ -27,10 +27,15 @@ GameInputProcessor__sset_instance = (v) ->
     return v
     0
 GameInputProcessor__clinit = ->
+    if (GameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_GameInputProcessor)
     if (GameInputProcessor__sinit != 0) then return 0
     GameInputProcessor__sinit := 1
-    Object__clinit()
-    GameInputProcessor__sv_instance := GameInputProcessor__new_0()
+    try
+        Object__clinit()
+        GameInputProcessor__sv_instance := GameInputProcessor__new_0()
+    catch jx_clinit
+        GameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputProcessor__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GameInputProcessor__s_getInstance_0 = ->
     0
 GameInputProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInputProcessor__initFields(this_v)
     return 0
     0
@@ -51,31 +55,30 @@ GameInputProcessor__new_0 = ->
     GameInputProcessor__clinit()
     this_v = jnew(jcid_GameInputProcessor, jsize_GameInputProcessor)
     GameInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+GameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0
-GameInputProcessor__m_processReleasedEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+GameInputProcessor__m_processReleasedEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0
-GameInputProcessor__m_processAnalog_3__pOOI = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_analogValue) ->
+GameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_analogValue) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_analogValue = p_analogValue
     return 0
     0
-GameInputProcessor__m_process_2__pOO = (this_v, p_allbinaryLayerManager, p_keyAsInteger) ->
+GameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Integer = (this_v, p_allbinaryLayerManager, p_keyAsInteger) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_keyAsInteger = p_keyAsInteger
     return 0
     0
-GameInputProcessor__m_processReleased_2__pOO = (this_v, p_allbinaryLayerManager, p_keyAsInteger) ->
+GameInputProcessor__m_processReleased_2__pOO__xAllBinaryLayerManager_Integer = (this_v, p_allbinaryLayerManager, p_keyAsInteger) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_keyAsInteger = p_keyAsInteger
     return 0

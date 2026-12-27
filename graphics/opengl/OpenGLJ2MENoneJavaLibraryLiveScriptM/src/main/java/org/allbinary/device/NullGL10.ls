@@ -27,10 +27,15 @@ NullGL10__sset_NULL_GL10 = (v) ->
     return v
     0
 NullGL10__clinit = ->
+    if (NullGL10__sinit == 2) then return jr_clinitErroneous(jcid_NullGL10)
     if (NullGL10__sinit != 0) then return 0
     NullGL10__sinit := 1
-    Object__clinit()
-    NullGL10__sv_NULL_GL10 := NullGL10__new_0()
+    try
+        Object__clinit()
+        NullGL10__sv_NULL_GL10 := NullGL10__new_0()
+    catch jx_clinit
+        NullGL10__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullGL10__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullGL10__initFields = (this_v) ->
     0
 NullGL10__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullGL10__initFields(this_v)
     0
 NullGL10__new_0 = ->
     NullGL10__clinit()
     this_v = jnew(jcid_NullGL10, jsize_NullGL10)
     NullGL10__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

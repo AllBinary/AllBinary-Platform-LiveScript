@@ -13,10 +13,15 @@ PGUtil__sset_instance = (v) ->
     return v
     0
 PGUtil__clinit = ->
+    if (PGUtil__sinit == 2) then return jr_clinitErroneous(jcid_PGUtil)
     if (PGUtil__sinit != 0) then return 0
     PGUtil__sinit := 1
-    Object__clinit()
-    PGUtil__sv_instance := PGUtil__new_0()
+    try
+        Object__clinit()
+        PGUtil__sv_instance := PGUtil__new_0()
+    catch jx_clinit
+        PGUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PGUtil__initFields = (this_v) ->
@@ -24,14 +29,12 @@ PGUtil__initFields = (this_v) ->
     0
 PGUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PGUtil__initFields(this_v)
     0
 PGUtil__new_0 = ->
     PGUtil__clinit()
     this_v = jnew(jcid_PGUtil, jsize_PGUtil)
     PGUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PGUtil__s_getInstance_0 = ->
@@ -39,7 +42,7 @@ PGUtil__s_getInstance_0 = ->
     return PGUtil__sget_instance()
     return 0
     0
-PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = (this_v, p_x0, p_y0, p_x1, p_y1, p_x2, p_y2, p_x3, p_y3, p_outX, p_outY, p_count, p_maxPoints) ->
+PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int = (this_v, p_x0, p_y0, p_x1, p_y1, p_x2, p_y2, p_x3, p_y3, p_outX, p_outY, p_count, p_maxPoints) ->
     l_x0 = p_x0
     l_y0 = p_y0
     l_x1 = p_x1
@@ -53,7 +56,6 @@ PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = (this_v, p_x0, p_y0, p_x1, p_y1
     l_count = p_count
     l_maxPoints = p_maxPoints
     l_fixedPoint = FixedPoint__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_steps = 10
     l_i = 1
     jfirst_N65848 = 1
@@ -62,28 +64,17 @@ PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = (this_v, p_x0, p_y0, p_x1, p_y1
         jfirst_N65848 = 0
         if (!((if (l_i <= l_steps) then 1 else 0) != 0)) then break
         l_t = jm_div_2__hII(l_fixedPoint, jm_toFixed_1__hD(l_fixedPoint, l_i), jm_toFixed_1__hI(l_fixedPoint, l_steps))
-        if (jexc != 0) then break
         l_mt = ji((jgetf_ONE(l_fixedPoint) - l_t))
         l_mt3 = jm_mul_2__hII(l_fixedPoint, jm_mul_2__hII(l_fixedPoint, l_mt, l_mt), l_mt)
-        if (jexc != 0) then break
         l_mt2t3 = ji(jr_imul(3, jm_mul_2__hII(l_fixedPoint, jm_mul_2__hII(l_fixedPoint, l_mt, l_mt), l_t)))
-        if (jexc != 0) then break
         l_mtt23 = ji(jr_imul(3, jm_mul_2__hII(l_fixedPoint, jm_mul_2__hII(l_fixedPoint, l_mt, l_t), l_t)))
-        if (jexc != 0) then break
         l_t3 = jm_mul_2__hII(l_fixedPoint, jm_mul_2__hII(l_fixedPoint, l_t, l_t), l_t)
-        if (jexc != 0) then break
         l_x = ji((ji((ji((jm_mul_2__hII(l_fixedPoint, l_mt3, l_x0) + jm_mul_2__hII(l_fixedPoint, l_mt2t3, l_x1))) + jm_mul_2__hII(l_fixedPoint, l_mtt23, l_x2))) + jm_mul_2__hII(l_fixedPoint, l_t3, l_x3)))
-        if (jexc != 0) then break
         l_y = ji((ji((ji((jm_mul_2__hII(l_fixedPoint, l_mt3, l_y0) + jm_mul_2__hII(l_fixedPoint, l_mt2t3, l_y1))) + jm_mul_2__hII(l_fixedPoint, l_mtt23, l_y2))) + jm_mul_2__hII(l_fixedPoint, l_t3, l_y3)))
-        if (jexc != 0) then break
         if ((if (jr_aget(l_count, 0) < l_maxPoints) then 1 else 0) != 0)
             jr_aset(l_outX, jr_aget(l_count, 0), l_x)
-            if (jexc != 0) then break
             jr_aset(l_outY, jr_aget(l_count, 0), l_y)
-            if (jexc != 0) then break
             jr_aset(l_count, 0, ji((jr_aget(l_count, 0) + 1)))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -37,11 +37,16 @@ NullAndroidCanvas__sset_NULL_MEDIA_PLAYER = (v) ->
     return v
     0
 NullAndroidCanvas__clinit = ->
+    if (NullAndroidCanvas__sinit == 2) then return jr_clinitErroneous(jcid_NullAndroidCanvas)
     if (NullAndroidCanvas__sinit != 0) then return 0
     NullAndroidCanvas__sinit := 1
-    Object__clinit()
-    NullAndroidCanvas__sv_NULL_CANVAS := Canvas__new_0()
-    NullAndroidCanvas__sv_NULL_MEDIA_PLAYER := MediaPlayer__new_0()
+    try
+        Object__clinit()
+        NullAndroidCanvas__sv_NULL_CANVAS := Canvas__new_0()
+        NullAndroidCanvas__sv_NULL_MEDIA_PLAYER := MediaPlayer__new_0()
+    catch jx_clinit
+        NullAndroidCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullAndroidCanvas__initFields = (this_v) ->
@@ -49,14 +54,12 @@ NullAndroidCanvas__initFields = (this_v) ->
     0
 NullAndroidCanvas__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullAndroidCanvas__initFields(this_v)
     0
 NullAndroidCanvas__new_0 = ->
     NullAndroidCanvas__clinit()
     this_v = jnew(jcid_NullAndroidCanvas, jsize_NullAndroidCanvas)
     NullAndroidCanvas__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

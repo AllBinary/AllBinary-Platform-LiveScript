@@ -13,10 +13,15 @@ OpenGLImageUtil__sset_instance = (v) ->
     return v
     0
 OpenGLImageUtil__clinit = ->
+    if (OpenGLImageUtil__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageUtil)
     if (OpenGLImageUtil__sinit != 0) then return 0
     OpenGLImageUtil__sinit := 1
-    OpenGLImageUtilBase__clinit()
-    OpenGLImageUtil__sv_instance := OpenGLImageUtil__new_0()
+    try
+        OpenGLImageUtilBase__clinit()
+        OpenGLImageUtil__sv_instance := OpenGLImageUtil__new_0()
+    catch jx_clinit
+        OpenGLImageUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageUtil__initFields = (this_v) ->
@@ -24,14 +29,12 @@ OpenGLImageUtil__initFields = (this_v) ->
     0
 OpenGLImageUtil__init_0 = (this_v) ->
     OpenGLImageUtilBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageUtil__initFields(this_v)
     0
 OpenGLImageUtil__new_0 = ->
     OpenGLImageUtil__clinit()
     this_v = jnew(jcid_OpenGLImageUtil, jsize_OpenGLImageUtil)
     OpenGLImageUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLImageUtil__s_getInstance_0 = ->

@@ -27,10 +27,15 @@ ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN = (v) ->
     return v
     0
 ProgressCanvasFactory__clinit = ->
+    if (ProgressCanvasFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProgressCanvasFactory)
     if (ProgressCanvasFactory__sinit != 0) then return 0
     ProgressCanvasFactory__sinit := 1
-    Object__clinit()
-    ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        ProgressCanvasFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressCanvasFactory__initFields = (this_v) ->
@@ -38,21 +43,17 @@ ProgressCanvasFactory__initFields = (this_v) ->
     0
 ProgressCanvasFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ProgressCanvasFactory__initFields(this_v)
     0
 ProgressCanvasFactory__new_0 = ->
     ProgressCanvasFactory__clinit()
     this_v = jnew(jcid_ProgressCanvasFactory, jsize_ProgressCanvasFactory)
     ProgressCanvasFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProgressCanvasFactory__s_getInstance_0 = ->
     ProgressCanvasFactory__clinit()
-    if ((if (ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(AndroidBasicTitleProgressBar__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
-        if (jexc != 0) then return 0
+    if ((if (ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(AndroidBasicTitleProgressBar__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
     return ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN()
     return 0
     0

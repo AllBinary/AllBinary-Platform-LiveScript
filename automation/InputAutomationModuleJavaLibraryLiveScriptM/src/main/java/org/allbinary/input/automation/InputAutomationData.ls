@@ -37,11 +37,16 @@ InputAutomationData__sset_INSTALLATION = (v) ->
     return v
     0
 InputAutomationData__clinit = ->
+    if (InputAutomationData__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationData)
     if (InputAutomationData__sinit != 0) then return 0
     InputAutomationData__sinit := 1
-    Object__clinit()
-    InputAutomationData__sv_NAME := jr_str(jr_lit("jls_71fd257c38cf6923"))
-    InputAutomationData__sv_INSTALLATION := jr_str(jr_lit("jls_f101778bce5ac581"))
+    try
+        Object__clinit()
+        InputAutomationData__sv_NAME := jr_str(jr_lit("jls_71fd257c38cf6923"))
+        InputAutomationData__sv_INSTALLATION := jr_str(jr_lit("jls_f101778bce5ac581"))
+    catch jx_clinit
+        InputAutomationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationData__initFields = (this_v) ->
@@ -49,7 +54,6 @@ InputAutomationData__initFields = (this_v) ->
     0
 InputAutomationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationData__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ InputAutomationData__new_0 = ->
     InputAutomationData__clinit()
     this_v = jnew(jcid_InputAutomationData, jsize_InputAutomationData)
     InputAutomationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

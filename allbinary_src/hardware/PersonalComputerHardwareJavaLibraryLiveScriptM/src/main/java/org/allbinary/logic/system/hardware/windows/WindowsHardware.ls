@@ -18,66 +18,54 @@
 # jfield WindowsHardware componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE componentFactory
 WindowsHardware__sinit = 0
 WindowsHardware__clinit = ->
+    if (WindowsHardware__sinit == 2) then return jr_clinitErroneous(jcid_WindowsHardware)
     if (WindowsHardware__sinit != 0) then return 0
     WindowsHardware__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WindowsHardware__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WindowsHardware__initFields = (this_v) ->
     WindowsHardware__uset_NAME(this_v, jr_str(jr_lit("jls_e7c296f63169020d")))
-    if (jexc != 0) then return 0
     WindowsHardware__uset_MINHARDWARE(this_v, 0)
-    if (jexc != 0) then return 0
     WindowsHardware__uset_componentFactory(this_v, ComponentFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WindowsHardware__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WindowsHardware__initFields(this_v)
-    loop
-        WindowsHardware__uset_componentInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_videoInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_hardDriveControllerInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_cpuInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_usbInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_ethernetInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_multimediaInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_fireWireInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_bridgeInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_hardDriveInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_macInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        WindowsHardware__uset_monitorInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        if ((if (jm_size_0(WindowsHardware__uget_componentInterfaceVector(this_v)) < WindowsHardware__uget_MINHARDWARE(this_v)) then 1 else 0) != 0)
-            jthrow(Exception__new_1(jr_str(jr_lit("jls_452f731c7edf000f"))))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            WindowsHardware__uset_componentInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_videoInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_hardDriveControllerInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_cpuInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_usbInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_ethernetInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_multimediaInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_fireWireInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_bridgeInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_hardDriveInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_macInterfaceVector(this_v, BasicArrayListD__new_0())
+            WindowsHardware__uset_monitorInterfaceVector(this_v, BasicArrayListD__new_0())
+            if ((if (jm_size_0(WindowsHardware__uget_componentInterfaceVector(this_v)) < WindowsHardware__uget_MINHARDWARE(this_v)) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_452f731c7edf000f"))))
+            break
+    catch jx_N69658
+        jr_caught(jx_N69658)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 WindowsHardware__new_0 = ->
     WindowsHardware__clinit()
     this_v = jnew(jcid_WindowsHardware, jsize_WindowsHardware)
     WindowsHardware__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WindowsHardware__m_getComponentType_1__pS = (this_v, p_component) ->
@@ -162,31 +150,25 @@ WindowsHardware__m_getComponent_1__pI = (this_v, p_index) ->
     0
 WindowsHardware__m_toString_0 = (this_v) ->
     l_hardwareBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(WindowsHardware__uget_componentInterfaceVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N72061 = 1
+    jfirst_N72126 = 1
     loop
-        if (!(jfirst_N72061 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N72061 = 0
+        if (!(jfirst_N72126 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72126 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_componentInterface = jm_get_1__hI(WindowsHardware__uget_componentInterfaceVector(this_v), l_index)
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jm_toString_0(l_componentInterface))
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_hardwareBuffer)
     return 0
     0
-WindowsHardware__m_compareTo_1__pO = (this_v, p_hardwareInterface) ->
+WindowsHardware__m_compareTo_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return 1
     return 0
     0
-WindowsHardware__m_difference_1__pO = (this_v, p_hardwareInterface) ->
+WindowsHardware__m_difference_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
     return 0

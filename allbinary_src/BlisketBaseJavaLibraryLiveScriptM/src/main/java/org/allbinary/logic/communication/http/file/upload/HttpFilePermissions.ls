@@ -18,43 +18,36 @@
 # jfield HttpFilePermissions logUtil commonStrings file userRoles
 HttpFilePermissions__sinit = 0
 HttpFilePermissions__clinit = ->
+    if (HttpFilePermissions__sinit == 2) then return jr_clinitErroneous(jcid_HttpFilePermissions)
     if (HttpFilePermissions__sinit != 0) then return 0
     HttpFilePermissions__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HttpFilePermissions__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpFilePermissions__initFields = (this_v) ->
     HttpFilePermissions__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     HttpFilePermissions__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     HttpFilePermissions__uset_userRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HttpFilePermissions__init_1 = (this_v, p_fullPath) ->
     l_fullPath = p_fullPath
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HttpFilePermissions__initFields(this_v)
-    HttpFilePermissions__uset_file(this_v, AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_toFileSystemString_0(l_fullPath), jgetf_FILE(FileUploadData__s_getInstance_0()))))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_12b42a6df9533290")), jm_toFileSystemString_0(l_fullPath)), this_v, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    if (jm_isFile_0(this_v) != 0)
-        jm_add_1__hU(HttpFilePermissions__uget_userRoles(this_v), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0()))
-        if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9c7539aeaa6206a6")), jr_strOf(HttpFilePermissions__uget_userRoles(this_v))), this_v, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    HttpFilePermissions__uset_file(this_v, AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_toFileSystemString_0(l_fullPath), jgetf_FILE(FileUploadData__s_getInstance_0()))))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpFilePermissions_String(HttpFilePermissions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_12b42a6df9533290")), jm_toFileSystemString_0(l_fullPath)), this_v, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this_v)))
+    if (jm_isFile_0(this_v) != 0) then jm_add_1__hO__xBasicUserRole(HttpFilePermissions__uget_userRoles(this_v), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0()))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HttpFilePermissions_String(HttpFilePermissions__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9c7539aeaa6206a6")), jr_strOf(HttpFilePermissions__uget_userRoles(this_v))), this_v, jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings(this_v)))
     return 0
     0
 HttpFilePermissions__new_1 = (p_fullPath) ->
     HttpFilePermissions__clinit()
     this_v = jnew(jcid_HttpFilePermissions, jsize_HttpFilePermissions)
     HttpFilePermissions__init_1(this_v, p_fullPath)
-    if (jexc != 0) then return 0
     return this_v
     0
 HttpFilePermissions__m_isFile_0 = (this_v) ->

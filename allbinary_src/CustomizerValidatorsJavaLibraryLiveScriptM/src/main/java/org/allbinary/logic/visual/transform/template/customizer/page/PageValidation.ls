@@ -18,127 +18,113 @@
 # jfield PageValidation logUtil title
 PageValidation__sinit = 0
 PageValidation__clinit = ->
+    if (PageValidation__sinit == 2) then return jr_clinitErroneous(jcid_PageValidation)
     if (PageValidation__sinit != 0) then return 0
     PageValidation__sinit := 1
-    Validation__clinit()
+    try
+        Validation__clinit()
+    catch jx_clinit
+        PageValidation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PageValidation__initFields = (this_v) ->
     PageValidation__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PageValidation__init_0 = (this_v) ->
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     PageValidation__initFields(this_v)
     PageValidation__uset_title(this_v, TitleValidation__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PageValidation__new_0 = ->
     PageValidation__clinit()
     this_v = jnew(jcid_PageValidation, jsize_PageValidation)
     PageValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PageValidation__init_1 = (this_v, p_document) ->
     l_document = p_document
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     PageValidation__initFields(this_v)
     l_node = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(TitleData__s_getInstance_0()), jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     PageValidation__uset_title(this_v, TitleValidation__new_1(l_node))
-    if (jexc != 0) then return 0
     return 0
     0
 PageValidation__new_1 = (p_document) ->
     PageValidation__clinit()
     this_v = jnew(jcid_PageValidation, jsize_PageValidation)
     PageValidation__init_1(this_v, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 PageValidation__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     PageValidation__initFields(this_v)
-    jm_getFormData_1__hO(this_v, l_hashMap)
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, l_hashMap)
     return 0
     0
 PageValidation__new_b_1 = (p_hashMap) ->
     PageValidation__clinit()
     this_v = jnew(jcid_PageValidation, jsize_PageValidation)
     PageValidation__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
-PageValidation__m_getFormData_1__pO = (this_v, p_hashMap) ->
+PageValidation__m_getFormData_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
-    PageValidation__uset_title(this_v, TitleValidation__new_1(l_hashMap))
-    if (jexc != 0) then return 0
+    PageValidation__uset_title(this_v, TitleValidation__new_b_1(l_hashMap))
     return 0
     0
 PageValidation__m_isValid_0 = (this_v) ->
-    loop
-        l_valid = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_b17837235ce4ef1d")), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        if (jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this_v)))) != 0) then l_valid = 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PageValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9ed1d82da7251975")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_valid = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PageValidation_String(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_b17837235ce4ef1d")), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)))
+            if (jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this_v)))) != 0) then l_valid = 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PageValidation_String(PageValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9ed1d82da7251975")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)))
+            return l_valid
+            break
+    catch jx_N71256
+        jr_caught(jx_N71256)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PageValidation_String_Exception(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(PageValidation__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PageValidation__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if (jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this_v)))) != 0)
-            jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(PageValidation__uget_title(this_v)))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if (jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this_v)))) != 0) then jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(PageValidation__uget_title(this_v)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N71842
+        jr_caught(jx_N71842)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PageValidation_String_Exception(PageValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PageValidation__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-PageValidation__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+PageValidation__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
-PageValidation__m_toXmlNode_1__pO = (this_v, p_document) ->
+PageValidation__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(PageValidation__uget_title(this_v), l_document))
-    if (jexc != 0) then return 0
+    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(PageValidation__uget_title(this_v), l_document))
     return l_node
     return 0
     0

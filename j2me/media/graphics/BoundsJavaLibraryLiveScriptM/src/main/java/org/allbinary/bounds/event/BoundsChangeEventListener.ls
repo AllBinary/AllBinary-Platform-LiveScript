@@ -18,8 +18,14 @@
 # jabstract BoundsChangeEventListener onBoundsChangeEvent_1
 BoundsChangeEventListener__sinit = 0
 BoundsChangeEventListener__clinit = ->
+    if (BoundsChangeEventListener__sinit == 2) then return jr_clinitErroneous(jcid_BoundsChangeEventListener)
     if (BoundsChangeEventListener__sinit != 0) then return 0
     BoundsChangeEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BoundsChangeEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -137,21 +137,26 @@ JvmStatisticsData__sset_NUMBER_OF_THREADS = (v) ->
     return v
     0
 JvmStatisticsData__clinit = ->
+    if (JvmStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_JvmStatisticsData)
     if (JvmStatisticsData__sinit != 0) then return 0
     JvmStatisticsData__sinit := 1
-    Object__clinit()
-    JvmStatisticsData__sv_JVM_STATISTICS := jr_str(jr_lit("jls_dc9bca215b5b1128"))
-    JvmStatisticsData__sv_NAME := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_935d7d391118d1e1")))
-    JvmStatisticsData__sv_TOTAL_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_168290d046fd3f4c")))
-    JvmStatisticsData__sv_TOTAL_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_f5b5bc0fe04f3922")))
-    JvmStatisticsData__sv_TOTAL_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_99ffbef3cc1e0f2a")))
-    JvmStatisticsData__sv_FREE_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_09ad40b0496dccc7")))
-    JvmStatisticsData__sv_FREE_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_49e8e5b18a450713")))
-    JvmStatisticsData__sv_FREE_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_24a85bfe2d62ed7f")))
-    JvmStatisticsData__sv_MAX_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_3634136011d04f57")))
-    JvmStatisticsData__sv_MAX_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_f39632a14b96dae2")))
-    JvmStatisticsData__sv_MAX_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_84ad4c182ca01125")))
-    JvmStatisticsData__sv_NUMBER_OF_THREADS := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_23dce1927e81cb9a")))
+    try
+        Object__clinit()
+        JvmStatisticsData__sv_JVM_STATISTICS := jr_str(jr_lit("jls_dc9bca215b5b1128"))
+        JvmStatisticsData__sv_NAME := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_935d7d391118d1e1")))
+        JvmStatisticsData__sv_TOTAL_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_168290d046fd3f4c")))
+        JvmStatisticsData__sv_TOTAL_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_f5b5bc0fe04f3922")))
+        JvmStatisticsData__sv_TOTAL_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_99ffbef3cc1e0f2a")))
+        JvmStatisticsData__sv_FREE_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_09ad40b0496dccc7")))
+        JvmStatisticsData__sv_FREE_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_49e8e5b18a450713")))
+        JvmStatisticsData__sv_FREE_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_24a85bfe2d62ed7f")))
+        JvmStatisticsData__sv_MAX_MEMORY_BYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_3634136011d04f57")))
+        JvmStatisticsData__sv_MAX_MEMORY_KILOBYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_f39632a14b96dae2")))
+        JvmStatisticsData__sv_MAX_MEMORY_MEGABYTES := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_84ad4c182ca01125")))
+        JvmStatisticsData__sv_NUMBER_OF_THREADS := jr_concat(JvmStatisticsData__sget_JVM_STATISTICS(), jr_str(jr_lit("jls_23dce1927e81cb9a")))
+    catch jx_clinit
+        JvmStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JvmStatisticsData__initFields = (this_v) ->
@@ -159,7 +164,6 @@ JvmStatisticsData__initFields = (this_v) ->
     0
 JvmStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     JvmStatisticsData__initFields(this_v)
     return 0
     0
@@ -167,7 +171,6 @@ JvmStatisticsData__new_0 = ->
     JvmStatisticsData__clinit()
     this_v = jnew(jcid_JvmStatisticsData, jsize_JvmStatisticsData)
     JvmStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

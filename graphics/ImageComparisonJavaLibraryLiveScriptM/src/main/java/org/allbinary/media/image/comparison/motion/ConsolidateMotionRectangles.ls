@@ -28,105 +28,84 @@ ConsolidateMotionRectangles__sset_NAME = (v) ->
     return v
     0
 ConsolidateMotionRectangles__clinit = ->
+    if (ConsolidateMotionRectangles__sinit == 2) then return jr_clinitErroneous(jcid_ConsolidateMotionRectangles)
     if (ConsolidateMotionRectangles__sinit != 0) then return 0
     ConsolidateMotionRectangles__sinit := 1
-    MotionRectangles__clinit()
-    ConsolidateMotionRectangles__sv_NAME := jr_str(jr_lit("jls_bf1b8d84508c4cea"))
+    try
+        MotionRectangles__clinit()
+        ConsolidateMotionRectangles__sv_NAME := jr_str(jr_lit("jls_bf1b8d84508c4cea"))
+    catch jx_clinit
+        ConsolidateMotionRectangles__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ConsolidateMotionRectangles__initFields = (this_v) ->
     ConsolidateMotionRectangles__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ConsolidateMotionRectangles__init_1 = (this_v, p_motionRectangles) ->
     l_motionRectangles = p_motionRectangles
     MotionRectangles__init_2(this_v, ConsolidateMotionRectangles__uget_NAME(this_v), jm_getImageComparisonResult_0(l_motionRectangles))
-    if (jexc != 0) then return 0
     ConsolidateMotionRectangles__initFields(this_v)
     l_vector = jm_getVector_0(l_motionRectangles)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69119 = 1
+    jfirst_N69227 = 1
     loop
-        if (!(jfirst_N69119 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69119 = 0
+        if (!(jfirst_N69227 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69227 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_motionRectangle = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hU(l_vector, jm_clone_0(l_motionRectangle))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_add_1__hO__xAny(l_vector, jm_clone_0(l_motionRectangle))
     jm_consolidateMotionRectangles_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ConsolidateMotionRectangles__new_1 = (p_motionRectangles) ->
     ConsolidateMotionRectangles__clinit()
     this_v = jnew(jcid_ConsolidateMotionRectangles, jsize_ConsolidateMotionRectangles)
     ConsolidateMotionRectangles__init_1(this_v, p_motionRectangles)
-    if (jexc != 0) then return 0
     return this_v
     0
 ConsolidateMotionRectangles__m_consolidateMotionRectangles_0 = (this_v) ->
     l_vector = jm_getVector_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ConsolidateMotionRectangles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6c82d879c9d1cd60")), jr_strOfLong(jm_size_0(l_vector))), this_v, jr_str(jr_lit("jls_b20b185992f6e5c2")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ConsolidateMotionRectangles_String(ConsolidateMotionRectangles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6c82d879c9d1cd60")), jr_strOfLong(jm_size_0(l_vector))), this_v, jr_str(jr_lit("jls_b20b185992f6e5c2")))
     l_removeVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69561 = 1
+    jfirst_N69669 = 1
     loop
-        if (!(jfirst_N69561 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69561 = 0
+        if (!(jfirst_N69669 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69669 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_motionRectangle = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
         l_i = ji((l_index + 1))
-        jfirst_N69635 = 1
+        jfirst_N69743 = 1
         loop
-            if (!(jfirst_N69635 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N69635 = 0
+            if (!(jfirst_N69743 != 0)) then l_i = ji((l_i + 1))
+            jfirst_N69743 = 0
             if (!((if (l_i < jm_size_0(l_vector)) then 1 else 0) != 0)) then break
             l_motionRectangle2 = jm_get_1__hI(l_vector, l_i)
-            if (jexc != 0) then break
             l_rectangle = jm_getRectangle_0(l_motionRectangle)
-            if (jexc != 0) then break
             l_rectangle2 = jm_getRectangle_0(l_motionRectangle2)
-            if (jexc != 0) then break
             l_x2 = ji((jgetf_x(l_rectangle) + jgetf_width(l_rectangle)))
             l_y2 = ji((jgetf_y(l_rectangle) + jgetf_height(l_rectangle)))
             l_rightX = ji((jgetf_x(l_rectangle2) + jgetf_width(l_rectangle2)))
             l_bottomY = ji((jgetf_y(l_rectangle2) + jgetf_height(l_rectangle2)))
-            if ((if (((if (((if (((if (jgetf_x(l_rectangle) <= jgetf_x(l_rectangle2)) then 1 else 0) != 0) && ((if (jgetf_y(l_rectangle) <= jgetf_y(l_rectangle2)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (l_x2 >= l_rightX) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (l_y2 >= l_bottomY) then 1 else 0) != 0)) then 1 else 0) != 0)
-                jm_add_1__hO(l_removeVector, l_motionRectangle2)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    jm_remove_1__hO(this_v, l_removeVector)
-    if (jexc != 0) then return 0
+            if ((if (((if (((if (((if (jgetf_x(l_rectangle) <= jgetf_x(l_rectangle2)) then 1 else 0) != 0) && ((if (jgetf_y(l_rectangle) <= jgetf_y(l_rectangle2)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (l_x2 >= l_rightX) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (l_y2 >= l_bottomY) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_add_1__hO__xMotionRectangle(l_removeVector, l_motionRectangle2)
+    jm_remove_1__hO__xBasicArrayList(this_v, l_removeVector)
     return 0
     0
-ConsolidateMotionRectangles__m_remove_1__pO = (this_v, p_removeVector) ->
+ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList = (this_v, p_removeVector) ->
     l_removeVector = p_removeVector
     l_vector = jm_getVector_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_removeVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70515 = 1
+    jfirst_N70623 = 1
     loop
-        if (!(jfirst_N70515 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70515 = 0
+        if (!(jfirst_N70623 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70623 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        jm_remove_1__hU(l_vector, jm_get_1__hI(l_removeVector, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_remove_1__hO__xAny(l_vector, jm_get_1__hI(l_removeVector, l_index))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

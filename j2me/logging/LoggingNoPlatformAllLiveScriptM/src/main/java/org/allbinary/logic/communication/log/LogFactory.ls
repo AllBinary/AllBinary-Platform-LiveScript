@@ -17,9 +17,14 @@
 # jclass LogFactory extends Object
 LogFactory__sinit = 0
 LogFactory__clinit = ->
+    if (LogFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogFactory)
     if (LogFactory__sinit != 0) then return 0
     LogFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ LogFactory__initFields = (this_v) ->
     0
 LogFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogFactory__initFields(this_v)
     0
 LogFactory__new_0 = ->
     LogFactory__clinit()
     this_v = jnew(jcid_LogFactory, jsize_LogFactory)
     LogFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogFactory__s_getInstanceNoF_3__pSOO = (p_specialMessage, p_anyType, p_exception) ->
@@ -43,7 +46,6 @@ LogFactory__s_getInstanceNoF_3__pSOO = (p_specialMessage, p_anyType, p_exception
     l_anyType = p_anyType
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogFactory__s_getInstance_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_exception) ->
@@ -53,7 +55,6 @@ LogFactory__s_getInstance_4__pSOSO = (p_specialMessage, p_anyType, p_functionNam
     l_functionName = p_functionName
     l_exception = p_exception
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogFactory__s_getInstanceF_3__pSOS = (p_specialMessage, p_anyType, p_functionName) ->
@@ -62,7 +63,6 @@ LogFactory__s_getInstanceF_3__pSOS = (p_specialMessage, p_anyType, p_functionNam
     l_anyType = p_anyType
     l_functionName = p_functionName
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -27,10 +27,15 @@ GameFeatureEventHandler__sset_gameKeyEventHandler = (v) ->
     return v
     0
 GameFeatureEventHandler__clinit = ->
+    if (GameFeatureEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureEventHandler)
     if (GameFeatureEventHandler__sinit != 0) then return 0
     GameFeatureEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    GameFeatureEventHandler__sv_gameKeyEventHandler := GameFeatureEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        GameFeatureEventHandler__sv_gameKeyEventHandler := GameFeatureEventHandler__new_0()
+    catch jx_clinit
+        GameFeatureEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeatureEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GameFeatureEventHandler__initFields = (this_v) ->
     0
 GameFeatureEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     GameFeatureEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GameFeatureEventHandler__new_0 = ->
     GameFeatureEventHandler__clinit()
     this_v = jnew(jcid_GameFeatureEventHandler, jsize_GameFeatureEventHandler)
     GameFeatureEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameFeatureEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ GameFeatureEventHandler__s_getInstance_0 = ->
     return GameFeatureEventHandler__sget_gameKeyEventHandler()
     return 0
     0
-GameFeatureEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+GameFeatureEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_gameFeatureListenerInterface = (l_eventListenerInterface)
-    jm_onGameFeatureChange_1__hO(l_gameFeatureListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onGameFeatureChange_1__hO__xGameFeatureEvent(l_gameFeatureListenerInterface, l_eventObject)
     return 0
     0
 

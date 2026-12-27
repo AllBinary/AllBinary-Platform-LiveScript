@@ -18,9 +18,14 @@
 # jfield BasicGroupItemsTag propertiesHashMap
 BasicGroupItemsTag__sinit = 0
 BasicGroupItemsTag__clinit = ->
+    if (BasicGroupItemsTag__sinit == 2) then return jr_clinitErroneous(jcid_BasicGroupItemsTag)
     if (BasicGroupItemsTag__sinit != 0) then return 0
     BasicGroupItemsTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        BasicGroupItemsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGroupItemsTag__initFields = (this_v) ->
@@ -28,19 +33,15 @@ BasicGroupItemsTag__initFields = (this_v) ->
     0
 BasicGroupItemsTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicGroupItemsTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, BasicGroupItemsHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, BasicGroupItemsRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xBasicGroupItemsHelperFactory(this_v, BasicGroupItemsHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xBasicGroupItemsRequestHelperFactory(this_v, BasicGroupItemsRequestHelperFactory__new_0())
     return 0
     0
 BasicGroupItemsTag__new_0 = ->
     BasicGroupItemsTag__clinit()
     this_v = jnew(jcid_BasicGroupItemsTag, jsize_BasicGroupItemsTag)
     BasicGroupItemsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

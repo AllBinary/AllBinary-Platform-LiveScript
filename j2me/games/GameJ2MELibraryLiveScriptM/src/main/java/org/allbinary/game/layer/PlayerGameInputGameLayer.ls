@@ -18,9 +18,14 @@
 # jfield PlayerGameInputGameLayer playerGameInput
 PlayerGameInputGameLayer__sinit = 0
 PlayerGameInputGameLayer__clinit = ->
+    if (PlayerGameInputGameLayer__sinit == 2) then return jr_clinitErroneous(jcid_PlayerGameInputGameLayer)
     if (PlayerGameInputGameLayer__sinit != 0) then return 0
     PlayerGameInputGameLayer__sinit := 1
-    AllBinaryGameLayer__clinit()
+    try
+        AllBinaryGameLayer__clinit()
+    catch jx_clinit
+        PlayerGameInputGameLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerGameInputGameLayer__initFields = (this_v) ->
@@ -29,21 +34,16 @@ PlayerGameInputGameLayer__initFields = (this_v) ->
 PlayerGameInputGameLayer__init_1 = (this_v, p_playerInputId) ->
     l_playerInputId = p_playerInputId
     AllBinaryGameLayer__init_3(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0), StaticViewPosition__new_3(0, 0, 0))
-    if (jexc != 0) then return 0
     PlayerGameInputGameLayer__initFields(this_v)
     PlayerGameInputGameLayer__uset_playerGameInput(this_v, PlayerGameInput__new_3(jm_getGameKeyEventList_0(this_v), BasicArrayListD__new_0(), l_playerInputId))
-    if (jexc != 0) then return 0
     l_canvasStrings = CanvasStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(PlayerGameInputGameLayer__uget_logUtil(this_v), jr_str(jr_lit("jls_f7d2dad15b76dd0b")), this_v, jgetf_PAINT(l_canvasStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_PlayerGameInputGameLayer_String(PlayerGameInputGameLayer__uget_logUtil(this_v), jr_str(jr_lit("jls_f7d2dad15b76dd0b")), this_v, jgetf_PAINT(l_canvasStrings))
     return 0
     0
 PlayerGameInputGameLayer__new_1 = (p_playerInputId) ->
     PlayerGameInputGameLayer__clinit()
     this_v = jnew(jcid_PlayerGameInputGameLayer, jsize_PlayerGameInputGameLayer)
     PlayerGameInputGameLayer__init_1(this_v, p_playerInputId)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlayerGameInputGameLayer__m_getPlayerGameInput_0 = (this_v) ->
@@ -53,11 +53,11 @@ PlayerGameInputGameLayer__m_getPlayerGameInput_0 = (this_v) ->
 PlayerGameInputGameLayer__m_initInputProcessors_0 = (this_v) ->
     return 0
     0
-PlayerGameInputGameLayer__m_processInput_1__pO = (this_v, p_myManager) ->
+PlayerGameInputGameLayer__m_processInput_1__pO__xAllBinaryLayerManager = (this_v, p_myManager) ->
     l_myManager = p_myManager
     return 0
     0
-PlayerGameInputGameLayer__m_paint_1__pO = (this_v, p_graphics) ->
+PlayerGameInputGameLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

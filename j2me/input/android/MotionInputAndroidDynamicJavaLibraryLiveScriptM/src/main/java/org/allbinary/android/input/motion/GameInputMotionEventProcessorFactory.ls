@@ -17,9 +17,14 @@
 # jclass GameInputMotionEventProcessorFactory extends Object
 GameInputMotionEventProcessorFactory__sinit = 0
 GameInputMotionEventProcessorFactory__clinit = ->
+    if (GameInputMotionEventProcessorFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameInputMotionEventProcessorFactory)
     if (GameInputMotionEventProcessorFactory__sinit != 0) then return 0
     GameInputMotionEventProcessorFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInputMotionEventProcessorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputMotionEventProcessorFactory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ GameInputMotionEventProcessorFactory__initFields = (this_v) ->
     0
 GameInputMotionEventProcessorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameInputMotionEventProcessorFactory__initFields(this_v)
     0
 GameInputMotionEventProcessorFactory__new_0 = ->
     GameInputMotionEventProcessorFactory__clinit()
     this_v = jnew(jcid_GameInputMotionEventProcessorFactory, jsize_GameInputMotionEventProcessorFactory)
     GameInputMotionEventProcessorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInputMotionEventProcessorFactory__s_getInstance_0 = ->
     GameInputMotionEventProcessorFactory__clinit()
     l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if ((if (l_SDK_VERSION <= 4) then 1 else 0) != 0)
         return GameInputMotionEventProcessorAPI1__s_getInstance_0()
     else

@@ -14,27 +14,29 @@ MathUtil__sset_instance = (v) ->
     return v
     0
 MathUtil__clinit = ->
+    if (MathUtil__sinit == 2) then return jr_clinitErroneous(jcid_MathUtil)
     if (MathUtil__sinit != 0) then return 0
     MathUtil__sinit := 1
-    Object__clinit()
-    MathUtil__sv_instance := MathUtil__new_0()
+    try
+        Object__clinit()
+        MathUtil__sv_instance := MathUtil__new_0()
+    catch jx_clinit
+        MathUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MathUtil__initFields = (this_v) ->
     MathUtil__uset_ACCURACY(this_v, 100)
-    if (jexc != 0) then return 0
     return 0
     0
 MathUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MathUtil__initFields(this_v)
     0
 MathUtil__new_0 = ->
     MathUtil__clinit()
     this_v = jnew(jcid_MathUtil, jsize_MathUtil)
     MathUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MathUtil__s_getInstance_0 = ->
@@ -58,7 +60,8 @@ MathUtil__m_sqrt_1__pI = (this_v, p_value) ->
     l_result = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1)
     jfirst_N66096 = 1
     loop
-        if ((!(jfirst_N66096 != 0)) && (!((if (l_accumulated > l_result) then 1 else 0) != 0))) then break
+        if (!(jfirst_N66096 != 0))
+            if (!((if (l_accumulated > l_result) then 1 else 0) != 0)) then break
         jfirst_N66096 = 0
         l_accumulated = l_result
         l_result = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1)

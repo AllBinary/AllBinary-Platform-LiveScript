@@ -27,10 +27,15 @@ GameKey__sset_NULL_GAME_KEY = (v) ->
     return v
     0
 GameKey__clinit = ->
+    if (GameKey__sinit == 2) then return jr_clinitErroneous(jcid_GameKey)
     if (GameKey__sinit != 0) then return 0
     GameKey__sinit := 1
-    Input__clinit()
-    GameKey__sv_NULL_GAME_KEY := GameKey__new_2(((0 - 1)), jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+    try
+        Input__clinit()
+        GameKey__sv_NULL_GAME_KEY := GameKey__new_2((0 - 1), jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+    catch jx_clinit
+        GameKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKey__initFields = (this_v) ->
@@ -40,7 +45,6 @@ GameKey__init_2 = (this_v, p_key, p_name) ->
     l_key = p_key
     l_name = p_name
     Input__init_2(this_v, l_key, l_name)
-    if (jexc != 0) then return 0
     GameKey__initFields(this_v)
     return 0
     0
@@ -48,7 +52,6 @@ GameKey__new_2 = (p_key, p_name) ->
     GameKey__clinit()
     this_v = jnew(jcid_GameKey, jsize_GameKey)
     GameKey__init_2(this_v, p_key, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameKey__m_toString_0 = (this_v) ->

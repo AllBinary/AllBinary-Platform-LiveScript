@@ -27,10 +27,15 @@ BufferedImageInfoFactory__sset_hashMap = (v) ->
     return v
     0
 BufferedImageInfoFactory__clinit = ->
+    if (BufferedImageInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImageInfoFactory)
     if (BufferedImageInfoFactory__sinit != 0) then return 0
     BufferedImageInfoFactory__sinit := 1
-    Object__clinit()
-    BufferedImageInfoFactory__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        BufferedImageInfoFactory__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    catch jx_clinit
+        BufferedImageInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImageInfoFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ BufferedImageInfoFactory__initFields = (this_v) ->
     0
 BufferedImageInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedImageInfoFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ BufferedImageInfoFactory__new_0 = ->
     BufferedImageInfoFactory__clinit()
     this_v = jnew(jcid_BufferedImageInfoFactory, jsize_BufferedImageInfoFactory)
     BufferedImageInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedImageInfoFactory__s_getInstance_3__pIII = (p_width, p_height, p_type) ->
@@ -55,22 +58,14 @@ BufferedImageInfoFactory__s_getInstance_3__pIII = (p_width, p_height, p_type) ->
     l_height = p_height
     l_type = p_type
     l_stringbuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringbuffer, l_width)
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringbuffer, l_height)
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringbuffer, l_type)
-    if (jexc != 0) then return 0
     l_key = jm_toString_0(l_stringbuffer)
-    if (jexc != 0) then return 0
     l_bufferedImageInfo = jm_get_1__hS(BufferedImageInfoFactory__sget_hashMap(), l_key)
-    if (jexc != 0) then return 0
     if ((if (l_bufferedImageInfo == 0) then 1 else 0) != 0)
         l_bufferedImageInfo = BufferedImageInfo__new_3(l_width, l_height, l_type)
-        if (jexc != 0) then return 0
-        jm_put_2__hSO(BufferedImageInfoFactory__sget_hashMap(), l_key, l_bufferedImageInfo)
-        if (jexc != 0) then return 0
+        jm_put_2__hSO__xString_BufferedImageInfo(BufferedImageInfoFactory__sget_hashMap(), l_key, l_bufferedImageInfo)
     return l_bufferedImageInfo
     return 0
     0

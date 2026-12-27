@@ -28,15 +28,19 @@ TimeStampUtil__sset_instance = (v) ->
     return v
     0
 TimeStampUtil__clinit = ->
+    if (TimeStampUtil__sinit == 2) then return jr_clinitErroneous(jcid_TimeStampUtil)
     if (TimeStampUtil__sinit != 0) then return 0
     TimeStampUtil__sinit := 1
-    Object__clinit()
-    TimeStampUtil__sv_instance := TimeStampUtil__new_0()
+    try
+        Object__clinit()
+        TimeStampUtil__sv_instance := TimeStampUtil__new_0()
+    catch jx_clinit
+        TimeStampUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeStampUtil__initFields = (this_v) ->
     TimeStampUtil__uset_simpleDataFormat(this_v, SimpleDateFormat__new_1(jr_str(jr_lit("jls_29dd02001a2cde25"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TimeStampUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ TimeStampUtil__s_getInstance_0 = ->
     0
 TimeStampUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeStampUtil__initFields(this_v)
     return 0
     0
@@ -54,15 +57,12 @@ TimeStampUtil__new_0 = ->
     TimeStampUtil__clinit()
     this_v = jnew(jcid_TimeStampUtil, jsize_TimeStampUtil)
     TimeStampUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeStampUtil__m_getAsString_0 = (this_v) ->
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_date = jm_getTime_0(l_calendar)
-    if (jexc != 0) then return 0
-    return jm_format_1__hO(TimeStampUtil__uget_simpleDataFormat(this_v), l_date)
+    return jm_format_1__hO__xDate(TimeStampUtil__uget_simpleDataFormat(this_v), l_date)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

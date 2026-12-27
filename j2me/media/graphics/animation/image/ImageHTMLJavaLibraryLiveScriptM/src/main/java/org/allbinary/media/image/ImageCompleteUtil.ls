@@ -28,29 +28,30 @@ ImageCompleteUtil__sset_instance = (v) ->
     return v
     0
 ImageCompleteUtil__clinit = ->
+    if (ImageCompleteUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageCompleteUtil)
     if (ImageCompleteUtil__sinit != 0) then return 0
     ImageCompleteUtil__sinit := 1
-    Object__clinit()
-    ImageCompleteUtil__sv_instance := ImageCompleteUtil__new_0()
+    try
+        Object__clinit()
+        ImageCompleteUtil__sv_instance := ImageCompleteUtil__new_0()
+    catch jx_clinit
+        ImageCompleteUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCompleteUtil__initFields = (this_v) ->
     ImageCompleteUtil__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(18000))
-    if (jexc != 0) then return 0
     ImageCompleteUtil__uset_allTimeDelayHelper(this_v, TimeDelayHelper__new_1(120000))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageCompleteUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageCompleteUtil__initFields(this_v)
     0
 ImageCompleteUtil__new_0 = ->
     ImageCompleteUtil__clinit()
     this_v = jnew(jcid_ImageCompleteUtil, jsize_ImageCompleteUtil)
     ImageCompleteUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageCompleteUtil__s_getInstance_0 = ->
@@ -58,59 +59,46 @@ ImageCompleteUtil__s_getInstance_0 = ->
     return ImageCompleteUtil__sget_instance()
     return 0
     0
-ImageCompleteUtil__m_waitForImage_2__pOS = (this_v, p_image, p_name) ->
+ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = (this_v, p_image, p_name) ->
     l_image = p_image
     l_name = p_name
     jm_setStartTime_0(ImageCompleteUtil__uget_timeDelayHelper(this_v))
-    if (jexc != 0) then return 0
-    jm_waitForATime_3__hOSO(this_v, l_image, l_name, ImageCompleteUtil__uget_timeDelayHelper(this_v))
-    if (jexc != 0) then return 0
+    jm_waitForATime_3__hOSO__xImage_String_TimeDelayHelper(this_v, l_image, l_name, ImageCompleteUtil__uget_timeDelayHelper(this_v))
     return 0
     0
-ImageCompleteUtil__m_isReady_3__pOSO = (this_v, p_image, p_name, p_timeDelayHelper) ->
+ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = (this_v, p_image, p_name, p_timeDelayHelper) ->
     l_image = p_image
     l_name = p_name
     l_timeDelayHelper = p_timeDelayHelper
     l_playnImage = l_image
-    if ((if ((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0) && ((if (jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isTime_0(l_timeDelayHelper) != 0)
-            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_01e42fd499d2d745")), l_name)))
-            if (jexc != 0) then return 0
+    if ((if ((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0) && ((if (jr_f32((jm_width_0(jm_getImage_0(l_playnImage)) + jm_height_0(jm_getImage_0(l_playnImage)))) == 0.0) then 1 else 0) != 0)) then 1 else 0) != 0)
+        if (jm_isTime_0(l_timeDelayHelper) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_01e42fd499d2d745")), l_name)))
         return 0
     return 1
     return 0
     0
-ImageCompleteUtil__m_waitForATime_3__pOSO = (this_v, p_image, p_name, p_timeDelayHelper) ->
+ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper = (this_v, p_image, p_name, p_timeDelayHelper) ->
     l_image = p_image
     l_name = p_name
     l_timeDelayHelper = p_timeDelayHelper
     l_playnImage = l_image
-    while ((if ((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0) && ((if (jladd(jm_width_0(jm_getImage_0(l_playnImage)), jm_height_0(jm_getImage_0(l_playnImage))) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isTime_0(l_timeDelayHelper) != 0)
-            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_aa0d66a9c9ecbb82")), l_name)))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+    while ((if ((jnot(jm_isReady_0(jm_getImage_0(l_playnImage))) != 0) && ((if (jr_f32((jm_width_0(jm_getImage_0(l_playnImage)) + jm_height_0(jm_getImage_0(l_playnImage)))) == 0.0) then 1 else 0) != 0)) then 1 else 0) != 0)
+        if (jm_isTime_0(l_timeDelayHelper) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_aa0d66a9c9ecbb82")), l_name)))
     return 0
     0
 ImageCompleteUtil__m_waitForAll_0 = (this_v) ->
     jm_setStartTime_0(ImageCompleteUtil__uget_allTimeDelayHelper(this_v))
-    if (jexc != 0) then return 0
     l_hashtable = jm_getHashtable_0(GameFeatureImageCacheFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable)
-    if (jexc != 0) then return 0
+    l_objectArray = jm_getKeysAsArray_1__hO__xHashtable(HashtableUtil__s_getInstance_0(), l_hashtable)
     l_size = jr_alen(l_objectArray)
-    PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_16f0c58fe8ab41fb")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_236217299fed2b11")))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_ImageCompleteUtil_String(jr_concat(jr_str(jr_lit("jls_16f0c58fe8ab41fb")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_236217299fed2b11")))
     l_index = 0
-    jfirst_N72891 = 1
+    jfirst_N73088 = 1
     loop
-        if (!(jfirst_N72891 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N72891 = 0
+        if (!(jfirst_N73088 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73088 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        jm_waitForATime_3__hOOO(this_v, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageCompleteUtil__uget_allTimeDelayHelper(this_v))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_waitForATime_3__hOSO__xImage_String_TimeDelayHelper(this_v, jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index)), jr_aget(l_objectArray, l_index), ImageCompleteUtil__uget_allTimeDelayHelper(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

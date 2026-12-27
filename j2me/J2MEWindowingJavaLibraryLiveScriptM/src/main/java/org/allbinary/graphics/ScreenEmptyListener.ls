@@ -17,9 +17,14 @@
 # jclass ScreenEmptyListener extends Object implements ScreenListenerInterface
 ScreenEmptyListener__sinit = 0
 ScreenEmptyListener__clinit = ->
+    if (ScreenEmptyListener__sinit == 2) then return jr_clinitErroneous(jcid_ScreenEmptyListener)
     if (ScreenEmptyListener__sinit != 0) then return 0
     ScreenEmptyListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ScreenEmptyListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenEmptyListener__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ScreenEmptyListener__initFields = (this_v) ->
     0
 ScreenEmptyListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenEmptyListener__initFields(this_v)
     0
 ScreenEmptyListener__new_0 = ->
     ScreenEmptyListener__clinit()
     this_v = jnew(jcid_ScreenEmptyListener, jsize_ScreenEmptyListener)
     ScreenEmptyListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenEmptyListener__m_onFullScreen_1__pZ = (this_v, p_isFullScreen) ->

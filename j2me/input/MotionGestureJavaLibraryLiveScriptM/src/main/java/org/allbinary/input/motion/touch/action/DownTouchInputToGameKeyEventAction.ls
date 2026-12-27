@@ -27,10 +27,15 @@ DownTouchInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 DownTouchInputToGameKeyEventAction__clinit = ->
+    if (DownTouchInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_DownTouchInputToGameKeyEventAction)
     if (DownTouchInputToGameKeyEventAction__sinit != 0) then return 0
     DownTouchInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    DownTouchInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        DownTouchInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        DownTouchInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownTouchInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ DownTouchInputToGameKeyEventAction__initFields = (this_v) ->
     0
 DownTouchInputToGameKeyEventAction__s_getInstance_0 = ->
     DownTouchInputToGameKeyEventAction__clinit()
-    if ((if (DownTouchInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        DownTouchInputToGameKeyEventAction__sset_instance(DownTouchInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (DownTouchInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then DownTouchInputToGameKeyEventAction__sset_instance(DownTouchInputToGameKeyEventAction__new_0())
     return DownTouchInputToGameKeyEventAction__sget_instance()
     return 0
     0
 DownTouchInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_f6026153c29eb60a")), jgetf_DOWN(TouchMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     DownTouchInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ DownTouchInputToGameKeyEventAction__new_0 = ->
     DownTouchInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_DownTouchInputToGameKeyEventAction, jsize_DownTouchInputToGameKeyEventAction)
     DownTouchInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

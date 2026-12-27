@@ -18,8 +18,14 @@
 # jabstract GameFeatureListenerInterface onGameFeatureChange_1
 GameFeatureListenerInterface__sinit = 0
 GameFeatureListenerInterface__clinit = ->
+    if (GameFeatureListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureListenerInterface)
     if (GameFeatureListenerInterface__sinit != 0) then return 0
     GameFeatureListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameFeatureListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

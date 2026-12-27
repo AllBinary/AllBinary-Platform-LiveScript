@@ -28,23 +28,23 @@ InputFeatureFactory__sset_instance = (v) ->
     return v
     0
 InputFeatureFactory__clinit = ->
+    if (InputFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_InputFeatureFactory)
     if (InputFeatureFactory__sinit != 0) then return 0
     InputFeatureFactory__sinit := 1
-    Object__clinit()
-    InputFeatureFactory__sv_instance := InputFeatureFactory__new_0()
+    try
+        Object__clinit()
+        InputFeatureFactory__sv_instance := InputFeatureFactory__new_0()
+    catch jx_clinit
+        InputFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputFeatureFactory__initFields = (this_v) ->
     InputFeatureFactory__uset_REMOVE_DUPLICATE_KEY_PRESSES(this_v, InputFeature__new_1(jr_str(jr_lit("jls_f97f2a3de7b046ef"))))
-    if (jexc != 0) then return 0
     InputFeatureFactory__uset_INPUT_MAPPING(this_v, InputFeature__new_1(jr_str(jr_lit("jls_4b441b083ffe2eac"))))
-    if (jexc != 0) then return 0
     InputFeatureFactory__uset_MULTI_KEY_PRESS(this_v, InputFeature__new_1(jr_str(jr_lit("jls_053c32e6219168bd"))))
-    if (jexc != 0) then return 0
     InputFeatureFactory__uset_SINGLE_KEY_REPEAT_PRESS(this_v, InputFeature__new_1(jr_str(jr_lit("jls_beeff5a8d7598ec1"))))
-    if (jexc != 0) then return 0
     InputFeatureFactory__uset_SINGLE_KEY_PRESS(this_v, InputFeature__new_1(jr_str(jr_lit("jls_4abdabdb9c9b1d2c"))))
-    if (jexc != 0) then return 0
     return 0
     0
 InputFeatureFactory__s_getInstance_0 = ->
@@ -54,7 +54,6 @@ InputFeatureFactory__s_getInstance_0 = ->
     0
 InputFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputFeatureFactory__initFields(this_v)
     return 0
     0
@@ -62,13 +61,11 @@ InputFeatureFactory__new_0 = ->
     InputFeatureFactory__clinit()
     this_v = jnew(jcid_InputFeatureFactory, jsize_InputFeatureFactory)
     InputFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputFeatureFactory__m_isSingleKeyProcessing_0 = (this_v) ->
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if ((if ((jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS(this_v)) != 0) || (jm_isFeature_1__hO(l_features, InputFeatureFactory__uget_SINGLE_KEY_PRESS(this_v)) != 0)) then 1 else 0) != 0)
+    if ((if ((jm_isFeature_1__hO__xInputFeature(l_features, InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS(this_v)) != 0) || (jm_isFeature_1__hO__xInputFeature(l_features, InputFeatureFactory__uget_SINGLE_KEY_PRESS(this_v)) != 0)) then 1 else 0) != 0)
         return 1
     else
         return 0

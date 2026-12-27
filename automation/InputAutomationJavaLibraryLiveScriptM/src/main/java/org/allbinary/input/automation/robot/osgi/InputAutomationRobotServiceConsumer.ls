@@ -17,9 +17,14 @@
 # jclass InputAutomationRobotServiceConsumer extends InputAutomationServiceConsumer
 InputAutomationRobotServiceConsumer__sinit = 0
 InputAutomationRobotServiceConsumer__clinit = ->
+    if (InputAutomationRobotServiceConsumer__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotServiceConsumer)
     if (InputAutomationRobotServiceConsumer__sinit != 0) then return 0
     InputAutomationRobotServiceConsumer__sinit := 1
-    InputAutomationServiceConsumer__clinit()
+    try
+        InputAutomationServiceConsumer__clinit()
+    catch jx_clinit
+        InputAutomationRobotServiceConsumer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationRobotServiceConsumer__initFields = (this_v) ->
@@ -27,8 +32,7 @@ InputAutomationRobotServiceConsumer__initFields = (this_v) ->
     0
 InputAutomationRobotServiceConsumer__init_1 = (this_v, p_bundleContext) ->
     l_bundleContext = p_bundleContext
-    InputAutomationServiceConsumer__init_3(this_v, jm_getName_0(jr_str(jr_lit("jls_0ffed60da496064d"))), l_bundleContext, InputAutomationRobotOSGIServiceVisitor__new_0())
-    if (jexc != 0) then return 0
+    InputAutomationServiceConsumer__init_3(this_v, jm_getName_0(jr_classLiteral(jr_lit("jls_0ffed60da496064d"))), l_bundleContext, InputAutomationRobotOSGIServiceVisitor__new_0())
     InputAutomationRobotServiceConsumer__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ InputAutomationRobotServiceConsumer__new_1 = (p_bundleContext) ->
     InputAutomationRobotServiceConsumer__clinit()
     this_v = jnew(jcid_InputAutomationRobotServiceConsumer, jsize_InputAutomationRobotServiceConsumer)
     InputAutomationRobotServiceConsumer__init_1(this_v, p_bundleContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

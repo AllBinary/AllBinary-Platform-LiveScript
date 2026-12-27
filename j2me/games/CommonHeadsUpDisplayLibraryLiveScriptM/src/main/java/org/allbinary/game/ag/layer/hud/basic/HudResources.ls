@@ -28,17 +28,20 @@ HudResources__sset_instance = (v) ->
     return v
     0
 HudResources__clinit = ->
+    if (HudResources__sinit == 2) then return jr_clinitErroneous(jcid_HudResources)
     if (HudResources__sinit != 0) then return 0
     HudResources__sinit := 1
-    Object__clinit()
-    HudResources__sv_instance := HudResources__new_0()
+    try
+        Object__clinit()
+        HudResources__sv_instance := HudResources__new_0()
+    catch jx_clinit
+        HudResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HudResources__initFields = (this_v) ->
     HudResources__uset_RESOURCE_LIFE(this_v, jr_str(jr_lit("jls_557a1233c91383ab")))
-    if (jexc != 0) then return 0
     HudResources__uset_RESOURCE_HEALTH(this_v, jr_str(jr_lit("jls_6d5f70a73f4cac40")))
-    if (jexc != 0) then return 0
     return 0
     0
 HudResources__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ HudResources__s_getInstance_0 = ->
     0
 HudResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HudResources__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ HudResources__new_0 = ->
     HudResources__clinit()
     this_v = jnew(jcid_HudResources, jsize_HudResources)
     HudResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

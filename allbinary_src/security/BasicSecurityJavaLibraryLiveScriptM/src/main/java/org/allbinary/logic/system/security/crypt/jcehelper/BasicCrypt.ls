@@ -18,35 +18,37 @@
 # jfield BasicCrypt byteUtil key
 BasicCrypt__sinit = 0
 BasicCrypt__clinit = ->
+    if (BasicCrypt__sinit == 2) then return jr_clinitErroneous(jcid_BasicCrypt)
     if (BasicCrypt__sinit != 0) then return 0
     BasicCrypt__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicCrypt__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicCrypt__initFields = (this_v) ->
     BasicCrypt__uset_byteUtil(this_v, ByteUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicCrypt__init_1 = (this_v, p_keyAsString) ->
     l_keyAsString = p_keyAsString
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicCrypt__initFields(this_v)
     l_key = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    loop
-        l_key = jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_key = jm_getByteArray_1__hS(TsUtil__s_getInstance_0(), l_keyAsString)
+            break
+    catch jx_N67033
+        jr_caught(jx_N67033)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9af46513ee5478bc")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_BasicCrypt_String_Exception(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9af46513ee5478bc")), l_e)
+    if (jexc != 0) then jr_rethrow()
     BasicCrypt__uset_key(this_v, l_key)
     return 0
     0
@@ -54,38 +56,41 @@ BasicCrypt__new_1 = (p_keyAsString) ->
     BasicCrypt__clinit()
     this_v = jnew(jcid_BasicCrypt, jsize_BasicCrypt)
     BasicCrypt__init_1(this_v, p_keyAsString)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicCrypt__m_encrypt_1__pA = (this_v, p_array) ->
+BasicCrypt__m_encrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
-    loop
-        return jm_mutilate_1__hA(this_v, l_array)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_mutilate_1__hA__xbyteA(this_v, l_array)
+            break
+    catch jx_N67305
+        jr_caught(jx_N67305)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_BasicCrypt_String_Exception(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e)
         return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-BasicCrypt__m_decrypt_1__pA = (this_v, p_array) ->
+BasicCrypt__m_decrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
-    loop
-        return jm_mutilate_1__hA(this_v, l_array)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_mutilate_1__hA__xbyteA(this_v, l_array)
+            break
+    catch jx_N67521
+        jr_caught(jx_N67521)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_BasicCrypt_String_Exception(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e)
         return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-BasicCrypt__m_mutilate_1__pA = (this_v, p_array) ->
+BasicCrypt__m_mutilate_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     l_value = 0
     l_index = 0
@@ -95,10 +100,7 @@ BasicCrypt__m_mutilate_1__pA = (this_v, p_array) ->
         jfirst_N67760 = 0
         if (!((if (l_index < jr_alen(BasicCrypt__uget_key(this_v))) then 1 else 0) != 0)) then break
         l_value = jr_aget(BasicCrypt__uget_key(this_v), l_index)
-        if (jexc != 0) then break
-        l_array = jm_xor_2__hAI(BasicCrypt__uget_byteUtil(this_v), l_array, l_value)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_array = jm_xor_2__hAI__xbyteA_byte(BasicCrypt__uget_byteUtil(this_v), l_array, l_value)
     return l_array
     return 0
     0

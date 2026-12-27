@@ -28,108 +28,82 @@ XmlRpcAbeClient__sset_isOnline = (v) ->
     return v
     0
 XmlRpcAbeClient__clinit = ->
+    if (XmlRpcAbeClient__sinit == 2) then return jr_clinitErroneous(jcid_XmlRpcAbeClient)
     if (XmlRpcAbeClient__sinit != 0) then return 0
     XmlRpcAbeClient__sinit := 1
-    Object__clinit()
-    XmlRpcAbeClient__sv_isOnline := 1
+    try
+        Object__clinit()
+        XmlRpcAbeClient__sv_isOnline := 1
+    catch jx_clinit
+        XmlRpcAbeClient__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlRpcAbeClient__initFields = (this_v) ->
     XmlRpcAbeClient__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_client(this_v, NullXmlRpcHandler__sget_NULL_XML_RPC_HANDLER())
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_START_SERVER(this_v, jr_str(jr_lit("jls_20ad46961a16b35a")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_TRYING(this_v, jr_str(jr_lit("jls_167d2c3f62dad672")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_SEP(this_v, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_CLIENT_INFO(this_v, jr_str(jr_lit("jls_ce9cf44045b328ce")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_RESULT(this_v, jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_INVALID(this_v, jr_str(jr_lit("jls_0741c1acc24144b6")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_EXCEPTION_IN_CLIENT(this_v, jr_str(jr_lit("jls_714b2ee4f32b85f9")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_SERVER_REPORTED_ERROR(this_v, jr_str(jr_lit("jls_b3c246ac60c66229")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_UNKNOWN_ERROR(this_v, jr_str(jr_lit("jls_a546676324512652")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_TRYING_OTHER_SERVERS(this_v, jr_str(jr_lit("jls_1790bec878515247")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_HOST_NOT_RESOLVED_MSG(this_v, jr_str(jr_lit("jls_2a275565213723a9")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_HOST_NOT_RESOLVED(this_v, jr_str(jr_lit("jls_12de4d50ad4f4bfc")))
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__uset_myRandomFactory(this_v, MyRandomFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 XmlRpcAbeClient__init_2 = (this_v, p_clientInfo, p_remoteMethod) ->
     l_clientInfo = p_clientInfo
     l_remoteMethod = p_remoteMethod
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     XmlRpcAbeClient__initFields(this_v)
     XmlRpcAbeClient__uset_remoteMethod(this_v, l_remoteMethod)
     XmlRpcAbeClient__uset_clientInfo(this_v, l_clientInfo)
     if ((if (jm_getNumberOfLicenseServers_0(l_clientInfo) > 1) then 1 else 0) != 0)
         XmlRpcAbeClient__uset_maxServers(this_v, ji((jm_getNumberOfLicenseServers_0(l_clientInfo) - 2)))
-        if (jexc != 0) then return 0
         XmlRpcAbeClient__uset_start(this_v, ji((jm_getAbsoluteNextInt_1__hI(XmlRpcAbeClient__uget_myRandomFactory(this_v), XmlRpcAbeClient__uget_maxServers(this_v)) + 1)))
-        if (jexc != 0) then return 0
     else if ((if (jm_getNumberOfLicenseServers_0(l_clientInfo) == 1) then 1 else 0) != 0)
         XmlRpcAbeClient__uset_maxServers(this_v, 0)
         XmlRpcAbeClient__uset_start(this_v, 0)
     XmlRpcAbeClient__uset_isDone(this_v, 0)
     XmlRpcAbeClient__uset_server(this_v, XmlRpcAbeClient__uget_start(this_v))
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, XmlRpcAbeClient__uget_START_SERVER(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, XmlRpcAbeClient__uget_SEP(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getLicenseServer_1__hI(l_clientInfo, jm_getServer_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(XmlRpcAbeClient__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(XmlRpcAbeClient__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_XmlRpcAbeClient_String(XmlRpcAbeClient__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(XmlRpcAbeClient__uget_commonStrings(this_v)))
     return 0
     0
 XmlRpcAbeClient__new_2 = (p_clientInfo, p_remoteMethod) ->
     XmlRpcAbeClient__clinit()
     this_v = jnew(jcid_XmlRpcAbeClient, jsize_XmlRpcAbeClient)
     XmlRpcAbeClient__init_2(this_v, p_clientInfo, p_remoteMethod)
-    if (jexc != 0) then return 0
     return this_v
     0
-XmlRpcAbeClient__m_get_1__pO = (this_v, p_anyType) ->
+XmlRpcAbeClient__m_get_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(XmlRpcAbeClient__uget_commonStrings(this_v)), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_XmlRpcAbeClient(jgetf_NOT_IMPLEMENTED(XmlRpcAbeClient__uget_commonStrings(this_v)), this_v)
     return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
     return 0
     0
-XmlRpcAbeClient__m_tryAnother_1__pO = (this_v, p_anyType) ->
+XmlRpcAbeClient__m_tryAnother_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     if ((if (XmlRpcAbeClient__u_getServer_0(this_v) < XmlRpcAbeClient__u_getMaxServers_0(this_v)) then 1 else 0) != 0)
         jm_setServer_1__hI(this_v, ji((XmlRpcAbeClient__u_getServer_0(this_v) + 1)))
-        if (jexc != 0) then return 0
     else
         jm_setServer_1__hI(this_v, 0)
-        if (jexc != 0) then return 0
     if ((if (((if (XmlRpcAbeClient__u_getServer_0(this_v) != XmlRpcAbeClient__u_getStart_0(this_v)) then 1 else 0) != 0) && (jnot(XmlRpcAbeClient__u_isIsDone_0(this_v)) != 0)) then 1 else 0) != 0)
-        return jm_get_1__hO(this_v, l_anyType)
+        return jm_get_1__hO__xAny(this_v, l_anyType)
     else
         jm_setIsDone_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     jthrow(Exception__new_1(jr_str(jr_lit("jls_4e2dcda2d4c23dd0"))))
-    if (jexc != 0) then return 0
     return 0
     0
 XmlRpcAbeClient__m_getClientInfo_0 = (this_v) ->
@@ -140,7 +114,7 @@ XmlRpcAbeClient__m_getClient_0 = (this_v) ->
     return XmlRpcAbeClient__uget_client(this_v)
     return 0
     0
-XmlRpcAbeClient__m_setClient_1__pO = (this_v, p_client) ->
+XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient = (this_v, p_client) ->
     l_client = p_client
     XmlRpcAbeClient__uset_client(this_v, l_client)
     return 0

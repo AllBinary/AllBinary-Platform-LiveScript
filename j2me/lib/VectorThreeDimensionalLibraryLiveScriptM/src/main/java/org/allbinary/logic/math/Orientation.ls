@@ -38,20 +38,22 @@ Orientation__sset_SINGLETON = (v) ->
     return v
     0
 Orientation__clinit = ->
+    if (Orientation__sinit == 2) then return jr_clinitErroneous(jcid_Orientation)
     if (Orientation__sinit != 0) then return 0
     Orientation__sinit := 1
-    Object__clinit()
-    Orientation__sv_NONE := Orientation__new_3(0, 0, 0)
-    Orientation__sv_SINGLETON := Orientation__new_3(0, 0, 0)
+    try
+        Object__clinit()
+        Orientation__sv_NONE := Orientation__new_3(0, 0, 0)
+        Orientation__sv_SINGLETON := Orientation__new_3(0, 0, 0)
+    catch jx_clinit
+        Orientation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Orientation__initFields = (this_v) ->
     Orientation__uset_yaw(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     Orientation__uset_pitch(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     Orientation__uset_roll(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 Orientation__s_getInstance_3__pIII = (p_yaw, p_pitch, p_roll) ->
@@ -60,11 +62,8 @@ Orientation__s_getInstance_3__pIII = (p_yaw, p_pitch, p_roll) ->
     l_pitch = p_pitch
     l_roll = p_roll
     jm_setint_1__hI(jgetf_yaw(Orientation__sget_SINGLETON()), l_yaw)
-    if (jexc != 0) then return 0
     jm_setint_1__hI(jgetf_pitch(Orientation__sget_SINGLETON()), l_pitch)
-    if (jexc != 0) then return 0
     jm_setint_1__hI(jgetf_roll(Orientation__sget_SINGLETON()), l_roll)
-    if (jexc != 0) then return 0
     return Orientation__sget_SINGLETON()
     return 0
     0
@@ -73,38 +72,26 @@ Orientation__init_3 = (this_v, p_yaw, p_pitch, p_roll) ->
     l_pitch = p_pitch
     l_roll = p_roll
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Orientation__initFields(this_v)
     jm_setint_1__hI(Orientation__uget_yaw(this_v), l_yaw)
-    if (jexc != 0) then return 0
     jm_setint_1__hI(Orientation__uget_pitch(this_v), l_pitch)
-    if (jexc != 0) then return 0
     jm_setint_1__hI(Orientation__uget_roll(this_v), l_roll)
-    if (jexc != 0) then return 0
     return 0
     0
 Orientation__new_3 = (p_yaw, p_pitch, p_roll) ->
     Orientation__clinit()
     this_v = jnew(jcid_Orientation, jsize_Orientation)
     Orientation__init_3(this_v, p_yaw, p_pitch, p_roll)
-    if (jexc != 0) then return 0
     return this_v
     0
 Orientation__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_dd5a19c51bdd02fd")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_yaw(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ca73bb63edab88e5")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_pitch(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9f2bcbbae71b9106")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Orientation__uget_roll(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass SelectedRTSLayersPlayerUpgradeGameInputProcessor extends SelectedRTSLayersPlayerGameInputProcessor
 SelectedRTSLayersPlayerUpgradeGameInputProcessor__sinit = 0
 SelectedRTSLayersPlayerUpgradeGameInputProcessor__clinit = ->
+    if (SelectedRTSLayersPlayerUpgradeGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SelectedRTSLayersPlayerUpgradeGameInputProcessor)
     if (SelectedRTSLayersPlayerUpgradeGameInputProcessor__sinit != 0) then return 0
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__sinit := 1
-    SelectedRTSLayersPlayerGameInputProcessor__clinit()
+    try
+        SelectedRTSLayersPlayerGameInputProcessor__clinit()
+    catch jx_clinit
+        SelectedRTSLayersPlayerUpgradeGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectedRTSLayersPlayerUpgradeGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SelectedRTSLayersPlayerUpgradeGameInputProcessor__initFields = (this_v) ->
 SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1 = (this_v, p_selectedRTSLayersPlayerGameInput) ->
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
     SelectedRTSLayersPlayerGameInputProcessor__init_1(this_v, l_selectedRTSLayersPlayerGameInput)
-    if (jexc != 0) then return 0
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SelectedRTSLayersPlayerUpgradeGameInputProcessor__new_1 = (p_selectedRTSLayersPl
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__clinit()
     this_v = jnew(jcid_SelectedRTSLayersPlayerUpgradeGameInputProcessor, jsize_SelectedRTSLayersPlayerUpgradeGameInputProcessor)
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1(this_v, p_selectedRTSLayersPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_upgrade_0(SelectedRTSLayersPlayerUpgradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

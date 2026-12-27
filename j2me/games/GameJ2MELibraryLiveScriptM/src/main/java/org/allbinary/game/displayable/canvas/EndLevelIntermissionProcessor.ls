@@ -18,9 +18,14 @@
 # jfield EndLevelIntermissionProcessor gameCanvas
 EndLevelIntermissionProcessor__sinit = 0
 EndLevelIntermissionProcessor__clinit = ->
+    if (EndLevelIntermissionProcessor__sinit == 2) then return jr_clinitErroneous(jcid_EndLevelIntermissionProcessor)
     if (EndLevelIntermissionProcessor__sinit != 0) then return 0
     EndLevelIntermissionProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        EndLevelIntermissionProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EndLevelIntermissionProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ EndLevelIntermissionProcessor__initFields = (this_v) ->
 EndLevelIntermissionProcessor__init_1 = (this_v, p_gameCanvas) ->
     l_gameCanvas = p_gameCanvas
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     EndLevelIntermissionProcessor__initFields(this_v)
     EndLevelIntermissionProcessor__uset_gameCanvas(this_v, l_gameCanvas)
     return 0
@@ -38,12 +42,10 @@ EndLevelIntermissionProcessor__new_1 = (p_gameCanvas) ->
     EndLevelIntermissionProcessor__clinit()
     this_v = jnew(jcid_EndLevelIntermissionProcessor, jsize_EndLevelIntermissionProcessor)
     EndLevelIntermissionProcessor__init_1(this_v, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 EndLevelIntermissionProcessor__m_process_0 = (this_v) ->
     jm_processEndLevelIntermissionGameState_0(EndLevelIntermissionProcessor__uget_gameCanvas(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

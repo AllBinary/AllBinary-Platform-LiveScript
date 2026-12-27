@@ -18,9 +18,14 @@
 # jfield GameTickTimeDelayHelper timeDelta startTime lastStartTime
 GameTickTimeDelayHelper__sinit = 0
 GameTickTimeDelayHelper__clinit = ->
+    if (GameTickTimeDelayHelper__sinit == 2) then return jr_clinitErroneous(jcid_GameTickTimeDelayHelper)
     if (GameTickTimeDelayHelper__sinit != 0) then return 0
     GameTickTimeDelayHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameTickTimeDelayHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameTickTimeDelayHelper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ GameTickTimeDelayHelper__initFields = (this_v) ->
 GameTickTimeDelayHelper__init_1 = (this_v, p_startTime) ->
     l_startTime = p_startTime
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameTickTimeDelayHelper__initFields(this_v)
     GameTickTimeDelayHelper__uset_startTime(this_v, l_startTime)
     GameTickTimeDelayHelper__uset_lastStartTime(this_v, 0)
@@ -39,12 +43,10 @@ GameTickTimeDelayHelper__new_1 = (p_startTime) ->
     GameTickTimeDelayHelper__clinit()
     this_v = jnew(jcid_GameTickTimeDelayHelper, jsize_GameTickTimeDelayHelper)
     GameTickTimeDelayHelper__init_1(this_v, p_startTime)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameTickTimeDelayHelper__m_setStartTime_0 = (this_v) ->
     GameTickTimeDelayHelper__uset_startTime(this_v, System__s_currentTimeMillis_0())
-    if (jexc != 0) then return 0
     return GameTickTimeDelayHelper__uget_startTime(this_v)
     return 0
     0
@@ -53,7 +55,6 @@ GameTickTimeDelayHelper__m_loop_0 = (this_v) ->
         GameTickTimeDelayHelper__uset_timeDelta(this_v, 0)
     else
         GameTickTimeDelayHelper__uset_timeDelta(this_v, jlsub(System__s_currentTimeMillis_0(), GameTickTimeDelayHelper__uget_lastStartTime(this_v)))
-        if (jexc != 0) then return 0
     return 0
     0
 GameTickTimeDelayHelper__m_getTimeFromStart_0 = (this_v) ->

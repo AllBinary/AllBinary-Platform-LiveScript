@@ -37,11 +37,16 @@ DownloadItemsHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 DownloadItemsHelperFactory__clinit = ->
+    if (DownloadItemsHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_DownloadItemsHelperFactory)
     if (DownloadItemsHelperFactory__sinit != 0) then return 0
     DownloadItemsHelperFactory__sinit := 1
-    Object__clinit()
-    DownloadItemsHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_bbb853d01d81de5f"))
-    DownloadItemsHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_eea2cbbff5f3c1e1"))
+    try
+        Object__clinit()
+        DownloadItemsHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_bbb853d01d81de5f"))
+        DownloadItemsHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_eea2cbbff5f3c1e1"))
+    catch jx_clinit
+        DownloadItemsHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadItemsHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ DownloadItemsHelperFactory__initFields = (this_v) ->
     0
 DownloadItemsHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DownloadItemsHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ DownloadItemsHelperFactory__new_0 = ->
     DownloadItemsHelperFactory__clinit()
     this_v = jnew(jcid_DownloadItemsHelperFactory, jsize_DownloadItemsHelperFactory)
     DownloadItemsHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DownloadItemsHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+DownloadItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(DownloadItemsHelperFactory__uget_FACTORYNAME(this_v), DownloadItemsHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(DownloadItemsHelperFactory__uget_FACTORYNAME(this_v), DownloadItemsHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

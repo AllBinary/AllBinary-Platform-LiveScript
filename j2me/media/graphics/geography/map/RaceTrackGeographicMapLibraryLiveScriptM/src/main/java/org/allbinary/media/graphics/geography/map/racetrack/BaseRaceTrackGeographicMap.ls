@@ -18,14 +18,18 @@
 # jfield BaseRaceTrackGeographicMap logUtil raceTrackInfo raceTrackData miniGeographicMap
 BaseRaceTrackGeographicMap__sinit = 0
 BaseRaceTrackGeographicMap__clinit = ->
+    if (BaseRaceTrackGeographicMap__sinit == 2) then return jr_clinitErroneous(jcid_BaseRaceTrackGeographicMap)
     if (BaseRaceTrackGeographicMap__sinit != 0) then return 0
     BaseRaceTrackGeographicMap__sinit := 1
-    BasicGeographicMap__clinit()
+    try
+        BasicGeographicMap__clinit()
+    catch jx_clinit
+        BaseRaceTrackGeographicMap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseRaceTrackGeographicMap__initFields = (this_v) ->
     BaseRaceTrackGeographicMap__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BaseRaceTrackGeographicMap__init_7 = (this_v, p_raceTrackInfo, p_raceTrackData, p_tiledLayer, p_miniGeographicMap, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory) ->
@@ -37,49 +41,39 @@ BaseRaceTrackGeographicMap__init_7 = (this_v, p_raceTrackInfo, p_raceTrackData, 
     l_geographicMapCellPositionBaseFactory = p_geographicMapCellPositionBaseFactory
     l_geographicMapCellTypeFactory = p_geographicMapCellTypeFactory
     BasicGeographicMap__init_9(this_v, jm_getId_0(l_raceTrackInfo), jm_getName_0(l_raceTrackInfo), jm_getCellTypeIdToGeographicMapCellTypeArray_0(l_raceTrackData), l_tiledLayer, jm_getForegroundBasicColor_0(l_raceTrackInfo), jm_getBackgroundBasicColor_0(l_raceTrackInfo), l_geographicMapCellPositionFactoryInterface, l_geographicMapCellPositionBaseFactory, l_geographicMapCellTypeFactory)
-    if (jexc != 0) then return 0
     BaseRaceTrackGeographicMap__initFields(this_v)
     BaseRaceTrackGeographicMap__uset_raceTrackInfo(this_v, l_raceTrackInfo)
     BaseRaceTrackGeographicMap__uset_raceTrackData(this_v, l_raceTrackData)
     BaseRaceTrackGeographicMap__uset_miniGeographicMap(this_v, l_miniGeographicMap)
     l_miniTiledLayer = jm_getAllBinaryTiledLayer_0(BaseRaceTrackGeographicMap__uget_miniGeographicMap(this_v))
-    if (jexc != 0) then return 0
     if ((if (jm_getColumns_0(l_miniTiledLayer) != jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this_v))) then 1 else 0) != 0)
         l_error = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_a8e29e44da0fd7f6"))), jm_getColumns_0(l_miniTiledLayer)), jr_str(jr_lit("jls_c41912f75657b271"))), jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0(this_v))))
-        if (jexc != 0) then return 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(BaseRaceTrackGeographicMap__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_BaseRaceTrackGeographicMap_String(BaseRaceTrackGeographicMap__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
         jthrow(Exception__new_1(l_error))
-        if (jexc != 0) then return 0
     if ((if (jm_getRows_0(l_miniTiledLayer) != jm_getRows_0(jm_getGeographicMapCellPositionFactory_0(this_v))) then 1 else 0) != 0)
         l_error = jr_str(jr_lit("jls_26b292acc01d0d74"))
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(BaseRaceTrackGeographicMap__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_BaseRaceTrackGeographicMap_String(BaseRaceTrackGeographicMap__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
         jthrow(Exception__new_1(l_error))
-        if (jexc != 0) then return 0
     return 0
     0
 BaseRaceTrackGeographicMap__new_7 = (p_raceTrackInfo, p_raceTrackData, p_tiledLayer, p_miniGeographicMap, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory) ->
     BaseRaceTrackGeographicMap__clinit()
     this_v = jnew(jcid_BaseRaceTrackGeographicMap, jsize_BaseRaceTrackGeographicMap)
     BaseRaceTrackGeographicMap__init_7(this_v, p_raceTrackInfo, p_raceTrackData, p_tiledLayer, p_miniGeographicMap, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseRaceTrackGeographicMap__m_getRaceTrackInfo_0 = (this_v) ->
     return BaseRaceTrackGeographicMap__uget_raceTrackInfo(this_v)
     return 0
     0
-BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO = (this_v, p_aRaceTrackInfo) ->
+BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo = (this_v, p_aRaceTrackInfo) ->
     l_aRaceTrackInfo = p_aRaceTrackInfo
     BaseRaceTrackGeographicMap__uset_raceTrackInfo(this_v, l_aRaceTrackInfo)
     return 0
     0
-BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO = (this_v, p_miniBasicGeographicMap) ->
+BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO__xBasicGeographicMap = (this_v, p_miniBasicGeographicMap) ->
     l_miniBasicGeographicMap = p_miniBasicGeographicMap
     BaseRaceTrackGeographicMap__uset_miniGeographicMap(this_v, l_miniBasicGeographicMap)
     return 0
@@ -92,7 +86,7 @@ BaseRaceTrackGeographicMap__m_getRaceTrackData_0 = (this_v) ->
     return BaseRaceTrackGeographicMap__uget_raceTrackData(this_v)
     return 0
     0
-BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO = (this_v, p_raceTrackData) ->
+BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData = (this_v, p_raceTrackData) ->
     l_raceTrackData = p_raceTrackData
     BaseRaceTrackGeographicMap__uset_raceTrackData(this_v, l_raceTrackData)
     return 0
@@ -107,7 +101,6 @@ BaseRaceTrackGeographicMap__m_getName_0 = (this_v) ->
     0
 BaseRaceTrackGeographicMap__m_reset_0 = (this_v) ->
     BasicGeographicMap__m_reset_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BaseRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0 = (this_v) ->
@@ -119,9 +112,9 @@ BaseRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI = (this_v, p_c
     return BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(this_v, l_cellTypeId)
     return 0
     0
-BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO = (this_v, p_cellPosition) ->
+BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = (this_v, p_cellPosition) ->
     l_cellPosition = p_cellPosition
-    return BasicGeographicMap__m_getCellTypeAt_1__hO(this_v, l_cellPosition)
+    return BasicGeographicMap__m_getCellTypeAt_1__hO__xGeographicMapCellPosition(this_v, l_cellPosition)
     return 0
     0
 BaseRaceTrackGeographicMap__m_getForegroundBasicColor_0 = (this_v) ->

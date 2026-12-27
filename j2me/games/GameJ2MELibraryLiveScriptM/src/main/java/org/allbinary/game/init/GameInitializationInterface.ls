@@ -18,8 +18,14 @@
 # jabstract GameInitializationInterface init_3
 GameInitializationInterface__sinit = 0
 GameInitializationInterface__clinit = ->
+    if (GameInitializationInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameInitializationInterface)
     if (GameInitializationInterface__sinit != 0) then return 0
     GameInitializationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameInitializationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

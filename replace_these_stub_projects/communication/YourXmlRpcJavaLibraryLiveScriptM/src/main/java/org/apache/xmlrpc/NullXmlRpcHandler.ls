@@ -27,10 +27,15 @@ NullXmlRpcHandler__sset_NULL_XML_RPC_HANDLER = (v) ->
     return v
     0
 NullXmlRpcHandler__clinit = ->
+    if (NullXmlRpcHandler__sinit == 2) then return jr_clinitErroneous(jcid_NullXmlRpcHandler)
     if (NullXmlRpcHandler__sinit != 0) then return 0
     NullXmlRpcHandler__sinit := 1
-    Object__clinit()
-    NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER := NullXmlRpcHandler__new_0()
+    try
+        Object__clinit()
+        NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER := NullXmlRpcHandler__new_0()
+    catch jx_clinit
+        NullXmlRpcHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullXmlRpcHandler__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullXmlRpcHandler__initFields = (this_v) ->
     0
 NullXmlRpcHandler__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullXmlRpcHandler__initFields(this_v)
     0
 NullXmlRpcHandler__new_0 = ->
     NullXmlRpcHandler__clinit()
     this_v = jnew(jcid_NullXmlRpcHandler, jsize_NullXmlRpcHandler)
     NullXmlRpcHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullXmlRpcHandler__m_execute_2__pSO = (this_v, p_method, p_params) ->
+NullXmlRpcHandler__m_execute_2__pSO__xString_BasicArrayList = (this_v, p_method, p_params) ->
     l_method = p_method
     l_params = p_params
     return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())

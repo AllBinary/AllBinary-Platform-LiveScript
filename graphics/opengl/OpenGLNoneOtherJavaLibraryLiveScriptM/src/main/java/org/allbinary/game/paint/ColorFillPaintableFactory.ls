@@ -27,10 +27,15 @@ ColorFillPaintableFactory__sset_instance = (v) ->
     return v
     0
 ColorFillPaintableFactory__clinit = ->
+    if (ColorFillPaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_ColorFillPaintableFactory)
     if (ColorFillPaintableFactory__sinit != 0) then return 0
     ColorFillPaintableFactory__sinit := 1
-    Object__clinit()
-    ColorFillPaintableFactory__sv_instance := ColorFillPaintableFactory__new_0()
+    try
+        Object__clinit()
+        ColorFillPaintableFactory__sv_instance := ColorFillPaintableFactory__new_0()
+    catch jx_clinit
+        ColorFillPaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorFillPaintableFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ColorFillPaintableFactory__initFields = (this_v) ->
     0
 ColorFillPaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ColorFillPaintableFactory__initFields(this_v)
     0
 ColorFillPaintableFactory__new_0 = ->
     ColorFillPaintableFactory__clinit()
     this_v = jnew(jcid_ColorFillPaintableFactory, jsize_ColorFillPaintableFactory)
     ColorFillPaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorFillPaintableFactory__s_getInstance_0 = ->
@@ -53,11 +56,10 @@ ColorFillPaintableFactory__s_getInstance_0 = ->
     return ColorFillPaintableFactory__sget_instance()
     return 0
     0
-ColorFillPaintableFactory__m_getInstance_2__pOZ = (this_v, p_basicColor, p_forThreedCanvas) ->
+ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = (this_v, p_basicColor, p_forThreedCanvas) ->
     l_basicColor = p_basicColor
     l_forThreedCanvas = p_forThreedCanvas
     l_operatingSystem = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if (jm_isOverScan_0(l_operatingSystem) != 0)
         return OverScanColorFillPaintable__new_1(l_basicColor)
     else

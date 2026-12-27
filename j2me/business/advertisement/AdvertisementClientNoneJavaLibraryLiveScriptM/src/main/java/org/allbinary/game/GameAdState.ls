@@ -17,9 +17,14 @@
 # jclass GameAdState extends GameAdStateBase implements VirtualKeyboardEventListenerInterface
 GameAdState__sinit = 0
 GameAdState__clinit = ->
+    if (GameAdState__sinit == 2) then return jr_clinitErroneous(jcid_GameAdState)
     if (GameAdState__sinit != 0) then return 0
     GameAdState__sinit := 1
-    GameAdStateBase__clinit()
+    try
+        GameAdStateBase__clinit()
+    catch jx_clinit
+        GameAdState__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameAdState__initFields = (this_v) ->
@@ -28,27 +33,23 @@ GameAdState__initFields = (this_v) ->
 GameAdState__init_1 = (this_v, p_adConfiguration) ->
     l_adConfiguration = p_adConfiguration
     GameAdStateBase__init_1(this_v, l_adConfiguration)
-    if (jexc != 0) then return 0
     GameAdState__initFields(this_v)
-    jm_addListenerInterface_1__hO(VirtualKeyboardEventHandler__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xGameAdState(VirtualKeyboardEventHandler__s_getInstance_0(), this_v)
     return 0
     0
 GameAdState__new_1 = (p_adConfiguration) ->
     GameAdState__clinit()
     this_v = jnew(jcid_GameAdState, jsize_GameAdState)
     GameAdState__init_1(this_v, p_adConfiguration)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameAdState__m_onVirtualKeyboardEvent_1__pO = (this_v, p_virtualKeyboardEvent) ->
+GameAdState__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = (this_v, p_virtualKeyboardEvent) ->
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
     return 0
     0
-GameAdState__m_onEvent_1__pO = (this_v, p_eventObject) ->
+GameAdState__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    GameAdStateBase__m_onEvent_1__hO(this_v, l_eventObject)
-    if (jexc != 0) then return 0
+    GameAdStateBase__m_onEvent_1__hO__xAllBinaryEventObject(this_v, l_eventObject)
     return 0
     0
 

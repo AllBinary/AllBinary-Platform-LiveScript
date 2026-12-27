@@ -27,10 +27,15 @@ RaceTrackRoadsGeographicMapCellHistoryFactory__sset_geographicMapCellHistory = (
     return v
     0
 RaceTrackRoadsGeographicMapCellHistoryFactory__clinit = ->
+    if (RaceTrackRoadsGeographicMapCellHistoryFactory__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackRoadsGeographicMapCellHistoryFactory)
     if (RaceTrackRoadsGeographicMapCellHistoryFactory__sinit != 0) then return 0
     RaceTrackRoadsGeographicMapCellHistoryFactory__sinit := 1
-    Object__clinit()
-    RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory := GeographicMapCellHistory__new_0()
+    try
+        Object__clinit()
+        RaceTrackRoadsGeographicMapCellHistoryFactory__sv_geographicMapCellHistory := GeographicMapCellHistory__new_0()
+    catch jx_clinit
+        RaceTrackRoadsGeographicMapCellHistoryFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackRoadsGeographicMapCellHistoryFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ RaceTrackRoadsGeographicMapCellHistoryFactory__initFields = (this_v) ->
     0
 RaceTrackRoadsGeographicMapCellHistoryFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RaceTrackRoadsGeographicMapCellHistoryFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ RaceTrackRoadsGeographicMapCellHistoryFactory__new_0 = ->
     RaceTrackRoadsGeographicMapCellHistoryFactory__clinit()
     this_v = jnew(jcid_RaceTrackRoadsGeographicMapCellHistoryFactory, jsize_RaceTrackRoadsGeographicMapCellHistoryFactory)
     RaceTrackRoadsGeographicMapCellHistoryFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0 = ->

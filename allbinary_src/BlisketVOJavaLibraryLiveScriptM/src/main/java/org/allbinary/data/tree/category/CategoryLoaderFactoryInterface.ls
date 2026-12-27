@@ -17,8 +17,14 @@
 # jinterface CategoryLoaderFactoryInterface
 CategoryLoaderFactoryInterface__sinit = 0
 CategoryLoaderFactoryInterface__clinit = ->
+    if (CategoryLoaderFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryLoaderFactoryInterface)
     if (CategoryLoaderFactoryInterface__sinit != 0) then return 0
     CategoryLoaderFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryLoaderFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

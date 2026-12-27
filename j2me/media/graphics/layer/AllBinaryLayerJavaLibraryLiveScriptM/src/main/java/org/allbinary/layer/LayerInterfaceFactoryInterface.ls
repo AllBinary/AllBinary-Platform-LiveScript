@@ -18,8 +18,14 @@
 # jabstract LayerInterfaceFactoryInterface getNextInstance_4
 LayerInterfaceFactoryInterface__sinit = 0
 LayerInterfaceFactoryInterface__clinit = ->
+    if (LayerInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerInterfaceFactoryInterface)
     if (LayerInterfaceFactoryInterface__sinit != 0) then return 0
     LayerInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

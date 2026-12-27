@@ -17,9 +17,14 @@
 # jclass InterfaceUtil extends Object
 InterfaceUtil__sinit = 0
 InterfaceUtil__clinit = ->
+    if (InterfaceUtil__sinit == 2) then return jr_clinitErroneous(jcid_InterfaceUtil)
     if (InterfaceUtil__sinit != 0) then return 0
     InterfaceUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InterfaceUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InterfaceUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ InterfaceUtil__initFields = (this_v) ->
     0
 InterfaceUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InterfaceUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ InterfaceUtil__new_0 = ->
     InterfaceUtil__clinit()
     this_v = jnew(jcid_InterfaceUtil, jsize_InterfaceUtil)
     InterfaceUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InterfaceUtil__s_viewAll_2__pOS = (p_myClass, p_lineBreak) ->
@@ -43,15 +46,10 @@ InterfaceUtil__s_viewAll_2__pOS = (p_myClass, p_lineBreak) ->
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_interfaces = jm_getInterfaces_0(l_myClass)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_lineBreak)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d1dbb10494dfd2be")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_lineBreak)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N66867 = 1
     loop
@@ -59,12 +57,8 @@ InterfaceUtil__s_viewAll_2__pOS = (p_myClass, p_lineBreak) ->
         jfirst_N66867 = 0
         if (!((if (l_index < jr_alen(l_interfaces)) then 1 else 0) != 0)) then break
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e0426d6a3fe00b10")))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_interfaces, l_index)))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -80,7 +74,6 @@ InterfaceUtil__s_getClass_2__pSA = (p_interfaceName, p_interfaces) ->
             jfirst_N67238 = 0
             if (!((if (l_index < jr_alen(l_interfaces)) then 1 else 0) != 0)) then break
             if ((if (jm_indexOf_1__hS(jm_getName_0(jr_aget(l_interfaces, l_index)), l_interfaceName) >= 0) then 1 else 0) != 0) then return jr_aget(l_interfaces, l_index)
-        if (jexc != 0) then return 0
     return 0
     return 0
     0
@@ -89,7 +82,6 @@ InterfaceUtil__s_isImplemented_2__pOO = (p_clazz, p_anyType) ->
     l_clazz = p_clazz
     l_anyType = p_anyType
     l_classes = jm_getInterfaces_0(jr_classNameOf(l_anyType))
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N67567 = 1
     loop
@@ -97,7 +89,6 @@ InterfaceUtil__s_isImplemented_2__pOO = (p_clazz, p_anyType) ->
         jfirst_N67567 = 0
         if (!((if (l_index < jr_alen(l_classes)) then 1 else 0) != 0)) then break
         if ((if (jm_compareTo_1__hS(jm_getName_0(l_clazz), jm_getName_0(jr_aget(l_classes, l_index))) == 0) then 1 else 0) != 0) then return 1
-    if (jexc != 0) then return 0
     return 0
     return 0
     0
@@ -106,7 +97,6 @@ InterfaceUtil__s_isImplemented_2__pSO = (p_className, p_anyType) ->
     l_className = p_className
     l_anyType = p_anyType
     l_classes = jm_getInterfaces_0(jr_classNameOf(l_anyType))
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N67856 = 1
     loop
@@ -114,7 +104,6 @@ InterfaceUtil__s_isImplemented_2__pSO = (p_className, p_anyType) ->
         jfirst_N67856 = 0
         if (!((if (l_index < jr_alen(l_classes)) then 1 else 0) != 0)) then break
         if ((if (jm_indexOf_1__hS(jm_getName_0(jr_aget(l_classes, l_index)), l_className) == 0) then 1 else 0) != 0) then return 1
-    if (jexc != 0) then return 0
     return 0
     return 0
     0
@@ -123,11 +112,8 @@ InterfaceUtil__s_isImplementedView_2__pOO = (p_clazz, p_anyType) ->
     l_clazz = p_clazz
     l_anyType = p_anyType
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_classes = jm_getInterfaces_0(jr_classNameOf(l_anyType))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_050d327a9064af0e")))
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N68210 = 1
     loop
@@ -135,16 +121,10 @@ InterfaceUtil__s_isImplementedView_2__pOO = (p_clazz, p_anyType) ->
         jfirst_N68210 = 0
         if (!((if (l_index < jr_alen(l_classes)) then 1 else 0) != 0)) then break
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_clazz))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_050ebdccf932331f")))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_classes, l_index)))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_classes, l_index)))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

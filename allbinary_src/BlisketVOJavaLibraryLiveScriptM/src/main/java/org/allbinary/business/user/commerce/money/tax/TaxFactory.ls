@@ -28,19 +28,21 @@ TaxFactory__sset_instance = (v) ->
     return v
     0
 TaxFactory__clinit = ->
+    if (TaxFactory__sinit == 2) then return jr_clinitErroneous(jcid_TaxFactory)
     if (TaxFactory__sinit != 0) then return 0
     TaxFactory__sinit := 1
-    Object__clinit()
-    TaxFactory__sv_instance := TaxFactory__new_0()
+    try
+        Object__clinit()
+        TaxFactory__sv_instance := TaxFactory__new_0()
+    catch jx_clinit
+        TaxFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TaxFactory__initFields = (this_v) ->
     TaxFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     TaxFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     TaxFactory__uset_TAXATIONFILENAME(this_v, jr_str(jr_lit("jls_50867d73babff1f4")))
-    if (jexc != 0) then return 0
     return 0
     0
 TaxFactory__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ TaxFactory__s_getInstance_0 = ->
     0
 TaxFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TaxFactory__initFields(this_v)
     return 0
     0
@@ -58,66 +59,42 @@ TaxFactory__new_0 = ->
     TaxFactory__clinit()
     this_v = jnew(jcid_TaxFactory, jsize_TaxFactory)
     TaxFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TaxFactory__m_getInstance_2__pOO = (this_v, p_abeClientInformation, p_storeFrontInterface) ->
+TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = (this_v, p_abeClientInformation, p_storeFrontInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_storeFrontInterface = p_storeFrontInterface
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_aa82f62a3b773f2a")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a33d857d048d57b")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_abPath = AbPath__new_2(jm_toString_0(l_stringBuffer), TaxFactory__uget_TAXATIONFILENAME(this_v))
-    if (jexc != 0) then return 0
     l_transformInfoObjectConfigData = TransformInfoObjectConfigData__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_transformInfoObjectConfigData), jgetf_ENCRYPTED_EXTENSION(l_transformInfoObjectConfigData)), l_abPath)
-    if (jexc != 0) then return 0
+    l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_transformInfoObjectConfigData), jgetf_ENCRYPTED_EXTENSION(l_transformInfoObjectConfigData)), l_abPath)
     l_document = DomDocumentHelper__s_create_1__hS(l_data)
-    if (jexc != 0) then return 0
     l_taxNameNodeList = jm_getElementsByTagName_1__hS(l_document, TaxData__sget_NAME())
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N73078 = 1
+    jfirst_N74322 = 1
     loop
-        if (!(jfirst_N73078 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73078 = 0
+        if (!(jfirst_N74322 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N74322 = 0
         if (!((if (l_index < jm_getLength_0(l_taxNameNodeList)) then 1 else 0) != 0)) then break
         l_node = jm_item_1__hI(l_taxNameNodeList, l_index)
-        if (jexc != 0) then break
         l_nodeList = jm_getChildNodes_0(l_node)
-        if (jexc != 0) then break
         if ((if (l_nodeList != 0) then 1 else 0) != 0)
-            l_classNameNode = DomSearchHelper__s_getNode_2__hSO(DynamicObjectData__sget_NAME(), l_nodeList)
-            if (jexc != 0) then break
+            l_classNameNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(DynamicObjectData__sget_NAME(), l_nodeList)
             if ((if (l_classNameNode != 0) then 1 else 0) != 0)
-                l_className = DomNodeHelper__s_getTextNodeValue_1__hO(l_classNameNode)
-                if (jexc != 0) then break
-                return jm_getInstance_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
+                l_className = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_classNameNode)
+                return jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
             else
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_6cc8399f78cc23ac")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)))
-                    if (jexc != 0) then break
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TaxFactory_String(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_6cc8399f78cc23ac")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)))
         else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_dfb7dce34da72883")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TaxFactory_String(TaxFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_dfb7dce34da72883")), this_v, jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this_v)))
     return SimpleStateTaxModule__new_0()
     return 0
     0

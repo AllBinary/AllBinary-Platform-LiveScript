@@ -18,16 +18,19 @@
 # jfield GameNotificationEvent string seconds basicColor removeable
 GameNotificationEvent__sinit = 0
 GameNotificationEvent__clinit = ->
+    if (GameNotificationEvent__sinit == 2) then return jr_clinitErroneous(jcid_GameNotificationEvent)
     if (GameNotificationEvent__sinit != 0) then return 0
     GameNotificationEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        GameNotificationEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameNotificationEvent__initFields = (this_v) ->
     GameNotificationEvent__uset_string(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GameNotificationEvent__uset_basicColor(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameNotificationEvent__init_5 = (this_v, p_anyType, p_string, p_seconds, p_basicColor, p_permanent) ->
@@ -37,13 +40,10 @@ GameNotificationEvent__init_5 = (this_v, p_anyType, p_string, p_seconds, p_basic
     l_basicColor = p_basicColor
     l_permanent = p_permanent
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     GameNotificationEvent__initFields(this_v)
     jm_setString_1__hS(this_v, l_string)
-    if (jexc != 0) then return 0
     GameNotificationEvent__uset_seconds(this_v, l_seconds)
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     GameNotificationEvent__uset_removeable(this_v, l_permanent)
     return 0
     0
@@ -51,7 +51,6 @@ GameNotificationEvent__new_5 = (p_anyType, p_string, p_seconds, p_basicColor, p_
     GameNotificationEvent__clinit()
     this_v = jnew(jcid_GameNotificationEvent, jsize_GameNotificationEvent)
     GameNotificationEvent__init_5(this_v, p_anyType, p_string, p_seconds, p_basicColor, p_permanent)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameNotificationEvent__m_getString_0 = (this_v) ->
@@ -75,7 +74,7 @@ GameNotificationEvent__m_setString_1__pS = (this_v, p_string) ->
     GameNotificationEvent__uset_string(this_v, l_string)
     return 0
     0
-GameNotificationEvent__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+GameNotificationEvent__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     GameNotificationEvent__uset_basicColor(this_v, l_basicColor)
     return 0

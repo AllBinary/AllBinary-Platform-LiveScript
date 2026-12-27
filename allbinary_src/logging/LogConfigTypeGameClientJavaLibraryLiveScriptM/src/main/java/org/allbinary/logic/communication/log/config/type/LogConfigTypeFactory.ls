@@ -28,19 +28,21 @@ LogConfigTypeFactory__sset_instance = (v) ->
     return v
     0
 LogConfigTypeFactory__clinit = ->
+    if (LogConfigTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigTypeFactory)
     if (LogConfigTypeFactory__sinit != 0) then return 0
     LogConfigTypeFactory__sinit := 1
-    Object__clinit()
-    LogConfigTypeFactory__sv_instance := LogConfigTypeFactory__new_0()
+    try
+        Object__clinit()
+        LogConfigTypeFactory__sv_instance := LogConfigTypeFactory__new_0()
+    catch jx_clinit
+        LogConfigTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigTypeFactory__initFields = (this_v) ->
     LogConfigTypeFactory__uset_NO_DESCRIPTION(this_v, jr_str(jr_lit("jls_caa4e339b75b30f8")))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_OS(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_509bded7a882f0f3")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_FACTORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_da74eaa5a8a34527")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigTypeFactory__s_getInstance_0 = ->
@@ -50,19 +52,15 @@ LogConfigTypeFactory__s_getInstance_0 = ->
     0
 LogConfigTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__initFields(this_v)
-    jm_add_1__hO(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_OS(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_FACTORYERROR(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_OS(this_v))
+    jm_add_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), LogConfigTypeFactory__uget_FACTORYERROR(this_v))
     return 0
     0
 LogConfigTypeFactory__new_0 = ->
     LogConfigTypeFactory__clinit()
     this_v = jnew(jcid_LogConfigTypeFactory, jsize_LogConfigTypeFactory)
     LogConfigTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

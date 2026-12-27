@@ -17,9 +17,14 @@
 # jclass TransformHttpRequestDocumentFactory extends Object
 TransformHttpRequestDocumentFactory__sinit = 0
 TransformHttpRequestDocumentFactory__clinit = ->
+    if (TransformHttpRequestDocumentFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformHttpRequestDocumentFactory)
     if (TransformHttpRequestDocumentFactory__sinit != 0) then return 0
     TransformHttpRequestDocumentFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformHttpRequestDocumentFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformHttpRequestDocumentFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TransformHttpRequestDocumentFactory__initFields = (this_v) ->
     0
 TransformHttpRequestDocumentFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformHttpRequestDocumentFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TransformHttpRequestDocumentFactory__new_0 = ->
     TransformHttpRequestDocumentFactory__clinit()
     this_v = jnew(jcid_TransformHttpRequestDocumentFactory, jsize_TransformHttpRequestDocumentFactory)
     TransformHttpRequestDocumentFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformHttpRequestDocumentFactory__s_getInstance_2__pOO = (p_pageContext, p_weblisketSession) ->

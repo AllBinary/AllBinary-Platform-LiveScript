@@ -87,8 +87,14 @@
 # jabstract PaymentGatewayInterface toVector_1
 PaymentGatewayInterface__sinit = 0
 PaymentGatewayInterface__clinit = ->
+    if (PaymentGatewayInterface__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewayInterface)
     if (PaymentGatewayInterface__sinit != 0) then return 0
     PaymentGatewayInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PaymentGatewayInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

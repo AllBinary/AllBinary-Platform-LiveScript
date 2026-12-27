@@ -28,20 +28,23 @@ OutputTypeData__sset_instance = (v) ->
     return v
     0
 OutputTypeData__clinit = ->
+    if (OutputTypeData__sinit == 2) then return jr_clinitErroneous(jcid_OutputTypeData)
     if (OutputTypeData__sinit != 0) then return 0
     OutputTypeData__sinit := 1
-    Object__clinit()
-    OutputTypeData__sv_instance := OutputTypeData__new_0()
+    try
+        Object__clinit()
+        OutputTypeData__sv_instance := OutputTypeData__new_0()
+    catch jx_clinit
+        OutputTypeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OutputTypeData__initFields = (this_v) ->
     OutputTypeData__uset_NAME(this_v, jr_str(jr_lit("jls_3c43e922b71ff09b")))
-    if (jexc != 0) then return 0
     return 0
     0
 OutputTypeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OutputTypeData__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ OutputTypeData__new_0 = ->
     OutputTypeData__clinit()
     this_v = jnew(jcid_OutputTypeData, jsize_OutputTypeData)
     OutputTypeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OutputTypeData__s_getInstance_0 = ->

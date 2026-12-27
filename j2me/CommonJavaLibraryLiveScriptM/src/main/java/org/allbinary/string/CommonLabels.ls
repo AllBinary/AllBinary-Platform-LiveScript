@@ -28,55 +28,43 @@ CommonLabels__sset_instance = (v) ->
     return v
     0
 CommonLabels__clinit = ->
+    if (CommonLabels__sinit == 2) then return jr_clinitErroneous(jcid_CommonLabels)
     if (CommonLabels__sinit != 0) then return 0
     CommonLabels__sinit := 1
-    Object__clinit()
-    CommonLabels__sv_instance := CommonLabels__new_0()
+    try
+        Object__clinit()
+        CommonLabels__sv_instance := CommonLabels__new_0()
+    catch jx_clinit
+        CommonLabels__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonLabels__initFields = (this_v) ->
     CommonLabels__uset_WIDTH_LABEL(this_v, jr_str(jr_lit("jls_404b0695ebe0088f")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_HEIGHT_LABEL(this_v, jr_str(jr_lit("jls_a6cd2f8a2efcf8e5")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_END_LABEL(this_v, jr_str(jr_lit("jls_1ea65a061fba19a8")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_TOTAL_LABEL(this_v, jr_str(jr_lit("jls_16f0c58fe8ab41fb")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_INDEX_LABEL(this_v, jr_str(jr_lit("jls_52a8394ecfcca6bb")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_START_LABEL(this_v, jr_str(jr_lit("jls_8115e26712293563")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_COMMAND_LABEL(this_v, jr_str(jr_lit("jls_39adce6ba742527c")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_NAME_LABEL(this_v, jr_str(jr_lit("jls_5e76f9640107b2bb")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_START(this_v, CommonLabels__uget_START_LABEL(this_v))
-    if (jexc != 0) then return 0
     CommonLabels__uset_ELAPSED(this_v, jr_str(jr_lit("jls_44b1c01a1b9e3024")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_CURRENT(this_v, jr_str(jr_lit("jls_82f0d275fd6b8385")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_NEXT(this_v, jr_str(jr_lit("jls_ec712b563f364bfb")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_ITEM_LABEL(this_v, jr_str(jr_lit("jls_0e76ec43a60dd125")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_RESULT_(this_v, jr_str(jr_lit("jls_522f603515d8c01e")))
-    if (jexc != 0) then return 0
     CommonLabels__uset_COLON_SEP(this_v, jr_str(jr_lit("jls_abaf7f90ca55c977")))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonLabels__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommonLabels__initFields(this_v)
     0
 CommonLabels__new_0 = ->
     CommonLabels__clinit()
     this_v = jnew(jcid_CommonLabels, jsize_CommonLabels)
     CommonLabels__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommonLabels__s_getInstance_0 = ->

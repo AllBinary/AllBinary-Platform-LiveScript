@@ -18,21 +18,23 @@
 # jfield FedExShippingModule name description
 FedExShippingModule__sinit = 0
 FedExShippingModule__clinit = ->
+    if (FedExShippingModule__sinit == 2) then return jr_clinitErroneous(jcid_FedExShippingModule)
     if (FedExShippingModule__sinit != 0) then return 0
     FedExShippingModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FedExShippingModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FedExShippingModule__initFields = (this_v) ->
     FedExShippingModule__uset_name(this_v, jr_str(jr_lit("jls_69b224b440454b65")))
-    if (jexc != 0) then return 0
     FedExShippingModule__uset_description(this_v, jr_str(jr_lit("jls_81026d5544db1aa0")))
-    if (jexc != 0) then return 0
     return 0
     0
 FedExShippingModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FedExShippingModule__initFields(this_v)
     return 0
     0
@@ -40,10 +42,9 @@ FedExShippingModule__new_0 = ->
     FedExShippingModule__clinit()
     this_v = jnew(jcid_FedExShippingModule, jsize_FedExShippingModule)
     FedExShippingModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-FedExShippingModule__m_getCost_1__pO = (this_v, p_order) ->
+FedExShippingModule__m_getCost_1__pO__xOrderInterface = (this_v, p_order) ->
     l_order = p_order
     return Money__new_0()
     return 0

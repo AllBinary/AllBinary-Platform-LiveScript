@@ -17,9 +17,14 @@
 # jclass SelectionToolFactory extends Object implements GraphicsItemInterfaceFactoryInterface
 SelectionToolFactory__sinit = 0
 SelectionToolFactory__clinit = ->
+    if (SelectionToolFactory__sinit == 2) then return jr_clinitErroneous(jcid_SelectionToolFactory)
     if (SelectionToolFactory__sinit != 0) then return 0
     SelectionToolFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SelectionToolFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectionToolFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ SelectionToolFactory__initFields = (this_v) ->
     0
 SelectionToolFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SelectionToolFactory__initFields(this_v)
     0
 SelectionToolFactory__new_0 = ->
     SelectionToolFactory__clinit()
     this_v = jnew(jcid_SelectionToolFactory, jsize_SelectionToolFactory)
     SelectionToolFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SelectionToolFactory__m_getInstance_1__pO = (this_v, p_canvasJPanel) ->
+SelectionToolFactory__m_getInstance_1__pO__xCanvasJPanel = (this_v, p_canvasJPanel) ->
     l_canvasJPanel = p_canvasJPanel
     return SelectionTool__new_1(l_canvasJPanel)
     return 0

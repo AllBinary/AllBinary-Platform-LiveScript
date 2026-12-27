@@ -27,10 +27,15 @@ MineVectorData__sset_points = (v) ->
     return v
     0
 MineVectorData__clinit = ->
+    if (MineVectorData__sinit == 2) then return jr_clinitErroneous(jcid_MineVectorData)
     if (MineVectorData__sinit != 0) then return 0
     MineVectorData__sinit := 1
-    Object__clinit()
-    MineVectorData__sv_points := jr_arrayOfL([jr_arrayOfL([jr_arrayOfL([10, 5]), jr_arrayOfL([2, 6]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([2, 2]), jr_arrayOfL([10, 9]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([10, 2]), jr_arrayOfL([2, 9]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([2, 5]), jr_arrayOfL([10, 6]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([7, 9]), jr_arrayOfL([5, 2]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([7, 2]), jr_arrayOfL([5, 9]), jr_arrayOfL([1000, 1000])])])
+    try
+        Object__clinit()
+        MineVectorData__sv_points := jr_arrayOfL([jr_arrayOfL([jr_arrayOfL([10, 5]), jr_arrayOfL([2, 6]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([2, 2]), jr_arrayOfL([10, 9]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([10, 2]), jr_arrayOfL([2, 9]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([2, 5]), jr_arrayOfL([10, 6]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([7, 9]), jr_arrayOfL([5, 2]), jr_arrayOfL([1000, 1000]), jr_arrayOfL([7, 2]), jr_arrayOfL([5, 9]), jr_arrayOfL([1000, 1000])])])
+    catch jx_clinit
+        MineVectorData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MineVectorData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ MineVectorData__initFields = (this_v) ->
     0
 MineVectorData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MineVectorData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ MineVectorData__new_0 = ->
     MineVectorData__clinit()
     this_v = jnew(jcid_MineVectorData, jsize_MineVectorData)
     MineVectorData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

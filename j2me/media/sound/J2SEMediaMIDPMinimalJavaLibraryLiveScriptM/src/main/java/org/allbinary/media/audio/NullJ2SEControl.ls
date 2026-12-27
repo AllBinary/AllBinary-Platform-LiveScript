@@ -14,12 +14,17 @@
 # 
 # Generated Code Do Not Modify
 # jpackage org.allbinary.media.audio
-# jclass NullJ2SEControl extends Control
+# jclass NullJ2SEControl extends SoundControl
 NullJ2SEControl__sinit = 0
 NullJ2SEControl__clinit = ->
+    if (NullJ2SEControl__sinit == 2) then return jr_clinitErroneous(jcid_NullJ2SEControl)
     if (NullJ2SEControl__sinit != 0) then return 0
     NullJ2SEControl__sinit := 1
-    Control__clinit()
+    try
+        SoundControl__clinit()
+    catch jx_clinit
+        NullJ2SEControl__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullJ2SEControl__initFields = (this_v) ->
@@ -27,8 +32,7 @@ NullJ2SEControl__initFields = (this_v) ->
     0
 NullJ2SEControl__init_1 = (this_v, p_type) ->
     l_type = p_type
-    Control__init_1(this_v, l_type)
-    if (jexc != 0) then return 0
+    SoundControl__init_1(this_v, l_type)
     NullJ2SEControl__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ NullJ2SEControl__new_1 = (p_type) ->
     NullJ2SEControl__clinit()
     this_v = jnew(jcid_NullJ2SEControl, jsize_NullJ2SEControl)
     NullJ2SEControl__init_1(this_v, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -28,37 +28,34 @@ GameConfigurationUtil__sset_instance = (v) ->
     return v
     0
 GameConfigurationUtil__clinit = ->
+    if (GameConfigurationUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameConfigurationUtil)
     if (GameConfigurationUtil__sinit != 0) then return 0
     GameConfigurationUtil__sinit := 1
-    Object__clinit()
-    GameConfigurationUtil__sv_instance := GameConfigurationUtil__new_0()
+    try
+        Object__clinit()
+        GameConfigurationUtil__sv_instance := GameConfigurationUtil__new_0()
+    catch jx_clinit
+        GameConfigurationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameConfigurationUtil__initFields = (this_v) ->
     GameConfigurationUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_GAUGE_UPDATE(this_v, jr_str(jr_lit("jls_0c3af209b056fc79")))
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_FROM(this_v, jr_str(jr_lit("jls_28143d9655da1b13")))
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_TO(this_v, jr_str(jr_lit("jls_1103767f1c8dad6f")))
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_COMPETITION_VALUE(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 GameConfigurationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameConfigurationUtil__initFields(this_v)
     0
 GameConfigurationUtil__new_0 = ->
     GameConfigurationUtil__clinit()
     this_v = jnew(jcid_GameConfigurationUtil, jsize_GameConfigurationUtil)
     GameConfigurationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameConfigurationUtil__s_getInstance_0 = ->
@@ -66,129 +63,83 @@ GameConfigurationUtil__s_getInstance_0 = ->
     return GameConfigurationUtil__sget_instance()
     return 0
     0
-GameConfigurationUtil__m_change_2__pOO = (this_v, p_gameOptionsForm, p_gauge) ->
+GameConfigurationUtil__m_change_2__pOO__xGameOptionsForm_GameConfigurationGauge = (this_v, p_gameOptionsForm, p_gauge) ->
     l_gameOptionsForm = p_gameOptionsForm
     l_gauge = p_gauge
-    jm_update_1__hO(this_v, l_gauge)
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xGameConfigurationGauge(this_v, l_gauge)
     l_gameConfigurationSingleton = GameConfigurationSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameConfiguration = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
-    if (jexc != 0) then return 0
-    jm_updateChallange_2__hOO(this_v, l_gameOptionsForm, l_gameConfiguration)
-    if (jexc != 0) then return 0
+    jm_updateChallange_2__hOO__xGameOptionsForm_GameConfiguration(this_v, l_gameOptionsForm, l_gameConfiguration)
     return 0
     0
-GameConfigurationUtil__m_update_1__pO = (this_v, p_gauge) ->
+GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge = (this_v, p_gauge) ->
     l_gauge = p_gauge
     l_gameConfigurationSingleton = GameConfigurationSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameConfiguration = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
-    if (jexc != 0) then return 0
     l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_value = jm_getAt_1__hU(l_smallIntegerSingletonFactory, ji((jm_getValue_0(l_gauge) + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-    if (jexc != 0) then return 0
+    l_value = jm_getAt_1__hI(l_smallIntegerSingletonFactory, ji((jm_getValue_0(l_gauge) + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_GAUGE_UPDATE(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_FROM(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(l_gameConfiguration)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(l_value))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_setValue_1__hO(l_gameConfiguration, l_value)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameConfigurationUtil_String(GameConfigurationUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this_v)))
+    jm_setValue_1__hO__xInteger(l_gameConfiguration, l_value)
     return 0
     0
-GameConfigurationUtil__m_setDefault_1__pO = (this_v, p_gauge) ->
+GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge = (this_v, p_gauge) ->
     l_gauge = p_gauge
     l_gameConfigurationSingleton = GameConfigurationSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameConfiguration = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2af267835d85548d")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameConfigurationUtil_String(GameConfigurationUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
     jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-    if (jexc != 0) then return 0
-    jm_setValue_1__hU(l_gameConfiguration, jm_getDefaultValue_0(l_gameConfiguration))
-    if (jexc != 0) then return 0
+    jm_setValue_1__hO__xInteger(l_gameConfiguration, jm_getDefaultValue_0(l_gameConfiguration))
     return 0
     0
-GameConfigurationUtil__m_updateChallange_2__pOO = (this_v, p_gameOptionsForm, p_gameConfiguration) ->
+GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = (this_v, p_gameOptionsForm, p_gameConfiguration) ->
     l_gameOptionsForm = p_gameOptionsForm
     l_gameConfiguration = p_gameConfiguration
     l_gameConfigurationSingleton = GameConfigurationSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameConfigurationCentral = GameConfigurationCentral__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then 1 else 0) != 0)
-        jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this_v), jgetf_START(GameConfigurationUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f7afe02c9cabdc91")))
-        if (jexc != 0) then return 0
-        jm_setValue_1__hU(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
-        if (jexc != 0) then return 0
-        jm_setValue_1__hU(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
-        if (jexc != 0) then return 0
-        jm_setValue_1__hU(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
-        if (jexc != 0) then return 0
-        jm_setValue_1__hU(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GameConfigurationUtil_String(GameConfigurationUtil__uget_logUtil(this_v), jgetf_START(GameConfigurationUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f7afe02c9cabdc91")))
+        jm_setValue_1__hO__xInteger(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
+        jm_setValue_1__hO__xInteger(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
+        jm_setValue_1__hO__xInteger(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
+        jm_setValue_1__hO__xInteger(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral), jm_getValue_0(l_gameConfiguration))
         l_size = jm_size_0(l_gameOptionsForm)
-        if (jexc != 0) then return 0
         l_index = 0
-        jfirst_N79827 = 1
+        jfirst_N81083 = 1
         loop
-            if (!(jfirst_N79827 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N79827 = 0
+            if (!(jfirst_N81083 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N81083 = 0
             if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
             l_item = jm_get_1__hI(l_gameOptionsForm, l_index)
-            if (jexc != 0) then break
             if (jisa(jclass(l_item), jcid_GameConfigurationGauge) != 0)
                 l_gauge = l_item
                 l_name = jm_getLabel_0(l_item)
-                if (jexc != 0) then break
                 l_nextGameConfiguration = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, l_name)
-                if (jexc != 0) then break
                 if ((if (l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral)) then 1 else 0) != 0)
                     jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-                    if (jexc != 0) then break
                 else if ((if (l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then 1 else 0) != 0)
                     jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-                    if (jexc != 0) then break
                 else if ((if (l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then 1 else 0) != 0)
                     jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-                    if (jexc != 0) then break
                 else if ((if (l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then 1 else 0) != 0)
                     jm_setValue_1__hI(l_gauge, ji((jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))))
-                    if (jexc != 0) then break
-        if (jexc != 0) then return 0
     return 0
     0
 GameConfigurationUtil__m_updateCompetitionValue_0 = (this_v) ->
-    jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil(this_v), jgetf_START(GameConfigurationUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_de21100276af5852")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameConfigurationUtil_String(GameConfigurationUtil__uget_logUtil(this_v), jgetf_START(GameConfigurationUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_de21100276af5852")))
     l_gameConfigurationCentral = GameConfigurationCentral__s_getInstance_0()
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_COMPETITION_VALUE(this_v, ji((ji((ji((jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) + jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))))) + jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))))) + jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))))))
-    if (jexc != 0) then return 0
     GameConfigurationUtil__uset_COMPETITION_VALUE(this_v, (jishr(GameConfigurationUtil__uget_COMPETITION_VALUE(this_v), 2)))
     return 0
     0

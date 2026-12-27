@@ -3,9 +3,14 @@
 # jclass CollisionProcessor extends Object
 CollisionProcessor__sinit = 0
 CollisionProcessor__clinit = ->
+    if (CollisionProcessor__sinit == 2) then return jr_clinitErroneous(jcid_CollisionProcessor)
     if (CollisionProcessor__sinit != 0) then return 0
     CollisionProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CollisionProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollisionProcessor__initFields = (this_v) ->
@@ -13,17 +18,15 @@ CollisionProcessor__initFields = (this_v) ->
     0
 CollisionProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CollisionProcessor__initFields(this_v)
     0
 CollisionProcessor__new_0 = ->
     CollisionProcessor__clinit()
     this_v = jnew(jcid_CollisionProcessor, jsize_CollisionProcessor)
     CollisionProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CollisionProcessor__m_isCollision_2__pOO = (this_v, p_myLayer, p_myLayer2) ->
+CollisionProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = (this_v, p_myLayer, p_myLayer2) ->
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
     return 0

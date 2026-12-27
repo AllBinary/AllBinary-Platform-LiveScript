@@ -18,9 +18,14 @@
 # jfield MultipleScrollSelectionFormRectPaintable multipleScrollSelectionForm
 MultipleScrollSelectionFormRectPaintable__sinit = 0
 MultipleScrollSelectionFormRectPaintable__clinit = ->
+    if (MultipleScrollSelectionFormRectPaintable__sinit == 2) then return jr_clinitErroneous(jcid_MultipleScrollSelectionFormRectPaintable)
     if (MultipleScrollSelectionFormRectPaintable__sinit != 0) then return 0
     MultipleScrollSelectionFormRectPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        MultipleScrollSelectionFormRectPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultipleScrollSelectionFormRectPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ MultipleScrollSelectionFormRectPaintable__initFields = (this_v) ->
 MultipleScrollSelectionFormRectPaintable__init_1 = (this_v, p_multipleScrollSelectionForm) ->
     l_multipleScrollSelectionForm = p_multipleScrollSelectionForm
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     MultipleScrollSelectionFormRectPaintable__initFields(this_v)
     MultipleScrollSelectionFormRectPaintable__uset_multipleScrollSelectionForm(this_v, l_multipleScrollSelectionForm)
     return 0
@@ -38,13 +42,11 @@ MultipleScrollSelectionFormRectPaintable__new_1 = (p_multipleScrollSelectionForm
     MultipleScrollSelectionFormRectPaintable__clinit()
     this_v = jnew(jcid_MultipleScrollSelectionFormRectPaintable, jsize_MultipleScrollSelectionFormRectPaintable)
     MultipleScrollSelectionFormRectPaintable__init_1(this_v, p_multipleScrollSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+MultipleScrollSelectionFormRectPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_fillRect_1__hO(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_fillRect_1__hO__xGraphics(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm(this_v), l_graphics)
     return 0
     0
 

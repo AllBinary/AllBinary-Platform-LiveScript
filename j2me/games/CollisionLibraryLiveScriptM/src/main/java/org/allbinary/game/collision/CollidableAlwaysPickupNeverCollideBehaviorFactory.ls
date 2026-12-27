@@ -28,27 +28,29 @@ CollidableAlwaysPickupNeverCollideBehaviorFactory__sset_instanceC = (v) ->
     return v
     0
 CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit = ->
+    if (CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit == 2) then return jr_clinitErroneous(jcid_CollidableAlwaysPickupNeverCollideBehaviorFactory)
     if (CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit != 0) then return 0
     CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit := 1
-    CollidableBaseBehaviorFactory__clinit()
-    CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC := CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0()
+    try
+        CollidableBaseBehaviorFactory__clinit()
+        CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC := CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0()
+    catch jx_clinit
+        CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableAlwaysPickupNeverCollideBehaviorFactory__initFields = (this_v) ->
     CollidableAlwaysPickupNeverCollideBehaviorFactory__uset_instance(this_v, CollidableAlwaysPickupNeverCollideBehavior__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CollidableAlwaysPickupNeverCollideBehaviorFactory__init_0 = (this_v) ->
     CollidableBaseBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return CollidableAlwaysPickupNeverCollideBehaviorFactory__initFields(this_v)
     0
 CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0 = ->
     CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
     this_v = jnew(jcid_CollidableAlwaysPickupNeverCollideBehaviorFactory, jsize_CollidableAlwaysPickupNeverCollideBehaviorFactory)
     CollidableAlwaysPickupNeverCollideBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0 = ->

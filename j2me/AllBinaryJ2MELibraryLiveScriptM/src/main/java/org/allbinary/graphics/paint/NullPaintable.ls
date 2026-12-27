@@ -27,10 +27,15 @@ NullPaintable__sset_SINGLETON = (v) ->
     return v
     0
 NullPaintable__clinit = ->
+    if (NullPaintable__sinit == 2) then return jr_clinitErroneous(jcid_NullPaintable)
     if (NullPaintable__sinit != 0) then return 0
     NullPaintable__sinit := 1
-    Paintable__clinit()
-    NullPaintable__sv_SINGLETON := NullPaintable__new_0()
+    try
+        Paintable__clinit()
+        NullPaintable__sv_SINGLETON := NullPaintable__new_0()
+    catch jx_clinit
+        NullPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullPaintable__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NullPaintable__initFields = (this_v) ->
     0
 NullPaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     NullPaintable__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ NullPaintable__new_0 = ->
     NullPaintable__clinit()
     this_v = jnew(jcid_NullPaintable, jsize_NullPaintable)
     NullPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullPaintable__s_getInstance_0 = ->

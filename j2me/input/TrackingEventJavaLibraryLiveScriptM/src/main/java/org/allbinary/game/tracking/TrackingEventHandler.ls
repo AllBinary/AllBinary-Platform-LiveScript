@@ -27,10 +27,15 @@ TrackingEventHandler__sset_instance = (v) ->
     return v
     0
 TrackingEventHandler__clinit = ->
+    if (TrackingEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_TrackingEventHandler)
     if (TrackingEventHandler__sinit != 0) then return 0
     TrackingEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    TrackingEventHandler__sv_instance := TrackingEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        TrackingEventHandler__sv_instance := TrackingEventHandler__new_0()
+    catch jx_clinit
+        TrackingEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrackingEventHandler__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TrackingEventHandler__s_getInstance_0 = ->
     0
 TrackingEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     TrackingEventHandler__initFields(this_v)
     return 0
     0
@@ -51,15 +55,13 @@ TrackingEventHandler__new_0 = ->
     TrackingEventHandler__clinit()
     this_v = jnew(jcid_TrackingEventHandler, jsize_TrackingEventHandler)
     TrackingEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TrackingEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+TrackingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_trackingEventListenerInterface = l_eventListenerInterface
-    jm_onMovement_1__hO(l_trackingEventListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onMovement_1__hO__xTrackingEvent(l_trackingEventListenerInterface, l_eventObject)
     return 0
     0
 

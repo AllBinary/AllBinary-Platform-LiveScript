@@ -17,9 +17,14 @@
 # jclass TransformInfoEntityBuilder extends Object
 TransformInfoEntityBuilder__sinit = 0
 TransformInfoEntityBuilder__clinit = ->
+    if (TransformInfoEntityBuilder__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoEntityBuilder)
     if (TransformInfoEntityBuilder__sinit != 0) then return 0
     TransformInfoEntityBuilder__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoEntityBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoEntityBuilder__initFields = (this_v) ->
@@ -27,19 +32,17 @@ TransformInfoEntityBuilder__initFields = (this_v) ->
     0
 TransformInfoEntityBuilder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TransformInfoEntityBuilder__initFields(this_v)
     0
 TransformInfoEntityBuilder__new_0 = ->
     TransformInfoEntityBuilder__clinit()
     this_v = jnew(jcid_TransformInfoEntityBuilder, jsize_TransformInfoEntityBuilder)
     TransformInfoEntityBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoEntityBuilder__s_getInstance_0 = ->
     TransformInfoEntityBuilder__clinit()
-    return TransformInfoEntityFactory__s_getInstance_3__hUUU(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0(), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfoHttpStoreFactory__s_getInstance_0())
+    return TransformInfoEntityFactory__s_getInstance_3__hOOO__xTransformInfoObjectConfigGeneratorFactory_TransformInfoObjectConfigAndManipulatorFactory_TransformInfoHttpStoreFactory(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0(), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfoHttpStoreFactory__s_getInstance_0())
     return 0
     0
 

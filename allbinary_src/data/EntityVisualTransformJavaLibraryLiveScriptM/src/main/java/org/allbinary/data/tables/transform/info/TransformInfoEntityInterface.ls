@@ -23,8 +23,14 @@
 # jabstract TransformInfoEntityInterface update_1
 TransformInfoEntityInterface__sinit = 0
 TransformInfoEntityInterface__clinit = ->
+    if (TransformInfoEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoEntityInterface)
     if (TransformInfoEntityInterface__sinit != 0) then return 0
     TransformInfoEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

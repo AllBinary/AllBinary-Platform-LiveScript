@@ -17,9 +17,14 @@
 # jclass SimpleWeaponLayer extends WeaponLayer
 SimpleWeaponLayer__sinit = 0
 SimpleWeaponLayer__clinit = ->
+    if (SimpleWeaponLayer__sinit == 2) then return jr_clinitErroneous(jcid_SimpleWeaponLayer)
     if (SimpleWeaponLayer__sinit != 0) then return 0
     SimpleWeaponLayer__sinit := 1
-    WeaponLayer__clinit()
+    try
+        WeaponLayer__clinit()
+    catch jx_clinit
+        SimpleWeaponLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleWeaponLayer__initFields = (this_v) ->
@@ -27,7 +32,7 @@ SimpleWeaponLayer__initFields = (this_v) ->
     0
 SimpleWeaponLayer__s_createDestroyed_0 = ->
     SimpleWeaponLayer__clinit()
-    return jm_getInstanceAnimation_1__hU(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0())), jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0(), 0))
+    return jm_getInstanceAnimation_1__hO__xAnimation(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0())), jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0(), 0))
     return 0
     0
 SimpleWeaponLayer__init_8 = (this_v, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) ->
@@ -40,17 +45,14 @@ SimpleWeaponLayer__init_8 = (this_v, p_name, p_remoteInfo, p_multiPlayerType, p_
     l_rectangle = p_rectangle
     l_viewPosition = p_viewPosition
     WeaponLayer__init_8(this_v, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition)
-    if (jexc != 0) then return 0
     SimpleWeaponLayer__initFields(this_v)
-    jm_setCollidableInferface_1__hO(this_v, CollidableWeaponBehavior__new_1(1))
-    if (jexc != 0) then return 0
+    jm_setCollidableInferface_1__hO__xCollidableWeaponBehavior(this_v, CollidableWeaponBehavior__new_1(1))
     return 0
     0
 SimpleWeaponLayer__new_8 = (p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition) ->
     SimpleWeaponLayer__clinit()
     this_v = jnew(jcid_SimpleWeaponLayer, jsize_SimpleWeaponLayer)
     SimpleWeaponLayer__init_8(this_v, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
 

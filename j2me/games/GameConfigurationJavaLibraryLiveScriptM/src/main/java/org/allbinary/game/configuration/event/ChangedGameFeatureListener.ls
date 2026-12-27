@@ -27,10 +27,15 @@ ChangedGameFeatureListener__sset_gameFeatureListener = (v) ->
     return v
     0
 ChangedGameFeatureListener__clinit = ->
+    if (ChangedGameFeatureListener__sinit == 2) then return jr_clinitErroneous(jcid_ChangedGameFeatureListener)
     if (ChangedGameFeatureListener__sinit != 0) then return 0
     ChangedGameFeatureListener__sinit := 1
-    BaseChangedGameFeatureListener__clinit()
-    ChangedGameFeatureListener__sv_gameFeatureListener := ChangedGameFeatureListener__new_0()
+    try
+        BaseChangedGameFeatureListener__clinit()
+        ChangedGameFeatureListener__sv_gameFeatureListener := ChangedGameFeatureListener__new_0()
+    catch jx_clinit
+        ChangedGameFeatureListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ChangedGameFeatureListener__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ChangedGameFeatureListener__initFields = (this_v) ->
     0
 ChangedGameFeatureListener__init_0 = (this_v) ->
     BaseChangedGameFeatureListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return ChangedGameFeatureListener__initFields(this_v)
     0
 ChangedGameFeatureListener__new_0 = ->
     ChangedGameFeatureListener__clinit()
     this_v = jnew(jcid_ChangedGameFeatureListener, jsize_ChangedGameFeatureListener)
     ChangedGameFeatureListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ChangedGameFeatureListener__s_getInstance_0 = ->
@@ -53,9 +56,9 @@ ChangedGameFeatureListener__s_getInstance_0 = ->
     return ChangedGameFeatureListener__sget_gameFeatureListener()
     return 0
     0
-ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO = (this_v, p_gameConfiguration) ->
+ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration = (this_v, p_gameConfiguration) ->
     l_gameConfiguration = p_gameConfiguration
-    return jm_contains_1__hO(ChangedGameFeatureListener__uget_list(this_v), l_gameConfiguration)
+    return jm_contains_1__hO__xGameConfiguration(ChangedGameFeatureListener__uget_list(this_v), l_gameConfiguration)
     return 0
     0
 

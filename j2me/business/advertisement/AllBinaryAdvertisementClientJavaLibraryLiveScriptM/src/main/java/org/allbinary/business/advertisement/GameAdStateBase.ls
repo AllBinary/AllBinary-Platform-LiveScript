@@ -18,20 +18,23 @@
 # jfield GameAdStateBase adConfigurationP advertisementsP okayToShowAdsP
 GameAdStateBase__sinit = 0
 GameAdStateBase__clinit = ->
+    if (GameAdStateBase__sinit == 2) then return jr_clinitErroneous(jcid_GameAdStateBase)
     if (GameAdStateBase__sinit != 0) then return 0
     GameAdStateBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameAdStateBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameAdStateBase__initFields = (this_v) ->
     GameAdStateBase__uset_advertisementsP(this_v, Advertisements__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GameAdStateBase__init_1 = (this_v, p_adConfiguration) ->
     l_adConfiguration = p_adConfiguration
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameAdStateBase__initFields(this_v)
     GameAdStateBase__uset_adConfigurationP(this_v, l_adConfiguration)
     return 0
@@ -40,17 +43,15 @@ GameAdStateBase__new_1 = (p_adConfiguration) ->
     GameAdStateBase__clinit()
     this_v = jnew(jcid_GameAdStateBase, jsize_GameAdStateBase)
     GameAdStateBase__init_1(this_v, p_adConfiguration)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameAdStateBase__m_initViewArray_1__pA = (this_v, p_viewArray) ->
+GameAdStateBase__m_initViewArray_1__pA__xAnyA = (this_v, p_viewArray) ->
     l_viewArray = p_viewArray
     return 0
     0
-GameAdStateBase__m_onStart_1__pO = (this_v, p_anyType) ->
+GameAdStateBase__m_onStart_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GameAdStateBase__m_init_0 = (this_v) ->
@@ -71,13 +72,12 @@ GameAdStateBase__m_show_0 = (this_v) ->
 GameAdStateBase__m_hide_0 = (this_v) ->
     return 0
     0
-GameAdStateBase__m_onEvent_1__pO = (this_v, p_eventObject) ->
+GameAdStateBase__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_GameAdStateBase(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-GameAdStateBase__m_processAdState_2__pOO = (this_v, p_gameState, p_gameType) ->
+GameAdStateBase__m_processAdState_2__pOO__xGameState_GameType = (this_v, p_gameState, p_gameType) ->
     l_gameState = p_gameState
     l_gameType = p_gameType
     return 0

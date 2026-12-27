@@ -18,9 +18,14 @@
 # jfield RunAtEndAnimationListener runnable
 RunAtEndAnimationListener__sinit = 0
 RunAtEndAnimationListener__clinit = ->
+    if (RunAtEndAnimationListener__sinit == 2) then return jr_clinitErroneous(jcid_RunAtEndAnimationListener)
     if (RunAtEndAnimationListener__sinit != 0) then return 0
     RunAtEndAnimationListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RunAtEndAnimationListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RunAtEndAnimationListener__initFields = (this_v) ->
@@ -29,7 +34,6 @@ RunAtEndAnimationListener__initFields = (this_v) ->
 RunAtEndAnimationListener__init_1 = (this_v, p_runnable) ->
     l_runnable = p_runnable
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RunAtEndAnimationListener__initFields(this_v)
     RunAtEndAnimationListener__uset_runnable(this_v, l_runnable)
     return 0
@@ -38,7 +42,6 @@ RunAtEndAnimationListener__new_1 = (p_runnable) ->
     RunAtEndAnimationListener__clinit()
     this_v = jnew(jcid_RunAtEndAnimationListener, jsize_RunAtEndAnimationListener)
     RunAtEndAnimationListener__init_1(this_v, p_runnable)
-    if (jexc != 0) then return 0
     return this_v
     0
 RunAtEndAnimationListener__m_onPlatformAnimationStart_0 = (this_v) ->

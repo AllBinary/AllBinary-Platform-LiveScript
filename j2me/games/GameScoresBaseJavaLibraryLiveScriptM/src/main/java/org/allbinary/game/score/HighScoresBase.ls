@@ -18,19 +18,22 @@
 # jfield HighScoresBase commonStrings
 HighScoresBase__sinit = 0
 HighScoresBase__clinit = ->
+    if (HighScoresBase__sinit == 2) then return jr_clinitErroneous(jcid_HighScoresBase)
     if (HighScoresBase__sinit != 0) then return 0
     HighScoresBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HighScoresBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScoresBase__initFields = (this_v) ->
     HighScoresBase__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HighScoresBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HighScoresBase__initFields(this_v)
     return 0
     0
@@ -38,27 +41,23 @@ HighScoresBase__new_0 = ->
     HighScoresBase__clinit()
     this_v = jnew(jcid_HighScoresBase, jsize_HighScoresBase)
     HighScoresBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HighScoresBase__m_fetchHighScores_2__pOO = (this_v, p_gameInfo, p_highScoresResultsListener) ->
+HighScoresBase__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = (this_v, p_gameInfo, p_highScoresResultsListener) ->
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = (this_v, p_gameInfo, p_highScoresResultsListener, p_preload) ->
+HighScoresBase__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = (this_v, p_gameInfo, p_highScoresResultsListener, p_preload) ->
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
     l_preload = p_preload
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HighScoresBase__m_createHighScoresHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -28,15 +28,19 @@ StoreFrontOrdersStatisticsData__sset_instance = (v) ->
     return v
     0
 StoreFrontOrdersStatisticsData__clinit = ->
+    if (StoreFrontOrdersStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontOrdersStatisticsData)
     if (StoreFrontOrdersStatisticsData__sinit != 0) then return 0
     StoreFrontOrdersStatisticsData__sinit := 1
-    Object__clinit()
-    StoreFrontOrdersStatisticsData__sv_instance := StoreFrontOrdersStatisticsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontOrdersStatisticsData__sv_instance := StoreFrontOrdersStatisticsData__new_0()
+    catch jx_clinit
+        StoreFrontOrdersStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontOrdersStatisticsData__initFields = (this_v) ->
     StoreFrontOrdersStatisticsData__uset_NAME(this_v, jr_str(jr_lit("jls_9eb3acd86f4dee30")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontOrdersStatisticsData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ StoreFrontOrdersStatisticsData__s_getInstance_0 = ->
     0
 StoreFrontOrdersStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontOrdersStatisticsData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ StoreFrontOrdersStatisticsData__new_0 = ->
     StoreFrontOrdersStatisticsData__clinit()
     this_v = jnew(jcid_StoreFrontOrdersStatisticsData, jsize_StoreFrontOrdersStatisticsData)
     StoreFrontOrdersStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

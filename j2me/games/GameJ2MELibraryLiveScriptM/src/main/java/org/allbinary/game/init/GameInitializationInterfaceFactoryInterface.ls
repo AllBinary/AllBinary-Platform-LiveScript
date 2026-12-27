@@ -18,8 +18,14 @@
 # jabstract GameInitializationInterfaceFactoryInterface getInstance_0
 GameInitializationInterfaceFactoryInterface__sinit = 0
 GameInitializationInterfaceFactoryInterface__clinit = ->
+    if (GameInitializationInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameInitializationInterfaceFactoryInterface)
     if (GameInitializationInterfaceFactoryInterface__sinit != 0) then return 0
     GameInitializationInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameInitializationInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

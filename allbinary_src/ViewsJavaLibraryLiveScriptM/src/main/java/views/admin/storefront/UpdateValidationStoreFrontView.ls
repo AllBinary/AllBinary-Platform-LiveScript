@@ -18,20 +18,23 @@
 # jfield UpdateValidationStoreFrontView logUtil
 UpdateValidationStoreFrontView__sinit = 0
 UpdateValidationStoreFrontView__clinit = ->
+    if (UpdateValidationStoreFrontView__sinit == 2) then return jr_clinitErroneous(jcid_UpdateValidationStoreFrontView)
     if (UpdateValidationStoreFrontView__sinit != 0) then return 0
     UpdateValidationStoreFrontView__sinit := 1
-    StoreFrontComponent__clinit()
+    try
+        StoreFrontComponent__clinit()
+    catch jx_clinit
+        UpdateValidationStoreFrontView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateValidationStoreFrontView__initFields = (this_v) ->
     UpdateValidationStoreFrontView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 UpdateValidationStoreFrontView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     StoreFrontComponent__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     UpdateValidationStoreFrontView__initFields(this_v)
     return 0
     0
@@ -39,53 +42,49 @@ UpdateValidationStoreFrontView__new_1 = (p_transformInfoInterface) ->
     UpdateValidationStoreFrontView__clinit()
     this_v = jnew(jcid_UpdateValidationStoreFrontView, jsize_UpdateValidationStoreFrontView)
     UpdateValidationStoreFrontView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UpdateValidationStoreFrontView__m_isValid_0 = (this_v) ->
-    loop
-        l_valid = 1
-        if ((if (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)) == 0) then 1 else 0) != 0) then l_valid = 0
-        if ((if (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v))) == 0) then 1 else 0) != 0) then l_valid = 0
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_valid = 1
+            if ((if (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)) == 0) then 1 else 0) != 0) then l_valid = 0
+            if ((if (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v))) == 0) then 1 else 0) != 0) then l_valid = 0
+            return l_valid
+            break
+    catch jx_N72368
+        jr_caught(jx_N72368)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(UpdateValidationStoreFrontView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UpdateValidationStoreFrontView_String_Exception(UpdateValidationStoreFrontView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(UpdateValidationStoreFrontView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UpdateValidationStoreFrontView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)) == 0) then 1 else 0) != 0)
-            jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)))
-            if (jexc != 0) then break
-        if ((if (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v))) == 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d158028773a39924")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jm_validationInfo_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v)))
+            if ((if (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface(this_v))) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d158028773a39924")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72808
+        jr_caught(jx_N72808)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UpdateValidationStoreFrontView_String_Exception(UpdateValidationStoreFrontView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UpdateValidationStoreFrontView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

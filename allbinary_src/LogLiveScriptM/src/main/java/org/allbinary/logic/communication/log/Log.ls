@@ -18,14 +18,18 @@
 # jfield Log logFormatUtil specialMessage anyType functionName exception
 Log__sinit = 0
 Log__clinit = ->
+    if (Log__sinit == 2) then return jr_clinitErroneous(jcid_Log)
     if (Log__sinit != 0) then return 0
     Log__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Log__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Log__initFields = (this_v) ->
     Log__uset_logFormatUtil(this_v, LogFormatUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Log__init_4 = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception) ->
@@ -34,7 +38,6 @@ Log__init_4 = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception)
     l_functionName = p_functionName
     l_exception = p_exception
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Log__initFields(this_v)
     Log__uset_specialMessage(this_v, l_specialMessage)
     Log__uset_anyType(this_v, l_anyType)
@@ -46,7 +49,6 @@ Log__new_4 = (p_specialMessage, p_anyType, p_functionName, p_exception) ->
     Log__clinit()
     this_v = jnew(jcid_Log, jsize_Log)
     Log__init_4(this_v, p_specialMessage, p_anyType, p_functionName, p_exception)
-    if (jexc != 0) then return 0
     return this_v
     0
 Log__m_getSpecialMessage_0 = (this_v) ->
@@ -67,13 +69,9 @@ Log__m_getThrowable_0 = (this_v) ->
     0
 Log__m_toString_0 = (this_v) ->
     l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_clazz = jr_classNameOf(Log__uget_anyType(this_v))
-    if (jexc != 0) then return 0
-    if ((if (jm_getName_0(l_clazz) != 0) then 1 else 0) != 0)
-        l_className = jm_getName_0(l_clazz)
-        if (jexc != 0) then return 0
-    return jm_get_4__hSSSO(Log__uget_logFormatUtil(this_v), l_className, Log__uget_functionName(this_v), Log__uget_specialMessage(this_v), Log__uget_exception(this_v))
+    if ((if (jm_getName_0(l_clazz) != 0) then 1 else 0) != 0) then l_className = jm_getName_0(l_clazz)
+    return jm_get_4__hSSSO__xString_String_String_Any(Log__uget_logFormatUtil(this_v), l_className, Log__uget_functionName(this_v), Log__uget_specialMessage(this_v), Log__uget_exception(this_v))
     return 0
     0
 

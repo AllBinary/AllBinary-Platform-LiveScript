@@ -18,36 +18,33 @@
 # jfield LogData MAX extension backupFileExt ALLBINARY NAME DESCRIPTION
 LogData__sinit = 0
 LogData__clinit = ->
+    if (LogData__sinit == 2) then return jr_clinitErroneous(jcid_LogData)
     if (LogData__sinit != 0) then return 0
     LogData__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogData__initFields = (this_v) ->
     LogData__uset_MAX(this_v, 5000000)
-    if (jexc != 0) then return 0
     LogData__uset_extension(this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
-    if (jexc != 0) then return 0
     LogData__uset_backupFileExt(this_v, jr_concat(jr_concat(jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str(jr_lit("jls_79418e265aac3e2c"))), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jr_str(jr_lit("jls_ee897cd2bc88c725"))))
-    if (jexc != 0) then return 0
     LogData__uset_ALLBINARY(this_v, jr_str(jr_lit("jls_3a14a68347de1d97")))
-    if (jexc != 0) then return 0
     LogData__uset_NAME(this_v, jr_str(jr_lit("jls_2c18e08d1c69e12b")))
-    if (jexc != 0) then return 0
     LogData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_193cd34cb0afab8a")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogData__initFields(this_v)
     0
 LogData__new_0 = ->
     LogData__clinit()
     this_v = jnew(jcid_LogData, jsize_LogData)
     LogData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

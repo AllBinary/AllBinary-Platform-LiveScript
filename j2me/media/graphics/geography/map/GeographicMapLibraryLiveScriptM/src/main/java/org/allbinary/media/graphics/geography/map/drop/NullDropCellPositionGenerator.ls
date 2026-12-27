@@ -27,10 +27,15 @@ NullDropCellPositionGenerator__sset_instance = (v) ->
     return v
     0
 NullDropCellPositionGenerator__clinit = ->
+    if (NullDropCellPositionGenerator__sinit == 2) then return jr_clinitErroneous(jcid_NullDropCellPositionGenerator)
     if (NullDropCellPositionGenerator__sinit != 0) then return 0
     NullDropCellPositionGenerator__sinit := 1
-    BaseDropCellPositionGenerator__clinit()
-    NullDropCellPositionGenerator__sv_instance := NullDropCellPositionGenerator__new_0()
+    try
+        BaseDropCellPositionGenerator__clinit()
+        NullDropCellPositionGenerator__sv_instance := NullDropCellPositionGenerator__new_0()
+    catch jx_clinit
+        NullDropCellPositionGenerator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullDropCellPositionGenerator__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullDropCellPositionGenerator__initFields = (this_v) ->
     0
 NullDropCellPositionGenerator__init_0 = (this_v) ->
     BaseDropCellPositionGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullDropCellPositionGenerator__initFields(this_v)
     0
 NullDropCellPositionGenerator__new_0 = ->
     NullDropCellPositionGenerator__clinit()
     this_v = jnew(jcid_NullDropCellPositionGenerator, jsize_NullDropCellPositionGenerator)
     NullDropCellPositionGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullDropCellPositionGenerator__s_getInstance_0 = ->

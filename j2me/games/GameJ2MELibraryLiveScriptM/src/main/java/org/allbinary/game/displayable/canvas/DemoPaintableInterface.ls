@@ -18,8 +18,14 @@
 # jabstract DemoPaintableInterface showGamePaintable_0
 DemoPaintableInterface__sinit = 0
 DemoPaintableInterface__clinit = ->
+    if (DemoPaintableInterface__sinit == 2) then return jr_clinitErroneous(jcid_DemoPaintableInterface)
     if (DemoPaintableInterface__sinit != 0) then return 0
     DemoPaintableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DemoPaintableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

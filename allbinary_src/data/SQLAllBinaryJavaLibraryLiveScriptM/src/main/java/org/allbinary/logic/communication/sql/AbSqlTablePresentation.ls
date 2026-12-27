@@ -17,9 +17,14 @@
 # jclass AbSqlTablePresentation extends AbSqlBasic
 AbSqlTablePresentation__sinit = 0
 AbSqlTablePresentation__clinit = ->
+    if (AbSqlTablePresentation__sinit == 2) then return jr_clinitErroneous(jcid_AbSqlTablePresentation)
     if (AbSqlTablePresentation__sinit != 0) then return 0
     AbSqlTablePresentation__sinit := 1
-    AbSqlBasic__clinit()
+    try
+        AbSqlBasic__clinit()
+    catch jx_clinit
+        AbSqlTablePresentation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbSqlTablePresentation__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AbSqlTablePresentation__initFields = (this_v) ->
 AbSqlTablePresentation__init_1 = (this_v, p_databaseConnectionInfoInterface) ->
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     AbSqlBasic__init_1(this_v, l_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     AbSqlTablePresentation__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AbSqlTablePresentation__new_1 = (p_databaseConnectionInfoInterface) ->
     AbSqlTablePresentation__clinit()
     this_v = jnew(jcid_AbSqlTablePresentation, jsize_AbSqlTablePresentation)
     AbSqlTablePresentation__init_1(this_v, p_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 

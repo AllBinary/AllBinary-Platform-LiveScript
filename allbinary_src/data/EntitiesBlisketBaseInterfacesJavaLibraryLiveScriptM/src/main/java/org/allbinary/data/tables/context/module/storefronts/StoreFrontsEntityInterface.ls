@@ -22,8 +22,14 @@
 # jabstract StoreFrontsEntityInterface update_1
 StoreFrontsEntityInterface__sinit = 0
 StoreFrontsEntityInterface__clinit = ->
+    if (StoreFrontsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontsEntityInterface)
     if (StoreFrontsEntityInterface__sinit != 0) then return 0
     StoreFrontsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreFrontsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

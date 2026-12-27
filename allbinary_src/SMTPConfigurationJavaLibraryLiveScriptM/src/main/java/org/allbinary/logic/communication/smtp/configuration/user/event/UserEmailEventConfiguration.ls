@@ -18,55 +18,47 @@
 # jfield UserEmailEventConfiguration logUtil name eventListenerClassPath
 UserEmailEventConfiguration__sinit = 0
 UserEmailEventConfiguration__clinit = ->
+    if (UserEmailEventConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventConfiguration)
     if (UserEmailEventConfiguration__sinit != 0) then return 0
     UserEmailEventConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserEmailEventConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventConfiguration__initFields = (this_v) ->
     UserEmailEventConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 UserEmailEventConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventConfiguration__initFields(this_v)
     jm_setName_1__hS(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_setEventListenerClassPath_1__hS(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_9cb5b7fc1038ce26")), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventConfiguration_String(UserEmailEventConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_9cb5b7fc1038ce26")), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
     return 0
     0
 UserEmailEventConfiguration__new_0 = ->
     UserEmailEventConfiguration__clinit()
     this_v = jnew(jcid_UserEmailEventConfiguration, jsize_UserEmailEventConfiguration)
     UserEmailEventConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventConfiguration__initFields(this_v)
-    jm_setName_1__hO(this_v, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_NAME()))
-    if (jexc != 0) then return 0
-    jm_setEventListenerClassPath_1__hO(this_v, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH()))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4f4f61639380a340")), jr_strOf(jm_log_0(this_v))), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
-        if (jexc != 0) then return 0
+    jm_setName_1__hS(this_v, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_NAME()))
+    jm_setEventListenerClassPath_1__hS(this_v, jm_get_1__hS(l_hashMap, UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH()))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEmailEventConfiguration_String(UserEmailEventConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4f4f61639380a340")), jm_log_0(this_v)), this_v, jr_str(jr_lit("jls_f00e3887fb98af38")))
     return 0
     0
 UserEmailEventConfiguration__new_1 = (p_hashMap) ->
     UserEmailEventConfiguration__clinit()
     this_v = jnew(jcid_UserEmailEventConfiguration, jsize_UserEmailEventConfiguration)
     UserEmailEventConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserEmailEventConfiguration__m_getName_0 = (this_v) ->
@@ -88,7 +80,7 @@ UserEmailEventConfiguration__m_setEventListenerClassPath_1__pS = (this_v, p_even
     return 0
     0
 UserEmailEventConfiguration__m_log_0 = (this_v) ->
-    return jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_668c64547178f531")), jr_str(jr_lit("jls_2830cbe4e99d7620"))), jm_getName_0(this_v)), jr_str(jr_lit("jls_ee3f7863eff070ff"))), jr_strOf(jm_getEventListenerClassPath_0(this_v)))
+    return jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_668c64547178f531")), jr_str(jr_lit("jls_2830cbe4e99d7620"))), jm_getName_0(this_v)), jr_str(jr_lit("jls_ee3f7863eff070ff"))), jm_getEventListenerClassPath_0(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

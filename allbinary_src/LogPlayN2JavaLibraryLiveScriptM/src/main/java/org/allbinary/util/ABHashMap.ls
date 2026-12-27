@@ -17,9 +17,14 @@
 # jclass ABHashMap extends HashMap
 ABHashMap__sinit = 0
 ABHashMap__clinit = ->
+    if (ABHashMap__sinit == 2) then return jr_clinitErroneous(jcid_ABHashMap)
     if (ABHashMap__sinit != 0) then return 0
     ABHashMap__sinit := 1
-    HashMap__clinit()
+    try
+        HashMap__clinit()
+    catch jx_clinit
+        ABHashMap__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABHashMap__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABHashMap__initFields = (this_v) ->
     0
 ABHashMap__init_0 = (this_v) ->
     HashMap__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABHashMap__initFields(this_v)
     0
 ABHashMap__new_0 = ->
     ABHashMap__clinit()
     this_v = jnew(jcid_ABHashMap, jsize_ABHashMap)
     ABHashMap__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABHashMap__m_size_0 = (this_v) ->
@@ -45,41 +48,39 @@ ABHashMap__m_isEmpty_0 = (this_v) ->
     return HashMap__m_isEmpty_0(this_v)
     return 0
     0
-ABHashMap__m_get_1__pO = (this_v, p_key) ->
+ABHashMap__m_get_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
-    return HashMap__m_get_1__hO(this_v, l_key)
+    return HashMap__m_get_1__hO__xAny(this_v, l_key)
     return 0
     0
-ABHashMap__m_containsKey_1__pO = (this_v, p_key) ->
+ABHashMap__m_containsKey_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
-    return HashMap__m_containsKey_1__hO(this_v, l_key)
+    return HashMap__m_containsKey_1__hO__xAny(this_v, l_key)
     return 0
     0
-ABHashMap__m_put_2__pOO = (this_v, p_key, p_value) ->
+ABHashMap__m_put_2__pOO__xK_V = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
-    return HashMap__m_put_2__hOO(this_v, l_key, l_value)
+    return HashMap__m_put_2__hOO__xK_V(this_v, l_key, l_value)
     return 0
     0
-ABHashMap__m_putAll_1__pO = (this_v, p_map) ->
+ABHashMap__m_putAll_1__pO__xMap = (this_v, p_map) ->
     l_map = p_map
-    HashMap__m_putAll_1__hO(this_v, l_map)
-    if (jexc != 0) then return 0
+    HashMap__m_putAll_1__hO__xMap(this_v, l_map)
     return 0
     0
-ABHashMap__m_remove_1__pO = (this_v, p_key) ->
+ABHashMap__m_remove_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
-    return HashMap__m_remove_1__hO(this_v, l_key)
+    return HashMap__m_remove_1__hO__xAny(this_v, l_key)
     return 0
     0
 ABHashMap__m_clear_0 = (this_v) ->
     HashMap__m_clear_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-ABHashMap__m_containsValue_1__pO = (this_v, p_value) ->
+ABHashMap__m_containsValue_1__pO__xAny = (this_v, p_value) ->
     l_value = p_value
-    return HashMap__m_containsValue_1__hO(this_v, l_value)
+    return HashMap__m_containsValue_1__hO__xAny(this_v, l_value)
     return 0
     0
 ABHashMap__m_keySet_0 = (this_v) ->
@@ -90,16 +91,16 @@ ABHashMap__m_entrySet_0 = (this_v) ->
     return HashMap__m_entrySet_0(this_v)
     return 0
     0
-ABHashMap__m_getOrDefault_2__pOO = (this_v, p_key, p_defaultValue) ->
+ABHashMap__m_getOrDefault_2__pOO__xAny_V = (this_v, p_key, p_defaultValue) ->
     l_key = p_key
     l_defaultValue = p_defaultValue
-    return HashMap__m_getOrDefault_2__hOO(this_v, l_key, l_defaultValue)
+    return HashMap__m_getOrDefault_2__hOO__xAny_V(this_v, l_key, l_defaultValue)
     return 0
     0
-ABHashMap__m_putIfAbsent_2__pOO = (this_v, p_key, p_value) ->
+ABHashMap__m_putIfAbsent_2__pOO__xK_V = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
-    return HashMap__m_putIfAbsent_2__hOO(this_v, l_key, l_value)
+    return HashMap__m_putIfAbsent_2__hOO__xK_V(this_v, l_key, l_value)
     return 0
     0
 ABHashMap__m_clone_0 = (this_v) ->

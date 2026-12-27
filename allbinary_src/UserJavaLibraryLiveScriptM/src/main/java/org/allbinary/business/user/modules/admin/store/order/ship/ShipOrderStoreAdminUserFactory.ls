@@ -17,9 +17,14 @@
 # jclass ShipOrderStoreAdminUserFactory extends Object implements UserFactoryInterface
 ShipOrderStoreAdminUserFactory__sinit = 0
 ShipOrderStoreAdminUserFactory__clinit = ->
+    if (ShipOrderStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShipOrderStoreAdminUserFactory)
     if (ShipOrderStoreAdminUserFactory__sinit != 0) then return 0
     ShipOrderStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ShipOrderStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShipOrderStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ShipOrderStoreAdminUserFactory__initFields = (this_v) ->
     0
 ShipOrderStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ShipOrderStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ ShipOrderStoreAdminUserFactory__new_0 = ->
     ShipOrderStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_ShipOrderStoreAdminUserFactory, jsize_ShipOrderStoreAdminUserFactory)
     ShipOrderStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShipOrderStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return ShipOrderStoreAdminUser__new_0()
     return 0
     0
-ShipOrderStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+ShipOrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return ShipOrderStoreAdminUser__new_1(l_hashMap)
     return 0

@@ -28,19 +28,21 @@ UpgradableRTSLayerHudPaintable__sset_instance = (v) ->
     return v
     0
 UpgradableRTSLayerHudPaintable__clinit = ->
+    if (UpgradableRTSLayerHudPaintable__sinit == 2) then return jr_clinitErroneous(jcid_UpgradableRTSLayerHudPaintable)
     if (UpgradableRTSLayerHudPaintable__sinit != 0) then return 0
     UpgradableRTSLayerHudPaintable__sinit := 1
-    SelectionHudPaintable__clinit()
-    UpgradableRTSLayerHudPaintable__sv_instance := UpgradableRTSLayerHudPaintable__new_0()
+    try
+        SelectionHudPaintable__clinit()
+        UpgradableRTSLayerHudPaintable__sv_instance := UpgradableRTSLayerHudPaintable__new_0()
+    catch jx_clinit
+        UpgradableRTSLayerHudPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpgradableRTSLayerHudPaintable__initFields = (this_v) ->
     UpgradableRTSLayerHudPaintable__uset_PERCENT(this_v, jr_str(jr_lit("jls_79849975473505fd")))
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_rtsLayer(this_v, CollidableDestroyableDamageableLayer__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_percentCompleteArray(this_v, jm_getZeroCharArray_0(CharArrayFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 UpgradableRTSLayerHudPaintable__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ UpgradableRTSLayerHudPaintable__s_getInstance_0 = ->
     0
 UpgradableRTSLayerHudPaintable__init_0 = (this_v) ->
     SelectionHudPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__initFields(this_v)
     return 0
     0
@@ -58,55 +59,39 @@ UpgradableRTSLayerHudPaintable__new_0 = ->
     UpgradableRTSLayerHudPaintable__clinit()
     this_v = jnew(jcid_UpgradableRTSLayerHudPaintable, jsize_UpgradableRTSLayerHudPaintable)
     UpgradableRTSLayerHudPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    SelectionHudPaintable__m_updateMeasurement_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics(this_v, l_graphics)
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_charHeight(this_v, jm_getHeight_0(l_font))
-    if (jexc != 0) then return 0
-    UpgradableRTSLayerHudPaintable__uset_charWidth(this_v, MyFontProcessor__s_defaultCharWidth_1__hO(l_font))
-    if (jexc != 0) then return 0
+    UpgradableRTSLayerHudPaintable__uset_charWidth(this_v, MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font))
     return 0
     0
 UpgradableRTSLayerHudPaintable__m_update_0 = (this_v) ->
     SelectionHudPaintable__m_update_0(this_v)
-    if (jexc != 0) then return 0
     l_commonButtons = CommonButtons__s_getInstance_0()
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_costY(this_v, (ji((UpgradableRTSLayerHudPaintable__uget_y(this_v) + jgetf_STANDARD_BUTTON_SIZE(l_commonButtons)))))
     UpgradableRTSLayerHudPaintable__uset_costY1(this_v, (ji((ji((UpgradableRTSLayerHudPaintable__uget_y(this_v) + jgetf_STANDARD_BUTTON_SIZE(l_commonButtons))) - UpgradableRTSLayerHudPaintable__uget_charHeight(this_v)))))
     UpgradableRTSLayerHudPaintable__uset_percentCompleteX2(this_v, ji((ji((UpgradableRTSLayerHudPaintable__uget_imageX(this_v) + jgetf_STANDARD_BUTTON_SIZE(l_commonButtons))) - UpgradableRTSLayerHudPaintable__uget_charWidth(this_v))))
     l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (jm_getLastWidth_0(l_displayInfoSingleton) > 320) then 1 else 0) != 0)
         UpgradableRTSLayerHudPaintable__uset_rtsLayerCompositePaintableLateInit(this_v, UpgradableWideRTSLayerPaintable__new_1(this_v))
-        if (jexc != 0) then return 0
     else
         UpgradableRTSLayerHudPaintable__uset_rtsLayerCompositePaintableLateInit(this_v, RTSLayerCompositePaintable__new_1(this_v))
-        if (jexc != 0) then return 0
     return 0
     0
 UpgradableRTSLayerHudPaintable__m_updateSelectionInfo_0 = (this_v) ->
     l_rtsLayer = jm_getRtsLayer_0(this_v)
-    if (jexc != 0) then return 0
-    jm_update_1__hO(UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit(this_v), l_rtsLayer)
-    if (jexc != 0) then return 0
-    jm_setAnimationInterface_1__hU(this_v, jm_getVerticleBuildAnimationInterface_0(l_rtsLayer))
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xRTSLayer(UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit(this_v), l_rtsLayer)
+    jm_setAnimationInterface_1__hO__xAnimation(this_v, jm_getVerticleBuildAnimationInterface_0(l_rtsLayer))
     jm_setName_1__hS(this_v, jm_getName_0(l_rtsLayer))
-    if (jexc != 0) then return 0
     return 0
     0
 UpgradableRTSLayerHudPaintable__m_updateInfo_0 = (this_v) ->
     l_rtsLayer = jm_getRtsLayer_0(this_v)
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_percentComplete(this_v, jm_getPercentComplete_0(l_rtsLayer))
-    if (jexc != 0) then return 0
     if ((if (UpgradableRTSLayerHudPaintable__uget_percentComplete(this_v) < 10) then 1 else 0) != 0)
         UpgradableRTSLayerHudPaintable__uset_percentCompleteX(this_v, 32)
     else if ((if (UpgradableRTSLayerHudPaintable__uget_percentComplete(this_v) < 100) then 1 else 0) != 0)
@@ -114,26 +99,19 @@ UpgradableRTSLayerHudPaintable__m_updateInfo_0 = (this_v) ->
     else
         UpgradableRTSLayerHudPaintable__uset_percentCompleteX(this_v, 16)
     UpgradableRTSLayerHudPaintable__uset_percentCompleteArray(this_v, jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0(this_v), UpgradableRTSLayerHudPaintable__uget_percentComplete(this_v)))
-    if (jexc != 0) then return 0
     UpgradableRTSLayerHudPaintable__uset_currentTotalDigits(this_v, jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-UpgradableRTSLayerHudPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    SelectionHudPaintable__m_paint_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIUII(l_graphics, UpgradableRTSLayerHudPaintable__uget_percentCompleteArray(this_v), 0, UpgradableRTSLayerHudPaintable__uget_currentTotalDigits(this_v), ji((UpgradableRTSLayerHudPaintable__uget_imageX(this_v) + UpgradableRTSLayerHudPaintable__uget_percentCompleteX(this_v))), UpgradableRTSLayerHudPaintable__uget_costY(this_v), 0)
-    if (jexc != 0) then return 0
+    SelectionHudPaintable__m_paint_1__hO__xGraphics(this_v, l_graphics)
+    jm_paint_1__hO__xGraphics(UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit(this_v), l_graphics)
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, UpgradableRTSLayerHudPaintable__uget_percentCompleteArray(this_v), 0, UpgradableRTSLayerHudPaintable__uget_currentTotalDigits(this_v), ji((UpgradableRTSLayerHudPaintable__uget_imageX(this_v) + UpgradableRTSLayerHudPaintable__uget_percentCompleteX(this_v))), UpgradableRTSLayerHudPaintable__uget_costY(this_v), 0)
     jm_drawString_4__hSIII(l_graphics, UpgradableRTSLayerHudPaintable__uget_PERCENT(this_v), UpgradableRTSLayerHudPaintable__uget_percentCompleteX2(this_v), UpgradableRTSLayerHudPaintable__uget_costY(this_v), 0)
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOUU(jm_getAnimationInterface_0(this_v), l_graphics, UpgradableRTSLayerHudPaintable__uget_imageX(this_v), UpgradableRTSLayerHudPaintable__uget_y(this_v))
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0(this_v), l_graphics, UpgradableRTSLayerHudPaintable__uget_imageX(this_v), UpgradableRTSLayerHudPaintable__uget_y(this_v))
     return 0
     0
-UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO = (this_v, p_rtsLayer) ->
+UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer = (this_v, p_rtsLayer) ->
     l_rtsLayer = p_rtsLayer
     UpgradableRTSLayerHudPaintable__uset_rtsLayer(this_v, l_rtsLayer)
     return 0

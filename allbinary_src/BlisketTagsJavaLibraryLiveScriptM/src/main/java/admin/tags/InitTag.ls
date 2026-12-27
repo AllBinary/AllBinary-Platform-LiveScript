@@ -17,9 +17,14 @@
 # jclass InitTag extends TableTag
 InitTag__sinit = 0
 InitTag__clinit = ->
+    if (InitTag__sinit == 2) then return jr_clinitErroneous(jcid_InitTag)
     if (InitTag__sinit != 0) then return 0
     InitTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        InitTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitTag__initFields = (this_v) ->
@@ -27,19 +32,15 @@ InitTag__initFields = (this_v) ->
     0
 InitTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     InitTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, InitHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, InitHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xInitHelperFactory(this_v, InitHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xInitHelperFactory(this_v, InitHelperFactory__new_0())
     return 0
     0
 InitTag__new_0 = ->
     InitTag__clinit()
     this_v = jnew(jcid_InitTag, jsize_InitTag)
     InitTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

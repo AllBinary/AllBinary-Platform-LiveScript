@@ -4,9 +4,14 @@
 # jfield ABTextFieldItem font
 ABTextFieldItem__sinit = 0
 ABTextFieldItem__clinit = ->
+    if (ABTextFieldItem__sinit == 2) then return jr_clinitErroneous(jcid_ABTextFieldItem)
     if (ABTextFieldItem__sinit != 0) then return 0
     ABTextFieldItem__sinit := 1
-    ABTextItem__clinit()
+    try
+        ABTextItem__clinit()
+    catch jx_clinit
+        ABTextFieldItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABTextFieldItem__initFields = (this_v) ->
@@ -24,7 +29,6 @@ ABTextFieldItem__init_10 = (this_v, p_canvas, p_visitor, p_label, p_value, p_max
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABTextItem__init_5(this_v, l_label, l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     ABTextFieldItem__initFields(this_v)
     ABTextFieldItem__uset_font(this_v, l_font)
     return 0
@@ -33,7 +37,6 @@ ABTextFieldItem__new_10 = (p_canvas, p_visitor, p_label, p_value, p_maxSize, p_l
     ABTextFieldItem__clinit()
     this_v = jnew(jcid_ABTextFieldItem, jsize_ABTextFieldItem)
     ABTextFieldItem__init_10(this_v, p_canvas, p_visitor, p_label, p_value, p_maxSize, p_layout, p_altText, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABTextFieldItem__m_getLabel_0 = (this_v) ->
@@ -60,11 +63,11 @@ ABTextFieldItem__m_getFontHeight_0 = (this_v) ->
     return jm_getHeight_0(ABTextFieldItem__uget_font(this_v))
     return 0
     0
-ABTextFieldItem__m_setBackgroundBasicColorP_1__pO = (this_v, p_basicColor) ->
+ABTextFieldItem__m_setBackgroundBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     return 0
     0
-ABTextFieldItem__m_setForegroundBasicColorP_1__pO = (this_v, p_basicColor) ->
+ABTextFieldItem__m_setForegroundBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     return 0
     0

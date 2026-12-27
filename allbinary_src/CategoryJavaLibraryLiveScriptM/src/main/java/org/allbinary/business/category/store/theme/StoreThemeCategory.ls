@@ -18,9 +18,14 @@
 # jfield StoreThemeCategory transformInfoInterface themeVector
 StoreThemeCategory__sinit = 0
 StoreThemeCategory__clinit = ->
+    if (StoreThemeCategory__sinit == 2) then return jr_clinitErroneous(jcid_StoreThemeCategory)
     if (StoreThemeCategory__sinit != 0) then return 0
     StoreThemeCategory__sinit := 1
-    Category__clinit()
+    try
+        Category__clinit()
+    catch jx_clinit
+        StoreThemeCategory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreThemeCategory__initFields = (this_v) ->
@@ -31,18 +36,15 @@ StoreThemeCategory__init_3 = (this_v, p_transformInfoInterface, p_categoryProper
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     l_level = p_level
     Category__init_2(this_v, l_categoryPropertiesFactoryInterface, l_level)
-    if (jexc != 0) then return 0
     StoreThemeCategory__initFields(this_v)
     StoreThemeCategory__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     StoreThemeCategory__uset_themeVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreThemeCategory__new_3 = (p_transformInfoInterface, p_categoryPropertiesFactoryInterface, p_level) ->
     StoreThemeCategory__clinit()
     this_v = jnew(jcid_StoreThemeCategory, jsize_StoreThemeCategory)
     StoreThemeCategory__init_3(this_v, p_transformInfoInterface, p_categoryPropertiesFactoryInterface, p_level)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreThemeCategory__init_4 = (this_v, p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
@@ -51,18 +53,15 @@ StoreThemeCategory__init_4 = (this_v, p_transformInfoInterface, p_rootCategoryIn
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     Category__init_3(this_v, l_rootCategoryInterface, l_parentCategoryInterface, l_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     StoreThemeCategory__initFields(this_v)
     StoreThemeCategory__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     StoreThemeCategory__uset_themeVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreThemeCategory__new_4 = (p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
     StoreThemeCategory__clinit()
     this_v = jnew(jcid_StoreThemeCategory, jsize_StoreThemeCategory)
     StoreThemeCategory__init_4(this_v, p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreThemeCategory__init_b_4 = (this_v, p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level) ->
@@ -71,20 +70,16 @@ StoreThemeCategory__init_b_4 = (this_v, p_transformInfoInterface, p_node, p_cate
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     l_level = p_level
     Category__init_2(this_v, l_categoryPropertiesFactoryInterface, l_level)
-    if (jexc != 0) then return 0
     StoreThemeCategory__initFields(this_v)
     StoreThemeCategory__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     StoreThemeCategory__uset_themeVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
-    jm_addThemes_1__hO(this_v, l_node)
-    if (jexc != 0) then return 0
+    jm_addThemes_1__hO__xNode(this_v, l_node)
     return 0
     0
 StoreThemeCategory__new_b_4 = (p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level) ->
     StoreThemeCategory__clinit()
     this_v = jnew(jcid_StoreThemeCategory, jsize_StoreThemeCategory)
     StoreThemeCategory__init_b_4(this_v, p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreThemeCategory__init_5 = (this_v, p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
@@ -94,50 +89,39 @@ StoreThemeCategory__init_5 = (this_v, p_transformInfoInterface, p_node, p_rootCa
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryPropertiesFactoryInterface = p_categoryPropertiesFactoryInterface
     Category__init_3(this_v, l_rootCategoryInterface, l_parentCategoryInterface, l_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     StoreThemeCategory__initFields(this_v)
     StoreThemeCategory__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     StoreThemeCategory__uset_themeVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
-    jm_addThemes_1__hO(this_v, l_node)
-    if (jexc != 0) then return 0
+    jm_addThemes_1__hO__xNode(this_v, l_node)
     return 0
     0
 StoreThemeCategory__new_5 = (p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) ->
     StoreThemeCategory__clinit()
     this_v = jnew(jcid_StoreThemeCategory, jsize_StoreThemeCategory)
     StoreThemeCategory__init_5(this_v, p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreThemeCategory__m_getTransformInfoInterface_0 = (this_v) ->
     return StoreThemeCategory__uget_transformInfoInterface(this_v)
     return 0
     0
-StoreThemeCategory__m_addThemes_1__pO = (this_v, p_node) ->
+StoreThemeCategory__m_addThemes_1__pO__xNode = (this_v, p_node) ->
     l_node = p_node
     l_themesNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(ThemesData__s_getInstance_0()), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     l_nodeList = jm_getChildNodes_0(l_themesNode)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N71278 = 1
+    jfirst_N72751 = 1
     loop
-        if (!(jfirst_N71278 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71278 = 0
+        if (!(jfirst_N72751 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72751 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_themeNode = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_themeNode), jgetf_NAME(ThemeData__s_getInstance_0())) == 0) then 1 else 0) != 0)
-            jm_add_1__hO(StoreThemeCategory__uget_themeVector(this_v), ThemeValidation__new_2(this_v, l_themeNode))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_themeNode), jgetf_NAME(ThemeData__s_getInstance_0())) == 0) then 1 else 0) != 0) then jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector(this_v), ThemeValidation__new_b_2(this_v, l_themeNode))
     return 0
     0
-StoreThemeCategory__m_addTheme_1__pO = (this_v, p_themeValidation) ->
+StoreThemeCategory__m_addTheme_1__pO__xThemeValidation = (this_v, p_themeValidation) ->
     l_themeValidation = p_themeValidation
-    jm_add_1__hO(StoreThemeCategory__uget_themeVector(this_v), l_themeValidation)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector(this_v), l_themeValidation)
     return 0
     0
 StoreThemeCategory__m_getThemes_0 = (this_v) ->
@@ -151,15 +135,12 @@ StoreThemeCategory__m_isValid_0 = (this_v) ->
     0
 StoreThemeCategory__m_toHashMap_0 = (this_v) ->
     l_categoryHashMap = Category__m_toHashMap_0(this_v)
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_categoryHashMap, jgetf_NAME(ThemesData__s_getInstance_0()), StoreThemeCategory__uget_themeVector(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_BasicArrayList(l_categoryHashMap, jgetf_NAME(ThemesData__s_getInstance_0()), StoreThemeCategory__uget_themeVector(this_v))
     return l_categoryHashMap
     return 0
     0
 StoreThemeCategory__m_toVector_0 = (this_v) ->
     l_categoryVector = Category__m_toVector_0(this_v)
-    if (jexc != 0) then return 0
     return l_categoryVector
     return 0
     0

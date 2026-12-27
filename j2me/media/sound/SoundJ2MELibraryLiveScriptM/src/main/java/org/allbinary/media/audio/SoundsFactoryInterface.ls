@@ -21,8 +21,14 @@
 # jabstract SoundsFactoryInterface isInitialized_0
 SoundsFactoryInterface__sinit = 0
 SoundsFactoryInterface__clinit = ->
+    if (SoundsFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_SoundsFactoryInterface)
     if (SoundsFactoryInterface__sinit != 0) then return 0
     SoundsFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SoundsFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass AutoValidationInventoryView extends InventoryView implements ValidationComponentInterface
 AutoValidationInventoryView__sinit = 0
 AutoValidationInventoryView__clinit = ->
+    if (AutoValidationInventoryView__sinit == 2) then return jr_clinitErroneous(jcid_AutoValidationInventoryView)
     if (AutoValidationInventoryView__sinit != 0) then return 0
     AutoValidationInventoryView__sinit := 1
-    InventoryView__clinit()
+    try
+        InventoryView__clinit()
+    catch jx_clinit
+        AutoValidationInventoryView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AutoValidationInventoryView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AutoValidationInventoryView__initFields = (this_v) ->
 AutoValidationInventoryView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     InventoryView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     AutoValidationInventoryView__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AutoValidationInventoryView__new_1 = (p_transformInfoInterface) ->
     AutoValidationInventoryView__clinit()
     this_v = jnew(jcid_AutoValidationInventoryView, jsize_AutoValidationInventoryView)
     AutoValidationInventoryView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AutoValidationInventoryView__m_isValid_0 = (this_v) ->
@@ -47,7 +50,7 @@ AutoValidationInventoryView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-AutoValidationInventoryView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+AutoValidationInventoryView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

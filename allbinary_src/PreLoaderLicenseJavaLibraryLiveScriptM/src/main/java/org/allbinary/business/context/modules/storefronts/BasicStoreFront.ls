@@ -18,9 +18,14 @@
 # jfield BasicStoreFront name userName basketName homeHostName homeHostNamePath hostName hostNamePath testHomeHostName testHomeHostNamePath testHostName testHostNamePath imagePath staticPath categoryPath inventoryControl subStores tagLocation packageLocation ftp ftpPath ftpUserName ftpPassword testFtp testFtpPath testFtpUserName testFtpPassword timeCreated lastModified
 BasicStoreFront__sinit = 0
 BasicStoreFront__clinit = ->
+    if (BasicStoreFront__sinit == 2) then return jr_clinitErroneous(jcid_BasicStoreFront)
     if (BasicStoreFront__sinit != 0) then return 0
     BasicStoreFront__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicStoreFront__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicStoreFront__initFields = (this_v) ->
@@ -28,7 +33,6 @@ BasicStoreFront__initFields = (this_v) ->
     0
 BasicStoreFront__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicStoreFront__initFields(this_v)
     return 0
     0
@@ -36,93 +40,59 @@ BasicStoreFront__new_0 = ->
     BasicStoreFront__clinit()
     this_v = jnew(jcid_BasicStoreFront, jsize_BasicStoreFront)
     BasicStoreFront__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicStoreFront__init_1 = (this_v, p_storeHashMap) ->
     l_storeHashMap = p_storeHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicStoreFront__initFields(this_v)
     l_storeFrontData = StoreFrontData__s_getInstance_0()
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_name(this_v, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_userName(this_v, jm_get_1__hS(l_storeHashMap, UserData__sget_USERNAME()))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_basketName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_homeHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_homeHostNamePath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_hostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_hostNamePath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_HOSTNAMEPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testHomeHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testHomeHostNamePath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testHostName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOSTNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testHostNamePath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOSTNAMEPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_imagePath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_IMAGEPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_staticPath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_STATICPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_categoryPath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_CATEGORYPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_inventoryControl(this_v, jm_get_1__hS(l_storeHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_subStores(this_v, jm_get_1__hS(l_storeHashMap, jgetf_SUBSTORES(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_tagLocation(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TAGLOCATION(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_packageLocation(this_v, jm_get_1__hS(l_storeHashMap, jgetf_PACKAGELOCATION(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_ftp(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTP(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_ftpPath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTPPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_ftpUserName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTPUSERNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_ftpPassword(this_v, jm_get_1__hS(l_storeHashMap, jgetf_FTPPASSWORD(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testFtp(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTP(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testFtpPath(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPPATH(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testFtpUserName(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_testFtpPassword(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData)))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_timeCreated(this_v, jm_get_1__hS(l_storeHashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicStoreFront__uset_lastModified(this_v, jm_get_1__hS(l_storeHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicStoreFront__new_1 = (p_storeHashMap) ->
     BasicStoreFront__clinit()
     this_v = jnew(jcid_BasicStoreFront, jsize_BasicStoreFront)
     BasicStoreFront__init_1(this_v, p_storeHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicStoreFront__m_getTestHtmlPath_0 = (this_v) ->
-    return jladd(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this_v))
+    return jr_concat(URLGLOBALS__s_getTestHtmlPath_0(), jm_getCurrentHostNamePath_0(this_v))
     return 0
     0
 BasicStoreFront__m_getCurrentHostName_0 = (this_v) ->
     l_location = 0
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHostName_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHostName_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -130,10 +100,8 @@ BasicStoreFront__m_getCurrentHostNamePath_0 = (this_v) ->
     l_location = 0
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -141,10 +109,8 @@ BasicStoreFront__m_getCurrentHomeHostName_0 = (this_v) ->
     l_location = 0
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHomeHostName_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHomeHostName_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -152,10 +118,8 @@ BasicStoreFront__m_getCurrentHomeHostNamePath_0 = (this_v) ->
     l_location = 0
     if (URLGLOBALS__s_isTestingMode_0() != 0)
         l_location = jm_getTestHomeHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     else
         l_location = jm_getHomeHostNamePath_0(this_v)
-        if (jexc != 0) then return 0
     return l_location
     return 0
     0
@@ -216,19 +180,19 @@ BasicStoreFront__m_getInventoryControl_0 = (this_v) ->
     return 0
     0
 BasicStoreFront__m_getSubStores_0 = (this_v) ->
-    loop
-        l_tokenizer = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_subStoreVector = jm_getTokensFromString_2__hSO(l_tokenizer, BasicStoreFront__uget_subStores(this_v), BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        return l_subStoreVector
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_tokenizer = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
+            l_subStoreVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD(l_tokenizer, BasicStoreFront__uget_subStores(this_v), BasicArrayListD__new_0())
+            return l_subStoreVector
+            break
+    catch jx_N73651
+        jr_caught(jx_N73651)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BasicStoreFront__m_getTagLocation_0 = (this_v) ->

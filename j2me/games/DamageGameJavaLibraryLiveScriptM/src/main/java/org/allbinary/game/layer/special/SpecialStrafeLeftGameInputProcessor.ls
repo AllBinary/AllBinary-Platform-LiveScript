@@ -17,9 +17,14 @@
 # jclass SpecialStrafeLeftGameInputProcessor extends SpecialGameInputProcessor
 SpecialStrafeLeftGameInputProcessor__sinit = 0
 SpecialStrafeLeftGameInputProcessor__clinit = ->
+    if (SpecialStrafeLeftGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialStrafeLeftGameInputProcessor)
     if (SpecialStrafeLeftGameInputProcessor__sinit != 0) then return 0
     SpecialStrafeLeftGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialStrafeLeftGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialStrafeLeftGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialStrafeLeftGameInputProcessor__initFields = (this_v) ->
 SpecialStrafeLeftGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialStrafeLeftGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SpecialStrafeLeftGameInputProcessor__new_1 = (p_collidableDestroyableDamageableL
     SpecialStrafeLeftGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialStrafeLeftGameInputProcessor, jsize_SpecialStrafeLeftGameInputProcessor)
     SpecialStrafeLeftGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialStrafeLeftGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SpecialStrafeLeftGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_strafeLeft_0(SpecialStrafeLeftGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

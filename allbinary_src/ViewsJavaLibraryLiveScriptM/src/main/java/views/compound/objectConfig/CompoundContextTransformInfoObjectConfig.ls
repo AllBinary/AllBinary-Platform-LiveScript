@@ -18,21 +18,24 @@
 # jfield CompoundContextTransformInfoObjectConfig logUtil
 CompoundContextTransformInfoObjectConfig__sinit = 0
 CompoundContextTransformInfoObjectConfig__clinit = ->
+    if (CompoundContextTransformInfoObjectConfig__sinit == 2) then return jr_clinitErroneous(jcid_CompoundContextTransformInfoObjectConfig)
     if (CompoundContextTransformInfoObjectConfig__sinit != 0) then return 0
     CompoundContextTransformInfoObjectConfig__sinit := 1
-    GenericStoreTransformInfoObjectConfig__clinit()
+    try
+        GenericStoreTransformInfoObjectConfig__clinit()
+    catch jx_clinit
+        CompoundContextTransformInfoObjectConfig__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompoundContextTransformInfoObjectConfig__initFields = (this_v) ->
     CompoundContextTransformInfoObjectConfig__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CompoundContextTransformInfoObjectConfig__init_2 = (this_v, p_abeClientInformation, p_transformInfoInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     GenericStoreTransformInfoObjectConfig__init_2(this_v, l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     CompoundContextTransformInfoObjectConfig__initFields(this_v)
     return 0
     0
@@ -40,7 +43,6 @@ CompoundContextTransformInfoObjectConfig__new_2 = (p_abeClientInformation, p_tra
     CompoundContextTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_CompoundContextTransformInfoObjectConfig, jsize_CompoundContextTransformInfoObjectConfig)
     CompoundContextTransformInfoObjectConfig__init_2(this_v, p_abeClientInformation, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompoundContextTransformInfoObjectConfig__init_3 = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
@@ -48,17 +50,14 @@ CompoundContextTransformInfoObjectConfig__init_3 = (this_v, p_abeClientInformati
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
     GenericStoreTransformInfoObjectConfig__init_3(this_v, l_abeClientInformation, l_transformInfoInterface, l_document)
-    if (jexc != 0) then return 0
     CompoundContextTransformInfoObjectConfig__initFields(this_v)
-    jm_setDocument_1__hU(this_v, jm_generate_1__hU(this_v, jm_toXmlDoc_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setDocument_1__hO__xDocument(this_v, jm_generate_1__hO__xDocument(this_v, jm_toXmlDoc_0(this_v)))
     return 0
     0
 CompoundContextTransformInfoObjectConfig__new_3 = (p_abeClientInformation, p_transformInfoInterface, p_document) ->
     CompoundContextTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_CompoundContextTransformInfoObjectConfig, jsize_CompoundContextTransformInfoObjectConfig)
     CompoundContextTransformInfoObjectConfig__init_3(this_v, p_abeClientInformation, p_transformInfoInterface, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompoundContextTransformInfoObjectConfig__init_4 = (this_v, p_abeClientInformation, p_transformInfoInterface, p_name, p_type) ->
@@ -67,107 +66,65 @@ CompoundContextTransformInfoObjectConfig__init_4 = (this_v, p_abeClientInformati
     l_name = p_name
     l_type = p_type
     GenericStoreTransformInfoObjectConfig__init_4(this_v, l_abeClientInformation, l_transformInfoInterface, l_name, l_type)
-    if (jexc != 0) then return 0
     CompoundContextTransformInfoObjectConfig__initFields(this_v)
-    jm_setDocument_1__hU(this_v, jm_generate_1__hU(this_v, jm_toXmlDoc_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setDocument_1__hO__xDocument(this_v, jm_generate_1__hO__xDocument(this_v, jm_toXmlDoc_0(this_v)))
     return 0
     0
 CompoundContextTransformInfoObjectConfig__new_4 = (p_abeClientInformation, p_transformInfoInterface, p_name, p_type) ->
     CompoundContextTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_CompoundContextTransformInfoObjectConfig, jsize_CompoundContextTransformInfoObjectConfig)
     CompoundContextTransformInfoObjectConfig__init_4(this_v, p_abeClientInformation, p_transformInfoInterface, p_name, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompoundContextTransformInfoObjectConfig__m_get_0 = (this_v) ->
     l_storeName = jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))
-    if (jexc != 0) then return 0
     l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this_v)
-    if (jexc != 0) then return 0
-    l_templateNameOverride = jm_getNonNull_1__hO(StringUtil__s_getInstance_0(), jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_PARTIAL(TransformInfoData__s_getInstance_0())))
-    if (jexc != 0) then return 0
+    l_templateNameOverride = jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), jm_get_1__hS(jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jgetf_PARTIAL(TransformInfoData__s_getInstance_0())))
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_storeName)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_templateNameOverride)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, RootTransformInfoData__sget_NAME())
-    if (jexc != 0) then return 0
-    l_rootComponentInterface = jm_getInstance_3__hUSU(TransformFactory__s_getInstance_0(), CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this_v), jm_toString_0(l_stringBuffer), jm_getTransformInfoInterface_0(this_v))
-    if (jexc != 0) then return 0
+    l_rootComponentInterface = jm_getInstance_3__hOSO__xAbeClientInformationInterface_String_TransformInfoInterface(TransformFactory__s_getInstance_0(), CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this_v), jm_toString_0(l_stringBuffer), jm_getTransformInfoInterface_0(this_v))
     l_viewVector = jm_getTransformDomNodes_0(this_v)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_16949afddc2239b9")), jr_strOfLong(jm_size_0(l_viewVector))), this_v, jr_str(jr_lit("jls_430cc90411766328")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CompoundContextTransformInfoObjectConfig_String(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_16949afddc2239b9")), jr_strOfLong(jm_size_0(l_viewVector))), this_v, jr_str(jr_lit("jls_430cc90411766328")))
     l_rootView = jm_view_0(l_rootComponentInterface)
-    if (jexc != 0) then return 0
     l_startXMLHeader = jr_str(jr_lit("jls_1e86fce006a0ebfa"))
     l_endXMLHeader = jr_str(jr_lit("jls_ee2b1fba65df0147"))
     l_size = jm_size_0(l_viewVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N73973 = 1
+    jfirst_N75115 = 1
     loop
-        if (!(jfirst_N73973 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73973 = 0
+        if (!(jfirst_N75115 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75115 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_objectConfigTransformInfoDomNode = jm_get_1__hI(l_viewVector, l_index)
-        if (jexc != 0) then break
         l_templateKey = jm_getReplaceKey_0(l_objectConfigTransformInfoDomNode)
-        if (jexc != 0) then break
-        l_componentInterface = jm_getInstance_3__hUSU(TransformFactory__s_getInstance_0(), CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this_v), jm_getName_0(jm_getTransformInfoInterface_0(l_objectConfigTransformInfoDomNode)), jm_getTransformInfoInterface_0(this_v))
-        if (jexc != 0) then break
+        l_componentInterface = jm_getInstance_3__hOSO__xAbeClientInformationInterface_String_TransformInfoInterface(TransformFactory__s_getInstance_0(), CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this_v), jm_getName_0(jm_getTransformInfoInterface_0(l_objectConfigTransformInfoDomNode)), jm_getTransformInfoInterface_0(this_v))
         l_replacementViewString = jm_view_0(l_componentInterface)
-        if (jexc != 0) then break
         l_replacementViewString = DocumentToNode__s_convertDocumentToNodeString_1__hS(l_replacementViewString)
-        if (jexc != 0) then break
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_startXMLHeader)
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_replacementViewString)
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_endXMLHeader)
-        if (jexc != 0) then break
         l_templateValue = jm_toString_0(l_stringBuffer)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_faaf2b2db8af1531")))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, l_templateKey)
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_21989ec32a29c9d0")))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, l_templateValue)
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_2ed604f302e577dd")))
-            if (jexc != 0) then break
+            jm_putF_3__hSOS__xString_CompoundContextTransformInfoObjectConfig_String(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_2ed604f302e577dd")))
         l_replace = Replace__new_2(l_templateKey, l_templateValue)
-        if (jexc != 0) then break
         l_rootView = jm_all_1__hS(l_replace, l_rootView)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b12089f470591b0e")), l_rootView), this_v, jr_str(jr_lit("jls_2ed604f302e577dd")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CompoundContextTransformInfoObjectConfig_String(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b12089f470591b0e")), l_rootView), this_v, jr_str(jr_lit("jls_2ed604f302e577dd")))
     return l_rootView
     return 0
     0
 CompoundContextTransformInfoObjectConfig__m_createInputStream_0 = (this_v) ->
     l_completeTemplateViewBytes = jm_getBytes_0(jm_get_0(this_v))
-    if (jexc != 0) then return 0
     l_bais = ByteArrayInputStream__new_1(l_completeTemplateViewBytes)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7574fd998cc28f6f")), jm_toString_0(jr_newString1(l_completeTemplateViewBytes))), this_v, jr_str(jr_lit("jls_50860da002e6e439")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CompoundContextTransformInfoObjectConfig_String(CompoundContextTransformInfoObjectConfig__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7574fd998cc28f6f")), jm_toString_0(jr_newString1(l_completeTemplateViewBytes))), this_v, jr_str(jr_lit("jls_50860da002e6e439")))
     return l_bais
     return 0
     0

@@ -18,19 +18,22 @@
 # jfield DateRangeOrderHistoryTag logUtil status
 DateRangeOrderHistoryTag__sinit = 0
 DateRangeOrderHistoryTag__clinit = ->
+    if (DateRangeOrderHistoryTag__sinit == 2) then return jr_clinitErroneous(jcid_DateRangeOrderHistoryTag)
     if (DateRangeOrderHistoryTag__sinit != 0) then return 0
     DateRangeOrderHistoryTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        DateRangeOrderHistoryTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DateRangeOrderHistoryTag__initFields = (this_v) ->
     DateRangeOrderHistoryTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 DateRangeOrderHistoryTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryTag__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ DateRangeOrderHistoryTag__new_0 = ->
     DateRangeOrderHistoryTag__clinit()
     this_v = jnew(jcid_DateRangeOrderHistoryTag, jsize_DateRangeOrderHistoryTag)
     DateRangeOrderHistoryTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DateRangeOrderHistoryTag__m_setStatus_1__pS = (this_v, p_value) ->
@@ -47,31 +49,27 @@ DateRangeOrderHistoryTag__m_setStatus_1__pS = (this_v, p_value) ->
     return 0
     0
 DateRangeOrderHistoryTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(DateRangeOrderHistoryTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4992944a87aed862")), this_v, jgetf_DO_START_TAG(DateRangeOrderHistoryTag__uget_tagStrings(this_v)))
-            if (jexc != 0) then break
-        jm_setName_1__hS(this_v, jr_str(jr_lit("jls_8fd228b943223a57")))
-        if (jexc != 0) then break
-        jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_77b0cbe33a1a1e92")))
-        if (jexc != 0) then break
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hU(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                0
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryTag_String(DateRangeOrderHistoryTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4992944a87aed862")), this_v, jgetf_DO_START_TAG(DateRangeOrderHistoryTag__uget_tagStrings(this_v)))
+            jm_setName_1__hS(this_v, jr_str(jr_lit("jls_8fd228b943223a57")))
+            jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_77b0cbe33a1a1e92")))
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    0
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N69290
+        jr_caught(jx_N69290)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(DateRangeOrderHistoryTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(DateRangeOrderHistoryTag__uget_pageContext(this_v), l_e)
         return DateRangeOrderHistoryTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

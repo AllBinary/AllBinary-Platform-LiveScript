@@ -27,10 +27,15 @@ JavaHelpSetNotifier__sset_vector = (v) ->
     return v
     0
 JavaHelpSetNotifier__clinit = ->
+    if (JavaHelpSetNotifier__sinit == 2) then return jr_clinitErroneous(jcid_JavaHelpSetNotifier)
     if (JavaHelpSetNotifier__sinit != 0) then return 0
     JavaHelpSetNotifier__sinit := 1
-    Object__clinit()
-    JavaHelpSetNotifier__sv_vector := BasicArrayListD__new_0()
+    try
+        Object__clinit()
+        JavaHelpSetNotifier__sv_vector := BasicArrayListD__new_0()
+    catch jx_clinit
+        JavaHelpSetNotifier__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JavaHelpSetNotifier__initFields = (this_v) ->
@@ -38,7 +43,6 @@ JavaHelpSetNotifier__initFields = (this_v) ->
     0
 JavaHelpSetNotifier__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     JavaHelpSetNotifier__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ JavaHelpSetNotifier__new_0 = ->
     JavaHelpSetNotifier__clinit()
     this_v = jnew(jcid_JavaHelpSetNotifier, jsize_JavaHelpSetNotifier)
     JavaHelpSetNotifier__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 JavaHelpSetNotifier__s_get_0 = ->
@@ -59,11 +62,8 @@ JavaHelpSetNotifier__s_isNotified_1__pO = (p_helpSet) ->
     l_helpSet = p_helpSet
     l_isNotified = 0
     l_url = jm_getHelpSetURL_0(l_helpSet)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(JavaHelpSetNotifier__sget_vector())
-    if (jexc != 0) then return 0
     l_urlArray = jm_toArray_0(JavaHelpSetNotifier__sget_vector())
-    if (jexc != 0) then return 0
     l_i = 0
     jfirst_N67186 = 1
     loop
@@ -71,11 +71,8 @@ JavaHelpSetNotifier__s_isNotified_1__pO = (p_helpSet) ->
         jfirst_N67186 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_nextURL = jr_aget(l_urlArray, l_i)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(jm_toString_0(l_url), jm_toString_0(l_nextURL)) == 0) then 1 else 0) != 0) then l_isNotified = 1
-    if (jexc != 0) then return 0
-    jm_add_1__hO(JavaHelpSetNotifier__sget_vector(), l_url)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xURL(JavaHelpSetNotifier__sget_vector(), l_url)
     return l_isNotified
     return 0
     0

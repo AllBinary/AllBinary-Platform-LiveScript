@@ -27,10 +27,15 @@ ImageCacheFactory__sset_IMAGE_CACHE = (v) ->
     return v
     0
 ImageCacheFactory__clinit = ->
+    if (ImageCacheFactory__sinit == 2) then return jr_clinitErroneous(jcid_ImageCacheFactory)
     if (ImageCacheFactory__sinit != 0) then return 0
     ImageCacheFactory__sinit := 1
-    Object__clinit()
-    ImageCacheFactory__sv_IMAGE_CACHE := ImageCache__new_0()
+    try
+        Object__clinit()
+        ImageCacheFactory__sv_IMAGE_CACHE := ImageCache__new_0()
+    catch jx_clinit
+        ImageCacheFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCacheFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ImageCacheFactory__initFields = (this_v) ->
     0
 ImageCacheFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageCacheFactory__initFields(this_v)
     0
 ImageCacheFactory__new_0 = ->
     ImageCacheFactory__clinit()
     this_v = jnew(jcid_ImageCacheFactory, jsize_ImageCacheFactory)
     ImageCacheFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageCacheFactory__s_getInstance_0 = ->

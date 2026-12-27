@@ -26,10 +26,15 @@ TechEventHandler__sset_eventHandler = (v) ->
     return v
     0
 TechEventHandler__clinit = ->
+    if (TechEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_TechEventHandler)
     if (TechEventHandler__sinit != 0) then return 0
     TechEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    TechEventHandler__sv_eventHandler := TechEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        TechEventHandler__sv_eventHandler := TechEventHandler__new_0()
+    catch jx_clinit
+        TechEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TechEventHandler__initFields = (this_v) ->
@@ -37,7 +42,6 @@ TechEventHandler__initFields = (this_v) ->
     0
 TechEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     TechEventHandler__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ TechEventHandler__new_0 = ->
     TechEventHandler__clinit()
     this_v = jnew(jcid_TechEventHandler, jsize_TechEventHandler)
     TechEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TechEventHandler__s_getInstance_0 = ->
@@ -53,12 +56,11 @@ TechEventHandler__s_getInstance_0 = ->
     return TechEventHandler__sget_eventHandler()
     return 0
     0
-TechEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+TechEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_techEventListenerInterface = (l_eventListenerInterface)
-    jm_onTechEvent_1__hO(l_techEventListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onTechEvent_1__hO__xAllBinaryEventObject(l_techEventListenerInterface, l_eventObject)
     return 0
     0
 

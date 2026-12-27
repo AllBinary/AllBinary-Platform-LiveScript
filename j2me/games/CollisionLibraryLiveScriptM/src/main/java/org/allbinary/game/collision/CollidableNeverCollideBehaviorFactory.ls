@@ -28,27 +28,29 @@ CollidableNeverCollideBehaviorFactory__sset_instanceC = (v) ->
     return v
     0
 CollidableNeverCollideBehaviorFactory__clinit = ->
+    if (CollidableNeverCollideBehaviorFactory__sinit == 2) then return jr_clinitErroneous(jcid_CollidableNeverCollideBehaviorFactory)
     if (CollidableNeverCollideBehaviorFactory__sinit != 0) then return 0
     CollidableNeverCollideBehaviorFactory__sinit := 1
-    CollidableBaseBehaviorFactory__clinit()
-    CollidableNeverCollideBehaviorFactory__sv_instanceC := CollidableNeverCollideBehaviorFactory__new_0()
+    try
+        CollidableBaseBehaviorFactory__clinit()
+        CollidableNeverCollideBehaviorFactory__sv_instanceC := CollidableNeverCollideBehaviorFactory__new_0()
+    catch jx_clinit
+        CollidableNeverCollideBehaviorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableNeverCollideBehaviorFactory__initFields = (this_v) ->
     CollidableNeverCollideBehaviorFactory__uset_instance(this_v, CollidableNeverCollideBehavior__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 CollidableNeverCollideBehaviorFactory__init_0 = (this_v) ->
     CollidableBaseBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return CollidableNeverCollideBehaviorFactory__initFields(this_v)
     0
 CollidableNeverCollideBehaviorFactory__new_0 = ->
     CollidableNeverCollideBehaviorFactory__clinit()
     this_v = jnew(jcid_CollidableNeverCollideBehaviorFactory, jsize_CollidableNeverCollideBehaviorFactory)
     CollidableNeverCollideBehaviorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CollidableNeverCollideBehaviorFactory__s_getInstance_0 = ->

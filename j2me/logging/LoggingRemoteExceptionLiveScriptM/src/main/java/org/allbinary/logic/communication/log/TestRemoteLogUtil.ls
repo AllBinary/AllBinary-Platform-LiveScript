@@ -27,10 +27,15 @@ TestRemoteLogUtil__sset_PATH = (v) ->
     return v
     0
 TestRemoteLogUtil__clinit = ->
+    if (TestRemoteLogUtil__sinit == 2) then return jr_clinitErroneous(jcid_TestRemoteLogUtil)
     if (TestRemoteLogUtil__sinit != 0) then return 0
     TestRemoteLogUtil__sinit := 1
-    Object__clinit()
-    TestRemoteLogUtil__sv_PATH := jr_str(jr_lit("jls_448cecc07ca08f6e"))
+    try
+        Object__clinit()
+        TestRemoteLogUtil__sv_PATH := jr_str(jr_lit("jls_448cecc07ca08f6e"))
+    catch jx_clinit
+        TestRemoteLogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TestRemoteLogUtil__initFields = (this_v) ->
@@ -38,30 +43,23 @@ TestRemoteLogUtil__initFields = (this_v) ->
     0
 TestRemoteLogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TestRemoteLogUtil__initFields(this_v)
     jm_init_2__hUS(Globals__s_getInstance_0(), jm_getClassLoader_0(jr_classNameOf(this_v)), TestRemoteLogUtil__sget_PATH())
-    if (jexc != 0) then return 0
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_put_4__hSSSO(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_e70d5571fe3ff326")), jr_str(jr_lit("jls_db28223d30cbbafd")), Exception__new_1(jr_str(jr_lit("jls_518bc52d600d4c0d"))))
-    if (jexc != 0) then return 0
+    jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_e70d5571fe3ff326")), jr_str(jr_lit("jls_db28223d30cbbafd")), Exception__new_1(jr_str(jr_lit("jls_518bc52d600d4c0d"))))
     return 0
     0
 TestRemoteLogUtil__new_0 = ->
     TestRemoteLogUtil__clinit()
     this_v = jnew(jcid_TestRemoteLogUtil, jsize_TestRemoteLogUtil)
     TestRemoteLogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TestRemoteLogUtil__s_main_1__pA = (p_args) ->
     TestRemoteLogUtil__clinit()
     l_args = p_args
     TestRemoteLogUtil__new_0()
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

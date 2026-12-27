@@ -28,27 +28,29 @@ AlwaysRepaintBehavior__sset_instanceC = (v) ->
     return v
     0
 AlwaysRepaintBehavior__clinit = ->
+    if (AlwaysRepaintBehavior__sinit == 2) then return jr_clinitErroneous(jcid_AlwaysRepaintBehavior)
     if (AlwaysRepaintBehavior__sinit != 0) then return 0
     AlwaysRepaintBehavior__sinit := 1
-    RepaintBehavior__clinit()
-    AlwaysRepaintBehavior__sv_instanceC := AlwaysRepaintBehavior__new_0()
+    try
+        RepaintBehavior__clinit()
+        AlwaysRepaintBehavior__sv_instanceC := AlwaysRepaintBehavior__new_0()
+    catch jx_clinit
+        AlwaysRepaintBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlwaysRepaintBehavior__initFields = (this_v) ->
     AlwaysRepaintBehavior__uset_NAME(this_v, jr_str(jr_lit("jls_6903fb8155f6dbc6")))
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysRepaintBehavior__init_0 = (this_v) ->
     RepaintBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return AlwaysRepaintBehavior__initFields(this_v)
     0
 AlwaysRepaintBehavior__new_0 = ->
     AlwaysRepaintBehavior__clinit()
     this_v = jnew(jcid_AlwaysRepaintBehavior, jsize_AlwaysRepaintBehavior)
     AlwaysRepaintBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlwaysRepaintBehavior__s_getInstance_0 = ->
@@ -56,23 +58,18 @@ AlwaysRepaintBehavior__s_getInstance_0 = ->
     return AlwaysRepaintBehavior__sget_instanceC()
     return 0
     0
-AlwaysRepaintBehavior__m_repaint_1__pO = (this_v, p_canvas) ->
+AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0)
+    if (jm_isFeature_1__hO__xOpenGLFeature(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) != 0)
         jm_process_0(DisplayInfoSingleton__s_getInstance_0())
-        if (jexc != 0) then return 0
     else
         l_thread = Thread__new_2(RepaintRunnable__new_1(l_canvas), AlwaysRepaintBehavior__uget_NAME(this_v))
-        if (jexc != 0) then return 0
         jm_start_0(l_thread)
-        if (jexc != 0) then return 0
     return 0
     0
-AlwaysRepaintBehavior__m_onChangeRepaint_1__pO = (this_v, p_canvas) ->
+AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     return 0
     0

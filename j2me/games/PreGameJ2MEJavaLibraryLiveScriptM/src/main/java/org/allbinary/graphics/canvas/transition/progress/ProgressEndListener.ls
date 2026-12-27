@@ -27,10 +27,15 @@ ProgressEndListener__sset_instance = (v) ->
     return v
     0
 ProgressEndListener__clinit = ->
+    if (ProgressEndListener__sinit == 2) then return jr_clinitErroneous(jcid_ProgressEndListener)
     if (ProgressEndListener__sinit != 0) then return 0
     ProgressEndListener__sinit := 1
-    Object__clinit()
-    ProgressEndListener__sv_instance := ProgressEndListener__new_0()
+    try
+        Object__clinit()
+        ProgressEndListener__sv_instance := ProgressEndListener__new_0()
+    catch jx_clinit
+        ProgressEndListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressEndListener__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ProgressEndListener__initFields = (this_v) ->
     0
 ProgressEndListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ProgressEndListener__initFields(this_v)
     0
 ProgressEndListener__new_0 = ->
     ProgressEndListener__clinit()
     this_v = jnew(jcid_ProgressEndListener, jsize_ProgressEndListener)
     ProgressEndListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProgressEndListener__m_onEndEvent_0 = (this_v) ->

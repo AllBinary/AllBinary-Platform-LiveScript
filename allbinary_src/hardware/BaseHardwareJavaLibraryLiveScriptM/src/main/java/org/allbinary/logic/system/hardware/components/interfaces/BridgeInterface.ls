@@ -17,8 +17,14 @@
 # jinterface BridgeInterface
 BridgeInterface__sinit = 0
 BridgeInterface__clinit = ->
+    if (BridgeInterface__sinit == 2) then return jr_clinitErroneous(jcid_BridgeInterface)
     if (BridgeInterface__sinit != 0) then return 0
     BridgeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BridgeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

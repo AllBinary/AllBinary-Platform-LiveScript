@@ -28,27 +28,25 @@ SmallIntegerSingletonFactory__sset_instance = (v) ->
     return v
     0
 SmallIntegerSingletonFactory__clinit = ->
+    if (SmallIntegerSingletonFactory__sinit == 2) then return jr_clinitErroneous(jcid_SmallIntegerSingletonFactory)
     if (SmallIntegerSingletonFactory__sinit != 0) then return 0
     SmallIntegerSingletonFactory__sinit := 1
-    Object__clinit()
-    SmallIntegerSingletonFactory__sv_instance := SmallIntegerSingletonFactory__new_0()
+    try
+        Object__clinit()
+        SmallIntegerSingletonFactory__sv_instance := SmallIntegerSingletonFactory__new_0()
+    catch jx_clinit
+        SmallIntegerSingletonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SmallIntegerSingletonFactory__initFields = (this_v) ->
     SmallIntegerSingletonFactory__uset_NEGATIVE_MAX(this_v, 500)
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_POSITIVE_MAX(this_v, 721)
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_INTEGER_ARRAY(this_v, jr_newArray(ji((SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v) + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this_v)))))
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_STRING_ARRAY(this_v, jr_newArray(ji((SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v) + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this_v)))))
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_MIN(this_v, 0)
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_lastMin(this_v, 0)
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__uset_lastNegativeMin(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 SmallIntegerSingletonFactory__s_getInstance_0 = ->
@@ -58,29 +56,20 @@ SmallIntegerSingletonFactory__s_getInstance_0 = ->
     0
 SmallIntegerSingletonFactory__m_getMin_0 = (this_v) ->
     l_minAllowed = jm_getMinAllowed_0(this_v)
-    if (jexc != 0) then return 0
     if ((if (SmallIntegerSingletonFactory__uget_MIN(this_v) <= l_minAllowed) then 1 else 0) != 0)
         if (J2MEUtil__s_isJ2ME_0() != 0)
             0
         else if (AndroidUtil__s_isAndroid_0() != 0)
             l_logUtil = LogUtil__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_6098773b2361e32a"))), SmallIntegerSingletonFactory__uget_MIN(this_v))), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_SmallIntegerSingletonFactory_String(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_6098773b2361e32a"))), SmallIntegerSingletonFactory__uget_MIN(this_v))), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")))
             jm_initWithRange_2__hII(this_v, 657, 6)
-            if (jexc != 0) then return 0
         else
             l_logUtil = LogUtil__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_1b7b6be253741e90"))), SmallIntegerSingletonFactory__uget_MIN(this_v))), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_SmallIntegerSingletonFactory_String(l_logUtil, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_1b7b6be253741e90"))), SmallIntegerSingletonFactory__uget_MIN(this_v))), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")))
             jm_initWithRange_2__hII(this_v, 720, 6)
-            if (jexc != 0) then return 0
     if ((if (SmallIntegerSingletonFactory__uget_MIN(this_v) <= l_minAllowed) then 1 else 0) != 0)
         l_logUtil = LogUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSO(l_logUtil, jr_str(jr_lit("jls_f19f6cc352bfcdc4")), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")), Exception__new_0())
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_SmallIntegerSingletonFactory_String_Exception(l_logUtil, jr_str(jr_lit("jls_f19f6cc352bfcdc4")), this_v, jr_str(jr_lit("jls_f9d195e55e5525a8")), Exception__new_0())
     return SmallIntegerSingletonFactory__uget_MIN(this_v)
     return 0
     0
@@ -104,8 +93,6 @@ SmallIntegerSingletonFactory__m_initWithRange_2__pII = (this_v, p_value, p_negat
         jfirst_N68466 = 0
         if (!((if (l_index >= SmallIntegerSingletonFactory__uget_lastMin(this_v)) then 1 else 0) != 0)) then break
         jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))), Integer__new_1(l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     l_index = ji((l_negativeValue - 1))
     jfirst_N68627 = 1
     loop
@@ -113,8 +100,6 @@ SmallIntegerSingletonFactory__m_initWithRange_2__pII = (this_v, p_value, p_negat
         jfirst_N68627 = 0
         if (!((if (l_index >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this_v)) then 1 else 0) != 0)) then break
         jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), l_index, Integer__new_1(ji((0 - l_index))))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     if ((if (SmallIntegerSingletonFactory__uget_lastMin(this_v) < l_value) then 1 else 0) != 0)
         SmallIntegerSingletonFactory__uset_lastMin(this_v, l_value)
         SmallIntegerSingletonFactory__uset_MIN(this_v, l_value)
@@ -130,8 +115,6 @@ SmallIntegerSingletonFactory__m_init_0 = (this_v) ->
             jfirst_N69052 = 0
             if (!((if (l_index >= SmallIntegerSingletonFactory__uget_lastMin(this_v)) then 1 else 0) != 0)) then break
             jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))), Integer__new_1(l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
         l_index = ji((SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v) - 1))
         jfirst_N69216 = 1
         loop
@@ -139,8 +122,6 @@ SmallIntegerSingletonFactory__m_init_0 = (this_v) ->
             jfirst_N69216 = 0
             if (!((if (l_index >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this_v)) then 1 else 0) != 0)) then break
             jr_aset(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), l_index, Integer__new_1(ji((0 - l_index))))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
         SmallIntegerSingletonFactory__uset_lastMin(this_v, SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this_v))
         SmallIntegerSingletonFactory__uset_MIN(this_v, SmallIntegerSingletonFactory__uget_lastMin(this_v))
         SmallIntegerSingletonFactory__uset_lastNegativeMin(this_v, SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))
@@ -148,17 +129,14 @@ SmallIntegerSingletonFactory__m_init_0 = (this_v) ->
     0
 SmallIntegerSingletonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SmallIntegerSingletonFactory__initFields(this_v)
     jm_initWithRange_2__hII(this_v, 23, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 SmallIntegerSingletonFactory__new_0 = ->
     SmallIntegerSingletonFactory__clinit()
     this_v = jnew(jcid_SmallIntegerSingletonFactory, jsize_SmallIntegerSingletonFactory)
     SmallIntegerSingletonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SmallIntegerSingletonFactory__m_getAt_1__pI = (this_v, p_index) ->
@@ -168,26 +146,21 @@ SmallIntegerSingletonFactory__m_getAt_1__pI = (this_v, p_index) ->
     0
 SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI = (this_v, p_index) ->
     l_index = p_index
-    if ((if (ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v)) - 1))) then 1 else 0) != 0) then return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((((0 - 1)) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))))
+    if ((if (ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v)) - 1))) then 1 else 0) != 0) then return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji(((0 - 1) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))))
     return jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v))))
     return 0
     0
 SmallIntegerSingletonFactory__m_createInstance_1__pI = (this_v, p_index) ->
     l_index = p_index
     l_integer = jm_getAt_1__hI(this_v, l_index)
-    if (jexc != 0) then return 0
-    if ((if (l_integer == 0) then 1 else 0) != 0)
-        l_integer = Integer__new_1(l_index)
-        if (jexc != 0) then return 0
+    if ((if (l_integer == 0) then 1 else 0) != 0) then l_integer = Integer__new_1(l_index)
     return l_integer
     return 0
     0
 SmallIntegerSingletonFactory__m_getString_1__pI = (this_v, p_index) ->
     l_index = p_index
     l_i = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this_v)))
-    if ((if (jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i) == 0) then 1 else 0) != 0)
-        jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i, jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), l_i)))
-        if (jexc != 0) then return 0
+    if ((if (jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i) == 0) then 1 else 0) != 0) then jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i, jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this_v), l_i)))
     return jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this_v), l_i)
     return 0
     0

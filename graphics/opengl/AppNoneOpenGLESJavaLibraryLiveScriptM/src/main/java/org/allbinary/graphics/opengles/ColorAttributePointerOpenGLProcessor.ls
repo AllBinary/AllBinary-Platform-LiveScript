@@ -27,10 +27,15 @@ ColorAttributePointerOpenGLProcessor__sset_instance = (v) ->
     return v
     0
 ColorAttributePointerOpenGLProcessor__clinit = ->
+    if (ColorAttributePointerOpenGLProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ColorAttributePointerOpenGLProcessor)
     if (ColorAttributePointerOpenGLProcessor__sinit != 0) then return 0
     ColorAttributePointerOpenGLProcessor__sinit := 1
-    ObjectThreedOpenGLProcessor__clinit()
-    ColorAttributePointerOpenGLProcessor__sv_instance := ColorAttributePointerOpenGLProcessor__new_0()
+    try
+        ObjectThreedOpenGLProcessor__clinit()
+        ColorAttributePointerOpenGLProcessor__sv_instance := ColorAttributePointerOpenGLProcessor__new_0()
+    catch jx_clinit
+        ColorAttributePointerOpenGLProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorAttributePointerOpenGLProcessor__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ColorAttributePointerOpenGLProcessor__s_getInstance_0 = ->
     0
 ColorAttributePointerOpenGLProcessor__init_0 = (this_v) ->
     ObjectThreedOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorAttributePointerOpenGLProcessor__initFields(this_v)
     return 0
     0
@@ -51,14 +55,12 @@ ColorAttributePointerOpenGLProcessor__new_0 = ->
     ColorAttributePointerOpenGLProcessor__clinit()
     this_v = jnew(jcid_ColorAttributePointerOpenGLProcessor, jsize_ColorAttributePointerOpenGLProcessor)
     ColorAttributePointerOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ColorAttributePointerOpenGLProcessor__m_process_2__pOO = (this_v, p_gl, p_anyType) ->
+ColorAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = (this_v, p_gl, p_anyType) ->
     l_gl = p_gl
     l_anyType = p_anyType
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -37,11 +37,16 @@ StoreFrontsRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 StoreFrontsRequestHelperFactory__clinit = ->
+    if (StoreFrontsRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontsRequestHelperFactory)
     if (StoreFrontsRequestHelperFactory__sinit != 0) then return 0
     StoreFrontsRequestHelperFactory__sinit := 1
-    Object__clinit()
-    StoreFrontsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_7e8455123fedd53f"))
-    StoreFrontsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_5a49268aeb5050b6"))
+    try
+        Object__clinit()
+        StoreFrontsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_7e8455123fedd53f"))
+        StoreFrontsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_5a49268aeb5050b6"))
+    catch jx_clinit
+        StoreFrontsRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontsRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StoreFrontsRequestHelperFactory__initFields = (this_v) ->
     0
 StoreFrontsRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontsRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ StoreFrontsRequestHelperFactory__new_0 = ->
     StoreFrontsRequestHelperFactory__clinit()
     this_v = jnew(jcid_StoreFrontsRequestHelperFactory, jsize_StoreFrontsRequestHelperFactory)
     StoreFrontsRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreFrontsRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+StoreFrontsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(StoreFrontsRequestHelperFactory__uget_FACTORYNAME(this_v), StoreFrontsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreFrontsRequestHelperFactory__uget_FACTORYNAME(this_v), StoreFrontsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

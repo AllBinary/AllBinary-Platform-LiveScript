@@ -28,39 +28,31 @@ LogFormatUtil__sset_instance = (v) ->
     return v
     0
 LogFormatUtil__clinit = ->
+    if (LogFormatUtil__sinit == 2) then return jr_clinitErroneous(jcid_LogFormatUtil)
     if (LogFormatUtil__sinit != 0) then return 0
     LogFormatUtil__sinit := 1
-    Object__clinit()
-    LogFormatUtil__sv_instance := LogFormatUtil__new_0()
+    try
+        Object__clinit()
+        LogFormatUtil__sv_instance := LogFormatUtil__new_0()
+    catch jx_clinit
+        LogFormatUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFormatUtil__initFields = (this_v) ->
     LogFormatUtil__uset_timeStampUtil(this_v, TimeStampUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_NONE(this_v, jr_str(jr_lit("jls_94b29531397ac579")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_LOG_ERROR(this_v, jr_str(jr_lit("jls_8e62ee751624b6e1")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_EMPTY(this_v, jr_str(jr_lit("jls_e17d8a419d2c1e18")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_STACK_TRACE(this_v, jr_str(jr_lit("jls_2581519c72b7865a")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_TIME(this_v, jr_str(jr_lit("jls_0d3672fe75b3c105")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_CLASS_NAME(this_v, jgetf_SPACE(LogFormatUtil__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_FUNCTION_CALL(this_v, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_SPECIAL_MESSAGE(this_v, jr_str(jr_lit("jls_73766f695e9694c7")))
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_exceptionUtil(this_v, ExceptionUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogFormatUtil__uset_nullUtil(this_v, NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogFormatUtil__s_getInstance_0 = ->
@@ -70,7 +62,6 @@ LogFormatUtil__s_getInstance_0 = ->
     0
 LogFormatUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogFormatUtil__initFields(this_v)
     return 0
     0
@@ -78,24 +69,18 @@ LogFormatUtil__new_0 = ->
     LogFormatUtil__clinit()
     this_v = jnew(jcid_LogFormatUtil, jsize_LogFormatUtil)
     LogFormatUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogFormatUtil__m_get_4__pSSSO = (this_v, p_className, p_functionName, p_specialMessage, p_exception) ->
+LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = (this_v, p_className, p_functionName, p_specialMessage, p_exception) ->
     l_className = p_className
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     l_exception = p_exception
     l_stringBuffer = jm_getF_2__hSS(this_v, l_className, l_functionName)
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getO_1__hO(this_v, l_exception)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getO_1__hO__xAny(this_v, l_exception))
     jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_specialMessage)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -104,13 +89,9 @@ LogFormatUtil__m_getS_3__pSSS = (this_v, p_className, p_functionName, p_specialM
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     l_stringBuffer = jm_getF_2__hSS(this_v, l_className, l_functionName)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_SPECIAL_MESSAGE(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_specialMessage)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -118,41 +99,27 @@ LogFormatUtil__m_getF_2__pSS = (this_v, p_className, p_functionName) ->
     l_className = p_className
     l_functionName = p_functionName
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_TIME(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getAsString_0(LogFormatUtil__uget_timeStampUtil(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_CLASS_NAME(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_className)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_FUNCTION_CALL(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_functionName)
-    if (jexc != 0) then return 0
     return l_stringBuffer
     return 0
     0
-LogFormatUtil__m_getO_1__pO = (this_v, p_exception) ->
+LogFormatUtil__m_getO_1__pO__xAny = (this_v, p_exception) ->
     l_exception = p_exception
     if ((if (l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) then 1 else 0) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_LOG_ERROR(this_v))
-        if (jexc != 0) then return 0
         l_exceptionAsString = jm_toString_0(l_exception)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_exceptionAsString)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, LogFormatUtil__uget_STACK_TRACE(this_v))
-        if (jexc != 0) then return 0
         if ((if (l_exception != jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil(this_v))) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO(LogFormatUtil__uget_exceptionUtil(this_v), l_exception))
-            if (jexc != 0) then return 0
+            jm_append_1__hS(l_stringBuffer, jm_getStackTrace_1__hO__xThrowable(LogFormatUtil__uget_exceptionUtil(this_v), l_exception))
         else
             jm_append_1__hS(l_stringBuffer, jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil(this_v)))
-            if (jexc != 0) then return 0
         return jm_toString_0(l_stringBuffer)
     else
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())

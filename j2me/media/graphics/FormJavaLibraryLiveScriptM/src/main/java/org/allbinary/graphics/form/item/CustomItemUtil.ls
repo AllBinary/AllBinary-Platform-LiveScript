@@ -28,27 +28,29 @@ CustomItemUtil__sset_instance = (v) ->
     return v
     0
 CustomItemUtil__clinit = ->
+    if (CustomItemUtil__sinit == 2) then return jr_clinitErroneous(jcid_CustomItemUtil)
     if (CustomItemUtil__sinit != 0) then return 0
     CustomItemUtil__sinit := 1
-    Object__clinit()
-    CustomItemUtil__sv_instance := CustomItemUtil__new_0()
+    try
+        Object__clinit()
+        CustomItemUtil__sv_instance := CustomItemUtil__new_0()
+    catch jx_clinit
+        CustomItemUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomItemUtil__initFields = (this_v) ->
     CustomItemUtil__uset_CUSTOM_ITEM_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 CustomItemUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CustomItemUtil__initFields(this_v)
     0
 CustomItemUtil__new_0 = ->
     CustomItemUtil__clinit()
     this_v = jnew(jcid_CustomItemUtil, jsize_CustomItemUtil)
     CustomItemUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CustomItemUtil__s_getInstance_0 = ->

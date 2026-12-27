@@ -17,8 +17,14 @@
 # jinterface InitUpdatePaintableInterface extends InitInterface UpdateInterface PaintableInterface
 InitUpdatePaintableInterface__sinit = 0
 InitUpdatePaintableInterface__clinit = ->
+    if (InitUpdatePaintableInterface__sinit == 2) then return jr_clinitErroneous(jcid_InitUpdatePaintableInterface)
     if (InitUpdatePaintableInterface__sinit != 0) then return 0
     InitUpdatePaintableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InitUpdatePaintableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

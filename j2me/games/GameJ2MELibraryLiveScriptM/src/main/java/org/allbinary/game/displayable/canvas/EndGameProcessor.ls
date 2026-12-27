@@ -18,22 +18,24 @@
 # jfield EndGameProcessor gameStateFactory gameCanvas WAIT
 EndGameProcessor__sinit = 0
 EndGameProcessor__clinit = ->
+    if (EndGameProcessor__sinit == 2) then return jr_clinitErroneous(jcid_EndGameProcessor)
     if (EndGameProcessor__sinit != 0) then return 0
     EndGameProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        EndGameProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EndGameProcessor__initFields = (this_v) ->
     EndGameProcessor__uset_gameStateFactory(this_v, GameStateFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     EndGameProcessor__uset_WAIT(this_v, 5000)
-    if (jexc != 0) then return 0
     return 0
     0
 EndGameProcessor__init_1 = (this_v, p_gameCanvas) ->
     l_gameCanvas = p_gameCanvas
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     EndGameProcessor__initFields(this_v)
     EndGameProcessor__uset_gameCanvas(this_v, l_gameCanvas)
     return 0
@@ -42,7 +44,6 @@ EndGameProcessor__new_1 = (p_gameCanvas) ->
     EndGameProcessor__clinit()
     this_v = jnew(jcid_EndGameProcessor, jsize_EndGameProcessor)
     EndGameProcessor__init_1(this_v, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 EndGameProcessor__m_process_0 = (this_v) ->
@@ -51,21 +52,14 @@ EndGameProcessor__m_process_0 = (this_v) ->
             if ((if (jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) then 1 else 0) != 0)
                 l_highScoresBase = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this_v))
                 l_highScores = jm_getSelectedHighScores_0(l_highScoresBase)
-                if (jexc != 0) then return 0
                 if ((if (l_highScores != NullHighScoresSingletonFactory__s_getInstance_0()) then 1 else 0) != 0)
                     jm_selectHighScores_0(l_highScoresBase)
-                    if (jexc != 0) then return 0
-                    jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this_v)), l_highScores)
-                    if (jexc != 0) then return 0
-                    jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(this_v), jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v)))
-                    if (jexc != 0) then return 0
-                    jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(this_v), jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this_v)))
-                    if (jexc != 0) then return 0
+                    jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this_v)), l_highScores)
+                    jm_setGameState_1__hO__xGameState(EndGameProcessor__uget_gameCanvas(this_v), jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v)))
+                    jm_setHighScoresPaintable_1__hO__xHighScoresPaintable(EndGameProcessor__uget_gameCanvas(this_v), jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this_v)))
             else if ((if (jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this_v)) == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v))) then 1 else 0) != 0)
-                jm_setGameState_1__hU(EndGameProcessor__uget_gameCanvas(this_v), jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v)))
-                if (jexc != 0) then return 0
-                jm_setHighScoresPaintable_1__hU(EndGameProcessor__uget_gameCanvas(this_v), NullPaintable__s_getInstance_0())
-                if (jexc != 0) then return 0
+                jm_setGameState_1__hO__xGameState(EndGameProcessor__uget_gameCanvas(this_v), jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this_v)))
+                jm_setHighScoresPaintable_1__hO__xPaintable(EndGameProcessor__uget_gameCanvas(this_v), NullPaintable__s_getInstance_0())
     return 0
     0
 

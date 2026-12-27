@@ -18,26 +18,26 @@
 # jfield TransformInfoHttpComposite logUtil commonStrings transformInfoInterface
 TransformInfoHttpComposite__sinit = 0
 TransformInfoHttpComposite__clinit = ->
+    if (TransformInfoHttpComposite__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpComposite)
     if (TransformInfoHttpComposite__sinit != 0) then return 0
     TransformInfoHttpComposite__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoHttpComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoHttpComposite__initFields = (this_v) ->
     TransformInfoHttpComposite__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     TransformInfoHttpComposite__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoHttpComposite__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoHttpComposite__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(TransformInfoHttpComposite__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoHttpComposite_String(TransformInfoHttpComposite__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings(this_v)))
     TransformInfoHttpComposite__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     return 0
     0
@@ -45,7 +45,6 @@ TransformInfoHttpComposite__new_1 = (p_transformInfoInterface) ->
     TransformInfoHttpComposite__clinit()
     this_v = jnew(jcid_TransformInfoHttpComposite, jsize_TransformInfoHttpComposite)
     TransformInfoHttpComposite__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoHttpComposite__m_getTransformInfoInterface_0 = (this_v) ->

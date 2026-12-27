@@ -17,9 +17,14 @@
 # jclass ScoreHudWidget extends NumberStringHud
 ScoreHudWidget__sinit = 0
 ScoreHudWidget__clinit = ->
+    if (ScoreHudWidget__sinit == 2) then return jr_clinitErroneous(jcid_ScoreHudWidget)
     if (ScoreHudWidget__sinit != 0) then return 0
     ScoreHudWidget__sinit := 1
-    NumberStringHud__clinit()
+    try
+        NumberStringHud__clinit()
+    catch jx_clinit
+        ScoreHudWidget__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScoreHudWidget__initFields = (this_v) ->
@@ -40,7 +45,6 @@ ScoreHudWidget__init_5 = (this_v, p_maxscore, p_location, p_direction, p_bufferZ
     l_bufferZone = p_bufferZone
     l_basicColor = p_basicColor
     NumberStringHud__init_6(this_v, jr_str(jr_lit("jls_a2a7ced40dfebe48")), l_maxscore, l_location, l_direction, l_bufferZone, l_basicColor)
-    if (jexc != 0) then return 0
     ScoreHudWidget__initFields(this_v)
     ScoreHudWidget__uset_updateMaxHeight(this_v, 14)
     return 0
@@ -49,17 +53,13 @@ ScoreHudWidget__new_5 = (p_maxscore, p_location, p_direction, p_bufferZone, p_ba
     ScoreHudWidget__clinit()
     this_v = jnew(jcid_ScoreHudWidget, jsize_ScoreHudWidget)
     ScoreHudWidget__init_5(this_v, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScoreHudWidget__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     ScoreHudWidget__uset_updateMaxWidth(this_v, ji(jr_imul(jm_getSize_0(l_font), 5)))
-    if (jexc != 0) then return 0
-    NumberStringHud__m_updateMeasurement_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    NumberStringHud__m_updateMeasurement_1__hO__xGraphics(this_v, l_graphics)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -67,14 +67,19 @@ KeyboardActionScriptInputData__sset_RELEASE = (v) ->
     return v
     0
 KeyboardActionScriptInputData__clinit = ->
+    if (KeyboardActionScriptInputData__sinit == 2) then return jr_clinitErroneous(jcid_KeyboardActionScriptInputData)
     if (KeyboardActionScriptInputData__sinit != 0) then return 0
     KeyboardActionScriptInputData__sinit := 1
-    Object__clinit()
-    KeyboardActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_963b151cb8653c84"))
-    KeyboardActionScriptInputData__sv_KEY := jr_str(jr_lit("jls_7201c26cfbfd719a"))
-    KeyboardActionScriptInputData__sv_DELAY_BETWEEN_KEYS := jr_str(jr_lit("jls_82772a2eaa17cba4"))
-    KeyboardActionScriptInputData__sv_PRESS := jr_str(jr_lit("jls_3d499bef46ae4291"))
-    KeyboardActionScriptInputData__sv_RELEASE := jr_str(jr_lit("jls_3444aa343e9de99f"))
+    try
+        Object__clinit()
+        KeyboardActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_963b151cb8653c84"))
+        KeyboardActionScriptInputData__sv_KEY := jr_str(jr_lit("jls_7201c26cfbfd719a"))
+        KeyboardActionScriptInputData__sv_DELAY_BETWEEN_KEYS := jr_str(jr_lit("jls_82772a2eaa17cba4"))
+        KeyboardActionScriptInputData__sv_PRESS := jr_str(jr_lit("jls_3d499bef46ae4291"))
+        KeyboardActionScriptInputData__sv_RELEASE := jr_str(jr_lit("jls_3444aa343e9de99f"))
+    catch jx_clinit
+        KeyboardActionScriptInputData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyboardActionScriptInputData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ KeyboardActionScriptInputData__initFields = (this_v) ->
     0
 KeyboardActionScriptInputData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     KeyboardActionScriptInputData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ KeyboardActionScriptInputData__new_0 = ->
     KeyboardActionScriptInputData__clinit()
     this_v = jnew(jcid_KeyboardActionScriptInputData, jsize_KeyboardActionScriptInputData)
     KeyboardActionScriptInputData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

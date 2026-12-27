@@ -18,20 +18,23 @@
 # jfield SelectNewView logUtil
 SelectNewView__sinit = 0
 SelectNewView__clinit = ->
+    if (SelectNewView__sinit == 2) then return jr_clinitErroneous(jcid_SelectNewView)
     if (SelectNewView__sinit != 0) then return 0
     SelectNewView__sinit := 1
-    PaymentGatewayViewAbstract__clinit()
+    try
+        PaymentGatewayViewAbstract__clinit()
+    catch jx_clinit
+        SelectNewView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectNewView__initFields = (this_v) ->
     SelectNewView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SelectNewView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     PaymentGatewayViewAbstract__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     SelectNewView__initFields(this_v)
     return 0
     0
@@ -39,28 +42,24 @@ SelectNewView__new_1 = (p_transformInfoInterface) ->
     SelectNewView__clinit()
     this_v = jnew(jcid_SelectNewView, jsize_SelectNewView)
     SelectNewView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 SelectNewView__m_view_0 = (this_v) ->
-    loop
-        l_paymentGatewayEntityInterface = PaymentGatewayEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_existingGateways = jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this_v)))
-        if (jexc != 0) then break
-        l_allGatewaysLessExisting = jm_difference_1__hO(BasicPaymentTypeUtil__s_getInstance_0(), l_existingGateways)
-        if (jexc != 0) then break
-        return jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this_v), l_allGatewaysLessExisting))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentGatewayEntityInterface = PaymentGatewayEntityFactory__s_getInstance_0()
+            l_existingGateways = jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(jm_getPaymentGatewayPrimaryKey_0(this_v)))
+            l_allGatewaysLessExisting = jm_difference_1__hO__xBasicArrayList(BasicPaymentTypeUtil__s_getInstance_0(), l_existingGateways)
+            return jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0(this_v), l_allGatewaysLessExisting))
+            break
+    catch jx_N71284
+        jr_caught(jx_N71284)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(SelectNewView__uget_logUtil(this_v), jgetf_EXCEPTION(SelectNewView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_SelectNewView_String_Exception(SelectNewView__uget_logUtil(this_v), jgetf_EXCEPTION(SelectNewView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

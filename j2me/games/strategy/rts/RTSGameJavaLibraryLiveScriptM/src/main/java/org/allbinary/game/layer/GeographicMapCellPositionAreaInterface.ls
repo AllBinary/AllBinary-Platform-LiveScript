@@ -21,8 +21,14 @@
 # jabstract GeographicMapCellPositionAreaInterface update_1
 GeographicMapCellPositionAreaInterface__sinit = 0
 GeographicMapCellPositionAreaInterface__clinit = ->
+    if (GeographicMapCellPositionAreaInterface__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionAreaInterface)
     if (GeographicMapCellPositionAreaInterface__sinit != 0) then return 0
     GeographicMapCellPositionAreaInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GeographicMapCellPositionAreaInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

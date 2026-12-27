@@ -28,19 +28,21 @@ StoreFrontInventoryStatisticsData__sset_instance = (v) ->
     return v
     0
 StoreFrontInventoryStatisticsData__clinit = ->
+    if (StoreFrontInventoryStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontInventoryStatisticsData)
     if (StoreFrontInventoryStatisticsData__sinit != 0) then return 0
     StoreFrontInventoryStatisticsData__sinit := 1
-    Object__clinit()
-    StoreFrontInventoryStatisticsData__sv_instance := StoreFrontInventoryStatisticsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontInventoryStatisticsData__sv_instance := StoreFrontInventoryStatisticsData__new_0()
+    catch jx_clinit
+        StoreFrontInventoryStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontInventoryStatisticsData__initFields = (this_v) ->
     StoreFrontInventoryStatisticsData__uset_NAME(this_v, jr_str(jr_lit("jls_c5aa5d38fe0a4441")))
-    if (jexc != 0) then return 0
     StoreFrontInventoryStatisticsData__uset_NUMBEROFITEMS(this_v, jr_str(jr_lit("jls_16e07dc43543beee")))
-    if (jexc != 0) then return 0
     StoreFrontInventoryStatisticsData__uset_TOTALVALUE(this_v, jr_str(jr_lit("jls_537bd1d454dba5d9")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontInventoryStatisticsData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ StoreFrontInventoryStatisticsData__s_getInstance_0 = ->
     0
 StoreFrontInventoryStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontInventoryStatisticsData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ StoreFrontInventoryStatisticsData__new_0 = ->
     StoreFrontInventoryStatisticsData__clinit()
     this_v = jnew(jcid_StoreFrontInventoryStatisticsData, jsize_StoreFrontInventoryStatisticsData)
     StoreFrontInventoryStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

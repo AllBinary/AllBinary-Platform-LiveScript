@@ -18,9 +18,14 @@
 # jfield ColorChooser jColorChooser1
 ColorChooser__sinit = 0
 ColorChooser__clinit = ->
+    if (ColorChooser__sinit == 2) then return jr_clinitErroneous(jcid_ColorChooser)
     if (ColorChooser__sinit != 0) then return 0
     ColorChooser__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        ColorChooser__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorChooser__initFields = (this_v) ->
@@ -28,26 +33,20 @@ ColorChooser__initFields = (this_v) ->
     0
 ColorChooser__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorChooser__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ColorChooser__new_0 = ->
     ColorChooser__clinit()
     this_v = jnew(jcid_ColorChooser, jsize_ColorChooser)
     ColorChooser__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorChooser__m_initComponents_0 = (this_v) ->
     ColorChooser__uset_jColorChooser1(this_v, JColorChooser__new_0())
-    if (jexc != 0) then return 0
-    ColorChooser__u_setLayout_1__hO(this_v, BorderLayout__new_0())
-    if (jexc != 0) then return 0
+    ColorChooser__u_setLayout_1__hO__xBorderLayout(this_v, BorderLayout__new_0())
     ColorChooser__u_add_2__hOU(this_v, ColorChooser__uget_jColorChooser1(this_v), BorderLayout__sget_CENTER())
-    if (jexc != 0) then return 0
     return 0
     0
 

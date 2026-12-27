@@ -17,9 +17,14 @@
 # jclass BasicArrayListCacheable extends BasicArrayListD implements CacheableInterface
 BasicArrayListCacheable__sinit = 0
 BasicArrayListCacheable__clinit = ->
+    if (BasicArrayListCacheable__sinit == 2) then return jr_clinitErroneous(jcid_BasicArrayListCacheable)
     if (BasicArrayListCacheable__sinit != 0) then return 0
     BasicArrayListCacheable__sinit := 1
-    BasicArrayListD__clinit()
+    try
+        BasicArrayListD__clinit()
+    catch jx_clinit
+        BasicArrayListCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicArrayListCacheable__initFields = (this_v) ->
@@ -27,14 +32,12 @@ BasicArrayListCacheable__initFields = (this_v) ->
     0
 BasicArrayListCacheable__init_0 = (this_v) ->
     BasicArrayListD__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicArrayListCacheable__initFields(this_v)
     0
 BasicArrayListCacheable__new_0 = ->
     BasicArrayListCacheable__clinit()
     this_v = jnew(jcid_BasicArrayListCacheable, jsize_BasicArrayListCacheable)
     BasicArrayListCacheable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicArrayListCacheable__m_getKey_0 = (this_v) ->

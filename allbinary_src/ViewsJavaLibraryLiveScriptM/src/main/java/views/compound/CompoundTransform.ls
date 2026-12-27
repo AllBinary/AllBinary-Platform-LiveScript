@@ -18,41 +18,36 @@
 # jfield CompoundTransform logUtil abeClientInformation
 CompoundTransform__sinit = 0
 CompoundTransform__clinit = ->
+    if (CompoundTransform__sinit == 2) then return jr_clinitErroneous(jcid_CompoundTransform)
     if (CompoundTransform__sinit != 0) then return 0
     CompoundTransform__sinit := 1
-    AbTransformer__clinit()
+    try
+        AbTransformer__clinit()
+    catch jx_clinit
+        CompoundTransform__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompoundTransform__initFields = (this_v) ->
     CompoundTransform__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CompoundTransform__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CompoundTransform__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     AbTransformer__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     CompoundTransform__initFields(this_v)
-    jm_setURIResolver_1__hO(this_v, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this_v), jm_getURIResolver_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setURIResolver_1__hO__xURIResolver(this_v, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this_v), jm_getURIResolver_0(this_v)))
     l_objectConfig = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CompoundTransform__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_0ee56e0f84524843")), jm_toString_0(l_objectConfig)), this_v, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CompoundTransform_String(CompoundTransform__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_0ee56e0f84524843")), jm_toString_0(l_objectConfig)), this_v, jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings(this_v)))
     l_templateInputStream = jm_createInputStream_0(l_objectConfig)
-    if (jexc != 0) then return 0
-    jm_setInputStream_1__hO(this_v, l_templateInputStream)
-    if (jexc != 0) then return 0
+    jm_setInputStream_1__hO__xInputStream(this_v, l_templateInputStream)
     return 0
     0
 CompoundTransform__new_1 = (p_transformInfoInterface) ->
     CompoundTransform__clinit()
     this_v = jnew(jcid_CompoundTransform, jsize_CompoundTransform)
     CompoundTransform__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

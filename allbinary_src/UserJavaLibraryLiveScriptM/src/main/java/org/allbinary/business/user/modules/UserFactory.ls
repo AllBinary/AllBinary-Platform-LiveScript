@@ -17,9 +17,14 @@
 # jclass UserFactory extends Object implements UserFactoryInterface
 UserFactory__sinit = 0
 UserFactory__clinit = ->
+    if (UserFactory__sinit == 2) then return jr_clinitErroneous(jcid_UserFactory)
     if (UserFactory__sinit != 0) then return 0
     UserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ UserFactory__initFields = (this_v) ->
     0
 UserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserFactory__initFields(this_v)
     return 0
     0
@@ -35,12 +39,11 @@ UserFactory__new_0 = ->
     UserFactory__clinit()
     this_v = jnew(jcid_UserFactory, jsize_UserFactory)
     UserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+UserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
-    return User__new_1(l_hashMap)
+    return User__new_b_1(l_hashMap)
     return 0
     0
 

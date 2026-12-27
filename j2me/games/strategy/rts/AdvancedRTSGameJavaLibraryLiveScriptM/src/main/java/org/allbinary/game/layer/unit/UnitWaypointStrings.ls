@@ -28,61 +28,46 @@ UnitWaypointStrings__sset_instance = (v) ->
     return v
     0
 UnitWaypointStrings__clinit = ->
+    if (UnitWaypointStrings__sinit == 2) then return jr_clinitErroneous(jcid_UnitWaypointStrings)
     if (UnitWaypointStrings__sinit != 0) then return 0
     UnitWaypointStrings__sinit := 1
-    Object__clinit()
-    UnitWaypointStrings__sv_instance := UnitWaypointStrings__new_0()
+    try
+        Object__clinit()
+        UnitWaypointStrings__sv_instance := UnitWaypointStrings__new_0()
+    catch jx_clinit
+        UnitWaypointStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UnitWaypointStrings__initFields = (this_v) ->
     UnitWaypointStrings__uset_PATHING(this_v, jr_str(jr_lit("jls_299cf66666d1c8b5")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_WANDERING(this_v, jr_str(jr_lit("jls_c8153e25f5866359")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_THINKING(this_v, jr_str(jr_lit("jls_edc87792aa8741a6")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_THINKING_ABOUT_TARGET(this_v, jr_str(jr_lit("jls_d4e4f271cb6dcac3")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_TARGET(this_v, jr_str(jr_lit("jls_a7903d658dc2e001")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_KILL(this_v, jr_str(jr_lit("jls_8b192aa18e93c326")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_STOP(this_v, jr_str(jr_lit("jls_c08517d2de686fb9")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_WAYPOINT_DESTROYED_SHORT(this_v, jr_str(jr_lit("jls_91c7ffbea8f4ccb6")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_WAYPOINT_DESTROYED(this_v, jr_str(jr_lit("jls_f3138d3aecc518c9")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_ALL_VISITED_SHORT(this_v, jr_str(jr_lit("jls_5146f3c3b577d1e4")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_ALL_VISITED(this_v, jr_str(jr_lit("jls_0f0a77a0c5bb2462")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_ALREADY_THERE_SHORT(this_v, jr_str(jr_lit("jls_374ad8a7556ad681")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_ALREADY_THERE(this_v, jr_str(jr_lit("jls_f74f53b6adacb950")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_NEXT_PATH_NODE(this_v, jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(jr_lit("jls_06120d7fb048dfa9"))))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset__ALL_VISITED_SHORT(this_v, jr_str(jr_lit("jls_d4a5288000c3a14a")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset__ALREADY_THERE_SHORT(this_v, jr_str(jr_lit("jls_fd62f6e12bca6047")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_VISITED_MOST_OF_THE_PATH(this_v, jr_str(jr_lit("jls_cd99d31f47ea5962")))
-    if (jexc != 0) then return 0
     UnitWaypointStrings__uset_RETURNING_AS_WAYPOINT_PATH_LIST(this_v, jr_str(jr_lit("jls_b94833eec1de2c28")))
-    if (jexc != 0) then return 0
     return 0
     0
 UnitWaypointStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return UnitWaypointStrings__initFields(this_v)
     0
 UnitWaypointStrings__new_0 = ->
     UnitWaypointStrings__clinit()
     this_v = jnew(jcid_UnitWaypointStrings, jsize_UnitWaypointStrings)
     UnitWaypointStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UnitWaypointStrings__s_getInstance_0 = ->

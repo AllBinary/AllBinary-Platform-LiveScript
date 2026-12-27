@@ -18,9 +18,14 @@
 # jfield Portion current total
 Portion__sinit = 0
 Portion__clinit = ->
+    if (Portion__sinit == 2) then return jr_clinitErroneous(jcid_Portion)
     if (Portion__sinit != 0) then return 0
     Portion__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Portion__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Portion__initFields = (this_v) ->
@@ -29,19 +34,15 @@ Portion__initFields = (this_v) ->
 Portion__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Portion__initFields(this_v)
     Portion__uset_current(this_v, jm_get_1__hS(l_hashMap, jr_str(jr_lit("jls_ce8687863a7e9163"))))
-    if (jexc != 0) then return 0
     Portion__uset_total(this_v, jm_get_1__hS(l_hashMap, jr_str(jr_lit("jls_83e9748d5fd7eb3d"))))
-    if (jexc != 0) then return 0
     return 0
     0
 Portion__new_1 = (p_hashMap) ->
     Portion__clinit()
     this_v = jnew(jcid_Portion, jsize_Portion)
     Portion__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 Portion__m_getCurrent_0 = (this_v) ->

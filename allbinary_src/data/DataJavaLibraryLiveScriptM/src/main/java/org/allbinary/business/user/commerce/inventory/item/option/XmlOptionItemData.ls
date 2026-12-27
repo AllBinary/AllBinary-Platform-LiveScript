@@ -37,11 +37,16 @@ XmlOptionItemData__sset_OPTION_XML_FILE = (v) ->
     return v
     0
 XmlOptionItemData__clinit = ->
+    if (XmlOptionItemData__sinit == 2) then return jr_clinitErroneous(jcid_XmlOptionItemData)
     if (XmlOptionItemData__sinit != 0) then return 0
     XmlOptionItemData__sinit := 1
-    Object__clinit()
-    XmlOptionItemData__sv_XML_FILE_STATUS := jr_str(jr_lit("jls_3b602b25debf844c"))
-    XmlOptionItemData__sv_OPTION_XML_FILE := jr_str(jr_lit("jls_8d99c4d12a69bed9"))
+    try
+        Object__clinit()
+        XmlOptionItemData__sv_XML_FILE_STATUS := jr_str(jr_lit("jls_3b602b25debf844c"))
+        XmlOptionItemData__sv_OPTION_XML_FILE := jr_str(jr_lit("jls_8d99c4d12a69bed9"))
+    catch jx_clinit
+        XmlOptionItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlOptionItemData__initFields = (this_v) ->
@@ -49,14 +54,12 @@ XmlOptionItemData__initFields = (this_v) ->
     0
 XmlOptionItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return XmlOptionItemData__initFields(this_v)
     0
 XmlOptionItemData__new_0 = ->
     XmlOptionItemData__clinit()
     this_v = jnew(jcid_XmlOptionItemData, jsize_XmlOptionItemData)
     XmlOptionItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

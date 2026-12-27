@@ -27,10 +27,15 @@ MineLayerCircularStaticPool__sset_WEAPON_LAYER_CIRCULAR_STATIC_POOL = (v) ->
     return v
     0
 MineLayerCircularStaticPool__clinit = ->
+    if (MineLayerCircularStaticPool__sinit == 2) then return jr_clinitErroneous(jcid_MineLayerCircularStaticPool)
     if (MineLayerCircularStaticPool__sinit != 0) then return 0
     MineLayerCircularStaticPool__sinit := 1
-    Object__clinit()
-    MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL := WeaponLayerCircularPool__new_0()
+    try
+        Object__clinit()
+        MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL := WeaponLayerCircularPool__new_0()
+    catch jx_clinit
+        MineLayerCircularStaticPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MineLayerCircularStaticPool__initFields = (this_v) ->
@@ -38,23 +43,19 @@ MineLayerCircularStaticPool__initFields = (this_v) ->
     0
 MineLayerCircularStaticPool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MineLayerCircularStaticPool__initFields(this_v)
     0
 MineLayerCircularStaticPool__new_0 = ->
     MineLayerCircularStaticPool__clinit()
     this_v = jnew(jcid_MineLayerCircularStaticPool, jsize_MineLayerCircularStaticPool)
     MineLayerCircularStaticPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MineLayerCircularStaticPool__s_init_1__pO = (p_viewPositionFactoryInterface) ->
     MineLayerCircularStaticPool__clinit()
     l_viewPositionFactoryInterface = p_viewPositionFactoryInterface
     MineCountedPickedUpLayerInterfaceFactory__s_init_0()
-    if (jexc != 0) then return 0
-    jm_initAllBinaryLayerCircularPool_2__hOI(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), MineLayerFactory__new_1(l_viewPositionFactoryInterface), 20)
-    if (jexc != 0) then return 0
+    jm_initAllBinaryLayerCircularPool_2__hOI__xMineLayerFactory_int(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL(), MineLayerFactory__new_1(l_viewPositionFactoryInterface), 20)
     return 0
     0
 MineLayerCircularStaticPool__s_getInstance_0 = ->

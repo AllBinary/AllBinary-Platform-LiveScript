@@ -37,11 +37,16 @@ StaticPagesHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 StaticPagesHelperFactory__clinit = ->
+    if (StaticPagesHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StaticPagesHelperFactory)
     if (StaticPagesHelperFactory__sinit != 0) then return 0
     StaticPagesHelperFactory__sinit := 1
-    Object__clinit()
-    StaticPagesHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c7709dfd6872b441"))
-    StaticPagesHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_46b172297cbf5ff8"))
+    try
+        Object__clinit()
+        StaticPagesHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c7709dfd6872b441"))
+        StaticPagesHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_46b172297cbf5ff8"))
+    catch jx_clinit
+        StaticPagesHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StaticPagesHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StaticPagesHelperFactory__initFields = (this_v) ->
     0
 StaticPagesHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StaticPagesHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ StaticPagesHelperFactory__new_0 = ->
     StaticPagesHelperFactory__clinit()
     this_v = jnew(jcid_StaticPagesHelperFactory, jsize_StaticPagesHelperFactory)
     StaticPagesHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StaticPagesHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+StaticPagesHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(StaticPagesHelperFactory__uget_FACTORYNAME(this_v), StaticPagesHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StaticPagesHelperFactory__uget_FACTORYNAME(this_v), StaticPagesHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

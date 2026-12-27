@@ -27,10 +27,15 @@ HttpRequestUtil__sset_instance = (v) ->
     return v
     0
 HttpRequestUtil__clinit = ->
+    if (HttpRequestUtil__sinit == 2) then return jr_clinitErroneous(jcid_HttpRequestUtil)
     if (HttpRequestUtil__sinit != 0) then return 0
     HttpRequestUtil__sinit := 1
-    Object__clinit()
-    HttpRequestUtil__sv_instance := HttpRequestUtil__new_0()
+    try
+        Object__clinit()
+        HttpRequestUtil__sv_instance := HttpRequestUtil__new_0()
+    catch jx_clinit
+        HttpRequestUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpRequestUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ HttpRequestUtil__s_getInstance_0 = ->
     0
 HttpRequestUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HttpRequestUtil__initFields(this_v)
     return 0
     0
@@ -51,23 +55,18 @@ HttpRequestUtil__new_0 = ->
     HttpRequestUtil__clinit()
     this_v = jnew(jcid_HttpRequestUtil, jsize_HttpRequestUtil)
     HttpRequestUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HttpRequestUtil__m_getLastSeparatorIndex_1__pS = (this_v, p_requestPath) ->
     l_requestPath = p_requestPath
     l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if ((if (l_beginIndex < 0) then 1 else 0) != 0)
-        l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str(jr_lit("jls_d646a899ef00959c")))
-        if (jexc != 0) then return 0
+    if ((if (l_beginIndex < 0) then 1 else 0) != 0) then l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str(jr_lit("jls_d646a899ef00959c")))
     return l_beginIndex
     return 0
     0
 HttpRequestUtil__m_generateFileName_1__pS = (this_v, p_requestPath) ->
     l_requestPath = p_requestPath
     l_beginIndex = jm_getLastSeparatorIndex_1__hS(this_v, l_requestPath)
-    if (jexc != 0) then return 0
     if ((if (l_beginIndex < 0) then 1 else 0) != 0)
         return l_requestPath
     else

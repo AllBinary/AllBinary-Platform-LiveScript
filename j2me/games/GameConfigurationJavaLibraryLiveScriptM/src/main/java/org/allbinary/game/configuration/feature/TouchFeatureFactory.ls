@@ -28,21 +28,22 @@ TouchFeatureFactory__sset_instance = (v) ->
     return v
     0
 TouchFeatureFactory__clinit = ->
+    if (TouchFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchFeatureFactory)
     if (TouchFeatureFactory__sinit != 0) then return 0
     TouchFeatureFactory__sinit := 1
-    Object__clinit()
-    TouchFeatureFactory__sv_instance := TouchFeatureFactory__new_0()
+    try
+        Object__clinit()
+        TouchFeatureFactory__sv_instance := TouchFeatureFactory__new_0()
+    catch jx_clinit
+        TouchFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchFeatureFactory__initFields = (this_v) ->
     TouchFeatureFactory__uset_TOUCH_ENABLED(this_v, TouchFeature__new_1(jr_str(jr_lit("jls_239b15c97ea4b8ef"))))
-    if (jexc != 0) then return 0
     TouchFeatureFactory__uset_SHOW_SCREEN_BUTTONS(this_v, TouchFeature__new_1(jr_str(jr_lit("jls_545817db22b07e45"))))
-    if (jexc != 0) then return 0
     TouchFeatureFactory__uset_AUTO_HIDE_SHOW_SCREEN_BUTTONS(this_v, TouchFeature__new_1(jr_str(jr_lit("jls_0806e9a727a52dc3"))))
-    if (jexc != 0) then return 0
     TouchFeatureFactory__uset_HIDE_SCREEN_BUTTONS(this_v, TouchFeature__new_1(jr_str(jr_lit("jls_951d6c0151f8c1a4"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TouchFeatureFactory__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ TouchFeatureFactory__s_getInstance_0 = ->
     0
 TouchFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchFeatureFactory__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ TouchFeatureFactory__new_0 = ->
     TouchFeatureFactory__clinit()
     this_v = jnew(jcid_TouchFeatureFactory, jsize_TouchFeatureFactory)
     TouchFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

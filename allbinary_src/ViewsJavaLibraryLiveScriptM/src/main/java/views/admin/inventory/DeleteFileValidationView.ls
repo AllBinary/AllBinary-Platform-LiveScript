@@ -18,9 +18,14 @@
 # jfield DeleteFileValidationView id
 DeleteFileValidationView__sinit = 0
 DeleteFileValidationView__clinit = ->
+    if (DeleteFileValidationView__sinit == 2) then return jr_clinitErroneous(jcid_DeleteFileValidationView)
     if (DeleteFileValidationView__sinit != 0) then return 0
     DeleteFileValidationView__sinit := 1
-    InventoryItemView__clinit()
+    try
+        InventoryItemView__clinit()
+    catch jx_clinit
+        DeleteFileValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DeleteFileValidationView__initFields = (this_v) ->
@@ -29,70 +34,63 @@ DeleteFileValidationView__initFields = (this_v) ->
 DeleteFileValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     InventoryItemView__init_2(this_v, l_transformInfoInterface, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     DeleteFileValidationView__initFields(this_v)
     jm_getFormData_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DeleteFileValidationView__new_1 = (p_transformInfoInterface) ->
     DeleteFileValidationView__clinit()
     this_v = jnew(jcid_DeleteFileValidationView, jsize_DeleteFileValidationView)
     DeleteFileValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 DeleteFileValidationView__m_getFormData_0 = (this_v) ->
     l_hashMap = jm_toHashMap_0(RequestParams__new_1(DeleteFileValidationView__uget_request(this_v)))
-    if (jexc != 0) then return 0
-    if ((if (l_hashMap == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_704423c7acbbc636"))))
-        if (jexc != 0) then return 0
+    if ((if (l_hashMap == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_704423c7acbbc636"))))
     DeleteFileValidationView__uset_id(this_v, jm_get_1__hS(l_hashMap, jgetf_ID(DeleteFileValidationView__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 DeleteFileValidationView__m_isValid_0 = (this_v) ->
-    loop
-        if ((if (((if (DeleteFileValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0) then return 0
-        DeleteFileValidationView__uset_itemInterface(this_v, jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this_v)))
-        if (jexc != 0) then break
-        if ((if (DeleteFileValidationView__uget_itemInterface(this_v) == 0) then 1 else 0) != 0) then return 0
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (((if (DeleteFileValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0) then return 0
+            DeleteFileValidationView__uset_itemInterface(this_v, jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this_v)))
+            if ((if (DeleteFileValidationView__uget_itemInterface(this_v) == 0) then 1 else 0) != 0) then return 0
+            return 1
+            break
+    catch jx_N72319
+        jr_caught(jx_N72319)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DeleteFileValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-DeleteFileValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+DeleteFileValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 DeleteFileValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (((if (DeleteFileValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a4fe8e98c6cc97f")))
-            if (jexc != 0) then break
-        if ((if (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this_v)) == 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cec479ff5852a886")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (((if (DeleteFileValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), DeleteFileValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a4fe8e98c6cc97f")))
+            if ((if (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), DeleteFileValidationView__uget_id(this_v)) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cec479ff5852a886")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72732
+        jr_caught(jx_N72732)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return jr_str(jr_lit("jls_4fb6c2d7d7089d7d"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DeleteFileValidationView__m_getTransformInfoInterface_0 = (this_v) ->

@@ -18,74 +18,64 @@
 # jfield RequestParams logUtil commonStrings map KEY VALUE
 RequestParams__sinit = 0
 RequestParams__clinit = ->
+    if (RequestParams__sinit == 2) then return jr_clinitErroneous(jcid_RequestParams)
     if (RequestParams__sinit != 0) then return 0
     RequestParams__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RequestParams__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RequestParams__initFields = (this_v) ->
     RequestParams__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RequestParams__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     RequestParams__uset_KEY(this_v, jr_str(jr_lit("jls_8c98b0fa568e7d23")))
-    if (jexc != 0) then return 0
     RequestParams__uset_VALUE(this_v, jr_str(jr_lit("jls_06241f176de8f913")))
-    if (jexc != 0) then return 0
     return 0
     0
 RequestParams__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RequestParams__initFields(this_v)
-    jm_putF_3__hSOS(RequestParams__uget_logUtil(this_v), jr_str(jr_lit("jls_79825bf407f4e27f")), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RequestParams_String(RequestParams__uget_logUtil(this_v), jr_str(jr_lit("jls_79825bf407f4e27f")), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
     return 0
     0
 RequestParams__new_0 = ->
     RequestParams__clinit()
     this_v = jnew(jcid_RequestParams, jsize_RequestParams)
     RequestParams__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RequestParams__init_1 = (this_v, p_request) ->
     l_request = p_request
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RequestParams__initFields(this_v)
     RequestParams__uset_map(this_v, jm_getParameterMap_0(l_request))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RequestParams__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f2fc44c707a0d9fd")), jr_strOfLong(jm_size_0(jm_keySet_0(jm_getMap_0(this_v))))), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RequestParams_String(RequestParams__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f2fc44c707a0d9fd")), jr_strOfLong(jm_size_0(jm_keySet_0(jm_getMap_0(this_v))))), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
     return 0
     0
 RequestParams__new_1 = (p_request) ->
     RequestParams__clinit()
     this_v = jnew(jcid_RequestParams, jsize_RequestParams)
     RequestParams__init_1(this_v, p_request)
-    if (jexc != 0) then return 0
     return this_v
     0
 RequestParams__init_b_1 = (this_v, p_pageContext) ->
     l_pageContext = p_pageContext
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RequestParams__initFields(this_v)
     RequestParams__uset_map(this_v, jm_getParameterMap_0(jm_getRequest_0(l_pageContext)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RequestParams__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b4a598f1a265b30c")), jr_strOfLong(jm_size_0(jm_keySet_0(jm_getMap_0(this_v))))), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RequestParams_String(RequestParams__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b4a598f1a265b30c")), jr_strOfLong(jm_size_0(jm_keySet_0(jm_getMap_0(this_v))))), this_v, jgetf_CONSTRUCTOR(RequestParams__uget_commonStrings(this_v)))
     return 0
     0
 RequestParams__new_b_1 = (p_pageContext) ->
     RequestParams__clinit()
     this_v = jnew(jcid_RequestParams, jsize_RequestParams)
     RequestParams__init_b_1(this_v, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
-RequestParams__m_setMap_1__pO = (this_v, p_map) ->
+RequestParams__m_setMap_1__pO__xMap = (this_v, p_map) ->
     l_map = p_map
     RequestParams__uset_map(this_v, l_map)
     return 0
@@ -94,89 +84,63 @@ RequestParams__m_getMap_0 = (this_v) ->
     return RequestParams__uget_map(this_v)
     return 0
     0
-RequestParams__m_toXmlNode_1__pO = (this_v, p_document) ->
+RequestParams__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    loop
-        l_node = jm_createElement_1__hS(l_document, RequestData__sget_REQUEST())
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        l_keys = jm_keySet_0(RequestParams__uget_map(this_v))
-        if (jexc != 0) then break
-        l_keyArray = jm_toArray_0(l_keys)
-        if (jexc != 0) then break
-        l_size = jr_alen(l_keyArray)
-        l_i = 0
-        jfirst_N70374 = 1
+    try
         loop
-            if (!(jfirst_N70374 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N70374 = 0
-            if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
-            l_key = jr_aget(l_keyArray, l_i)
-            if (jexc != 0) then break
-            l_values = jm_get_1__hS(RequestParams__uget_map(this_v), l_key)
-            if (jexc != 0) then break
-            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, RequestParams__uget_KEY(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, l_key)
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, RequestParams__uget_VALUE(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_aget(l_values, 0))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(RequestParams__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_030501350e24ae1b")))
-            if (jexc != 0) then break
-            jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_4__hOSOO(l_document, RequestData__sget_PARAMETER(), jr_newString1(l_key), jr_newString1(jr_aget(l_values, 0))))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_node
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_node = jm_createElement_1__hS(l_document, RequestData__sget_REQUEST())
+            l_stringBuffer = StringMaker__new_0()
+            l_keys = jm_keySet_0(RequestParams__uget_map(this_v))
+            l_keyArray = jm_toArray_0(l_keys)
+            l_size = jr_alen(l_keyArray)
+            l_i = 0
+            jfirst_N71998 = 1
+            loop
+                if (!(jfirst_N71998 != 0)) then l_i = ji((l_i + 1))
+                jfirst_N71998 = 0
+                if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
+                l_key = jr_aget(l_keyArray, l_i)
+                l_values = jm_get_1__hS(RequestParams__uget_map(this_v), l_key)
+                jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+                jm_append_1__hS(l_stringBuffer, RequestParams__uget_KEY(this_v))
+                jm_append_1__hS(l_stringBuffer, l_key)
+                jm_append_1__hS(l_stringBuffer, RequestParams__uget_VALUE(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_aget(l_values, 0))
+                jm_putF_3__hSOS__xString_RequestParams_String(RequestParams__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_030501350e24ae1b")))
+                jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, RequestData__sget_PARAMETER(), jr_newString1(l_key), jr_newString1(jr_aget(l_values, 0))))
+            return l_node
+            break
+    catch jx_N71721
+        jr_caught(jx_N71721)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(RequestParams__uget_logUtil(this_v), jgetf_EXCEPTION(RequestParams__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_030501350e24ae1b")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_RequestParams_String_Exception(RequestParams__uget_logUtil(this_v), jgetf_EXCEPTION(RequestParams__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_030501350e24ae1b")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 RequestParams__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_keys = jm_keySet_0(RequestParams__uget_map(this_v))
-    if (jexc != 0) then return 0
     l_keyArray = jm_toArray_0(l_keys)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_keyArray)
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N71326 = 1
+    jfirst_N72950 = 1
     loop
-        if (!(jfirst_N71326 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N71326 = 0
+        if (!(jfirst_N72950 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N72950 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_keyArray, l_i)
-        if (jexc != 0) then break
         l_values = jm_get_1__hS(RequestParams__uget_map(this_v), l_key)
-        if (jexc != 0) then break
-        jm_put_2__hOO(l_hashMap, jr_newString1(l_key), jr_newString1(jr_aget(l_values, 0)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_put_2__hSS(l_hashMap, jr_newString1(l_key), jr_newString1(jr_aget(l_values, 0)))
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_33d39c5355cec65c")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(RequestParams__uget_map(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ba4a26bc7395b730")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(l_hashMap))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RequestParams__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RequestParams_String(RequestParams__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
     return l_hashMap
     return 0
     0

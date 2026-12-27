@@ -27,10 +27,15 @@ NoDebug__sset_SINGLETON = (v) ->
     return v
     0
 NoDebug__clinit = ->
+    if (NoDebug__sinit == 2) then return jr_clinitErroneous(jcid_NoDebug)
     if (NoDebug__sinit != 0) then return 0
     NoDebug__sinit := 1
-    Object__clinit()
-    NoDebug__sv_SINGLETON := NoDebug__new_0()
+    try
+        Object__clinit()
+        NoDebug__sv_SINGLETON := NoDebug__new_0()
+    catch jx_clinit
+        NoDebug__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoDebug__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoDebug__initFields = (this_v) ->
     0
 NoDebug__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoDebug__initFields(this_v)
     0
 NoDebug__new_0 = ->
     NoDebug__clinit()
     this_v = jnew(jcid_NoDebug, jsize_NoDebug)
     NoDebug__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoDebug__s_getInstance_0 = ->

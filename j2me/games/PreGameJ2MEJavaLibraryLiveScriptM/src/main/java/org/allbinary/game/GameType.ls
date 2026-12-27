@@ -18,9 +18,14 @@
 # jfield GameType name
 GameType__sinit = 0
 GameType__clinit = ->
+    if (GameType__sinit == 2) then return jr_clinitErroneous(jcid_GameType)
     if (GameType__sinit != 0) then return 0
     GameType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ GameType__initFields = (this_v) ->
 GameType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameType__initFields(this_v)
     GameType__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ GameType__new_1 = (p_name) ->
     GameType__clinit()
     this_v = jnew(jcid_GameType, jsize_GameType)
     GameType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameType__m_toString_0 = (this_v) ->

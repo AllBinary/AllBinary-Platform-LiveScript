@@ -27,10 +27,15 @@ NoOperatingSystem__sset_NO_OPERATING_SYSTEM = (v) ->
     return v
     0
 NoOperatingSystem__clinit = ->
+    if (NoOperatingSystem__sinit == 2) then return jr_clinitErroneous(jcid_NoOperatingSystem)
     if (NoOperatingSystem__sinit != 0) then return 0
     NoOperatingSystem__sinit := 1
-    GenericOperatingSystem__clinit()
-    NoOperatingSystem__sv_NO_OPERATING_SYSTEM := GenericOperatingSystem__new_0()
+    try
+        GenericOperatingSystem__clinit()
+        NoOperatingSystem__sv_NO_OPERATING_SYSTEM := GenericOperatingSystem__new_0()
+    catch jx_clinit
+        NoOperatingSystem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoOperatingSystem__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NoOperatingSystem__initFields = (this_v) ->
     0
 NoOperatingSystem__init_0 = (this_v) ->
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     NoOperatingSystem__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ NoOperatingSystem__new_0 = ->
     NoOperatingSystem__clinit()
     this_v = jnew(jcid_NoOperatingSystem, jsize_NoOperatingSystem)
     NoOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

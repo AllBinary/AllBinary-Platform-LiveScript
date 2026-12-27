@@ -37,11 +37,16 @@ AdminConfigurationRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 AdminConfigurationRequestHelperFactory__clinit = ->
+    if (AdminConfigurationRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_AdminConfigurationRequestHelperFactory)
     if (AdminConfigurationRequestHelperFactory__sinit != 0) then return 0
     AdminConfigurationRequestHelperFactory__sinit := 1
-    Object__clinit()
-    AdminConfigurationRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_5f9c4ab490d29cef"))
-    AdminConfigurationRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2e7781d39027ee76"))
+    try
+        Object__clinit()
+        AdminConfigurationRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_5f9c4ab490d29cef"))
+        AdminConfigurationRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2e7781d39027ee76"))
+    catch jx_clinit
+        AdminConfigurationRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdminConfigurationRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AdminConfigurationRequestHelperFactory__initFields = (this_v) ->
     0
 AdminConfigurationRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminConfigurationRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ AdminConfigurationRequestHelperFactory__new_0 = ->
     AdminConfigurationRequestHelperFactory__clinit()
     this_v = jnew(jcid_AdminConfigurationRequestHelperFactory, jsize_AdminConfigurationRequestHelperFactory)
     AdminConfigurationRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AdminConfigurationRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+AdminConfigurationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(AdminConfigurationRequestHelperFactory__uget_FACTORYNAME(this_v), AdminConfigurationRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AdminConfigurationRequestHelperFactory__uget_FACTORYNAME(this_v), AdminConfigurationRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

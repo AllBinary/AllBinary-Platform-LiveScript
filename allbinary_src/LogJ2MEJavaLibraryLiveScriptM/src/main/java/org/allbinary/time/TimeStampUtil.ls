@@ -27,10 +27,15 @@ TimeStampUtil__sset_instance = (v) ->
     return v
     0
 TimeStampUtil__clinit = ->
+    if (TimeStampUtil__sinit == 2) then return jr_clinitErroneous(jcid_TimeStampUtil)
     if (TimeStampUtil__sinit != 0) then return 0
     TimeStampUtil__sinit := 1
-    Object__clinit()
-    TimeStampUtil__sv_instance := TimeStampUtil__new_0()
+    try
+        Object__clinit()
+        TimeStampUtil__sv_instance := TimeStampUtil__new_0()
+    catch jx_clinit
+        TimeStampUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeStampUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TimeStampUtil__s_getInstance_0 = ->
     0
 TimeStampUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeStampUtil__initFields(this_v)
     return 0
     0
@@ -51,14 +55,11 @@ TimeStampUtil__new_0 = ->
     TimeStampUtil__clinit()
     this_v = jnew(jcid_TimeStampUtil, jsize_TimeStampUtil)
     TimeStampUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeStampUtil__m_getAsString_0 = (this_v) ->
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_date = jm_getTime_0(l_calendar)
-    if (jexc != 0) then return 0
     return jm_toString_0(l_date)
     return 0
     0

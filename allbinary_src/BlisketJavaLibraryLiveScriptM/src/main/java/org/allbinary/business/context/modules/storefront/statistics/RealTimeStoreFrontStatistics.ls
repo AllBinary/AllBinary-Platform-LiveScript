@@ -18,9 +18,14 @@
 # jfield RealTimeStoreFrontStatistics storeFrontAdvertisementsStatisticsInterface storeFrontUsersStatisticsInterface storeFrontInventoryStatisticsInterface storeFrontOrderHistoryStatisticsInterface
 RealTimeStoreFrontStatistics__sinit = 0
 RealTimeStoreFrontStatistics__clinit = ->
+    if (RealTimeStoreFrontStatistics__sinit == 2) then return jr_clinitErroneous(jcid_RealTimeStoreFrontStatistics)
     if (RealTimeStoreFrontStatistics__sinit != 0) then return 0
     RealTimeStoreFrontStatistics__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RealTimeStoreFrontStatistics__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RealTimeStoreFrontStatistics__initFields = (this_v) ->
@@ -29,23 +34,17 @@ RealTimeStoreFrontStatistics__initFields = (this_v) ->
 RealTimeStoreFrontStatistics__init_1 = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RealTimeStoreFrontStatistics__initFields(this_v)
     RealTimeStoreFrontStatistics__uset_storeFrontAdvertisementsStatisticsInterface(this_v, StoreFrontAdvertisementsStatistics__new_1(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     RealTimeStoreFrontStatistics__uset_storeFrontUsersStatisticsInterface(this_v, StoreFrontUsersStatistics__new_1(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     RealTimeStoreFrontStatistics__uset_storeFrontInventoryStatisticsInterface(this_v, StoreFrontInventoryStatistics__new_1(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     RealTimeStoreFrontStatistics__uset_storeFrontOrderHistoryStatisticsInterface(this_v, StoreFrontOrdersHistoryStatistics__new_1(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     return 0
     0
 RealTimeStoreFrontStatistics__new_1 = (p_storeFrontInterface) ->
     RealTimeStoreFrontStatistics__clinit()
     this_v = jnew(jcid_RealTimeStoreFrontStatistics, jsize_RealTimeStoreFrontStatistics)
     RealTimeStoreFrontStatistics__init_1(this_v, p_storeFrontInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 RealTimeStoreFrontStatistics__m_getAdvertisements_0 = (this_v) ->

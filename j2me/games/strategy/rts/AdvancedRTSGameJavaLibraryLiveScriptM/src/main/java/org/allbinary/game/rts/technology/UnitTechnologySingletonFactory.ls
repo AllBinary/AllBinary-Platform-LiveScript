@@ -28,10 +28,15 @@ UnitTechnologySingletonFactory__sset_instance = (v) ->
     return v
     0
 UnitTechnologySingletonFactory__clinit = ->
+    if (UnitTechnologySingletonFactory__sinit == 2) then return jr_clinitErroneous(jcid_UnitTechnologySingletonFactory)
     if (UnitTechnologySingletonFactory__sinit != 0) then return 0
     UnitTechnologySingletonFactory__sinit := 1
-    Object__clinit()
-    UnitTechnologySingletonFactory__sv_instance := UnitTechnologySingletonFactory__new_0()
+    try
+        Object__clinit()
+        UnitTechnologySingletonFactory__sv_instance := UnitTechnologySingletonFactory__new_0()
+    catch jx_clinit
+        UnitTechnologySingletonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UnitTechnologySingletonFactory__initFields = (this_v) ->
@@ -44,7 +49,6 @@ UnitTechnologySingletonFactory__s_getInstance_0 = ->
     0
 UnitTechnologySingletonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UnitTechnologySingletonFactory__initFields(this_v)
     return 0
     0
@@ -52,20 +56,14 @@ UnitTechnologySingletonFactory__new_0 = ->
     UnitTechnologySingletonFactory__clinit()
     this_v = jnew(jcid_UnitTechnologySingletonFactory, jsize_UnitTechnologySingletonFactory)
     UnitTechnologySingletonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UnitTechnologySingletonFactory__m_init_0 = (this_v) ->
     jm_setDamage_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     jm_setHealth_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     jm_setReload_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     jm_setRepair_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     jm_setSpeed_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 UnitTechnologySingletonFactory__m_getDamage_0 = (this_v) ->

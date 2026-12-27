@@ -17,9 +17,14 @@
 # jclass GameInfoCopyFactory extends Object
 GameInfoCopyFactory__sinit = 0
 GameInfoCopyFactory__clinit = ->
+    if (GameInfoCopyFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameInfoCopyFactory)
     if (GameInfoCopyFactory__sinit != 0) then return 0
     GameInfoCopyFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInfoCopyFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInfoCopyFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ GameInfoCopyFactory__initFields = (this_v) ->
     0
 GameInfoCopyFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameInfoCopyFactory__initFields(this_v)
     0
 GameInfoCopyFactory__new_0 = ->
     GameInfoCopyFactory__clinit()
     this_v = jnew(jcid_GameInfoCopyFactory, jsize_GameInfoCopyFactory)
     GameInfoCopyFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI = (p_gameInfo, p_maxLevel) ->

@@ -28,27 +28,29 @@ OpenGLImageSpecificFactory__sset_instance = (v) ->
     return v
     0
 OpenGLImageSpecificFactory__clinit = ->
+    if (OpenGLImageSpecificFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageSpecificFactory)
     if (OpenGLImageSpecificFactory__sinit != 0) then return 0
     OpenGLImageSpecificFactory__sinit := 1
-    Object__clinit()
-    OpenGLImageSpecificFactory__sv_instance := OpenGLImageSpecificFactory__new_0()
+    try
+        Object__clinit()
+        OpenGLImageSpecificFactory__sv_instance := OpenGLImageSpecificFactory__new_0()
+    catch jx_clinit
+        OpenGLImageSpecificFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageSpecificFactory__initFields = (this_v) ->
     OpenGLImageSpecificFactory__uset_updating(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLImageSpecificFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageSpecificFactory__initFields(this_v)
     0
 OpenGLImageSpecificFactory__new_0 = ->
     OpenGLImageSpecificFactory__clinit()
     this_v = jnew(jcid_OpenGLImageSpecificFactory, jsize_OpenGLImageSpecificFactory)
     OpenGLImageSpecificFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLImageSpecificFactory__s_getInstance_0 = ->

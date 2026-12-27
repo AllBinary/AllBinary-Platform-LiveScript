@@ -17,9 +17,14 @@
 # jclass PathFinderGraphVisitorFactoryBase extends Object
 PathFinderGraphVisitorFactoryBase__sinit = 0
 PathFinderGraphVisitorFactoryBase__clinit = ->
+    if (PathFinderGraphVisitorFactoryBase__sinit == 2) then return jr_clinitErroneous(jcid_PathFinderGraphVisitorFactoryBase)
     if (PathFinderGraphVisitorFactoryBase__sinit != 0) then return 0
     PathFinderGraphVisitorFactoryBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PathFinderGraphVisitorFactoryBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFinderGraphVisitorFactoryBase__initFields = (this_v) ->
@@ -27,20 +32,17 @@ PathFinderGraphVisitorFactoryBase__initFields = (this_v) ->
     0
 PathFinderGraphVisitorFactoryBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PathFinderGraphVisitorFactoryBase__initFields(this_v)
     0
 PathFinderGraphVisitorFactoryBase__new_0 = ->
     PathFinderGraphVisitorFactoryBase__clinit()
     this_v = jnew(jcid_PathFinderGraphVisitorFactoryBase, jsize_PathFinderGraphVisitorFactoryBase)
     PathFinderGraphVisitorFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO = (this_v, p_geographicMapInterface) ->
+PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

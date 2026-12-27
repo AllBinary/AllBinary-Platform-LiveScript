@@ -18,93 +18,79 @@
 # jfield AdminConfiguration logUtil commonStrings contextConfigurationInterface
 AdminConfiguration__sinit = 0
 AdminConfiguration__clinit = ->
+    if (AdminConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_AdminConfiguration)
     if (AdminConfiguration__sinit != 0) then return 0
     AdminConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdminConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdminConfiguration__initFields = (this_v) ->
     AdminConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AdminConfiguration__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AdminConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminConfiguration__initFields(this_v)
-    jm_putF_3__hSOS(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AdminConfiguration_String(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
     AdminConfiguration__uset_contextConfigurationInterface(this_v, jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0(), AdminConfigurationData__sget_CONTEXTNAME()))
-    if (jexc != 0) then return 0
     return 0
     0
 AdminConfiguration__new_0 = ->
     AdminConfiguration__clinit()
     this_v = jnew(jcid_AdminConfiguration, jsize_AdminConfiguration)
     AdminConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdminConfiguration__init_1 = (this_v, p_request) ->
     l_request = p_request
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminConfiguration__initFields(this_v)
-    jm_putF_3__hSOS(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_getFormData_1__hU(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AdminConfiguration_String(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
+    jm_getFormData_1__hO__xHashMap(this_v, jm_toHashMap_0(RequestParams__new_1(l_request)))
     return 0
     0
 AdminConfiguration__new_1 = (p_request) ->
     AdminConfiguration__clinit()
     this_v = jnew(jcid_AdminConfiguration, jsize_AdminConfiguration)
     AdminConfiguration__init_1(this_v, p_request)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdminConfiguration__init_b_1 = (this_v, p_storeHashMap) ->
     l_storeHashMap = p_storeHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdminConfiguration__initFields(this_v)
-    jm_putF_3__hSOS(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_getFormData_1__hO(this_v, l_storeHashMap)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AdminConfiguration_String(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this_v)))
+    jm_getFormData_1__hO__xHashMap(this_v, l_storeHashMap)
     return 0
     0
 AdminConfiguration__new_b_1 = (p_storeHashMap) ->
     AdminConfiguration__clinit()
     this_v = jnew(jcid_AdminConfiguration, jsize_AdminConfiguration)
     AdminConfiguration__init_b_1(this_v, p_storeHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
-AdminConfiguration__m_getFormData_1__pO = (this_v, p_storeHashMap) ->
+AdminConfiguration__m_getFormData_1__pO__xHashMap = (this_v, p_storeHashMap) ->
     l_storeHashMap = p_storeHashMap
-    jm_putF_3__hSOS(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_daefb3d9787ba8bf")))
-    if (jexc != 0) then return 0
-    jm_setContextConfigurationInterface_1__hO(this_v, ContextConfiguration__new_1(l_storeHashMap))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AdminConfiguration_String(AdminConfiguration__uget_logUtil(this_v), jgetf_START(AdminConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_daefb3d9787ba8bf")))
+    jm_setContextConfigurationInterface_1__hO__xContextConfigurationInterface(this_v, ContextConfiguration__new_1(l_storeHashMap))
     return 0
     0
 AdminConfiguration__m_write_0 = (this_v) ->
     l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this_v))
-    if (jexc != 0) then return 0
     l_cryptFileWriter = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_write_2__hUU(l_cryptFileWriter, ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME()), jm_toXmlDoc_0(l_contextConfigurationDomDocumentMapping))
-    if (jexc != 0) then return 0
+    jm_write_2__hOO__xAbPath_Document(l_cryptFileWriter, ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME()), jm_toXmlDoc_0(l_contextConfigurationDomDocumentMapping))
     return 0
     0
 AdminConfiguration__m_getContextConfigurationInterface_0 = (this_v) ->
     return AdminConfiguration__uget_contextConfigurationInterface(this_v)
     return 0
     0
-AdminConfiguration__m_setContextConfigurationInterface_1__pO = (this_v, p_contextConfigurationInterface) ->
+AdminConfiguration__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface = (this_v, p_contextConfigurationInterface) ->
     l_contextConfigurationInterface = p_contextConfigurationInterface
     AdminConfiguration__uset_contextConfigurationInterface(this_v, l_contextConfigurationInterface)
     return 0

@@ -37,11 +37,16 @@ PaymentProcessHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 PaymentProcessHelperFactory__clinit = ->
+    if (PaymentProcessHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentProcessHelperFactory)
     if (PaymentProcessHelperFactory__sinit != 0) then return 0
     PaymentProcessHelperFactory__sinit := 1
-    Object__clinit()
-    PaymentProcessHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9f1df344b24746bb"))
-    PaymentProcessHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_20ef8ee5bd359324"))
+    try
+        Object__clinit()
+        PaymentProcessHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9f1df344b24746bb"))
+        PaymentProcessHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_20ef8ee5bd359324"))
+    catch jx_clinit
+        PaymentProcessHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentProcessHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ PaymentProcessHelperFactory__initFields = (this_v) ->
     0
 PaymentProcessHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentProcessHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ PaymentProcessHelperFactory__new_0 = ->
     PaymentProcessHelperFactory__clinit()
     this_v = jnew(jcid_PaymentProcessHelperFactory, jsize_PaymentProcessHelperFactory)
     PaymentProcessHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentProcessHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+PaymentProcessHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(PaymentProcessHelperFactory__uget_FACTORYNAME(this_v), PaymentProcessHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(PaymentProcessHelperFactory__uget_FACTORYNAME(this_v), PaymentProcessHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

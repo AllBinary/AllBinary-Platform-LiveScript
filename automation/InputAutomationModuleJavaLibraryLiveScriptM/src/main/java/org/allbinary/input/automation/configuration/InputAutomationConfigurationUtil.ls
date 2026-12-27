@@ -17,9 +17,14 @@
 # jclass InputAutomationConfigurationUtil extends Object
 InputAutomationConfigurationUtil__sinit = 0
 InputAutomationConfigurationUtil__clinit = ->
+    if (InputAutomationConfigurationUtil__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationConfigurationUtil)
     if (InputAutomationConfigurationUtil__sinit != 0) then return 0
     InputAutomationConfigurationUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationConfigurationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationConfigurationUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ InputAutomationConfigurationUtil__initFields = (this_v) ->
     0
 InputAutomationConfigurationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationConfigurationUtil__initFields(this_v)
     return 0
     0
@@ -35,16 +39,13 @@ InputAutomationConfigurationUtil__new_0 = ->
     InputAutomationConfigurationUtil__clinit()
     this_v = jnew(jcid_InputAutomationConfigurationUtil, jsize_InputAutomationConfigurationUtil)
     InputAutomationConfigurationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationConfigurationUtil__s_getChangeEvent_1__pO = (p_inputAutomationModuleInterface) ->
     InputAutomationConfigurationUtil__clinit()
     l_inputAutomationModuleInterface = p_inputAutomationModuleInterface
     l_inputAutomationModuleConfiguration = InputAutomationModuleConfiguration__new_1(l_inputAutomationModuleInterface)
-    if (jexc != 0) then return 0
     l_inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationModuleChangeEvent__new_1(l_inputAutomationModuleConfiguration)
-    if (jexc != 0) then return 0
     return l_inputAutomationConfigurationModuleChangeEvent
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass ProductStoreAdminUserFactory extends Object implements UserFactoryInterface
 ProductStoreAdminUserFactory__sinit = 0
 ProductStoreAdminUserFactory__clinit = ->
+    if (ProductStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProductStoreAdminUserFactory)
     if (ProductStoreAdminUserFactory__sinit != 0) then return 0
     ProductStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ProductStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProductStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ProductStoreAdminUserFactory__initFields = (this_v) ->
     0
 ProductStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProductStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ ProductStoreAdminUserFactory__new_0 = ->
     ProductStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_ProductStoreAdminUserFactory, jsize_ProductStoreAdminUserFactory)
     ProductStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProductStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return ProductStoreAdminUser__new_0()
     return 0
     0
-ProductStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+ProductStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return ProductStoreAdminUser__new_1(l_hashMap)
     return 0

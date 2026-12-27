@@ -4,16 +4,19 @@
 # jfield TempExplosionWeaponLayer weaponProperties timeDelayHelper
 TempExplosionWeaponLayer__sinit = 0
 TempExplosionWeaponLayer__clinit = ->
+    if (TempExplosionWeaponLayer__sinit == 2) then return jr_clinitErroneous(jcid_TempExplosionWeaponLayer)
     if (TempExplosionWeaponLayer__sinit != 0) then return 0
     TempExplosionWeaponLayer__sinit := 1
-    SimpleWeaponLayer__clinit()
+    try
+        SimpleWeaponLayer__clinit()
+    catch jx_clinit
+        TempExplosionWeaponLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TempExplosionWeaponLayer__initFields = (this_v) ->
-    TempExplosionWeaponLayer__uset_weaponProperties(this_v, WeaponProperties__new_5(((0 - 1)), ((0 - 1)), 0, 1000, jr_i16(0)))
-    if (jexc != 0) then return 0
+    TempExplosionWeaponLayer__uset_weaponProperties(this_v, WeaponProperties__new_5((0 - 1), (0 - 1), 0, 1000, jr_i16(0)))
     TempExplosionWeaponLayer__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 TempExplosionWeaponLayer__init_6 = (this_v, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay) ->
@@ -23,8 +26,7 @@ TempExplosionWeaponLayer__init_6 = (this_v, p_name, p_movement, p_animationInter
     l_rectangle = p_rectangle
     l_viewPosition = p_viewPosition
     l_timeDelay = p_timeDelay
-    SimpleWeaponLayer__init_8(this_v, l_name, RemoteInfo__sget_REMOTE_INFO(), ((0 - 1)), l_movement, l_animationInterface, SimpleWeaponLayer__s_createDestroyed_0(), l_rectangle, l_viewPosition)
-    if (jexc != 0) then return 0
+    SimpleWeaponLayer__init_8(this_v, l_name, RemoteInfo__sget_REMOTE_INFO(), (0 - 1), l_movement, l_animationInterface, SimpleWeaponLayer__s_createDestroyed_0(), l_rectangle, l_viewPosition)
     TempExplosionWeaponLayer__initFields(this_v)
     jsetf_delay(TempExplosionWeaponLayer__uget_timeDelayHelper(this_v), l_timeDelay)
     return 0
@@ -33,18 +35,14 @@ TempExplosionWeaponLayer__new_6 = (p_name, p_movement, p_animationInterface, p_r
     TempExplosionWeaponLayer__clinit()
     this_v = jnew(jcid_TempExplosionWeaponLayer, jsize_TempExplosionWeaponLayer)
     TempExplosionWeaponLayer__init_6(this_v, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay)
-    if (jexc != 0) then return 0
     return this_v
     0
-TempExplosionWeaponLayer__m_processTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     if (jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0)
-        jm_collide_2__hOO(jm_getCollidableInferface_0(this_v), this_v, this_v)
-        if (jexc != 0) then return 0
+        jm_collide_2__hOO__xTempExplosionWeaponLayer_TempExplosionWeaponLayer(jm_getCollidableInferface_0(this_v), this_v, this_v)
         TempExplosionWeaponLayer__uset_totalDamage(this_v, ji((jm_getInitDamage_0(this_v) + 1)))
-        if (jexc != 0) then return 0
-    SimpleWeaponLayer__m_processTick_1__hO(this_v, l_allBinaryLayerManager)
-    if (jexc != 0) then return 0
+    SimpleWeaponLayer__m_processTick_1__hO__xAllBinaryLayerManager(this_v, l_allBinaryLayerManager)
     return 0
     0
 

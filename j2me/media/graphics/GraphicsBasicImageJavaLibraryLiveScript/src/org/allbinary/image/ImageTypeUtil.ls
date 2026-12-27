@@ -28,46 +28,41 @@ ImageTypeUtil__sset_SINGLETON = (v) ->
     return v
     0
 ImageTypeUtil__clinit = ->
+    if (ImageTypeUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageTypeUtil)
     if (ImageTypeUtil__sinit != 0) then return 0
     ImageTypeUtil__sinit := 1
-    Object__clinit()
-    ImageTypeUtil__sv_SINGLETON := ImageTypeUtil__new_0()
+    try
+        Object__clinit()
+        ImageTypeUtil__sv_SINGLETON := ImageTypeUtil__new_0()
+    catch jx_clinit
+        ImageTypeUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageTypeUtil__initFields = (this_v) ->
     ImageTypeUtil__uset_PNG(this_v, jr_str(jr_lit("jls_6f7f61f53a5a4673")))
-    if (jexc != 0) then return 0
     ImageTypeUtil__uset_JPG(this_v, jr_str(jr_lit("jls_57da9b83d5fc90e4")))
-    if (jexc != 0) then return 0
     ImageTypeUtil__uset_GIF(this_v, jr_str(jr_lit("jls_225fb585ffad4b3c")))
-    if (jexc != 0) then return 0
     ImageTypeUtil__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageTypeUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageTypeUtil__initFields(this_v)
     jm_add_1__hS(ImageTypeUtil__uget_list(this_v), ImageTypeUtil__uget_JPG(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(ImageTypeUtil__uget_list(this_v), ImageTypeUtil__uget_GIF(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(ImageTypeUtil__uget_list(this_v), ImageTypeUtil__uget_PNG(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageTypeUtil__new_0 = ->
     ImageTypeUtil__clinit()
     this_v = jnew(jcid_ImageTypeUtil, jsize_ImageTypeUtil)
     ImageTypeUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageTypeUtil__m_isSupported_1__pS = (this_v, p_mediaFileType) ->
     l_mediaFileType = p_mediaFileType
     l_mediaFileType = jm_toLowerCase_0(l_mediaFileType)
-    if (jexc != 0) then return 0
     l_index = ji((jm_size_0(ImageTypeUtil__uget_list(this_v)) - 1))
     jfirst_N66647 = 1
     loop
@@ -75,9 +70,7 @@ ImageTypeUtil__m_isSupported_1__pS = (this_v, p_mediaFileType) ->
         jfirst_N66647 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         l_name = jr_aget(jgetf_objectArray(ImageTypeUtil__uget_list(this_v)), l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(l_mediaFileType, l_name) == 0) then 1 else 0) != 0) then return 1
-    if (jexc != 0) then return 0
     return 0
     return 0
     0

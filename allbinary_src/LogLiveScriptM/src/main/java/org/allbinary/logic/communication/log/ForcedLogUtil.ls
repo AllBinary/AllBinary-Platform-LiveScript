@@ -17,9 +17,14 @@
 # jclass ForcedLogUtil extends Object
 ForcedLogUtil__sinit = 0
 ForcedLogUtil__clinit = ->
+    if (ForcedLogUtil__sinit == 2) then return jr_clinitErroneous(jcid_ForcedLogUtil)
     if (ForcedLogUtil__sinit != 0) then return 0
     ForcedLogUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ForcedLogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ForcedLogUtil__initFields = (this_v) ->
@@ -27,30 +32,29 @@ ForcedLogUtil__initFields = (this_v) ->
     0
 ForcedLogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ForcedLogUtil__initFields(this_v)
     0
 ForcedLogUtil__new_0 = ->
     ForcedLogUtil__clinit()
     this_v = jnew(jcid_ForcedLogUtil, jsize_ForcedLogUtil)
     ForcedLogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ForcedLogUtil__s_log_2__pSO = (p_message, p_anyType) ->
     ForcedLogUtil__clinit()
     l_message = p_message
     l_anyType = p_anyType
-    loop
-        jthrow(Exception__new_1(l_message))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jthrow(Exception__new_1(l_message))
+            break
+    catch jx_N66467
+        jr_caught(jx_N66467)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), l_anyType, jr_str(jr_lit("jls_1e40a02eb4fde725")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_Any_String_Exception(jgetf_EXCEPTION(CommonStrings__s_getInstance_0()), l_anyType, jr_str(jr_lit("jls_1e40a02eb4fde725")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

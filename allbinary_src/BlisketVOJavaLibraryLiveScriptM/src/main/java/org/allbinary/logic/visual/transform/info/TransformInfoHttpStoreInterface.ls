@@ -19,8 +19,14 @@
 # jabstract TransformInfoHttpStoreInterface getStoreName_0
 TransformInfoHttpStoreInterface__sinit = 0
 TransformInfoHttpStoreInterface__clinit = ->
+    if (TransformInfoHttpStoreInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpStoreInterface)
     if (TransformInfoHttpStoreInterface__sinit != 0) then return 0
     TransformInfoHttpStoreInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoHttpStoreInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

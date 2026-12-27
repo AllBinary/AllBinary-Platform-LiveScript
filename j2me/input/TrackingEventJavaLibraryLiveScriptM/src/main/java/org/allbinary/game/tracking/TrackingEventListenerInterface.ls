@@ -18,8 +18,14 @@
 # jabstract TrackingEventListenerInterface onMovement_1
 TrackingEventListenerInterface__sinit = 0
 TrackingEventListenerInterface__clinit = ->
+    if (TrackingEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_TrackingEventListenerInterface)
     if (TrackingEventListenerInterface__sinit != 0) then return 0
     TrackingEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TrackingEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

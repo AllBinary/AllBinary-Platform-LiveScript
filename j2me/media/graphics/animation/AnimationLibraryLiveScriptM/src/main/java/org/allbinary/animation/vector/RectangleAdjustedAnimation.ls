@@ -18,9 +18,14 @@
 # jfield RectangleAdjustedAnimation width height offsetX offsetY
 RectangleAdjustedAnimation__sinit = 0
 RectangleAdjustedAnimation__clinit = ->
+    if (RectangleAdjustedAnimation__sinit == 2) then return jr_clinitErroneous(jcid_RectangleAdjustedAnimation)
     if (RectangleAdjustedAnimation__sinit != 0) then return 0
     RectangleAdjustedAnimation__sinit := 1
-    Animation__clinit()
+    try
+        Animation__clinit()
+    catch jx_clinit
+        RectangleAdjustedAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RectangleAdjustedAnimation__initFields = (this_v) ->
@@ -33,34 +38,29 @@ RectangleAdjustedAnimation__init_5 = (this_v, p_width, p_height, p_offsetX, p_of
     l_offsetY = p_offsetY
     l_basicColor = p_basicColor
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     RectangleAdjustedAnimation__initFields(this_v)
     RectangleAdjustedAnimation__uset_width(this_v, l_width)
     RectangleAdjustedAnimation__uset_height(this_v, l_height)
     RectangleAdjustedAnimation__uset_offsetX(this_v, l_offsetX)
     RectangleAdjustedAnimation__uset_offsetY(this_v, l_offsetY)
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     return 0
     0
 RectangleAdjustedAnimation__new_5 = (p_width, p_height, p_offsetX, p_offsetY, p_basicColor) ->
     RectangleAdjustedAnimation__clinit()
     this_v = jnew(jcid_RectangleAdjustedAnimation, jsize_RectangleAdjustedAnimation)
     RectangleAdjustedAnimation__init_5(this_v, p_width, p_height, p_offsetX, p_offsetY, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 RectangleAdjustedAnimation__m_nextFrame_0 = (this_v) ->
     return 0
     0
-RectangleAdjustedAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+RectangleAdjustedAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_setBasicColorP3_3__hOOI(RectangleAdjustedAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(RectangleAdjustedAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
     jm_drawRect_4__hIIII(l_graphics, ji((l_x + RectangleAdjustedAnimation__uget_offsetX(this_v))), ji((l_y + RectangleAdjustedAnimation__uget_offsetY(this_v))), RectangleAdjustedAnimation__uget_width(this_v), RectangleAdjustedAnimation__uget_height(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RectangleAdjustedAnimation__m_setWidth_1__pI = (this_v, p_width) ->
@@ -87,10 +87,9 @@ RectangleAdjustedAnimation__m_getBasicColorP_0 = (this_v) ->
     return Animation__m_getBasicColorP_0(this_v)
     return 0
     0
-RectangleAdjustedAnimation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+RectangleAdjustedAnimation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
-    Animation__m_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    Animation__m_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     return 0
     0
 

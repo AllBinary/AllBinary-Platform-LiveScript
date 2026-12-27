@@ -28,39 +28,35 @@ ResourceLoadingLevelFactory__sset_instance = (v) ->
     return v
     0
 ResourceLoadingLevelFactory__clinit = ->
+    if (ResourceLoadingLevelFactory__sinit == 2) then return jr_clinitErroneous(jcid_ResourceLoadingLevelFactory)
     if (ResourceLoadingLevelFactory__sinit != 0) then return 0
     ResourceLoadingLevelFactory__sinit := 1
-    Object__clinit()
-    ResourceLoadingLevelFactory__sv_instance := ResourceLoadingLevelFactory__new_0()
+    try
+        Object__clinit()
+        ResourceLoadingLevelFactory__sv_instance := ResourceLoadingLevelFactory__new_0()
+    catch jx_clinit
+        ResourceLoadingLevelFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ResourceLoadingLevelFactory__initFields = (this_v) ->
     ResourceLoadingLevelFactory__uset_LOAD_EARLY(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_ccbf4ec740fc4df8")), Integer__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
     ResourceLoadingLevelFactory__uset_LOAD_TOUCH(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_ba970c1b06c7b7cc")), ji((Integer__sget_MAX_VALUE() - 1))))
-    if (jexc != 0) then return 0
     ResourceLoadingLevelFactory__uset_LOAD_GAME(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_9581069e571f2eb1")), ji((Integer__sget_MAX_VALUE() - 2))))
-    if (jexc != 0) then return 0
     ResourceLoadingLevelFactory__uset_LEVEL(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_4744d174badb9d9e")), ji((Integer__sget_MAX_VALUE() - 99))))
-    if (jexc != 0) then return 0
     ResourceLoadingLevelFactory__uset_MAX_LEVEL(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_87baa64b94ef3a10")), ji((Integer__sget_MAX_VALUE() - 100))))
-    if (jexc != 0) then return 0
-    ResourceLoadingLevelFactory__uset_LOAD_ALL(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_f79ae13fb6127ed6")), ((0 - 1))))
-    if (jexc != 0) then return 0
+    ResourceLoadingLevelFactory__uset_LOAD_ALL(this_v, ResourceLoadingLevel__new_2(jr_str(jr_lit("jls_f79ae13fb6127ed6")), (0 - 1)))
     ResourceLoadingLevelFactory__uset_RESOURCE_LOADING_LEVEL_ARRAY(this_v, jr_arrayOfL([ResourceLoadingLevelFactory__uget_LOAD_ALL(this_v), ResourceLoadingLevelFactory__uget_MAX_LEVEL(this_v), ResourceLoadingLevelFactory__uget_LEVEL(this_v), ResourceLoadingLevelFactory__uget_LOAD_GAME(this_v), ResourceLoadingLevelFactory__uget_LOAD_TOUCH(this_v), ResourceLoadingLevelFactory__uget_LOAD_EARLY(this_v)]))
-    if (jexc != 0) then return 0
     return 0
     0
 ResourceLoadingLevelFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ResourceLoadingLevelFactory__initFields(this_v)
     0
 ResourceLoadingLevelFactory__new_0 = ->
     ResourceLoadingLevelFactory__clinit()
     this_v = jnew(jcid_ResourceLoadingLevelFactory, jsize_ResourceLoadingLevelFactory)
     ResourceLoadingLevelFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ResourceLoadingLevelFactory__s_getInstance_0 = ->
@@ -77,7 +73,6 @@ ResourceLoadingLevelFactory__m_getLevelString_1__pI = (this_v, p_level) ->
         jfirst_N66737 = 0
         if (!((if (l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v))) then 1 else 0) != 0)) then break
         if ((if (l_level == jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v), l_index))) then 1 else 0) != 0) then return jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY(this_v), l_index))
-    if (jexc != 0) then return 0
     return jr_strOfLong(l_level)
     return 0
     0

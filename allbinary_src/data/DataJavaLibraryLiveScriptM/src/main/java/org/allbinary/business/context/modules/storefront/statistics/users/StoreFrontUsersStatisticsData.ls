@@ -28,22 +28,24 @@ StoreFrontUsersStatisticsData__sset_instance = (v) ->
     return v
     0
 StoreFrontUsersStatisticsData__clinit = ->
+    if (StoreFrontUsersStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontUsersStatisticsData)
     if (StoreFrontUsersStatisticsData__sinit != 0) then return 0
     StoreFrontUsersStatisticsData__sinit := 1
-    Object__clinit()
-    StoreFrontUsersStatisticsData__sv_instance := StoreFrontUsersStatisticsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontUsersStatisticsData__sv_instance := StoreFrontUsersStatisticsData__new_0()
+    catch jx_clinit
+        StoreFrontUsersStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontUsersStatisticsData__initFields = (this_v) ->
     StoreFrontUsersStatisticsData__uset_NAME(this_v, jr_str(jr_lit("jls_09769831ac471ff1")))
-    if (jexc != 0) then return 0
     StoreFrontUsersStatisticsData__uset_NUMBEROFUSERS(this_v, jr_str(jr_lit("jls_129a851b09566afd")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontUsersStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontUsersStatisticsData__initFields(this_v)
     return 0
     0
@@ -51,7 +53,6 @@ StoreFrontUsersStatisticsData__new_0 = ->
     StoreFrontUsersStatisticsData__clinit()
     this_v = jnew(jcid_StoreFrontUsersStatisticsData, jsize_StoreFrontUsersStatisticsData)
     StoreFrontUsersStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontUsersStatisticsData__s_getInstance_0 = ->

@@ -48,51 +48,46 @@ GameConfigurationTextInput__sset_SIMULATOR_PORT = (v) ->
     return v
     0
 GameConfigurationTextInput__clinit = ->
+    if (GameConfigurationTextInput__sinit == 2) then return jr_clinitErroneous(jcid_GameConfigurationTextInput)
     if (GameConfigurationTextInput__sinit != 0) then return 0
     GameConfigurationTextInput__sinit := 1
-    Object__clinit()
-    GameConfigurationTextInput__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
-    GameConfigurationTextInput__sv_SIMULATOR_IP := GameConfigurationTextInput__new_2(jr_str(jr_lit("jls_2f1ddacfc0090f22")), jr_str(jr_lit("jls_49936267b4966aab")))
-    GameConfigurationTextInput__sv_SIMULATOR_PORT := GameConfigurationTextInput__new_2(jr_str(jr_lit("jls_45dc74688dfa1aa2")), jr_str(jr_lit("jls_1470bb6a8575bb29")))
+    try
+        Object__clinit()
+        GameConfigurationTextInput__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
+        GameConfigurationTextInput__sv_SIMULATOR_IP := GameConfigurationTextInput__new_2(jr_str(jr_lit("jls_2f1ddacfc0090f22")), jr_str(jr_lit("jls_49936267b4966aab")))
+        GameConfigurationTextInput__sv_SIMULATOR_PORT := GameConfigurationTextInput__new_2(jr_str(jr_lit("jls_45dc74688dfa1aa2")), jr_str(jr_lit("jls_1470bb6a8575bb29")))
+    catch jx_clinit
+        GameConfigurationTextInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameConfigurationTextInput__initFields = (this_v) ->
     GameConfigurationTextInput__uset_label(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GameConfigurationTextInput__uset_text(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameConfigurationTextInput__init_2 = (this_v, p_label, p_text) ->
     l_label = p_label
     l_text = p_text
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameConfigurationTextInput__initFields(this_v)
     jm_setText_1__hS(this_v, l_text)
-    if (jexc != 0) then return 0
     jm_setLabel_1__hS(this_v, l_label)
-    if (jexc != 0) then return 0
-    jm_put_2__hOO(GameConfigurationTextInput__sget_hashtable(), jm_getLabel_0(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_GameConfigurationTextInput(GameConfigurationTextInput__sget_hashtable(), jm_getLabel_0(this_v), this_v)
     return 0
     0
 GameConfigurationTextInput__new_2 = (p_label, p_text) ->
     GameConfigurationTextInput__clinit()
     this_v = jnew(jcid_GameConfigurationTextInput, jsize_GameConfigurationTextInput)
     GameConfigurationTextInput__init_2(this_v, p_label, p_text)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameConfigurationTextInput__s_update_1__pO = (p_textField) ->
     GameConfigurationTextInput__clinit()
     l_textField = p_textField
     l_anyType = jm_getLabel_0(l_textField)
-    if (jexc != 0) then return 0
-    l_gameConfigurationTextInput = jm_get_1__hO(GameConfigurationTextInput__sget_hashtable(), l_anyType)
-    if (jexc != 0) then return 0
+    l_gameConfigurationTextInput = jm_get_1__hO__xAny(GameConfigurationTextInput__sget_hashtable(), l_anyType)
     jm_setText_1__hS(l_gameConfigurationTextInput, jm_getString_0(l_textField))
-    if (jexc != 0) then return 0
     return 0
     0
 GameConfigurationTextInput__m_setText_1__pS = (this_v, p_text) ->

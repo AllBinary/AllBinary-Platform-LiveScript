@@ -27,10 +27,15 @@ InitDbHelperFactory__sset_CLASSNAME = (v) ->
     return v
     0
 InitDbHelperFactory__clinit = ->
+    if (InitDbHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_InitDbHelperFactory)
     if (InitDbHelperFactory__sinit != 0) then return 0
     InitDbHelperFactory__sinit := 1
-    Object__clinit()
-    InitDbHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c7074cd925792afa"))
+    try
+        Object__clinit()
+        InitDbHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c7074cd925792afa"))
+    catch jx_clinit
+        InitDbHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitDbHelperFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ InitDbHelperFactory__initFields = (this_v) ->
     0
 InitDbHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InitDbHelperFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ InitDbHelperFactory__new_0 = ->
     InitDbHelperFactory__clinit()
     this_v = jnew(jcid_InitDbHelperFactory, jsize_InitDbHelperFactory)
     InitDbHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InitDbHelperFactory__s_getInstance_2__pOO = (p_abeClientInformation, p_databaseConnectionInfoInterface) ->
@@ -54,15 +57,10 @@ InitDbHelperFactory__s_getInstance_2__pOO = (p_abeClientInformation, p_databaseC
     l_abeClientInformation = p_abeClientInformation
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     l_params = jr_newArray(1)
-    if (jexc != 0) then return 0
     l_classes = jr_newArray(1)
-    if (jexc != 0) then return 0
-    jr_aset(l_classes, 0, jr_str(jr_lit("jls_26bf60d32a95ad30")))
-    if (jexc != 0) then return 0
+    jr_aset(l_classes, 0, jr_classLiteral(jr_lit("jls_26bf60d32a95ad30")))
     jr_aset(l_params, 0, l_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
-    l_anyType = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, InitDbHelperFactory__uget_CLASSNAME(0), l_classes, l_params)
-    if (jexc != 0) then return 0
+    l_anyType = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, InitDbHelperFactory__uget_CLASSNAME(0), l_classes, l_params)
     return l_anyType
     return 0
     0
@@ -70,7 +68,6 @@ InitDbHelperFactory__s_getInstance_1__pO = (p_abeClientInformation) ->
     InitDbHelperFactory__clinit()
     l_abeClientInformation = p_abeClientInformation
     l_anyType = jm_getInstance_4__hOSNN(AbeFactory__s_getInstance_0(), l_abeClientInformation, InitDbHelperFactory__uget_CLASSNAME(0), 0, 0)
-    if (jexc != 0) then return 0
     return l_anyType
     return 0
     0

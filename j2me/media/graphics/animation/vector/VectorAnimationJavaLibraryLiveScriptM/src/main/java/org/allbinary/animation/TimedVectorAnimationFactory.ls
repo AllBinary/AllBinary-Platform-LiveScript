@@ -17,9 +17,14 @@
 # jclass TimedVectorAnimationFactory extends Object implements VectorAnimationFactoryInterface
 TimedVectorAnimationFactory__sinit = 0
 TimedVectorAnimationFactory__clinit = ->
+    if (TimedVectorAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_TimedVectorAnimationFactory)
     if (TimedVectorAnimationFactory__sinit != 0) then return 0
     TimedVectorAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TimedVectorAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimedVectorAnimationFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ TimedVectorAnimationFactory__initFields = (this_v) ->
     0
 TimedVectorAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TimedVectorAnimationFactory__initFields(this_v)
     0
 TimedVectorAnimationFactory__new_0 = ->
     TimedVectorAnimationFactory__clinit()
     this_v = jnew(jcid_TimedVectorAnimationFactory, jsize_TimedVectorAnimationFactory)
     TimedVectorAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TimedVectorAnimationFactory__m_getInstance_2__pAO = (this_v, p_points, p_basicColor) ->
+TimedVectorAnimationFactory__m_getInstance_2__pAO__xintAAA_BasicColor = (this_v, p_points, p_basicColor) ->
     l_points = p_points
     l_basicColor = p_basicColor
     return TimedVectorAnimation__new_3(l_points, l_basicColor, AnimationBehavior__s_getInstance_0())

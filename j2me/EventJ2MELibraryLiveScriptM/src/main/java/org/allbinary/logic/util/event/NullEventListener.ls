@@ -27,10 +27,15 @@ NullEventListener__sset_NULL_EVENT_LISTENER = (v) ->
     return v
     0
 NullEventListener__clinit = ->
+    if (NullEventListener__sinit == 2) then return jr_clinitErroneous(jcid_NullEventListener)
     if (NullEventListener__sinit != 0) then return 0
     NullEventListener__sinit := 1
-    Object__clinit()
-    NullEventListener__sv_NULL_EVENT_LISTENER := NullEventListener__new_0()
+    try
+        Object__clinit()
+        NullEventListener__sv_NULL_EVENT_LISTENER := NullEventListener__new_0()
+    catch jx_clinit
+        NullEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullEventListener__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullEventListener__initFields = (this_v) ->
     0
 NullEventListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullEventListener__initFields(this_v)
     0
 NullEventListener__new_0 = ->
     NullEventListener__clinit()
     this_v = jnew(jcid_NullEventListener, jsize_NullEventListener)
     NullEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+NullEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
     return 0
     0

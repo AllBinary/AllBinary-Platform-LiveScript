@@ -27,10 +27,15 @@ NullRTSGameLayerPositionFinder__sset_instance = (v) ->
     return v
     0
 NullRTSGameLayerPositionFinder__clinit = ->
+    if (NullRTSGameLayerPositionFinder__sinit == 2) then return jr_clinitErroneous(jcid_NullRTSGameLayerPositionFinder)
     if (NullRTSGameLayerPositionFinder__sinit != 0) then return 0
     NullRTSGameLayerPositionFinder__sinit := 1
-    Object__clinit()
-    NullRTSGameLayerPositionFinder__sv_instance := NullRTSGameLayerPositionFinder__new_0()
+    try
+        Object__clinit()
+        NullRTSGameLayerPositionFinder__sv_instance := NullRTSGameLayerPositionFinder__new_0()
+    catch jx_clinit
+        NullRTSGameLayerPositionFinder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRTSGameLayerPositionFinder__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NullRTSGameLayerPositionFinder__s_getInstance_0 = ->
     0
 NullRTSGameLayerPositionFinder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullRTSGameLayerPositionFinder__initFields(this_v)
     return 0
     0
@@ -51,13 +55,11 @@ NullRTSGameLayerPositionFinder__new_0 = ->
     NullRTSGameLayerPositionFinder__clinit()
     this_v = jnew(jcid_NullRTSGameLayerPositionFinder, jsize_NullRTSGameLayerPositionFinder)
     NullRTSGameLayerPositionFinder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = (this_v, p_geographicMapCellPosition) ->
+NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    l_layerInterface = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition)
-    if (jexc != 0) then return 0
+    l_layerInterface = jm_getLayerInterface_1__hO__xGeographicMapCellPosition(DropCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition)
     return l_layerInterface
     return 0
     0

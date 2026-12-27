@@ -18,14 +18,18 @@
 # jfield LazyImageRotationAnimationFactory layoutIndex animationInterfaceFactoryInterface scaleProperties
 LazyImageRotationAnimationFactory__sinit = 0
 LazyImageRotationAnimationFactory__clinit = ->
+    if (LazyImageRotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_LazyImageRotationAnimationFactory)
     if (LazyImageRotationAnimationFactory__sinit != 0) then return 0
     LazyImageRotationAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LazyImageRotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LazyImageRotationAnimationFactory__initFields = (this_v) ->
     LazyImageRotationAnimationFactory__uset_scaleProperties(this_v, ScaleProperties__sget_instance())
-    if (jexc != 0) then return 0
     return 0
     0
 LazyImageRotationAnimationFactory__init_3 = (this_v, p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface) ->
@@ -33,35 +37,29 @@ LazyImageRotationAnimationFactory__init_3 = (this_v, p_layoutIndex, p_associated
     l_associatedLazyAnimationId = p_associatedLazyAnimationId
     l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LazyImageRotationAnimationFactory__initFields(this_v)
     LazyImageRotationAnimationFactory__uset_layoutIndex(this_v, l_layoutIndex)
     LazyImageRotationAnimationFactory__uset_animationInterfaceFactoryInterface(this_v, l_animationInterfaceFactoryInterface)
     jsetf_hasAnyLazyAnimationFactories(ImageCacheFactory__s_getInstance_0(), 1)
-    if (jexc != 0) then return 0
-    if ((if (jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v)) == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0)
-        ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
-        if (jexc != 0) then return 0
+    if ((if (jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v)) == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0) then ForcedLogUtil__s_log_2__hSO__xString_LazyImageRotationAnimationFactory(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
     return 0
     0
 LazyImageRotationAnimationFactory__new_3 = (p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface) ->
     LazyImageRotationAnimationFactory__clinit()
     this_v = jnew(jcid_LazyImageRotationAnimationFactory, jsize_LazyImageRotationAnimationFactory)
     LazyImageRotationAnimationFactory__init_3(this_v, p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 LazyImageRotationAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     l_instanceId = p_instanceId
     if (jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v))) != 0)
-        jm_setInitialScale_1__hO(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v), LazyImageRotationAnimationFactory__uget_scaleProperties(this_v))
-        if (jexc != 0) then return 0
+        jm_setInitialScale_1__hO__xScaleProperties(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v), LazyImageRotationAnimationFactory__uget_scaleProperties(this_v))
         return jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v), l_instanceId)
     else
         return LazyImageRotationAnimation__new_5(LazyImageRotationAnimationFactory__uget_layoutIndex(this_v), l_instanceId, LazyImageRotationAnimationFactory__uget_scaleProperties(this_v), LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v), jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface(this_v))))
     return 0
     0
-LazyImageRotationAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+LazyImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     LazyImageRotationAnimationFactory__uset_scaleProperties(this_v, l_scaleProperties)
     return 0

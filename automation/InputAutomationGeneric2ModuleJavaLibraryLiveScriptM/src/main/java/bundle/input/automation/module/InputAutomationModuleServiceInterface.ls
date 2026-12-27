@@ -18,8 +18,14 @@
 # jabstract InputAutomationModuleServiceInterface getInputAutomationModuleInterfaceArray_0
 InputAutomationModuleServiceInterface__sinit = 0
 InputAutomationModuleServiceInterface__clinit = ->
+    if (InputAutomationModuleServiceInterface__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationModuleServiceInterface)
     if (InputAutomationModuleServiceInterface__sinit != 0) then return 0
     InputAutomationModuleServiceInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InputAutomationModuleServiceInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

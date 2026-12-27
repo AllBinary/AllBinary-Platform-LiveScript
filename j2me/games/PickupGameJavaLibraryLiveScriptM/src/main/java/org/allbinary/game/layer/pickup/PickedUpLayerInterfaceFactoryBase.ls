@@ -27,10 +27,15 @@ PickedUpLayerInterfaceFactoryBase__sset_NULL_PICKED_UP_LAYER_FACTORY_BASE = (v) 
     return v
     0
 PickedUpLayerInterfaceFactoryBase__clinit = ->
+    if (PickedUpLayerInterfaceFactoryBase__sinit == 2) then return jr_clinitErroneous(jcid_PickedUpLayerInterfaceFactoryBase)
     if (PickedUpLayerInterfaceFactoryBase__sinit != 0) then return 0
     PickedUpLayerInterfaceFactoryBase__sinit := 1
-    Object__clinit()
-    PickedUpLayerInterfaceFactoryBase__sv_NULL_PICKED_UP_LAYER_FACTORY_BASE := PickedUpLayerInterfaceFactoryBase__new_0()
+    try
+        Object__clinit()
+        PickedUpLayerInterfaceFactoryBase__sv_NULL_PICKED_UP_LAYER_FACTORY_BASE := PickedUpLayerInterfaceFactoryBase__new_0()
+    catch jx_clinit
+        PickedUpLayerInterfaceFactoryBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickedUpLayerInterfaceFactoryBase__initFields = (this_v) ->
@@ -38,29 +43,24 @@ PickedUpLayerInterfaceFactoryBase__initFields = (this_v) ->
     0
 PickedUpLayerInterfaceFactoryBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PickedUpLayerInterfaceFactoryBase__initFields(this_v)
     0
 PickedUpLayerInterfaceFactoryBase__new_0 = ->
     PickedUpLayerInterfaceFactoryBase__clinit()
     this_v = jnew(jcid_PickedUpLayerInterfaceFactoryBase, jsize_PickedUpLayerInterfaceFactoryBase)
     PickedUpLayerInterfaceFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PickedUpLayerInterfaceFactoryBase__m_getIconLayer_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PickedUpLayerInterfaceFactoryBase__m_getAnimationInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PickedUpLayerInterfaceFactoryBase__m_getPickedUpLayerType_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

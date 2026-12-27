@@ -13,10 +13,15 @@ ABCustomGaugeItem__sset_NULL_GAUGE_ITEM = (v) ->
     return v
     0
 ABCustomGaugeItem__clinit = ->
+    if (ABCustomGaugeItem__sinit == 2) then return jr_clinitErroneous(jcid_ABCustomGaugeItem)
     if (ABCustomGaugeItem__sinit != 0) then return 0
     ABCustomGaugeItem__sinit := 1
-    ABCustomItem__clinit()
-    ABCustomGaugeItem__sv_NULL_GAUGE_ITEM := ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    try
+        ABCustomItem__clinit()
+        ABCustomGaugeItem__sv_NULL_GAUGE_ITEM := ABCustomGaugeItem__new_5(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), 1, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    catch jx_clinit
+        ABCustomGaugeItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABCustomGaugeItem__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ABCustomGaugeItem__init_5 = (this_v, p_label, p_maxValue, p_initialValue, p_back
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABCustomItem__init_3(this_v, l_label, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     ABCustomGaugeItem__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ ABCustomGaugeItem__new_5 = (p_label, p_maxValue, p_initialValue, p_backgroundBas
     ABCustomGaugeItem__clinit()
     this_v = jnew(jcid_ABCustomGaugeItem, jsize_ABCustomGaugeItem)
     ABCustomGaugeItem__init_5(this_v, p_label, p_maxValue, p_initialValue, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 

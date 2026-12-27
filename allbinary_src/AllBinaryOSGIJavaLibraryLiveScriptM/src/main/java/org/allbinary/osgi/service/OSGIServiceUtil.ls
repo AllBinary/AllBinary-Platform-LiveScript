@@ -28,15 +28,19 @@ OSGIServiceUtil__sset_instance = (v) ->
     return v
     0
 OSGIServiceUtil__clinit = ->
+    if (OSGIServiceUtil__sinit == 2) then return jr_clinitErroneous(jcid_OSGIServiceUtil)
     if (OSGIServiceUtil__sinit != 0) then return 0
     OSGIServiceUtil__sinit := 1
-    Object__clinit()
-    OSGIServiceUtil__sv_instance := OSGIServiceUtil__new_0()
+    try
+        Object__clinit()
+        OSGIServiceUtil__sv_instance := OSGIServiceUtil__new_0()
+    catch jx_clinit
+        OSGIServiceUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OSGIServiceUtil__initFields = (this_v) ->
     OSGIServiceUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OSGIServiceUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ OSGIServiceUtil__s_getInstance_0 = ->
     0
 OSGIServiceUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OSGIServiceUtil__initFields(this_v)
     return 0
     0
@@ -54,35 +57,26 @@ OSGIServiceUtil__new_0 = ->
     OSGIServiceUtil__clinit()
     this_v = jnew(jcid_OSGIServiceUtil, jsize_OSGIServiceUtil)
     OSGIServiceUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OSGIServiceUtil__m_getServicesObjectVector_2__pOA = (this_v, p_bundleContext, p_serviceReferences) ->
+OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = (this_v, p_bundleContext, p_serviceReferences) ->
     l_bundleContext = p_bundleContext
     l_serviceReferences = p_serviceReferences
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     if ((if (l_serviceReferences != 0) then 1 else 0) != 0)
         l_size = jr_alen(l_serviceReferences)
-        jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_17db914505f70d5e")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_dc06652e49c3b5af")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_OSGIServiceUtil_String(OSGIServiceUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_17db914505f70d5e")), jr_strOfLong(l_size)), this_v, jr_str(jr_lit("jls_dc06652e49c3b5af")))
         l_index = 0
-        jfirst_N68816 = 1
+        jfirst_N68838 = 1
         loop
-            if (!(jfirst_N68816 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N68816 = 0
+            if (!(jfirst_N68838 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N68838 = 0
             if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
             l_serviceReference = jr_aget(l_serviceReferences, l_index)
-            if (jexc != 0) then break
             if ((if (l_serviceReference != 0) then 1 else 0) != 0)
-                l_osgiServiceInterface = jm_getService_1__hO(l_bundleContext, l_serviceReference)
-                if (jexc != 0) then break
-                if ((if (l_osgiServiceInterface == 0) then 1 else 0) != 0)
-                    jthrow(Exception__new_1(jr_str(jr_lit("jls_61cd190dd7a9d502"))))
-                    if (jexc != 0) then break
-                jm_add_1__hO(l_vector, l_osgiServiceInterface)
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
+                l_osgiServiceInterface = jm_getService_1__hO__xServiceReference(l_bundleContext, l_serviceReference)
+                if ((if (l_osgiServiceInterface == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_61cd190dd7a9d502"))))
+                jm_add_1__hO__xOSGIServiceInterface(l_vector, l_osgiServiceInterface)
     return l_vector
     return 0
     0

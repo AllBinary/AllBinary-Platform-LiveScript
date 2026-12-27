@@ -18,8 +18,14 @@
 # jabstract PathGeneratorInterface createList_4
 PathGeneratorInterface__sinit = 0
 PathGeneratorInterface__clinit = ->
+    if (PathGeneratorInterface__sinit == 2) then return jr_clinitErroneous(jcid_PathGeneratorInterface)
     if (PathGeneratorInterface__sinit != 0) then return 0
     PathGeneratorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PathGeneratorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

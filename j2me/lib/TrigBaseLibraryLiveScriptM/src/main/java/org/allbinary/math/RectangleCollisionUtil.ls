@@ -27,10 +27,15 @@ RectangleCollisionUtil__sset_instance = (v) ->
     return v
     0
 RectangleCollisionUtil__clinit = ->
+    if (RectangleCollisionUtil__sinit == 2) then return jr_clinitErroneous(jcid_RectangleCollisionUtil)
     if (RectangleCollisionUtil__sinit != 0) then return 0
     RectangleCollisionUtil__sinit := 1
-    Object__clinit()
-    RectangleCollisionUtil__sv_instance := RectangleCollisionUtil__new_0()
+    try
+        Object__clinit()
+        RectangleCollisionUtil__sv_instance := RectangleCollisionUtil__new_0()
+    catch jx_clinit
+        RectangleCollisionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RectangleCollisionUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ RectangleCollisionUtil__s_getInstance_0 = ->
     0
 RectangleCollisionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RectangleCollisionUtil__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ RectangleCollisionUtil__new_0 = ->
     RectangleCollisionUtil__clinit()
     this_v = jnew(jcid_RectangleCollisionUtil, jsize_RectangleCollisionUtil)
     RectangleCollisionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = (this_v, p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_rect2X1, p_rect2Y1, p_rect2X2, p_rect2Y2) ->

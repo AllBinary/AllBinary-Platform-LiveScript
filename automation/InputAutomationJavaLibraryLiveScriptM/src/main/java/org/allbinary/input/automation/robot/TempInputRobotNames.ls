@@ -47,12 +47,17 @@ TempInputRobotNames__sset_DX_NAME = (v) ->
     return v
     0
 TempInputRobotNames__clinit = ->
+    if (TempInputRobotNames__sinit == 2) then return jr_clinitErroneous(jcid_TempInputRobotNames)
     if (TempInputRobotNames__sinit != 0) then return 0
     TempInputRobotNames__sinit := 1
-    Object__clinit()
-    TempInputRobotNames__sv_LOW_NAME := jr_str(jr_lit("jls_3d0979f1b942dfa0"))
-    TempInputRobotNames__sv_SYS_NAME := jr_str(jr_lit("jls_fb3fc766ae3f89f2"))
-    TempInputRobotNames__sv_DX_NAME := jr_str(jr_lit("jls_5dacd3db68402318"))
+    try
+        Object__clinit()
+        TempInputRobotNames__sv_LOW_NAME := jr_str(jr_lit("jls_3d0979f1b942dfa0"))
+        TempInputRobotNames__sv_SYS_NAME := jr_str(jr_lit("jls_fb3fc766ae3f89f2"))
+        TempInputRobotNames__sv_DX_NAME := jr_str(jr_lit("jls_5dacd3db68402318"))
+    catch jx_clinit
+        TempInputRobotNames__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TempInputRobotNames__initFields = (this_v) ->
@@ -60,7 +65,6 @@ TempInputRobotNames__initFields = (this_v) ->
     0
 TempInputRobotNames__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TempInputRobotNames__initFields(this_v)
     return 0
     0
@@ -68,7 +72,6 @@ TempInputRobotNames__new_0 = ->
     TempInputRobotNames__clinit()
     this_v = jnew(jcid_TempInputRobotNames, jsize_TempInputRobotNames)
     TempInputRobotNames__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

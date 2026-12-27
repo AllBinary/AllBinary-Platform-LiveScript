@@ -18,9 +18,14 @@
 # jfield BlankModuleConfigurationJPanel jLabel1
 BlankModuleConfigurationJPanel__sinit = 0
 BlankModuleConfigurationJPanel__clinit = ->
+    if (BlankModuleConfigurationJPanel__sinit == 2) then return jr_clinitErroneous(jcid_BlankModuleConfigurationJPanel)
     if (BlankModuleConfigurationJPanel__sinit != 0) then return 0
     BlankModuleConfigurationJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        BlankModuleConfigurationJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BlankModuleConfigurationJPanel__initFields = (this_v) ->
@@ -28,32 +33,23 @@ BlankModuleConfigurationJPanel__initFields = (this_v) ->
     0
 BlankModuleConfigurationJPanel__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     BlankModuleConfigurationJPanel__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BlankModuleConfigurationJPanel__new_0 = ->
     BlankModuleConfigurationJPanel__clinit()
     this_v = jnew(jcid_BlankModuleConfigurationJPanel, jsize_BlankModuleConfigurationJPanel)
     BlankModuleConfigurationJPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BlankModuleConfigurationJPanel__m_initComponents_0 = (this_v) ->
     BlankModuleConfigurationJPanel__uset_jLabel1(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     jm_setText_1__hS(BlankModuleConfigurationJPanel__uget_jLabel1(this_v), jr_str(jr_lit("jls_45b659da26a9d745")))
-    if (jexc != 0) then return 0
     l_layout = GroupLayout__new_1(this_v)
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(this_v, l_layout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_2__hUU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jgetf_TRAILING(GroupLayout__sget_Alignment()), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addContainerGap_2__hII(jm_createSequentialGroup_0(l_layout), 231, Short__sget_MAX_VALUE()), BlankModuleConfigurationJPanel__uget_jLabel1(this_v)), 225, 225, 225)))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), BlankModuleConfigurationJPanel__uget_jLabel1(this_v)), 362, Short__sget_MAX_VALUE())))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(this_v, l_layout)
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_2__hUU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jgetf_TRAILING(GroupLayout__sget_Alignment()), jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_2__hII(jm_createSequentialGroup_0(l_layout), 231, Short__sget_MAX_VALUE()), BlankModuleConfigurationJPanel__uget_jLabel1(this_v)), 225, 225, 225)))
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), BlankModuleConfigurationJPanel__uget_jLabel1(this_v)), 362, Short__sget_MAX_VALUE())))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

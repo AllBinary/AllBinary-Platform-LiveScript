@@ -3,9 +3,14 @@
 # jclass NullRotationAnimation extends RotationAnimation
 NullRotationAnimation__sinit = 0
 NullRotationAnimation__clinit = ->
+    if (NullRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_NullRotationAnimation)
     if (NullRotationAnimation__sinit != 0) then return 0
     NullRotationAnimation__sinit := 1
-    RotationAnimation__clinit()
+    try
+        RotationAnimation__clinit()
+    catch jx_clinit
+        NullRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRotationAnimation__initFields = (this_v) ->
@@ -30,7 +35,6 @@ NullRotationAnimation__init_3 = (this_v, p_angleInfo, p_circularIndexUtil, p_ani
     l_circularIndexUtil = p_circularIndexUtil
     l_animationBehavior = p_animationBehavior
     RotationAnimation__init_3(this_v, l_angleInfo, l_circularIndexUtil, l_animationBehavior)
-    if (jexc != 0) then return 0
     NullRotationAnimation__initFields(this_v)
     return 0
     0
@@ -38,7 +42,6 @@ NullRotationAnimation__new_3 = (p_angleInfo, p_circularIndexUtil, p_animationBeh
     NullRotationAnimation__clinit()
     this_v = jnew(jcid_NullRotationAnimation, jsize_NullRotationAnimation)
     NullRotationAnimation__init_3(this_v, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullRotationAnimation__m_getAnimationSize_0 = (this_v) ->

@@ -18,9 +18,14 @@
 # jfield TextFieldItemValidator textFieldItem min max allowOnEmpty
 TextFieldItemValidator__sinit = 0
 TextFieldItemValidator__clinit = ->
+    if (TextFieldItemValidator__sinit == 2) then return jr_clinitErroneous(jcid_TextFieldItemValidator)
     if (TextFieldItemValidator__sinit != 0) then return 0
     TextFieldItemValidator__sinit := 1
-    ValidatorBase__clinit()
+    try
+        ValidatorBase__clinit()
+    catch jx_clinit
+        TextFieldItemValidator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextFieldItemValidator__initFields = (this_v) ->
@@ -32,7 +37,6 @@ TextFieldItemValidator__init_4 = (this_v, p_textFieldItem, p_min, p_max, p_allow
     l_max = p_max
     l_allowOnEmpty = p_allowOnEmpty
     ValidatorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     TextFieldItemValidator__initFields(this_v)
     TextFieldItemValidator__uset_textFieldItem(this_v, l_textFieldItem)
     TextFieldItemValidator__uset_min(this_v, l_min)
@@ -44,17 +48,13 @@ TextFieldItemValidator__new_4 = (p_textFieldItem, p_min, p_max, p_allowOnEmpty) 
     TextFieldItemValidator__clinit()
     this_v = jnew(jcid_TextFieldItemValidator, jsize_TextFieldItemValidator)
     TextFieldItemValidator__init_4(this_v, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
-    if (jexc != 0) then return 0
     return this_v
     0
 TextFieldItemValidator__m_isValid_0 = (this_v) ->
     l_booleanFactory = BooleanFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_result = jgetf_TRUE(l_booleanFactory)
     l_string = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this_v))
-    if (jexc != 0) then return 0
     l_textLength = jm_length_0(l_string)
-    if (jexc != 0) then return 0
     if ((if ((((if (((if (l_textLength == 0) then 1 else 0) != 0) && (TextFieldItemValidator__uget_allowOnEmpty(this_v) != 0)) then 1 else 0)) != 0) || ((if (((if (l_textLength > TextFieldItemValidator__uget_min(this_v)) then 1 else 0) != 0) && ((if (l_textLength < TextFieldItemValidator__uget_max(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)) then 1 else 0) != 0)
         0
     else
@@ -67,24 +67,17 @@ TextFieldItemValidator__m_isValid_0 = (this_v) ->
     0
 TextFieldItemValidator__m_toList_0 = (this_v) ->
     l_list = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_string = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this_v))
-    if (jexc != 0) then return 0
     l_textLength = jm_length_0(l_string)
-    if (jexc != 0) then return 0
     if ((if (((if (l_textLength > TextFieldItemValidator__uget_min(this_v)) then 1 else 0) != 0) && ((if (l_textLength < TextFieldItemValidator__uget_max(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
         0
     else
         l_label = jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(this_v))
-        if (jexc != 0) then return 0
         l_name = jm_substring_2__hII(l_label, 0, ji((jm_length_0(l_label) - 2)))
-        if (jexc != 0) then return 0
         if ((if (l_textLength < TextFieldItemValidator__uget_min(this_v)) then 1 else 0) != 0)
             jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(jr_lit("jls_62085dc0c57cfd5c")))))
-            if (jexc != 0) then return 0
         else if ((if (l_textLength > TextFieldItemValidator__uget_max(this_v)) then 1 else 0) != 0)
             jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(jr_lit("jls_caa7f0213eb4903f")))))
-            if (jexc != 0) then return 0
     return l_list
     return 0
     0

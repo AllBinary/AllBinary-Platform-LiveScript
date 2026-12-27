@@ -17,9 +17,14 @@
 # jclass TrueTypeFontUtilBase extends Object
 TrueTypeFontUtilBase__sinit = 0
 TrueTypeFontUtilBase__clinit = ->
+    if (TrueTypeFontUtilBase__sinit == 2) then return jr_clinitErroneous(jcid_TrueTypeFontUtilBase)
     if (TrueTypeFontUtilBase__sinit != 0) then return 0
     TrueTypeFontUtilBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TrueTypeFontUtilBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrueTypeFontUtilBase__initFields = (this_v) ->
@@ -28,7 +33,6 @@ TrueTypeFontUtilBase__initFields = (this_v) ->
 TrueTypeFontUtilBase__init_1 = (this_v, p_scale) ->
     l_scale = p_scale
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TrueTypeFontUtilBase__initFields(this_v)
     return 0
     0
@@ -36,17 +40,16 @@ TrueTypeFontUtilBase__new_1 = (p_scale) ->
     TrueTypeFontUtilBase__clinit()
     this_v = jnew(jcid_TrueTypeFontUtilBase, jsize_TrueTypeFontUtilBase)
     TrueTypeFontUtilBase__init_1(this_v, p_scale)
-    if (jexc != 0) then return 0
     return this_v
     0
 TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = (this_v, p_textureSize) ->
     l_textureSize = p_textureSize
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 TrueTypeFontUtilBase__m_getCellSize_1__pI = (this_v, p_cellSize) ->
     l_cellSize = p_cellSize
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 

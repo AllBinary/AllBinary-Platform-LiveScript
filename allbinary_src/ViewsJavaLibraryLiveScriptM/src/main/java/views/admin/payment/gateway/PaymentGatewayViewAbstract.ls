@@ -18,9 +18,14 @@
 # jfield PaymentGatewayViewAbstract paymentGatewayPrimaryKey
 PaymentGatewayViewAbstract__sinit = 0
 PaymentGatewayViewAbstract__clinit = ->
+    if (PaymentGatewayViewAbstract__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewayViewAbstract)
     if (PaymentGatewayViewAbstract__sinit != 0) then return 0
     PaymentGatewayViewAbstract__sinit := 1
-    TransformInfoHttpComposite__clinit()
+    try
+        TransformInfoHttpComposite__clinit()
+    catch jx_clinit
+        PaymentGatewayViewAbstract__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentGatewayViewAbstract__initFields = (this_v) ->
@@ -29,34 +34,28 @@ PaymentGatewayViewAbstract__initFields = (this_v) ->
 PaymentGatewayViewAbstract__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     TransformInfoHttpComposite__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     PaymentGatewayViewAbstract__initFields(this_v)
-    jm_getFormData_1__hO(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHttpServletRequest(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
     return 0
     0
 PaymentGatewayViewAbstract__new_1 = (p_transformInfoInterface) ->
     PaymentGatewayViewAbstract__clinit()
     this_v = jnew(jcid_PaymentGatewayViewAbstract, jsize_PaymentGatewayViewAbstract)
     PaymentGatewayViewAbstract__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentGatewayViewAbstract__m_getFormData_1__pO = (this_v, p_request) ->
+PaymentGatewayViewAbstract__m_getFormData_1__pO__xHttpServletRequest = (this_v, p_request) ->
     l_request = p_request
     l_storeName = jm_getStoreName_0(jm_getWeblisketSession_0(this_v))
-    if (jexc != 0) then return 0
     l_gatewayName = jm_getParameter_1__hS(l_request, jm_toString_0(PaymentGatewayData__sget_NAME()))
-    if (jexc != 0) then return 0
-    jm_setPaymentGatewayPrimaryKey_1__hO(this_v, PaymentGatewayPrimaryKey__new_2(l_storeName, l_gatewayName))
-    if (jexc != 0) then return 0
+    jm_setPaymentGatewayPrimaryKey_1__hO__xPaymentGatewayPrimaryKey(this_v, PaymentGatewayPrimaryKey__new_2(l_storeName, l_gatewayName))
     return 0
     0
 PaymentGatewayViewAbstract__m_getPaymentGatewayPrimaryKey_0 = (this_v) ->
     return PaymentGatewayViewAbstract__uget_paymentGatewayPrimaryKey(this_v)
     return 0
     0
-PaymentGatewayViewAbstract__m_setPaymentGatewayPrimaryKey_1__pO = (this_v, p_paymentGatewayPrimaryKey) ->
+PaymentGatewayViewAbstract__m_setPaymentGatewayPrimaryKey_1__pO__xPaymentGatewayPrimaryKey = (this_v, p_paymentGatewayPrimaryKey) ->
     l_paymentGatewayPrimaryKey = p_paymentGatewayPrimaryKey
     PaymentGatewayViewAbstract__uset_paymentGatewayPrimaryKey(this_v, l_paymentGatewayPrimaryKey)
     return 0

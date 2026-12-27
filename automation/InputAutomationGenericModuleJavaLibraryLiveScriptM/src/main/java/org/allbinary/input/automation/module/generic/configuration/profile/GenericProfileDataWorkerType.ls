@@ -68,14 +68,19 @@ GenericProfileDataWorkerType__sset_MOTION = (v) ->
     return v
     0
 GenericProfileDataWorkerType__clinit = ->
+    if (GenericProfileDataWorkerType__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileDataWorkerType)
     if (GenericProfileDataWorkerType__sinit != 0) then return 0
     GenericProfileDataWorkerType__sinit := 1
-    Object__clinit()
-    GenericProfileDataWorkerType__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
-    GenericProfileDataWorkerType__sv_SAVED_CAPTURE := SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE()
-    GenericProfileDataWorkerType__sv_SCREEN_CAPTURE := GenericProfileDataWorkerType__new_1(jr_concat(jr_str(jr_lit("jls_96b713be259c450e")), jm_getName_0(InputImageType__sget_CAPTURE())))
-    GenericProfileDataWorkerType__sv_COMPARISON := GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_COMPARISON()))
-    GenericProfileDataWorkerType__sv_MOTION := GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_MOTION()))
+    try
+        Object__clinit()
+        GenericProfileDataWorkerType__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+        GenericProfileDataWorkerType__sv_SAVED_CAPTURE := SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE()
+        GenericProfileDataWorkerType__sv_SCREEN_CAPTURE := GenericProfileDataWorkerType__new_1(jr_concat(jr_str(jr_lit("jls_96b713be259c450e")), jm_getName_0(InputImageType__sget_CAPTURE())))
+        GenericProfileDataWorkerType__sv_COMPARISON := GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_COMPARISON()))
+        GenericProfileDataWorkerType__sv_MOTION := GenericProfileDataWorkerType__new_1(jm_getName_0(InputImageType__sget_MOTION()))
+    catch jx_clinit
+        GenericProfileDataWorkerType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileDataWorkerType__initFields = (this_v) ->
@@ -84,19 +89,15 @@ GenericProfileDataWorkerType__initFields = (this_v) ->
 GenericProfileDataWorkerType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileDataWorkerType__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(GenericProfileDataWorkerType__sget_hashMap(), jm_getName_0(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_GenericProfileDataWorkerType(GenericProfileDataWorkerType__sget_hashMap(), jm_getName_0(this_v), this_v)
     return 0
     0
 GenericProfileDataWorkerType__new_1 = (p_name) ->
     GenericProfileDataWorkerType__clinit()
     this_v = jnew(jcid_GenericProfileDataWorkerType, jsize_GenericProfileDataWorkerType)
     GenericProfileDataWorkerType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileDataWorkerType__m_getName_0 = (this_v) ->
@@ -108,10 +109,9 @@ GenericProfileDataWorkerType__m_setName_1__pS = (this_v, p_name) ->
     GenericProfileDataWorkerType__uset_name(this_v, l_name)
     return 0
     0
-GenericProfileDataWorkerType__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = ModDomHelper__s_createTextNode_3__hOSS(l_document, GenericProfileDataWorkerData__sget_NAME(), GenericProfileDataWorkerType__uget_name(this_v))
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, GenericProfileDataWorkerData__sget_NAME(), GenericProfileDataWorkerType__uget_name(this_v))
     return l_node
     return 0
     0
@@ -122,8 +122,7 @@ GenericProfileDataWorkerType__m_toString_0 = (this_v) ->
 GenericProfileDataWorkerType__s_getInstance_1__pO = (p_node) ->
     GenericProfileDataWorkerType__clinit()
     l_node = p_node
-    l_name = DomNodeHelper__s_getTextNodeValue_1__hO(l_node)
-    if (jexc != 0) then return 0
+    l_name = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_node)
     return jm_get_1__hS(GenericProfileDataWorkerType__sget_hashMap(), l_name)
     return 0
     0

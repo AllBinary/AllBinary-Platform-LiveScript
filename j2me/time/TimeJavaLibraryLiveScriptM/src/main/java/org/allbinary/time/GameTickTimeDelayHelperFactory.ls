@@ -27,10 +27,15 @@ GameTickTimeDelayHelperFactory__sset_instance = (v) ->
     return v
     0
 GameTickTimeDelayHelperFactory__clinit = ->
+    if (GameTickTimeDelayHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameTickTimeDelayHelperFactory)
     if (GameTickTimeDelayHelperFactory__sinit != 0) then return 0
     GameTickTimeDelayHelperFactory__sinit := 1
-    Object__clinit()
-    GameTickTimeDelayHelperFactory__sv_instance := GameTickTimeDelayHelper__new_1(((0 - 1)))
+    try
+        Object__clinit()
+        GameTickTimeDelayHelperFactory__sv_instance := GameTickTimeDelayHelper__new_1((0 - 1))
+    catch jx_clinit
+        GameTickTimeDelayHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameTickTimeDelayHelperFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GameTickTimeDelayHelperFactory__s_getInstance_0 = ->
     0
 GameTickTimeDelayHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameTickTimeDelayHelperFactory__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ GameTickTimeDelayHelperFactory__new_0 = ->
     GameTickTimeDelayHelperFactory__clinit()
     this_v = jnew(jcid_GameTickTimeDelayHelperFactory, jsize_GameTickTimeDelayHelperFactory)
     GameTickTimeDelayHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

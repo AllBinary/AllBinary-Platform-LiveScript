@@ -20,8 +20,14 @@
 # jabstract TransformInfoHttpInterface getPropertiesHashMap_0
 TransformInfoHttpInterface__sinit = 0
 TransformInfoHttpInterface__clinit = ->
+    if (TransformInfoHttpInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpInterface)
     if (TransformInfoHttpInterface__sinit != 0) then return 0
     TransformInfoHttpInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoHttpInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

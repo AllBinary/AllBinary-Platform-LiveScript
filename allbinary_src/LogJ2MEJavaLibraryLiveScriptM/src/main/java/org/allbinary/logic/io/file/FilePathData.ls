@@ -28,17 +28,20 @@ FilePathData__sset_instance = (v) ->
     return v
     0
 FilePathData__clinit = ->
+    if (FilePathData__sinit == 2) then return jr_clinitErroneous(jcid_FilePathData)
     if (FilePathData__sinit != 0) then return 0
     FilePathData__sinit := 1
-    Object__clinit()
-    FilePathData__sv_instance := FilePathData__new_0()
+    try
+        Object__clinit()
+        FilePathData__sv_instance := FilePathData__new_0()
+    catch jx_clinit
+        FilePathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FilePathData__initFields = (this_v) ->
     FilePathData__uset_SEPARATORCHAR(this_v, 92)
-    if (jexc != 0) then return 0
     FilePathData__uset_PATH_START(this_v, jr_str(jr_lit("jls_3f724fb7413b6454")))
-    if (jexc != 0) then return 0
     return 0
     0
 FilePathData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ FilePathData__s_getInstance_0 = ->
     0
 FilePathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FilePathData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ FilePathData__new_0 = ->
     FilePathData__clinit()
     this_v = jnew(jcid_FilePathData, jsize_FilePathData)
     FilePathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

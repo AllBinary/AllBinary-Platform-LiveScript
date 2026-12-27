@@ -28,27 +28,29 @@ AbIOSystem__sset_instance = (v) ->
     return v
     0
 AbIOSystem__clinit = ->
+    if (AbIOSystem__sinit == 2) then return jr_clinitErroneous(jcid_AbIOSystem)
     if (AbIOSystem__sinit != 0) then return 0
     AbIOSystem__sinit := 1
-    Object__clinit()
-    AbIOSystem__sv_instance := AbIOSystem__new_0()
+    try
+        Object__clinit()
+        AbIOSystem__sv_instance := AbIOSystem__new_0()
+    catch jx_clinit
+        AbIOSystem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbIOSystem__initFields = (this_v) ->
     AbIOSystem__uset_type(this_v, jr_str(jr_lit("jls_975b0f48c7ec74f5")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbIOSystem__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AbIOSystem__initFields(this_v)
     0
 AbIOSystem__new_0 = ->
     AbIOSystem__clinit()
     this_v = jnew(jcid_AbIOSystem, jsize_AbIOSystem)
     AbIOSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbIOSystem__s_getInstance_0 = ->

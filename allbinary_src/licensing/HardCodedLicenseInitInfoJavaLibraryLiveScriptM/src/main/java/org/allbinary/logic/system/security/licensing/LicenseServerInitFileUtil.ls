@@ -17,9 +17,14 @@
 # jclass LicenseServerInitFileUtil extends Object
 LicenseServerInitFileUtil__sinit = 0
 LicenseServerInitFileUtil__clinit = ->
+    if (LicenseServerInitFileUtil__sinit == 2) then return jr_clinitErroneous(jcid_LicenseServerInitFileUtil)
     if (LicenseServerInitFileUtil__sinit != 0) then return 0
     LicenseServerInitFileUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseServerInitFileUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseServerInitFileUtil__initFields = (this_v) ->
@@ -27,14 +32,12 @@ LicenseServerInitFileUtil__initFields = (this_v) ->
     0
 LicenseServerInitFileUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseServerInitFileUtil__initFields(this_v)
     0
 LicenseServerInitFileUtil__new_0 = ->
     LicenseServerInitFileUtil__clinit()
     this_v = jnew(jcid_LicenseServerInitFileUtil, jsize_LicenseServerInitFileUtil)
     LicenseServerInitFileUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseServerInitFileUtil__m_init_0 = (this_v) ->

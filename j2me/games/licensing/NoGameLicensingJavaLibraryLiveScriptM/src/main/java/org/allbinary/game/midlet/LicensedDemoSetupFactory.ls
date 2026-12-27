@@ -17,9 +17,14 @@
 # jclass LicensedDemoSetupFactory extends Object
 LicensedDemoSetupFactory__sinit = 0
 LicensedDemoSetupFactory__clinit = ->
+    if (LicensedDemoSetupFactory__sinit == 2) then return jr_clinitErroneous(jcid_LicensedDemoSetupFactory)
     if (LicensedDemoSetupFactory__sinit != 0) then return 0
     LicensedDemoSetupFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicensedDemoSetupFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicensedDemoSetupFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ LicensedDemoSetupFactory__initFields = (this_v) ->
     0
 LicensedDemoSetupFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicensedDemoSetupFactory__initFields(this_v)
     0
 LicensedDemoSetupFactory__new_0 = ->
     LicensedDemoSetupFactory__clinit()
     this_v = jnew(jcid_LicensedDemoSetupFactory, jsize_LicensedDemoSetupFactory)
     LicensedDemoSetupFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicensedDemoSetupFactory__m_getInstance_0 = (this_v) ->

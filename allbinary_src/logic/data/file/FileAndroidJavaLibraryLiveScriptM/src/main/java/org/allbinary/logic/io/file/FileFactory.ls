@@ -28,10 +28,15 @@ FileFactory__sset_SINGLETON = (v) ->
     return v
     0
 FileFactory__clinit = ->
+    if (FileFactory__sinit == 2) then return jr_clinitErroneous(jcid_FileFactory)
     if (FileFactory__sinit != 0) then return 0
     FileFactory__sinit := 1
-    Object__clinit()
-    FileFactory__sv_SINGLETON := FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        FileFactory__sv_SINGLETON := FileFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    catch jx_clinit
+        FileFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileFactory__initFields = (this_v) ->
@@ -40,7 +45,6 @@ FileFactory__initFields = (this_v) ->
 FileFactory__init_1 = (this_v, p_context) ->
     l_context = p_context
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FileFactory__initFields(this_v)
     FileFactory__uset_context(this_v, l_context)
     return 0
@@ -49,7 +53,6 @@ FileFactory__new_1 = (p_context) ->
     FileFactory__clinit()
     this_v = jnew(jcid_FileFactory, jsize_FileFactory)
     FileFactory__init_1(this_v, p_context)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileFactory__s_getInstance_0 = ->
@@ -59,16 +62,18 @@ FileFactory__s_getInstance_0 = ->
     0
 FileFactory__m_isFile_1__pS = (this_v, p_path) ->
     l_path = p_path
-    loop
-        jm_openFileInput_1__hS(FileFactory__uget_context(this_v), l_path)
-        if (jexc != 0) then break
-        return 1
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_FileNotFoundException)) != 0))
+    try
+        loop
+            jm_openFileInput_1__hS(FileFactory__uget_context(this_v), l_path)
+            return 1
+            break
+    catch jx_N69541
+        jr_caught(jx_N69541)
+    if ((jexc != 0) && ((jr_catch(jcid_FileNotFoundException) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileFactory__m_getContext_0 = (this_v) ->
@@ -80,10 +85,10 @@ FileFactory__m_getFile_1__pS = (this_v, p_filePath) ->
     return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
     return 0
     0
-FileFactory__m_getInstance_2__pOS = (this_v, p_file, p_childFilePath) ->
+FileFactory__m_getInstance_2__pOS__xAbFile_String = (this_v, p_file, p_childFilePath) ->
     l_file = p_file
     l_childFilePath = p_childFilePath
-    return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath)
+    return AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String(l_file, l_childFilePath)
     return 0
     0
 

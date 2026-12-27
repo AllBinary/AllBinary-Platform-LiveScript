@@ -28,10 +28,15 @@ TrackballMotionGestureFactory__sset_instance = (v) ->
     return v
     0
 TrackballMotionGestureFactory__clinit = ->
+    if (TrackballMotionGestureFactory__sinit == 2) then return jr_clinitErroneous(jcid_TrackballMotionGestureFactory)
     if (TrackballMotionGestureFactory__sinit != 0) then return 0
     TrackballMotionGestureFactory__sinit := 1
-    Object__clinit()
-    TrackballMotionGestureFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        TrackballMotionGestureFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        TrackballMotionGestureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrackballMotionGestureFactory__initFields = (this_v) ->
@@ -39,33 +44,24 @@ TrackballMotionGestureFactory__initFields = (this_v) ->
     0
 TrackballMotionGestureFactory__s_getInstance_0 = ->
     TrackballMotionGestureFactory__clinit()
-    if ((if (TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (TrackballMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0())
     return TrackballMotionGestureFactory__sget_instance()
     return 0
     0
 TrackballMotionGestureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TrackballMotionGestureFactory__initFields(this_v)
     l_MAX = jgetf_MAX(InputFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     TrackballMotionGestureFactory__uset_LEFT(this_v, MotionGestureInput__new_2(ji((l_MAX - 26)), jr_str(jr_lit("jls_65408c528d849a21"))))
-    if (jexc != 0) then return 0
     TrackballMotionGestureFactory__uset_RIGHT(this_v, MotionGestureInput__new_2(ji((l_MAX - 27)), jr_str(jr_lit("jls_77fcebc7afc6e46e"))))
-    if (jexc != 0) then return 0
     TrackballMotionGestureFactory__uset_UP(this_v, MotionGestureInput__new_2(ji((l_MAX - 28)), jr_str(jr_lit("jls_e6cb007f5308ed65"))))
-    if (jexc != 0) then return 0
     TrackballMotionGestureFactory__uset_DOWN(this_v, MotionGestureInput__new_2(ji((l_MAX - 29)), jr_str(jr_lit("jls_4f3ee924fa67ad4a"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TrackballMotionGestureFactory__new_0 = ->
     TrackballMotionGestureFactory__clinit()
     this_v = jnew(jcid_TrackballMotionGestureFactory, jsize_TrackballMotionGestureFactory)
     TrackballMotionGestureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ ShaderManagerFactory__sset_instance = (v) ->
     return v
     0
 ShaderManagerFactory__clinit = ->
+    if (ShaderManagerFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShaderManagerFactory)
     if (ShaderManagerFactory__sinit != 0) then return 0
     ShaderManagerFactory__sinit := 1
-    Object__clinit()
-    ShaderManagerFactory__sv_instance := ShaderManagerFactory__new_0()
+    try
+        Object__clinit()
+        ShaderManagerFactory__sv_instance := ShaderManagerFactory__new_0()
+    catch jx_clinit
+        ShaderManagerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShaderManagerFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ShaderManagerFactory__initFields = (this_v) ->
     0
 ShaderManagerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShaderManagerFactory__initFields(this_v)
     0
 ShaderManagerFactory__new_0 = ->
     ShaderManagerFactory__clinit()
     this_v = jnew(jcid_ShaderManagerFactory, jsize_ShaderManagerFactory)
     ShaderManagerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShaderManagerFactory__s_getInstance_0 = ->

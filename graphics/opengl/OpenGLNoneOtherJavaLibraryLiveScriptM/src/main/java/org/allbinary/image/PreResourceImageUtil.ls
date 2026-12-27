@@ -27,10 +27,15 @@ PreResourceImageUtil__sset_instance = (v) ->
     return v
     0
 PreResourceImageUtil__clinit = ->
+    if (PreResourceImageUtil__sinit == 2) then return jr_clinitErroneous(jcid_PreResourceImageUtil)
     if (PreResourceImageUtil__sinit != 0) then return 0
     PreResourceImageUtil__sinit := 1
-    Object__clinit()
-    PreResourceImageUtil__sv_instance := PreResourceImageUtil__new_0()
+    try
+        Object__clinit()
+        PreResourceImageUtil__sv_instance := PreResourceImageUtil__new_0()
+    catch jx_clinit
+        PreResourceImageUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreResourceImageUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PreResourceImageUtil__initFields = (this_v) ->
     0
 PreResourceImageUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PreResourceImageUtil__initFields(this_v)
     0
 PreResourceImageUtil__new_0 = ->
     PreResourceImageUtil__clinit()
     this_v = jnew(jcid_PreResourceImageUtil, jsize_PreResourceImageUtil)
     PreResourceImageUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PreResourceImageUtil__s_getInstance_0 = ->
@@ -53,17 +56,17 @@ PreResourceImageUtil__s_getInstance_0 = ->
     return PreResourceImageUtil__sget_instance()
     return 0
     0
-PreResourceImageUtil__m_encapsulate_1__pO = (this_v, p_image) ->
+PreResourceImageUtil__m_encapsulate_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
     return l_image
     return 0
     0
-PreResourceImageUtil__m_updateGL_2__pOO = (this_v, p_gl, p_image) ->
+PreResourceImageUtil__m_updateGL_2__pOO__xGL_Image = (this_v, p_gl, p_image) ->
     l_gl = p_gl
     l_image = p_image
     return 0
     0
-PreResourceImageUtil__m_update_2__pOO = (this_v, p_graphics, p_image) ->
+PreResourceImageUtil__m_update_2__pOO__xGraphics_Image = (this_v, p_graphics, p_image) ->
     l_graphics = p_graphics
     l_image = p_image
     return 0

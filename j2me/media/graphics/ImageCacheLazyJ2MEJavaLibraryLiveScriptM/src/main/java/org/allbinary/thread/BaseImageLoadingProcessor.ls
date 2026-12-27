@@ -27,10 +27,15 @@ BaseImageLoadingProcessor__sset_instance = (v) ->
     return v
     0
 BaseImageLoadingProcessor__clinit = ->
+    if (BaseImageLoadingProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BaseImageLoadingProcessor)
     if (BaseImageLoadingProcessor__sinit != 0) then return 0
     BaseImageLoadingProcessor__sinit := 1
-    Object__clinit()
-    BaseImageLoadingProcessor__sv_instance := BaseImageLoadingProcessor__new_0()
+    try
+        Object__clinit()
+        BaseImageLoadingProcessor__sv_instance := BaseImageLoadingProcessor__new_0()
+    catch jx_clinit
+        BaseImageLoadingProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseImageLoadingProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ BaseImageLoadingProcessor__initFields = (this_v) ->
     0
 BaseImageLoadingProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseImageLoadingProcessor__initFields(this_v)
     0
 BaseImageLoadingProcessor__new_0 = ->
     BaseImageLoadingProcessor__clinit()
     this_v = jnew(jcid_BaseImageLoadingProcessor, jsize_BaseImageLoadingProcessor)
     BaseImageLoadingProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseImageLoadingProcessor__s_getInstance_0 = ->

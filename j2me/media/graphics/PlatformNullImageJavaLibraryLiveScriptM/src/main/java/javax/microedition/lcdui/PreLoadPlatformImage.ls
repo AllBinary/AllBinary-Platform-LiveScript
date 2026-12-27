@@ -27,10 +27,15 @@ PreLoadPlatformImage__sset_instance = (v) ->
     return v
     0
 PreLoadPlatformImage__clinit = ->
+    if (PreLoadPlatformImage__sinit == 2) then return jr_clinitErroneous(jcid_PreLoadPlatformImage)
     if (PreLoadPlatformImage__sinit != 0) then return 0
     PreLoadPlatformImage__sinit := 1
-    PlatformImage__clinit()
-    PreLoadPlatformImage__sv_instance := PreLoadPlatformImage__new_0()
+    try
+        PlatformImage__clinit()
+        PreLoadPlatformImage__sv_instance := PreLoadPlatformImage__new_0()
+    catch jx_clinit
+        PreLoadPlatformImage__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreLoadPlatformImage__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PreLoadPlatformImage__initFields = (this_v) ->
     0
 PreLoadPlatformImage__init_0 = (this_v) ->
     PlatformImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return PreLoadPlatformImage__initFields(this_v)
     0
 PreLoadPlatformImage__new_0 = ->
     PreLoadPlatformImage__clinit()
     this_v = jnew(jcid_PreLoadPlatformImage, jsize_PreLoadPlatformImage)
     PreLoadPlatformImage__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PreLoadPlatformImage__s_getInstance_0 = ->

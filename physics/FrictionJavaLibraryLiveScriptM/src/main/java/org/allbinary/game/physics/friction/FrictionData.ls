@@ -27,10 +27,15 @@ FrictionData__sset_FRICTION_DENOMINATOR = (v) ->
     return v
     0
 FrictionData__clinit = ->
+    if (FrictionData__sinit == 2) then return jr_clinitErroneous(jcid_FrictionData)
     if (FrictionData__sinit != 0) then return 0
     FrictionData__sinit := 1
-    Object__clinit()
-    FrictionData__sv_FRICTION_DENOMINATOR := 100
+    try
+        Object__clinit()
+        FrictionData__sv_FRICTION_DENOMINATOR := 100
+    catch jx_clinit
+        FrictionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FrictionData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ FrictionData__initFields = (this_v) ->
     0
 FrictionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FrictionData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ FrictionData__new_0 = ->
     FrictionData__clinit()
     this_v = jnew(jcid_FrictionData, jsize_FrictionData)
     FrictionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FrictionData__s_getFrictionDenominator_0 = ->

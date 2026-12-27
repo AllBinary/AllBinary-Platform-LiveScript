@@ -13,10 +13,15 @@ MediaIOUtil__sset_instance = (v) ->
     return v
     0
 MediaIOUtil__clinit = ->
+    if (MediaIOUtil__sinit == 2) then return jr_clinitErroneous(jcid_MediaIOUtil)
     if (MediaIOUtil__sinit != 0) then return 0
     MediaIOUtil__sinit := 1
-    Object__clinit()
-    MediaIOUtil__sv_instance := MediaIOUtil__new_0()
+    try
+        Object__clinit()
+        MediaIOUtil__sv_instance := MediaIOUtil__new_0()
+    catch jx_clinit
+        MediaIOUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MediaIOUtil__initFields = (this_v) ->
@@ -24,14 +29,12 @@ MediaIOUtil__initFields = (this_v) ->
     0
 MediaIOUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MediaIOUtil__initFields(this_v)
     0
 MediaIOUtil__new_0 = ->
     MediaIOUtil__clinit()
     this_v = jnew(jcid_MediaIOUtil, jsize_MediaIOUtil)
     MediaIOUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MediaIOUtil__s_getInstance_0 = ->

@@ -18,9 +18,14 @@
 # jfield EditValidationView value
 EditValidationView__sinit = 0
 EditValidationView__clinit = ->
+    if (EditValidationView__sinit == 2) then return jr_clinitErroneous(jcid_EditValidationView)
     if (EditValidationView__sinit != 0) then return 0
     EditValidationView__sinit := 1
-    BillingAddressView__clinit()
+    try
+        BillingAddressView__clinit()
+    catch jx_clinit
+        EditValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EditValidationView__initFields = (this_v) ->
@@ -29,25 +34,20 @@ EditValidationView__initFields = (this_v) ->
 EditValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     BillingAddressView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     EditValidationView__initFields(this_v)
     EditValidationView__uset_value(this_v, jm_getParameter_1__hS(jm_getRequest_0(jm_getPageContext_0(this_v)), StreetAddressData__sget_ID()))
-    if (jexc != 0) then return 0
     return 0
     0
 EditValidationView__new_1 = (p_transformInfoInterface) ->
     EditValidationView__clinit()
     this_v = jnew(jcid_EditValidationView, jsize_EditValidationView)
     EditValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditValidationView__m_isValid_0 = (this_v) ->
     if ((if (jm_getUserName_0(jm_getWeblisketSession_0(this_v)) != 0) then 1 else 0) != 0) then return 0
     l_billingAddressesEntity = BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this_v)))
-    if (jexc != 0) then return 0
-    EditValidationView__uset_streetAddress(this_v, jm_get_1__hO(l_billingAddressesEntity, Integer__new_1(EditValidationView__uget_value(this_v))))
-    if (jexc != 0) then return 0
+    EditValidationView__uset_streetAddress(this_v, jm_get_1__hO__xInteger(l_billingAddressesEntity, Integer__new_1(EditValidationView__uget_value(this_v))))
     if ((if (EditValidationView__uget_streetAddress(this_v) == 0) then 1 else 0) != 0) then return 0
     return jm_isValid_0(EditValidationView__uget_streetAddress(this_v))
     return 0
@@ -60,7 +60,7 @@ EditValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-EditValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+EditValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

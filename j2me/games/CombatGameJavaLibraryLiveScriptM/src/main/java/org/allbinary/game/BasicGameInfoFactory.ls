@@ -14,10 +14,15 @@ BasicGameInfoFactory__sset_SINGLETON = (v) ->
     return v
     0
 BasicGameInfoFactory__clinit = ->
+    if (BasicGameInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicGameInfoFactory)
     if (BasicGameInfoFactory__sinit != 0) then return 0
     BasicGameInfoFactory__sinit := 1
-    Object__clinit()
-    BasicGameInfoFactory__sv_SINGLETON := BasicGameInfoFactory__new_0()
+    try
+        Object__clinit()
+        BasicGameInfoFactory__sv_SINGLETON := BasicGameInfoFactory__new_0()
+    catch jx_clinit
+        BasicGameInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGameInfoFactory__initFields = (this_v) ->
@@ -30,7 +35,6 @@ BasicGameInfoFactory__s_getInstance_0 = ->
     0
 BasicGameInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicGameInfoFactory__initFields(this_v)
     return 0
     0
@@ -38,7 +42,6 @@ BasicGameInfoFactory__new_0 = ->
     BasicGameInfoFactory__clinit()
     this_v = jnew(jcid_BasicGameInfoFactory, jsize_BasicGameInfoFactory)
     BasicGameInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicGameInfoFactory__m_init_1__pI = (this_v, p_total) ->

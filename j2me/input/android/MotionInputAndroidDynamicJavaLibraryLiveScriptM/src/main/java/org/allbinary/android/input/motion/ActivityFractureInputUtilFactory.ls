@@ -17,9 +17,14 @@
 # jclass ActivityFractureInputUtilFactory extends Object
 ActivityFractureInputUtilFactory__sinit = 0
 ActivityFractureInputUtilFactory__clinit = ->
+    if (ActivityFractureInputUtilFactory__sinit == 2) then return jr_clinitErroneous(jcid_ActivityFractureInputUtilFactory)
     if (ActivityFractureInputUtilFactory__sinit != 0) then return 0
     ActivityFractureInputUtilFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ActivityFractureInputUtilFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ActivityFractureInputUtilFactory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ ActivityFractureInputUtilFactory__initFields = (this_v) ->
     0
 ActivityFractureInputUtilFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ActivityFractureInputUtilFactory__initFields(this_v)
     0
 ActivityFractureInputUtilFactory__new_0 = ->
     ActivityFractureInputUtilFactory__clinit()
     this_v = jnew(jcid_ActivityFractureInputUtilFactory, jsize_ActivityFractureInputUtilFactory)
     ActivityFractureInputUtilFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ActivityFractureInputUtilFactory__s_getInstance_0 = ->
     ActivityFractureInputUtilFactory__clinit()
     l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if ((if (l_SDK_VERSION <= 4) then 1 else 0) != 0)
         return ActivityFractureUtilAPI1__s_getInstance_0()
     else if ((if (l_SDK_VERSION <= 15) then 1 else 0) != 0)

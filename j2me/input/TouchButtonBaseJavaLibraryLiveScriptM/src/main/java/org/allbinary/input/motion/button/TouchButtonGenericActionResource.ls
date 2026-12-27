@@ -27,10 +27,15 @@ TouchButtonGenericActionResource__sset_instance = (v) ->
     return v
     0
 TouchButtonGenericActionResource__clinit = ->
+    if (TouchButtonGenericActionResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonGenericActionResource)
     if (TouchButtonGenericActionResource__sinit != 0) then return 0
     TouchButtonGenericActionResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonGenericActionResource__sv_instance := TouchButtonGenericActionResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonGenericActionResource__sv_instance := TouchButtonGenericActionResource__new_0()
+    catch jx_clinit
+        TouchButtonGenericActionResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonGenericActionResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonGenericActionResource__s_getInstance_0 = ->
     0
 TouchButtonGenericActionResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_97757acf074350cb")), jr_str(jr_lit("jls_b63d96513ac67b94")))
-    if (jexc != 0) then return 0
     TouchButtonGenericActionResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonGenericActionResource__new_0 = ->
     TouchButtonGenericActionResource__clinit()
     this_v = jnew(jcid_TouchButtonGenericActionResource, jsize_TouchButtonGenericActionResource)
     TouchButtonGenericActionResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

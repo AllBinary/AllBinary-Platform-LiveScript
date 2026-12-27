@@ -18,130 +18,103 @@
 # jfield DownloadFileServlet logUtil commonStrings DOWNLOAD DEFAULT_BUFFER_SIZE
 DownloadFileServlet__sinit = 0
 DownloadFileServlet__clinit = ->
+    if (DownloadFileServlet__sinit == 2) then return jr_clinitErroneous(jcid_DownloadFileServlet)
     if (DownloadFileServlet__sinit != 0) then return 0
     DownloadFileServlet__sinit := 1
-    HttpServlet__clinit()
+    try
+        HttpServlet__clinit()
+    catch jx_clinit
+        DownloadFileServlet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadFileServlet__initFields = (this_v) ->
     DownloadFileServlet__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadFileServlet__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadFileServlet__uset_DOWNLOAD(this_v, jr_str(jr_lit("jls_ed7cfa3ba546b991")))
-    if (jexc != 0) then return 0
     DownloadFileServlet__uset_DEFAULT_BUFFER_SIZE(this_v, 16384)
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadFileServlet__init_0 = (this_v) ->
     HttpServlet__init_0(this_v)
-    if (jexc != 0) then return 0
     return DownloadFileServlet__initFields(this_v)
     0
 DownloadFileServlet__new_0 = ->
     DownloadFileServlet__clinit()
     this_v = jnew(jcid_DownloadFileServlet, jsize_DownloadFileServlet)
     DownloadFileServlet__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DownloadFileServlet__m_processRequest_2__pOO = (this_v, p_request, p_response) ->
+DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
     l_inputStream = 0
-    loop
-        jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request)
-        if (jexc != 0) then break
-        l_requestPath = jm_getRequestURI_0(l_request)
-        if (jexc != 0) then break
-        if ((if (l_requestPath == 0) then 1 else 0) != 0)
+    try
+        try
+            loop
+                jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0(), l_request)
+                l_requestPath = jm_getRequestURI_0(l_request)
+                if ((if (l_requestPath == 0) then 1 else 0) != 0)
+                    jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+                    return 0
+                l_beginIndex = jm_indexOf_1__hS(l_requestPath, DownloadFileServlet__uget_DOWNLOAD(this_v))
+                l_filePath = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+                if ((if (l_beginIndex >= 0) then 1 else 0) != 0)
+                    l_filePath = jm_substring_1__hI(l_requestPath, ji((l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD(this_v)))))
+                else
+                    jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+                l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath))
+                if (jnot(jm_exists_0(l_file)) != 0)
+                    jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+                    return 0
+                l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+                l_authenticationHelper = jm_getInstance_2__hOO__xHashMap_HttpServletRequest(AuthenticationHelperFactory__new_0(), l_hashMap, l_request)
+                if (jm_isAuthenticated_0(l_authenticationHelper) != 0)
+                    if (jm_isAuthorized_2__hOS__xAuthenticationHelper_String(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath) != 0)
+                        l_inputStream = jm_getFile_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file)
+                        l_contentType = jm_getMimeType_1__hS(DownloadFileServlet__u_getServletContext_0(this_v), jm_getName_0(l_file))
+                        if ((if (l_contentType == 0) then 1 else 0) != 0) then l_contentType = jr_str(jr_lit("jls_5a18007ddb926090"))
+                        jm_reset_0(l_response)
+                        jm_setBufferSize_1__hI(l_response, DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE(this_v))
+                        jm_setContentType_1__hS(l_response, l_contentType)
+                        jm_setHeader_2__hSS(l_response, jr_str(jr_lit("jls_af4240d3a4460025")), jr_strOfLong(jm_length_0(l_file)))
+                        l_stringBuffer = StringMaker__new_0()
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6ffc79c89cc995ac")))
+                        jm_append_1__hS(l_stringBuffer, jm_getName_0(l_file))
+                        jm_append_1__hS(l_stringBuffer, jgetf_QUOTE(CommonSeps__s_getInstance_0()))
+                        jm_setHeader_2__hSS(l_response, jr_str(jr_lit("jls_27dffe3ac0a48323")), jm_toString_0(l_stringBuffer))
+                        jm_get_3__hOUA(StreamUtil__s_getInstance_0(), l_inputStream, jm_getOutputStream_0(l_response), jr_newArray(16348))
+                    else
+                        jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_d7cdbbdaf0295bc1")))
+                else
+                    jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_43edb54059d1bac8")))
+                break
+        catch jx_N72976
+            jr_caught(jx_N72976)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DownloadFileServlet_String_Exception(DownloadFileServlet__uget_logUtil(this_v), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
             jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
-            if (jexc != 0) then break
-            return 0
-        l_beginIndex = jm_indexOf_1__hS(l_requestPath, DownloadFileServlet__uget_DOWNLOAD(this_v))
-        if (jexc != 0) then break
-        l_filePath = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        if ((if (l_beginIndex >= 0) then 1 else 0) != 0)
-            l_filePath = jm_substring_1__hI(l_requestPath, ji((l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD(this_v)))))
-            if (jexc != 0) then break
-        else
-            jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
-            if (jexc != 0) then break
-        l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath))
-        if (jexc != 0) then break
-        if (jnot(jm_exists_0(l_file)) != 0)
-            jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
-            if (jexc != 0) then break
-            return 0
-        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0(), l_hashMap, l_request)
-        if (jexc != 0) then break
-        if (jm_isAuthenticated_0(l_authenticationHelper) != 0)
-            if (jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath) != 0)
-                l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0(), l_file)
-                if (jexc != 0) then break
-                l_contentType = jm_getMimeType_1__hS(DownloadFileServlet__u_getServletContext_0(this_v), jm_getName_0(l_file))
-                if (jexc != 0) then break
-                if ((if (l_contentType == 0) then 1 else 0) != 0) then l_contentType = jr_str(jr_lit("jls_5a18007ddb926090"))
-                jm_reset_0(l_response)
-                if (jexc != 0) then break
-                jm_setBufferSize_1__hI(l_response, DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE(this_v))
-                if (jexc != 0) then break
-                jm_setContentType_1__hS(l_response, l_contentType)
-                if (jexc != 0) then break
-                jm_setHeader_2__hSS(l_response, jr_str(jr_lit("jls_af4240d3a4460025")), jr_strOfLong(jm_length_0(l_file)))
-                if (jexc != 0) then break
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6ffc79c89cc995ac")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_file))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jgetf_QUOTE(CommonSeps__s_getInstance_0()))
-                if (jexc != 0) then break
-                jm_setHeader_2__hSS(l_response, jr_str(jr_lit("jls_27dffe3ac0a48323")), jm_toString_0(l_stringBuffer))
-                if (jexc != 0) then break
-                jm_get_3__hOUA(StreamUtil__s_getInstance_0(), l_inputStream, jm_getOutputStream_0(l_response), jr_newArray(16348))
-                if (jexc != 0) then break
-            else
-                jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_d7cdbbdaf0295bc1")))
-                if (jexc != 0) then break
-        else
-            jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str(jr_lit("jls_43edb54059d1bac8")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
+    finally
+        jsave_N72976 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil(this_v), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
-            if (jexc != 0) then return 0
-        jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
-        if (jexc != 0) then return 0
-    jsave_N72801 = jexc
-    jexc := 0
-    jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
-    if (jexc != 0) then return 0
-    if (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0) then 0
-    if (jexc == 0) then jexc := jsave_N72801
-    if (jexc != 0) then return 0
+        jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+        if (jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream)) != 0) then 0
+        if (jexc == 0) then jexc := jsave_N72976
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-DownloadFileServlet__m_doGet_2__pOO = (this_v, p_request, p_response) ->
+DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
-DownloadFileServlet__m_doPost_2__pOO = (this_v, p_request, p_response) ->
+DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
 DownloadFileServlet__m_getServletInfo_0 = (this_v) ->

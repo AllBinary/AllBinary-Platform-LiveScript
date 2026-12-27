@@ -28,27 +28,29 @@ SWTProcessorUtil__sset_instance = (v) ->
     return v
     0
 SWTProcessorUtil__clinit = ->
+    if (SWTProcessorUtil__sinit == 2) then return jr_clinitErroneous(jcid_SWTProcessorUtil)
     if (SWTProcessorUtil__sinit != 0) then return 0
     SWTProcessorUtil__sinit := 1
-    Object__clinit()
-    SWTProcessorUtil__sv_instance := SWTProcessorUtil__new_0()
+    try
+        Object__clinit()
+        SWTProcessorUtil__sv_instance := SWTProcessorUtil__new_0()
+    catch jx_clinit
+        SWTProcessorUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SWTProcessorUtil__initFields = (this_v) ->
     SWTProcessorUtil__uset_swtProcessor(this_v, SWTProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SWTProcessorUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SWTProcessorUtil__initFields(this_v)
     0
 SWTProcessorUtil__new_0 = ->
     SWTProcessorUtil__clinit()
     this_v = jnew(jcid_SWTProcessorUtil, jsize_SWTProcessorUtil)
     SWTProcessorUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SWTProcessorUtil__s_getInstance_0 = ->

@@ -28,19 +28,21 @@ ContextConfigurationData__sset_instance = (v) ->
     return v
     0
 ContextConfigurationData__clinit = ->
+    if (ContextConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_ContextConfigurationData)
     if (ContextConfigurationData__sinit != 0) then return 0
     ContextConfigurationData__sinit := 1
-    Object__clinit()
-    ContextConfigurationData__sv_instance := ContextConfigurationData__new_0()
+    try
+        Object__clinit()
+        ContextConfigurationData__sv_instance := ContextConfigurationData__new_0()
+    catch jx_clinit
+        ContextConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextConfigurationData__initFields = (this_v) ->
     ContextConfigurationData__uset_NAME(this_v, jr_str(jr_lit("jls_7102672703b4d094")))
-    if (jexc != 0) then return 0
     ContextConfigurationData__uset_UNCRYPTED_EXTENSION(this_v, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     ContextConfigurationData__uset_ENCRYPTED_EXTENSION(this_v, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 ContextConfigurationData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ ContextConfigurationData__s_getInstance_0 = ->
     0
 ContextConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ContextConfigurationData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ ContextConfigurationData__new_0 = ->
     ContextConfigurationData__clinit()
     this_v = jnew(jcid_ContextConfigurationData, jsize_ContextConfigurationData)
     ContextConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

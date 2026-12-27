@@ -28,31 +28,31 @@ TenderTypeFactory__sset_instance = (v) ->
     return v
     0
 TenderTypeFactory__clinit = ->
+    if (TenderTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_TenderTypeFactory)
     if (TenderTypeFactory__sinit != 0) then return 0
     TenderTypeFactory__sinit := 1
-    Object__clinit()
-    TenderTypeFactory__sv_instance := TenderTypeFactory__new_0()
+    try
+        Object__clinit()
+        TenderTypeFactory__sv_instance := TenderTypeFactory__new_0()
+    catch jx_clinit
+        TenderTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TenderTypeFactory__initFields = (this_v) ->
     TenderTypeFactory__uset_CREDITCARD(this_v, TenderType__new_1(jr_str(jr_lit("jls_ebdd509b3325f25d"))))
-    if (jexc != 0) then return 0
     TenderTypeFactory__uset_CHECK(this_v, TenderType__new_1(jr_str(jr_lit("jls_8c327a8598a4596f"))))
-    if (jexc != 0) then return 0
     TenderTypeFactory__uset_ACH(this_v, TenderType__new_1(jr_str(jr_lit("jls_b9202b095d866c0a"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TenderTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TenderTypeFactory__initFields(this_v)
     0
 TenderTypeFactory__new_0 = ->
     TenderTypeFactory__clinit()
     this_v = jnew(jcid_TenderTypeFactory, jsize_TenderTypeFactory)
     TenderTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TenderTypeFactory__s_getInstance_0 = ->

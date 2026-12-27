@@ -18,9 +18,14 @@
 # jfield SearchParams columnsAndSearchValues order sortBy listLength startPage endPage
 SearchParams__sinit = 0
 SearchParams__clinit = ->
+    if (SearchParams__sinit == 2) then return jr_clinitErroneous(jcid_SearchParams)
     if (SearchParams__sinit != 0) then return 0
     SearchParams__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SearchParams__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SearchParams__initFields = (this_v) ->
@@ -29,50 +34,34 @@ SearchParams__initFields = (this_v) ->
 SearchParams__init_1 = (this_v, p_request) ->
     l_request = p_request
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SearchParams__initFields(this_v)
     SearchParams__uset_columnsAndSearchValues(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_setLength_1__hU(this_v, jm_getParameter_1__hS(l_request, SearchData__sget_LENGTH()))
-    if (jexc != 0) then return 0
     jm_setOrder_1__hU(this_v, jm_getParameter_1__hS(l_request, SearchData__sget_ORDER()))
-    if (jexc != 0) then return 0
     l_page = jm_getParameter_1__hS(l_request, SearchData__sget_PAGE())
-    if (jexc != 0) then return 0
     jm_setStartPage_1__hS(this_v, l_page)
-    if (jexc != 0) then return 0
     jm_setEndPage_1__hS(this_v, l_page)
-    if (jexc != 0) then return 0
     jm_setSortBy_1__hU(this_v, jm_getParameter_1__hS(l_request, SearchData__sget_SORTBY()))
-    if (jexc != 0) then return 0
     l_index = 0
     l_columnName = jm_getParameter_1__hS(l_request, jr_concat(SearchData__sget_COLUMNNAME(), jr_str(jr_lit("jls_9d7da5c980fcef16"))))
-    if (jexc != 0) then return 0
     l_columnValue = jm_getParameter_1__hS(l_request, jr_concat(SearchData__sget_COLUMNVALUE(), jr_str(jr_lit("jls_9d7da5c980fcef16"))))
-    if (jexc != 0) then return 0
     while ((if (l_columnName != 0) then 1 else 0) != 0)
         jm_add_2__hSS(this_v, l_columnName, l_columnValue)
-        if (jexc != 0) then break
         l_index = ji((l_index + 1))
         l_columnName = jm_getParameter_1__hS(l_request, jr_concat(jr_concat(jr_concat(SearchData__sget_COLUMNNAME(), jr_str(jr_lit("jls_a885273c8732bd3b"))), jr_strOfLong(l_index)), jr_str(jr_lit("jls_d368224758b103b0"))))
-        if (jexc != 0) then break
         l_columnValue = jm_getParameter_1__hS(l_request, jr_concat(jr_concat(jr_concat(SearchData__sget_COLUMNVALUE(), jr_str(jr_lit("jls_a885273c8732bd3b"))), jr_strOfLong(l_index)), jr_str(jr_lit("jls_d368224758b103b0"))))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 SearchParams__new_1 = (p_request) ->
     SearchParams__clinit()
     this_v = jnew(jcid_SearchParams, jsize_SearchParams)
     SearchParams__init_1(this_v, p_request)
-    if (jexc != 0) then return 0
     return this_v
     0
 SearchParams__m_add_2__pSS = (this_v, p_column, p_value) ->
     l_column = p_column
     l_value = p_value
     jm_put_2__hSS(SearchParams__uget_columnsAndSearchValues(this_v), l_column, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 SearchParams__m_setOrder_1__pS = (this_v, p_value) ->
@@ -145,59 +134,47 @@ SearchParams__m_getEndPageInt_0 = (this_v) ->
         return Integer__new_1(0)
     return 0
     0
-SearchParams__m_getParamsNode_1__pO = (this_v, p_document) ->
+SearchParams__m_getParamsNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_paramsNode = ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_PARAMS(), SearchData__sget_PARAMS())
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_paramsNode, jm_getFieldsNode_1__hO(this_v, l_document))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_paramsNode, jm_getOrderNode_1__hO(this_v, l_document))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_paramsNode, jm_getSortByNode_1__hO(this_v, l_document))
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_paramsNode, jm_getLengthNode_1__hO(this_v, l_document))
-    if (jexc != 0) then return 0
+    l_paramsNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_PARAMS(), SearchData__sget_PARAMS())
+    jm_appendChild_1__hO__xNode(l_paramsNode, jm_getFieldsNode_1__hO__xDocument(this_v, l_document))
+    jm_appendChild_1__hO__xNode(l_paramsNode, jm_getOrderNode_1__hO__xDocument(this_v, l_document))
+    jm_appendChild_1__hO__xNode(l_paramsNode, jm_getSortByNode_1__hO__xDocument(this_v, l_document))
+    jm_appendChild_1__hO__xNode(l_paramsNode, jm_getLengthNode_1__hO__xDocument(this_v, l_document))
     return l_paramsNode
     return 0
     0
-SearchParams__m_getFieldsNode_1__pO = (this_v, p_document) ->
+SearchParams__m_getFieldsNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_fieldsNode = ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_FIELDS(), jm_toString_0(Integer__new_1(jm_size_0(SearchParams__uget_columnsAndSearchValues(this_v)))))
-    if (jexc != 0) then return 0
+    l_fieldsNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_FIELDS(), jm_toString_0(Integer__new_1(jm_size_0(SearchParams__uget_columnsAndSearchValues(this_v)))))
     l_set = jm_keySet_0(SearchParams__uget_columnsAndSearchValues(this_v))
-    if (jexc != 0) then return 0
     l_searchValueArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_searchValueArray)
     l_index = 0
-    jfirst_N70871 = 1
+    jfirst_N72520 = 1
     loop
-        if (!(jfirst_N70871 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70871 = 0
+        if (!(jfirst_N72520 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72520 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_searchValueArray, l_index)
-        if (jexc != 0) then break
         l_searchValue = jm_get_1__hS(SearchParams__uget_columnsAndSearchValues(this_v), l_key)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_fieldsNode, ModDomHelper__s_createNameValueNodes_4__hOSSS(l_document, SearchData__sget_FIELD(), l_key, ToDomHelper__s_convertNull_1__hS(l_searchValue)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_fieldsNode, ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String(l_document, SearchData__sget_FIELD(), l_key, ToDomHelper__s_convertNull_1__hS(l_searchValue)))
     return l_fieldsNode
     return 0
     0
-SearchParams__m_getOrderNode_1__pO = (this_v, p_document) ->
+SearchParams__m_getOrderNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hO(jm_getOrder_0(this_v)))
+    return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_ORDER(), ToDomHelper__s_convertNull_1__hS(jm_getOrder_0(this_v)))
     return 0
     0
-SearchParams__m_getSortByNode_1__pO = (this_v, p_document) ->
+SearchParams__m_getSortByNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hO(jm_getSortBy_0(this_v)))
+    return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_SORTBY(), ToDomHelper__s_convertNull_1__hS(jm_getSortBy_0(this_v)))
     return 0
     0
-SearchParams__m_getLengthNode_1__pO = (this_v, p_document) ->
+SearchParams__m_getLengthNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hO(jm_getLength_0(this_v)))
+    return ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, SearchData__sget_LENGTH(), ToDomHelper__s_convertNull_1__hS(jm_getLength_0(this_v)))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

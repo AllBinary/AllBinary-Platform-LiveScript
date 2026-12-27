@@ -20,8 +20,14 @@
 # jabstract IndexedAnimationInterface getFrame_0
 IndexedAnimationInterface__sinit = 0
 IndexedAnimationInterface__clinit = ->
+    if (IndexedAnimationInterface__sinit == 2) then return jr_clinitErroneous(jcid_IndexedAnimationInterface)
     if (IndexedAnimationInterface__sinit != 0) then return 0
     IndexedAnimationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        IndexedAnimationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

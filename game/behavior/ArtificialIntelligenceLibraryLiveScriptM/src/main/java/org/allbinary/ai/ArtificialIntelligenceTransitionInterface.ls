@@ -18,8 +18,14 @@
 # jabstract ArtificialIntelligenceTransitionInterface transition_0
 ArtificialIntelligenceTransitionInterface__sinit = 0
 ArtificialIntelligenceTransitionInterface__clinit = ->
+    if (ArtificialIntelligenceTransitionInterface__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligenceTransitionInterface)
     if (ArtificialIntelligenceTransitionInterface__sinit != 0) then return 0
     ArtificialIntelligenceTransitionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ArtificialIntelligenceTransitionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

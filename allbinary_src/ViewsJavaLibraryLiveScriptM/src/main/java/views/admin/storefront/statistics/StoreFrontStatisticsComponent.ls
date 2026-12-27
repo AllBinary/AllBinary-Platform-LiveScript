@@ -18,54 +18,52 @@
 # jfield StoreFrontStatisticsComponent logUtil newStoreFrontInterface domNodeInterface
 StoreFrontStatisticsComponent__sinit = 0
 StoreFrontStatisticsComponent__clinit = ->
+    if (StoreFrontStatisticsComponent__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontStatisticsComponent)
     if (StoreFrontStatisticsComponent__sinit != 0) then return 0
     StoreFrontStatisticsComponent__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        StoreFrontStatisticsComponent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontStatisticsComponent__initFields = (this_v) ->
     StoreFrontStatisticsComponent__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontStatisticsComponent__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     StoreFrontStatisticsComponent__initFields(this_v)
     StoreFrontStatisticsComponent__uset_newStoreFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoInterface)))
-    if (jexc != 0) then return 0
     StoreFrontStatisticsComponent__uset_domNodeInterface(this_v, RealTimeStoreFrontStatisticsView__new_2(RealTimeStoreFrontStatistics__new_1(StoreFrontStatisticsComponent__uget_newStoreFrontInterface(this_v)), jm_getRole_0(jm_getWeblisketSession_0(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontStatisticsComponent__new_1 = (p_transformInfoInterface) ->
     StoreFrontStatisticsComponent__clinit()
     this_v = jnew(jcid_StoreFrontStatisticsComponent, jsize_StoreFrontStatisticsComponent)
     StoreFrontStatisticsComponent__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontStatisticsComponent__m_addDomNodeInterfaces_0 = (this_v) ->
-    jm_addDomNodeInterface_1__hO(this_v, StoreFrontStatisticsComponent__uget_domNodeInterface(this_v))
-    if (jexc != 0) then return 0
+    jm_addDomNodeInterface_1__hO__xDomNodeInterface(this_v, StoreFrontStatisticsComponent__uget_domNodeInterface(this_v))
     return 0
     0
 StoreFrontStatisticsComponent__m_view_0 = (this_v) ->
-    loop
-        jm_addDomNodeInterfaces_0(this_v)
-        if (jexc != 0) then break
-        return HttpStoreComponentView__m_view_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDomNodeInterfaces_0(this_v)
+            return HttpStoreComponentView__m_view_0(this_v)
+            break
+    catch jx_N71509
+        jr_caught(jx_N71509)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFrontStatisticsComponent__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontStatisticsComponent__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFrontStatisticsComponent_String_Exception(StoreFrontStatisticsComponent__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontStatisticsComponent__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

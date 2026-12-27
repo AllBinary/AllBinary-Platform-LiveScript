@@ -17,9 +17,14 @@
 # jclass OpenGLVUtilBase extends Object
 OpenGLVUtilBase__sinit = 0
 OpenGLVUtilBase__clinit = ->
+    if (OpenGLVUtilBase__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLVUtilBase)
     if (OpenGLVUtilBase__sinit != 0) then return 0
     OpenGLVUtilBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OpenGLVUtilBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLVUtilBase__initFields = (this_v) ->
@@ -27,31 +32,29 @@ OpenGLVUtilBase__initFields = (this_v) ->
     0
 OpenGLVUtilBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLVUtilBase__initFields(this_v)
     0
 OpenGLVUtilBase__new_0 = ->
     OpenGLVUtilBase__clinit()
     this_v = jnew(jcid_OpenGLVUtilBase, jsize_OpenGLVUtilBase)
     OpenGLVUtilBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLVUtilBase__m_glTexEnvix_4__pOIII = (this_v, p_gl, p_target, p_pname, p_param) ->
+OpenGLVUtilBase__m_glTexEnvix_4__pOIII__xGL10_int_int_int = (this_v, p_gl, p_target, p_pname, p_param) ->
     l_gl = p_gl
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
     return 0
     0
-OpenGLVUtilBase__m_glTexParameterix_4__pOIII = (this_v, p_gl, p_target, p_pname, p_param) ->
+OpenGLVUtilBase__m_glTexParameterix_4__pOIII__xGL10_int_int_int = (this_v, p_gl, p_target, p_pname, p_param) ->
     l_gl = p_gl
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
     return 0
     0
-OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ = (this_v, p_gl, p_textureId, p_target, p_generateMipMap) ->
+OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ__xGL10_int_int_boolean = (this_v, p_gl, p_textureId, p_target, p_generateMipMap) ->
     l_gl = p_gl
     l_textureId = p_textureId
     l_target = p_target

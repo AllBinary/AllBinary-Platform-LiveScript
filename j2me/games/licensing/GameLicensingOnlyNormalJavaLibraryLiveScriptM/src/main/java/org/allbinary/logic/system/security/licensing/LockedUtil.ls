@@ -27,10 +27,15 @@ LockedUtil__sset_instance = (v) ->
     return v
     0
 LockedUtil__clinit = ->
+    if (LockedUtil__sinit == 2) then return jr_clinitErroneous(jcid_LockedUtil)
     if (LockedUtil__sinit != 0) then return 0
     LockedUtil__sinit := 1
-    Object__clinit()
-    LockedUtil__sv_instance := LockedUtil__new_0()
+    try
+        Object__clinit()
+        LockedUtil__sv_instance := LockedUtil__new_0()
+    catch jx_clinit
+        LockedUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockedUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LockedUtil__initFields = (this_v) ->
     0
 LockedUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LockedUtil__initFields(this_v)
     0
 LockedUtil__new_0 = ->
     LockedUtil__clinit()
     this_v = jnew(jcid_LockedUtil, jsize_LockedUtil)
     LockedUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LockedUtil__s_getInstance_0 = ->
@@ -57,7 +60,7 @@ LockedUtil__m_isLocked_0 = (this_v) ->
     return 0
     return 0
     0
-LockedUtil__m_isLockedFeature_1__pO = (this_v, p_lockableFeatrue) ->
+LockedUtil__m_isLockedFeature_1__pO__xLockableFeature = (this_v, p_lockableFeatrue) ->
     l_lockableFeatrue = p_lockableFeatrue
     return 0
     return 0

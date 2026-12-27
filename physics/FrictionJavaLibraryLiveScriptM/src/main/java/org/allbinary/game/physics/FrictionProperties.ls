@@ -17,9 +17,14 @@
 # jclass FrictionProperties extends Object
 FrictionProperties__sinit = 0
 FrictionProperties__clinit = ->
+    if (FrictionProperties__sinit == 2) then return jr_clinitErroneous(jcid_FrictionProperties)
     if (FrictionProperties__sinit != 0) then return 0
     FrictionProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FrictionProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FrictionProperties__initFields = (this_v) ->
@@ -27,7 +32,6 @@ FrictionProperties__initFields = (this_v) ->
     0
 FrictionProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FrictionProperties__initFields(this_v)
     return 0
     0
@@ -35,14 +39,12 @@ FrictionProperties__new_0 = ->
     FrictionProperties__clinit()
     this_v = jnew(jcid_FrictionProperties, jsize_FrictionProperties)
     FrictionProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-FrictionProperties__m_friction_2__pOI = (this_v, p_velocityProperties, p_nominator) ->
+FrictionProperties__m_friction_2__pOI__xVelocityProperties_int = (this_v, p_velocityProperties, p_nominator) ->
     l_velocityProperties = p_velocityProperties
     l_nominator = p_nominator
-    jm_reduce_3__hOII(DragVelocityBehavior__sget_instance(), l_velocityProperties, l_nominator, FrictionData__s_getFrictionDenominator_0())
-    if (jexc != 0) then return 0
+    jm_reduce_3__hOII__xVelocityProperties_int_int(DragVelocityBehavior__sget_instance(), l_velocityProperties, l_nominator, FrictionData__s_getFrictionDenominator_0())
     return 0
     0
 

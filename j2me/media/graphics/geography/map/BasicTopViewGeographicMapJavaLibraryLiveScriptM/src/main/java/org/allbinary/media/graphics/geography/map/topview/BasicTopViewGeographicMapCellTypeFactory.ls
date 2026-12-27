@@ -18,9 +18,14 @@
 # jfield BasicTopViewGeographicMapCellTypeFactory BLOCK_CELL_TYPE OFF_MAP_CELL_TYPE FLOOR_CELL_TYPE DOOR_CELL_TYPE STAIRS_UP_CELL_TYPE STAIRS_DOWN_CELL_TYPE OTHER_CELL_TYPE maxTileId
 BasicTopViewGeographicMapCellTypeFactory__sinit = 0
 BasicTopViewGeographicMapCellTypeFactory__clinit = ->
+    if (BasicTopViewGeographicMapCellTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicTopViewGeographicMapCellTypeFactory)
     if (BasicTopViewGeographicMapCellTypeFactory__sinit != 0) then return 0
     BasicTopViewGeographicMapCellTypeFactory__sinit := 1
-    GeographicMapCellTypeFactory__clinit()
+    try
+        GeographicMapCellTypeFactory__clinit()
+    catch jx_clinit
+        BasicTopViewGeographicMapCellTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTopViewGeographicMapCellTypeFactory__initFields = (this_v) ->
@@ -30,78 +35,59 @@ BasicTopViewGeographicMapCellTypeFactory__init_2 = (this_v, p_tileTypeToTileIdsM
     l_tileTypeToTileIdsMap = p_tileTypeToTileIdsMap
     l_maxTileId = p_maxTileId
     GeographicMapCellTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapCellTypeFactory__initFields(this_v)
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(BasicTopViewGeographicMapCellTypeFactory__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_BasicTopViewGeographicMapCellTypeFactory_String(BasicTopViewGeographicMapCellTypeFactory__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     BasicTopViewGeographicMapCellTypeFactory__uset_maxTileId(this_v, l_maxTileId)
     l_basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_geographicMapCellTypeFactory = GeographicMapCellTypeFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_geographicMapCellTypeArray = jm_getGeographicMapCellTypeArray_0(l_geographicMapCellTypeFactory)
-    if (jexc != 0) then return 0
     l_type = 0
     if ((if (jr_aget(l_geographicMapCellTypeArray, l_type) == 0) then 1 else 0) != 0)
         RaceTrackGeographicMapCellType__new_4(jgetf_UNKNOWN(CommonStrings__s_getInstance_0()), l_type, 999, 0)
-        if (jexc != 0) then return 0
     else
         0
     l_BLOCK_CELL_TYPE = BasicTopViewGeographicMapCellType__s_createType_3__hSII(jgetf_DEFAULT(l_basicTopViewGeographicMapStrings), 1, 1)
-    if (jexc != 0) then return 0
     l_OFF_MAP_CELL_TYPE = l_BLOCK_CELL_TYPE
     l_FLOOR_CELL_TYPE = l_BLOCK_CELL_TYPE
     l_DOOR_CELL_TYPE = l_BLOCK_CELL_TYPE
     l_STAIRS_UP_CELL_TYPE = l_BLOCK_CELL_TYPE
     l_STAIRS_DOWN_CELL_TYPE = l_BLOCK_CELL_TYPE
     l_OTHER_CELL_TYPE = l_BLOCK_CELL_TYPE
-    l_keyArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_tileTypeToTileIdsMap)
-    if (jexc != 0) then return 0
+    l_keyArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_tileTypeToTileIdsMap)
     l_size = jr_alen(l_keyArray)
     l_idsWithTypeList = 0
     l_key = 0
     l_basicPlatormGeographicMapCellType = 0
     l_index = 0
-    jfirst_N69310 = 1
+    jfirst_N69353 = 1
     loop
-        if (!(jfirst_N69310 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69310 = 0
+        if (!(jfirst_N69353 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69353 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_keyArray, l_index)
-        if (jexc != 0) then break
         l_idsWithTypeList = jm_get_1__hS(l_tileTypeToTileIdsMap, l_key)
-        if (jexc != 0) then break
         if (jm_equals_1__hS(l_key, jgetf_WALL(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_WALL(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1000)
-            if (jexc != 0) then break
             l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_OFF_MAP(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OFF_MAP(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1001)
-            if (jexc != 0) then break
             l_OFF_MAP_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_FLOOR(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_FLOOR(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
-            if (jexc != 0) then break
             l_FLOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_DOOR(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_DOOR(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
-            if (jexc != 0) then break
             l_DOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_STAIRS_UP(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_UP(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
-            if (jexc != 0) then break
             l_STAIRS_UP_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_STAIRS_DOWN(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_DOWN(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
-            if (jexc != 0) then break
             l_STAIRS_DOWN_CELL_TYPE = l_basicPlatormGeographicMapCellType
         else if (jm_equals_1__hS(l_key, jgetf_OTHER(l_basicTopViewGeographicMapStrings)) != 0)
             l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OTHER(l_basicTopViewGeographicMapStrings), l_idsWithTypeList, 1)
-            if (jexc != 0) then break
             l_OTHER_CELL_TYPE = l_basicPlatormGeographicMapCellType
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapCellTypeFactory__uset_BLOCK_CELL_TYPE(this_v, l_BLOCK_CELL_TYPE)
     BasicTopViewGeographicMapCellTypeFactory__uset_OFF_MAP_CELL_TYPE(this_v, l_OFF_MAP_CELL_TYPE)
     BasicTopViewGeographicMapCellTypeFactory__uset_FLOOR_CELL_TYPE(this_v, l_FLOOR_CELL_TYPE)
@@ -112,13 +98,11 @@ BasicTopViewGeographicMapCellTypeFactory__init_2 = (this_v, p_tileTypeToTileIdsM
     l_type = ji((BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId(this_v) - 1))
     if ((if (jr_aget(l_geographicMapCellTypeArray, l_type) == 0) then 1 else 0) != 0)
         RaceTrackGeographicMapCellType__new_4(jgetf_START(l_commonStrings), l_type, 1, 0)
-        if (jexc != 0) then return 0
     else
         0
     l_type = ji((BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId(this_v) - 2))
     if ((if (jr_aget(l_geographicMapCellTypeArray, l_type) == 0) then 1 else 0) != 0)
         RaceTrackGeographicMapCellType__new_4(jgetf_START(l_commonStrings), l_type, 1, 0)
-        if (jexc != 0) then return 0
     else
         0
     return 0
@@ -127,7 +111,6 @@ BasicTopViewGeographicMapCellTypeFactory__new_2 = (p_tileTypeToTileIdsMap, p_max
     BasicTopViewGeographicMapCellTypeFactory__clinit()
     this_v = jnew(jcid_BasicTopViewGeographicMapCellTypeFactory, jsize_BasicTopViewGeographicMapCellTypeFactory)
     BasicTopViewGeographicMapCellTypeFactory__init_2(this_v, p_tileTypeToTileIdsMap, p_maxTileId)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTopViewGeographicMapCellTypeFactory__m_getStartType_0 = (this_v) ->
@@ -142,9 +125,9 @@ BasicTopViewGeographicMapCellTypeFactory__m_getEmptyType_0 = (this_v) ->
     return jr_aget(jm_getTypes_0(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE(this_v)), 0)
     return 0
     0
-BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO = (this_v, p_cellType) ->
+BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = (this_v, p_cellType) ->
     l_cellType = p_cellType
-    if (jm_isType_1__hO(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE(this_v), l_cellType) != 0) then return 1
+    if (jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE(this_v), l_cellType) != 0) then return 1
     return 0
     return 0
     0

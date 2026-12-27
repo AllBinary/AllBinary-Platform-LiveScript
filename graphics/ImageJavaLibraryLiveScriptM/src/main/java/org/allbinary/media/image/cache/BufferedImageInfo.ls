@@ -18,9 +18,14 @@
 # jfield BufferedImageInfo width height type
 BufferedImageInfo__sinit = 0
 BufferedImageInfo__clinit = ->
+    if (BufferedImageInfo__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImageInfo)
     if (BufferedImageInfo__sinit != 0) then return 0
     BufferedImageInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BufferedImageInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImageInfo__initFields = (this_v) ->
@@ -31,7 +36,6 @@ BufferedImageInfo__init_3 = (this_v, p_width, p_height, p_type) ->
     l_height = p_height
     l_type = p_type
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedImageInfo__initFields(this_v)
     BufferedImageInfo__uset_width(this_v, l_width)
     BufferedImageInfo__uset_height(this_v, l_height)
@@ -42,7 +46,6 @@ BufferedImageInfo__new_3 = (p_width, p_height, p_type) ->
     BufferedImageInfo__clinit()
     this_v = jnew(jcid_BufferedImageInfo, jsize_BufferedImageInfo)
     BufferedImageInfo__init_3(this_v, p_width, p_height, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedImageInfo__m_getWidth_0 = (this_v) ->
@@ -74,23 +77,14 @@ BufferedImageInfo__m_setType_1__pI = (this_v, p_type) ->
     0
 BufferedImageInfo__m_toString_0 = (this_v) ->
     l_commonLabels = CommonLabels__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_71b8fa8b69f0b82c")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getWidth_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0af29f8e15d2fad5")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getType_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

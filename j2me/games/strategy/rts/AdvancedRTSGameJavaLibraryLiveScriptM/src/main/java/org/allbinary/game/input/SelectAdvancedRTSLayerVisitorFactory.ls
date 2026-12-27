@@ -27,10 +27,15 @@ SelectAdvancedRTSLayerVisitorFactory__sset_instance = (v) ->
     return v
     0
 SelectAdvancedRTSLayerVisitorFactory__clinit = ->
+    if (SelectAdvancedRTSLayerVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_SelectAdvancedRTSLayerVisitorFactory)
     if (SelectAdvancedRTSLayerVisitorFactory__sinit != 0) then return 0
     SelectAdvancedRTSLayerVisitorFactory__sinit := 1
-    Object__clinit()
-    SelectAdvancedRTSLayerVisitorFactory__sv_instance := SelectAdvancedRTSLayerVisitorFactory__new_0()
+    try
+        Object__clinit()
+        SelectAdvancedRTSLayerVisitorFactory__sv_instance := SelectAdvancedRTSLayerVisitorFactory__new_0()
+    catch jx_clinit
+        SelectAdvancedRTSLayerVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectAdvancedRTSLayerVisitorFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0 = ->
     0
 SelectAdvancedRTSLayerVisitorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SelectAdvancedRTSLayerVisitorFactory__initFields(this_v)
     return 0
     0
@@ -51,10 +55,9 @@ SelectAdvancedRTSLayerVisitorFactory__new_0 = ->
     SelectAdvancedRTSLayerVisitorFactory__clinit()
     this_v = jnew(jcid_SelectAdvancedRTSLayerVisitorFactory, jsize_SelectAdvancedRTSLayerVisitorFactory)
     SelectAdvancedRTSLayerVisitorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = (this_v, p_selectedRTSLayersPlayerGameInput) ->
+SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput = (this_v, p_selectedRTSLayersPlayerGameInput) ->
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
     return SelectAdvancedRTSLayerVisitor__new_1(l_selectedRTSLayersPlayerGameInput)
     return 0

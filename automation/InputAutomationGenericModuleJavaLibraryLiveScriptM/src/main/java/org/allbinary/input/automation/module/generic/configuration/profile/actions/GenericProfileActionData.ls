@@ -37,11 +37,16 @@ GenericProfileActionData__sset_SCRIPT = (v) ->
     return v
     0
 GenericProfileActionData__clinit = ->
+    if (GenericProfileActionData__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActionData)
     if (GenericProfileActionData__sinit != 0) then return 0
     GenericProfileActionData__sinit := 1
-    Object__clinit()
-    GenericProfileActionData__sv_NAME := jr_str(jr_lit("jls_10aa9da11ee306b9"))
-    GenericProfileActionData__sv_SCRIPT := jr_str(jr_lit("jls_7455d79176b254ca"))
+    try
+        Object__clinit()
+        GenericProfileActionData__sv_NAME := jr_str(jr_lit("jls_10aa9da11ee306b9"))
+        GenericProfileActionData__sv_SCRIPT := jr_str(jr_lit("jls_7455d79176b254ca"))
+    catch jx_clinit
+        GenericProfileActionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActionData__initFields = (this_v) ->
@@ -49,7 +54,6 @@ GenericProfileActionData__initFields = (this_v) ->
     0
 GenericProfileActionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionData__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ GenericProfileActionData__new_0 = ->
     GenericProfileActionData__clinit()
     this_v = jnew(jcid_GenericProfileActionData, jsize_GenericProfileActionData)
     GenericProfileActionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

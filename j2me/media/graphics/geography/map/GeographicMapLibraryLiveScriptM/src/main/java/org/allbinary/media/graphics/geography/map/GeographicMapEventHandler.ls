@@ -28,15 +28,19 @@ GeographicMapEventHandler__sset_instance = (v) ->
     return v
     0
 GeographicMapEventHandler__clinit = ->
+    if (GeographicMapEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapEventHandler)
     if (GeographicMapEventHandler__sinit != 0) then return 0
     GeographicMapEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    GeographicMapEventHandler__sv_instance := GeographicMapEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        GeographicMapEventHandler__sv_instance := GeographicMapEventHandler__new_0()
+    catch jx_clinit
+        GeographicMapEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapEventHandler__initFields = (this_v) ->
     GeographicMapEventHandler__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapEventHandler__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ GeographicMapEventHandler__s_getInstance_0 = ->
     0
 GeographicMapEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     GeographicMapEventHandler__initFields(this_v)
     return 0
     0
@@ -54,50 +57,42 @@ GeographicMapEventHandler__new_0 = ->
     GeographicMapEventHandler__clinit()
     this_v = jnew(jcid_GeographicMapEventHandler, jsize_GeographicMapEventHandler)
     GeographicMapEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeographicMapEventHandler__m_addListener_1__pO = (this_v, p_gameLayer) ->
+GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer = (this_v, p_gameLayer) ->
     l_gameLayer = p_gameLayer
-    if (jnot(jm_contains_1__hO(GeographicMapEventHandler__uget_list(this_v), l_gameLayer)) != 0)
-        jm_add_1__hO(GeographicMapEventHandler__uget_list(this_v), l_gameLayer)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list(this_v), l_gameLayer)) != 0) then jm_add_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list(this_v), l_gameLayer)
     return 0
     0
 GeographicMapEventHandler__m_removeAllListeners_0 = (this_v) ->
     jm_clear_0(GeographicMapEventHandler__uget_list(this_v))
-    if (jexc != 0) then return 0
     BasicEventHandler__m_removeAllListeners_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-GeographicMapEventHandler__m_removeListener_1__pO = (this_v, p_eventListenerInterface) ->
+GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterface = (this_v, p_eventListenerInterface) ->
     l_eventListenerInterface = p_eventListenerInterface
-    jm_remove_1__hO(GeographicMapEventHandler__uget_list(this_v), l_eventListenerInterface)
-    if (jexc != 0) then return 0
-    BasicEventHandler__m_removeListener_1__hO(this_v, l_eventListenerInterface)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xEventListenerInterface(GeographicMapEventHandler__uget_list(this_v), l_eventListenerInterface)
+    BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this_v, l_eventListenerInterface)
     return 0
     0
 GeographicMapEventHandler__m_fireEvent_0 = (this_v) ->
     l_index = jm_size_0(GeographicMapEventHandler__uget_list(this_v))
-    jfirst_N69961 = 1
+    jfirst_N70295 = 1
     loop
-        jfirst_N69961 = 0
+        jfirst_N70295 = 0
         if (!((if ((l_index = ji(l_index - 1)) >= 0) then 1 else 0) != 0)) then break
-        loop
-            l_gameLayer = jm_get_1__hI(GeographicMapEventHandler__uget_list(this_v), l_index)
-            if (jexc != 0) then break
-            jm_move_0(l_gameLayer)
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                l_gameLayer = jm_get_1__hI(GeographicMapEventHandler__uget_list(this_v), l_index)
+                jm_move_0(l_gameLayer)
+                break
+        catch jx_N70303
+            jr_caught(jx_N70303)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
-            jm_put_4__hSOSU(GeographicMapEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(GeographicMapEventHandler__uget_commonStrings(this_v)), this_v, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_GeographicMapEventHandler_String_Exception(GeographicMapEventHandler__uget_logUtil(this_v), jgetf_EXCEPTION(GeographicMapEventHandler__uget_commonStrings(this_v)), this_v, jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()), l_e)
+        if (jexc != 0) then jr_rethrow()
     return 0
     0
 

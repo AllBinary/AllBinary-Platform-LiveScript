@@ -27,10 +27,15 @@ AnimationFrameToImageUtil__sset_instance = (v) ->
     return v
     0
 AnimationFrameToImageUtil__clinit = ->
+    if (AnimationFrameToImageUtil__sinit == 2) then return jr_clinitErroneous(jcid_AnimationFrameToImageUtil)
     if (AnimationFrameToImageUtil__sinit != 0) then return 0
     AnimationFrameToImageUtil__sinit := 1
-    Object__clinit()
-    AnimationFrameToImageUtil__sv_instance := AnimationFrameToImageUtil__new_0()
+    try
+        Object__clinit()
+        AnimationFrameToImageUtil__sv_instance := AnimationFrameToImageUtil__new_0()
+    catch jx_clinit
+        AnimationFrameToImageUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationFrameToImageUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AnimationFrameToImageUtil__initFields = (this_v) ->
     0
 AnimationFrameToImageUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnimationFrameToImageUtil__initFields(this_v)
     0
 AnimationFrameToImageUtil__new_0 = ->
     AnimationFrameToImageUtil__clinit()
     this_v = jnew(jcid_AnimationFrameToImageUtil, jsize_AnimationFrameToImageUtil)
     AnimationFrameToImageUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationFrameToImageUtil__s_getInstance_0 = ->
@@ -53,35 +56,27 @@ AnimationFrameToImageUtil__s_getInstance_0 = ->
     return AnimationFrameToImageUtil__sget_instance()
     return 0
     0
-AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = (this_v, p_width, p_height, p_animationInterface) ->
+AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO__xint_int_Animation = (this_v, p_width, p_height, p_animationInterface) ->
     l_width = p_width
     l_height = p_height
     l_animationInterface = p_animationInterface
     l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(AnimationFrameToImageUtil__sget_instance()), (jishr((ji(jr_imul(l_width, 3))), 1)), (jishr((ji(jr_imul(l_height, 3))), 1)))
-    if (jexc != 0) then return 0
     l_graphics = jm_getGraphics_0(l_image)
-    if (jexc != 0) then return 0
     l_tranlateX = (jishr(l_width, 2))
     l_tranlateY = (jishr(l_height, 2))
     jm_translate_2__hII(l_graphics, l_tranlateX, l_tranlateY)
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(l_animationInterface, l_graphics, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(l_animationInterface, l_graphics, 0, 0)
     jm_translate_2__hII(l_graphics, ji((0 - l_tranlateX)), ji((0 - l_tranlateY)))
-    if (jexc != 0) then return 0
     return l_image
     return 0
     0
-AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = (this_v, p_width, p_height, p_animationInterface) ->
+AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO__xint_int_Animation = (this_v, p_width, p_height, p_animationInterface) ->
     l_width = p_width
     l_height = p_height
     l_animationInterface = p_animationInterface
     l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0(), jr_classNameOf(AnimationFrameToImageUtil__sget_instance()), l_width, l_height)
-    if (jexc != 0) then return 0
     l_graphics = jm_getGraphics_0(l_image)
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(l_animationInterface, l_graphics, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(l_animationInterface, l_graphics, 0, 0)
     return l_image
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass CollidableCharacterNoDamageBehavior extends CollidableDestroyableDamageableBehavior
 CollidableCharacterNoDamageBehavior__sinit = 0
 CollidableCharacterNoDamageBehavior__clinit = ->
+    if (CollidableCharacterNoDamageBehavior__sinit == 2) then return jr_clinitErroneous(jcid_CollidableCharacterNoDamageBehavior)
     if (CollidableCharacterNoDamageBehavior__sinit != 0) then return 0
     CollidableCharacterNoDamageBehavior__sinit := 1
-    CollidableDestroyableDamageableBehavior__clinit()
+    try
+        CollidableDestroyableDamageableBehavior__clinit()
+    catch jx_clinit
+        CollidableCharacterNoDamageBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableCharacterNoDamageBehavior__initFields = (this_v) ->
@@ -28,7 +33,6 @@ CollidableCharacterNoDamageBehavior__initFields = (this_v) ->
 CollidableCharacterNoDamageBehavior__init_1 = (this_v, p_collidable) ->
     l_collidable = p_collidable
     CollidableDestroyableDamageableBehavior__init_1(this_v, l_collidable)
-    if (jexc != 0) then return 0
     CollidableCharacterNoDamageBehavior__initFields(this_v)
     return 0
     0
@@ -36,29 +40,24 @@ CollidableCharacterNoDamageBehavior__new_1 = (p_collidable) ->
     CollidableCharacterNoDamageBehavior__clinit()
     this_v = jnew(jcid_CollidableCharacterNoDamageBehavior, jsize_CollidableCharacterNoDamageBehavior)
     CollidableCharacterNoDamageBehavior__init_1(this_v, p_collidable)
-    if (jexc != 0) then return 0
     return this_v
     0
-CollidableCharacterNoDamageBehavior__m_collide_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableCharacterNoDamageBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
-    if (jexc != 0) then return 0
+    l_collisionType = jm_getCollisionTypeWith_1__hO__xCollidableCompositeLayer(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
     if ((if (l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) then 1 else 0) != 0)
         l_collidableDestroyableDamageableLayer = l_ownerLayer
-        jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
-        if (jexc != 0) then return 0
+        jm_doPickupLayer_1__hO__xPickedUpLayerInterface(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
     else
         0
     return 0
     0
-CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
+CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = (this_v, p_ownerLayer, p_collidableInterfaceCompositeInterface) ->
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(this_v)), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_CollidableCharacterNoDamageBehavior(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(this_v)), this_v)
     return 0
     0
 

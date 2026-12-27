@@ -28,57 +28,44 @@ RTSGameStrings__sset_instance = (v) ->
     return v
     0
 RTSGameStrings__clinit = ->
+    if (RTSGameStrings__sinit == 2) then return jr_clinitErroneous(jcid_RTSGameStrings)
     if (RTSGameStrings__sinit != 0) then return 0
     RTSGameStrings__sinit := 1
-    Object__clinit()
-    RTSGameStrings__sv_instance := RTSGameStrings__new_0()
+    try
+        Object__clinit()
+        RTSGameStrings__sv_instance := RTSGameStrings__new_0()
+    catch jx_clinit
+        RTSGameStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSGameStrings__initFields = (this_v) ->
     RTSGameStrings__uset_DRAG_TO_SPOT(this_v, jr_str(jr_lit("jls_9bbd2e4b5455d867")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_NOT_YOURS(this_v, jr_str(jr_lit("jls_9054169aec8669b7")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_NEW_UNIT(this_v, jr_str(jr_lit("jls_deee74e383da4ad7")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_NEW_WAYPOINT(this_v, jr_str(jr_lit("jls_105940d9f7930cbf")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_BUILDING(this_v, jr_str(jr_lit("jls_794151274ff97307")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_UPGRADE(this_v, jr_str(jr_lit("jls_dfca00fcab1e439e")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_DOWNGRADE(this_v, jr_str(jr_lit("jls_5aaa9baca69d6dfe")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_NO_MONEY(this_v, jr_str(jr_lit("jls_c0a4e22948b1eafa")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_SPOT_TAKEN(this_v, jr_str(jr_lit("jls_1acfbb8dd0b39095")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_BUILDING_COLLISION(this_v, jr_str(jr_lit("jls_d53e3106293bb51d")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_STRUCTURE_TO_CLOSE(this_v, jr_str(jr_lit("jls_81173b9531e53c8b")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_MAP_EDGE(this_v, jr_str(jr_lit("jls_fc5297cfc92e5ac4")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_ROAD_COLLISION(this_v, jr_str(jr_lit("jls_47e2ef312cb96dd8")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_SELECT_BUILD_SPOT(this_v, jr_str(jr_lit("jls_f2179b2442fe94f0")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_BUILD_ON_PATH(this_v, jr_str(jr_lit("jls_c7a955c25f9f2668")))
-    if (jexc != 0) then return 0
     RTSGameStrings__uset_DRAGGABLE(this_v, jr_str(jr_lit("jls_7665f415cb7f358a")))
-    if (jexc != 0) then return 0
     return 0
     0
 RTSGameStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RTSGameStrings__initFields(this_v)
     0
 RTSGameStrings__new_0 = ->
     RTSGameStrings__clinit()
     this_v = jnew(jcid_RTSGameStrings, jsize_RTSGameStrings)
     RTSGameStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RTSGameStrings__s_getInstance_0 = ->

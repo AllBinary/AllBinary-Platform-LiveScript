@@ -18,8 +18,14 @@
 # jabstract PingInfoCompositeInterface setPingInfo_1
 PingInfoCompositeInterface__sinit = 0
 PingInfoCompositeInterface__clinit = ->
+    if (PingInfoCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_PingInfoCompositeInterface)
     if (PingInfoCompositeInterface__sinit != 0) then return 0
     PingInfoCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PingInfoCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

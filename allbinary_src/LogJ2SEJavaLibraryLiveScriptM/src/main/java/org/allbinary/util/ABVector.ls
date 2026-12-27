@@ -17,9 +17,14 @@
 # jclass ABVector extends Vector
 ABVector__sinit = 0
 ABVector__clinit = ->
+    if (ABVector__sinit == 2) then return jr_clinitErroneous(jcid_ABVector)
     if (ABVector__sinit != 0) then return 0
     ABVector__sinit := 1
-    Vector__clinit()
+    try
+        Vector__clinit()
+    catch jx_clinit
+        ABVector__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABVector__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABVector__initFields = (this_v) ->
     0
 ABVector__init_0 = (this_v) ->
     Vector__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABVector__initFields(this_v)
     0
 ABVector__new_0 = ->
     ABVector__clinit()
     this_v = jnew(jcid_ABVector, jsize_ABVector)
     ABVector__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

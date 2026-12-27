@@ -17,9 +17,14 @@
 # jclass CustomMapGeneratorBase extends Object
 CustomMapGeneratorBase__sinit = 0
 CustomMapGeneratorBase__clinit = ->
+    if (CustomMapGeneratorBase__sinit == 2) then return jr_clinitErroneous(jcid_CustomMapGeneratorBase)
     if (CustomMapGeneratorBase__sinit != 0) then return 0
     CustomMapGeneratorBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CustomMapGeneratorBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomMapGeneratorBase__initFields = (this_v) ->
@@ -27,14 +32,12 @@ CustomMapGeneratorBase__initFields = (this_v) ->
     0
 CustomMapGeneratorBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CustomMapGeneratorBase__initFields(this_v)
     0
 CustomMapGeneratorBase__new_0 = ->
     CustomMapGeneratorBase__clinit()
     this_v = jnew(jcid_CustomMapGeneratorBase, jsize_CustomMapGeneratorBase)
     CustomMapGeneratorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CustomMapGeneratorBase__m_copyMapIntoCustomMap_0 = (this_v) ->
@@ -48,7 +51,7 @@ CustomMapGeneratorBase__m_getCustomType_3__pIII = (this_v, p_column, p_row, p_cu
     l_column = p_column
     l_row = p_row
     l_currentType = p_currentType
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 

@@ -37,11 +37,16 @@ XmlOptionItemsRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 XmlOptionItemsRequestHelperFactory__clinit = ->
+    if (XmlOptionItemsRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_XmlOptionItemsRequestHelperFactory)
     if (XmlOptionItemsRequestHelperFactory__sinit != 0) then return 0
     XmlOptionItemsRequestHelperFactory__sinit := 1
-    Object__clinit()
-    XmlOptionItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_381b5a27d33fc2e3"))
-    XmlOptionItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d8323a09c67ecec6"))
+    try
+        Object__clinit()
+        XmlOptionItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_381b5a27d33fc2e3"))
+        XmlOptionItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d8323a09c67ecec6"))
+    catch jx_clinit
+        XmlOptionItemsRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlOptionItemsRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ XmlOptionItemsRequestHelperFactory__initFields = (this_v) ->
     0
 XmlOptionItemsRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     XmlOptionItemsRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ XmlOptionItemsRequestHelperFactory__new_0 = ->
     XmlOptionItemsRequestHelperFactory__clinit()
     this_v = jnew(jcid_XmlOptionItemsRequestHelperFactory, jsize_XmlOptionItemsRequestHelperFactory)
     XmlOptionItemsRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-XmlOptionItemsRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+XmlOptionItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(XmlOptionItemsRequestHelperFactory__uget_FACTORYNAME(this_v), XmlOptionItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(XmlOptionItemsRequestHelperFactory__uget_FACTORYNAME(this_v), XmlOptionItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

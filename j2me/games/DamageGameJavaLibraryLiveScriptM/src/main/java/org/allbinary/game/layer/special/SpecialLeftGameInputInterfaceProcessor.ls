@@ -17,9 +17,14 @@
 # jclass SpecialLeftGameInputInterfaceProcessor extends SpecialGameInputInterfaceProcessor
 SpecialLeftGameInputInterfaceProcessor__sinit = 0
 SpecialLeftGameInputInterfaceProcessor__clinit = ->
+    if (SpecialLeftGameInputInterfaceProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialLeftGameInputInterfaceProcessor)
     if (SpecialLeftGameInputInterfaceProcessor__sinit != 0) then return 0
     SpecialLeftGameInputInterfaceProcessor__sinit := 1
-    SpecialGameInputInterfaceProcessor__clinit()
+    try
+        SpecialGameInputInterfaceProcessor__clinit()
+    catch jx_clinit
+        SpecialLeftGameInputInterfaceProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialLeftGameInputInterfaceProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialLeftGameInputInterfaceProcessor__initFields = (this_v) ->
 SpecialLeftGameInputInterfaceProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputInterfaceProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialLeftGameInputInterfaceProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SpecialLeftGameInputInterfaceProcessor__new_1 = (p_collidableDestroyableDamageab
     SpecialLeftGameInputInterfaceProcessor__clinit()
     this_v = jnew(jcid_SpecialLeftGameInputInterfaceProcessor, jsize_SpecialLeftGameInputInterfaceProcessor)
     SpecialLeftGameInputInterfaceProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialLeftGameInputInterfaceProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SpecialLeftGameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_left_0(SpecialLeftGameInputInterfaceProcessor__uget_specialGameInputInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

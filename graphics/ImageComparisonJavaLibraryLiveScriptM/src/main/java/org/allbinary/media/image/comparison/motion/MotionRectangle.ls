@@ -18,9 +18,14 @@
 # jfield MotionRectangle rectangle pixelDeltaVector
 MotionRectangle__sinit = 0
 MotionRectangle__clinit = ->
+    if (MotionRectangle__sinit == 2) then return jr_clinitErroneous(jcid_MotionRectangle)
     if (MotionRectangle__sinit != 0) then return 0
     MotionRectangle__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionRectangle__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRectangle__initFields = (this_v) ->
@@ -29,26 +34,22 @@ MotionRectangle__initFields = (this_v) ->
 MotionRectangle__init_1 = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionRectangle__initFields(this_v)
-    jm_setRectangle_1__hO(this_v, l_rectangle)
-    if (jexc != 0) then return 0
-    jm_setPixelDeltaVector_1__hO(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
+    jm_setRectangle_1__hO__xRectangle(this_v, l_rectangle)
+    jm_setPixelDeltaVector_1__hO__xBasicArrayListD(this_v, BasicArrayListD__new_0())
     return 0
     0
 MotionRectangle__new_1 = (p_rectangle) ->
     MotionRectangle__clinit()
     this_v = jnew(jcid_MotionRectangle, jsize_MotionRectangle)
     MotionRectangle__init_1(this_v, p_rectangle)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRectangle__m_getRectangle_0 = (this_v) ->
     return MotionRectangle__uget_rectangle(this_v)
     return 0
     0
-MotionRectangle__m_setRectangle_1__pO = (this_v, p_rectangle) ->
+MotionRectangle__m_setRectangle_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     MotionRectangle__uset_rectangle(this_v, l_rectangle)
     return 0
@@ -57,16 +58,14 @@ MotionRectangle__m_getPixelDeltaVector_0 = (this_v) ->
     return MotionRectangle__uget_pixelDeltaVector(this_v)
     return 0
     0
-MotionRectangle__m_setPixelDeltaVector_1__pO = (this_v, p_pixelDeltaVector) ->
+MotionRectangle__m_setPixelDeltaVector_1__pO__xBasicArrayList = (this_v, p_pixelDeltaVector) ->
     l_pixelDeltaVector = p_pixelDeltaVector
     MotionRectangle__uset_pixelDeltaVector(this_v, l_pixelDeltaVector)
     return 0
     0
 MotionRectangle__m_clone_0 = (this_v) ->
     l_motionRectangle = MotionRectangle__new_1(jm_clone_0(jm_getRectangle_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_setPixelDeltaVector_1__hO(l_motionRectangle, jm_clone_0(jm_getPixelDeltaVector_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setPixelDeltaVector_1__hO__xBasicArrayList(l_motionRectangle, jm_clone_0(jm_getPixelDeltaVector_0(this_v)))
     return l_motionRectangle
     return 0
     0

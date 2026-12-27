@@ -97,17 +97,22 @@ MyCanvasEventService__sset_CENTER = (v) ->
     return v
     0
 MyCanvasEventService__clinit = ->
+    if (MyCanvasEventService__sinit == 2) then return jr_clinitErroneous(jcid_MyCanvasEventService)
     if (MyCanvasEventService__sinit != 0) then return 0
     MyCanvasEventService__sinit := 1
-    Object__clinit()
-    MyCanvasEventService__sv_listenerList := EventListenerList__new_0()
-    MyCanvasEventService__sv_DELETE := jr_str(jr_lit("jls_1b85f341c1c5e1dc"))
-    MyCanvasEventService__sv_DUPLICATE := jr_str(jr_lit("jls_fa4ee170eb67fd71"))
-    MyCanvasEventService__sv_SELECT := jr_str(jr_lit("jls_d59fbeeb9d604eca"))
-    MyCanvasEventService__sv_ROTATE := jr_str(jr_lit("jls_8c78c32d1e472036"))
-    MyCanvasEventService__sv_EXPLODE := jr_str(jr_lit("jls_1e4a2e0c20e1ae6b"))
-    MyCanvasEventService__sv_AUTOEXPLODE := jr_str(jr_lit("jls_88f5f43b6482706e"))
-    MyCanvasEventService__sv_CENTER := jr_str(jr_lit("jls_83fe6ae161795fb1"))
+    try
+        Object__clinit()
+        MyCanvasEventService__sv_listenerList := EventListenerList__new_0()
+        MyCanvasEventService__sv_DELETE := jr_str(jr_lit("jls_1b85f341c1c5e1dc"))
+        MyCanvasEventService__sv_DUPLICATE := jr_str(jr_lit("jls_fa4ee170eb67fd71"))
+        MyCanvasEventService__sv_SELECT := jr_str(jr_lit("jls_d59fbeeb9d604eca"))
+        MyCanvasEventService__sv_ROTATE := jr_str(jr_lit("jls_8c78c32d1e472036"))
+        MyCanvasEventService__sv_EXPLODE := jr_str(jr_lit("jls_1e4a2e0c20e1ae6b"))
+        MyCanvasEventService__sv_AUTOEXPLODE := jr_str(jr_lit("jls_88f5f43b6482706e"))
+        MyCanvasEventService__sv_CENTER := jr_str(jr_lit("jls_83fe6ae161795fb1"))
+    catch jx_clinit
+        MyCanvasEventService__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyCanvasEventService__initFields = (this_v) ->
@@ -115,7 +120,6 @@ MyCanvasEventService__initFields = (this_v) ->
     0
 MyCanvasEventService__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyCanvasEventService__initFields(this_v)
     return 0
     0
@@ -123,28 +127,24 @@ MyCanvasEventService__new_0 = ->
     MyCanvasEventService__clinit()
     this_v = jnew(jcid_MyCanvasEventService, jsize_MyCanvasEventService)
     MyCanvasEventService__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyCanvasEventService__s_addListener_1__pO = (p_listener) ->
     MyCanvasEventService__clinit()
     l_listener = p_listener
-    jm_add_2__hOO(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
-    if (jexc != 0) then return 0
+    jm_add_2__hOO__xClass_EventListener(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
     return 0
     0
 MyCanvasEventService__s_removeListener_1__pO = (p_listener) ->
     MyCanvasEventService__clinit()
     l_listener = p_listener
-    jm_remove_2__hOO(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
-    if (jexc != 0) then return 0
+    jm_remove_2__hOO__xClass_EventListener(MyCanvasEventService__sget_listenerList(), jr_classNameOf(l_listener), l_listener)
     return 0
     0
 MyCanvasEventService__s_fire_1__pO = (p_evt) ->
     MyCanvasEventService__clinit()
     l_evt = p_evt
     l_listeners = jm_getListenerList_0(MyCanvasEventService__uget_listenerList(0))
-    if (jexc != 0) then return 0
     l_i = 0
     jfirst_N67262 = 1
     loop
@@ -153,27 +153,19 @@ MyCanvasEventService__s_fire_1__pO = (p_evt) ->
         if (!((if (l_i < jr_alen(l_listeners)) then 1 else 0) != 0)) then break
         if ((if (jr_aget(l_listeners, l_i) == jr_classNameOf(jr_aget(l_listeners, ji((l_i + 1))))) then 1 else 0) != 0)
             if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_DELETE()) == 0) then 1 else 0) != 0)
-                jm_delete_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_delete_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_DUPLICATE()) == 0) then 1 else 0) != 0)
-                jm_duplicate_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_duplicate_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_SELECT()) == 0) then 1 else 0) != 0)
-                jm_select_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_select_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_ROTATE()) == 0) then 1 else 0) != 0)
-                jm_rotate_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_rotate_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_EXPLODE()) == 0) then 1 else 0) != 0)
-                jm_explode_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_explode_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_AUTOEXPLODE()) == 0) then 1 else 0) != 0)
-                jm_autoExplode_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
+                jm_autoExplode_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
             else if ((if (jm_compareTo_1__hS(jm_getCommand_0(l_evt), MyCanvasEventService__sget_CENTER()) == 0) then 1 else 0) != 0)
-                jm_center_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
-                if (jexc != 0) then break
-    if (jexc != 0) then return 0
+                jm_center_1__hO__xMyCanvasEvent((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

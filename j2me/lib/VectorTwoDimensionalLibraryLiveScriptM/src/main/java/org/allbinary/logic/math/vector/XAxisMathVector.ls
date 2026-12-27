@@ -17,9 +17,14 @@
 # jclass XAxisMathVector extends MathVector
 XAxisMathVector__sinit = 0
 XAxisMathVector__clinit = ->
+    if (XAxisMathVector__sinit == 2) then return jr_clinitErroneous(jcid_XAxisMathVector)
     if (XAxisMathVector__sinit != 0) then return 0
     XAxisMathVector__sinit := 1
-    MathVector__clinit()
+    try
+        MathVector__clinit()
+    catch jx_clinit
+        XAxisMathVector__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XAxisMathVector__initFields = (this_v) ->
@@ -29,24 +34,19 @@ XAxisMathVector__init_2 = (this_v, p_magnitudeBasicDecimal, p_direction) ->
     l_magnitudeBasicDecimal = p_magnitudeBasicDecimal
     l_direction = p_direction
     MathVector__init_2(this_v, l_magnitudeBasicDecimal, l_direction)
-    if (jexc != 0) then return 0
     XAxisMathVector__initFields(this_v)
     jm_calculate_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 XAxisMathVector__new_2 = (p_magnitudeBasicDecimal, p_direction) ->
     XAxisMathVector__clinit()
     this_v = jnew(jcid_XAxisMathVector, jsize_XAxisMathVector)
     XAxisMathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction)
-    if (jexc != 0) then return 0
     return this_v
     0
 XAxisMathVector__m_calculate_0 = (this_v) ->
     l_result = YAxisMathVectorUtil__s_calculate_2__hLI(jm_getUnscaled_0(jm_getMagnitude_0(this_v)), jm_getDirection_0(this_v))
-    if (jexc != 0) then return 0
     XAxisMathVector__uset_resultBasicDecimal(this_v, BasicDecimal__new_1(l_result))
-    if (jexc != 0) then return 0
     return 0
     0
 

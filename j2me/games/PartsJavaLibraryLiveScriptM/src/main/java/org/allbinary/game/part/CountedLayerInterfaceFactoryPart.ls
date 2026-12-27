@@ -28,74 +28,64 @@ CountedLayerInterfaceFactoryPart__sset_NULL_COUNTED_LAYER_INTERFACE_FACTORY = (v
     return v
     0
 CountedLayerInterfaceFactoryPart__clinit = ->
+    if (CountedLayerInterfaceFactoryPart__sinit == 2) then return jr_clinitErroneous(jcid_CountedLayerInterfaceFactoryPart)
     if (CountedLayerInterfaceFactoryPart__sinit != 0) then return 0
     CountedLayerInterfaceFactoryPart__sinit := 1
-    Object__clinit()
-    CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY := CountedLayerInterfaceFactoryPart__new_2(0, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+    try
+        Object__clinit()
+        CountedLayerInterfaceFactoryPart__sv_NULL_COUNTED_LAYER_INTERFACE_FACTORY := CountedLayerInterfaceFactoryPart__new_2(0, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+    catch jx_clinit
+        CountedLayerInterfaceFactoryPart__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CountedLayerInterfaceFactoryPart__initFields = (this_v) ->
     CountedLayerInterfaceFactoryPart__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__uset_myFontProcessor(this_v, CountedLayerInterfaceFactoryPart__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__uset_animationInterface(this_v, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__uset_totalString(this_v, jgetf_NULL_CHAR_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__uset_countedPickedUpLayerInterfaceFactory(this_v, CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY())
-    if (jexc != 0) then return 0
     return 0
     0
 CountedLayerInterfaceFactoryPart__init_2 = (this_v, p_total, p_countedPickedUpLayerInterfaceFactory) ->
     l_total = p_total
     l_countedPickedUpLayerInterfaceFactory = p_countedPickedUpLayerInterfaceFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__initFields(this_v)
     CountedLayerInterfaceFactoryPart__uset_primitiveLongUtil(this_v, PrimitiveLongUtil__s_createPowerOfTen_1__hI(1000))
-    if (jexc != 0) then return 0
-    jm_init_2__hIO(this_v, l_total, l_countedPickedUpLayerInterfaceFactory)
-    if (jexc != 0) then return 0
+    jm_init_2__hIO__xint_CountedPickedUpLayerInterfaceFactory(this_v, l_total, l_countedPickedUpLayerInterfaceFactory)
     return 0
     0
 CountedLayerInterfaceFactoryPart__new_2 = (p_total, p_countedPickedUpLayerInterfaceFactory) ->
     CountedLayerInterfaceFactoryPart__clinit()
     this_v = jnew(jcid_CountedLayerInterfaceFactoryPart, jsize_CountedLayerInterfaceFactoryPart)
     CountedLayerInterfaceFactoryPart__init_2(this_v, p_total, p_countedPickedUpLayerInterfaceFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
-CountedLayerInterfaceFactoryPart__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+CountedLayerInterfaceFactoryPart__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
-    jm_setXOffset_1__hI(this_v, ji((jm_charsWidth_3__hAII(l_font, CountedLayerInterfaceFactoryPart__uget_totalString(this_v), 0, jm_getCurrentTotalDigits_0(CountedLayerInterfaceFactoryPart__uget_primitiveLongUtil(this_v))) + (jishr(jm_getSize_0(l_font), 1)))))
-    if (jexc != 0) then return 0
+    jm_setXOffset_1__hI(this_v, ji((jm_charsWidth_3__hAII__xcharA_int_int(l_font, CountedLayerInterfaceFactoryPart__uget_totalString(this_v), 0, jm_getCurrentTotalDigits_0(CountedLayerInterfaceFactoryPart__uget_primitiveLongUtil(this_v))) + (jishr(jm_getSize_0(l_font), 1)))))
     CountedLayerInterfaceFactoryPart__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_init_2__pIO = (this_v, p_total, p_countedPickedUpLayerInterfaceFactory) ->
+CountedLayerInterfaceFactoryPart__m_init_2__pIO__xint_CountedPickedUpLayerInterfaceFactory = (this_v, p_total, p_countedPickedUpLayerInterfaceFactory) ->
     l_total = p_total
     l_countedPickedUpLayerInterfaceFactory = p_countedPickedUpLayerInterfaceFactory
-    jm_setCountedPickedUpLayerInterfaceFactory_1__hO(this_v, l_countedPickedUpLayerInterfaceFactory)
-    if (jexc != 0) then return 0
+    jm_setCountedPickedUpLayerInterfaceFactory_1__hO__xCountedPickedUpLayerInterfaceFactory(this_v, l_countedPickedUpLayerInterfaceFactory)
     CountedLayerInterfaceFactoryPart__uset_total(this_v, l_total)
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_getInstance_4__pOIII = (this_v, p_hashtable, p_x, p_y, p_z) ->
+CountedLayerInterfaceFactoryPart__m_getInstance_4__pOIII__xABHashtable_int_int_int = (this_v, p_hashtable, p_x, p_y, p_z) ->
     l_hashtable = p_hashtable
     l_x = p_x
     l_y = p_y
     l_z = p_z
     if ((if (CountedLayerInterfaceFactoryPart__uget_total(this_v) > 0) then 1 else 0) != 0)
         jm_setTotal_1__hI(this_v, ji((CountedLayerInterfaceFactoryPart__uget_total(this_v) - 1)))
-        if (jexc != 0) then return 0
-        return jm_getNextInstance_4__hOIII(jm_getCountedPickedUpLayerInterfaceFactory_0(this_v), l_hashtable, l_x, l_y, l_z)
+        return jm_getNextInstance_4__hOIII__xABHashtable_int_int_int(jm_getCountedPickedUpLayerInterfaceFactory_0(this_v), l_hashtable, l_x, l_y, l_z)
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_041b17b5a75c10c9"))))
-        if (jexc != 0) then return 0
     return 0
     0
 CountedLayerInterfaceFactoryPart__m_getTotal_0 = (this_v) ->
@@ -106,17 +96,15 @@ CountedLayerInterfaceFactoryPart__m_setTotal_1__pI = (this_v, p_total) ->
     l_total = p_total
     CountedLayerInterfaceFactoryPart__uset_total(this_v, l_total)
     CountedLayerInterfaceFactoryPart__uset_totalString(this_v, jm_getCharArray_1__hI(CountedLayerInterfaceFactoryPart__uget_primitiveLongUtil(this_v), l_total))
-    if (jexc != 0) then return 0
     CountedLayerInterfaceFactoryPart__uset_myFontProcessor(this_v, CountedLayerInterfaceFactoryPart__uget_updateMyFontProcessor(this_v))
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_paint_1__pO = (this_v, p_graphics) ->
+CountedLayerInterfaceFactoryPart__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_process_1__hO(CountedLayerInterfaceFactoryPart__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(CountedLayerInterfaceFactoryPart__uget_myFontProcessor(this_v), l_graphics)
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_paintThreed_1__pO = (this_v, p_graphics) ->
+CountedLayerInterfaceFactoryPart__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
@@ -124,7 +112,7 @@ CountedLayerInterfaceFactoryPart__m_getAnimationInterface_0 = (this_v) ->
     return CountedLayerInterfaceFactoryPart__uget_animationInterface(this_v)
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_setAnimationInterface_1__pO = (this_v, p_animationInterface) ->
+CountedLayerInterfaceFactoryPart__m_setAnimationInterface_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     CountedLayerInterfaceFactoryPart__uset_animationInterface(this_v, l_animationInterface)
     return 0
@@ -146,7 +134,7 @@ CountedLayerInterfaceFactoryPart__m_getCountedPickedUpLayerInterfaceFactory_0 = 
     return CountedLayerInterfaceFactoryPart__uget_countedPickedUpLayerInterfaceFactory(this_v)
     return 0
     0
-CountedLayerInterfaceFactoryPart__m_setCountedPickedUpLayerInterfaceFactory_1__pO = (this_v, p_countedPickedUpLayerInterfaceFactory) ->
+CountedLayerInterfaceFactoryPart__m_setCountedPickedUpLayerInterfaceFactory_1__pO__xCountedPickedUpLayerInterfaceFactory = (this_v, p_countedPickedUpLayerInterfaceFactory) ->
     l_countedPickedUpLayerInterfaceFactory = p_countedPickedUpLayerInterfaceFactory
     CountedLayerInterfaceFactoryPart__uset_countedPickedUpLayerInterfaceFactory(this_v, l_countedPickedUpLayerInterfaceFactory)
     return 0

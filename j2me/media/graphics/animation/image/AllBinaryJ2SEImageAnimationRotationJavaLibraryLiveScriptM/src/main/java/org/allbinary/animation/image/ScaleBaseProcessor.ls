@@ -27,10 +27,15 @@ ScaleBaseProcessor__sset_instance = (v) ->
     return v
     0
 ScaleBaseProcessor__clinit = ->
+    if (ScaleBaseProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ScaleBaseProcessor)
     if (ScaleBaseProcessor__sinit != 0) then return 0
     ScaleBaseProcessor__sinit := 1
-    Object__clinit()
-    ScaleBaseProcessor__sv_instance := ScaleBaseProcessor__new_0()
+    try
+        Object__clinit()
+        ScaleBaseProcessor__sv_instance := ScaleBaseProcessor__new_0()
+    catch jx_clinit
+        ScaleBaseProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScaleBaseProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ScaleBaseProcessor__initFields = (this_v) ->
     0
 ScaleBaseProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScaleBaseProcessor__initFields(this_v)
     0
 ScaleBaseProcessor__new_0 = ->
     ScaleBaseProcessor__clinit()
     this_v = jnew(jcid_ScaleBaseProcessor, jsize_ScaleBaseProcessor)
     ScaleBaseProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScaleBaseProcessor__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ScaleBaseProcessor__s_getInstance_0 = ->
     return ScaleBaseProcessor__sget_instance()
     return 0
     0
-ScaleBaseProcessor__m_update_8__pOAAIDDDD = (this_v, p_originalImage, p_originalImageArray, p_imageToShowArray, p_index, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) ->
+ScaleBaseProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = (this_v, p_originalImage, p_originalImageArray, p_imageToShowArray, p_index, p_scaleX, p_scaleY, p_maxScaleX, p_maxScaleY) ->
     l_originalImage = p_originalImage
     l_originalImageArray = p_originalImageArray
     l_imageToShowArray = p_imageToShowArray

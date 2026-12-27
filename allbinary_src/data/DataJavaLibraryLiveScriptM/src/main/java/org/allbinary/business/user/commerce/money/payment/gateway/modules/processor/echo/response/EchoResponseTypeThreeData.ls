@@ -27,10 +27,15 @@ EchoResponseTypeThreeData__sset_NAME = (v) ->
     return v
     0
 EchoResponseTypeThreeData__clinit = ->
+    if (EchoResponseTypeThreeData__sinit == 2) then return jr_clinitErroneous(jcid_EchoResponseTypeThreeData)
     if (EchoResponseTypeThreeData__sinit != 0) then return 0
     EchoResponseTypeThreeData__sinit := 1
-    Object__clinit()
-    EchoResponseTypeThreeData__sv_NAME := jr_str(jr_lit("jls_a87c518d43dfefd2"))
+    try
+        Object__clinit()
+        EchoResponseTypeThreeData__sv_NAME := jr_str(jr_lit("jls_a87c518d43dfefd2"))
+    catch jx_clinit
+        EchoResponseTypeThreeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EchoResponseTypeThreeData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ EchoResponseTypeThreeData__initFields = (this_v) ->
     0
 EchoResponseTypeThreeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EchoResponseTypeThreeData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ EchoResponseTypeThreeData__new_0 = ->
     EchoResponseTypeThreeData__clinit()
     this_v = jnew(jcid_EchoResponseTypeThreeData, jsize_EchoResponseTypeThreeData)
     EchoResponseTypeThreeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

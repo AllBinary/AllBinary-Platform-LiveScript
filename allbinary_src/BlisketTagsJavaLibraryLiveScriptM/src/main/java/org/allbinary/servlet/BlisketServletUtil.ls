@@ -27,10 +27,15 @@ BlisketServletUtil__sset_instance = (v) ->
     return v
     0
 BlisketServletUtil__clinit = ->
+    if (BlisketServletUtil__sinit == 2) then return jr_clinitErroneous(jcid_BlisketServletUtil)
     if (BlisketServletUtil__sinit != 0) then return 0
     BlisketServletUtil__sinit := 1
-    Object__clinit()
-    BlisketServletUtil__sv_instance := BlisketServletUtil__new_0()
+    try
+        Object__clinit()
+        BlisketServletUtil__sv_instance := BlisketServletUtil__new_0()
+    catch jx_clinit
+        BlisketServletUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BlisketServletUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ BlisketServletUtil__initFields = (this_v) ->
     0
 BlisketServletUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BlisketServletUtil__initFields(this_v)
     0
 BlisketServletUtil__new_0 = ->
     BlisketServletUtil__clinit()
     this_v = jnew(jcid_BlisketServletUtil, jsize_BlisketServletUtil)
     BlisketServletUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BlisketServletUtil__s_getInstance_0 = ->
@@ -53,16 +56,12 @@ BlisketServletUtil__s_getInstance_0 = ->
     return BlisketServletUtil__sget_instance()
     return 0
     0
-BlisketServletUtil__m_init_1__pO = (this_v, p_request) ->
+BlisketServletUtil__m_init_1__pO__xHttpServletRequest = (this_v, p_request) ->
     l_request = p_request
     l_urlGlobals = AppUrlGlobals__new_0()
-    if (jexc != 0) then return 0
     jm_setWebappPath_1__hU(l_urlGlobals, jm_getRealPath_1__hS(jm_getServletContext_0(l_request), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    URLGLOBALS__s_init_1__hO(l_urlGlobals)
-    if (jexc != 0) then return 0
+    URLGLOBALS__s_init_1__hO__xAppUrlGlobals(l_urlGlobals)
     WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 

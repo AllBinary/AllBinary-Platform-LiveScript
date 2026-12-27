@@ -27,10 +27,15 @@ EarlySoundsFactory__sset_instance = (v) ->
     return v
     0
 EarlySoundsFactory__clinit = ->
+    if (EarlySoundsFactory__sinit == 2) then return jr_clinitErroneous(jcid_EarlySoundsFactory)
     if (EarlySoundsFactory__sinit != 0) then return 0
     EarlySoundsFactory__sinit := 1
-    BaseSoundsFactory__clinit()
-    EarlySoundsFactory__sv_instance := EarlySoundsFactory__new_0()
+    try
+        BaseSoundsFactory__clinit()
+        EarlySoundsFactory__sv_instance := EarlySoundsFactory__new_0()
+    catch jx_clinit
+        EarlySoundsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EarlySoundsFactory__initFields = (this_v) ->
@@ -38,24 +43,19 @@ EarlySoundsFactory__initFields = (this_v) ->
     0
 EarlySoundsFactory__init_0 = (this_v) ->
     BaseSoundsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return EarlySoundsFactory__initFields(this_v)
     0
 EarlySoundsFactory__new_0 = ->
     EarlySoundsFactory__clinit()
     this_v = jnew(jcid_EarlySoundsFactory, jsize_EarlySoundsFactory)
     EarlySoundsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EarlySoundsFactory__m_getSoundInterfaceArray_0 = (this_v) ->
     l_soundInterfaceArray = jr_newArray(2)
-    if (jexc != 0) then return 0
     l_index = 0
     jr_aset(l_soundInterfaceArray, ji((l_index = ji(l_index + 1)) - 1), SelectSound__s_getInstance_0())
-    if (jexc != 0) then return 0
     jr_aset(l_soundInterfaceArray, ji((l_index = ji(l_index + 1)) - 1), ErrorSound__s_getInstance_0())
-    if (jexc != 0) then return 0
     return l_soundInterfaceArray
     return 0
     0

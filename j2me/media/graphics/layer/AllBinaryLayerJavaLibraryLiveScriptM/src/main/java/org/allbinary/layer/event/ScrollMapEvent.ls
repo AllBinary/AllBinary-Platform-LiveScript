@@ -18,9 +18,14 @@
 # jfield ScrollMapEvent dx dy
 ScrollMapEvent__sinit = 0
 ScrollMapEvent__clinit = ->
+    if (ScrollMapEvent__sinit == 2) then return jr_clinitErroneous(jcid_ScrollMapEvent)
     if (ScrollMapEvent__sinit != 0) then return 0
     ScrollMapEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        ScrollMapEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollMapEvent__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ScrollMapEvent__initFields = (this_v) ->
 ScrollMapEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     ScrollMapEvent__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ ScrollMapEvent__new_1 = (p_anyType) ->
     ScrollMapEvent__clinit()
     this_v = jnew(jcid_ScrollMapEvent, jsize_ScrollMapEvent)
     ScrollMapEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScrollMapEvent__m_setDx_1__pI = (this_v, p_dx) ->

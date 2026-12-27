@@ -18,8 +18,14 @@
 # jabstract UpdateMyFontInterface updateMeasurement_1
 UpdateMyFontInterface__sinit = 0
 UpdateMyFontInterface__clinit = ->
+    if (UpdateMyFontInterface__sinit == 2) then return jr_clinitErroneous(jcid_UpdateMyFontInterface)
     if (UpdateMyFontInterface__sinit != 0) then return 0
     UpdateMyFontInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UpdateMyFontInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

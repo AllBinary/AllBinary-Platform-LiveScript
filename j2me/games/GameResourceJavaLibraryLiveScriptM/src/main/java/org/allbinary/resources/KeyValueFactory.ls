@@ -28,27 +28,29 @@ KeyValueFactory__sset_instance = (v) ->
     return v
     0
 KeyValueFactory__clinit = ->
+    if (KeyValueFactory__sinit == 2) then return jr_clinitErroneous(jcid_KeyValueFactory)
     if (KeyValueFactory__sinit != 0) then return 0
     KeyValueFactory__sinit := 1
-    Object__clinit()
-    KeyValueFactory__sv_instance := KeyValueFactory__new_0()
+    try
+        Object__clinit()
+        KeyValueFactory__sv_instance := KeyValueFactory__new_0()
+    catch jx_clinit
+        KeyValueFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyValueFactory__initFields = (this_v) ->
     KeyValueFactory__uset_MAP(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 KeyValueFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return KeyValueFactory__initFields(this_v)
     0
 KeyValueFactory__new_0 = ->
     KeyValueFactory__clinit()
     this_v = jnew(jcid_KeyValueFactory, jsize_KeyValueFactory)
     KeyValueFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 KeyValueFactory__s_getInstance_0 = ->
@@ -58,8 +60,8 @@ KeyValueFactory__s_getInstance_0 = ->
     0
 KeyValueFactory__m_get_1__pS = (this_v, p_key) ->
     l_key = p_key
-    if (jnot(jm_containsKey_1__hO(KeyValueFactory__uget_MAP(this_v), l_key)) != 0) then return l_key
-    return jm_get_1__hO(KeyValueFactory__uget_MAP(this_v), l_key)
+    if (jnot(jm_containsKey_1__hO__xAny(KeyValueFactory__uget_MAP(this_v), l_key)) != 0) then return l_key
+    return jm_get_1__hO__xAny(KeyValueFactory__uget_MAP(this_v), l_key)
     return 0
     0
 

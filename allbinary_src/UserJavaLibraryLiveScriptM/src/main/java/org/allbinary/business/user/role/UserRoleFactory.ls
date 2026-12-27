@@ -28,61 +28,46 @@ UserRoleFactory__sset_instance = (v) ->
     return v
     0
 UserRoleFactory__clinit = ->
+    if (UserRoleFactory__sinit == 2) then return jr_clinitErroneous(jcid_UserRoleFactory)
     if (UserRoleFactory__sinit != 0) then return 0
     UserRoleFactory__sinit := 1
-    Object__clinit()
-    UserRoleFactory__sv_instance := UserRoleFactory__new_0()
+    try
+        Object__clinit()
+        UserRoleFactory__sv_instance := UserRoleFactory__new_0()
+    catch jx_clinit
+        UserRoleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserRoleFactory__initFields = (this_v) ->
     UserRoleFactory__uset_basicUserRoleFactory(this_v, BasicUserRoleFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_INSTALLER(this_v, UserRoleB__new_2(jgetf_INSTALLER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), 0))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_ADMINISTRATOR(this_v, UserRoleB__new_2(jgetf_ADMINISTRATOR(UserRoleFactory__uget_basicUserRoleFactory(this_v)), AdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_CUSTOMER(this_v, UserRoleB__new_2(jgetf_CUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), UserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_SUBSCRIBERCUSTOMER(this_v, UserRoleB__new_2(jgetf_SUBSCRIBERCUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), SubscriberUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_WHOLESALECUSTOMER(this_v, UserRoleB__new_2(jgetf_WHOLESALECUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), WholesaleUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_STOREMANAGER(this_v, UserRoleB__new_2(jgetf_STOREMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), StoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_PRODUCTMANAGER(this_v, UserRoleB__new_2(jgetf_PRODUCTMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), ProductStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_CUSTOMERMANAGER(this_v, UserRoleB__new_2(jgetf_CUSTOMERMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), CustomerStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_PAYMENTMANAGER(this_v, UserRoleB__new_2(jgetf_PAYMENTMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), PaymentStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_ORDERMANAGER(this_v, UserRoleB__new_2(jgetf_ORDERMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), OrderStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_WEBMANAGER(this_v, UserRoleB__new_2(jgetf_WEBMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), WebStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_REVIEWER(this_v, UserRoleB__new_2(jgetf_REVIEWER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), ReviewOrderStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_SHIPPING(this_v, UserRoleB__new_2(jgetf_SHIPPING(UserRoleFactory__uget_basicUserRoleFactory(this_v)), ShipOrderStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_ADJUSTER(this_v, UserRoleB__new_2(jgetf_ADJUSTER(UserRoleFactory__uget_basicUserRoleFactory(this_v)), AdjustOrderStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_WORKFLOWEDITOR(this_v, UserRoleB__new_2(jgetf_WORKFLOWEDITOR(UserRoleFactory__uget_basicUserRoleFactory(this_v)), WorkflowEditorWebStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_WIZARD(this_v, UserRoleB__new_2(jgetf_WIZARD(UserRoleFactory__uget_basicUserRoleFactory(this_v)), WizardWebStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     UserRoleFactory__uset_VIEWEDITOR(this_v, UserRoleB__new_2(jgetf_VIEWEDITOR(UserRoleFactory__uget_basicUserRoleFactory(this_v)), ViewEditorWebStoreAdminUserFactory__new_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 UserRoleFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return UserRoleFactory__initFields(this_v)
     0
 UserRoleFactory__new_0 = ->
     UserRoleFactory__clinit()
     this_v = jnew(jcid_UserRoleFactory, jsize_UserRoleFactory)
     UserRoleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserRoleFactory__s_getInstance_0 = ->

@@ -17,9 +17,14 @@
 # jclass TopViewCharacterBehavior extends Object
 TopViewCharacterBehavior__sinit = 0
 TopViewCharacterBehavior__clinit = ->
+    if (TopViewCharacterBehavior__sinit == 2) then return jr_clinitErroneous(jcid_TopViewCharacterBehavior)
     if (TopViewCharacterBehavior__sinit != 0) then return 0
     TopViewCharacterBehavior__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TopViewCharacterBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TopViewCharacterBehavior__initFields = (this_v) ->
@@ -27,17 +32,15 @@ TopViewCharacterBehavior__initFields = (this_v) ->
     0
 TopViewCharacterBehavior__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TopViewCharacterBehavior__initFields(this_v)
     0
 TopViewCharacterBehavior__new_0 = ->
     TopViewCharacterBehavior__clinit()
     this_v = jnew(jcid_TopViewCharacterBehavior, jsize_TopViewCharacterBehavior)
     TopViewCharacterBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = (this_v, p_layer, p_direction, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellPosition) ->
+TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO__xAllBinaryLayer_Direction_int_int_BasicGeographicMapA_GeographicMapCellPosition = (this_v, p_layer, p_direction, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellPosition) ->
     l_layer = p_layer
     l_direction = p_direction
     l_x = p_x
@@ -46,28 +49,26 @@ TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = (this_v, p_layer, p_direct
     l_geographicMapCellPosition = p_geographicMapCellPosition
     return 0
     0
-TopViewCharacterBehavior__m_terrainMove_4__pOAII = (this_v, p_layer, p_geographicMapInterfaceArray, p_x, p_y) ->
+TopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeographicMapA_int_int = (this_v, p_layer, p_geographicMapInterfaceArray, p_x, p_y) ->
     l_layer = p_layer
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_x = p_x
     l_y = p_y
     return 0
     0
-TopViewCharacterBehavior__m_hasSolidBlock_2__pAA = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray) ->
+TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA = (this_v, p_geographicMapInterfaceArray, p_geographicMapCellTypeArray) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_size = jr_alen(l_geographicMapInterfaceArray)
     l_basicTopViewGeographicMapCellTypeFactory = 0
     l_index = 0
-    jfirst_N70375 = 1
+    jfirst_N70709 = 1
     loop
-        if (!(jfirst_N70375 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70375 = 0
+        if (!(jfirst_N70709 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70709 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_basicTopViewGeographicMapCellTypeFactory = jm_getGeographicMapCellTypeFactory_0(jr_aget(l_geographicMapInterfaceArray, l_index))
-        if (jexc != 0) then break
-        if (jm_isType_1__hO(jgetf_BLOCK_CELL_TYPE(l_basicTopViewGeographicMapCellTypeFactory), jr_aget(l_geographicMapCellTypeArray, l_index)) != 0) then return 1
-    if (jexc != 0) then return 0
+        if (jm_isType_1__hO__xGeographicMapCellType(jgetf_BLOCK_CELL_TYPE(l_basicTopViewGeographicMapCellTypeFactory), jr_aget(l_geographicMapCellTypeArray, l_index)) != 0) then return 1
     return 0
     return 0
     0

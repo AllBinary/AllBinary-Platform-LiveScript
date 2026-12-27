@@ -17,9 +17,14 @@
 # jclass AllBinaryAndroidGameInitializationUtil extends Object
 AllBinaryAndroidGameInitializationUtil__sinit = 0
 AllBinaryAndroidGameInitializationUtil__clinit = ->
+    if (AllBinaryAndroidGameInitializationUtil__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryAndroidGameInitializationUtil)
     if (AllBinaryAndroidGameInitializationUtil__sinit != 0) then return 0
     AllBinaryAndroidGameInitializationUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AllBinaryAndroidGameInitializationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryAndroidGameInitializationUtil__initFields = (this_v) ->
@@ -27,30 +32,22 @@ AllBinaryAndroidGameInitializationUtil__initFields = (this_v) ->
     0
 AllBinaryAndroidGameInitializationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryAndroidGameInitializationUtil__initFields(this_v)
     0
 AllBinaryAndroidGameInitializationUtil__new_0 = ->
     AllBinaryAndroidGameInitializationUtil__clinit()
     this_v = jnew(jcid_AllBinaryAndroidGameInitializationUtil, jsize_AllBinaryAndroidGameInitializationUtil)
     AllBinaryAndroidGameInitializationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryAndroidGameInitializationUtil__s_init_0 = ->
     AllBinaryAndroidGameInitializationUtil__clinit()
     l_resourceUtil = ResourceUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_androidResources = AndroidResources__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_licenseInitInfoUtil = LicenseInitInfoUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_addResource_2__hSU(l_resourceUtil, jgetf_INITFILENAME(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_licenseinitdata(jgetf_raw(l_androidResources))))
-    if (jexc != 0) then return 0
-    jm_addResource_2__hSU(l_resourceUtil, jgetf_FILE_NAME(PartnerIdentifierFileUtil__s_getInstance_0()), Integer__s_valueOf_1__hI(jgetf_partner(jgetf_raw(l_androidResources))))
-    if (jexc != 0) then return 0
-    jm_addResource_2__hSU(l_resourceUtil, jgetf_ABOUT(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_about(jgetf_raw(l_androidResources))))
-    if (jexc != 0) then return 0
+    jm_addResource_2__hSO__xString_Integer(l_resourceUtil, jgetf_INITFILENAME(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_licenseinitdata(jgetf_raw(l_androidResources))))
+    jm_addResource_2__hSO__xString_Integer(l_resourceUtil, jgetf_FILE_NAME(PartnerIdentifierFileUtil__s_getInstance_0()), Integer__s_valueOf_1__hI(jgetf_partner(jgetf_raw(l_androidResources))))
+    jm_addResource_2__hSO__xString_Integer(l_resourceUtil, jgetf_ABOUT(l_licenseInitInfoUtil), Integer__s_valueOf_1__hI(jgetf_about(jgetf_raw(l_androidResources))))
     return 0
     0
 

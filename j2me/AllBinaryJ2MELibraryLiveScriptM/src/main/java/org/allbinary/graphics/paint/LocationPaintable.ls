@@ -27,10 +27,15 @@ LocationPaintable__sset_instance = (v) ->
     return v
     0
 LocationPaintable__clinit = ->
+    if (LocationPaintable__sinit == 2) then return jr_clinitErroneous(jcid_LocationPaintable)
     if (LocationPaintable__sinit != 0) then return 0
     LocationPaintable__sinit := 1
-    Object__clinit()
-    LocationPaintable__sv_instance := LocationPaintable__new_0()
+    try
+        Object__clinit()
+        LocationPaintable__sv_instance := LocationPaintable__new_0()
+    catch jx_clinit
+        LocationPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LocationPaintable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LocationPaintable__initFields = (this_v) ->
     0
 LocationPaintable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LocationPaintable__initFields(this_v)
     0
 LocationPaintable__new_0 = ->
     LocationPaintable__clinit()
     this_v = jnew(jcid_LocationPaintable, jsize_LocationPaintable)
     LocationPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LocationPaintable__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ LocationPaintable__s_getInstance_0 = ->
     return LocationPaintable__sget_instance()
     return 0
     0
-LocationPaintable__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+LocationPaintable__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

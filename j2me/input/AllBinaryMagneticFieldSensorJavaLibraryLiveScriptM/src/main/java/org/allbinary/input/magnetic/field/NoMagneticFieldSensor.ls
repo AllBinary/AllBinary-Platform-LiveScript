@@ -17,9 +17,14 @@
 # jclass NoMagneticFieldSensor extends AllBinaryMagneticFieldSensor implements AllBinarySensorListener
 NoMagneticFieldSensor__sinit = 0
 NoMagneticFieldSensor__clinit = ->
+    if (NoMagneticFieldSensor__sinit == 2) then return jr_clinitErroneous(jcid_NoMagneticFieldSensor)
     if (NoMagneticFieldSensor__sinit != 0) then return 0
     NoMagneticFieldSensor__sinit := 1
-    AllBinaryMagneticFieldSensor__clinit()
+    try
+        AllBinaryMagneticFieldSensor__clinit()
+    catch jx_clinit
+        NoMagneticFieldSensor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoMagneticFieldSensor__initFields = (this_v) ->
@@ -27,14 +32,12 @@ NoMagneticFieldSensor__initFields = (this_v) ->
     0
 NoMagneticFieldSensor__init_0 = (this_v) ->
     AllBinaryMagneticFieldSensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoMagneticFieldSensor__initFields(this_v)
     0
 NoMagneticFieldSensor__new_0 = ->
     NoMagneticFieldSensor__clinit()
     this_v = jnew(jcid_NoMagneticFieldSensor, jsize_NoMagneticFieldSensor)
     NoMagneticFieldSensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoMagneticFieldSensor__m_getOrientation_0 = (this_v) ->

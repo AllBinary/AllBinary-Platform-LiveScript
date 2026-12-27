@@ -18,9 +18,14 @@
 # jfield CharacterFrictionProperties WATER_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR COLLISION_FRICTION_NOMINATOR
 CharacterFrictionProperties__sinit = 0
 CharacterFrictionProperties__clinit = ->
+    if (CharacterFrictionProperties__sinit == 2) then return jr_clinitErroneous(jcid_CharacterFrictionProperties)
     if (CharacterFrictionProperties__sinit != 0) then return 0
     CharacterFrictionProperties__sinit := 1
-    FrictionProperties__clinit()
+    try
+        FrictionProperties__clinit()
+    catch jx_clinit
+        CharacterFrictionProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CharacterFrictionProperties__initFields = (this_v) ->
@@ -31,21 +36,16 @@ CharacterFrictionProperties__init_3 = (this_v, p_airFriction, p_waterFriction, p
     l_waterFriction = p_waterFriction
     l_collisionFriction = p_collisionFriction
     FrictionProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     CharacterFrictionProperties__initFields(this_v)
     CharacterFrictionProperties__uset_AIR_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_airFriction)))
-    if (jexc != 0) then return 0
     CharacterFrictionProperties__uset_COLLISION_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_collisionFriction)))
-    if (jexc != 0) then return 0
     CharacterFrictionProperties__uset_WATER_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_waterFriction)))
-    if (jexc != 0) then return 0
     return 0
     0
 CharacterFrictionProperties__new_3 = (p_airFriction, p_waterFriction, p_collisionFriction) ->
     CharacterFrictionProperties__clinit()
     this_v = jnew(jcid_CharacterFrictionProperties, jsize_CharacterFrictionProperties)
     CharacterFrictionProperties__init_3(this_v, p_airFriction, p_waterFriction, p_collisionFriction)
-    if (jexc != 0) then return 0
     return this_v
     0
 CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0 = (this_v) ->

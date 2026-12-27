@@ -18,23 +18,24 @@
 # jfield GameRunnable WAIT FAST waitInMillis
 GameRunnable__sinit = 0
 GameRunnable__clinit = ->
+    if (GameRunnable__sinit == 2) then return jr_clinitErroneous(jcid_GameRunnable)
     if (GameRunnable__sinit != 0) then return 0
     GameRunnable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameRunnable__initFields = (this_v) ->
     GameRunnable__uset_WAIT(this_v, 240)
-    if (jexc != 0) then return 0
     GameRunnable__uset_FAST(this_v, 60)
-    if (jexc != 0) then return 0
     GameRunnable__uset_waitInMillis(this_v, GameRunnable__uget_WAIT(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 GameRunnable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameRunnable__initFields(this_v)
     return 0
     0
@@ -42,17 +43,14 @@ GameRunnable__new_0 = ->
     GameRunnable__clinit()
     this_v = jnew(jcid_GameRunnable, jsize_GameRunnable)
     GameRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameRunnable__m_run_0 = (this_v) ->
     jm_process_0(DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GameRunnable__m_processLoopSleep_0 = (this_v) ->
     Thread__s_sleep_1__hL(GameRunnable__uget_waitInMillis(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

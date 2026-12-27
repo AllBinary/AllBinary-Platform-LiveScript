@@ -28,80 +28,55 @@ GameCommandsFactory__sset_instance = (v) ->
     return v
     0
 GameCommandsFactory__clinit = ->
+    if (GameCommandsFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameCommandsFactory)
     if (GameCommandsFactory__sinit != 0) then return 0
     GameCommandsFactory__sinit := 1
-    Object__clinit()
-    GameCommandsFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameCommandsFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameCommandsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameCommandsFactory__initFields = (this_v) ->
     GameCommandsFactory__uset_TOGGLE_FULLSCREEN(this_v, Command__new_4(jr_str(jr_lit("jls_693de478e57f4451")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_TOGGLE_KEYBOARD(this_v, Command__new_4(jr_str(jr_lit("jls_f079fe6f7ff6c82c")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_SET_MENU_DISPLAYABLE(this_v, Command__new_4(jr_str(jr_lit("jls_135f807d9db6846f")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_APPLICATION_UPDATE(this_v, Command__new_4(jgetf_UPDATE(CommonStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DISPLAY_ABOUT(this_v, Command__new_4(jgetf_ABOUT(CanvasStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_OPEN_WEB_URL(this_v, Command__new_4(jr_str(jr_lit("jls_4b44b18913cd7434")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_CLOSE_OPTIONS(this_v, Command__new_4(jr_str(jr_lit("jls_9395769c03c33191")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DISPLAY_OPTIONS(this_v, Command__new_4(jgetf_OPTIONS(CanvasStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_START_TRACE(this_v, Command__new_4(jr_str(jr_lit("jls_c51fe0487121282d")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_STOP_TRACE(this_v, Command__new_4(jr_str(jr_lit("jls_4416fe1f4a38ae47")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DEFAULT_OPTIONS(this_v, Command__new_4(jr_str(jr_lit("jls_9448684f2d1baafb")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_SHOW_GAME_CANVAS(this_v, Command__new_4(jr_str(jr_lit("jls_00e29ba3ae0eb775")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_CLOSE_AND_SHOW_GAME_CANVAS(this_v, Command__new_4(jr_str(jr_lit("jls_9395769c03c33191")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_QUIT_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_c83b56019c894328")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_STOP(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_RESTART_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_17ff22dc4ec571ea")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 0))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DISPLAY_SAVE_FORM(this_v, Command__new_4(jr_str(jr_lit("jls_5409392504f6abbb")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 3))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_SAVE(this_v, Command__new_4(jr_str(jr_lit("jls_fb33eb5a48019085")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 3))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DISPLAY_LOAD_FORM(this_v, Command__new_4(jr_str(jr_lit("jls_8ebe85fa5a3574a0")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 3))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_LOAD_FILE(this_v, Command__new_4(jr_str(jr_lit("jls_4df3ed8cab2b9648")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 3))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_DELETE_FILE(this_v, Command__new_4(jr_str(jr_lit("jls_387beb285c2b10cc")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_EXIT_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_c071fd8f0b1b0caf")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_EXIT(), 2))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_EXIT_WITHOUT_PROGRESS_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_b15864ad612d8d2e")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_EXIT(), 2))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_START_COMMAND(this_v, Command__new_4(jgetf_START(CommonStrings__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_CONTINUE_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_a93a8e62dae0db53")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_SELECT_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_ec3227fbe27d675e")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_FEATURE_UPDATE(this_v, Command__new_4(jr_str(jr_lit("jls_f665bafd772bb796")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     GameCommandsFactory__uset_BUY_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_9cf36c32511c6a90")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     return 0
     0
 GameCommandsFactory__s_getInstance_0 = ->
     GameCommandsFactory__clinit()
-    if ((if (GameCommandsFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameCommandsFactory__sset_instance(GameCommandsFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameCommandsFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameCommandsFactory__sset_instance(GameCommandsFactory__new_0())
     return GameCommandsFactory__sget_instance()
     return 0
     0
 GameCommandsFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameCommandsFactory__initFields(this_v)
     return 0
     0
@@ -109,7 +84,6 @@ GameCommandsFactory__new_0 = ->
     GameCommandsFactory__clinit()
     this_v = jnew(jcid_GameCommandsFactory, jsize_GameCommandsFactory)
     GameCommandsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

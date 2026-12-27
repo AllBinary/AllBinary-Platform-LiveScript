@@ -28,33 +28,32 @@ ShakeEventFactory__sset_instance = (v) ->
     return v
     0
 ShakeEventFactory__clinit = ->
+    if (ShakeEventFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShakeEventFactory)
     if (ShakeEventFactory__sinit != 0) then return 0
     ShakeEventFactory__sinit := 1
-    Object__clinit()
-    ShakeEventFactory__sv_instance := ShakeEventFactory__new_0()
+    try
+        Object__clinit()
+        ShakeEventFactory__sv_instance := ShakeEventFactory__new_0()
+    catch jx_clinit
+        ShakeEventFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShakeEventFactory__initFields = (this_v) ->
     ShakeEventFactory__uset_MICRO(this_v, ShakeEvent__new_0())
-    if (jexc != 0) then return 0
     ShakeEventFactory__uset_SMALL(this_v, ShakeEvent__new_0())
-    if (jexc != 0) then return 0
     ShakeEventFactory__uset_MEDIUM(this_v, ShakeEvent__new_0())
-    if (jexc != 0) then return 0
     ShakeEventFactory__uset_LARGE(this_v, ShakeEvent__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ShakeEventFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShakeEventFactory__initFields(this_v)
     0
 ShakeEventFactory__new_0 = ->
     ShakeEventFactory__clinit()
     this_v = jnew(jcid_ShakeEventFactory, jsize_ShakeEventFactory)
     ShakeEventFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShakeEventFactory__s_getInstance_0 = ->

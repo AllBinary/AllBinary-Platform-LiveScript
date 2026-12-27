@@ -17,9 +17,14 @@
 # jclass LayerManagerEventListener extends Object implements LayerManagerEventListenerInterface
 LayerManagerEventListener__sinit = 0
 LayerManagerEventListener__clinit = ->
+    if (LayerManagerEventListener__sinit == 2) then return jr_clinitErroneous(jcid_LayerManagerEventListener)
     if (LayerManagerEventListener__sinit != 0) then return 0
     LayerManagerEventListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LayerManagerEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerManagerEventListener__initFields = (this_v) ->
@@ -27,25 +32,23 @@ LayerManagerEventListener__initFields = (this_v) ->
     0
 LayerManagerEventListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LayerManagerEventListener__initFields(this_v)
     0
 LayerManagerEventListener__new_0 = ->
     LayerManagerEventListener__clinit()
     this_v = jnew(jcid_LayerManagerEventListener, jsize_LayerManagerEventListener)
     LayerManagerEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LayerManagerEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+LayerManagerEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
     return 0
     0
-LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO = (this_v, p_layerManagerEvent) ->
+LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = (this_v, p_layerManagerEvent) ->
     l_layerManagerEvent = p_layerManagerEvent
     return 0
     0
-LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO = (this_v, p_layerManagerEvent) ->
+LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = (this_v, p_layerManagerEvent) ->
     l_layerManagerEvent = p_layerManagerEvent
     return 0
     0

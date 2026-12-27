@@ -28,105 +28,90 @@ GameGraphicsResourceUtil__sset_instance = (v) ->
     return v
     0
 GameGraphicsResourceUtil__clinit = ->
+    if (GameGraphicsResourceUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameGraphicsResourceUtil)
     if (GameGraphicsResourceUtil__sinit != 0) then return 0
     GameGraphicsResourceUtil__sinit := 1
-    Object__clinit()
-    GameGraphicsResourceUtil__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameGraphicsResourceUtil__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameGraphicsResourceUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameGraphicsResourceUtil__initFields = (this_v) ->
     GameGraphicsResourceUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameGraphicsResourceUtil__uset_SPRITE(this_v, jr_str(jr_lit("jls_c9c717a3dd236be1")))
-    if (jexc != 0) then return 0
     GameGraphicsResourceUtil__uset_QUARTER(this_v, jr_str(jr_lit("jls_25e6e8b374ea5ffa")))
-    if (jexc != 0) then return 0
     GameGraphicsResourceUtil__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameGraphicsResourceUtil__s_getInstance_0 = ->
     GameGraphicsResourceUtil__clinit()
-    if ((if (GameGraphicsResourceUtil__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameGraphicsResourceUtil__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0())
     return GameGraphicsResourceUtil__sget_instance()
     return 0
     0
 GameGraphicsResourceUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameGraphicsResourceUtil__initFields(this_v)
-    loop
-        GameGraphicsResourceUtil__uset_name(this_v, jm_getString_0(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            GameGraphicsResourceUtil__uset_name(this_v, jm_getString_0(this_v))
+            break
+    catch jx_N69085
+        jr_caught(jx_N69085)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(GameGraphicsResourceUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_GameGraphicsResourceUtil_String_Exception(GameGraphicsResourceUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 GameGraphicsResourceUtil__new_0 = ->
     GameGraphicsResourceUtil__clinit()
     this_v = jnew(jcid_GameGraphicsResourceUtil, jsize_GameGraphicsResourceUtil)
     GameGraphicsResourceUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameGraphicsResourceUtil__m_getString_0 = (this_v) ->
     l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_graphicsFeature = jgetf_NONE(l_graphicsFeatureFactory)
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) != 0)
+    if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) != 0)
         l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)
-    else if (jm_isFeature_1__hU(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) != 0)
+    else if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) != 0)
         l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)
-    else if (jm_isFeature_1__hU(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) != 0)
+    else if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) != 0)
         l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)
-    else if (jm_isFeature_1__hU(l_features, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) != 0)
+    else if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) != 0)
         l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)
-    return jm_getStringForFeature_1__hO(this_v, l_graphicsFeature)
+    return jm_getStringForFeature_1__hO__xGraphicsFeature(this_v, l_graphicsFeature)
     return 0
     0
-GameGraphicsResourceUtil__m_getStringForFeature_1__pO = (this_v, p_graphicsFeature) ->
+GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature = (this_v, p_graphicsFeature) ->
     l_graphicsFeature = p_graphicsFeature
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory)) != 0)
+    if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory)) != 0)
         0
-    else if (jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory)) != 0)
+    else if (jm_isFeature_1__hO__xGraphicsFeature(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory)) != 0)
         if ((if (((if (l_graphicsFeature == jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)) then 1 else 0) != 0) || ((if (l_graphicsFeature == jgetf_IMAGE_ROTATION_ON_THE_FLY(l_graphicsFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
             0
         else if ((if (l_graphicsFeature == jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)) then 1 else 0) != 0)
             jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_SPRITE(this_v))
-            if (jexc != 0) then return 0
         else if ((if (l_graphicsFeature == jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)) then 1 else 0) != 0)
             jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_QUARTER(this_v))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, GameGraphicsResourceUtil__uget_SPRITE(this_v))
-            if (jexc != 0) then return 0
         else
             jthrow(Exception__new_1(jr_str(jr_lit("jls_865f494b34f43a6f"))))
-            if (jexc != 0) then return 0
     else if (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0()) != 0)
         jm_append_1__hS(l_stringBuffer, jgetf_OBJ_MODEL(CanvasStrings__s_getInstance_0()))
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_086359b9411333b6"))))
-        if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

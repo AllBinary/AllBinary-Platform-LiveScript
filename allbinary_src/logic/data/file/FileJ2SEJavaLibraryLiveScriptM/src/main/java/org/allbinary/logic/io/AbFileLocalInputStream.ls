@@ -17,9 +17,14 @@
 # jclass AbFileLocalInputStream extends AbFileInputStream
 AbFileLocalInputStream__sinit = 0
 AbFileLocalInputStream__clinit = ->
+    if (AbFileLocalInputStream__sinit == 2) then return jr_clinitErroneous(jcid_AbFileLocalInputStream)
     if (AbFileLocalInputStream__sinit != 0) then return 0
     AbFileLocalInputStream__sinit := 1
-    AbFileInputStream__clinit()
+    try
+        AbFileInputStream__clinit()
+    catch jx_clinit
+        AbFileLocalInputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileLocalInputStream__initFields = (this_v) ->
@@ -27,8 +32,7 @@ AbFileLocalInputStream__initFields = (this_v) ->
     0
 AbFileLocalInputStream__init_1 = (this_v, p_file) ->
     l_file = p_file
-    AbFileInputStream__init_1(this_v, jm_getPath_0(AbFileNativeUtil__s_get_1__hO(l_file)))
-    if (jexc != 0) then return 0
+    AbFileInputStream__init_1(this_v, jm_getPath_0(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
     AbFileLocalInputStream__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AbFileLocalInputStream__new_1 = (p_file) ->
     AbFileLocalInputStream__clinit()
     this_v = jnew(jcid_AbFileLocalInputStream, jsize_AbFileLocalInputStream)
     AbFileLocalInputStream__init_1(this_v, p_file)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield Order basket paymentMethod shippingType storeName special id userComment userCancelComment storeComment storeCancelComment
 Order__sinit = 0
 Order__clinit = ->
+    if (Order__sinit == 2) then return jr_clinitErroneous(jcid_Order)
     if (Order__sinit != 0) then return 0
     Order__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Order__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Order__initFields = (this_v) ->
@@ -29,19 +34,16 @@ Order__initFields = (this_v) ->
 Order__init_1 = (this_v, p_basket) ->
     l_basket = p_basket
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Order__initFields(this_v)
     Order__uset_basket(this_v, l_basket)
     Order__uset_id(this_v, 0)
     Order__uset_shippingType(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 Order__new_1 = (p_basket) ->
     Order__clinit()
     this_v = jnew(jcid_Order, jsize_Order)
     Order__init_1(this_v, p_basket)
-    if (jexc != 0) then return 0
     return this_v
     0
 Order__init_6 = (this_v, p_storeName, p_basket, p_id, p_shippingType, p_special, p_paymentMethod) ->
@@ -52,7 +54,6 @@ Order__init_6 = (this_v, p_storeName, p_basket, p_id, p_shippingType, p_special,
     l_special = p_special
     l_paymentMethod = p_paymentMethod
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Order__initFields(this_v)
     Order__uset_storeName(this_v, l_storeName)
     Order__uset_basket(this_v, l_basket)
@@ -66,11 +67,10 @@ Order__new_6 = (p_storeName, p_basket, p_id, p_shippingType, p_special, p_paymen
     Order__clinit()
     this_v = jnew(jcid_Order, jsize_Order)
     Order__init_6(this_v, p_storeName, p_basket, p_id, p_shippingType, p_special, p_paymentMethod)
-    if (jexc != 0) then return 0
     return this_v
     0
 Order__m_isIdValid_0 = (this_v) ->
-    if ((if (((if (((if (((if (jm_getId_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(jm_getId_0(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_length_0(jm_getId_0(this_v)) > OrderHistoryData__sget_MAXIDLEN()) then 1 else 0) != 0)) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hO(StringValidationUtil__s_getInstance_0(), jm_getId_0(this_v))) != 0)) then 1 else 0) != 0) then return 0
+    if ((if (((if (((if (((if (jm_getId_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(jm_getId_0(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_length_0(jm_getId_0(this_v)) > OrderHistoryData__sget_MAXIDLEN()) then 1 else 0) != 0)) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), jm_getId_0(this_v))) != 0)) then 1 else 0) != 0) then return 0
     return 1
     return 0
     0
@@ -80,8 +80,7 @@ Order__m_isValid_0 = (this_v) ->
     0
 Order__m_getIdValidationInfo_0 = (this_v) ->
     l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    if ((if (((if (((if (((if (jm_getId_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(jm_getId_0(this_v), l_EMPTY_STRING) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_length_0(jm_getId_0(this_v)) > OrderHistoryData__sget_MAXIDLEN()) then 1 else 0) != 0)) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hO(StringValidationUtil__s_getInstance_0(), jm_getId_0(this_v))) != 0)) then 1 else 0) != 0) then return jr_concat(jr_concat(jr_str(jr_lit("jls_2a5f83ba5fa4144c")), jr_strOfLong(OrderHistoryData__sget_MAXIDLEN())), jr_str(jr_lit("jls_73426286d74f14e5")))
+    if ((if (((if (((if (((if (jm_getId_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(jm_getId_0(this_v), l_EMPTY_STRING) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (jm_length_0(jm_getId_0(this_v)) > OrderHistoryData__sget_MAXIDLEN()) then 1 else 0) != 0)) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), jm_getId_0(this_v))) != 0)) then 1 else 0) != 0) then return jr_concat(jr_concat(jr_str(jr_lit("jls_2a5f83ba5fa4144c")), jr_strOfLong(OrderHistoryData__sget_MAXIDLEN())), jr_str(jr_lit("jls_73426286d74f14e5")))
     return l_EMPTY_STRING
     return 0
     0
@@ -180,7 +179,7 @@ Order__m_viewOrder_1__pS = (this_v, p_paymentMethod) ->
     return jr_str(jr_lit("jls_09ed3e3be00718c9"))
     return 0
     0
-Order__m_emailOrder_3__pSSO = (this_v, p_userName, p_paymentMethod, p_storeFrontInterface) ->
+Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface = (this_v, p_userName, p_paymentMethod, p_storeFrontInterface) ->
     l_userName = p_userName
     l_paymentMethod = p_paymentMethod
     l_storeFrontInterface = p_storeFrontInterface
@@ -189,54 +188,35 @@ Order__m_emailOrder_3__pSSO = (this_v, p_userName, p_paymentMethod, p_storeFront
     0
 Order__m_toHashMapOrder_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, PaymentData__sget_METHOD(), Order__uget_paymentMethod(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, ShippingMethodData__sget_NAME(), Order__uget_shippingType(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), Order__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SPECIAL(EntryData__s_getInstance_0()), Order__uget_special(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, OrderData__sget_ID(), Order__uget_id(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, OrderData__sget_CUSTOMERCOMMENT(), Order__uget_userComment(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, OrderData__sget_CUSTOMERCANCELCOMMENT(), Order__uget_userCancelComment(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, OrderData__sget_STORECOMMENT(), Order__uget_storeComment(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, OrderData__sget_STORECANCELCOMMENT(), Order__uget_storeCancelComment(this_v))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
-Order__m_toXmlNode_1__pO = (this_v, p_document) ->
+Order__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_hashMap = jm_toHashMapOrder_0(this_v)
-    if (jexc != 0) then return 0
     l_keySet = jm_keySet_0(l_hashMap)
-    if (jexc != 0) then return 0
     l_keyArray = jm_toArray_0(l_keySet)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_keyArray)
     l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDER())
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N73811 = 1
+    jfirst_N75415 = 1
     loop
-        if (!(jfirst_N73811 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N73811 = 0
+        if (!(jfirst_N75415 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N75415 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_name = jr_aget(l_keyArray, l_i)
-        if (jexc != 0) then break
         l_value = jm_get_1__hS(l_hashMap, l_name)
-        if (jexc != 0) then break
         l_value = jm_getNonNull_1__hS(StringUtil__s_getInstance_0(), l_value)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, l_name, l_value))
     return l_node
     return 0
     0

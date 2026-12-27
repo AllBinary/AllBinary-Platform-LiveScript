@@ -28,23 +28,25 @@ PlayerQueue__sset_TOTAL = (v) ->
     return v
     0
 PlayerQueue__clinit = ->
+    if (PlayerQueue__sinit == 2) then return jr_clinitErroneous(jcid_PlayerQueue)
     if (PlayerQueue__sinit != 0) then return 0
     PlayerQueue__sinit := 1
-    Object__clinit()
-    PlayerQueue__sv_TOTAL := jr_str(jr_lit("jls_25492d84f28266ff"))
+    try
+        Object__clinit()
+        PlayerQueue__sv_TOTAL := jr_str(jr_lit("jls_25492d84f28266ff"))
+    catch jx_clinit
+        PlayerQueue__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerQueue__initFields = (this_v) ->
     PlayerQueue__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     PlayerQueue__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerQueue__init_1 = (this_v, p_max) ->
     l_max = p_max
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PlayerQueue__initFields(this_v)
     PlayerQueue__uset_max(this_v, l_max)
     return 0
@@ -53,59 +55,50 @@ PlayerQueue__new_1 = (p_max) ->
     PlayerQueue__clinit()
     this_v = jnew(jcid_PlayerQueue, jsize_PlayerQueue)
     PlayerQueue__init_1(this_v, p_max)
-    if (jexc != 0) then return 0
     return this_v
     0
-PlayerQueue__m_add_1__pO = (this_v, p_sound) ->
+PlayerQueue__m_add_1__pO__xSound = (this_v, p_sound) ->
     l_sound = p_sound
-    loop
-        if (jnot(jm_contains_1__hO(PlayerQueue__uget_list(this_v), l_sound)) != 0)
-            jm_add_1__hO(PlayerQueue__uget_list(this_v), l_sound)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list(this_v), l_sound)) != 0) then jm_add_1__hO__xSound(PlayerQueue__uget_list(this_v), l_sound)
+            break
+    catch jx_N67767
+        jr_caught(jx_N67767)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings(this_v)), this_v, jgetf_ADD(PlayerQueue__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_put_3__hSOS__xString_PlayerQueue_String(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings(this_v)), this_v, jgetf_ADD(PlayerQueue__uget_commonStrings(this_v)))
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerQueue__m_process_0 = (this_v) ->
     l_sound = NoSound__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        l_played = 0
-        if ((if (jm_size_0(PlayerQueue__uget_list(this_v)) > 0) then 1 else 0) != 0)
-            l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0)
-            if (jexc != 0) then break
-            if ((if (l_sound != 0) then 1 else 0) != 0)
-                jm_start_0(jm_getPlayerP_0(l_sound))
-                if (jexc != 0) then break
-            while ((if (jm_size_0(PlayerQueue__uget_list(this_v)) > PlayerQueue__uget_max(this_v)) then 1 else 0) != 0)
-                jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0)
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-            l_played = 1
-        return l_played
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_played = 0
+            if ((if (jm_size_0(PlayerQueue__uget_list(this_v)) > 0) then 1 else 0) != 0)
+                l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0)
+                if ((if (l_sound != 0) then 1 else 0) != 0) then jm_start_0(jm_getPlayerP_0(l_sound))
+                while ((if (jm_size_0(PlayerQueue__uget_list(this_v)) > PlayerQueue__uget_max(this_v)) then 1 else 0) != 0)
+                    jm_removeAt_1__hI(PlayerQueue__uget_list(this_v), 0)
+                l_played = 1
+            return l_played
+            break
+    catch jx_N68045
+        jr_caught(jx_N68045)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then return 0
-        if ((if (l_sound != 0) then 1 else 0) != 0)
-            l_resource = jm_getResource_0(l_sound)
-            if (jexc != 0) then return 0
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings(this_v))), l_resource)), this_v, jgetf_PROCESS(PlayerQueue__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        if ((if (l_sound != 0) then 1 else 0) != 0) then l_resource = jm_getResource_0(l_sound)
+        PreLogUtil__s_put_3__hSOS__xString_PlayerQueue_String(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings(this_v))), l_resource)), this_v, jgetf_PROCESS(PlayerQueue__uget_commonStrings(this_v)))
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerQueue__m_clear_0 = (this_v) ->
     jm_clear_0(PlayerQueue__uget_list(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerQueue__m_toString_0 = (this_v) ->

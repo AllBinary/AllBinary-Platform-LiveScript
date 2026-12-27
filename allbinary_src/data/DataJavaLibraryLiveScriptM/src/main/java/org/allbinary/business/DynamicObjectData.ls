@@ -27,10 +27,15 @@ DynamicObjectData__sset_NAME = (v) ->
     return v
     0
 DynamicObjectData__clinit = ->
+    if (DynamicObjectData__sinit == 2) then return jr_clinitErroneous(jcid_DynamicObjectData)
     if (DynamicObjectData__sinit != 0) then return 0
     DynamicObjectData__sinit := 1
-    Object__clinit()
-    DynamicObjectData__sv_NAME := jr_str(jr_lit("jls_7cdf378ba6fb351b"))
+    try
+        Object__clinit()
+        DynamicObjectData__sv_NAME := jr_str(jr_lit("jls_7cdf378ba6fb351b"))
+    catch jx_clinit
+        DynamicObjectData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DynamicObjectData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ DynamicObjectData__initFields = (this_v) ->
     0
 DynamicObjectData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DynamicObjectData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ DynamicObjectData__new_0 = ->
     DynamicObjectData__clinit()
     this_v = jnew(jcid_DynamicObjectData, jsize_DynamicObjectData)
     DynamicObjectData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

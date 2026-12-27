@@ -27,10 +27,15 @@ NoMotionEventProcessor__sset_SINGLETON = (v) ->
     return v
     0
 NoMotionEventProcessor__clinit = ->
+    if (NoMotionEventProcessor__sinit == 2) then return jr_clinitErroneous(jcid_NoMotionEventProcessor)
     if (NoMotionEventProcessor__sinit != 0) then return 0
     NoMotionEventProcessor__sinit := 1
-    MotionEventProcessor__clinit()
-    NoMotionEventProcessor__sv_SINGLETON := MotionEventProcessor__new_0()
+    try
+        MotionEventProcessor__clinit()
+        NoMotionEventProcessor__sv_SINGLETON := MotionEventProcessor__new_0()
+    catch jx_clinit
+        NoMotionEventProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoMotionEventProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NoMotionEventProcessor__initFields = (this_v) ->
     0
 NoMotionEventProcessor__init_0 = (this_v) ->
     MotionEventProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoMotionEventProcessor__initFields(this_v)
     0
 NoMotionEventProcessor__new_0 = ->
     NoMotionEventProcessor__clinit()
     this_v = jnew(jcid_NoMotionEventProcessor, jsize_NoMotionEventProcessor)
     NoMotionEventProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoMotionEventProcessor__s_getInstance_0 = ->

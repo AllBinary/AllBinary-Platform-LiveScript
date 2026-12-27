@@ -17,9 +17,14 @@
 # jclass WebStoreAdminUserFactory extends Object implements UserFactoryInterface
 WebStoreAdminUserFactory__sinit = 0
 WebStoreAdminUserFactory__clinit = ->
+    if (WebStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_WebStoreAdminUserFactory)
     if (WebStoreAdminUserFactory__sinit != 0) then return 0
     WebStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WebStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WebStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ WebStoreAdminUserFactory__initFields = (this_v) ->
     0
 WebStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WebStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ WebStoreAdminUserFactory__new_0 = ->
     WebStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_WebStoreAdminUserFactory, jsize_WebStoreAdminUserFactory)
     WebStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WebStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return WebStoreAdminUser__new_0()
     return 0
     0
-WebStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+WebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return WebStoreAdminUser__new_1(l_hashMap)
     return 0

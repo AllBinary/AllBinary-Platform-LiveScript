@@ -27,10 +27,15 @@ Anchor__sset_TOP_LEFT = (v) ->
     return v
     0
 Anchor__clinit = ->
+    if (Anchor__sinit == 2) then return jr_clinitErroneous(jcid_Anchor)
     if (Anchor__sinit != 0) then return 0
     Anchor__sinit := 1
-    Object__clinit()
-    Anchor__sv_TOP_LEFT := (jr_and(Graphics__sget_TOP(), Graphics__sget_LEFT()))
+    try
+        Object__clinit()
+        Anchor__sv_TOP_LEFT := jr_and(Graphics__sget_TOP(), Graphics__sget_LEFT())
+    catch jx_clinit
+        Anchor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Anchor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ Anchor__initFields = (this_v) ->
     0
 Anchor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Anchor__initFields(this_v)
     0
 Anchor__new_0 = ->
     Anchor__clinit()
     this_v = jnew(jcid_Anchor, jsize_Anchor)
     Anchor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

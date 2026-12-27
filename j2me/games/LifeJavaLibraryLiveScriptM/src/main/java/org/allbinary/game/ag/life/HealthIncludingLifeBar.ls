@@ -18,9 +18,14 @@
 # jfield HealthIncludingLifeBar animationInterface life healthInterface allbinaryLayer
 HealthIncludingLifeBar__sinit = 0
 HealthIncludingLifeBar__clinit = ->
+    if (HealthIncludingLifeBar__sinit == 2) then return jr_clinitErroneous(jcid_HealthIncludingLifeBar)
     if (HealthIncludingLifeBar__sinit != 0) then return 0
     HealthIncludingLifeBar__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        HealthIncludingLifeBar__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthIncludingLifeBar__initFields = (this_v) ->
@@ -43,40 +48,33 @@ HealthIncludingLifeBar__init_5 = (this_v, p_layerInterface, p_life, p_healthInte
     l_animationInterface = p_animationInterface
     l_direction = p_direction
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     HealthIncludingLifeBar__initFields(this_v)
     HealthIncludingLifeBar__uset_allbinaryLayer(this_v, l_layerInterface)
     HealthIncludingLifeBar__uset_animationInterface(this_v, l_animationInterface)
     HealthIncludingLifeBar__uset_life(this_v, l_life)
     HealthIncludingLifeBar__uset_healthInterface(this_v, l_healthInterface)
-    jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_addListener_1__hO__xHealthIncludingLifeBar(HealthIncludingLifeBar__uget_healthInterface(this_v), this_v)
     jm_onHealthChange_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 HealthIncludingLifeBar__new_5 = (p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction) ->
     HealthIncludingLifeBar__clinit()
     this_v = jnew(jcid_HealthIncludingLifeBar, jsize_HealthIncludingLifeBar)
     HealthIncludingLifeBar__init_5(this_v, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction)
-    if (jexc != 0) then return 0
     return this_v
     0
 HealthIncludingLifeBar__m_onHealthChange_0 = (this_v) ->
     jm_onHealthChange_1__hI(HealthIncludingLifeBar__uget_animationInterface(this_v), jidiv((ji(jr_imul((ji((jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface(this_v)) + (ji(jr_imul(jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this_v)), jm_get_0(HealthIncludingLifeBar__uget_life(this_v)))))))), jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer(this_v))))), (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this_v)) + (ji(jr_imul(jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this_v)), jm_getStartLives_0(HealthIncludingLifeBar__uget_life(this_v))))))))))
-    if (jexc != 0) then return 0
     return 0
     0
-HealthIncludingLifeBar__m_paint_1__pO = (this_v, p_graphics) ->
+HealthIncludingLifeBar__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface(this_v), l_graphics, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(HealthIncludingLifeBar__uget_animationInterface(this_v), l_graphics, 0, 0)
     return 0
     0
-HealthIncludingLifeBar__m_paintThreed_1__pO = (this_v, p_graphics) ->
+HealthIncludingLifeBar__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface(this_v), l_graphics, 0, 0, 0)
-    if (jexc != 0) then return 0
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(HealthIncludingLifeBar__uget_animationInterface(this_v), l_graphics, 0, 0, 0)
     return 0
     0
 

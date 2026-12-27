@@ -18,8 +18,14 @@
 # jabstract VehiclePropertiesCompositeInterface getVehicleProperties_0
 VehiclePropertiesCompositeInterface__sinit = 0
 VehiclePropertiesCompositeInterface__clinit = ->
+    if (VehiclePropertiesCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_VehiclePropertiesCompositeInterface)
     if (VehiclePropertiesCompositeInterface__sinit != 0) then return 0
     VehiclePropertiesCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        VehiclePropertiesCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -27,10 +27,15 @@ GeographicMapCellHistoryProgressBase__sset_instance = (v) ->
     return v
     0
 GeographicMapCellHistoryProgressBase__clinit = ->
+    if (GeographicMapCellHistoryProgressBase__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellHistoryProgressBase)
     if (GeographicMapCellHistoryProgressBase__sinit != 0) then return 0
     GeographicMapCellHistoryProgressBase__sinit := 1
-    Object__clinit()
-    GeographicMapCellHistoryProgressBase__sv_instance := GeographicMapCellHistoryProgressBase__new_0()
+    try
+        Object__clinit()
+        GeographicMapCellHistoryProgressBase__sv_instance := GeographicMapCellHistoryProgressBase__new_0()
+    catch jx_clinit
+        GeographicMapCellHistoryProgressBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellHistoryProgressBase__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GeographicMapCellHistoryProgressBase__s_getInstance_0 = ->
     0
 GeographicMapCellHistoryProgressBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GeographicMapCellHistoryProgressBase__initFields(this_v)
     return 0
     0
@@ -51,17 +55,14 @@ GeographicMapCellHistoryProgressBase__new_0 = ->
     GeographicMapCellHistoryProgressBase__clinit()
     this_v = jnew(jcid_GeographicMapCellHistoryProgressBase, jsize_GeographicMapCellHistoryProgressBase)
     GeographicMapCellHistoryProgressBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeographicMapCellHistoryProgressBase__m_init_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellHistoryProgressBase__m_isAnyProgress_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

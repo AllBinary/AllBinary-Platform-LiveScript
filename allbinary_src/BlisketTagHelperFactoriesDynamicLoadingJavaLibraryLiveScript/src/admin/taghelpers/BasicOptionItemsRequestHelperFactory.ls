@@ -37,11 +37,16 @@ BasicOptionItemsRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 BasicOptionItemsRequestHelperFactory__clinit = ->
+    if (BasicOptionItemsRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicOptionItemsRequestHelperFactory)
     if (BasicOptionItemsRequestHelperFactory__sinit != 0) then return 0
     BasicOptionItemsRequestHelperFactory__sinit := 1
-    Object__clinit()
-    BasicOptionItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_b883fe0023b0a843"))
-    BasicOptionItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2423ded3f8f6ff08"))
+    try
+        Object__clinit()
+        BasicOptionItemsRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_b883fe0023b0a843"))
+        BasicOptionItemsRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_2423ded3f8f6ff08"))
+    catch jx_clinit
+        BasicOptionItemsRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicOptionItemsRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ BasicOptionItemsRequestHelperFactory__initFields = (this_v) ->
     0
 BasicOptionItemsRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicOptionItemsRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ BasicOptionItemsRequestHelperFactory__new_0 = ->
     BasicOptionItemsRequestHelperFactory__clinit()
     this_v = jnew(jcid_BasicOptionItemsRequestHelperFactory, jsize_BasicOptionItemsRequestHelperFactory)
     BasicOptionItemsRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicOptionItemsRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+BasicOptionItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(BasicOptionItemsRequestHelperFactory__uget_FACTORYNAME(this_v), BasicOptionItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicOptionItemsRequestHelperFactory__uget_FACTORYNAME(this_v), BasicOptionItemsRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

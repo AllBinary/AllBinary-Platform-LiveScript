@@ -18,8 +18,14 @@
 # jabstract GroupItemArrayFactoryInterface getInstance_1
 GroupItemArrayFactoryInterface__sinit = 0
 GroupItemArrayFactoryInterface__clinit = ->
+    if (GroupItemArrayFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_GroupItemArrayFactoryInterface)
     if (GroupItemArrayFactoryInterface__sinit != 0) then return 0
     GroupItemArrayFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GroupItemArrayFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

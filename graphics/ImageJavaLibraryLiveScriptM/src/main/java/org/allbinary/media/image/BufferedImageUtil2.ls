@@ -14,27 +14,29 @@ BufferedImageUtil2__sset_instance = (v) ->
     return v
     0
 BufferedImageUtil2__clinit = ->
+    if (BufferedImageUtil2__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImageUtil2)
     if (BufferedImageUtil2__sinit != 0) then return 0
     BufferedImageUtil2__sinit := 1
-    Object__clinit()
-    BufferedImageUtil2__sv_instance := BufferedImageUtil2__new_0()
+    try
+        Object__clinit()
+        BufferedImageUtil2__sv_instance := BufferedImageUtil2__new_0()
+    catch jx_clinit
+        BufferedImageUtil2__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImageUtil2__initFields = (this_v) ->
     BufferedImageUtil2__uset_imageUtil(this_v, ImageUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BufferedImageUtil2__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BufferedImageUtil2__initFields(this_v)
     0
 BufferedImageUtil2__new_0 = ->
     BufferedImageUtil2__clinit()
     this_v = jnew(jcid_BufferedImageUtil2, jsize_BufferedImageUtil2)
     BufferedImageUtil2__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedImageUtil2__s_getInstance_0 = ->
@@ -42,7 +44,7 @@ BufferedImageUtil2__s_getInstance_0 = ->
     return BufferedImageUtil2__sget_instance()
     return 0
     0
-BufferedImageUtil2__m_createSpriteImage_1__pA = (this_v, p_bufferedImageArray) ->
+BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = (this_v, p_bufferedImageArray) ->
     l_bufferedImageArray = p_bufferedImageArray
     l_columns = jr_alen(l_bufferedImageArray)
     l_max = l_columns
@@ -50,27 +52,22 @@ BufferedImageUtil2__m_createSpriteImage_1__pA = (this_v, p_bufferedImageArray) -
     if ((if (jr_alen(l_bufferedImageArray) < l_columns) then 1 else 0) != 0) then l_columns = jr_alen(l_bufferedImageArray)
     l_rows = (jidiv(jr_alen(l_bufferedImageArray), l_columns))
     if ((if (jirem(jr_alen(l_bufferedImageArray), l_columns) != 0) then 1 else 0) != 0) then l_rows = ji((l_rows + 1))
-    l_bufferedImage = jm_create_2__hUU(BufferedImageUtil2__uget_imageUtil(this_v), ji(jr_imul(jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, 0), 0), l_columns)), ji(jr_imul(jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, 0), 0), l_rows)))
-    if (jexc != 0) then return 0
+    l_bufferedImage = jm_create_2__hII(BufferedImageUtil2__uget_imageUtil(this_v), ji(jr_imul(jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, 0), 0), l_columns)), ji(jr_imul(jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, 0), 0), l_rows)))
     l_g = jm_createGraphics_0(l_bufferedImage)
-    if (jexc != 0) then return 0
     l_columnIndex = 0
     l_rowIndex = 0
     l_index = 0
-    jfirst_N68820 = 1
+    jfirst_N69063 = 1
     loop
-        if (!(jfirst_N68820 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68820 = 0
+        if (!(jfirst_N69063 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69063 = 0
         if (!((if (l_index < jr_alen(l_bufferedImageArray)) then 1 else 0) != 0)) then break
         if ((if (((if (jidiv(l_index, l_max) != 0) then 1 else 0) != 0) && ((if (jirem(l_index, l_max) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
             l_rowIndex = ji((l_rowIndex + 1))
             l_columnIndex = 0
-        jm_drawImage_6__hOUUUUN(l_g, jr_aget(l_bufferedImageArray, l_index), ji(jr_imul(jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), l_columnIndex)), ji(jr_imul(jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), l_rowIndex)), jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), 0)
-        if (jexc != 0) then break
+        jm_drawImage_6__hOIIIIN(l_g, jr_aget(l_bufferedImageArray, l_index), ji(jr_imul(jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), l_columnIndex)), ji(jr_imul(jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), l_rowIndex)), jm_getWidth_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), jm_getHeight_1__hN(jr_aget(l_bufferedImageArray, l_index), 0), 0)
         l_columnIndex = ji((l_columnIndex + 1))
-    if (jexc != 0) then return 0
     jm_dispose_0(l_g)
-    if (jexc != 0) then return 0
     return l_bufferedImage
     return 0
     0

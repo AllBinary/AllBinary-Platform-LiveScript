@@ -21,8 +21,14 @@
 # jabstract MinMaxDoubleConstraintInterface setMin_1
 MinMaxDoubleConstraintInterface__sinit = 0
 MinMaxDoubleConstraintInterface__clinit = ->
+    if (MinMaxDoubleConstraintInterface__sinit == 2) then return jr_clinitErroneous(jcid_MinMaxDoubleConstraintInterface)
     if (MinMaxDoubleConstraintInterface__sinit != 0) then return 0
     MinMaxDoubleConstraintInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MinMaxDoubleConstraintInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

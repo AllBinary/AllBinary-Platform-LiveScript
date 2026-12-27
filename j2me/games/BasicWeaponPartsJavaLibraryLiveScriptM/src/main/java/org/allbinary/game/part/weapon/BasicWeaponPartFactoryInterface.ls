@@ -18,8 +18,14 @@
 # jabstract BasicWeaponPartFactoryInterface getInstance_0
 BasicWeaponPartFactoryInterface__sinit = 0
 BasicWeaponPartFactoryInterface__clinit = ->
+    if (BasicWeaponPartFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicWeaponPartFactoryInterface)
     if (BasicWeaponPartFactoryInterface__sinit != 0) then return 0
     BasicWeaponPartFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicWeaponPartFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

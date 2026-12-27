@@ -28,45 +28,38 @@ MouseStrings__sset_instance = (v) ->
     return v
     0
 MouseStrings__clinit = ->
+    if (MouseStrings__sinit == 2) then return jr_clinitErroneous(jcid_MouseStrings)
     if (MouseStrings__sinit != 0) then return 0
     MouseStrings__sinit := 1
-    Object__clinit()
-    MouseStrings__sv_instance := MouseStrings__new_0()
+    try
+        Object__clinit()
+        MouseStrings__sv_instance := MouseStrings__new_0()
+    catch jx_clinit
+        MouseStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MouseStrings__initFields = (this_v) ->
     MouseStrings__uset_MOUSE_PRESSED(this_v, jr_str(jr_lit("jls_0c750b8627bfc377")))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_RELEASED(this_v, jr_str(jr_lit("jls_fa7a731e130d1591")))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_CLICKED(this_v, jr_str(jr_lit("jls_857be9b7b4738c6c")))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_DRAGGED(this_v, jr_str(jr_lit("jls_7a282d755479c488")))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_MOVED(this_v, jr_str(jr_lit("jls_4caebbe8f440bb3b")))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_PRESSED_LABEL(this_v, jr_concat(jr_str(jr_lit("jls_50563e1821490216")), jgetf_COLON_SEP(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_RELEASED_LABEL(this_v, jr_concat(jr_str(jr_lit("jls_fd8b13cffdbd4095")), jgetf_COLON_SEP(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_CLICKED_LABEL(this_v, jr_concat(jr_str(jr_lit("jls_9ed4c61b5e356384")), jgetf_COLON_SEP(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_DRAGGED_LABEL(this_v, jr_concat(jr_str(jr_lit("jls_ce11561862f81714")), jgetf_COLON_SEP(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     MouseStrings__uset_MOUSE_MOVED_LABEL(this_v, jr_concat(jr_str(jr_lit("jls_4b36add64e7ee376")), jgetf_COLON_SEP(CommonSeps__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 MouseStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MouseStrings__initFields(this_v)
     0
 MouseStrings__new_0 = ->
     MouseStrings__clinit()
     this_v = jnew(jcid_MouseStrings, jsize_MouseStrings)
     MouseStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MouseStrings__s_getInstance_0 = ->

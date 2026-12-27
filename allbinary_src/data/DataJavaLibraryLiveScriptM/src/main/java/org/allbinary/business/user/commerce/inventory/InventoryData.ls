@@ -27,10 +27,15 @@ InventoryData__sset_INVENTORY = (v) ->
     return v
     0
 InventoryData__clinit = ->
+    if (InventoryData__sinit == 2) then return jr_clinitErroneous(jcid_InventoryData)
     if (InventoryData__sinit != 0) then return 0
     InventoryData__sinit := 1
-    Object__clinit()
-    InventoryData__sv_INVENTORY := jr_str(jr_lit("jls_ad145ee41467bbd1"))
+    try
+        Object__clinit()
+        InventoryData__sv_INVENTORY := jr_str(jr_lit("jls_ad145ee41467bbd1"))
+    catch jx_clinit
+        InventoryData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryData__initFields = (this_v) ->
@@ -38,14 +43,12 @@ InventoryData__initFields = (this_v) ->
     0
 InventoryData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InventoryData__initFields(this_v)
     0
 InventoryData__new_0 = ->
     InventoryData__clinit()
     this_v = jnew(jcid_InventoryData, jsize_InventoryData)
     InventoryData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

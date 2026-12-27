@@ -13,10 +13,15 @@ ABCustomItem__sset_NULL_CUSTOM_ITEM = (v) ->
     return v
     0
 ABCustomItem__clinit = ->
+    if (ABCustomItem__sinit == 2) then return jr_clinitErroneous(jcid_ABCustomItem)
     if (ABCustomItem__sinit != 0) then return 0
     ABCustomItem__sinit := 1
-    Object__clinit()
-    ABCustomItem__sv_NULL_CUSTOM_ITEM := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        ABCustomItem__sv_NULL_CUSTOM_ITEM := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        ABCustomItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABCustomItem__initFields = (this_v) ->
@@ -24,9 +29,7 @@ ABCustomItem__initFields = (this_v) ->
     0
 ABCustomItem__s_getNullInstance_0 = ->
     ABCustomItem__clinit()
-    if ((if (ABCustomItem__sget_NULL_CUSTOM_ITEM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
-        if (jexc != 0) then return 0
+    if ((if (ABCustomItem__sget_NULL_CUSTOM_ITEM() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
     return ABCustomItem__sget_NULL_CUSTOM_ITEM()
     return 0
     0
@@ -35,7 +38,6 @@ ABCustomItem__init_3 = (this_v, p_label, p_backgroundBasicColor, p_foregroundBas
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ABCustomItem__initFields(this_v)
     return 0
     0
@@ -43,20 +45,19 @@ ABCustomItem__new_3 = (p_label, p_backgroundBasicColor, p_foregroundBasicColor) 
     ABCustomItem__clinit()
     this_v = jnew(jcid_ABCustomItem, jsize_ABCustomItem)
     ABCustomItem__init_3(this_v, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-ABCustomItem__m_setOwner_1__pO = (this_v, p_owner) ->
+ABCustomItem__m_setOwner_1__pO__xScreen = (this_v, p_owner) ->
     l_owner = p_owner
     return 0
     0
-ABCustomItem__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     return 0
     0
-ABCustomItem__m_paintUnselected_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -98,7 +99,7 @@ ABCustomItem__m_getMinimumHeight_0 = (this_v) ->
     return 0
     return 0
     0
-ABCustomItem__m_preMeasurement_1__pO = (this_v, p_graphics) ->
+ABCustomItem__m_preMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

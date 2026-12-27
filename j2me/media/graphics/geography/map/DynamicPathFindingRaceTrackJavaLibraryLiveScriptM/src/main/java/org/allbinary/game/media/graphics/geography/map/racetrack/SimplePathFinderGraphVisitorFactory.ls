@@ -18,9 +18,14 @@
 # jfield SimplePathFinderGraphVisitorFactory edgeMinimum minPathWeight maxPathWeight
 SimplePathFinderGraphVisitorFactory__sinit = 0
 SimplePathFinderGraphVisitorFactory__clinit = ->
+    if (SimplePathFinderGraphVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_SimplePathFinderGraphVisitorFactory)
     if (SimplePathFinderGraphVisitorFactory__sinit != 0) then return 0
     SimplePathFinderGraphVisitorFactory__sinit := 1
-    PathFinderGraphVisitorFactoryBase__clinit()
+    try
+        PathFinderGraphVisitorFactoryBase__clinit()
+    catch jx_clinit
+        SimplePathFinderGraphVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimplePathFinderGraphVisitorFactory__initFields = (this_v) ->
@@ -31,7 +36,6 @@ SimplePathFinderGraphVisitorFactory__init_3 = (this_v, p_edgeMinimum, p_minPathW
     l_minPathWeight = p_minPathWeight
     l_maxPathWeight = p_maxPathWeight
     PathFinderGraphVisitorFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     SimplePathFinderGraphVisitorFactory__initFields(this_v)
     SimplePathFinderGraphVisitorFactory__uset_edgeMinimum(this_v, l_edgeMinimum)
     SimplePathFinderGraphVisitorFactory__uset_minPathWeight(this_v, l_minPathWeight)
@@ -42,10 +46,9 @@ SimplePathFinderGraphVisitorFactory__new_3 = (p_edgeMinimum, p_minPathWeight, p_
     SimplePathFinderGraphVisitorFactory__clinit()
     this_v = jnew(jcid_SimplePathFinderGraphVisitorFactory, jsize_SimplePathFinderGraphVisitorFactory)
     SimplePathFinderGraphVisitorFactory__init_3(this_v, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
-    if (jexc != 0) then return 0
     return this_v
     0
-SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO = (this_v, p_geographicMapInterface) ->
+SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
     return BasePathFinderGraphVisitor__new_4(l_geographicMapInterface, SimplePathFinderGraphVisitorFactory__uget_edgeMinimum(this_v), SimplePathFinderGraphVisitorFactory__uget_minPathWeight(this_v), SimplePathFinderGraphVisitorFactory__uget_maxPathWeight(this_v))
     return 0

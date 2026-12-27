@@ -28,34 +28,34 @@ HudGraphicsPosition__sset_NULL_HUD_GRAPHICS_POSITION = (v) ->
     return v
     0
 HudGraphicsPosition__clinit = ->
+    if (HudGraphicsPosition__sinit == 2) then return jr_clinitErroneous(jcid_HudGraphicsPosition)
     if (HudGraphicsPosition__sinit != 0) then return 0
     HudGraphicsPosition__sinit := 1
-    Object__clinit()
-    HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION := HudGraphicsPosition__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 9)
+    try
+        Object__clinit()
+        HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION := HudGraphicsPosition__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 9)
+    catch jx_clinit
+        HudGraphicsPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HudGraphicsPosition__initFields = (this_v) ->
     HudGraphicsPosition__uset_point(this_v, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 HudGraphicsPosition__init_2 = (this_v, p_point, p_anchor) ->
     l_point = p_point
     l_anchor = p_anchor
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HudGraphicsPosition__initFields(this_v)
     jm_setAnchor_1__hI(this_v, l_anchor)
-    if (jexc != 0) then return 0
-    jm_setPoint_1__hO(this_v, l_point)
-    if (jexc != 0) then return 0
+    jm_setPoint_1__hO__xGPoint(this_v, l_point)
     return 0
     0
 HudGraphicsPosition__new_2 = (p_point, p_anchor) ->
     HudGraphicsPosition__clinit()
     this_v = jnew(jcid_HudGraphicsPosition, jsize_HudGraphicsPosition)
     HudGraphicsPosition__init_2(this_v, p_point, p_anchor)
-    if (jexc != 0) then return 0
     return this_v
     0
 HudGraphicsPosition__m_getAnchor_0 = (this_v) ->
@@ -71,7 +71,7 @@ HudGraphicsPosition__m_getPoint_0 = (this_v) ->
     return HudGraphicsPosition__uget_point(this_v)
     return 0
     0
-HudGraphicsPosition__m_setPoint_1__pO = (this_v, p_point) ->
+HudGraphicsPosition__m_setPoint_1__pO__xGPoint = (this_v, p_point) ->
     l_point = p_point
     HudGraphicsPosition__uset_point(this_v, l_point)
     return 0

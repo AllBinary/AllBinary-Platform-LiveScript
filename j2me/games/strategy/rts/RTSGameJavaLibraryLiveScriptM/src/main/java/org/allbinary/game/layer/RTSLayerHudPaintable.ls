@@ -28,17 +28,20 @@ RTSLayerHudPaintable__sset_instance = (v) ->
     return v
     0
 RTSLayerHudPaintable__clinit = ->
+    if (RTSLayerHudPaintable__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayerHudPaintable)
     if (RTSLayerHudPaintable__sinit != 0) then return 0
     RTSLayerHudPaintable__sinit := 1
-    SelectionHudPaintable__clinit()
-    RTSLayerHudPaintable__sv_instance := RTSLayerHudPaintable__new_0()
+    try
+        SelectionHudPaintable__clinit()
+        RTSLayerHudPaintable__sv_instance := RTSLayerHudPaintable__new_0()
+    catch jx_clinit
+        RTSLayerHudPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSLayerHudPaintable__initFields = (this_v) ->
     RTSLayerHudPaintable__uset_weaponProperties(this_v, jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__uset_rtsLayer(this_v, CollidableDestroyableDamageableLayer__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayerHudPaintable__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ RTSLayerHudPaintable__s_getInstance_0 = ->
     0
 RTSLayerHudPaintable__init_0 = (this_v) ->
     SelectionHudPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__initFields(this_v)
     return 0
     0
@@ -56,17 +58,13 @@ RTSLayerHudPaintable__new_0 = ->
     RTSLayerHudPaintable__clinit()
     this_v = jnew(jcid_RTSLayerHudPaintable, jsize_RTSLayerHudPaintable)
     RTSLayerHudPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RTSLayerHudPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    SelectionHudPaintable__m_updateMeasurement_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics(this_v, l_graphics)
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__uset_fontHeight(this_v, jm_getHeight_0(l_font))
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__uset_costY1(this_v, (ji((RTSLayerHudPaintable__uget_y(this_v) + (ji(jr_imul((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this_v)) + 1))), RTSLayerHudPaintable__uget_fontHeight(this_v))))))))
     if (jnot(AndroidUtil__s_isAndroid_0()) != 0)
         RTSLayerHudPaintable__uset_costY(this_v, RTSLayerHudPaintable__uget_costY1(this_v))
@@ -76,31 +74,25 @@ RTSLayerHudPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
     0
 RTSLayerHudPaintable__m_updateSelectionInfo_0 = (this_v) ->
     jm_setName_1__hS(this_v, jm_getName_0(jm_getRtsLayer_0(this_v)))
-    if (jexc != 0) then return 0
     l_partInterface = jr_aget(jm_getPartInterfaceArray_0(jm_getRtsLayer_0(this_v)), 0)
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__uset_weaponProperties(this_v, jm_toStringArray_0(jm_getWeaponProperties_0(l_partInterface)))
-    if (jexc != 0) then return 0
     RTSLayerHudPaintable__uset_myFontProcessor(this_v, RTSLayerHudPaintable__uget_updateMyFontProcessor(this_v))
     return 0
     0
-RTSLayerHudPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+RTSLayerHudPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    SelectionHudPaintable__m_paint_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    SelectionHudPaintable__m_paint_1__hO__xGraphics(this_v, l_graphics)
     l_size = jr_alen(RTSLayerHudPaintable__uget_weaponProperties(this_v))
     l_index = 0
-    jfirst_N77858 = 1
+    jfirst_N77940 = 1
     loop
-        if (!(jfirst_N77858 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N77858 = 0
+        if (!(jfirst_N77940 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N77940 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        jm_drawString_4__hSUUI(l_graphics, jr_aget(RTSLayerHudPaintable__uget_weaponProperties(this_v), l_index), RTSLayerHudPaintable__uget_textX(this_v), ji((RTSLayerHudPaintable__uget_y(this_v) + (ji(jr_imul((ji((l_index + 1))), RTSLayerHudPaintable__uget_fontHeight(this_v)))))), 0)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_drawString_4__hSIII(l_graphics, jr_aget(RTSLayerHudPaintable__uget_weaponProperties(this_v), l_index), RTSLayerHudPaintable__uget_textX(this_v), ji((RTSLayerHudPaintable__uget_y(this_v) + (ji(jr_imul((ji((l_index + 1))), RTSLayerHudPaintable__uget_fontHeight(this_v)))))), 0)
     return 0
     0
-RTSLayerHudPaintable__m_setRtsLayer_1__pO = (this_v, p_rtsLayer) ->
+RTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer = (this_v, p_rtsLayer) ->
     l_rtsLayer = p_rtsLayer
     RTSLayerHudPaintable__uset_rtsLayer(this_v, l_rtsLayer)
     return 0

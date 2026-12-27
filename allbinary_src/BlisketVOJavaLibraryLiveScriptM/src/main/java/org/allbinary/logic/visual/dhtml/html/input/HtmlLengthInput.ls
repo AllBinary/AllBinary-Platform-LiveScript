@@ -18,16 +18,19 @@
 # jfield HtmlLengthInput MAXLENGTH SIZE length size
 HtmlLengthInput__sinit = 0
 HtmlLengthInput__clinit = ->
+    if (HtmlLengthInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlLengthInput)
     if (HtmlLengthInput__sinit != 0) then return 0
     HtmlLengthInput__sinit := 1
-    HtmlValueInput__clinit()
+    try
+        HtmlValueInput__clinit()
+    catch jx_clinit
+        HtmlLengthInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlLengthInput__initFields = (this_v) ->
     HtmlLengthInput__uset_MAXLENGTH(this_v, jr_str(jr_lit("jls_92b0500de73a3302")))
-    if (jexc != 0) then return 0
     HtmlLengthInput__uset_SIZE(this_v, jr_str(jr_lit("jls_78f408da9cb626a2")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlLengthInput__init_5 = (this_v, p_before, p_type, p_name, p_value, p_after) ->
@@ -37,7 +40,6 @@ HtmlLengthInput__init_5 = (this_v, p_before, p_type, p_name, p_value, p_after) -
     l_value = p_value
     l_after = p_after
     HtmlValueInput__init_5(this_v, l_before, l_type, l_name, l_value, l_after)
-    if (jexc != 0) then return 0
     HtmlLengthInput__initFields(this_v)
     return 0
     0
@@ -45,23 +47,18 @@ HtmlLengthInput__new_5 = (p_before, p_type, p_name, p_value, p_after) ->
     HtmlLengthInput__clinit()
     this_v = jnew(jcid_HtmlLengthInput, jsize_HtmlLengthInput)
     HtmlLengthInput__init_5(this_v, p_before, p_type, p_name, p_value, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
-HtmlLengthInput__m_setMaxLength_1__pO = (this_v, p_length) ->
+HtmlLengthInput__m_setMaxLength_1__pO__xInteger = (this_v, p_length) ->
     l_length = p_length
     HtmlLengthInput__uset_length(this_v, jr_newString1(jm_toString_0(l_length)))
-    if (jexc != 0) then return 0
-    HtmlLengthInput__u_addAttribute_2__hSI(this_v, HtmlLengthInput__uget_MAXLENGTH(this_v), jr_alen(this_v))
-    if (jexc != 0) then return 0
+    HtmlLengthInput__u_addAttribute_2__hSS(this_v, HtmlLengthInput__uget_MAXLENGTH(this_v), HtmlLengthInput__uget_length(this_v))
     return 0
     0
-HtmlLengthInput__m_setSize_1__pO = (this_v, p_size) ->
+HtmlLengthInput__m_setSize_1__pO__xInteger = (this_v, p_size) ->
     l_size = p_size
     HtmlLengthInput__uset_size(this_v, jr_newString1(jm_toString_0(l_size)))
-    if (jexc != 0) then return 0
-    HtmlLengthInput__u_addAttribute_2__hSO(this_v, HtmlLengthInput__uget_MAXLENGTH(this_v), HtmlLengthInput__uget_size(this_v))
-    if (jexc != 0) then return 0
+    HtmlLengthInput__u_addAttribute_2__hSS(this_v, HtmlLengthInput__uget_MAXLENGTH(this_v), HtmlLengthInput__uget_size(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

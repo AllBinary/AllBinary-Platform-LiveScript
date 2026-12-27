@@ -28,41 +28,36 @@ BasicTopViewGeographicMapStrings__sset_instance = (v) ->
     return v
     0
 BasicTopViewGeographicMapStrings__clinit = ->
+    if (BasicTopViewGeographicMapStrings__sinit == 2) then return jr_clinitErroneous(jcid_BasicTopViewGeographicMapStrings)
     if (BasicTopViewGeographicMapStrings__sinit != 0) then return 0
     BasicTopViewGeographicMapStrings__sinit := 1
-    Object__clinit()
-    BasicTopViewGeographicMapStrings__sv_instance := BasicTopViewGeographicMapStrings__new_0()
+    try
+        Object__clinit()
+        BasicTopViewGeographicMapStrings__sv_instance := BasicTopViewGeographicMapStrings__new_0()
+    catch jx_clinit
+        BasicTopViewGeographicMapStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTopViewGeographicMapStrings__initFields = (this_v) ->
     BasicTopViewGeographicMapStrings__uset_DEFAULT(this_v, jr_str(jr_lit("jls_9448684f2d1baafb")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_OTHER(this_v, jr_str(jr_lit("jls_c85726709b662e21")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_WALL(this_v, jr_str(jr_lit("jls_c77491a132bb1a29")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_OFF_MAP(this_v, jr_str(jr_lit("jls_b1446b32d564530d")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_FLOOR(this_v, jr_str(jr_lit("jls_da9caf6bf2b63f40")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_DOOR(this_v, jr_str(jr_lit("jls_ba9b1107709c6a5d")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_STAIRS_UP(this_v, jr_str(jr_lit("jls_0e9b5bf8dcd73b9c")))
-    if (jexc != 0) then return 0
     BasicTopViewGeographicMapStrings__uset_STAIRS_DOWN(this_v, jr_str(jr_lit("jls_56bc281d9c26b7a2")))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTopViewGeographicMapStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicTopViewGeographicMapStrings__initFields(this_v)
     0
 BasicTopViewGeographicMapStrings__new_0 = ->
     BasicTopViewGeographicMapStrings__clinit()
     this_v = jnew(jcid_BasicTopViewGeographicMapStrings, jsize_BasicTopViewGeographicMapStrings)
     BasicTopViewGeographicMapStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTopViewGeographicMapStrings__s_getInstance_0 = ->

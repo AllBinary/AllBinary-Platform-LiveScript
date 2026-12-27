@@ -27,10 +27,15 @@ GroupData__sset_NAME = (v) ->
     return v
     0
 GroupData__clinit = ->
+    if (GroupData__sinit == 2) then return jr_clinitErroneous(jcid_GroupData)
     if (GroupData__sinit != 0) then return 0
     GroupData__sinit := 1
-    Object__clinit()
-    GroupData__sv_NAME := jr_str(jr_lit("jls_282250c5b3201919"))
+    try
+        Object__clinit()
+        GroupData__sv_NAME := jr_str(jr_lit("jls_282250c5b3201919"))
+    catch jx_clinit
+        GroupData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GroupData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GroupData__initFields = (this_v) ->
     0
 GroupData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GroupData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GroupData__new_0 = ->
     GroupData__clinit()
     this_v = jnew(jcid_GroupData, jsize_GroupData)
     GroupData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

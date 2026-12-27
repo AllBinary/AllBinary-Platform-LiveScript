@@ -17,9 +17,14 @@
 # jclass NullServiceReference extends Object
 NullServiceReference__sinit = 0
 NullServiceReference__clinit = ->
+    if (NullServiceReference__sinit == 2) then return jr_clinitErroneous(jcid_NullServiceReference)
     if (NullServiceReference__sinit != 0) then return 0
     NullServiceReference__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NullServiceReference__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullServiceReference__initFields = (this_v) ->
@@ -27,14 +32,12 @@ NullServiceReference__initFields = (this_v) ->
     0
 NullServiceReference__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullServiceReference__initFields(this_v)
     0
 NullServiceReference__new_0 = ->
     NullServiceReference__clinit()
     this_v = jnew(jcid_NullServiceReference, jsize_NullServiceReference)
     NullServiceReference__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullServiceReference__m_getProperty_1__pS = (this_v, p_key) ->
@@ -46,10 +49,9 @@ NullServiceReference__m_getPropertyKeys_0 = (this_v) ->
     return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
     return 0
     0
-NullServiceReference__m_compareTo_1__pO = (this_v, p_o) ->
+NullServiceReference__m_compareTo_1__pO__xAny = (this_v, p_o) ->
     l_o = p_o
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

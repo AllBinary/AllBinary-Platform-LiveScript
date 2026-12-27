@@ -18,9 +18,14 @@
 # jfield AllBinaryAdjustedSpriteRotationAnimation dx dy
 AllBinaryAdjustedSpriteRotationAnimation__sinit = 0
 AllBinaryAdjustedSpriteRotationAnimation__clinit = ->
+    if (AllBinaryAdjustedSpriteRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryAdjustedSpriteRotationAnimation)
     if (AllBinaryAdjustedSpriteRotationAnimation__sinit != 0) then return 0
     AllBinaryAdjustedSpriteRotationAnimation__sinit := 1
-    AllBinarySpriteRotationAnimation__clinit()
+    try
+        AllBinarySpriteRotationAnimation__clinit()
+    catch jx_clinit
+        AllBinaryAdjustedSpriteRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryAdjustedSpriteRotationAnimation__initFields = (this_v) ->
@@ -33,7 +38,6 @@ AllBinaryAdjustedSpriteRotationAnimation__init_5 = (this_v, p_sprite, p_image, p
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     AllBinarySpriteRotationAnimation__init_3(this_v, l_sprite, l_image, l_animationBehavior)
-    if (jexc != 0) then return 0
     AllBinaryAdjustedSpriteRotationAnimation__initFields(this_v)
     AllBinaryAdjustedSpriteRotationAnimation__uset_dx(this_v, l_dx)
     AllBinaryAdjustedSpriteRotationAnimation__uset_dy(this_v, l_dy)
@@ -43,17 +47,14 @@ AllBinaryAdjustedSpriteRotationAnimation__new_5 = (p_sprite, p_image, p_dx, p_dy
     AllBinaryAdjustedSpriteRotationAnimation__clinit()
     this_v = jnew(jcid_AllBinaryAdjustedSpriteRotationAnimation, jsize_AllBinaryAdjustedSpriteRotationAnimation)
     AllBinaryAdjustedSpriteRotationAnimation__init_5(this_v, p_sprite, p_image, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII = (this_v, p_g, p_x, p_y) ->
+AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_g, p_x, p_y) ->
     l_g = p_g
     l_x = p_x
     l_y = p_y
     jm_setPosition_2__hII(AllBinaryAdjustedSpriteRotationAnimation__uget_sprite(this_v), ji((l_x + AllBinaryAdjustedSpriteRotationAnimation__uget_dx(this_v))), ji((l_y + AllBinaryAdjustedSpriteRotationAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(this_v, l_g)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(this_v, l_g)
     return 0
     0
 

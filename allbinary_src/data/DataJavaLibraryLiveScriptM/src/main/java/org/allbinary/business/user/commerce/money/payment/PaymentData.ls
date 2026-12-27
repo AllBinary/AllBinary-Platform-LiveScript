@@ -247,32 +247,37 @@ PaymentData__sset_MAGNETICINKCHECKREADER = (v) ->
     return v
     0
 PaymentData__clinit = ->
+    if (PaymentData__sinit == 2) then return jr_clinitErroneous(jcid_PaymentData)
     if (PaymentData__sinit != 0) then return 0
     PaymentData__sinit := 1
-    Object__clinit()
-    PaymentData__sv_MIN := 4
-    PaymentData__sv_MAX := 19
-    PaymentData__sv_ADDNEW := jr_str(jr_lit("jls_0e1faa16842d8126"))
-    PaymentData__sv_VIEW := jr_str(jr_lit("jls_6e1b280a97cce05c"))
-    PaymentData__sv_SELECT := jr_str(jr_lit("jls_a965e463ea13cdf0"))
-    PaymentData__sv_CHANGE := jr_str(jr_lit("jls_ab52ce0a11f9ccb4"))
-    PaymentData__sv_PAYMENT := jr_str(jr_lit("jls_61b8f91fe4a718b9"))
-    PaymentData__sv_METHOD := jr_str(jr_lit("jls_12c6b6198505af20"))
-    PaymentData__sv_ID := jr_str(jr_lit("jls_5b4733d6ae36367c"))
-    PaymentData__sv_NUMBER := jr_str(jr_lit("jls_e6b3f01807e9c33e"))
-    PaymentData__sv_NAME := jr_str(jr_lit("jls_f07c486b1c430064"))
-    PaymentData__sv_TYPE := jr_str(jr_lit("jls_1eb528f66b8d9aa6"))
-    PaymentData__sv_EXPIRATION := jr_str(jr_lit("jls_2f1c61c00ed905cf"))
-    PaymentData__sv_TENDERTYPE := jr_str(jr_lit("jls_a4b5f90b430e9560"))
-    PaymentData__sv_TRANSACTIONTYPE := jr_str(jr_lit("jls_a2f31a84c641554d"))
-    PaymentData__sv_ABA := jr_str(jr_lit("jls_95e6b4d87d887b91"))
-    PaymentData__sv_ACCOUNT := jr_str(jr_lit("jls_5992a24d3212468c"))
-    PaymentData__sv_ACCOUNTTYPE := jr_str(jr_lit("jls_940a2163b96a7fee"))
-    PaymentData__sv_AUTHORIZATIONCODE := jr_str(jr_lit("jls_fd9e7c63d5a6c343"))
-    PaymentData__sv_CHECKNUMBER := jr_str(jr_lit("jls_4f9c542f77dfdfc4"))
-    PaymentData__sv_CHECKTYPE := jr_str(jr_lit("jls_6954561bb89866e4"))
-    PaymentData__sv_DRIVERSLICENSE := jr_str(jr_lit("jls_a8e6d0243b1bca58"))
-    PaymentData__sv_MAGNETICINKCHECKREADER := jr_str(jr_lit("jls_8f135a5f58ef2bb4"))
+    try
+        Object__clinit()
+        PaymentData__sv_MIN := 4
+        PaymentData__sv_MAX := 19
+        PaymentData__sv_ADDNEW := jr_str(jr_lit("jls_0e1faa16842d8126"))
+        PaymentData__sv_VIEW := jr_str(jr_lit("jls_6e1b280a97cce05c"))
+        PaymentData__sv_SELECT := jr_str(jr_lit("jls_a965e463ea13cdf0"))
+        PaymentData__sv_CHANGE := jr_str(jr_lit("jls_ab52ce0a11f9ccb4"))
+        PaymentData__sv_PAYMENT := jr_str(jr_lit("jls_61b8f91fe4a718b9"))
+        PaymentData__sv_METHOD := jr_str(jr_lit("jls_12c6b6198505af20"))
+        PaymentData__sv_ID := jr_str(jr_lit("jls_5b4733d6ae36367c"))
+        PaymentData__sv_NUMBER := jr_str(jr_lit("jls_e6b3f01807e9c33e"))
+        PaymentData__sv_NAME := jr_str(jr_lit("jls_f07c486b1c430064"))
+        PaymentData__sv_TYPE := jr_str(jr_lit("jls_1eb528f66b8d9aa6"))
+        PaymentData__sv_EXPIRATION := jr_str(jr_lit("jls_2f1c61c00ed905cf"))
+        PaymentData__sv_TENDERTYPE := jr_str(jr_lit("jls_a4b5f90b430e9560"))
+        PaymentData__sv_TRANSACTIONTYPE := jr_str(jr_lit("jls_a2f31a84c641554d"))
+        PaymentData__sv_ABA := jr_str(jr_lit("jls_95e6b4d87d887b91"))
+        PaymentData__sv_ACCOUNT := jr_str(jr_lit("jls_5992a24d3212468c"))
+        PaymentData__sv_ACCOUNTTYPE := jr_str(jr_lit("jls_940a2163b96a7fee"))
+        PaymentData__sv_AUTHORIZATIONCODE := jr_str(jr_lit("jls_fd9e7c63d5a6c343"))
+        PaymentData__sv_CHECKNUMBER := jr_str(jr_lit("jls_4f9c542f77dfdfc4"))
+        PaymentData__sv_CHECKTYPE := jr_str(jr_lit("jls_6954561bb89866e4"))
+        PaymentData__sv_DRIVERSLICENSE := jr_str(jr_lit("jls_a8e6d0243b1bca58"))
+        PaymentData__sv_MAGNETICINKCHECKREADER := jr_str(jr_lit("jls_8f135a5f58ef2bb4"))
+    catch jx_clinit
+        PaymentData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentData__initFields = (this_v) ->
@@ -280,14 +285,12 @@ PaymentData__initFields = (this_v) ->
     0
 PaymentData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PaymentData__initFields(this_v)
     0
 PaymentData__new_0 = ->
     PaymentData__clinit()
     this_v = jnew(jcid_PaymentData, jsize_PaymentData)
     PaymentData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

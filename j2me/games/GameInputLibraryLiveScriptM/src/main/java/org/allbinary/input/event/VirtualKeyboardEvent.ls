@@ -17,9 +17,14 @@
 # jclass VirtualKeyboardEvent extends AllBinaryEventObject
 VirtualKeyboardEvent__sinit = 0
 VirtualKeyboardEvent__clinit = ->
+    if (VirtualKeyboardEvent__sinit == 2) then return jr_clinitErroneous(jcid_VirtualKeyboardEvent)
     if (VirtualKeyboardEvent__sinit != 0) then return 0
     VirtualKeyboardEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        VirtualKeyboardEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VirtualKeyboardEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ VirtualKeyboardEvent__initFields = (this_v) ->
 VirtualKeyboardEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     VirtualKeyboardEvent__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ VirtualKeyboardEvent__new_1 = (p_anyType) ->
     VirtualKeyboardEvent__clinit()
     this_v = jnew(jcid_VirtualKeyboardEvent, jsize_VirtualKeyboardEvent)
     VirtualKeyboardEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 

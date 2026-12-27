@@ -18,9 +18,14 @@
 # jfield DemoGameMidletEvent demoGameMidletState
 DemoGameMidletEvent__sinit = 0
 DemoGameMidletEvent__clinit = ->
+    if (DemoGameMidletEvent__sinit == 2) then return jr_clinitErroneous(jcid_DemoGameMidletEvent)
     if (DemoGameMidletEvent__sinit != 0) then return 0
     DemoGameMidletEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        DemoGameMidletEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DemoGameMidletEvent__initFields = (this_v) ->
@@ -30,7 +35,6 @@ DemoGameMidletEvent__init_2 = (this_v, p_anyType, p_demoGameMidletState) ->
     l_anyType = p_anyType
     l_demoGameMidletState = p_demoGameMidletState
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     DemoGameMidletEvent__initFields(this_v)
     DemoGameMidletEvent__uset_demoGameMidletState(this_v, l_demoGameMidletState)
     return 0
@@ -39,16 +43,14 @@ DemoGameMidletEvent__new_2 = (p_anyType, p_demoGameMidletState) ->
     DemoGameMidletEvent__clinit()
     this_v = jnew(jcid_DemoGameMidletEvent, jsize_DemoGameMidletEvent)
     DemoGameMidletEvent__init_2(this_v, p_anyType, p_demoGameMidletState)
-    if (jexc != 0) then return 0
     return this_v
     0
-DemoGameMidletEvent__m_init_1__pO = (this_v, p_anyType) ->
+DemoGameMidletEvent__m_init_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_setSource_1__hO(this_v, l_anyType)
-    if (jexc != 0) then return 0
+    jm_setSource_1__hO__xAny(this_v, l_anyType)
     return 0
     0
-DemoGameMidletEvent__m_setDemoGameMidletState_1__pO = (this_v, p_demoGameMidletState) ->
+DemoGameMidletEvent__m_setDemoGameMidletState_1__pO__xDemoGameMidletState = (this_v, p_demoGameMidletState) ->
     l_demoGameMidletState = p_demoGameMidletState
     DemoGameMidletEvent__uset_demoGameMidletState(this_v, l_demoGameMidletState)
     return 0

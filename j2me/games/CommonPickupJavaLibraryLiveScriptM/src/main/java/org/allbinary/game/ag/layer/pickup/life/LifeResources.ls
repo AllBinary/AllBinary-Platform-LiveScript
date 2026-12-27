@@ -28,20 +28,23 @@ LifeResources__sset_SINGLETON = (v) ->
     return v
     0
 LifeResources__clinit = ->
+    if (LifeResources__sinit == 2) then return jr_clinitErroneous(jcid_LifeResources)
     if (LifeResources__sinit != 0) then return 0
     LifeResources__sinit := 1
-    Object__clinit()
-    LifeResources__sv_SINGLETON := LifeResources__new_0()
+    try
+        Object__clinit()
+        LifeResources__sv_SINGLETON := LifeResources__new_0()
+    catch jx_clinit
+        LifeResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LifeResources__initFields = (this_v) ->
     LifeResources__uset_RESOURCE(this_v, jr_str(jr_lit("jls_b6b5c4085b7229e6")))
-    if (jexc != 0) then return 0
     return 0
     0
 LifeResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LifeResources__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ LifeResources__new_0 = ->
     LifeResources__clinit()
     this_v = jnew(jcid_LifeResources, jsize_LifeResources)
     LifeResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LifeResources__s_getInstance_0 = ->

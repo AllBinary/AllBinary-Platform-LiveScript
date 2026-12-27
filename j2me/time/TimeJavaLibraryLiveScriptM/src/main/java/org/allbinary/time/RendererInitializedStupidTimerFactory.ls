@@ -27,10 +27,15 @@ RendererInitializedStupidTimerFactory__sset_instance = (v) ->
     return v
     0
 RendererInitializedStupidTimerFactory__clinit = ->
+    if (RendererInitializedStupidTimerFactory__sinit == 2) then return jr_clinitErroneous(jcid_RendererInitializedStupidTimerFactory)
     if (RendererInitializedStupidTimerFactory__sinit != 0) then return 0
     RendererInitializedStupidTimerFactory__sinit := 1
-    Object__clinit()
-    RendererInitializedStupidTimerFactory__sv_instance := StupidTimer__new_0()
+    try
+        Object__clinit()
+        RendererInitializedStupidTimerFactory__sv_instance := StupidTimer__new_0()
+    catch jx_clinit
+        RendererInitializedStupidTimerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RendererInitializedStupidTimerFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ RendererInitializedStupidTimerFactory__initFields = (this_v) ->
     0
 RendererInitializedStupidTimerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RendererInitializedStupidTimerFactory__initFields(this_v)
     0
 RendererInitializedStupidTimerFactory__new_0 = ->
     RendererInitializedStupidTimerFactory__clinit()
     this_v = jnew(jcid_RendererInitializedStupidTimerFactory, jsize_RendererInitializedStupidTimerFactory)
     RendererInitializedStupidTimerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RendererInitializedStupidTimerFactory__s_getInstance_0 = ->

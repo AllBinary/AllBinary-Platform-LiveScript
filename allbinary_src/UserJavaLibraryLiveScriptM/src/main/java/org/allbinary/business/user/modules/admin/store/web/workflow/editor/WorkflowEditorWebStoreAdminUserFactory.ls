@@ -17,9 +17,14 @@
 # jclass WorkflowEditorWebStoreAdminUserFactory extends Object implements UserFactoryInterface
 WorkflowEditorWebStoreAdminUserFactory__sinit = 0
 WorkflowEditorWebStoreAdminUserFactory__clinit = ->
+    if (WorkflowEditorWebStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_WorkflowEditorWebStoreAdminUserFactory)
     if (WorkflowEditorWebStoreAdminUserFactory__sinit != 0) then return 0
     WorkflowEditorWebStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        WorkflowEditorWebStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WorkflowEditorWebStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ WorkflowEditorWebStoreAdminUserFactory__initFields = (this_v) ->
     0
 WorkflowEditorWebStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WorkflowEditorWebStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ WorkflowEditorWebStoreAdminUserFactory__new_0 = ->
     WorkflowEditorWebStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_WorkflowEditorWebStoreAdminUserFactory, jsize_WorkflowEditorWebStoreAdminUserFactory)
     WorkflowEditorWebStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WorkflowEditorWebStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return WorkflowEditorWebStoreAdminUser__new_0()
     return 0
     0
-WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return WorkflowEditorWebStoreAdminUser__new_1(l_hashMap)
     return 0

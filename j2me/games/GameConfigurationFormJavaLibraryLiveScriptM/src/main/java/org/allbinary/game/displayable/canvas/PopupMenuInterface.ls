@@ -20,8 +20,14 @@
 # jabstract PopupMenuInterface toggleMenu_0
 PopupMenuInterface__sinit = 0
 PopupMenuInterface__clinit = ->
+    if (PopupMenuInterface__sinit == 2) then return jr_clinitErroneous(jcid_PopupMenuInterface)
     if (PopupMenuInterface__sinit != 0) then return 0
     PopupMenuInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PopupMenuInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

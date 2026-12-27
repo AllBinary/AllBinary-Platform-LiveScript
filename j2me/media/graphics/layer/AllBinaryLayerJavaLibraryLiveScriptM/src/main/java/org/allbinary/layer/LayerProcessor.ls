@@ -18,20 +18,23 @@
 # jfield LayerProcessor commonStrings layerManager
 LayerProcessor__sinit = 0
 LayerProcessor__clinit = ->
+    if (LayerProcessor__sinit == 2) then return jr_clinitErroneous(jcid_LayerProcessor)
     if (LayerProcessor__sinit != 0) then return 0
     LayerProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LayerProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerProcessor__initFields = (this_v) ->
     LayerProcessor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LayerProcessor__init_1 = (this_v, p_layerManager) ->
     l_layerManager = p_layerManager
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LayerProcessor__initFields(this_v)
     LayerProcessor__uset_layerManager(this_v, l_layerManager)
     return 0
@@ -40,42 +43,35 @@ LayerProcessor__new_1 = (p_layerManager) ->
     LayerProcessor__clinit()
     this_v = jnew(jcid_LayerProcessor, jsize_LayerProcessor)
     LayerProcessor__init_1(this_v, p_layerManager)
-    if (jexc != 0) then return 0
     return this_v
     0
-LayerProcessor__m_processAt_3__pOOI = (this_v, p_allBinaryLayerManager, p_layerInterface, p_index) ->
+LayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = (this_v, p_allBinaryLayerManager, p_layerInterface, p_index) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_index = p_index
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-LayerProcessor__m_isProcessorLayer_1__pO = (this_v, p_layerInterface) ->
+LayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 LayerProcessor__m_getLayerManager_0 = (this_v) ->
     return LayerProcessor__uget_layerManager(this_v)
     return 0
     0
-LayerProcessor__m_process_1__pO = (this_v, p_allBinaryLayerManager) ->
+LayerProcessor__m_process_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerManager = jm_getLayerManager_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_getSize_0(l_layerManager)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69925 = 1
+    jfirst_N69946 = 1
     loop
-        if (!(jfirst_N69925 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69925 = 0
+        if (!(jfirst_N69946 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69946 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        jm_processAt_3__hOOI(this_v, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, l_index), l_index)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_processAt_3__hOOI__xAllBinaryLayerManager_AllBinaryLayer_int(this_v, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, l_index), l_index)
     return 0
     0
 

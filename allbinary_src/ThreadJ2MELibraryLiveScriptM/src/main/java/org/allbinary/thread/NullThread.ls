@@ -27,10 +27,15 @@ NullThread__sset_NULL_THREAD = (v) ->
     return v
     0
 NullThread__clinit = ->
+    if (NullThread__sinit == 2) then return jr_clinitErroneous(jcid_NullThread)
     if (NullThread__sinit != 0) then return 0
     NullThread__sinit := 1
-    Object__clinit()
-    NullThread__sv_NULL_THREAD := Thread__new_0()
+    try
+        Object__clinit()
+        NullThread__sv_NULL_THREAD := Thread__new_0()
+    catch jx_clinit
+        NullThread__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullThread__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullThread__initFields = (this_v) ->
     0
 NullThread__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullThread__initFields(this_v)
     0
 NullThread__new_0 = ->
     NullThread__clinit()
     this_v = jnew(jcid_NullThread, jsize_NullThread)
     NullThread__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

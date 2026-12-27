@@ -37,11 +37,16 @@ AllBinaryMediaManager__sset_mostUsedTotal = (v) ->
     return v
     0
 AllBinaryMediaManager__clinit = ->
+    if (AllBinaryMediaManager__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryMediaManager)
     if (AllBinaryMediaManager__sinit != 0) then return 0
     AllBinaryMediaManager__sinit := 1
-    Object__clinit()
-    AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_a7724c5eab0b9fa3"))
-    AllBinaryMediaManager__sv_mostUsedTotal := 0
+    try
+        Object__clinit()
+        AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_a7724c5eab0b9fa3"))
+        AllBinaryMediaManager__sv_mostUsedTotal := 0
+    catch jx_clinit
+        AllBinaryMediaManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryMediaManager__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AllBinaryMediaManager__initFields = (this_v) ->
     0
 AllBinaryMediaManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryMediaManager__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ AllBinaryMediaManager__new_0 = ->
     AllBinaryMediaManager__clinit()
     this_v = jnew(jcid_AllBinaryMediaManager, jsize_AllBinaryMediaManager)
     AllBinaryMediaManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryMediaManager__s_isMuted_0 = ->
@@ -79,69 +82,47 @@ AllBinaryMediaManager__s_init_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonString = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
-    if (jexc != 0) then return 0
-    AllBinaryMediaManager__s_shutdown_1__hO(l_soundsFactoryInterface)
-    if (jexc != 0) then return 0
+    AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface(l_soundsFactoryInterface)
     jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str(jr_lit("jls_3621519a98122eba")))
-    if (jexc != 0) then return 0
     jm_gc_0(TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_shutdown_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonString = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_aa08f4c243a0cad2")))
-    if (jexc != 0) then return 0
     if (jm_isInitialized_0(l_soundsFactoryInterface) != 0)
         jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
-        if (jexc != 0) then return 0
         l_soundInterfaceArray = jm_getSoundInterfaceArray_0(l_soundsFactoryInterface)
-        if (jexc != 0) then return 0
         l_player = 0
         l_player2 = 0
         l_androidMediaPlayerWrapper = 0
         l_i = 0
-        jfirst_N76307 = 1
+        jfirst_N76389 = 1
         loop
-            if (!(jfirst_N76307 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N76307 = 0
+            if (!(jfirst_N76389 != 0)) then l_i = ji((l_i + 1))
+            jfirst_N76389 = 0
             if (!((if (l_i < jr_alen(l_soundInterfaceArray)) then 1 else 0) != 0)) then break
             if ((if (jr_aget(l_soundInterfaceArray, l_i) != 0) then 1 else 0) != 0)
                 l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_i))
-                if (jexc != 0) then break
                 if ((if (l_player != 0) then 1 else 0) != 0)
                     l_player2 = jm_getPlayerP_0((l_player))
-                    if (jexc != 0) then break
                     if (jisa(jclass(l_player2), jcid_AndroidMediaPlayerWrapper) != 0)
                         l_androidMediaPlayerWrapper = l_player2
-                        jm_waitForMediaPlayer_1__hU(MediaPlayerUtil__s_getInstance_0(), jm_getMediaPlayer_0(l_androidMediaPlayerWrapper))
-                        if (jexc != 0) then break
+                        jm_waitForMediaPlayer_1__hO__xMediaPlayer(MediaPlayerUtil__s_getInstance_0(), jm_getMediaPlayer_0(l_androidMediaPlayerWrapper))
                     else
                         jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_4edfda5d880b2eb6")), jr_classNameOf(l_player))))
-                        if (jexc != 0) then break
-        if (jexc != 0) then return 0
         jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
-        if (jexc != 0) then return 0
         jm_gc_0(TsUtil__s_getInstance_0())
-        if (jexc != 0) then return 0
         jm_setInitialized_1__hZ(l_soundsFactoryInterface, 0)
-        if (jexc != 0) then return 0
         AllBinaryMediaManager__sset_mostUsedTotal(0)
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_aa08f4c243a0cad2")))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_createPlayer_1__pS = (p_resource) ->
@@ -149,18 +130,19 @@ AllBinaryMediaManager__s_createPlayer_1__pS = (p_resource) ->
     l_resource = p_resource
     AllBinaryMediaManager__sset_mostUsedTotal(ji((AllBinaryMediaManager__sget_mostUsedTotal() + 1)))
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
-        loop
-            return AndroidMediaPlayerWrapper__new_1(l_resource)
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
+        try
+            loop
+                return AndroidMediaPlayerWrapper__new_1(l_resource)
+                break
+        catch jx_N77214
+            jr_caught(jx_N77214)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
-            jm_put_4__hSSSU(l_logUtil, jr_concat(jr_concat(jr_str(jr_lit("jls_2159f6500719696a")), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jr_strOfLong(AllBinaryMediaManager__sget_mostUsedTotal())), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_ddeabf4d307a47a1")), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_concat(jr_concat(jr_str(jr_lit("jls_2159f6500719696a")), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jr_strOfLong(AllBinaryMediaManager__sget_mostUsedTotal())), AllBinaryMediaManager__sget_THIS(), jr_str(jr_lit("jls_ddeabf4d307a47a1")), l_e)
             return NoPlayer__sget_NO_PLAYER()
-        if (jexc != 0) then return 0
+        if (jexc != 0) then jr_rethrow()
     else
         return NoPlayer__sget_NO_PLAYER()
     return 0
@@ -170,7 +152,6 @@ AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS = (p_stream, p_type)
     l_stream = p_stream
     l_type = p_type
     jthrow(MediaException__new_1(jr_str(jr_lit("jls_b7671c417618eb3e"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_playTone_3__pIII = (p_frequency, p_time, p_volume) ->
@@ -179,7 +160,6 @@ AllBinaryMediaManager__s_playTone_3__pIII = (p_frequency, p_time, p_volume) ->
     l_time = p_time
     l_volume = p_volume
     jthrow(MediaException__new_1(jr_str(jr_lit("jls_e8b37fd08344c067"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_isInitialized_0 = ->

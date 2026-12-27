@@ -18,9 +18,14 @@
 # jfield AllBinaryLayerFactory rectangle
 AllBinaryLayerFactory__sinit = 0
 AllBinaryLayerFactory__clinit = ->
+    if (AllBinaryLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryLayerFactory)
     if (AllBinaryLayerFactory__sinit != 0) then return 0
     AllBinaryLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AllBinaryLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryLayerFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AllBinaryLayerFactory__initFields = (this_v) ->
 AllBinaryLayerFactory__init_1 = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryLayerFactory__initFields(this_v)
     AllBinaryLayerFactory__uset_rectangle(this_v, l_rectangle)
     return 0
@@ -38,7 +42,6 @@ AllBinaryLayerFactory__new_1 = (p_rectangle) ->
     AllBinaryLayerFactory__clinit()
     this_v = jnew(jcid_AllBinaryLayerFactory, jsize_AllBinaryLayerFactory)
     AllBinaryLayerFactory__init_1(this_v, p_rectangle)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryLayerFactory__m_getInstance_0 = (this_v) ->

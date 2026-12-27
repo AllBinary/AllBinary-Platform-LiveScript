@@ -67,14 +67,19 @@ ImageActionScriptOutputData__sset_TYPES = (v) ->
     return v
     0
 ImageActionScriptOutputData__clinit = ->
+    if (ImageActionScriptOutputData__sinit == 2) then return jr_clinitErroneous(jcid_ImageActionScriptOutputData)
     if (ImageActionScriptOutputData__sinit != 0) then return 0
     ImageActionScriptOutputData__sinit := 1
-    Object__clinit()
-    ImageActionScriptOutputData__sv_NAME := jr_str(jr_lit("jls_69b2cb8c8ca20952"))
-    ImageActionScriptOutputData__sv_SAVE := jr_str(jr_lit("jls_4792b1d72eb6acb8"))
-    ImageActionScriptOutputData__sv_DISPLAY := jr_str(jr_lit("jls_f3eff8c7782101dd"))
-    ImageActionScriptOutputData__sv_TYPE := jr_str(jr_lit("jls_6029f7953ad5c255"))
-    ImageActionScriptOutputData__sv_TYPES := jr_str(jr_lit("jls_80e688c64acf1d7d"))
+    try
+        Object__clinit()
+        ImageActionScriptOutputData__sv_NAME := jr_str(jr_lit("jls_69b2cb8c8ca20952"))
+        ImageActionScriptOutputData__sv_SAVE := jr_str(jr_lit("jls_4792b1d72eb6acb8"))
+        ImageActionScriptOutputData__sv_DISPLAY := jr_str(jr_lit("jls_f3eff8c7782101dd"))
+        ImageActionScriptOutputData__sv_TYPE := jr_str(jr_lit("jls_6029f7953ad5c255"))
+        ImageActionScriptOutputData__sv_TYPES := jr_str(jr_lit("jls_80e688c64acf1d7d"))
+    catch jx_clinit
+        ImageActionScriptOutputData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageActionScriptOutputData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ ImageActionScriptOutputData__initFields = (this_v) ->
     0
 ImageActionScriptOutputData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageActionScriptOutputData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ ImageActionScriptOutputData__new_0 = ->
     ImageActionScriptOutputData__clinit()
     this_v = jnew(jcid_ImageActionScriptOutputData, jsize_ImageActionScriptOutputData)
     ImageActionScriptOutputData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,9 +18,14 @@
 # jfield AbFileOutputStream fileOutputStream
 AbFileOutputStream__sinit = 0
 AbFileOutputStream__clinit = ->
+    if (AbFileOutputStream__sinit == 2) then return jr_clinitErroneous(jcid_AbFileOutputStream)
     if (AbFileOutputStream__sinit != 0) then return 0
     AbFileOutputStream__sinit := 1
-    OutputStream__clinit()
+    try
+        OutputStream__clinit()
+    catch jx_clinit
+        AbFileOutputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileOutputStream__initFields = (this_v) ->
@@ -29,7 +34,7 @@ AbFileOutputStream__initFields = (this_v) ->
 AbFileOutputStream__s_createFromAbFile_1__pO = (p_file) ->
     AbFileOutputStream__clinit()
     l_file = p_file
-    return AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO(l_file)))
+    return AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)))
     return 0
     0
 AbFileOutputStream__s_createFromAbFileAppend_2__pOZ = (p_file, p_append) ->
@@ -55,7 +60,6 @@ AbFileOutputStream__s_createFromFilePathAppend_2__pSZ = (p_name, p_append) ->
 AbFileOutputStream__init_1 = (this_v, p_fileOutputStream) ->
     l_fileOutputStream = p_fileOutputStream
     OutputStream__init_0(this_v)
-    if (jexc != 0) then return 0
     AbFileOutputStream__initFields(this_v)
     AbFileOutputStream__uset_fileOutputStream(this_v, l_fileOutputStream)
     return 0
@@ -64,36 +68,31 @@ AbFileOutputStream__new_1 = (p_fileOutputStream) ->
     AbFileOutputStream__clinit()
     this_v = jnew(jcid_AbFileOutputStream, jsize_AbFileOutputStream)
     AbFileOutputStream__init_1(this_v, p_fileOutputStream)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFileOutputStream__m_close_0 = (this_v) ->
     jm_close_0(AbFileOutputStream__uget_fileOutputStream(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileOutputStream__m_getChannel_0 = (this_v) ->
     return jm_getChannel_0(AbFileOutputStream__uget_fileOutputStream(this_v))
     return 0
     0
-AbFileOutputStream__m_write_1__pA = (this_v, p_buffer) ->
+AbFileOutputStream__m_write_1__pA__xbyteA = (this_v, p_buffer) ->
     l_buffer = p_buffer
-    jm_write_1__hA(AbFileOutputStream__uget_fileOutputStream(this_v), l_buffer)
-    if (jexc != 0) then return 0
+    jm_write_1__hA__xbyteA(AbFileOutputStream__uget_fileOutputStream(this_v), l_buffer)
     return 0
     0
-AbFileOutputStream__m_write_3__pAII = (this_v, p_buffer, p_offset, p_count) ->
+AbFileOutputStream__m_write_3__pAII__xbyteA_int_int = (this_v, p_buffer, p_offset, p_count) ->
     l_buffer = p_buffer
     l_offset = p_offset
     l_count = p_count
-    jm_write_3__hAII(AbFileOutputStream__uget_fileOutputStream(this_v), l_buffer, l_offset, l_count)
-    if (jexc != 0) then return 0
+    jm_write_3__hAII__xbyteA_int_int(AbFileOutputStream__uget_fileOutputStream(this_v), l_buffer, l_offset, l_count)
     return 0
     0
 AbFileOutputStream__m_write_1__pI = (this_v, p_b) ->
     l_b = p_b
     jm_write_1__hI(AbFileOutputStream__uget_fileOutputStream(this_v), l_b)
-    if (jexc != 0) then return 0
     return 0
     0
 

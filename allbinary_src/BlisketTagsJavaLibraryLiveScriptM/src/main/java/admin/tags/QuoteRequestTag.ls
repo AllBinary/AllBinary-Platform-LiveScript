@@ -18,31 +18,31 @@
 # jfield QuoteRequestTag logUtil storeName
 QuoteRequestTag__sinit = 0
 QuoteRequestTag__clinit = ->
+    if (QuoteRequestTag__sinit == 2) then return jr_clinitErroneous(jcid_QuoteRequestTag)
     if (QuoteRequestTag__sinit != 0) then return 0
     QuoteRequestTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        QuoteRequestTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 QuoteRequestTag__initFields = (this_v) ->
     QuoteRequestTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 QuoteRequestTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     QuoteRequestTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, QuoteHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, QuoteRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xQuoteHelperFactory(this_v, QuoteHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xQuoteRequestHelperFactory(this_v, QuoteRequestHelperFactory__new_0())
     return 0
     0
 QuoteRequestTag__new_0 = ->
     QuoteRequestTag__clinit()
     this_v = jnew(jcid_QuoteRequestTag, jsize_QuoteRequestTag)
     QuoteRequestTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 QuoteRequestTag__m_setStoreName_1__pS = (this_v, p_storeName) ->
@@ -51,59 +51,54 @@ QuoteRequestTag__m_setStoreName_1__pS = (this_v, p_storeName) ->
     return 0
     0
 QuoteRequestTag__m_email_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hUU(QuoteHelperFactory__new_0(), jm_getPropertiesHashMap_0(this_v), QuoteRequestTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_helperClass = jr_classNameOf(l_anyType)
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_5588adda2e7f62a4")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(QuoteHelperFactory__new_0(), jm_getPropertiesHashMap_0(this_v), QuoteRequestTag__uget_pageContext(this_v))
+            l_helperClass = jr_classNameOf(l_anyType)
+            l_method = jm_getMethod_2__hSN(l_helperClass, jr_str(jr_lit("jls_5588adda2e7f62a4")), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N70205
+        jr_caught(jx_N70205)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_b66d37f6d9d8f5db"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(QuoteRequestTag__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0d5d5fa687d9cc96")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_QuoteRequestTag_String_Exception(QuoteRequestTag__uget_logUtil(this_v), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0d5d5fa687d9cc96")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 QuoteRequestTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), QuoteRequestTag__uget_storeName(this_v))
-            if (jexc != 0) then break
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jr_str(jr_lit("jls_2dabda8bfbd2927f"))) == 0) then 1 else 0) != 0)
-                jm_email_0(this_v)
-                if (jexc != 0) then break
-                return QuoteRequestTag__uget_EVAL_BODY_INCLUDE(this_v)
-            else
-                return TableTag__m_doStartTag_0(this_v)
-        return QuoteRequestTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()), QuoteRequestTag__uget_storeName(this_v))
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jr_str(jr_lit("jls_2dabda8bfbd2927f"))) == 0) then 1 else 0) != 0)
+                    jm_email_0(this_v)
+                    return QuoteRequestTag__uget_EVAL_BODY_INCLUDE(this_v)
+                else
+                    return TableTag__m_doStartTag_0(this_v)
+            return QuoteRequestTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N70739
+        jr_caught(jx_N70739)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(QuoteRequestTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(QuoteRequestTag__uget_pageContext(this_v), l_e)
         return QuoteRequestTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(QuoteRequestTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(QuoteRequestTag__uget_pageContext(this_v), l_e)
         return QuoteRequestTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

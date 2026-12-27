@@ -18,55 +18,51 @@
 # jfield StoreTagWorkFlowHelper logUtil abeClientInformation storeWorkFlowInterface
 StoreTagWorkFlowHelper__sinit = 0
 StoreTagWorkFlowHelper__clinit = ->
+    if (StoreTagWorkFlowHelper__sinit == 2) then return jr_clinitErroneous(jcid_StoreTagWorkFlowHelper)
     if (StoreTagWorkFlowHelper__sinit != 0) then return 0
     StoreTagWorkFlowHelper__sinit := 1
-    TagHelper__clinit()
+    try
+        TagHelper__clinit()
+    catch jx_clinit
+        StoreTagWorkFlowHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreTagWorkFlowHelper__initFields = (this_v) ->
     StoreTagWorkFlowHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreTagWorkFlowHelper__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreTagWorkFlowHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreTagWorkFlowHelper__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_92fc3bd93cfe52f7")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_a95e8a1ad17d697d")))
-        if (jexc != 0) then return 0
-    StoreTagWorkFlowHelper__uset_storeWorkFlowInterface(this_v, jm_getInstance_3__hOOO(StoreTagWorkFlowFactory__s_getInstance_0(), StoreTagWorkFlowHelper__uget_abeClientInformation(this_v), l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreTagWorkFlowHelper_String(StoreTagWorkFlowHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_92fc3bd93cfe52f7")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_a95e8a1ad17d697d")))
+    StoreTagWorkFlowHelper__uset_storeWorkFlowInterface(this_v, jm_getInstance_3__hOOO__xAbeClientInformationInterface_HashMap_PageContext(StoreTagWorkFlowFactory__s_getInstance_0(), StoreTagWorkFlowHelper__uget_abeClientInformation(this_v), l_hashMap, l_pageContext))
     return 0
     0
 StoreTagWorkFlowHelper__new_2 = (p_hashMap, p_pageContext) ->
     StoreTagWorkFlowHelper__clinit()
     this_v = jnew(jcid_StoreTagWorkFlowHelper, jsize_StoreTagWorkFlowHelper)
     StoreTagWorkFlowHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreTagWorkFlowHelper__m_process_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_32ef4ece815499a4")), this_v, jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreTagWorkFlowHelper_String(StoreTagWorkFlowHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_32ef4ece815499a4")), this_v, jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings(this_v)))
+            return jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface(this_v))
+            break
+    catch jx_N69834
+        jr_caught(jx_N69834)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_fc61cd24d2fc7754"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreTagWorkFlowHelper__uget_logUtil(this_v), jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreTagWorkFlowHelper_String_Exception(StoreTagWorkFlowHelper__uget_logUtil(this_v), jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

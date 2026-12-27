@@ -38,22 +38,23 @@ MotionGestureEvent__sset_HASHCODE = (v) ->
     return v
     0
 MotionGestureEvent__clinit = ->
+    if (MotionGestureEvent__sinit == 2) then return jr_clinitErroneous(jcid_MotionGestureEvent)
     if (MotionGestureEvent__sinit != 0) then return 0
     MotionGestureEvent__sinit := 1
-    AllBinaryEventObject__clinit()
-    MotionGestureEvent__sv_PREVIOUS := jr_str(jr_lit("jls_0b8def54fef70201"))
-    MotionGestureEvent__sv_HASHCODE := jr_str(jr_lit("jls_e835260d1b25e672"))
+    try
+        AllBinaryEventObject__clinit()
+        MotionGestureEvent__sv_PREVIOUS := jr_str(jr_lit("jls_0b8def54fef70201"))
+        MotionGestureEvent__sv_HASHCODE := jr_str(jr_lit("jls_e835260d1b25e672"))
+    catch jx_clinit
+        MotionGestureEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionGestureEvent__initFields = (this_v) ->
     MotionGestureEvent__uset_motionGesture(this_v, jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     MotionGestureEvent__uset_previousPoint(this_v, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     MotionGestureEvent__uset_currentPoint(this_v, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     MotionGestureEvent__uset_commonLabels(this_v, CommonLabels__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MotionGestureEvent__init_3 = (this_v, p_source, p_id, p_motionGesture) ->
@@ -61,25 +62,22 @@ MotionGestureEvent__init_3 = (this_v, p_source, p_id, p_motionGesture) ->
     l_id = p_id
     l_motionGesture = p_motionGesture
     AllBinaryEventObject__init_1(this_v, l_source)
-    if (jexc != 0) then return 0
     MotionGestureEvent__initFields(this_v)
     MotionGestureEvent__uset_id(this_v, l_id)
-    jm_setMotionGesture_1__hO(this_v, l_motionGesture)
-    if (jexc != 0) then return 0
+    jm_setMotionGesture_1__hO__xMotionGestureInput(this_v, l_motionGesture)
     return 0
     0
 MotionGestureEvent__new_3 = (p_source, p_id, p_motionGesture) ->
     MotionGestureEvent__clinit()
     this_v = jnew(jcid_MotionGestureEvent, jsize_MotionGestureEvent)
     MotionGestureEvent__init_3(this_v, p_source, p_id, p_motionGesture)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionGestureEvent__m_getMotionGesture_0 = (this_v) ->
     return MotionGestureEvent__uget_motionGesture(this_v)
     return 0
     0
-MotionGestureEvent__m_setMotionGesture_1__pO = (this_v, p_motionGesture) ->
+MotionGestureEvent__m_setMotionGesture_1__pO__xMotionGestureInput = (this_v, p_motionGesture) ->
     l_motionGesture = p_motionGesture
     MotionGestureEvent__uset_motionGesture(this_v, l_motionGesture)
     return 0
@@ -88,7 +86,7 @@ MotionGestureEvent__m_getPreviousPoint_0 = (this_v) ->
     return MotionGestureEvent__uget_previousPoint(this_v)
     return 0
     0
-MotionGestureEvent__m_setPreviousPoint_1__pO = (this_v, p_previousPoint) ->
+MotionGestureEvent__m_setPreviousPoint_1__pO__xGPoint = (this_v, p_previousPoint) ->
     l_previousPoint = p_previousPoint
     MotionGestureEvent__uset_previousPoint(this_v, l_previousPoint)
     return 0
@@ -97,30 +95,21 @@ MotionGestureEvent__m_getCurrentPoint_0 = (this_v) ->
     return MotionGestureEvent__uget_currentPoint(this_v)
     return 0
     0
-MotionGestureEvent__m_setCurrentPoint_1__pO = (this_v, p_currentPoint) ->
+MotionGestureEvent__m_setCurrentPoint_1__pO__xGPoint = (this_v, p_currentPoint) ->
     l_currentPoint = p_currentPoint
     MotionGestureEvent__uset_currentPoint(this_v, l_currentPoint)
     return 0
     0
 MotionGestureEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_motionGesture(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xMotionGestureInput(l_stringUtil, MotionGestureEvent__uget_motionGesture(this_v)))
     jm_append_1__hS(l_stringBuffer, jgetf_CURRENT(MotionGestureEvent__uget_commonLabels(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_currentPoint(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGPoint(l_stringUtil, MotionGestureEvent__uget_currentPoint(this_v)))
     jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_PREVIOUS())
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, MotionGestureEvent__uget_previousPoint(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGPoint(l_stringUtil, MotionGestureEvent__uget_previousPoint(this_v)))
     jm_append_1__hS(l_stringBuffer, MotionGestureEvent__sget_HASHCODE())
-    if (jexc != 0) then return 0
-    jm_appendint_1__hI(l_stringBuffer, jm_hashCode_1__hO(TsUtil__s_getInstance_0(), this_v))
-    if (jexc != 0) then return 0
+    jm_appendint_1__hI(l_stringBuffer, jm_hashCode_1__hO__xMotionGestureEvent(TsUtil__s_getInstance_0(), this_v))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

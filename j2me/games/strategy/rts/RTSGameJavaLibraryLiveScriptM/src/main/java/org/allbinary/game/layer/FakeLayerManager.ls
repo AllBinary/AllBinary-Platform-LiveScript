@@ -17,22 +17,24 @@
 # jfield FakeLayerManager geographicMapInterfaceArray cachedGeographicMapCellTypes
 FakeLayerManager__sinit = 0
 FakeLayerManager__clinit = ->
+    if (FakeLayerManager__sinit == 2) then return jr_clinitErroneous(jcid_FakeLayerManager)
     if (FakeLayerManager__sinit != 0) then return 0
     FakeLayerManager__sinit := 1
-    AllBinaryGameLayerManager__clinit()
+    try
+        AllBinaryGameLayerManager__clinit()
+    catch jx_clinit
+        FakeLayerManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FakeLayerManager__initFields = (this_v) ->
     FakeLayerManager__uset_geographicMapInterfaceArray(this_v, BasicGeographicMap__sget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY())
-    if (jexc != 0) then return 0
     FakeLayerManager__uset_cachedGeographicMapCellTypes(this_v, GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY())
-    if (jexc != 0) then return 0
     return 0
     0
 FakeLayerManager__init_1 = (this_v, p_gameInfo) ->
     l_gameInfo = p_gameInfo
     AllBinaryGameLayerManager__init_3(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()), l_gameInfo)
-    if (jexc != 0) then return 0
     FakeLayerManager__initFields(this_v)
     return 0
     0
@@ -40,18 +42,16 @@ FakeLayerManager__new_1 = (p_gameInfo) ->
     FakeLayerManager__clinit()
     this_v = jnew(jcid_FakeLayerManager, jsize_FakeLayerManager)
     FakeLayerManager__init_1(this_v, p_gameInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 FakeLayerManager__m_getGeographicMapInterface_0 = (this_v) ->
     return FakeLayerManager__uget_geographicMapInterfaceArray(this_v)
     return 0
     0
-FakeLayerManager__m_setGeographicMapInterface_1__pA = (this_v, p_geographicMapInterfaceArray) ->
+FakeLayerManager__m_setGeographicMapInterface_1__pA__xBasicGeographicMapA = (this_v, p_geographicMapInterfaceArray) ->
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     FakeLayerManager__uset_geographicMapInterfaceArray(this_v, l_geographicMapInterfaceArray)
     FakeLayerManager__uset_cachedGeographicMapCellTypes(this_v, jr_newArray(jr_alen(FakeLayerManager__uget_geographicMapInterfaceArray(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 FakeLayerManager__m_geographicMapCellTypeArray_0 = (this_v) ->

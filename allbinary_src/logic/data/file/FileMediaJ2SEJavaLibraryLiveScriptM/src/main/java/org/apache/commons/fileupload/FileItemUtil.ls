@@ -14,29 +14,30 @@ FileItemUtil__sset_instance = (v) ->
     return v
     0
 FileItemUtil__clinit = ->
+    if (FileItemUtil__sinit == 2) then return jr_clinitErroneous(jcid_FileItemUtil)
     if (FileItemUtil__sinit != 0) then return 0
     FileItemUtil__sinit := 1
-    Object__clinit()
-    FileItemUtil__sv_instance := FileItemUtil__new_0()
+    try
+        Object__clinit()
+        FileItemUtil__sv_instance := FileItemUtil__new_0()
+    catch jx_clinit
+        FileItemUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileItemUtil__initFields = (this_v) ->
     FileItemUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     FileItemUtil__uset_DEFAULT_CHARSET(this_v, jr_str(jr_lit("jls_d73b78b716ef63ad")))
-    if (jexc != 0) then return 0
     return 0
     0
 FileItemUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FileItemUtil__initFields(this_v)
     0
 FileItemUtil__new_0 = ->
     FileItemUtil__clinit()
     this_v = jnew(jcid_FileItemUtil, jsize_FileItemUtil)
     FileItemUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileItemUtil__s_getInstance_0 = ->
@@ -44,62 +45,53 @@ FileItemUtil__s_getInstance_0 = ->
     return FileItemUtil__sget_instance()
     return 0
     0
-FileItemUtil__m_getString_1__pA = (this_v, p_byteArray) ->
+FileItemUtil__m_getString_1__pA__xbyteA = (this_v, p_byteArray) ->
     l_byteArray = p_byteArray
     return jr_newString1(l_byteArray)
     return 0
     0
-FileItemUtil__m_getString_1__pO = (this_v, p_fileItem) ->
+FileItemUtil__m_getString_1__pO__xFileItemStream = (this_v, p_fileItem) ->
     l_fileItem = p_fileItem
-    return jr_newString1(jm_getBytes_1__hO(this_v, l_fileItem))
+    return jr_newString1(jm_getBytes_1__hO__xFileItemStream(this_v, l_fileItem))
     return 0
     0
-FileItemUtil__m_getBytes_1__pO = (this_v, p_fileItem) ->
+FileItemUtil__m_getBytes_1__pO__xFileItemStream = (this_v, p_fileItem) ->
     l_fileItem = p_fileItem
     l_streamUtil = StreamUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_inputStream = 0
     l_outputStream = 0
-    loop
-        l_inputStream = jm_openStream_0(l_fileItem)
-        if (jexc != 0) then break
-        l_outputStream = ByteArrayOutputStream__new_0()
-        if (jexc != 0) then break
-        if (jm_isFormField_0(l_fileItem) != 0)
-            jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_370cf8a8d7843638")), jr_strOf(jm_getFieldName_0(l_fileItem))), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
-            if (jexc != 0) then break
-        else
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_79cdb9211fbf011b")))
-            if (jexc != 0) then break
-            jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_88b69ea2537b6254")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(FileItemUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
-            if (jexc != 0) then break
-        l_outputStream = jm_get_3__hOOA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384))
-        if (jexc != 0) then break
-        return jm_toByteArray_0(l_outputStream)
-        break
-    jsave_N70239 = jexc
-    jexc := 0
-    jm_close_1__hO(l_streamUtil, l_outputStream)
-    if (jexc != 0) then return 0
-    jm_close_1__hO(l_streamUtil, l_inputStream)
-    if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N70239
-    if (jexc != 0) then return 0
+    try
+        try
+            loop
+                l_inputStream = jm_openStream_0(l_fileItem)
+                l_outputStream = ByteArrayOutputStream__new_0()
+                if (jm_isFormField_0(l_fileItem) != 0)
+                    jm_putF_3__hSOS__xString_FileItemUtil_String(FileItemUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_370cf8a8d7843638")), jr_strOf(jm_getFieldName_0(l_fileItem))), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
+                else
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_79cdb9211fbf011b")))
+                    jm_append_1__hU(l_stringBuffer, jm_getFieldName_0(l_fileItem))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_88b69ea2537b6254")))
+                    jm_append_1__hS(l_stringBuffer, jm_getName_0(l_fileItem))
+                    jm_putF_3__hSOS__xString_FileItemUtil_String(FileItemUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
+                l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(l_streamUtil, l_inputStream, l_outputStream, jr_newArray(16384))
+                return jm_toByteArray_0(l_outputStream)
+                break
+        catch jx_N70253
+            jr_caught(jx_N70253)
+    finally
+        jsave_N70253 = jexc
+        jexc := 0
+        jm_close_1__hO__xByteArrayOutputStream(l_streamUtil, l_outputStream)
+        jm_close_1__hO__xInputStream(l_streamUtil, l_inputStream)
+        if (jexc == 0) then jexc := jsave_N70253
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-FileItemUtil__m_write_2__pOO = (this_v, p_fileItem, p_file) ->
+FileItemUtil__m_write_2__pOO__xFileItem_AbFile = (this_v, p_fileItem, p_file) ->
     l_fileItem = p_fileItem
     l_file = p_file
-    jm_write_1__hU(l_fileItem, AbFileNativeUtil__s_get_1__hO(l_file))
-    if (jexc != 0) then return 0
+    jm_write_1__hO__xFile(l_fileItem, AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -13,10 +13,15 @@ PolygonRasterizer__sset_instance = (v) ->
     return v
     0
 PolygonRasterizer__clinit = ->
+    if (PolygonRasterizer__sinit == 2) then return jr_clinitErroneous(jcid_PolygonRasterizer)
     if (PolygonRasterizer__sinit != 0) then return 0
     PolygonRasterizer__sinit := 1
-    Object__clinit()
-    PolygonRasterizer__sv_instance := PolygonRasterizer__new_0()
+    try
+        Object__clinit()
+        PolygonRasterizer__sv_instance := PolygonRasterizer__new_0()
+    catch jx_clinit
+        PolygonRasterizer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PolygonRasterizer__initFields = (this_v) ->
@@ -24,14 +29,12 @@ PolygonRasterizer__initFields = (this_v) ->
     0
 PolygonRasterizer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PolygonRasterizer__initFields(this_v)
     0
 PolygonRasterizer__new_0 = ->
     PolygonRasterizer__clinit()
     this_v = jnew(jcid_PolygonRasterizer, jsize_PolygonRasterizer)
     PolygonRasterizer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PolygonRasterizer__s_getInstance_0 = ->
@@ -39,30 +42,26 @@ PolygonRasterizer__s_getInstance_0 = ->
     return PolygonRasterizer__sget_instance()
     return 0
     0
-PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = (this_v, p_svgPath, p_pathX, p_pathY, p_pixelBuffer, p_width, p_height) ->
+PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = (this_v, p_svgPath, p_pathX, p_pathY, p_pixelBuffer, p_width, p_height) ->
     l_svgPath = p_svgPath
     l_pathX = p_pathX
     l_pathY = p_pathY
     l_pixelBuffer = p_pixelBuffer
     l_width = p_width
     l_height = p_height
-    l_pointCount = PathParser__s_parsePath_4__hSAAI(l_svgPath, l_pathX, l_pathY, jr_alen(l_pathX))
-    if (jexc != 0) then return 0
+    l_pointCount = PathParser__s_parsePath_4__hSAAI__xString_intA_intA_int(l_svgPath, l_pathX, l_pathY, jr_alen(l_pathX))
     l_i = 0
-    jfirst_N66171 = 1
+    jfirst_N66157 = 1
     loop
-        if (!(jfirst_N66171 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N66171 = 0
+        if (!(jfirst_N66157 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N66157 = 0
         if (!((if (l_i < jr_alen(l_pixelBuffer)) then 1 else 0) != 0)) then break
         jr_aset(l_pixelBuffer, l_i, ji(4294967295))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    jm_fillPolygon_7__hAAIAIII(PolygonRasterizer__s_getInstance_0(), l_pathX, l_pathY, l_pointCount, l_pixelBuffer, l_width, l_height, ji(4294902015))
-    if (jexc != 0) then return 0
+    jm_fillPolygon_7__hAAIAIII__xintA_intA_int_intA_int_int_int(PolygonRasterizer__s_getInstance_0(), l_pathX, l_pathY, l_pointCount, l_pixelBuffer, l_width, l_height, ji(4294902015))
     return l_pixelBuffer
     return 0
     0
-PolygonRasterizer__m_fillPolygon_7__pAAIAIII = (this_v, p_polyX, p_polyY, p_numPoints, p_buffer, p_width, p_height, p_colorRGB) ->
+PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = (this_v, p_polyX, p_polyY, p_numPoints, p_buffer, p_width, p_height, p_colorRGB) ->
     l_polyX = p_polyX
     l_polyY = p_polyY
     l_numPoints = p_numPoints
@@ -72,121 +71,91 @@ PolygonRasterizer__m_fillPolygon_7__pAAIAIII = (this_v, p_polyX, p_polyY, p_numP
     l_colorRGB = p_colorRGB
     if ((if (l_numPoints < 3) then 1 else 0) != 0) then return 0
     l_fixedPoint = FixedPoint__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_x = jr_newArray(l_numPoints)
-    if (jexc != 0) then return 0
     l_y = jr_newArray(l_numPoints)
-    if (jexc != 0) then return 0
     l_minY = l_height
     l_maxY = 0
     l_i = 0
-    jfirst_N66781 = 1
+    jfirst_N66767 = 1
     loop
-        if (!(jfirst_N66781 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N66781 = 0
+        if (!(jfirst_N66767 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N66767 = 0
         if (!((if (l_i < l_numPoints) then 1 else 0) != 0)) then break
         jr_aset(l_x, l_i, jm_toInt_1__hI(l_fixedPoint, jr_aget(l_polyX, l_i)))
-        if (jexc != 0) then break
         jr_aset(l_y, l_i, jm_toInt_1__hI(l_fixedPoint, jr_aget(l_polyY, l_i)))
-        if (jexc != 0) then break
-        if ((if (jr_aget(l_y, l_i) < l_minY) then 1 else 0) != 0)
-            l_minY = jr_aget(l_y, l_i)
-            if (jexc != 0) then break
-        if ((if (jr_aget(l_y, l_i) > l_maxY) then 1 else 0) != 0)
-            l_maxY = jr_aget(l_y, l_i)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (jr_aget(l_y, l_i) < l_minY) then 1 else 0) != 0) then l_minY = jr_aget(l_y, l_i)
+        if ((if (jr_aget(l_y, l_i) > l_maxY) then 1 else 0) != 0) then l_maxY = jr_aget(l_y, l_i)
     if ((if (l_minY < 0) then 1 else 0) != 0) then l_minY = 0
     if ((if (l_maxY >= l_height) then 1 else 0) != 0) then l_maxY = ji((l_height - 1))
     l_scanlineX = jr_newArray(l_numPoints)
-    if (jexc != 0) then return 0
     l_scanY = l_minY
-    jfirst_N67299 = 1
+    jfirst_N67285 = 1
     loop
-        if (!(jfirst_N67299 != 0)) then l_scanY = ji((l_scanY + 1))
-        jfirst_N67299 = 0
+        if (!(jfirst_N67285 != 0)) then l_scanY = ji((l_scanY + 1))
+        jfirst_N67285 = 0
         if (!((if (l_scanY <= l_maxY) then 1 else 0) != 0)) then break
         l_intersectCount = 0
         l_i = 0
-        jfirst_N67334 = 1
+        jfirst_N67320 = 1
         loop
-            if (!(jfirst_N67334 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N67334 = 0
+            if (!(jfirst_N67320 != 0)) then l_i = ji((l_i + 1))
+            jfirst_N67320 = 0
             if (!((if (l_i < l_numPoints) then 1 else 0) != 0)) then break
             l_next = jirem((ji((l_i + 1))), l_numPoints)
             l_x1 = jr_aget(l_x, l_i)
             l_y1 = jr_aget(l_y, l_i)
-            if (jexc != 0) then break
             l_x2 = jr_aget(l_x, l_next)
             l_y2 = jr_aget(l_y, l_next)
-            if (jexc != 0) then break
             if ((if ((((if (((if (l_y1 < l_scanY) then 1 else 0) != 0) && ((if (l_y2 >= l_scanY) then 1 else 0) != 0)) then 1 else 0)) != 0) || (((if (((if (l_y2 < l_scanY) then 1 else 0) != 0) && ((if (l_y1 >= l_scanY) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0)
                 if ((if (l_y2 != l_y1) then 1 else 0) != 0)
                     l_interX = ji((l_x1 + jidiv(ji(jr_imul((ji((l_scanY - l_y1))), (ji((l_x2 - l_x1))))), (ji((l_y2 - l_y1))))))
                     jr_aset(l_scanlineX, ji((l_intersectCount = ji(l_intersectCount + 1)) - 1), l_interX)
-                    if (jexc != 0) then break
-        if (jexc != 0) then break
         l_i = 0
-        jfirst_N67936 = 1
+        jfirst_N67922 = 1
         loop
-            if (!(jfirst_N67936 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N67936 = 0
+            if (!(jfirst_N67922 != 0)) then l_i = ji((l_i + 1))
+            jfirst_N67922 = 0
             if (!((if (l_i < ji((l_intersectCount - 1))) then 1 else 0) != 0)) then break
             l_j = ji((l_i + 1))
-            jfirst_N67944 = 1
+            jfirst_N67930 = 1
             loop
-                if (!(jfirst_N67944 != 0)) then l_j = ji((l_j + 1))
-                jfirst_N67944 = 0
+                if (!(jfirst_N67930 != 0)) then l_j = ji((l_j + 1))
+                jfirst_N67930 = 0
                 if (!((if (l_j < l_intersectCount) then 1 else 0) != 0)) then break
                 if ((if (jr_aget(l_scanlineX, l_i) > jr_aget(l_scanlineX, l_j)) then 1 else 0) != 0)
                     l_temp = jr_aget(l_scanlineX, l_i)
-                    if (jexc != 0) then break
                     jr_aset(l_scanlineX, l_i, jr_aget(l_scanlineX, l_j))
-                    if (jexc != 0) then break
                     jr_aset(l_scanlineX, l_j, l_temp)
-                    if (jexc != 0) then break
-            if (jexc != 0) then break
-        if (jexc != 0) then break
         l_i = 0
-        jfirst_N68295 = 1
+        jfirst_N68281 = 1
         loop
-            if (!(jfirst_N68295 != 0)) then l_i = ji((l_i + 2))
-            jfirst_N68295 = 0
+            if (!(jfirst_N68281 != 0)) then l_i = ji((l_i + 2))
+            jfirst_N68281 = 0
             if (!((if (l_i < l_intersectCount) then 1 else 0) != 0)) then break
             if ((if (ji((l_i + 1)) >= l_intersectCount) then 1 else 0) != 0) then break
             l_startX = jr_aget(l_scanlineX, l_i)
-            if (jexc != 0) then break
             l_endX = jr_aget(l_scanlineX, ji((l_i + 1)))
-            if (jexc != 0) then break
             if ((if (l_startX < 0) then 1 else 0) != 0) then l_startX = 0
             if ((if (l_endX >= l_width) then 1 else 0) != 0) then l_endX = ji((l_width - 1))
             l_rowOffset = ji(jr_imul(l_scanY, l_width))
             l_pixelX = l_startX
-            jfirst_N68580 = 1
+            jfirst_N68566 = 1
             loop
-                if (!(jfirst_N68580 != 0)) then l_pixelX = ji((l_pixelX + 1))
-                jfirst_N68580 = 0
+                if (!(jfirst_N68566 != 0)) then l_pixelX = ji((l_pixelX + 1))
+                jfirst_N68566 = 0
                 if (!((if (l_pixelX <= l_endX) then 1 else 0) != 0)) then break
                 jr_aset(l_buffer, ji((l_rowOffset + l_pixelX)), l_colorRGB)
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
-PolygonRasterizer__m_main_1__pA = (this_v, p_args) ->
+PolygonRasterizer__m_main_1__pA__xStringA = (this_v, p_args) ->
     l_args = p_args
     l_width = 100
     l_height = 100
     l_pathX = jr_newArray(200)
-    if (jexc != 0) then return 0
     l_pathY = jr_newArray(200)
-    if (jexc != 0) then return 0
     l_pixelBuffer = jr_newArray(ji(jr_imul(l_width, l_height)))
-    if (jexc != 0) then return 0
     l_svgPath = jr_str(jr_lit("jls_a672600a2b3c2d68"))
-    jm_getPixelBuffer_6__hSAAAII(PolygonRasterizer__s_getInstance_0(), l_svgPath, l_pathX, l_pathY, l_pixelBuffer, l_width, l_height)
-    if (jexc != 0) then return 0
+    jm_getPixelBuffer_6__hSAAAII__xString_intA_intA_intA_int_int(PolygonRasterizer__s_getInstance_0(), l_svgPath, l_pathX, l_pathY, l_pixelBuffer, l_width, l_height)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

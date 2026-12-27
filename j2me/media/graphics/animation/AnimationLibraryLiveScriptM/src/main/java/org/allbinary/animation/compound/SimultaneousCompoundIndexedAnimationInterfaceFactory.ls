@@ -17,9 +17,14 @@
 # jclass SimultaneousCompoundIndexedAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
 SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit = 0
 SimultaneousCompoundIndexedAnimationInterfaceFactory__clinit = ->
+    if (SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_SimultaneousCompoundIndexedAnimationInterfaceFactory)
     if (SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit != 0) then return 0
     SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit := 1
-    CompoundAnimationInterfaceFactory__clinit()
+    try
+        CompoundAnimationInterfaceFactory__clinit()
+    catch jx_clinit
+        SimultaneousCompoundIndexedAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimultaneousCompoundIndexedAnimationInterfaceFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SimultaneousCompoundIndexedAnimationInterfaceFactory__init_2 = (this_v, p_basicA
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
     CompoundAnimationInterfaceFactory__init_2(this_v, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     SimultaneousCompoundIndexedAnimationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ SimultaneousCompoundIndexedAnimationInterfaceFactory__new_2 = (p_basicAnimationI
     SimultaneousCompoundIndexedAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_SimultaneousCompoundIndexedAnimationInterfaceFactory, jsize_SimultaneousCompoundIndexedAnimationInterfaceFactory)
     SimultaneousCompoundIndexedAnimationInterfaceFactory__init_2(this_v, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI = (this_v, p_size) ->
@@ -45,7 +48,7 @@ SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI = (thi
     return jr_newArray(l_size)
     return 0
     0
-SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA = (this_v, p_animationArray) ->
+SimultaneousCompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = (this_v, p_animationArray) ->
     l_animationArray = p_animationArray
     return SimultaneousCompoundIndexedAnimation__new_2(l_animationArray, jm_getOrCreateInstance_0(SimultaneousCompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0

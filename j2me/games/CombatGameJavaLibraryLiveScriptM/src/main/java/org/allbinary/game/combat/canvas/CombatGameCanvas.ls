@@ -27,10 +27,15 @@ CombatGameCanvas__sset_basicLayerProcessor = (v) ->
     return v
     0
 CombatGameCanvas__clinit = ->
+    if (CombatGameCanvas__sinit == 2) then return jr_clinitErroneous(jcid_CombatGameCanvas)
     if (CombatGameCanvas__sinit != 0) then return 0
     CombatGameCanvas__sinit := 1
-    AllBinaryGameCanvas__clinit()
-    CombatGameCanvas__sv_basicLayerProcessor := jr_newArray(0)
+    try
+        AllBinaryGameCanvas__clinit()
+        CombatGameCanvas__sv_basicLayerProcessor := jr_newArray(0)
+    catch jx_clinit
+        CombatGameCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CombatGameCanvas__initFields = (this_v) ->
@@ -43,7 +48,6 @@ CombatGameCanvas__init_5 = (this_v, p_cmdListener, p_gameLayerManager, p_highSco
     l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface
     l_buffered = p_buffered
     AllBinaryGameCanvas__init_5(this_v, l_cmdListener, l_gameLayerManager, l_highScoresFactoryInterface, l_gameInitializationInterfaceFactoryInterface, l_buffered)
-    if (jexc != 0) then return 0
     CombatGameCanvas__initFields(this_v)
     return 0
     0
@@ -51,85 +55,60 @@ CombatGameCanvas__new_5 = (p_cmdListener, p_gameLayerManager, p_highScoresFactor
     CombatGameCanvas__clinit()
     this_v = jnew(jcid_CombatGameCanvas, jsize_CombatGameCanvas)
     CombatGameCanvas__init_5(this_v, p_cmdListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
-    if (jexc != 0) then return 0
     return this_v
     0
 CombatGameCanvas__m_CombatGameCanvas_init_0 = (this_v) ->
-    jm_init_1__hO(DestroyEventCircularStaticPool__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_init_1__hO__xCombatGameCanvas(DestroyEventCircularStaticPool__s_getInstance_0(), this_v)
     jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str(jr_lit("jls_2cd50d7ea3e8d0f3")))
-    if (jexc != 0) then return 0
     return 0
     0
-CombatGameCanvas__m_initApp_1__pO = (this_v, p_abeClientInformation) ->
+CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = (this_v, p_abeClientInformation) ->
     l_abeClientInformation = p_abeClientInformation
     jm_CombatGameCanvas_init_0(this_v)
-    if (jexc != 0) then return 0
-    AllBinaryGameCanvas__m_initApp_1__hO(this_v, l_abeClientInformation)
-    if (jexc != 0) then return 0
+    AllBinaryGameCanvas__m_initApp_1__hO__xAbeClientInformationInterface(this_v, l_abeClientInformation)
     return 0
     0
 CombatGameCanvas__m_initConfigurablePortion_1__pI = (this_v, p_portion) ->
     l_portion = p_portion
     DestroyedLayerProcessor__s_init_0()
-    if (jexc != 0) then return 0
     jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), l_portion, jr_str(jr_lit("jls_b0c467b869739d7f")))
-    if (jexc != 0) then return 0
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if ((if ((jm_isFeature_1__hU(l_features, jgetf_DROPPED_ITEMS(l_gameFeatureFactory)) != 0) && (jm_isFeature_1__hU(l_features, jgetf_DROPPED_ITEMS_FROM_DEATH(l_gameFeatureFactory)) != 0)) then 1 else 0) != 0)
+    if ((if ((jm_isFeature_1__hO__xGameFeature(l_features, jgetf_DROPPED_ITEMS(l_gameFeatureFactory)) != 0) && (jm_isFeature_1__hO__xGameFeature(l_features, jgetf_DROPPED_ITEMS_FROM_DEATH(l_gameFeatureFactory)) != 0)) then 1 else 0) != 0)
         CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(2))
-        if (jexc != 0) then return 0
         jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 0, DestroyedLayerProcessor__s_getInstance_0())
-        if (jexc != 0) then return 0
         jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 1, DropLayerProcessor__s_getInstance_0())
-        if (jexc != 0) then return 0
     else
         CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(1))
-        if (jexc != 0) then return 0
         jr_aset(CombatGameCanvas__sget_basicLayerProcessor(), 0, DestroyedLayerProcessor__s_getInstance_0())
-        if (jexc != 0) then return 0
     return 0
     0
 CombatGameCanvas__m_processPlayingGame_0 = (this_v) ->
     AllBinaryGameCanvas__m_processPlayingGame_0(this_v)
-    if (jexc != 0) then return 0
     l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor())
-    jfirst_N84425 = 1
+    jfirst_N84525 = 1
     loop
-        jfirst_N84425 = 0
+        jfirst_N84525 = 0
         if (!((if ((l_index = ji(l_index - 1)) >= 0) then 1 else 0) != 0)) then break
-        jm_process_1__hU(jr_aget(CombatGameCanvas__sget_basicLayerProcessor(), l_index), CombatGameCanvas__uget_gameLayerManager(this_v))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_process_1__hO__xAllBinaryGameLayerManager(jr_aget(CombatGameCanvas__sget_basicLayerProcessor(), l_index), CombatGameCanvas__uget_gameLayerManager(this_v))
     return 0
     0
 CombatGameCanvas__m_cleanupGame_0 = (this_v) ->
     AllBinaryGameCanvas__m_cleanupGame_0(this_v)
-    if (jexc != 0) then return 0
     l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor())
-    jfirst_N84620 = 1
+    jfirst_N84720 = 1
     loop
-        jfirst_N84620 = 0
+        jfirst_N84720 = 0
         if (!((if ((l_index = ji(l_index - 1)) >= 0) then 1 else 0) != 0)) then break
         jm_clear_0(jm_getList_0(jr_aget(CombatGameCanvas__sget_basicLayerProcessor(), l_index)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     jm_clear_0(GroupLayerManagerListener__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_log_0(GroupLayerManagerListener__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_removeAllListeners_0(DestroyedEventHandler__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_cleanupManager_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 CombatGameCanvas__m_cleanupManager_0 = (this_v) ->
     jm_cleanup_0(CombatGameCanvas__uget_gameLayerManager(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

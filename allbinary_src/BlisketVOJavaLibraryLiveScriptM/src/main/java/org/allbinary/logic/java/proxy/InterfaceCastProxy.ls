@@ -18,9 +18,14 @@
 # jfield InterfaceCastProxy anyType
 InterfaceCastProxy__sinit = 0
 InterfaceCastProxy__clinit = ->
+    if (InterfaceCastProxy__sinit == 2) then return jr_clinitErroneous(jcid_InterfaceCastProxy)
     if (InterfaceCastProxy__sinit != 0) then return 0
     InterfaceCastProxy__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InterfaceCastProxy__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InterfaceCastProxy__initFields = (this_v) ->
@@ -29,7 +34,6 @@ InterfaceCastProxy__initFields = (this_v) ->
 InterfaceCastProxy__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InterfaceCastProxy__initFields(this_v)
     InterfaceCastProxy__uset_anyType(this_v, l_anyType)
     return 0
@@ -38,7 +42,6 @@ InterfaceCastProxy__new_1 = (p_anyType) ->
     InterfaceCastProxy__clinit()
     this_v = jnew(jcid_InterfaceCastProxy, jsize_InterfaceCastProxy)
     InterfaceCastProxy__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 InterfaceCastProxy__s_newInstance_1__pO = (p_anyType) ->
@@ -47,18 +50,14 @@ InterfaceCastProxy__s_newInstance_1__pO = (p_anyType) ->
     return Proxy__s_newProxyInstance_3__hUUO(jm_getClassLoader_0(jr_classNameOf(l_anyType)), jm_getInterfaces_0(jr_classNameOf(l_anyType)), InterfaceCastProxy__new_1(l_anyType))
     return 0
     0
-InterfaceCastProxy__m_invoke_3__pOOA = (this_v, p_proxyObject, p_proxyMethod, p_proxyArgs) ->
+InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = (this_v, p_proxyObject, p_proxyMethod, p_proxyArgs) ->
     l_proxyObject = p_proxyObject
     l_proxyMethod = p_proxyMethod
     l_proxyArgs = p_proxyArgs
     l_methodName = jm_getName_0(l_proxyMethod)
-    if (jexc != 0) then return 0
     l_realMethod = jm_getMethod_2__hSU(jr_classNameOf(InterfaceCastProxy__uget_anyType(this_v)), l_methodName, jm_getParameterTypes_0(l_proxyMethod))
-    if (jexc != 0) then return 0
-    if (jnot(jm_isAccessible_0(l_realMethod)) != 0)
-        jm_setAccessible_1__hZ(l_realMethod, 1)
-        if (jexc != 0) then return 0
-    return jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this_v), l_proxyArgs)
+    if (jnot(jm_isAccessible_0(l_realMethod)) != 0) then jm_setAccessible_1__hZ(l_realMethod, 1)
+    return jm_invoke_2__hOA__xAny_AnyA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this_v), l_proxyArgs)
     return 0
     0
 

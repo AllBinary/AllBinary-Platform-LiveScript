@@ -19,10 +19,15 @@ InApplicationPurchaseFactory__sset_instance = (v) ->
     return v
     0
 InApplicationPurchaseFactory__clinit = ->
+    if (InApplicationPurchaseFactory__sinit == 2) then return jr_clinitErroneous(jcid_InApplicationPurchaseFactory)
     if (InApplicationPurchaseFactory__sinit != 0) then return 0
     InApplicationPurchaseFactory__sinit := 1
-    Object__clinit()
-    InApplicationPurchaseFactory__sv_instance := InApplicationPurchaseFactory__new_0()
+    try
+        Object__clinit()
+        InApplicationPurchaseFactory__sv_instance := InApplicationPurchaseFactory__new_0()
+    catch jx_clinit
+        InApplicationPurchaseFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InApplicationPurchaseFactory__initFields = (this_v) ->
@@ -35,7 +40,6 @@ InApplicationPurchaseFactory__s_getInstance_0 = ->
     0
 InApplicationPurchaseFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InApplicationPurchaseFactory__initFields(this_v)
     return 0
     0
@@ -43,15 +47,14 @@ InApplicationPurchaseFactory__new_0 = ->
     InApplicationPurchaseFactory__clinit()
     this_v = jnew(jcid_InApplicationPurchaseFactory, jsize_InApplicationPurchaseFactory)
     InApplicationPurchaseFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-InApplicationPurchaseFactory__m_init_2__pOO = (this_v, p_anyType, p_stateObject) ->
+InApplicationPurchaseFactory__m_init_2__pOO__xAny_Any = (this_v, p_anyType, p_stateObject) ->
     l_anyType = p_anyType
     l_stateObject = p_stateObject
     return 0
     0
-InApplicationPurchaseFactory__m_onCreate_2__pOO = (this_v, p_anyType, p_stateObject) ->
+InApplicationPurchaseFactory__m_onCreate_2__pOO__xAny_Any = (this_v, p_anyType, p_stateObject) ->
     l_anyType = p_anyType
     l_stateObject = p_stateObject
     return 0
@@ -59,13 +62,13 @@ InApplicationPurchaseFactory__m_onCreate_2__pOO = (this_v, p_anyType, p_stateObj
 InApplicationPurchaseFactory__m_onStart_0 = (this_v) ->
     return 0
     0
-InApplicationPurchaseFactory__m_onResult_3__pIIO = (this_v, p_requestCode, p_resultCode, p_data) ->
+InApplicationPurchaseFactory__m_onResult_3__pIIO__xint_int_Any = (this_v, p_requestCode, p_resultCode, p_data) ->
     l_requestCode = p_requestCode
     l_resultCode = p_resultCode
     l_data = p_data
     return 0
     0
-InApplicationPurchaseFactory__m_onSaveState_1__pO = (this_v, p_anyType) ->
+InApplicationPurchaseFactory__m_onSaveState_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
@@ -75,16 +78,16 @@ InApplicationPurchaseFactory__m_onStop_0 = (this_v) ->
 InApplicationPurchaseFactory__m_onDestroy_0 = (this_v) ->
     return 0
     0
-InApplicationPurchaseFactory__m_purchase_1__pO = (this_v, p_lockableFeature) ->
+InApplicationPurchaseFactory__m_purchase_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 0
     0
-InApplicationPurchaseFactory__m_isPurchased_1__pO = (this_v, p_lockableFeature) ->
+InApplicationPurchaseFactory__m_isPurchased_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 1
     return 0
     0
-InApplicationPurchaseFactory__m_add_1__pO = (this_v, p_lockableFeature) ->
+InApplicationPurchaseFactory__m_add_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 0
     0

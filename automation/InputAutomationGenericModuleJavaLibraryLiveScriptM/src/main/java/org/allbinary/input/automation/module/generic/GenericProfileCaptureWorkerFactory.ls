@@ -17,9 +17,14 @@
 # jclass GenericProfileCaptureWorkerFactory extends Object
 GenericProfileCaptureWorkerFactory__sinit = 0
 GenericProfileCaptureWorkerFactory__clinit = ->
+    if (GenericProfileCaptureWorkerFactory__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileCaptureWorkerFactory)
     if (GenericProfileCaptureWorkerFactory__sinit != 0) then return 0
     GenericProfileCaptureWorkerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GenericProfileCaptureWorkerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileCaptureWorkerFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GenericProfileCaptureWorkerFactory__initFields = (this_v) ->
     0
 GenericProfileCaptureWorkerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileCaptureWorkerFactory__initFields(this_v)
     return 0
     0
@@ -35,31 +39,25 @@ GenericProfileCaptureWorkerFactory__new_0 = ->
     GenericProfileCaptureWorkerFactory__clinit()
     this_v = jnew(jcid_GenericProfileCaptureWorkerFactory, jsize_GenericProfileCaptureWorkerFactory)
     GenericProfileCaptureWorkerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileCaptureWorkerFactory__s_getInstance_1__pO = (p_genericProfile) ->
     GenericProfileCaptureWorkerFactory__clinit()
     l_genericProfile = p_genericProfile
     l_vector = jm_getGenericProfileDataWorkerTypeVector_0(l_genericProfile)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68048 = 1
+    jfirst_N68150 = 1
     loop
-        if (!(jfirst_N68048 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68048 = 0
+        if (!(jfirst_N68150 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68150 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_genericProfileDataWorkerType = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
         if ((if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SCREEN_CAPTURE()) then 1 else 0) != 0)
             return ScreenCaptureImagesWorker__new_0()
         else if ((if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType__sget_SAVED_CAPTURE()) then 1 else 0) != 0)
             return SavedCaptureImagesWorker__new_1(l_genericProfileDataWorkerType)
-    if (jexc != 0) then return 0
     jthrow(Exception__new_1(jr_str(jr_lit("jls_842cd9acd1918d52"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

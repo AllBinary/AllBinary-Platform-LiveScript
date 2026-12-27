@@ -17,9 +17,14 @@
 # jclass IconLayerFactory extends Object
 IconLayerFactory__sinit = 0
 IconLayerFactory__clinit = ->
+    if (IconLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_IconLayerFactory)
     if (IconLayerFactory__sinit != 0) then return 0
     IconLayerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        IconLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IconLayerFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ IconLayerFactory__initFields = (this_v) ->
     0
 IconLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return IconLayerFactory__initFields(this_v)
     0
 IconLayerFactory__new_0 = ->
     IconLayerFactory__clinit()
     this_v = jnew(jcid_IconLayerFactory, jsize_IconLayerFactory)
     IconLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 IconLayerFactory__s_getInstance_3__pOII = (p_animationInterface, p_width, p_height) ->

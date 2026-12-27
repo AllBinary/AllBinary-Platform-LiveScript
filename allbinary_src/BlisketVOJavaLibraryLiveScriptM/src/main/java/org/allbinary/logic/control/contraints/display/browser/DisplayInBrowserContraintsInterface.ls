@@ -25,8 +25,14 @@
 # jabstract DisplayInBrowserContraintsInterface getMountedLink_0
 DisplayInBrowserContraintsInterface__sinit = 0
 DisplayInBrowserContraintsInterface__clinit = ->
+    if (DisplayInBrowserContraintsInterface__sinit == 2) then return jr_clinitErroneous(jcid_DisplayInBrowserContraintsInterface)
     if (DisplayInBrowserContraintsInterface__sinit != 0) then return 0
     DisplayInBrowserContraintsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DisplayInBrowserContraintsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

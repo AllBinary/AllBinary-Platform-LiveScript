@@ -18,21 +18,23 @@
 # jfield BaseTouchInput commonStrings basicArrayListUtil
 BaseTouchInput__sinit = 0
 BaseTouchInput__clinit = ->
+    if (BaseTouchInput__sinit == 2) then return jr_clinitErroneous(jcid_BaseTouchInput)
     if (BaseTouchInput__sinit != 0) then return 0
     BaseTouchInput__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseTouchInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseTouchInput__initFields = (this_v) ->
     BaseTouchInput__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BaseTouchInput__uset_basicArrayListUtil(this_v, BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BaseTouchInput__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BaseTouchInput__initFields(this_v)
     return 0
     0
@@ -40,7 +42,6 @@ BaseTouchInput__new_0 = ->
     BaseTouchInput__clinit()
     this_v = jnew(jcid_BaseTouchInput, jsize_BaseTouchInput)
     BaseTouchInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseTouchInput__m_getList_0 = (this_v) ->

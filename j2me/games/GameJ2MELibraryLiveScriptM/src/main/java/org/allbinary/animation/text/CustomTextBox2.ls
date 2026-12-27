@@ -17,9 +17,14 @@
 # jclass CustomTextBox2 extends CustomTextBox
 CustomTextBox2__sinit = 0
 CustomTextBox2__clinit = ->
+    if (CustomTextBox2__sinit == 2) then return jr_clinitErroneous(jcid_CustomTextBox2)
     if (CustomTextBox2__sinit != 0) then return 0
     CustomTextBox2__sinit := 1
-    CustomTextBox__clinit()
+    try
+        CustomTextBox__clinit()
+    catch jx_clinit
+        CustomTextBox2__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomTextBox2__initFields = (this_v) ->
@@ -35,17 +40,14 @@ CustomTextBox2__init_8 = (this_v, p_cmdListener, p_label, p_text, p_maxSize, p_c
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     CustomTextBox__init_8(this_v, l_cmdListener, l_label, l_text, l_maxSize, l_constraints, l_font, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     CustomTextBox2__initFields(this_v)
     jm_setFocus_1__hZ(jm_getTextFieldItem_0(this_v), 1)
-    if (jexc != 0) then return 0
     return 0
     0
 CustomTextBox2__new_8 = (p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor) ->
     CustomTextBox2__clinit()
     this_v = jnew(jcid_CustomTextBox2, jsize_CustomTextBox2)
     CustomTextBox2__init_8(this_v, p_cmdListener, p_label, p_text, p_maxSize, p_constraints, p_font, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 

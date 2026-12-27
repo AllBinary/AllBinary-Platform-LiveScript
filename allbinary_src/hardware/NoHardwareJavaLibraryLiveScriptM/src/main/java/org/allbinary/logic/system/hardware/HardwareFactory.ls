@@ -28,15 +28,19 @@ HardwareFactory__sset_instance = (v) ->
     return v
     0
 HardwareFactory__clinit = ->
+    if (HardwareFactory__sinit == 2) then return jr_clinitErroneous(jcid_HardwareFactory)
     if (HardwareFactory__sinit != 0) then return 0
     HardwareFactory__sinit := 1
-    Object__clinit()
-    HardwareFactory__sv_instance := HardwareFactory__new_0()
+    try
+        Object__clinit()
+        HardwareFactory__sv_instance := HardwareFactory__new_0()
+    catch jx_clinit
+        HardwareFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HardwareFactory__initFields = (this_v) ->
     HardwareFactory__uset_SINGLETON(this_v, NoHardware__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HardwareFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ HardwareFactory__s_getInstance_0 = ->
     0
 HardwareFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HardwareFactory__initFields(this_v)
     return 0
     0
@@ -54,20 +57,21 @@ HardwareFactory__new_0 = ->
     HardwareFactory__clinit()
     this_v = jnew(jcid_HardwareFactory, jsize_HardwareFactory)
     HardwareFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HardwareFactory__m_getInstance_1__pO = (this_v, p_os) ->
+HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface = (this_v, p_os) ->
     l_os = p_os
-    loop
-        return HardwareFactory__uget_SINGLETON(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return HardwareFactory__uget_SINGLETON(this_v)
+            break
+    catch jx_N66929
+        jr_caught(jx_N66929)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

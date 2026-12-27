@@ -17,9 +17,14 @@
 # jclass GatewayValidationView extends HttpStoreComponentView implements ValidationComponentInterface
 GatewayValidationView__sinit = 0
 GatewayValidationView__clinit = ->
+    if (GatewayValidationView__sinit == 2) then return jr_clinitErroneous(jcid_GatewayValidationView)
     if (GatewayValidationView__sinit != 0) then return 0
     GatewayValidationView__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        GatewayValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GatewayValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ GatewayValidationView__initFields = (this_v) ->
 GatewayValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     GatewayValidationView__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ GatewayValidationView__new_1 = (p_transformInfoInterface) ->
     GatewayValidationView__clinit()
     this_v = jnew(jcid_GatewayValidationView, jsize_GatewayValidationView)
     GatewayValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 GatewayValidationView__m_isValid_0 = (this_v) ->
@@ -47,21 +50,20 @@ GatewayValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-GatewayValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+GatewayValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 GatewayValidationView__m_validationInfo_0 = (this_v) ->
     jthrow(Exception__new_1(jr_str(jr_lit("jls_b89378461c543173"))))
-    if (jexc != 0) then return 0
     return 0
     0
 GatewayValidationView__m_toXmlDoc_0 = (this_v) ->
     return 0
     return 0
     0
-GatewayValidationView__m_toXmlNode_1__pO = (this_v, p_document) ->
+GatewayValidationView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

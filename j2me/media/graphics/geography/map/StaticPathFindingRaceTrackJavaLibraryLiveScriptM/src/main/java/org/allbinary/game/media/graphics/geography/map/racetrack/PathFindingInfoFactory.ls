@@ -27,10 +27,15 @@ PathFindingInfoFactory__sset_instance = (v) ->
     return v
     0
 PathFindingInfoFactory__clinit = ->
+    if (PathFindingInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingInfoFactory)
     if (PathFindingInfoFactory__sinit != 0) then return 0
     PathFindingInfoFactory__sinit := 1
-    BasePathFindingInfoFactory__clinit()
-    PathFindingInfoFactory__sv_instance := PathFindingInfoFactory__new_0()
+    try
+        BasePathFindingInfoFactory__clinit()
+        PathFindingInfoFactory__sv_instance := PathFindingInfoFactory__new_0()
+    catch jx_clinit
+        PathFindingInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingInfoFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ PathFindingInfoFactory__s_getInstance_0 = ->
     0
 PathFindingInfoFactory__init_0 = (this_v) ->
     BasePathFindingInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     PathFindingInfoFactory__initFields(this_v)
     return 0
     0
@@ -51,22 +55,16 @@ PathFindingInfoFactory__new_0 = ->
     PathFindingInfoFactory__clinit()
     this_v = jnew(jcid_PathFindingInfoFactory, jsize_PathFindingInfoFactory)
     PathFindingInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = (this_v, p_geographicMapInterface, p_graphArray) ->
+PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = (this_v, p_geographicMapInterface, p_graphArray) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_graphArray = p_graphArray
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    PreLogUtil__s_put_3__hSOS(jgetf_START(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_PathFindingInfoFactory_String(jgetf_START(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings))
     l_pathFindingInfo = PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__new_0(), BasicArrayListS__new_1(1), BasicArrayListS__new_1(1))
-    if (jexc != 0) then return 0
     jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_init_3__hOOA(this_v, l_geographicMapInterface, l_pathFindingInfo, l_graphArray)
-    if (jexc != 0) then return 0
+    jm_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA(this_v, l_geographicMapInterface, l_pathFindingInfo, l_graphArray)
     return l_pathFindingInfo
     return 0
     0

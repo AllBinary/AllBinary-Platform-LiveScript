@@ -17,9 +17,14 @@
 # jclass ToDomHelper extends Object
 ToDomHelper__sinit = 0
 ToDomHelper__clinit = ->
+    if (ToDomHelper__sinit == 2) then return jr_clinitErroneous(jcid_ToDomHelper)
     if (ToDomHelper__sinit != 0) then return 0
     ToDomHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ToDomHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ToDomHelper__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ToDomHelper__initFields = (this_v) ->
     0
 ToDomHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ToDomHelper__initFields(this_v)
     return 0
     0
@@ -35,15 +39,12 @@ ToDomHelper__new_0 = ->
     ToDomHelper__clinit()
     this_v = jnew(jcid_ToDomHelper, jsize_ToDomHelper)
     ToDomHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ToDomHelper__s_convertNull_1__pS = (p_value) ->
     ToDomHelper__clinit()
     l_value = p_value
-    if ((if (l_value == 0) then 1 else 0) != 0)
-        l_value = jgetf_NULL_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then return 0
+    if ((if (l_value == 0) then 1 else 0) != 0) then l_value = jgetf_NULL_STRING(StringUtil__s_getInstance_0())
     return l_value
     return 0
     0

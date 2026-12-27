@@ -28,15 +28,19 @@ CurrentlyPressedTouchButtonSingleton__sset_instance = (v) ->
     return v
     0
 CurrentlyPressedTouchButtonSingleton__clinit = ->
+    if (CurrentlyPressedTouchButtonSingleton__sinit == 2) then return jr_clinitErroneous(jcid_CurrentlyPressedTouchButtonSingleton)
     if (CurrentlyPressedTouchButtonSingleton__sinit != 0) then return 0
     CurrentlyPressedTouchButtonSingleton__sinit := 1
-    Object__clinit()
-    CurrentlyPressedTouchButtonSingleton__sv_instance := CurrentlyPressedTouchButtonSingleton__new_0()
+    try
+        Object__clinit()
+        CurrentlyPressedTouchButtonSingleton__sv_instance := CurrentlyPressedTouchButtonSingleton__new_0()
+    catch jx_clinit
+        CurrentlyPressedTouchButtonSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CurrentlyPressedTouchButtonSingleton__initFields = (this_v) ->
     CurrentlyPressedTouchButtonSingleton__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CurrentlyPressedTouchButtonSingleton__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ CurrentlyPressedTouchButtonSingleton__s_getInstance_0 = ->
     0
 CurrentlyPressedTouchButtonSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CurrentlyPressedTouchButtonSingleton__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ CurrentlyPressedTouchButtonSingleton__new_0 = ->
     CurrentlyPressedTouchButtonSingleton__clinit()
     this_v = jnew(jcid_CurrentlyPressedTouchButtonSingleton, jsize_CurrentlyPressedTouchButtonSingleton)
     CurrentlyPressedTouchButtonSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CurrentlyPressedTouchButtonSingleton__m_size_0 = (this_v) ->
@@ -66,9 +68,9 @@ CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI = (this_v, p_index) ->
     return jm_removeAt_1__hI(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_index)
     return 0
     0
-CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = (this_v, p_touchButtonInput) ->
+CurrentlyPressedTouchButtonSingleton__m_remove_1__pO__xTouchButtonInput = (this_v, p_touchButtonInput) ->
     l_touchButtonInput = p_touchButtonInput
-    return jm_remove_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
+    return jm_remove_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
     return 0
     0
 CurrentlyPressedTouchButtonSingleton__m_get_1__pI = (this_v, p_index) ->
@@ -76,15 +78,14 @@ CurrentlyPressedTouchButtonSingleton__m_get_1__pI = (this_v, p_index) ->
     return jr_aget(jgetf_objectArray(CurrentlyPressedTouchButtonSingleton__uget_list(this_v)), l_index)
     return 0
     0
-CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = (this_v, p_touchButtonInput) ->
+CurrentlyPressedTouchButtonSingleton__m_contains_1__pO__xTouchButtonInput = (this_v, p_touchButtonInput) ->
     l_touchButtonInput = p_touchButtonInput
-    return jm_contains_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
+    return jm_contains_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
     return 0
     0
-CurrentlyPressedTouchButtonSingleton__m_add_1__pO = (this_v, p_touchButtonInput) ->
+CurrentlyPressedTouchButtonSingleton__m_add_1__pO__xTouchButtonInput = (this_v, p_touchButtonInput) ->
     l_touchButtonInput = p_touchButtonInput
-    jm_add_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list(this_v), l_touchButtonInput)
     return 0
     0
 

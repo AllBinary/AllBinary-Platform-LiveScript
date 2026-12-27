@@ -27,10 +27,15 @@ GameConfigurationPersistanceSingleton__sset_GAME_PERSISTANCE = (v) ->
     return v
     0
 GameConfigurationPersistanceSingleton__clinit = ->
+    if (GameConfigurationPersistanceSingleton__sinit == 2) then return jr_clinitErroneous(jcid_GameConfigurationPersistanceSingleton)
     if (GameConfigurationPersistanceSingleton__sinit != 0) then return 0
     GameConfigurationPersistanceSingleton__sinit := 1
-    KeyValuePersistance__clinit()
-    GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE := GameConfigurationPersistanceSingleton__new_0()
+    try
+        KeyValuePersistance__clinit()
+        GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE := GameConfigurationPersistanceSingleton__new_0()
+    catch jx_clinit
+        GameConfigurationPersistanceSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameConfigurationPersistanceSingleton__initFields = (this_v) ->
@@ -43,7 +48,6 @@ GameConfigurationPersistanceSingleton__s_getInstance_0 = ->
     0
 GameConfigurationPersistanceSingleton__init_0 = (this_v) ->
     KeyValuePersistance__init_1(this_v, jgetf_SAVED_GAME_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GameConfigurationPersistanceSingleton__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ GameConfigurationPersistanceSingleton__new_0 = ->
     GameConfigurationPersistanceSingleton__clinit()
     this_v = jnew(jcid_GameConfigurationPersistanceSingleton, jsize_GameConfigurationPersistanceSingleton)
     GameConfigurationPersistanceSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

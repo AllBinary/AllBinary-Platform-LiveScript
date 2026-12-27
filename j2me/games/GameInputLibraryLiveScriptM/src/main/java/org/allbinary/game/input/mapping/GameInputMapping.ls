@@ -18,38 +18,37 @@
 # jfield GameInputMapping name gameKey
 GameInputMapping__sinit = 0
 GameInputMapping__clinit = ->
+    if (GameInputMapping__sinit == 2) then return jr_clinitErroneous(jcid_GameInputMapping)
     if (GameInputMapping__sinit != 0) then return 0
     GameInputMapping__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputMapping__initFields = (this_v) ->
     GameInputMapping__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     GameInputMapping__uset_gameKey(this_v, GameKey__sget_NULL_GAME_KEY())
-    if (jexc != 0) then return 0
     return 0
     0
 GameInputMapping__init_2 = (this_v, p_name, p_gameKey) ->
     l_name = p_name
     l_gameKey = p_gameKey
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInputMapping__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hO(this_v, l_gameKey)
-    if (jexc != 0) then return 0
+    jm_setGameKey_1__hO__xGameKey(this_v, l_gameKey)
     return 0
     0
 GameInputMapping__new_2 = (p_name, p_gameKey) ->
     GameInputMapping__clinit()
     this_v = jnew(jcid_GameInputMapping, jsize_GameInputMapping)
     GameInputMapping__init_2(this_v, p_name, p_gameKey)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameInputMapping__m_setGameKey_1__pO = (this_v, p_gameKey) ->
+GameInputMapping__m_setGameKey_1__pO__xGameKey = (this_v, p_gameKey) ->
     l_gameKey = p_gameKey
     GameInputMapping__uset_gameKey(this_v, l_gameKey)
     return 0

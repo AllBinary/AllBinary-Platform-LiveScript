@@ -18,23 +18,24 @@
 # jfield DbConnectionInfo jdbcDriver name userName password schema server port url host SCHEMA_SEP USER_NAME_KEY PASSWORD_KEY
 DbConnectionInfo__sinit = 0
 DbConnectionInfo__clinit = ->
+    if (DbConnectionInfo__sinit == 2) then return jr_clinitErroneous(jcid_DbConnectionInfo)
     if (DbConnectionInfo__sinit != 0) then return 0
     DbConnectionInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DbConnectionInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DbConnectionInfo__initFields = (this_v) ->
     DbConnectionInfo__uset_SCHEMA_SEP(this_v, jr_str(jr_lit("jls_58369c046cb1f075")))
-    if (jexc != 0) then return 0
     DbConnectionInfo__uset_USER_NAME_KEY(this_v, jr_str(jr_lit("jls_5386463478645b48")))
-    if (jexc != 0) then return 0
     DbConnectionInfo__uset_PASSWORD_KEY(this_v, jr_str(jr_lit("jls_c6a569483a1f8fea")))
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DbConnectionInfo__initFields(this_v)
     return 0
     0
@@ -42,28 +43,18 @@ DbConnectionInfo__new_0 = ->
     DbConnectionInfo__clinit()
     this_v = jnew(jcid_DbConnectionInfo, jsize_DbConnectionInfo)
     DbConnectionInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DbConnectionInfo__m_updateUrl_0 = (this_v) ->
     jm_updateHost_0(this_v)
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getHost_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getHost_0(this_v))
     jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getUserNameKey_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getUserName_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getPasswordKey_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getPassword_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getUserNameKey_0(this_v))
+    jm_append_1__hS(l_stringBuffer, jm_getUserName_0(this_v))
+    jm_append_1__hS(l_stringBuffer, jm_getPasswordKey_0(this_v))
+    jm_append_1__hS(l_stringBuffer, jm_getPassword_0(this_v))
     DbConnectionInfo__uset_url(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_getUrl_0 = (this_v) ->
@@ -88,22 +79,14 @@ DbConnectionInfo__m_getPassword_0 = (this_v) ->
     0
 DbConnectionInfo__m_updateHost_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getSchema_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getSchema_0(this_v))
     jm_append_1__hS(l_stringBuffer, DbConnectionInfo__uget_SCHEMA_SEP(this_v))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getServer_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getServer_0(this_v))
     if ((if (((if (jm_getPort_0(this_v) != 0) then 1 else 0) != 0) && ((if (jm_length_0(jm_getPort_0(this_v)) > 1) then 1 else 0) != 0)) then 1 else 0) != 0)
         jm_append_1__hS(l_stringBuffer, jgetf_COLON(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then return 0
-        jm_append_1(l_stringBuffer, jr_strOf(jm_getPort_0(this_v)))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_getPort_0(this_v))
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     DbConnectionInfo__uset_host(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_getHost_0 = (this_v) ->
@@ -131,42 +114,36 @@ DbConnectionInfo__m_setName_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_name(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_setUserName_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_userName(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_setPassword_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_password(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_setSchema_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_schema(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_setServer_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_server(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_setPort_1__pS = (this_v, p_value) ->
     l_value = p_value
     DbConnectionInfo__uset_port(this_v, l_value)
     jm_updateUrl_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DbConnectionInfo__m_getUserNameKey_0 = (this_v) ->

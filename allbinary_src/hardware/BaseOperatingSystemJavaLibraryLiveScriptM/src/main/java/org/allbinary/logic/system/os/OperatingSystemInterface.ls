@@ -27,8 +27,14 @@
 # jabstract OperatingSystemInterface toString_0
 OperatingSystemInterface__sinit = 0
 OperatingSystemInterface__clinit = ->
+    if (OperatingSystemInterface__sinit == 2) then return jr_clinitErroneous(jcid_OperatingSystemInterface)
     if (OperatingSystemInterface__sinit != 0) then return 0
     OperatingSystemInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OperatingSystemInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

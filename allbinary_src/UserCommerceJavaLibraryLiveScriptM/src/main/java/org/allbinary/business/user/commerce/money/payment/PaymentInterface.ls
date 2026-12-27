@@ -29,8 +29,14 @@
 # jabstract PaymentInterface isDefault_0
 PaymentInterface__sinit = 0
 PaymentInterface__clinit = ->
+    if (PaymentInterface__sinit == 2) then return jr_clinitErroneous(jcid_PaymentInterface)
     if (PaymentInterface__sinit != 0) then return 0
     PaymentInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PaymentInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

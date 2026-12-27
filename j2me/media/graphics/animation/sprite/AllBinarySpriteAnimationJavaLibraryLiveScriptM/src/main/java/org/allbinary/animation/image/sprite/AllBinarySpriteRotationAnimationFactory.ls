@@ -18,14 +18,18 @@
 # jfield AllBinarySpriteRotationAnimationFactory animationFactorySpriteScaleUtil
 AllBinarySpriteRotationAnimationFactory__sinit = 0
 AllBinarySpriteRotationAnimationFactory__clinit = ->
+    if (AllBinarySpriteRotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_AllBinarySpriteRotationAnimationFactory)
     if (AllBinarySpriteRotationAnimationFactory__sinit != 0) then return 0
     AllBinarySpriteRotationAnimationFactory__sinit := 1
-    BaseImageAnimationFactory__clinit()
+    try
+        BaseImageAnimationFactory__clinit()
+    catch jx_clinit
+        AllBinarySpriteRotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinarySpriteRotationAnimationFactory__initFields = (this_v) ->
     AllBinarySpriteRotationAnimationFactory__uset_animationFactorySpriteScaleUtil(this_v, AnimationFactorySpriteScaleUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__pOIIO = (p_image, p_dx, p_dy, p_animationBehaviorFactory) ->
@@ -35,9 +39,7 @@ AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__pOIIO = (p_image, p_dx,
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     l_spriteRotationAnimationFactory = AllBinarySpriteRotationAnimationFactory__new_7(l_image, PrimitiveIntUtil__s_getArrayInstance_0(), (jishr(jm_getHeight_0(l_image), 2)), (jishr(jm_getHeight_0(l_image), 2)), 0, 0, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     jm_initWH_2__hII(l_spriteRotationAnimationFactory, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return l_spriteRotationAnimationFactory
     return 0
     0
@@ -45,7 +47,7 @@ AllBinarySpriteRotationAnimationFactory__s_createWH_2__pOO = (p_image, p_animati
     AllBinarySpriteRotationAnimationFactory__clinit()
     l_image = p_image
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    return AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__hOIIO(l_image, 0, 0, l_animationBehaviorFactory)
+    return AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__hOIIO__xImage_int_int_AnimationBehaviorFactory(l_image, 0, 0, l_animationBehaviorFactory)
     return 0
     0
 AllBinarySpriteRotationAnimationFactory__s_createDXY_4__pOIIO = (p_image, p_dx, p_dy, p_animationBehaviorFactory) ->
@@ -55,9 +57,7 @@ AllBinarySpriteRotationAnimationFactory__s_createDXY_4__pOIIO = (p_image, p_dx, 
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     l_spriteRotationAnimationFactory = AllBinarySpriteRotationAnimationFactory__new_7(l_image, PrimitiveIntUtil__s_getArrayInstance_0(), jm_getHeight_0(l_image), jm_getHeight_0(l_image), 0, 0, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     jm_init_2__hII(l_spriteRotationAnimationFactory, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return l_spriteRotationAnimationFactory
     return 0
     0
@@ -68,9 +68,7 @@ AllBinarySpriteRotationAnimationFactory__s_createDXYQ_4__pOIIO = (p_image, p_dx,
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     l_spriteRotationAnimationFactory = AllBinarySpriteRotationAnimationFactory__new_7(l_image, PrimitiveIntUtil__s_getArrayInstance_0(), (jishr(jm_getHeight_0(l_image), 2)), (jishr(jm_getHeight_0(l_image), 2)), 0, 0, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     jm_init_2__hII(l_spriteRotationAnimationFactory, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return l_spriteRotationAnimationFactory
     return 0
     0
@@ -97,18 +95,14 @@ AllBinarySpriteRotationAnimationFactory__init_7 = (this_v, p_image, p_sequenceAr
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
     BaseImageAnimationFactory__init_7(this_v, l_image, l_sequenceArray, l_width, l_height, l_dx, l_dy, l_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     AllBinarySpriteRotationAnimationFactory__initFields(this_v)
-    if ((if (l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0)
-        ForcedLogUtil__s_log_2__hSO(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
-        if (jexc != 0) then return 0
+    if ((if (l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0()) then 1 else 0) != 0) then ForcedLogUtil__s_log_2__hSO__xString_AllBinarySpriteRotationAnimationFactory(jr_str(jr_lit("jls_1fe83860bc76887c")), this_v)
     return 0
     0
 AllBinarySpriteRotationAnimationFactory__new_7 = (p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory) ->
     AllBinarySpriteRotationAnimationFactory__clinit()
     this_v = jnew(jcid_AllBinarySpriteRotationAnimationFactory, jsize_AllBinarySpriteRotationAnimationFactory)
     AllBinarySpriteRotationAnimationFactory__init_7(this_v, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinarySpriteRotationAnimationFactory__m_init_2__pII = (this_v, p_dx, p_dy) ->
@@ -122,22 +116,20 @@ AllBinarySpriteRotationAnimationFactory__m_initWH_2__pII = (this_v, p_dx, p_dy) 
     l_dx = p_dx
     l_dy = p_dy
     jm_init_2__hII(this_v, l_dx, l_dy)
-    if (jexc != 0) then return 0
     jsetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), ji((jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) + jidiv(ji((0 - jgetf_width(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)))), 5))))
     jsetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v), ji((jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) + jidiv(ji((0 - jgetf_height(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)))), 5))))
     return 0
     0
 AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     l_instanceId = p_instanceId
-    l_sprite = jm_createImage_5__hUIIII(AllBinarySpriteRotationAnimationFactory__uget_animationFactorySpriteScaleUtil(this_v), jm_getImage_0(this_v), jgetf_width(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_height(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_scaleWidth(AllBinarySpriteRotationAnimationFactory__uget_scaleProperties(this_v)), jgetf_scaleHeight(AllBinarySpriteRotationAnimationFactory__uget_scaleProperties(this_v)))
-    if (jexc != 0) then return 0
+    l_sprite = jm_createImage_5__hOIIII__xImage_int_int_int_int(AllBinarySpriteRotationAnimationFactory__uget_animationFactorySpriteScaleUtil(this_v), jm_getImage_0(this_v), jgetf_width(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_height(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_scaleWidth(AllBinarySpriteRotationAnimationFactory__uget_scaleProperties(this_v)), jgetf_scaleHeight(AllBinarySpriteRotationAnimationFactory__uget_scaleProperties(this_v)))
     if ((if (((if (jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0) then 1 else 0) != 0) || ((if (jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
         return AllBinaryAdjustedSpriteRotationAnimation__new_5(l_sprite, jm_getImage_0(this_v), jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this_v)), jm_getOrCreateInstance_0(AllBinarySpriteRotationAnimationFactory__uget_animationBehaviorFactory(this_v)))
     else
         return AllBinarySpriteRotationAnimation__new_3(l_sprite, jm_getImage_0(this_v), jm_getOrCreateInstance_0(AllBinarySpriteRotationAnimationFactory__uget_animationBehaviorFactory(this_v)))
     return 0
     0
-AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return jm_getInstance_1__hI(this_v, 0)
     return 0

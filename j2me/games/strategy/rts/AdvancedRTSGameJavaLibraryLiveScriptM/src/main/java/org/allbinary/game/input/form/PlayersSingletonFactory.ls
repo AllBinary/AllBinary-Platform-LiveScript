@@ -27,9 +27,14 @@ PlayersSingletonFactory__sset_total = (v) ->
     return v
     0
 PlayersSingletonFactory__clinit = ->
+    if (PlayersSingletonFactory__sinit == 2) then return jr_clinitErroneous(jcid_PlayersSingletonFactory)
     if (PlayersSingletonFactory__sinit != 0) then return 0
     PlayersSingletonFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PlayersSingletonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayersSingletonFactory__initFields = (this_v) ->
@@ -37,14 +42,12 @@ PlayersSingletonFactory__initFields = (this_v) ->
     0
 PlayersSingletonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlayersSingletonFactory__initFields(this_v)
     0
 PlayersSingletonFactory__new_0 = ->
     PlayersSingletonFactory__clinit()
     this_v = jnew(jcid_PlayersSingletonFactory, jsize_PlayersSingletonFactory)
     PlayersSingletonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

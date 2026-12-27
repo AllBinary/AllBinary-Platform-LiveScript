@@ -17,9 +17,14 @@
 # jclass PCGameKey extends Input
 PCGameKey__sinit = 0
 PCGameKey__clinit = ->
+    if (PCGameKey__sinit == 2) then return jr_clinitErroneous(jcid_PCGameKey)
     if (PCGameKey__sinit != 0) then return 0
     PCGameKey__sinit := 1
-    Input__clinit()
+    try
+        Input__clinit()
+    catch jx_clinit
+        PCGameKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PCGameKey__initFields = (this_v) ->
@@ -29,20 +34,15 @@ PCGameKey__init_2 = (this_v, p_keyCode, p_name) ->
     l_keyCode = p_keyCode
     l_name = p_name
     Input__init_2(this_v, l_keyCode, l_name)
-    if (jexc != 0) then return 0
     PCGameKey__initFields(this_v)
     l_id = jm_getId_0(this_v)
-    if (jexc != 0) then return 0
-    if ((if (l_id >= 0) then 1 else 0) != 0)
-        jm_add_2__hIO(InputFactory__s_getInstance_0(), l_id, this_v)
-        if (jexc != 0) then return 0
+    if ((if (l_id >= 0) then 1 else 0) != 0) then jm_add_2__hIO__xint_PCGameKey(InputFactory__s_getInstance_0(), l_id, this_v)
     return 0
     0
 PCGameKey__new_2 = (p_keyCode, p_name) ->
     PCGameKey__clinit()
     this_v = jnew(jcid_PCGameKey, jsize_PCGameKey)
     PCGameKey__init_2(this_v, p_keyCode, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 PCGameKey__m_toString_0 = (this_v) ->
@@ -53,7 +53,6 @@ PCGameKey__s_getString_1__pI = (p_keyCode) ->
     PCGameKey__clinit()
     l_keyCode = p_keyCode
     l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
-    if (jexc != 0) then return 0
     if ((if (l_input != 0) then 1 else 0) != 0)
         return jm_getName_0(l_input)
     else

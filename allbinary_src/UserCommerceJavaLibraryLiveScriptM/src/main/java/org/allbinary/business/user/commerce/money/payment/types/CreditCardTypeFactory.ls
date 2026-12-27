@@ -28,33 +28,32 @@ CreditCardTypeFactory__sset_instance = (v) ->
     return v
     0
 CreditCardTypeFactory__clinit = ->
+    if (CreditCardTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_CreditCardTypeFactory)
     if (CreditCardTypeFactory__sinit != 0) then return 0
     CreditCardTypeFactory__sinit := 1
-    Object__clinit()
-    CreditCardTypeFactory__sv_instance := CreditCardTypeFactory__new_0()
+    try
+        Object__clinit()
+        CreditCardTypeFactory__sv_instance := CreditCardTypeFactory__new_0()
+    catch jx_clinit
+        CreditCardTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CreditCardTypeFactory__initFields = (this_v) ->
     CreditCardTypeFactory__uset_VISA(this_v, CreditCardType__new_1(jr_str(jr_lit("jls_1ff35b7987cb4440"))))
-    if (jexc != 0) then return 0
     CreditCardTypeFactory__uset_MASTERCARD(this_v, CreditCardType__new_1(jr_str(jr_lit("jls_6e764501c74f7c94"))))
-    if (jexc != 0) then return 0
     CreditCardTypeFactory__uset_DISCOVER(this_v, CreditCardType__new_1(jr_str(jr_lit("jls_66e71c0144e43163"))))
-    if (jexc != 0) then return 0
     CreditCardTypeFactory__uset_AMERICANEXPRESS(this_v, CreditCardType__new_1(jr_str(jr_lit("jls_11d9c4b8a0e64f62"))))
-    if (jexc != 0) then return 0
     return 0
     0
 CreditCardTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CreditCardTypeFactory__initFields(this_v)
     0
 CreditCardTypeFactory__new_0 = ->
     CreditCardTypeFactory__clinit()
     this_v = jnew(jcid_CreditCardTypeFactory, jsize_CreditCardTypeFactory)
     CreditCardTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CreditCardTypeFactory__s_getInstance_0 = ->

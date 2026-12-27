@@ -27,10 +27,15 @@ HighScoreCommandsFactory__sset_instance = (v) ->
     return v
     0
 HighScoreCommandsFactory__clinit = ->
+    if (HighScoreCommandsFactory__sinit == 2) then return jr_clinitErroneous(jcid_HighScoreCommandsFactory)
     if (HighScoreCommandsFactory__sinit != 0) then return 0
     HighScoreCommandsFactory__sinit := 1
-    HighScoreCommandsBaseFactory__clinit()
-    HighScoreCommandsFactory__sv_instance := HighScoreCommandsFactory__new_0()
+    try
+        HighScoreCommandsBaseFactory__clinit()
+        HighScoreCommandsFactory__sv_instance := HighScoreCommandsFactory__new_0()
+    catch jx_clinit
+        HighScoreCommandsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScoreCommandsFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ HighScoreCommandsFactory__s_getInstance_0 = ->
     0
 HighScoreCommandsFactory__init_0 = (this_v) ->
     HighScoreCommandsBaseFactory__init_1(this_v, jr_arrayOfL([jgetf_PERSONAL(HighScoreCommands__s_getInstance_0()), jgetf_WORLD(HighScoreCommands__s_getInstance_0())]))
-    if (jexc != 0) then return 0
     HighScoreCommandsFactory__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ HighScoreCommandsFactory__new_0 = ->
     HighScoreCommandsFactory__clinit()
     this_v = jnew(jcid_HighScoreCommandsFactory, jsize_HighScoreCommandsFactory)
     HighScoreCommandsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield BufferedLineReader tmpIn
 BufferedLineReader__sinit = 0
 BufferedLineReader__clinit = ->
+    if (BufferedLineReader__sinit == 2) then return jr_clinitErroneous(jcid_BufferedLineReader)
     if (BufferedLineReader__sinit != 0) then return 0
     BufferedLineReader__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BufferedLineReader__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedLineReader__initFields = (this_v) ->
@@ -29,17 +34,14 @@ BufferedLineReader__initFields = (this_v) ->
 BufferedLineReader__init_1 = (this_v, p_file) ->
     l_file = p_file
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedLineReader__initFields(this_v)
-    BufferedLineReader__uset_tmpIn(this_v, BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO(l_file))))
-    if (jexc != 0) then return 0
+    BufferedLineReader__uset_tmpIn(this_v, BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_file))))
     return 0
     0
 BufferedLineReader__new_1 = (p_file) ->
     BufferedLineReader__clinit()
     this_v = jnew(jcid_BufferedLineReader, jsize_BufferedLineReader)
     BufferedLineReader__init_1(this_v, p_file)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedLineReader__m_readUpToLines_1__pL = (this_v, p_readAheadIndex) ->

@@ -27,10 +27,15 @@ ContextConfigurationInterfaceFactory__sset_instance = (v) ->
     return v
     0
 ContextConfigurationInterfaceFactory__clinit = ->
+    if (ContextConfigurationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_ContextConfigurationInterfaceFactory)
     if (ContextConfigurationInterfaceFactory__sinit != 0) then return 0
     ContextConfigurationInterfaceFactory__sinit := 1
-    Object__clinit()
-    ContextConfigurationInterfaceFactory__sv_instance := ContextConfigurationInterfaceFactory__new_0()
+    try
+        Object__clinit()
+        ContextConfigurationInterfaceFactory__sv_instance := ContextConfigurationInterfaceFactory__new_0()
+    catch jx_clinit
+        ContextConfigurationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextConfigurationInterfaceFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ContextConfigurationInterfaceFactory__s_getInstance_0 = ->
     0
 ContextConfigurationInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ContextConfigurationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -51,29 +55,22 @@ ContextConfigurationInterfaceFactory__new_0 = ->
     ContextConfigurationInterfaceFactory__clinit()
     this_v = jnew(jcid_ContextConfigurationInterfaceFactory, jsize_ContextConfigurationInterfaceFactory)
     ContextConfigurationInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ContextConfigurationInterfaceFactory__m_getInstance_1__pO = (this_v, p_document) ->
+ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_contextConfigurationData = ContextConfigurationData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_contextConfigurationNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(l_contextConfigurationData), jm_getChildNodes_0(l_document))
-    if (jexc != 0) then return 0
     return jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1(l_contextConfigurationNode))
     return 0
     0
 ContextConfigurationInterfaceFactory__m_getInstance_1__pS = (this_v, p_contextName) ->
     l_contextName = p_contextName
     l_abPath = ContextConfigurationPathUtil__s_getAbPath_1__hS(l_contextName)
-    if (jexc != 0) then return 0
     l_contextConfigurationData = ContextConfigurationData__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_documentString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData), jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData)), l_abPath)
-    if (jexc != 0) then return 0
+    l_documentString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(l_contextConfigurationData), jgetf_ENCRYPTED_EXTENSION(l_contextConfigurationData)), l_abPath)
     l_document = DomDocumentHelper__s_create_1__hS(l_documentString)
-    if (jexc != 0) then return 0
-    return jm_getInstance_1__hO(this_v, l_document)
+    return jm_getInstance_1__hO__xDocument(this_v, l_document)
     return 0
     0
 

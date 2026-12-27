@@ -28,21 +28,22 @@ TransformInfoObjectConfigData__sset_instance = (v) ->
     return v
     0
 TransformInfoObjectConfigData__clinit = ->
+    if (TransformInfoObjectConfigData__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoObjectConfigData)
     if (TransformInfoObjectConfigData__sinit != 0) then return 0
     TransformInfoObjectConfigData__sinit := 1
-    Object__clinit()
-    TransformInfoObjectConfigData__sv_instance := TransformInfoObjectConfigData__new_0()
+    try
+        Object__clinit()
+        TransformInfoObjectConfigData__sv_instance := TransformInfoObjectConfigData__new_0()
+    catch jx_clinit
+        TransformInfoObjectConfigData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoObjectConfigData__initFields = (this_v) ->
     TransformInfoObjectConfigData__uset_NAME(this_v, jr_str(jr_lit("jls_a9f6864b74481644")))
-    if (jexc != 0) then return 0
     TransformInfoObjectConfigData__uset_VARKEY(this_v, jr_str(jr_lit("jls_d39da613f96695e4")))
-    if (jexc != 0) then return 0
     TransformInfoObjectConfigData__uset_UNCRYPTED_EXTENSION(this_v, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     TransformInfoObjectConfigData__uset_ENCRYPTED_EXTENSION(this_v, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoObjectConfigData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ TransformInfoObjectConfigData__s_getInstance_0 = ->
     0
 TransformInfoObjectConfigData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoObjectConfigData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ TransformInfoObjectConfigData__new_0 = ->
     TransformInfoObjectConfigData__clinit()
     this_v = jnew(jcid_TransformInfoObjectConfigData, jsize_TransformInfoObjectConfigData)
     TransformInfoObjectConfigData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

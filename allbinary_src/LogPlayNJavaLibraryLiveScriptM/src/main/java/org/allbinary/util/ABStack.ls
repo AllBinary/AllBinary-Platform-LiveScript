@@ -17,9 +17,14 @@
 # jclass ABStack extends Stack
 ABStack__sinit = 0
 ABStack__clinit = ->
+    if (ABStack__sinit == 2) then return jr_clinitErroneous(jcid_ABStack)
     if (ABStack__sinit != 0) then return 0
     ABStack__sinit := 1
-    Stack__clinit()
+    try
+        Stack__clinit()
+    catch jx_clinit
+        ABStack__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABStack__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABStack__initFields = (this_v) ->
     0
 ABStack__init_0 = (this_v) ->
     Stack__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABStack__initFields(this_v)
     0
 ABStack__new_0 = ->
     ABStack__clinit()
     this_v = jnew(jcid_ABStack, jsize_ABStack)
     ABStack__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

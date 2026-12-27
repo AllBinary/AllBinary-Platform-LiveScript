@@ -18,51 +18,51 @@
 # jfield SingleKeyPressGameKeyFromMotionGestureEventListener logUtil
 SingleKeyPressGameKeyFromMotionGestureEventListener__sinit = 0
 SingleKeyPressGameKeyFromMotionGestureEventListener__clinit = ->
+    if (SingleKeyPressGameKeyFromMotionGestureEventListener__sinit == 2) then return jr_clinitErroneous(jcid_SingleKeyPressGameKeyFromMotionGestureEventListener)
     if (SingleKeyPressGameKeyFromMotionGestureEventListener__sinit != 0) then return 0
     SingleKeyPressGameKeyFromMotionGestureEventListener__sinit := 1
-    CompleteMotionGestureInputEventListener__clinit()
+    try
+        CompleteMotionGestureInputEventListener__clinit()
+    catch jx_clinit
+        SingleKeyPressGameKeyFromMotionGestureEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SingleKeyPressGameKeyFromMotionGestureEventListener__initFields = (this_v) ->
     SingleKeyPressGameKeyFromMotionGestureEventListener__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SingleKeyPressGameKeyFromMotionGestureEventListener__init_0 = (this_v) ->
     CompleteMotionGestureInputEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return SingleKeyPressGameKeyFromMotionGestureEventListener__initFields(this_v)
     0
 SingleKeyPressGameKeyFromMotionGestureEventListener__new_0 = ->
     SingleKeyPressGameKeyFromMotionGestureEventListener__clinit()
     this_v = jnew(jcid_SingleKeyPressGameKeyFromMotionGestureEventListener, jsize_SingleKeyPressGameKeyFromMotionGestureEventListener)
     SingleKeyPressGameKeyFromMotionGestureEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_SingleKeyPressGameKeyFromMotionGestureEventListener(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = (this_v, p_completeMotionGestureInputEvent) ->
+SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = (this_v, p_completeMotionGestureInputEvent) ->
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
-    loop
-        l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
-        l_gameKeyEvent = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent)
-        if (jexc != 0) then break
-        jm_fireEvent_1__hO(PressGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
+            l_gameKeyEvent = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent)
+            jm_fireEvent_1__hO__xGameKeyEvent(PressGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent)
+            break
+    catch jx_N68847
+        jr_caught(jx_N68847)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(SingleKeyPressGameKeyFromMotionGestureEventListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_0dc656ae0e2d8f4c")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_SingleKeyPressGameKeyFromMotionGestureEventListener_String_Exception(SingleKeyPressGameKeyFromMotionGestureEventListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_0dc656ae0e2d8f4c")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

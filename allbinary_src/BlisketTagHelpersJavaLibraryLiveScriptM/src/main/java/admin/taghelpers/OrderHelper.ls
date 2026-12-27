@@ -18,154 +18,126 @@
 # jfield OrderHelper logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext request
 OrderHelper__sinit = 0
 OrderHelper__clinit = ->
+    if (OrderHelper__sinit == 2) then return jr_clinitErroneous(jcid_OrderHelper)
     if (OrderHelper__sinit != 0) then return 0
     OrderHelper__sinit := 1
-    TagHelper__clinit()
+    try
+        TagHelper__clinit()
+    catch jx_clinit
+        OrderHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderHelper__initFields = (this_v) ->
     OrderHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OrderHelper__init_2 = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     OrderHelper__initFields(this_v)
     OrderHelper__uset_propertiesHashMap(this_v, l_propertiesHashMap)
     OrderHelper__uset_pageContext(this_v, l_pageContext)
     OrderHelper__uset_request(this_v, jm_getRequest_0(l_pageContext))
-    if (jexc != 0) then return 0
-    l_storeName = jm_get_1__hU(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_storeName)) != 0)
-        OrderHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
-        if (jexc != 0) then return 0
+    l_storeName = jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+    if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_storeName)) != 0) then OrderHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
     OrderHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(OrderHelper__uget_propertiesHashMap(this_v), OrderHelper__uget_pageContext(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 OrderHelper__new_2 = (p_propertiesHashMap, p_pageContext) ->
     OrderHelper__clinit()
     this_v = jnew(jcid_OrderHelper, jsize_OrderHelper)
     OrderHelper__init_2(this_v, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 OrderHelper__m_setPaymentGateway_0 = (this_v) ->
-    loop
-        l_paymentGatewayBoolean = 0
-        l_orderInterface = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
-        if (jexc != 0) then break
-        l_requestPaymentGateway = jm_getParameter_1__hS(OrderHelper__uget_request(this_v), jm_toString_0(PaymentGatewayData__sget_NAME()))
-        if (jexc != 0) then break
-        if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestPaymentGateway)) != 0)
-            jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession(this_v), l_requestPaymentGateway)
-            if (jexc != 0) then break
-            jm_setPaymentMethod_1__hS(l_orderInterface, l_requestPaymentGateway)
-            if (jexc != 0) then break
-            l_paymentGatewayBoolean = 1
-        l_paymentGatewayEntityInterface = PaymentGatewayEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_paymentTypeVector = jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(OrderHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then break
-        if ((if (jm_size_0(l_paymentTypeVector) == 1) then 1 else 0) != 0)
-            l_paymentType = jm_get_1__hI(l_paymentTypeVector, 0)
-            if (jexc != 0) then break
-            l_paymentGatewayInterface = jm_getPaymentGatewayInterface_2__hSO(l_paymentGatewayEntityInterface, jm_getStoreName_0(OrderHelper__uget_weblisketSession(this_v)), l_paymentType)
-            if (jexc != 0) then break
-            l_paymentGateway = jm_getName_0(l_paymentGatewayInterface)
-            if (jexc != 0) then break
-            jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession(this_v), l_paymentGateway)
-            if (jexc != 0) then break
-            jm_setPaymentMethod_1__hS(l_orderInterface, l_paymentGateway)
-            if (jexc != 0) then break
-            l_paymentGatewayBoolean = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7d8d523532f7b261")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getId_0(l_orderInterface))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1103767f1c8dad6f")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getPaymentMethod_0(l_orderInterface))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(OrderHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_1162964b5af04770")))
-            if (jexc != 0) then break
-        return l_paymentGatewayBoolean
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentGatewayBoolean = 0
+            l_orderInterface = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
+            l_requestPaymentGateway = jm_getParameter_1__hS(OrderHelper__uget_request(this_v), jm_toString_0(PaymentGatewayData__sget_NAME()))
+            if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_requestPaymentGateway)) != 0)
+                jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession(this_v), l_requestPaymentGateway)
+                jm_setPaymentMethod_1__hS(l_orderInterface, l_requestPaymentGateway)
+                l_paymentGatewayBoolean = 1
+            l_paymentGatewayEntityInterface = PaymentGatewayEntityFactory__s_getInstance_0()
+            l_paymentTypeVector = jm_findPaymentTypeVectorByStore_1__hS(l_paymentGatewayEntityInterface, jm_getStoreName_0(OrderHelper__uget_weblisketSession(this_v)))
+            if ((if (jm_size_0(l_paymentTypeVector) == 1) then 1 else 0) != 0)
+                l_paymentType = jm_get_1__hI(l_paymentTypeVector, 0)
+                l_paymentGatewayInterface = jm_getPaymentGatewayInterface_2__hSO__xString_BasicPaymentType(l_paymentGatewayEntityInterface, jm_getStoreName_0(OrderHelper__uget_weblisketSession(this_v)), l_paymentType)
+                l_paymentGateway = jm_getName_0(l_paymentGatewayInterface)
+                jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession(this_v), l_paymentGateway)
+                jm_setPaymentMethod_1__hS(l_orderInterface, l_paymentGateway)
+                l_paymentGatewayBoolean = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7d8d523532f7b261")))
+                jm_append_1__hS(l_stringBuffer, jm_getId_0(l_orderInterface))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1103767f1c8dad6f")))
+                jm_append_1__hS(l_stringBuffer, jm_getPaymentMethod_0(l_orderInterface))
+                jm_putF_3__hSOS__xString_OrderHelper_String(OrderHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_1162964b5af04770")))
+            return l_paymentGatewayBoolean
+            break
+    catch jx_N77347
+        jr_caught(jx_N77347)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_55339748be9b00b2")))
-            if (jexc != 0) then return 0
-            loop
-                l_orderInterface = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
-                if (jexc != 0) then break
-                if ((if (l_orderInterface != 0) then 1 else 0) != 0)
-                    jm_append_1__hS(l_stringBuffer, jm_getId_0(l_orderInterface))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1103767f1c8dad6f")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jm_getPaymentMethod_0(l_orderInterface))
-                    if (jexc != 0) then break
-                break
-            if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            try
+                loop
+                    l_orderInterface = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
+                    if ((if (l_orderInterface != 0) then 1 else 0) != 0)
+                        jm_append_1__hS(l_stringBuffer, jm_getId_0(l_orderInterface))
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1103767f1c8dad6f")))
+                        jm_append_1__hS(l_stringBuffer, jm_getPaymentMethod_0(l_orderInterface))
+                    break
+            catch jx_N78561
+                jr_caught(jx_N78561)
+            if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
                 l_ex = jexc
                 jexc := 0
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bb5186b1612b0031")))
-                if (jexc != 0) then return 0
-            if (jexc != 0) then return 0
-            jm_put_4__hSOSU(OrderHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_1162964b5af04770")), l_e)
-            if (jexc != 0) then return 0
+            if (jexc != 0) then jr_rethrow()
+            jm_put_4__hSOSO__xString_OrderHelper_String_Exception(OrderHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_1162964b5af04770")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 OrderHelper__m_process_0 = (this_v) ->
-    loop
-        l_order = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
-        if (jexc != 0) then break
-        jm_setStoreName_1__hS(l_order, jm_getName_0(OrderHelper__uget_storeFrontInterface(this_v)))
-        if (jexc != 0) then break
-        l_result = jm_process_2__hSO(OrderProcessorUtil__s_getInstance_0(), jm_getUserName_0(OrderHelper__uget_weblisketSession(this_v)), l_order)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(OrderHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7da287844902d9c7")), l_result), this_v, jr_str(jr_lit("jls_eb572238c722ce50")))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_order = jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))
+            jm_setStoreName_1__hS(l_order, jm_getName_0(OrderHelper__uget_storeFrontInterface(this_v)))
+            l_result = jm_process_2__hSO__xString_Order(OrderProcessorUtil__s_getInstance_0(), jm_getUserName_0(OrderHelper__uget_weblisketSession(this_v)), l_order)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_OrderHelper_String(OrderHelper__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7da287844902d9c7")), l_result), this_v, jr_str(jr_lit("jls_eb572238c722ce50")))
+            return l_result
+            break
+    catch jx_N78940
+        jr_caught(jx_N78940)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b6fa569a77eb57c3")))
-        if (jexc != 0) then return 0
-        loop
-            jm_append_1__hS(l_stringBuffer, jm_getId_0(jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))))
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                jm_append_1__hS(l_stringBuffer, jm_getId_0(jm_getOrder_0(OrderHelper__uget_weblisketSession(this_v))))
+                break
+        catch jx_N79342
+            jr_caught(jx_N79342)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_ex = jexc
             jexc := 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_001c621318d11919")))
-            if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
+        if (jexc != 0) then jr_rethrow()
         l_error = jm_toString_0(l_stringBuffer)
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(OrderHelper__uget_logUtil(this_v), jgetf_EXCEPTION(OrderHelper__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(OrderHelper__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_OrderHelper_String_Exception(OrderHelper__uget_logUtil(this_v), jgetf_EXCEPTION(OrderHelper__uget_commonStrings(this_v)), this_v, jgetf_PROCESS(OrderHelper__uget_commonStrings(this_v)), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -207,28 +207,33 @@ DownloadItemData__sset_RETRIES = (v) ->
     return v
     0
 DownloadItemData__clinit = ->
+    if (DownloadItemData__sinit == 2) then return jr_clinitErroneous(jcid_DownloadItemData)
     if (DownloadItemData__sinit != 0) then return 0
     DownloadItemData__sinit := 1
-    Object__clinit()
-    DownloadItemData__sv_NAME := jr_str(jr_lit("jls_97e8c5eba0693ec3"))
-    DownloadItemData__sv_ID := jr_str(jr_lit("jls_f8966af7e2a7a2f4"))
-    DownloadItemData__sv_SYSTEM := jr_str(jr_lit("jls_55e727c5db3167bc"))
-    DownloadItemData__sv_PLATFORM := jr_str(jr_lit("jls_ab1571ecb55e01a2"))
-    DownloadItemData__sv_SPECIAL_NAME := jr_str(jr_lit("jls_bf1bafe79bbfde42"))
-    DownloadItemData__sv_VERSION := jr_str(jr_lit("jls_95fb15afefc10185"))
-    DownloadItemData__sv_CHANGES := jr_str(jr_lit("jls_4bf4b4c986b8d5ba"))
-    DownloadItemData__sv_LICENSE_FILE := jr_str(jr_lit("jls_8583198fc346b56b"))
-    DownloadItemData__sv_FILE := jr_str(jr_lit("jls_1bbbdb4cf67ec823"))
-    DownloadItemData__sv_EXTRA_FILES := jr_str(jr_lit("jls_084bb2816bcd0770"))
-    DownloadItemData__sv_SIZE := jr_str(jr_lit("jls_7858544337b4f04e"))
-    DownloadItemData__sv_VALID_TIME := jr_str(jr_lit("jls_ddfacad4a16fa4d1"))
-    DownloadItemData__sv_VALID_TIME_YEARS := jr_str(jr_lit("jls_e685c2a7415f75a0"))
-    DownloadItemData__sv_VALID_TIME_MONTHS := jr_str(jr_lit("jls_1bd7b18fa4fd65f1"))
-    DownloadItemData__sv_VALID_TIME_DAYS := jr_str(jr_lit("jls_0cdc7f0f6f786f4b"))
-    DownloadItemData__sv_VALID_TIME_HOURS := jr_str(jr_lit("jls_8de7103010296d88"))
-    DownloadItemData__sv_VALID_TIME_MINUTES := jr_str(jr_lit("jls_0ac34027e7a597d1"))
-    DownloadItemData__sv_VALID_TIME_SECONDS := jr_str(jr_lit("jls_3bd926417e648737"))
-    DownloadItemData__sv_RETRIES := jr_str(jr_lit("jls_e106af629b070ba1"))
+    try
+        Object__clinit()
+        DownloadItemData__sv_NAME := jr_str(jr_lit("jls_97e8c5eba0693ec3"))
+        DownloadItemData__sv_ID := jr_str(jr_lit("jls_f8966af7e2a7a2f4"))
+        DownloadItemData__sv_SYSTEM := jr_str(jr_lit("jls_55e727c5db3167bc"))
+        DownloadItemData__sv_PLATFORM := jr_str(jr_lit("jls_ab1571ecb55e01a2"))
+        DownloadItemData__sv_SPECIAL_NAME := jr_str(jr_lit("jls_bf1bafe79bbfde42"))
+        DownloadItemData__sv_VERSION := jr_str(jr_lit("jls_95fb15afefc10185"))
+        DownloadItemData__sv_CHANGES := jr_str(jr_lit("jls_4bf4b4c986b8d5ba"))
+        DownloadItemData__sv_LICENSE_FILE := jr_str(jr_lit("jls_8583198fc346b56b"))
+        DownloadItemData__sv_FILE := jr_str(jr_lit("jls_1bbbdb4cf67ec823"))
+        DownloadItemData__sv_EXTRA_FILES := jr_str(jr_lit("jls_084bb2816bcd0770"))
+        DownloadItemData__sv_SIZE := jr_str(jr_lit("jls_7858544337b4f04e"))
+        DownloadItemData__sv_VALID_TIME := jr_str(jr_lit("jls_ddfacad4a16fa4d1"))
+        DownloadItemData__sv_VALID_TIME_YEARS := jr_str(jr_lit("jls_e685c2a7415f75a0"))
+        DownloadItemData__sv_VALID_TIME_MONTHS := jr_str(jr_lit("jls_1bd7b18fa4fd65f1"))
+        DownloadItemData__sv_VALID_TIME_DAYS := jr_str(jr_lit("jls_0cdc7f0f6f786f4b"))
+        DownloadItemData__sv_VALID_TIME_HOURS := jr_str(jr_lit("jls_8de7103010296d88"))
+        DownloadItemData__sv_VALID_TIME_MINUTES := jr_str(jr_lit("jls_0ac34027e7a597d1"))
+        DownloadItemData__sv_VALID_TIME_SECONDS := jr_str(jr_lit("jls_3bd926417e648737"))
+        DownloadItemData__sv_RETRIES := jr_str(jr_lit("jls_e106af629b070ba1"))
+    catch jx_clinit
+        DownloadItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadItemData__initFields = (this_v) ->
@@ -236,14 +241,12 @@ DownloadItemData__initFields = (this_v) ->
     0
 DownloadItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DownloadItemData__initFields(this_v)
     0
 DownloadItemData__new_0 = ->
     DownloadItemData__clinit()
     this_v = jnew(jcid_DownloadItemData, jsize_DownloadItemData)
     DownloadItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

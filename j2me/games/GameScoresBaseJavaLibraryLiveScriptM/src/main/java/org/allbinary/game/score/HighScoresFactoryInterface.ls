@@ -20,8 +20,14 @@
 # jabstract HighScoresFactoryInterface createHighScoresHelper_0
 HighScoresFactoryInterface__sinit = 0
 HighScoresFactoryInterface__clinit = ->
+    if (HighScoresFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_HighScoresFactoryInterface)
     if (HighScoresFactoryInterface__sinit != 0) then return 0
     HighScoresFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HighScoresFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

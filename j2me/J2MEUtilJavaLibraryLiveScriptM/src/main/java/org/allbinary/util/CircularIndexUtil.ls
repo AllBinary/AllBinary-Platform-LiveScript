@@ -28,38 +28,36 @@ CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL = (v) ->
     return v
     0
 CircularIndexUtil__clinit = ->
+    if (CircularIndexUtil__sinit == 2) then return jr_clinitErroneous(jcid_CircularIndexUtil)
     if (CircularIndexUtil__sinit != 0) then return 0
     CircularIndexUtil__sinit := 1
-    Object__clinit()
-    CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL := CircularIndexUtil__new_2(0, 0)
+    try
+        Object__clinit()
+        CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL := CircularIndexUtil__new_2(0, 0)
+    catch jx_clinit
+        CircularIndexUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CircularIndexUtil__initFields = (this_v) ->
     CircularIndexUtil__uset_index(this_v, 0)
-    if (jexc != 0) then return 0
     CircularIndexUtil__uset_lastIndex(this_v, 0)
-    if (jexc != 0) then return 0
     CircularIndexUtil__uset_size(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 CircularIndexUtil__init_2 = (this_v, p_index, p_size) ->
     l_index = p_index
     l_size = p_size
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CircularIndexUtil__initFields(this_v)
     jm_setSize_1__hI(this_v, l_size)
-    if (jexc != 0) then return 0
     jm_setIndex_1__hI(this_v, l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 CircularIndexUtil__new_2 = (p_index, p_size) ->
     CircularIndexUtil__clinit()
     this_v = jnew(jcid_CircularIndexUtil, jsize_CircularIndexUtil)
     CircularIndexUtil__init_2(this_v, p_index, p_size)
-    if (jexc != 0) then return 0
     return this_v
     0
 CircularIndexUtil__m_next_0 = (this_v) ->

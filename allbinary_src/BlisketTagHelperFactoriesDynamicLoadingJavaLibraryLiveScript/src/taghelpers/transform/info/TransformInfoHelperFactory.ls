@@ -37,11 +37,16 @@ TransformInfoHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 TransformInfoHelperFactory__clinit = ->
+    if (TransformInfoHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHelperFactory)
     if (TransformInfoHelperFactory__sinit != 0) then return 0
     TransformInfoHelperFactory__sinit := 1
-    Object__clinit()
-    TransformInfoHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c42108697877f309"))
-    TransformInfoHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_5dfdf096d413f7b4"))
+    try
+        Object__clinit()
+        TransformInfoHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_c42108697877f309"))
+        TransformInfoHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_5dfdf096d413f7b4"))
+    catch jx_clinit
+        TransformInfoHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ TransformInfoHelperFactory__initFields = (this_v) ->
     0
 TransformInfoHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ TransformInfoHelperFactory__new_0 = ->
     TransformInfoHelperFactory__clinit()
     this_v = jnew(jcid_TransformInfoHelperFactory, jsize_TransformInfoHelperFactory)
     TransformInfoHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformInfoHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+TransformInfoHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(TransformInfoHelperFactory__uget_FACTORYNAME(this_v), TransformInfoHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(TransformInfoHelperFactory__uget_FACTORYNAME(this_v), TransformInfoHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

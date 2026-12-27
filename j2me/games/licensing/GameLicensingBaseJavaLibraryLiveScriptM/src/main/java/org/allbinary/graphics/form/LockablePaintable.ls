@@ -18,20 +18,23 @@
 # jfield LockablePaintable animation lockedIndex
 LockablePaintable__sinit = 0
 LockablePaintable__clinit = ->
+    if (LockablePaintable__sinit == 2) then return jr_clinitErroneous(jcid_LockablePaintable)
     if (LockablePaintable__sinit != 0) then return 0
     LockablePaintable__sinit := 1
-    ItemPaintable__clinit()
+    try
+        ItemPaintable__clinit()
+    catch jx_clinit
+        LockablePaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockablePaintable__initFields = (this_v) ->
     LockablePaintable__uset_animation(this_v, jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_LOCKED_DEMO_GAME_FEATURE_RESOURCE(LockedResources__s_getInstance_0())), 0))
-    if (jexc != 0) then return 0
     return 0
     0
 LockablePaintable__init_1 = (this_v, p_lockedIndex) ->
     l_lockedIndex = p_lockedIndex
     ItemPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     LockablePaintable__initFields(this_v)
     LockablePaintable__uset_lockedIndex(this_v, l_lockedIndex)
     return 0
@@ -40,17 +43,14 @@ LockablePaintable__new_1 = (p_lockedIndex) ->
     LockablePaintable__clinit()
     this_v = jnew(jcid_LockablePaintable, jsize_LockablePaintable)
     LockablePaintable__init_1(this_v, p_lockedIndex)
-    if (jexc != 0) then return 0
     return this_v
     0
-LockablePaintable__m_paint_4__pOIII = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
+LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
     l_graphics = p_graphics
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-    if ((if ((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0) && ((if (l_currentIndex >= jm_getLockedIndex_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_paintXY_3__hOII(jm_getAnimation_0(this_v), l_graphics, l_x, l_y)
-        if (jexc != 0) then return 0
+    if ((if ((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0) && ((if (l_currentIndex >= jm_getLockedIndex_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0(this_v), l_graphics, l_x, l_y)
     return 0
     0
 LockablePaintable__m_getLockedIndex_0 = (this_v) ->

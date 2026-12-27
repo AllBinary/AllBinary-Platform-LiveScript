@@ -17,9 +17,14 @@
 # jclass HorizontalScreenPatrolFiringAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 HorizontalScreenPatrolFiringAIFactory__sinit = 0
 HorizontalScreenPatrolFiringAIFactory__clinit = ->
+    if (HorizontalScreenPatrolFiringAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_HorizontalScreenPatrolFiringAIFactory)
     if (HorizontalScreenPatrolFiringAIFactory__sinit != 0) then return 0
     HorizontalScreenPatrolFiringAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HorizontalScreenPatrolFiringAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HorizontalScreenPatrolFiringAIFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ HorizontalScreenPatrolFiringAIFactory__initFields = (this_v) ->
     0
 HorizontalScreenPatrolFiringAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HorizontalScreenPatrolFiringAIFactory__initFields(this_v)
     0
 HorizontalScreenPatrolFiringAIFactory__new_0 = ->
     HorizontalScreenPatrolFiringAIFactory__clinit()
     this_v = jnew(jcid_HorizontalScreenPatrolFiringAIFactory, jsize_HorizontalScreenPatrolFiringAIFactory)
     HorizontalScreenPatrolFiringAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput

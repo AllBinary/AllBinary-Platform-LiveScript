@@ -28,76 +28,65 @@ AlwaysActionScriptCondition__sset_NAME = (v) ->
     return v
     0
 AlwaysActionScriptCondition__clinit = ->
+    if (AlwaysActionScriptCondition__sinit == 2) then return jr_clinitErroneous(jcid_AlwaysActionScriptCondition)
     if (AlwaysActionScriptCondition__sinit != 0) then return 0
     AlwaysActionScriptCondition__sinit := 1
-    BasicProfileActionScriptCondition__clinit()
-    AlwaysActionScriptCondition__sv_NAME := jr_str(jr_lit("jls_dc553c9a523be9f8"))
+    try
+        BasicProfileActionScriptCondition__clinit()
+        AlwaysActionScriptCondition__sv_NAME := jr_str(jr_lit("jls_dc553c9a523be9f8"))
+    catch jx_clinit
+        AlwaysActionScriptCondition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlwaysActionScriptCondition__initFields = (this_v) ->
     AlwaysActionScriptCondition__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptCondition__init_1 = (this_v, p_node) ->
     l_node = p_node
     BasicProfileActionScriptCondition__init_2(this_v, AlwaysActionScriptCondition__sget_NAME(), l_node)
-    if (jexc != 0) then return 0
     AlwaysActionScriptCondition__initFields(this_v)
     l_actionNode = DomSearchHelper__s_getNode_2__hSU(AlwaysActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     if ((if (l_actionNode != 0) then 1 else 0) != 0)
         l_nodeList = jm_getChildNodes_0(l_actionNode)
-        if (jexc != 0) then return 0
         l_index = 0
-        jfirst_N70228 = 1
+        jfirst_N71701 = 1
         loop
-            if (!(jfirst_N70228 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N70228 = 0
+            if (!(jfirst_N71701 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N71701 = 0
             if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
             l_childNode = jm_item_1__hI(l_nodeList, l_index)
-            if (jexc != 0) then break
             if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), AlwaysActionScriptConditionData__sget_IS_ON()) == 0) then 1 else 0) != 0)
-                l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
-                if (jexc != 0) then break
+                l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode)
                 jm_setIsOn_1__hZ(this_v, jm_booleanValue_0(Boolean__new_1(l_booleanString)))
-                if (jexc != 0) then break
             else
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_c163e8f63994e4a0"))))
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_28415120ec714de7"))))
-        if (jexc != 0) then return 0
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptCondition__new_1 = (p_node) ->
     AlwaysActionScriptCondition__clinit()
     this_v = jnew(jcid_AlwaysActionScriptCondition, jsize_AlwaysActionScriptCondition)
     AlwaysActionScriptCondition__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlwaysActionScriptCondition__init_0 = (this_v) ->
     BasicProfileActionScriptCondition__init_1(this_v, AlwaysActionScriptCondition__sget_NAME())
-    if (jexc != 0) then return 0
     AlwaysActionScriptCondition__initFields(this_v)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptCondition__new_0 = ->
     AlwaysActionScriptCondition__clinit()
     this_v = jnew(jcid_AlwaysActionScriptCondition, jsize_AlwaysActionScriptCondition)
     AlwaysActionScriptCondition__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlwaysActionScriptCondition__m_init_0 = (this_v) ->
     AlwaysActionScriptCondition__uset_alwaysActionScriptConditionJPanel(this_v, AlwaysActionScriptConditionJPanel__new_1(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptCondition__m_isIsOn_0 = (this_v) ->
@@ -111,37 +100,30 @@ AlwaysActionScriptCondition__m_setIsOn_1__pZ = (this_v, p_isOn) ->
     0
 AlwaysActionScriptCondition__m_showDialog_0 = (this_v) ->
     jm_setVisible_1__hZ(jm_getAlwaysActionJDialog_0(AlwaysActionScriptCondition__uget_alwaysActionScriptConditionJPanel(this_v)), 1)
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptCondition__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, AlwaysActionScriptConditionData__sget_IS_ON(), jr_strOfBool(jm_isIsOn_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(AlwaysActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AlwaysActionScriptCondition_String(AlwaysActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
     return l_hashMap
     return 0
     0
-AlwaysActionScriptCondition__m_toXmlNode_1__pO = (this_v, p_document) ->
+AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO(this_v, l_document)
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, AlwaysActionScriptConditionData__sget_NAME(), jm_toHashMap_0(this_v)))
-    if (jexc != 0) then return 0
+    l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument(this_v, l_document)
+    jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, AlwaysActionScriptConditionData__sget_NAME(), jm_toHashMap_0(this_v)))
     return l_node
     return 0
     0
-AlwaysActionScriptCondition__m_shouldProcess_1__pO = (this_v, p_frame) ->
+AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
-    if (jm_isIsOn_0(this_v) != 0) then return BasicProfileActionScriptCondition__m_shouldProcess_1__hO(this_v, l_frame)
+    if (jm_isIsOn_0(this_v) != 0) then return BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong(this_v, l_frame)
     return 0
     return 0
     0
 AlwaysActionScriptCondition__m_log_0 = (this_v) ->
-    jm_putF_3__hSOS(AlwaysActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b8ac2cde809e9d59")), jr_strOfBool(jm_isIsOn_0(this_v))), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AlwaysActionScriptCondition_String(AlwaysActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b8ac2cde809e9d59")), jr_strOfBool(jm_isIsOn_0(this_v))), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ StaticPagesDbInitInfo__sset_INITFILE = (v) ->
     return v
     0
 StaticPagesDbInitInfo__clinit = ->
+    if (StaticPagesDbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_StaticPagesDbInitInfo)
     if (StaticPagesDbInitInfo__sinit != 0) then return 0
     StaticPagesDbInitInfo__sinit := 1
-    DbInitInfo__clinit()
-    StaticPagesDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_3440b7b868893b8a"))
+    try
+        DbInitInfo__clinit()
+        StaticPagesDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_3440b7b868893b8a"))
+    catch jx_clinit
+        StaticPagesDbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StaticPagesDbInitInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ StaticPagesDbInitInfo__initFields = (this_v) ->
     0
 StaticPagesDbInitInfo__init_0 = (this_v) ->
     DbInitInfo__init_2(this_v, StaticPagesDbInitInfo__uget_INITFILE(this_v), 1)
-    if (jexc != 0) then return 0
     StaticPagesDbInitInfo__initFields(this_v)
     return 0
     0
@@ -46,13 +50,11 @@ StaticPagesDbInitInfo__new_0 = ->
     StaticPagesDbInitInfo__clinit()
     this_v = jnew(jcid_StaticPagesDbInitInfo, jsize_StaticPagesDbInitInfo)
     StaticPagesDbInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StaticPagesDbInitInfo__init_1 = (this_v, p_read) ->
     l_read = p_read
     DbInitInfo__init_2(this_v, StaticPagesDbInitInfo__uget_INITFILE(this_v), l_read)
-    if (jexc != 0) then return 0
     StaticPagesDbInitInfo__initFields(this_v)
     return 0
     0
@@ -60,7 +62,6 @@ StaticPagesDbInitInfo__new_1 = (p_read) ->
     StaticPagesDbInitInfo__clinit()
     this_v = jnew(jcid_StaticPagesDbInitInfo, jsize_StaticPagesDbInitInfo)
     StaticPagesDbInitInfo__init_1(this_v, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -28,57 +28,44 @@ GameInputStrings__sset_instance = (v) ->
     return v
     0
 GameInputStrings__clinit = ->
+    if (GameInputStrings__sinit == 2) then return jr_clinitErroneous(jcid_GameInputStrings)
     if (GameInputStrings__sinit != 0) then return 0
     GameInputStrings__sinit := 1
-    Object__clinit()
-    GameInputStrings__sv_instance := GameInputStrings__new_0()
+    try
+        Object__clinit()
+        GameInputStrings__sv_instance := GameInputStrings__new_0()
+    catch jx_clinit
+        GameInputStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputStrings__initFields = (this_v) ->
     GameInputStrings__uset_PROCESS_INPUT(this_v, jr_str(jr_lit("jls_9c409323c7723481")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_KEY_PRESSED(this_v, jr_str(jr_lit("jls_e8f495031175ca64")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_KEY_RELEASED(this_v, jr_str(jr_lit("jls_2091883b12de5a7c")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_KEY_REPEATED(this_v, jr_str(jr_lit("jls_22396a9ca9d1e9eb")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ON_PRESS_GAME_KEY(this_v, jr_str(jr_lit("jls_fe131d6f971ef2b1")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ON_DOWN_GAME_KEY(this_v, jr_str(jr_lit("jls_646ccb18e48b92aa")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ON_UP_GAME_KEY(this_v, jr_str(jr_lit("jls_0359c2e7275959d2")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_NO_KEY(this_v, jr_str(jr_lit("jls_0442a109af94f01f")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ADD_KEY_EVENT(this_v, jr_str(jr_lit("jls_476b32871e96f907")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_REMOVE_KEY_EVENT(this_v, jr_str(jr_lit("jls_824073e15b06bf7c")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_STRAFE_LEFT(this_v, jr_str(jr_lit("jls_f3ad6fd22a38ce4d")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_STRAFE_RIGHT(this_v, jr_str(jr_lit("jls_37167f283696a8e4")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_PROCESS_MOTION_INPUT(this_v, jr_str(jr_lit("jls_2334bbfa8bc10f30")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_UDPATE_CURRENT_TOUCH_INPUT_FACTORY(this_v, jr_str(jr_lit("jls_b595619cc63ac2fb")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ENABLE_PLAYER_GAME_INPUTS(this_v, jr_str(jr_lit("jls_1f56686e98eca82c")))
-    if (jexc != 0) then return 0
     GameInputStrings__uset_ENABLE_PLAYER_GAME_INPUT(this_v, jr_str(jr_lit("jls_5f8760889e8b627c")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInputStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameInputStrings__initFields(this_v)
     0
 GameInputStrings__new_0 = ->
     GameInputStrings__clinit()
     this_v = jnew(jcid_GameInputStrings, jsize_GameInputStrings)
     GameInputStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInputStrings__s_getInstance_0 = ->

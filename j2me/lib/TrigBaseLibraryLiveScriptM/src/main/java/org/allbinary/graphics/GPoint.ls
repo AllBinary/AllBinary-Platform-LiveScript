@@ -28,10 +28,15 @@ GPoint__sset_POINT_LABEL = (v) ->
     return v
     0
 GPoint__clinit = ->
+    if (GPoint__sinit == 2) then return jr_clinitErroneous(jcid_GPoint)
     if (GPoint__sinit != 0) then return 0
     GPoint__sinit := 1
-    Object__clinit()
-    GPoint__sv_POINT_LABEL := jr_str(jr_lit("jls_dedbd8b2c5c4ecd6"))
+    try
+        Object__clinit()
+        GPoint__sv_POINT_LABEL := jr_str(jr_lit("jls_dedbd8b2c5c4ecd6"))
+    catch jx_clinit
+        GPoint__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GPoint__initFields = (this_v) ->
@@ -48,7 +53,6 @@ GPoint__init_3 = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GPoint__initFields(this_v)
     GPoint__uset_x(this_v, l_x)
     GPoint__uset_y(this_v, l_y)
@@ -59,7 +63,6 @@ GPoint__new_3 = (p_x, p_y, p_z) ->
     GPoint__clinit()
     this_v = jnew(jcid_GPoint, jsize_GPoint)
     GPoint__init_3(this_v, p_x, p_y, p_z)
-    if (jexc != 0) then return 0
     return this_v
     0
 GPoint__m_getX_0 = (this_v) ->
@@ -96,27 +99,16 @@ GPoint__s_toStringStatic_3__pIII = (p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_positionStrings = PositionStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GPoint__sget_POINT_LABEL())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_x)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_y)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_z)
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

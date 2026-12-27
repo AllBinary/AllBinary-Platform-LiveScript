@@ -18,32 +18,27 @@
 # jfield RaceTrackData tileSetImage miniTileSetImage cellWidth cellHeight miniCellWidth miniCellHeight mapArray cellTypeIdToGeographicMapCellTypeArray NO_OVER_PASSES_ARRAY overPassGeographicMapCellPositionArray id
 RaceTrackData__sinit = 0
 RaceTrackData__clinit = ->
+    if (RaceTrackData__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackData)
     if (RaceTrackData__sinit != 0) then return 0
     RaceTrackData__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTrackData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackData__initFields = (this_v) ->
     RaceTrackData__uset_tileSetImage(this_v, NullImage__sget_NULL_IMAGE())
-    if (jexc != 0) then return 0
     RaceTrackData__uset_miniTileSetImage(this_v, NullImage__sget_NULL_IMAGE())
-    if (jexc != 0) then return 0
     RaceTrackData__uset_cellWidth(this_v, 0)
-    if (jexc != 0) then return 0
     RaceTrackData__uset_cellHeight(this_v, 0)
-    if (jexc != 0) then return 0
     RaceTrackData__uset_miniCellWidth(this_v, 0)
-    if (jexc != 0) then return 0
     RaceTrackData__uset_miniCellHeight(this_v, 0)
-    if (jexc != 0) then return 0
     RaceTrackData__uset_mapArray(this_v, jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RaceTrackData__uset_cellTypeIdToGeographicMapCellTypeArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RaceTrackData__uset_NO_OVER_PASSES_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     RaceTrackData__uset_overPassGeographicMapCellPositionArray(this_v, RaceTrackData__uget_NO_OVER_PASSES_ARRAY(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RaceTrackData__init_7 = (this_v, p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray) ->
@@ -55,7 +50,6 @@ RaceTrackData__init_7 = (this_v, p_id, p_cellWidth, p_cellHeight, p_miniCellWidt
     l_cellTypeIdToGeographicMapCellTypeArray = p_cellTypeIdToGeographicMapCellTypeArray
     l_mapArray = p_mapArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RaceTrackData__initFields(this_v)
     RaceTrackData__uset_id(this_v, l_id)
     RaceTrackData__uset_cellWidth(this_v, l_cellWidth)
@@ -70,10 +64,9 @@ RaceTrackData__new_7 = (p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_mini
     RaceTrackData__clinit()
     this_v = jnew(jcid_RaceTrackData, jsize_RaceTrackData)
     RaceTrackData__init_7(this_v, p_id, p_cellWidth, p_cellHeight, p_miniCellWidth, p_miniCellHeight, p_cellTypeIdToGeographicMapCellTypeArray, p_mapArray)
-    if (jexc != 0) then return 0
     return this_v
     0
-RaceTrackData__m_setMapArray_1__pA = (this_v, p_mapArray) ->
+RaceTrackData__m_setMapArray_1__pA__xintAA = (this_v, p_mapArray) ->
     l_mapArray = p_mapArray
     RaceTrackData__uset_mapArray(this_v, l_mapArray)
     return 0
@@ -82,7 +75,7 @@ RaceTrackData__m_getMapArray_0 = (this_v) ->
     return RaceTrackData__uget_mapArray(this_v)
     return 0
     0
-RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA = (this_v, p_cellTypeIdToGeographicMapCellTypeArray) ->
+RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA__xintA = (this_v, p_cellTypeIdToGeographicMapCellTypeArray) ->
     l_cellTypeIdToGeographicMapCellTypeArray = p_cellTypeIdToGeographicMapCellTypeArray
     RaceTrackData__uset_cellTypeIdToGeographicMapCellTypeArray(this_v, l_cellTypeIdToGeographicMapCellTypeArray)
     return 0
@@ -113,7 +106,7 @@ RaceTrackData__m_getOverPassGeographicMapCellPositionArray_0 = (this_v) ->
     return RaceTrackData__uget_overPassGeographicMapCellPositionArray(this_v)
     return 0
     0
-RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA = (this_v, p_overPassGeographicMapCellPositionArray) ->
+RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA__xCellPositionA = (this_v, p_overPassGeographicMapCellPositionArray) ->
     l_overPassGeographicMapCellPositionArray = p_overPassGeographicMapCellPositionArray
     RaceTrackData__uset_overPassGeographicMapCellPositionArray(this_v, l_overPassGeographicMapCellPositionArray)
     return 0
@@ -122,7 +115,7 @@ RaceTrackData__m_getTileSetImage_0 = (this_v) ->
     return RaceTrackData__uget_tileSetImage(this_v)
     return 0
     0
-RaceTrackData__m_setTileSetImage_1__pO = (this_v, p_tileSetImage) ->
+RaceTrackData__m_setTileSetImage_1__pO__xImage = (this_v, p_tileSetImage) ->
     l_tileSetImage = p_tileSetImage
     RaceTrackData__uset_tileSetImage(this_v, l_tileSetImage)
     return 0
@@ -131,7 +124,7 @@ RaceTrackData__m_getMiniTileSetImage_0 = (this_v) ->
     return RaceTrackData__uget_miniTileSetImage(this_v)
     return 0
     0
-RaceTrackData__m_setMiniTileSetImage_1__pO = (this_v, p_miniTileSetImage) ->
+RaceTrackData__m_setMiniTileSetImage_1__pO__xImage = (this_v, p_miniTileSetImage) ->
     l_miniTileSetImage = p_miniTileSetImage
     RaceTrackData__uset_miniTileSetImage(this_v, l_miniTileSetImage)
     return 0
@@ -154,7 +147,7 @@ RaceTrackData__m_setMiniCellHeight_1__pI = (this_v, p_miniCellHeight) ->
     RaceTrackData__uset_miniCellHeight(this_v, l_miniCellHeight)
     return 0
     0
-RaceTrackData__m_setId_1__pO = (this_v, p_id) ->
+RaceTrackData__m_setId_1__pO__xInteger = (this_v, p_id) ->
     l_id = p_id
     RaceTrackData__uset_id(this_v, l_id)
     return 0

@@ -17,9 +17,14 @@
 # jclass LinuxOS extends GenericOperatingSystem
 LinuxOS__sinit = 0
 LinuxOS__clinit = ->
+    if (LinuxOS__sinit == 2) then return jr_clinitErroneous(jcid_LinuxOS)
     if (LinuxOS__sinit != 0) then return 0
     LinuxOS__sinit := 1
-    GenericOperatingSystem__clinit()
+    try
+        GenericOperatingSystem__clinit()
+    catch jx_clinit
+        LinuxOS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LinuxOS__initFields = (this_v) ->
@@ -27,7 +32,6 @@ LinuxOS__initFields = (this_v) ->
     0
 LinuxOS__init_0 = (this_v) ->
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     LinuxOS__initFields(this_v)
     LinuxOS__uset_scalable(this_v, 1)
     return 0
@@ -36,7 +40,6 @@ LinuxOS__new_0 = ->
     LinuxOS__clinit()
     this_v = jnew(jcid_LinuxOS, jsize_LinuxOS)
     LinuxOS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LinuxOS__m_isAutoHide_0 = (this_v) ->

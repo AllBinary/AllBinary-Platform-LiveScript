@@ -18,8 +18,14 @@
 # jabstract CustomTreeNodeInterface getJPopupMenu_0
 CustomTreeNodeInterface__sinit = 0
 CustomTreeNodeInterface__clinit = ->
+    if (CustomTreeNodeInterface__sinit == 2) then return jr_clinitErroneous(jcid_CustomTreeNodeInterface)
     if (CustomTreeNodeInterface__sinit != 0) then return 0
     CustomTreeNodeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CustomTreeNodeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,8 +18,14 @@
 # jabstract CurrentGeographicMapCellPositionInterface getCurrentGeographicMapCellPosition_0
 CurrentGeographicMapCellPositionInterface__sinit = 0
 CurrentGeographicMapCellPositionInterface__clinit = ->
+    if (CurrentGeographicMapCellPositionInterface__sinit == 2) then return jr_clinitErroneous(jcid_CurrentGeographicMapCellPositionInterface)
     if (CurrentGeographicMapCellPositionInterface__sinit != 0) then return 0
     CurrentGeographicMapCellPositionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CurrentGeographicMapCellPositionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass TransformDocumentFactory extends Object
 TransformDocumentFactory__sinit = 0
 TransformDocumentFactory__clinit = ->
+    if (TransformDocumentFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformDocumentFactory)
     if (TransformDocumentFactory__sinit != 0) then return 0
     TransformDocumentFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformDocumentFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformDocumentFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TransformDocumentFactory__initFields = (this_v) ->
     0
 TransformDocumentFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformDocumentFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TransformDocumentFactory__new_0 = ->
     TransformDocumentFactory__clinit()
     this_v = jnew(jcid_TransformDocumentFactory, jsize_TransformDocumentFactory)
     TransformDocumentFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformDocumentFactory__s_getInstance_0 = ->

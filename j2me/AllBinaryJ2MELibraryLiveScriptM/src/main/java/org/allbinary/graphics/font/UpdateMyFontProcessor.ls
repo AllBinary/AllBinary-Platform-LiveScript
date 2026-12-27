@@ -18,9 +18,14 @@
 # jfield UpdateMyFontProcessor updateMeasurementProcessor
 UpdateMyFontProcessor__sinit = 0
 UpdateMyFontProcessor__clinit = ->
+    if (UpdateMyFontProcessor__sinit == 2) then return jr_clinitErroneous(jcid_UpdateMyFontProcessor)
     if (UpdateMyFontProcessor__sinit != 0) then return 0
     UpdateMyFontProcessor__sinit := 1
-    MyFontProcessor__clinit()
+    try
+        MyFontProcessor__clinit()
+    catch jx_clinit
+        UpdateMyFontProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateMyFontProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ UpdateMyFontProcessor__initFields = (this_v) ->
 UpdateMyFontProcessor__init_1 = (this_v, p_keyValueDrawCharArray) ->
     l_keyValueDrawCharArray = p_keyValueDrawCharArray
     MyFontProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     UpdateMyFontProcessor__initFields(this_v)
     UpdateMyFontProcessor__uset_updateMeasurementProcessor(this_v, l_keyValueDrawCharArray)
     return 0
@@ -38,13 +42,11 @@ UpdateMyFontProcessor__new_1 = (p_keyValueDrawCharArray) ->
     UpdateMyFontProcessor__clinit()
     this_v = jnew(jcid_UpdateMyFontProcessor, jsize_UpdateMyFontProcessor)
     UpdateMyFontProcessor__init_1(this_v, p_keyValueDrawCharArray)
-    if (jexc != 0) then return 0
     return this_v
     0
-UpdateMyFontProcessor__m_process_1__pO = (this_v, p_graphics) ->
+UpdateMyFontProcessor__m_process_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_updateMeasurement_1__hO(UpdateMyFontProcessor__uget_updateMeasurementProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_updateMeasurement_1__hO__xGraphics(UpdateMyFontProcessor__uget_updateMeasurementProcessor(this_v), l_graphics)
     return 0
     0
 

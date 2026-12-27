@@ -37,11 +37,16 @@ TaxData__sset_RATE = (v) ->
     return v
     0
 TaxData__clinit = ->
+    if (TaxData__sinit == 2) then return jr_clinitErroneous(jcid_TaxData)
     if (TaxData__sinit != 0) then return 0
     TaxData__sinit := 1
-    Object__clinit()
-    TaxData__sv_NAME := jr_str(jr_lit("jls_1bc24591cecb9666"))
-    TaxData__sv_RATE := jr_str(jr_lit("jls_873f9b43ca274821"))
+    try
+        Object__clinit()
+        TaxData__sv_NAME := jr_str(jr_lit("jls_1bc24591cecb9666"))
+        TaxData__sv_RATE := jr_str(jr_lit("jls_873f9b43ca274821"))
+    catch jx_clinit
+        TaxData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TaxData__initFields = (this_v) ->
@@ -49,7 +54,6 @@ TaxData__initFields = (this_v) ->
     0
 TaxData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TaxData__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ TaxData__new_0 = ->
     TaxData__clinit()
     this_v = jnew(jcid_TaxData, jsize_TaxData)
     TaxData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,141 +18,111 @@
 # jfield RootStoreCategoryProperties logUtil pathData fileAbPath abPath category isRealRoot webAppAbPath transformInfoInterface
 RootStoreCategoryProperties__sinit = 0
 RootStoreCategoryProperties__clinit = ->
+    if (RootStoreCategoryProperties__sinit == 2) then return jr_clinitErroneous(jcid_RootStoreCategoryProperties)
     if (RootStoreCategoryProperties__sinit != 0) then return 0
     RootStoreCategoryProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RootStoreCategoryProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RootStoreCategoryProperties__initFields = (this_v) ->
     RootStoreCategoryProperties__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_pathData(this_v, AbPathData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RootStoreCategoryProperties__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__initFields(this_v)
     RootStoreCategoryProperties__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     RootStoreCategoryProperties__uset_abPath(this_v, AbPath__s_createAbPath_0())
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_category(this_v, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_isRealRoot(this_v, 1)
     jm_initPath_0(this_v)
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RootStoreCategoryProperties__new_1 = (p_transformInfoInterface) ->
     RootStoreCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreCategoryProperties, jsize_RootStoreCategoryProperties)
     RootStoreCategoryProperties__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreCategoryProperties__init_2 = (this_v, p_transformInfoInterface, p_categoryAbPath) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_categoryAbPath = p_categoryAbPath
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__initFields(this_v)
     RootStoreCategoryProperties__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     RootStoreCategoryProperties__uset_abPath(this_v, l_categoryAbPath)
     RootStoreCategoryProperties__uset_category(this_v, jm_getNameFromPath_1__hS(RootStoreCategoryProperties__uget_pathData(this_v), jm_toString_0(l_categoryAbPath)))
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this_v)) != 0)
         RootStoreCategoryProperties__uset_isRealRoot(this_v, 1)
         RootStoreCategoryProperties__uset_category(this_v, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
-        if (jexc != 0) then return 0
     jm_initPath_0(this_v)
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RootStoreCategoryProperties__new_2 = (p_transformInfoInterface, p_categoryAbPath) ->
     RootStoreCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreCategoryProperties, jsize_RootStoreCategoryProperties)
     RootStoreCategoryProperties__init_2(this_v, p_transformInfoInterface, p_categoryAbPath)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreCategoryProperties__init_b_2 = (this_v, p_transformInfoInterface, p_node) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__initFields(this_v)
     RootStoreCategoryProperties__uset_transformInfoInterface(this_v, l_transformInfoInterface)
-    l_categoryPath = CategoryUtil__s_getNameFromNode_1__hO(l_node)
-    if (jexc != 0) then return 0
+    l_categoryPath = CategoryUtil__s_getNameFromNode_1__hO__xNode(l_node)
     RootStoreCategoryProperties__uset_abPath(this_v, AbPath__new_2(l_categoryPath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_category(this_v, jm_getNameFromPath_1__hS(RootStoreCategoryProperties__uget_pathData(this_v), l_categoryPath))
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this_v)) != 0)
         RootStoreCategoryProperties__uset_isRealRoot(this_v, 1)
         RootStoreCategoryProperties__uset_category(this_v, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
-        if (jexc != 0) then return 0
     jm_initPath_0(this_v)
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RootStoreCategoryProperties__new_b_2 = (p_transformInfoInterface, p_node) ->
     RootStoreCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreCategoryProperties, jsize_RootStoreCategoryProperties)
     RootStoreCategoryProperties__init_b_2(this_v, p_transformInfoInterface, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreCategoryProperties__init_c_2 = (this_v, p_transformInfoInterface, p_categoryPropertiesHashMap) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_categoryPropertiesHashMap = p_categoryPropertiesHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__initFields(this_v)
     RootStoreCategoryProperties__uset_transformInfoInterface(this_v, l_transformInfoInterface)
     l_categoryPath = jr_newString1(jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_NAME(CategoryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_abPath(this_v, AbPath__new_2(l_categoryPath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_category(this_v, jm_getNameFromPath_1__hS(RootStoreCategoryProperties__uget_pathData(this_v), l_categoryPath))
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), RootStoreCategoryProperties__uget_category(this_v)) != 0)
         RootStoreCategoryProperties__uset_isRealRoot(this_v, 1)
         RootStoreCategoryProperties__uset_category(this_v, jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0()))
-        if (jexc != 0) then return 0
     jm_initPath_0(this_v)
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RootStoreCategoryProperties__new_c_2 = (p_transformInfoInterface, p_categoryPropertiesHashMap) ->
     RootStoreCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreCategoryProperties, jsize_RootStoreCategoryProperties)
     RootStoreCategoryProperties__init_c_2(this_v, p_transformInfoInterface, p_categoryPropertiesHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreCategoryProperties__m_initPath_0 = (this_v) ->
     l_transformInfoHttpStoreInterface = RootStoreCategoryProperties__uget_transformInfoInterface(this_v)
     l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoHttpStoreInterface))
-    if (jexc != 0) then return 0
     l_postPath = jr_concat(jm_getCurrentHostNamePath_0(l_storeFrontInterface), jm_getCategoryPath_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     l_httpServletRequest = jm_getRequest_0(jm_getPageContext_0(l_transformInfoHttpStoreInterface))
-    if (jexc != 0) then return 0
     RootStoreCategoryProperties__uset_webAppAbPath(this_v, AbPath__new_2(jr_concat(jr_strOf(jm_getContextPath_0(l_httpServletRequest)), l_postPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    jm_setRootFilePath_1__hO(this_v, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), l_postPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
+    jm_setRootFilePath_1__hO__xAbPath(this_v, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), l_postPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
     return 0
     0
 RootStoreCategoryProperties__m_isRealRoot_0 = (this_v) ->
@@ -167,12 +137,12 @@ RootStoreCategoryProperties__m_getKey_0 = (this_v) ->
     return jm_getValue_0(this_v)
     return 0
     0
-RootStoreCategoryProperties__m_setPath_1__pO = (this_v, p_path) ->
+RootStoreCategoryProperties__m_setPath_1__pO__xAbPath = (this_v, p_path) ->
     l_path = p_path
     RootStoreCategoryProperties__uset_abPath(this_v, l_path)
     return 0
     0
-RootStoreCategoryProperties__m_setRootFilePath_1__pO = (this_v, p_value) ->
+RootStoreCategoryProperties__m_setRootFilePath_1__pO__xAbPath = (this_v, p_value) ->
     l_value = p_value
     RootStoreCategoryProperties__uset_fileAbPath(this_v, l_value)
     return 0
@@ -189,13 +159,13 @@ RootStoreCategoryProperties__m_getWebAppPath_0 = (this_v) ->
     return RootStoreCategoryProperties__uget_webAppAbPath(this_v)
     return 0
     0
-RootStoreCategoryProperties__m_getPath_1__pO = (this_v, p_categoryHierarchyInterface) ->
+RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = (this_v, p_categoryHierarchyInterface) ->
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
     return RootStoreCategoryProperties__uget_abPath(this_v)
     return 0
     0
 RootStoreCategoryProperties__m_getFileName_0 = (this_v) ->
-    return jr_concat(jr_concat(jr_strOf(jm_getValue_0(this_v)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
+    return jr_concat(jr_concat(jm_getValue_0(this_v), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0())), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
     return 0
     0
 RootStoreCategoryProperties__m_setValue_1__pS = (this_v, p_value) ->
@@ -209,17 +179,13 @@ RootStoreCategoryProperties__m_isValid_0 = (this_v) ->
     0
 RootStoreCategoryProperties__m_toHashMap_0 = (this_v) ->
     l_categoryHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), jm_getValue_0(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_categoryHashMap, jgetf_NAME(CategoryData__s_getInstance_0()), jm_getValue_0(this_v))
     return l_categoryHashMap
     return 0
     0
 RootStoreCategoryProperties__m_toVector_0 = (this_v) ->
     l_categoryVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_categoryVector, jm_getValue_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_categoryVector, jm_getValue_0(this_v))
     return l_categoryVector
     return 0
     0
@@ -227,7 +193,7 @@ RootStoreCategoryProperties__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-RootStoreCategoryProperties__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+RootStoreCategoryProperties__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
@@ -237,9 +203,7 @@ RootStoreCategoryProperties__m_validationInfo_0 = (this_v) ->
     return 0
     0
 RootStoreCategoryProperties__m_log_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(RootStoreCategoryProperties__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_80d18bb5743f7f71"))), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath(this_v))), jr_str(jr_lit("jls_d7955523d77a587b"))), jm_toString_0(RootStoreCategoryProperties__uget_abPath(this_v))), jr_str(jr_lit("jls_4c6f948991c3c020"))), RootStoreCategoryProperties__uget_category(this_v))), this_v, jr_str(jr_lit("jls_475e6636f03757e3")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_RootStoreCategoryProperties_String(RootStoreCategoryProperties__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_80d18bb5743f7f71"))), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath(this_v))), jr_str(jr_lit("jls_d7955523d77a587b"))), jm_toString_0(RootStoreCategoryProperties__uget_abPath(this_v))), jr_str(jr_lit("jls_4c6f948991c3c020"))), RootStoreCategoryProperties__uget_category(this_v))), this_v, jr_str(jr_lit("jls_475e6636f03757e3")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

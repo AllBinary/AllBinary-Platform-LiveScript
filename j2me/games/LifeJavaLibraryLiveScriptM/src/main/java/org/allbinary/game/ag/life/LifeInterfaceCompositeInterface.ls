@@ -18,8 +18,14 @@
 # jabstract LifeInterfaceCompositeInterface getLifeInterface_0
 LifeInterfaceCompositeInterface__sinit = 0
 LifeInterfaceCompositeInterface__clinit = ->
+    if (LifeInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_LifeInterfaceCompositeInterface)
     if (LifeInterfaceCompositeInterface__sinit != 0) then return 0
     LifeInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LifeInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

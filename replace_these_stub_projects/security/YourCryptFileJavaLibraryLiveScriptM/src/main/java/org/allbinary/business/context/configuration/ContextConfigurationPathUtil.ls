@@ -3,9 +3,14 @@
 # jclass ContextConfigurationPathUtil extends Object
 ContextConfigurationPathUtil__sinit = 0
 ContextConfigurationPathUtil__clinit = ->
+    if (ContextConfigurationPathUtil__sinit == 2) then return jr_clinitErroneous(jcid_ContextConfigurationPathUtil)
     if (ContextConfigurationPathUtil__sinit != 0) then return 0
     ContextConfigurationPathUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ContextConfigurationPathUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextConfigurationPathUtil__initFields = (this_v) ->
@@ -13,14 +18,12 @@ ContextConfigurationPathUtil__initFields = (this_v) ->
     0
 ContextConfigurationPathUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ContextConfigurationPathUtil__initFields(this_v)
     0
 ContextConfigurationPathUtil__new_0 = ->
     ContextConfigurationPathUtil__clinit()
     this_v = jnew(jcid_ContextConfigurationPathUtil, jsize_ContextConfigurationPathUtil)
     ContextConfigurationPathUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ContextConfigurationPathUtil__s_getAbFile_1__pS = (p_contextName) ->

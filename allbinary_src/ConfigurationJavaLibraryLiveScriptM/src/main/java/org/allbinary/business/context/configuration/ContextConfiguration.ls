@@ -18,58 +18,53 @@
 # jfield ContextConfiguration logUtil commonStrings emailServerConfigurationInterface
 ContextConfiguration__sinit = 0
 ContextConfiguration__clinit = ->
+    if (ContextConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_ContextConfiguration)
     if (ContextConfiguration__sinit != 0) then return 0
     ContextConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ContextConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextConfiguration__initFields = (this_v) ->
     ContextConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ContextConfiguration__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ContextConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ContextConfiguration__initFields(this_v)
-    jm_putF_3__hSOS(ContextConfiguration__uget_logUtil(this_v), jgetf_START(ContextConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca9a1a2330aa50a7")))
-    if (jexc != 0) then return 0
-    jm_setEmailServerConfigurationInterface_1__hO(this_v, EmailServerConfiguration__new_0())
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ContextConfiguration_String(ContextConfiguration__uget_logUtil(this_v), jgetf_START(ContextConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca9a1a2330aa50a7")))
+    jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface(this_v, EmailServerConfiguration__new_0())
     return 0
     0
 ContextConfiguration__new_0 = ->
     ContextConfiguration__clinit()
     this_v = jnew(jcid_ContextConfiguration, jsize_ContextConfiguration)
     ContextConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ContextConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ContextConfiguration__initFields(this_v)
-    jm_putF_3__hSOS(ContextConfiguration__uget_logUtil(this_v), jgetf_START(ContextConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_be145eef9a6fc759")))
-    if (jexc != 0) then return 0
-    jm_setEmailServerConfigurationInterface_1__hO(this_v, EmailServerConfiguration__new_1(l_hashMap))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ContextConfiguration_String(ContextConfiguration__uget_logUtil(this_v), jgetf_START(ContextConfiguration__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_be145eef9a6fc759")))
+    jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface(this_v, EmailServerConfiguration__new_1(l_hashMap))
     return 0
     0
 ContextConfiguration__new_1 = (p_hashMap) ->
     ContextConfiguration__clinit()
     this_v = jnew(jcid_ContextConfiguration, jsize_ContextConfiguration)
     ContextConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 ContextConfiguration__m_getEmailServerConfigurationInterface_0 = (this_v) ->
     return ContextConfiguration__uget_emailServerConfigurationInterface(this_v)
     return 0
     0
-ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO = (this_v, p_emailServerConfigurationInterface) ->
+ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface = (this_v, p_emailServerConfigurationInterface) ->
     l_emailServerConfigurationInterface = p_emailServerConfigurationInterface
     ContextConfiguration__uset_emailServerConfigurationInterface(this_v, l_emailServerConfigurationInterface)
     return 0

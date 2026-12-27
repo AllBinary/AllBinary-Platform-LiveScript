@@ -28,25 +28,24 @@ AbeHttpRequestInfoData__sset_instance = (v) ->
     return v
     0
 AbeHttpRequestInfoData__clinit = ->
+    if (AbeHttpRequestInfoData__sinit == 2) then return jr_clinitErroneous(jcid_AbeHttpRequestInfoData)
     if (AbeHttpRequestInfoData__sinit != 0) then return 0
     AbeHttpRequestInfoData__sinit := 1
-    Object__clinit()
-    AbeHttpRequestInfoData__sv_instance := AbeHttpRequestInfoData__new_0()
+    try
+        Object__clinit()
+        AbeHttpRequestInfoData__sv_instance := AbeHttpRequestInfoData__new_0()
+    catch jx_clinit
+        AbeHttpRequestInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbeHttpRequestInfoData__initFields = (this_v) ->
     AbeHttpRequestInfoData__uset_HTTP_USER_AGENT(this_v, jr_str(jr_lit("jls_c2ccaca954030573")))
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__uset_REMOTE_ADDRESS(this_v, jr_str(jr_lit("jls_21aaf4b0c196fad2")))
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__uset_REMOTE_HOST(this_v, jr_str(jr_lit("jls_c1d0e513834e01d8")))
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__uset_REMOTE_HOST_BY_ADDRESS(this_v, jr_str(jr_lit("jls_afd041b9d6044177")))
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__uset_REMOTE_PORT(this_v, jr_str(jr_lit("jls_3003e5461f6afb87")))
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__uset_REQUEST_FILE_PATH(this_v, jr_str(jr_lit("jls_d7afc9fda3e6438d")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbeHttpRequestInfoData__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ AbeHttpRequestInfoData__s_getInstance_0 = ->
     0
 AbeHttpRequestInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbeHttpRequestInfoData__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ AbeHttpRequestInfoData__new_0 = ->
     AbeHttpRequestInfoData__clinit()
     this_v = jnew(jcid_AbeHttpRequestInfoData, jsize_AbeHttpRequestInfoData)
     AbeHttpRequestInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

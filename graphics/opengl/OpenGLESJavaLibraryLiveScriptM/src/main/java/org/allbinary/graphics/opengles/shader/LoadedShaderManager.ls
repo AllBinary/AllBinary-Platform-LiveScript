@@ -27,10 +27,15 @@ LoadedShaderManager__sset_instance = (v) ->
     return v
     0
 LoadedShaderManager__clinit = ->
+    if (LoadedShaderManager__sinit == 2) then return jr_clinitErroneous(jcid_LoadedShaderManager)
     if (LoadedShaderManager__sinit != 0) then return 0
     LoadedShaderManager__sinit := 1
-    Object__clinit()
-    LoadedShaderManager__sv_instance := ShaderManager__new_2(((0 - 1)), ((0 - 1)))
+    try
+        Object__clinit()
+        LoadedShaderManager__sv_instance := ShaderManager__new_2((0 - 1), (0 - 1))
+    catch jx_clinit
+        LoadedShaderManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LoadedShaderManager__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LoadedShaderManager__initFields = (this_v) ->
     0
 LoadedShaderManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LoadedShaderManager__initFields(this_v)
     0
 LoadedShaderManager__new_0 = ->
     LoadedShaderManager__clinit()
     this_v = jnew(jcid_LoadedShaderManager, jsize_LoadedShaderManager)
     LoadedShaderManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LoadedShaderManager__s_getInstance_0 = ->

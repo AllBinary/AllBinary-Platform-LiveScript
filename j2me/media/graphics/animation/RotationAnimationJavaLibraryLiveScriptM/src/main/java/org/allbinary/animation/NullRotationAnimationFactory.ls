@@ -28,22 +28,24 @@ NullRotationAnimationFactory__sset_NULL_ROTATION_ANIMATION_FACTORY = (v) ->
     return v
     0
 NullRotationAnimationFactory__clinit = ->
+    if (NullRotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullRotationAnimationFactory)
     if (NullRotationAnimationFactory__sinit != 0) then return 0
     NullRotationAnimationFactory__sinit := 1
-    Object__clinit()
-    NullRotationAnimationFactory__sv_NULL_ROTATION_ANIMATION_FACTORY := NullRotationAnimationFactory__new_0()
+    try
+        Object__clinit()
+        NullRotationAnimationFactory__sv_NULL_ROTATION_ANIMATION_FACTORY := NullRotationAnimationFactory__new_0()
+    catch jx_clinit
+        NullRotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRotationAnimationFactory__initFields = (this_v) ->
     NullRotationAnimationFactory__uset_NULL_ROTATION_ANIMATION_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     NullRotationAnimationFactory__uset_NULL_ANIMATION(this_v, NullRotationAnimation2__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullRotationAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullRotationAnimationFactory__initFields(this_v)
     return 0
     0
@@ -51,7 +53,6 @@ NullRotationAnimationFactory__new_0 = ->
     NullRotationAnimationFactory__clinit()
     this_v = jnew(jcid_NullRotationAnimationFactory, jsize_NullRotationAnimationFactory)
     NullRotationAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullRotationAnimationFactory__s_getFactoryInstance_0 = ->
@@ -64,12 +65,12 @@ NullRotationAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     return NullRotationAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullRotationAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+NullRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return NullRotationAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullRotationAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+NullRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

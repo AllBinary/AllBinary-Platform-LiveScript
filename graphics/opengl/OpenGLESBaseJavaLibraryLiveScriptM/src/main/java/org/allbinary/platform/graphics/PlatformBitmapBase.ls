@@ -28,29 +28,30 @@ PlatformBitmapBase__sset_NULL_PLATFORM_BITMAP_BASE = (v) ->
     return v
     0
 PlatformBitmapBase__clinit = ->
+    if (PlatformBitmapBase__sinit == 2) then return jr_clinitErroneous(jcid_PlatformBitmapBase)
     if (PlatformBitmapBase__sinit != 0) then return 0
     PlatformBitmapBase__sinit := 1
-    Object__clinit()
-    PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE := PlatformBitmapBase__new_0()
+    try
+        Object__clinit()
+        PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE := PlatformBitmapBase__new_0()
+    catch jx_clinit
+        PlatformBitmapBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlatformBitmapBase__initFields = (this_v) ->
     PlatformBitmapBase__uset_alpha(this_v, 255)
-    if (jexc != 0) then return 0
     PlatformBitmapBase__uset_basicColor(this_v, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 PlatformBitmapBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlatformBitmapBase__initFields(this_v)
     0
 PlatformBitmapBase__new_0 = ->
     PlatformBitmapBase__clinit()
     this_v = jnew(jcid_PlatformBitmapBase, jsize_PlatformBitmapBase)
     PlatformBitmapBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlatformBitmapBase__m_getWidth_0 = (this_v) ->

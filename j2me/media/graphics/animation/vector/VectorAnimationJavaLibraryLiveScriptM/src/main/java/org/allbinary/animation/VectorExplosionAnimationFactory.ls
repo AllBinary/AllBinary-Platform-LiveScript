@@ -18,49 +18,46 @@
 # jfield VectorExplosionAnimationFactory vectorExplosionGenerator basicColor animationBehaviorFactory
 VectorExplosionAnimationFactory__sinit = 0
 VectorExplosionAnimationFactory__clinit = ->
+    if (VectorExplosionAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_VectorExplosionAnimationFactory)
     if (VectorExplosionAnimationFactory__sinit != 0) then return 0
     VectorExplosionAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VectorExplosionAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorExplosionAnimationFactory__initFields = (this_v) ->
     VectorExplosionAnimationFactory__uset_vectorExplosionGenerator(this_v, VectorExplosionGenerator__s_getInstance_0())
-    if (jexc != 0) then return 0
     VectorExplosionAnimationFactory__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 VectorExplosionAnimationFactory__init_2 = (this_v, p_basicColor, p_animationBehaviorFactory) ->
     l_basicColor = p_basicColor
     l_animationBehaviorFactory = p_animationBehaviorFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VectorExplosionAnimationFactory__initFields(this_v)
     VectorExplosionAnimationFactory__uset_animationBehaviorFactory(this_v, l_animationBehaviorFactory)
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     return 0
     0
 VectorExplosionAnimationFactory__new_2 = (p_basicColor, p_animationBehaviorFactory) ->
     VectorExplosionAnimationFactory__clinit()
     this_v = jnew(jcid_VectorExplosionAnimationFactory, jsize_VectorExplosionAnimationFactory)
     VectorExplosionAnimationFactory__init_2(this_v, p_basicColor, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
-VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     l_vectorRotationAnimationInterface = l_animationInterface
     l_frame = jm_getFrame_0(l_vectorRotationAnimationInterface)
-    if (jexc != 0) then return 0
     l_framePoints = jm_getPoints_1__hI(l_vectorRotationAnimationInterface, l_frame)
-    if (jexc != 0) then return 0
-    l_points = jm_getInstance_3__hAIU(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this_v), l_framePoints, 6, jgetf_ROTATION(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this_v)))
-    if (jexc != 0) then return 0
+    l_points = jm_getInstance_3__hAIO__xintAA_int_VectorExplosionType(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this_v), l_framePoints, 6, jgetf_ROTATION(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator(this_v)))
     return VectorRotationAnimation__new_3(l_points, jm_getBasicColorP_0(this_v), jm_getOrCreateInstance_0(VectorExplosionAnimationFactory__uget_animationBehaviorFactory(this_v)))
     return 0
     0
-VectorExplosionAnimationFactory__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+VectorExplosionAnimationFactory__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     VectorExplosionAnimationFactory__uset_basicColor(this_v, l_basicColor)
     return 0

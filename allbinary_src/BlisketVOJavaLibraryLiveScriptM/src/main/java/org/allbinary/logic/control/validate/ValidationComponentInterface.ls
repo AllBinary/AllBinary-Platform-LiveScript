@@ -17,8 +17,14 @@
 # jinterface ValidationComponentInterface extends TransformInterface ValidationInterface
 ValidationComponentInterface__sinit = 0
 ValidationComponentInterface__clinit = ->
+    if (ValidationComponentInterface__sinit == 2) then return jr_clinitErroneous(jcid_ValidationComponentInterface)
     if (ValidationComponentInterface__sinit != 0) then return 0
     ValidationComponentInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ValidationComponentInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

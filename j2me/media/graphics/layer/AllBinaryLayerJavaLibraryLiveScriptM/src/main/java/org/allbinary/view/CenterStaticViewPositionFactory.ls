@@ -17,9 +17,14 @@
 # jclass CenterStaticViewPositionFactory extends Object
 CenterStaticViewPositionFactory__sinit = 0
 CenterStaticViewPositionFactory__clinit = ->
+    if (CenterStaticViewPositionFactory__sinit == 2) then return jr_clinitErroneous(jcid_CenterStaticViewPositionFactory)
     if (CenterStaticViewPositionFactory__sinit != 0) then return 0
     CenterStaticViewPositionFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CenterStaticViewPositionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CenterStaticViewPositionFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ CenterStaticViewPositionFactory__initFields = (this_v) ->
     0
 CenterStaticViewPositionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CenterStaticViewPositionFactory__initFields(this_v)
     return 0
     0
@@ -35,13 +39,11 @@ CenterStaticViewPositionFactory__new_0 = ->
     CenterStaticViewPositionFactory__clinit()
     this_v = jnew(jcid_CenterStaticViewPositionFactory, jsize_CenterStaticViewPositionFactory)
     CenterStaticViewPositionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CenterStaticViewPositionFactory__m_getInstance_1__pI = (this_v, p_z) ->
     l_z = p_z
     l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     return StaticViewPosition__new_3((jishr(jm_getLastWidth_0(l_displayInfoSingleton), 1)), (jishr(jm_getLastHeight_0(l_displayInfoSingleton), 1)), l_z)
     return 0
     0

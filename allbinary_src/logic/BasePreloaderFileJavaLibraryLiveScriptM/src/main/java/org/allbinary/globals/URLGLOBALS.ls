@@ -27,10 +27,15 @@ URLGLOBALS__sset_urlGlobalsInterface = (v) ->
     return v
     0
 URLGLOBALS__clinit = ->
+    if (URLGLOBALS__sinit == 2) then return jr_clinitErroneous(jcid_URLGLOBALS)
     if (URLGLOBALS__sinit != 0) then return 0
     URLGLOBALS__sinit := 1
-    Object__clinit()
-    URLGLOBALS__sv_urlGlobalsInterface := AppUrlGlobals__sget_NULL_APP_URL_GLOBALS()
+    try
+        Object__clinit()
+        URLGLOBALS__sv_urlGlobalsInterface := AppUrlGlobals__sget_NULL_APP_URL_GLOBALS()
+    catch jx_clinit
+        URLGLOBALS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 URLGLOBALS__initFields = (this_v) ->
@@ -38,14 +43,12 @@ URLGLOBALS__initFields = (this_v) ->
     0
 URLGLOBALS__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return URLGLOBALS__initFields(this_v)
     0
 URLGLOBALS__new_0 = ->
     URLGLOBALS__clinit()
     this_v = jnew(jcid_URLGLOBALS, jsize_URLGLOBALS)
     URLGLOBALS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 URLGLOBALS__s_init_1__pO = (p_urlGlobalsInterface) ->

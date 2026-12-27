@@ -17,9 +17,14 @@
 # jclass ThirdPartyInApplicationPurchase extends Object implements ThirdPartyInApplicationPurchaseInterface
 ThirdPartyInApplicationPurchase__sinit = 0
 ThirdPartyInApplicationPurchase__clinit = ->
+    if (ThirdPartyInApplicationPurchase__sinit == 2) then return jr_clinitErroneous(jcid_ThirdPartyInApplicationPurchase)
     if (ThirdPartyInApplicationPurchase__sinit != 0) then return 0
     ThirdPartyInApplicationPurchase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ThirdPartyInApplicationPurchase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThirdPartyInApplicationPurchase__initFields = (this_v) ->
@@ -27,22 +32,20 @@ ThirdPartyInApplicationPurchase__initFields = (this_v) ->
     0
 ThirdPartyInApplicationPurchase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThirdPartyInApplicationPurchase__initFields(this_v)
     0
 ThirdPartyInApplicationPurchase__new_0 = ->
     ThirdPartyInApplicationPurchase__clinit()
     this_v = jnew(jcid_ThirdPartyInApplicationPurchase, jsize_ThirdPartyInApplicationPurchase)
     ThirdPartyInApplicationPurchase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = (this_v, p_lockableFeature) ->
+ThirdPartyInApplicationPurchase__m_isPurchased_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 0
     return 0
     0
-ThirdPartyInApplicationPurchase__m_onCreate_2__pOO = (this_v, p_anyType, p_stateObject) ->
+ThirdPartyInApplicationPurchase__m_onCreate_2__pOO__xAny_Any = (this_v, p_anyType, p_stateObject) ->
     l_anyType = p_anyType
     l_stateObject = p_stateObject
     return 0
@@ -53,27 +56,27 @@ ThirdPartyInApplicationPurchase__m_onDestroy_0 = (this_v) ->
 ThirdPartyInApplicationPurchase__m_onStart_0 = (this_v) ->
     return 0
     0
-ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO = (this_v, p_requestCode, p_resultCode, p_dataObject) ->
+ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO__xint_int_Any = (this_v, p_requestCode, p_resultCode, p_dataObject) ->
     l_requestCode = p_requestCode
     l_resultCode = p_resultCode
     l_dataObject = p_dataObject
     return 0
     0
-ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO = (this_v, p_anyType) ->
+ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
 ThirdPartyInApplicationPurchase__m_onStop_0 = (this_v) ->
     return 0
     0
-ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO = (this_v, p_lockableFeature) ->
+ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 0
     0
 ThirdPartyInApplicationPurchase__m_requestReceipts_0 = (this_v) ->
     return 0
     0
-ThirdPartyInApplicationPurchase__m_add_1__pO = (this_v, p_lockableFeature) ->
+ThirdPartyInApplicationPurchase__m_add_1__pO__xLockableFeature = (this_v, p_lockableFeature) ->
     l_lockableFeature = p_lockableFeature
     return 0
     0

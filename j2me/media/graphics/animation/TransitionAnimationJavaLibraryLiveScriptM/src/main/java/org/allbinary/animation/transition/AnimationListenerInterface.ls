@@ -20,8 +20,14 @@
 # jabstract AnimationListenerInterface onPlatformAnimationRepeat_0
 AnimationListenerInterface__sinit = 0
 AnimationListenerInterface__clinit = ->
+    if (AnimationListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_AnimationListenerInterface)
     if (AnimationListenerInterface__sinit != 0) then return 0
     AnimationListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AnimationListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

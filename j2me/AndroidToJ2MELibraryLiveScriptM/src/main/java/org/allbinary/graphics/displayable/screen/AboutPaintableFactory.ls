@@ -28,27 +28,29 @@ AboutPaintableFactory__sset_instance = (v) ->
     return v
     0
 AboutPaintableFactory__clinit = ->
+    if (AboutPaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_AboutPaintableFactory)
     if (AboutPaintableFactory__sinit != 0) then return 0
     AboutPaintableFactory__sinit := 1
-    Object__clinit()
-    AboutPaintableFactory__sv_instance := AboutPaintableFactory__new_0()
+    try
+        Object__clinit()
+        AboutPaintableFactory__sv_instance := AboutPaintableFactory__new_0()
+    catch jx_clinit
+        AboutPaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AboutPaintableFactory__initFields = (this_v) ->
     AboutPaintableFactory__uset_paintableArray(this_v, jr_arrayOfL([NullPaintable__s_getInstance_0()]))
-    if (jexc != 0) then return 0
     return 0
     0
 AboutPaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AboutPaintableFactory__initFields(this_v)
     0
 AboutPaintableFactory__new_0 = ->
     AboutPaintableFactory__clinit()
     this_v = jnew(jcid_AboutPaintableFactory, jsize_AboutPaintableFactory)
     AboutPaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AboutPaintableFactory__s_getInstance_0 = ->

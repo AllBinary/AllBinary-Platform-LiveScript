@@ -28,29 +28,30 @@ CanvasTrimUtil__sset_instance = (v) ->
     return v
     0
 CanvasTrimUtil__clinit = ->
+    if (CanvasTrimUtil__sinit == 2) then return jr_clinitErroneous(jcid_CanvasTrimUtil)
     if (CanvasTrimUtil__sinit != 0) then return 0
     CanvasTrimUtil__sinit := 1
-    Object__clinit()
-    CanvasTrimUtil__sv_instance := CanvasTrimUtil__new_0()
+    try
+        Object__clinit()
+        CanvasTrimUtil__sv_instance := CanvasTrimUtil__new_0()
+    catch jx_clinit
+        CanvasTrimUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CanvasTrimUtil__initFields = (this_v) ->
     CanvasTrimUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CanvasTrimUtil__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CanvasTrimUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CanvasTrimUtil__initFields(this_v)
     0
 CanvasTrimUtil__new_0 = ->
     CanvasTrimUtil__clinit()
     this_v = jnew(jcid_CanvasTrimUtil, jsize_CanvasTrimUtil)
     CanvasTrimUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CanvasTrimUtil__s_getInstance_0 = ->
@@ -58,7 +59,7 @@ CanvasTrimUtil__s_getInstance_0 = ->
     return CanvasTrimUtil__sget_instance()
     return 0
     0
-CanvasTrimUtil__m_process_6__pOIIIIO = (this_v, p_imageProcessorInput, p_cutCanvasFromLeftReduction, p_cutCanvasFromTopReduction, p_cutCanvasFromRightReduction, p_cutCanvasFromBottomReduction, p_visitor) ->
+CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = (this_v, p_imageProcessorInput, p_cutCanvasFromLeftReduction, p_cutCanvasFromTopReduction, p_cutCanvasFromRightReduction, p_cutCanvasFromBottomReduction, p_visitor) ->
     l_imageProcessorInput = p_imageProcessorInput
     l_cutCanvasFromLeftReduction = p_cutCanvasFromLeftReduction
     l_cutCanvasFromTopReduction = p_cutCanvasFromTopReduction
@@ -66,24 +67,18 @@ CanvasTrimUtil__m_process_6__pOIIIIO = (this_v, p_imageProcessorInput, p_cutCanv
     l_cutCanvasFromBottomReduction = p_cutCanvasFromBottomReduction
     l_visitor = p_visitor
     l_bufferedImageArray = jm_getBufferedImageArray_0(l_imageProcessorInput)
-    if (jexc != 0) then return 0
     l_subBufferedImageArray = jr_newArray(jr_alen(l_bufferedImageArray))
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_bufferedImageArray)
     l_bufferedImage = 0
     l_index = 0
-    jfirst_N67711 = 1
+    jfirst_N67954 = 1
     loop
-        if (!(jfirst_N67711 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N67711 = 0
+        if (!(jfirst_N67954 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N67954 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
-        if (jexc != 0) then break
-        jr_aset(l_subBufferedImageArray, l_index, jm_getSubimage_4__hIIUU(l_bufferedImage, l_cutCanvasFromLeftReduction, l_cutCanvasFromTopReduction, ji((ji((jm_getWidth_0(l_bufferedImage) - l_cutCanvasFromLeftReduction)) - l_cutCanvasFromRightReduction)), ji((ji((jm_getHeight_0(l_bufferedImage) - l_cutCanvasFromTopReduction)) - l_cutCanvasFromBottomReduction))))
-        if (jexc != 0) then break
-        jm_visit_3__hOSI(l_visitor, jr_aget(l_subBufferedImageArray, l_index), jgetf_EMPTY_STRING(CanvasTrimUtil__uget_stringUtil(this_v)), l_index)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jr_aset(l_subBufferedImageArray, l_index, jm_getSubimage_4__hIIII(l_bufferedImage, l_cutCanvasFromLeftReduction, l_cutCanvasFromTopReduction, ji((ji((jm_getWidth_0(l_bufferedImage) - l_cutCanvasFromLeftReduction)) - l_cutCanvasFromRightReduction)), ji((ji((jm_getHeight_0(l_bufferedImage) - l_cutCanvasFromTopReduction)) - l_cutCanvasFromBottomReduction))))
+        jm_visit_3__hOSI__xBufferedImage_String_int(l_visitor, jr_aget(l_subBufferedImageArray, l_index), jgetf_EMPTY_STRING(CanvasTrimUtil__uget_stringUtil(this_v)), l_index)
     return 0
     0
 

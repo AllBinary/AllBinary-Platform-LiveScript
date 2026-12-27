@@ -18,135 +18,99 @@
 # jfield AlwaysActionScriptConditionJPanel logUtil commonStrings alwaysActionScriptConditionInterface alwaysActionJButton alwaysActionJDialog alwaysJComboBox jLabel1 jLabel2 okJButton titleJLabel
 AlwaysActionScriptConditionJPanel__sinit = 0
 AlwaysActionScriptConditionJPanel__clinit = ->
+    if (AlwaysActionScriptConditionJPanel__sinit == 2) then return jr_clinitErroneous(jcid_AlwaysActionScriptConditionJPanel)
     if (AlwaysActionScriptConditionJPanel__sinit != 0) then return 0
     AlwaysActionScriptConditionJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        AlwaysActionScriptConditionJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlwaysActionScriptConditionJPanel__initFields = (this_v) ->
     AlwaysActionScriptConditionJPanel__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptConditionJPanel__init_1 = (this_v, p_alwaysActionScriptConditionInterface) ->
     l_alwaysActionScriptConditionInterface = p_alwaysActionScriptConditionInterface
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__initFields(this_v)
-    jm_putF_3__hSOS(AlwaysActionScriptConditionJPanel__uget_logUtil(this_v), jgetf_START(AlwaysActionScriptConditionJPanel__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AlwaysActionScriptConditionJPanel__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AlwaysActionScriptConditionJPanel_String(AlwaysActionScriptConditionJPanel__uget_logUtil(this_v), jgetf_START(AlwaysActionScriptConditionJPanel__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(AlwaysActionScriptConditionJPanel__uget_commonStrings(this_v)))
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_alwaysActionScriptConditionInterface(this_v, l_alwaysActionScriptConditionInterface)
     jm_set_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptConditionJPanel__new_1 = (p_alwaysActionScriptConditionInterface) ->
     AlwaysActionScriptConditionJPanel__clinit()
     this_v = jnew(jcid_AlwaysActionScriptConditionJPanel, jsize_AlwaysActionScriptConditionJPanel)
     AlwaysActionScriptConditionJPanel__init_1(this_v, p_alwaysActionScriptConditionInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlwaysActionScriptConditionJPanel__m_set_0 = (this_v) ->
     if (jm_isIsOn_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface(this_v)) != 0)
         jm_setSelectedIndex_1__hI(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), 0)
-        if (jexc != 0) then return 0
     else
         jm_setSelectedIndex_1__hI(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), 1)
-        if (jexc != 0) then return 0
     jm_log_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptConditionJPanel__m_update_0 = (this_v) ->
     if ((if (jm_getSelectedIndex_0(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v)) == 0) then 1 else 0) != 0)
         jm_setIsOn_1__hZ(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface(this_v), 1)
-        if (jexc != 0) then return 0
     else
         jm_setIsOn_1__hZ(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface(this_v), 0)
-        if (jexc != 0) then return 0
     jm_log_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AlwaysActionScriptConditionJPanel__m_getAlwaysActionJDialog_0 = (this_v) ->
     return AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v)
     return 0
     0
-AlwaysActionScriptConditionJPanel__m_setAlwaysActionJDialog_1__pO = (this_v, p_alwaysActionJDialog) ->
+AlwaysActionScriptConditionJPanel__m_setAlwaysActionJDialog_1__pO__xJDialog = (this_v, p_alwaysActionJDialog) ->
     l_alwaysActionJDialog = p_alwaysActionJDialog
     AlwaysActionScriptConditionJPanel__uset_alwaysActionJDialog(this_v, l_alwaysActionJDialog)
     return 0
     0
 AlwaysActionScriptConditionJPanel__m_initComponents_0 = (this_v) ->
     AlwaysActionScriptConditionJPanel__uset_alwaysActionJDialog(this_v, JDialog__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_titleJLabel(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_okJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_jLabel2(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_alwaysJComboBox(this_v, JComboBox__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_alwaysActionJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel__uset_jLabel1(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
-    jm_setMinimumSize_1__hO(AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v), Dimension__new_2(250, 150))
-    if (jexc != 0) then return 0
+    jm_setMinimumSize_1__hO__xDimension(AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v), Dimension__new_2(250, 150))
     jm_setText_1__hS(AlwaysActionScriptConditionJPanel__uget_titleJLabel(this_v), jr_str(jr_lit("jls_0a095a27b035a8d7")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(AlwaysActionScriptConditionJPanel__uget_okJButton(this_v), jr_str(jr_lit("jls_96a8ad6328eb7070")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(AlwaysActionScriptConditionJPanel__uget_okJButton(this_v), AlwaysActionScriptConditionJPanel_1__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(AlwaysActionScriptConditionJPanel__uget_okJButton(this_v), AlwaysActionScriptConditionJPanel_1__new_1(this_v))
     jm_setText_1__hS(AlwaysActionScriptConditionJPanel__uget_jLabel2(this_v), jr_str(jr_lit("jls_a9597b6f2c3de54c")))
-    if (jexc != 0) then return 0
-    jm_setModel_1__hO(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), DefaultComboBoxModel__new_1(jr_arrayOfL([jr_str(jr_lit("jls_9ca960a7ebf9165b")), jr_str(jr_lit("jls_b755affa9cf68e2a"))])))
-    if (jexc != 0) then return 0
+    jm_setModel_1__hO__xDefaultComboBoxModel(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), DefaultComboBoxModel__new_1(jr_arrayOfL([jr_str(jr_lit("jls_9ca960a7ebf9165b")), jr_str(jr_lit("jls_b755affa9cf68e2a"))])))
     l_alwaysActionJDialogLayout = GroupLayout__new_1(jm_getContentPane_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v)))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(jm_getContentPane_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v)), l_alwaysActionJDialogLayout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_alwaysActionJDialogLayout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGroup_1__hU(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), 47, 47, 47), jm_addComponent_1__hO(jm_addGroup_2__hUU(jm_createParallelGroup_2__hUZ(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0), jgetf_TRAILING(GroupLayout__sget_Alignment()), jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), AlwaysActionScriptConditionJPanel__uget_jLabel2(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()), AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE())), AlwaysActionScriptConditionJPanel__uget_titleJLabel(this_v)))), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), 79, 79, 79), AlwaysActionScriptConditionJPanel__uget_okJButton(this_v)))), 45, Short__sget_MAX_VALUE())))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_alwaysActionJDialogLayout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout)), AlwaysActionScriptConditionJPanel__uget_titleJLabel(this_v)), 20, 20, 20), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())), AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), AlwaysActionScriptConditionJPanel__uget_jLabel2(this_v))), 15, 15, 15), AlwaysActionScriptConditionJPanel__uget_okJButton(this_v)))))
-    if (jexc != 0) then return 0
-    AlwaysActionScriptConditionJPanel__u_setMinimumSize_1__hO(this_v, Dimension__new_2(100, 0))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(jm_getContentPane_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionJDialog(this_v)), l_alwaysActionJDialogLayout)
+    jm_setHorizontalGroup_1__hU(l_alwaysActionJDialogLayout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addGroup_1__hU(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), 47, 47, 47), jm_addComponent_1__hO__xJLabel(jm_addGroup_2__hUU(jm_createParallelGroup_2__hUZ(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0), jgetf_TRAILING(GroupLayout__sget_Alignment()), jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), AlwaysActionScriptConditionJPanel__uget_jLabel2(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()), AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE())), AlwaysActionScriptConditionJPanel__uget_titleJLabel(this_v)))), jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout), 79, 79, 79), AlwaysActionScriptConditionJPanel__uget_okJButton(this_v)))), 45, Short__sget_MAX_VALUE())))
+    jm_setVerticalGroup_1__hU(l_alwaysActionJDialogLayout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_0(jm_createSequentialGroup_0(l_alwaysActionJDialogLayout)), AlwaysActionScriptConditionJPanel__uget_titleJLabel(this_v)), 20, 20, 20), jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_alwaysActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())), AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), AlwaysActionScriptConditionJPanel__uget_jLabel2(this_v))), 15, 15, 15), AlwaysActionScriptConditionJPanel__uget_okJButton(this_v)))))
+    AlwaysActionScriptConditionJPanel__u_setMinimumSize_1__hO__xDimension(this_v, Dimension__new_2(100, 0))
     jm_setText_1__hS(AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v), jr_str(jr_lit("jls_f525d889371896f4")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v), AlwaysActionScriptConditionJPanel_2__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v), AlwaysActionScriptConditionJPanel_2__new_1(this_v))
     jm_setText_1__hS(AlwaysActionScriptConditionJPanel__uget_jLabel1(this_v), jr_str(jr_lit("jls_84783952345a79a6")))
-    if (jexc != 0) then return 0
     l_layout = GroupLayout__new_1(this_v)
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(this_v, l_layout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO(jm_addPreferredGap_3__hUII(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_layout), AlwaysActionScriptConditionJPanel__uget_jLabel1(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), 33, Short__sget_MAX_VALUE()), AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v))))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), AlwaysActionScriptConditionJPanel__uget_jLabel1(this_v)), AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v))))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(this_v, l_layout)
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO__xJButton(jm_addPreferredGap_3__hUII(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0(l_layout), AlwaysActionScriptConditionJPanel__uget_jLabel1(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), 33, Short__sget_MAX_VALUE()), AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v))))
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), AlwaysActionScriptConditionJPanel__uget_jLabel1(this_v)), AlwaysActionScriptConditionJPanel__uget_alwaysActionJButton(this_v))))
     return 0
     0
-AlwaysActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+AlwaysActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     jm_setVisible_1__hZ(jm_getAlwaysActionJDialog_0(this_v), 0)
-    if (jexc != 0) then return 0
     return 0
     0
-AlwaysActionScriptConditionJPanel__m_alwaysActionJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+AlwaysActionScriptConditionJPanel__m_alwaysActionJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setVisible_1__hZ(jm_getAlwaysActionJDialog_0(this_v), 1)
-    if (jexc != 0) then return 0
     return 0
     0
 # jclass AlwaysActionScriptConditionJPanel_1 extends ActionListener
@@ -162,15 +126,12 @@ AlwaysActionScriptConditionJPanel_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_AlwaysActionScriptConditionJPanel_1, jsize_AlwaysActionScriptConditionJPanel_1)
     AlwaysActionScriptConditionJPanel_1__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AlwaysActionScriptConditionJPanel_1__m_actionPerformed_1__pO = (this_v, p_evt) ->
+AlwaysActionScriptConditionJPanel_1__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    AlwaysActionScriptConditionJPanel_1__u_okJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    AlwaysActionScriptConditionJPanel_1__u_okJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # jclass AlwaysActionScriptConditionJPanel_2 extends ActionListener
@@ -186,15 +147,12 @@ AlwaysActionScriptConditionJPanel_2__new_1 = (p_jouter) ->
     this_v = jnew(jcid_AlwaysActionScriptConditionJPanel_2, jsize_AlwaysActionScriptConditionJPanel_2)
     AlwaysActionScriptConditionJPanel_2__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionJPanel_2__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AlwaysActionScriptConditionJPanel_2__m_actionPerformed_1__pO = (this_v, p_evt) ->
+AlwaysActionScriptConditionJPanel_2__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    AlwaysActionScriptConditionJPanel_2__u_alwaysActionJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    AlwaysActionScriptConditionJPanel_2__u_alwaysActionJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

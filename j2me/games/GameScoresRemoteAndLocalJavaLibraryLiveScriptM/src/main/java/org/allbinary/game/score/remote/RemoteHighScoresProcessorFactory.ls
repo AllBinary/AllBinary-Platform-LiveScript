@@ -27,10 +27,15 @@ RemoteHighScoresProcessorFactory__sset_SINGLETON = (v) ->
     return v
     0
 RemoteHighScoresProcessorFactory__clinit = ->
+    if (RemoteHighScoresProcessorFactory__sinit == 2) then return jr_clinitErroneous(jcid_RemoteHighScoresProcessorFactory)
     if (RemoteHighScoresProcessorFactory__sinit != 0) then return 0
     RemoteHighScoresProcessorFactory__sinit := 1
-    Object__clinit()
-    RemoteHighScoresProcessorFactory__sv_SINGLETON := RemoteHighScoresProcessor__new_0()
+    try
+        Object__clinit()
+        RemoteHighScoresProcessorFactory__sv_SINGLETON := RemoteHighScoresProcessor__new_0()
+    catch jx_clinit
+        RemoteHighScoresProcessorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RemoteHighScoresProcessorFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ RemoteHighScoresProcessorFactory__initFields = (this_v) ->
     0
 RemoteHighScoresProcessorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RemoteHighScoresProcessorFactory__initFields(this_v)
     0
 RemoteHighScoresProcessorFactory__new_0 = ->
     RemoteHighScoresProcessorFactory__clinit()
     this_v = jnew(jcid_RemoteHighScoresProcessorFactory, jsize_RemoteHighScoresProcessorFactory)
     RemoteHighScoresProcessorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RemoteHighScoresProcessorFactory__s_getInstance_0 = ->

@@ -18,9 +18,14 @@
 # jfield AllBinaryAdjustedAndroidImageRotationAnimation dx dy
 AllBinaryAdjustedAndroidImageRotationAnimation__sinit = 0
 AllBinaryAdjustedAndroidImageRotationAnimation__clinit = ->
+    if (AllBinaryAdjustedAndroidImageRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryAdjustedAndroidImageRotationAnimation)
     if (AllBinaryAdjustedAndroidImageRotationAnimation__sinit != 0) then return 0
     AllBinaryAdjustedAndroidImageRotationAnimation__sinit := 1
-    AllBinaryFlickerAndroidImageRotationAnimation__clinit()
+    try
+        AllBinaryFlickerAndroidImageRotationAnimation__clinit()
+    catch jx_clinit
+        AllBinaryAdjustedAndroidImageRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryAdjustedAndroidImageRotationAnimation__initFields = (this_v) ->
@@ -35,17 +40,14 @@ AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = (this_v, p_originalImag
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     AllBinaryFlickerAndroidImageRotationAnimation__init_5(this_v, l_originalImage, l_image, l_angleInfo, l_totalAngle, l_animationBehavior)
-    if (jexc != 0) then return 0
     AllBinaryAdjustedAndroidImageRotationAnimation__initFields(this_v)
     jm_init_2__hII(this_v, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryAdjustedAndroidImageRotationAnimation__new_7 = (p_originalImage, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) ->
     AllBinaryAdjustedAndroidImageRotationAnimation__clinit()
     this_v = jnew(jcid_AllBinaryAdjustedAndroidImageRotationAnimation, jsize_AllBinaryAdjustedAndroidImageRotationAnimation)
     AllBinaryAdjustedAndroidImageRotationAnimation__init_7(this_v, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryAdjustedAndroidImageRotationAnimation__m_init_2__pII = (this_v, p_dx, p_dy) ->
@@ -73,12 +75,11 @@ AllBinaryAdjustedAndroidImageRotationAnimation__m_getDy_0 = (this_v) ->
     return AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy(this_v)
     return 0
     0
-AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    AllBinaryFlickerAndroidImageRotationAnimation__m_paintXY_3__hOII(this_v, l_graphics, ji((l_x + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx(this_v))), ji((l_y + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    AllBinaryFlickerAndroidImageRotationAnimation__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, ji((l_x + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx(this_v))), ji((l_y + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy(this_v))))
     return 0
     0
 

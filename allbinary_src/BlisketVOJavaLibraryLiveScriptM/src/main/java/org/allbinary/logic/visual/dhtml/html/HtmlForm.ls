@@ -18,45 +18,39 @@
 # jfield HtmlForm FORMBEGIN END FORMEND ACTION GET POST METHODS METHOD method action inputs
 HtmlForm__sinit = 0
 HtmlForm__clinit = ->
+    if (HtmlForm__sinit == 2) then return jr_clinitErroneous(jcid_HtmlForm)
     if (HtmlForm__sinit != 0) then return 0
     HtmlForm__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlForm__initFields = (this_v) ->
     HtmlForm__uset_FORMBEGIN(this_v, jr_str(jr_lit("jls_51d2cad9df31ff48")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_END(this_v, jr_str(jr_lit("jls_60f0933a262c16b7")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_FORMEND(this_v, jr_str(jr_lit("jls_7df94b37d9601493")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_ACTION(this_v, jr_str(jr_lit("jls_67ecdd25909bcc1d")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_GET(this_v, jr_str(jr_lit("jls_ffa64972057ffff9")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_POST(this_v, jr_str(jr_lit("jls_cce66d48062d0be8")))
-    if (jexc != 0) then return 0
     HtmlForm__uset_METHODS(this_v, jr_arrayOfL([HtmlForm__uget_GET(this_v), HtmlForm__uget_POST(this_v)]))
-    if (jexc != 0) then return 0
     HtmlForm__uset_METHOD(this_v, jr_str(jr_lit("jls_2d49292736f13c71")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlForm__init_1 = (this_v, p_action) ->
     l_action = p_action
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlForm__initFields(this_v)
     HtmlForm__uset_action(this_v, l_action)
     HtmlForm__uset_inputs(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlForm__new_1 = (p_action) ->
     HtmlForm__clinit()
     this_v = jnew(jcid_HtmlForm, jsize_HtmlForm)
     HtmlForm__init_1(this_v, p_action)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlForm__m_setPost_0 = (this_v) ->
@@ -67,24 +61,20 @@ HtmlForm__m_setGet_0 = (this_v) ->
     HtmlForm__uset_method(this_v, HtmlForm__uget_GET(this_v))
     return 0
     0
-HtmlForm__m_addInput_1__pO = (this_v, p_htmlInput) ->
+HtmlForm__m_addInput_1__pO__xHtmlInput = (this_v, p_htmlInput) ->
     l_htmlInput = p_htmlInput
-    jm_add_1__hO(HtmlForm__uget_inputs(this_v), l_htmlInput)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xHtmlInput(HtmlForm__uget_inputs(this_v), l_htmlInput)
     return 0
     0
-HtmlForm__m_addTable_1__pO = (this_v, p_htmlTable) ->
+HtmlForm__m_addTable_1__pO__xHtmlTable = (this_v, p_htmlTable) ->
     l_htmlTable = p_htmlTable
-    jm_add_1__hO(HtmlForm__uget_inputs(this_v), l_htmlTable)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xHtmlTable(HtmlForm__uget_inputs(this_v), l_htmlTable)
     return 0
     0
 HtmlForm__m_toString_0 = (this_v) ->
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_result = jgetf_EMPTY_STRING(l_stringUtil)
     l_inputArray = jm_toArray_0(HtmlForm__uget_inputs(this_v))
-    if (jexc != 0) then return 0
     l_inputSize = jr_alen(l_inputArray)
     l_result = HtmlForm__uget_FORMBEGIN(this_v)
     l_result = jr_concat(l_result, HtmlForm__uget_METHOD(this_v))
@@ -95,15 +85,13 @@ HtmlForm__m_toString_0 = (this_v) ->
     l_result = jr_concat(l_result, jr_str(jr_lit("jls_e40cccceb7367cbb")))
     l_result = jr_concat(l_result, HtmlForm__uget_END(this_v))
     l_i = 0
-    jfirst_N69034 = 1
+    jfirst_N69209 = 1
     loop
-        if (!(jfirst_N69034 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N69034 = 0
+        if (!(jfirst_N69209 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N69209 = 0
         if (!((if (l_i < l_inputSize) then 1 else 0) != 0)) then break
         l_result = jr_concat(l_result, jm_toString_0(jr_aget(l_inputArray, l_i)))
-        if (jexc != 0) then break
         l_result = jr_concat(l_result, jr_str(jr_lit("jls_9286618fe0b2c104")))
-    if (jexc != 0) then return 0
     l_result = jr_concat(l_result, HtmlForm__uget_FORMEND(this_v))
     return l_result
     return 0

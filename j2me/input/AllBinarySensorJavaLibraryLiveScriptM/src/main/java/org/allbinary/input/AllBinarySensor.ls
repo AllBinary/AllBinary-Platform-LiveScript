@@ -38,23 +38,25 @@ AllBinarySensor__sset_max = (v) ->
     return v
     0
 AllBinarySensor__clinit = ->
+    if (AllBinarySensor__sinit == 2) then return jr_clinitErroneous(jcid_AllBinarySensor)
     if (AllBinarySensor__sinit != 0) then return 0
     AllBinarySensor__sinit := 1
-    Object__clinit()
-    AllBinarySensor__sv_NULL_ALLBINARY_SENSOR := AllBinarySensor__new_0()
-    AllBinarySensor__sv_max := 100
+    try
+        Object__clinit()
+        AllBinarySensor__sv_NULL_ALLBINARY_SENSOR := AllBinarySensor__new_0()
+        AllBinarySensor__sv_max := 100
+    catch jx_clinit
+        AllBinarySensor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinarySensor__initFields = (this_v) ->
     AllBinarySensor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllBinarySensor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinarySensor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinarySensor__initFields(this_v)
     return 0
     0
@@ -62,7 +64,6 @@ AllBinarySensor__new_0 = ->
     AllBinarySensor__clinit()
     this_v = jnew(jcid_AllBinarySensor, jsize_AllBinarySensor)
     AllBinarySensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinarySensor__m_init_0 = (this_v) ->
@@ -87,13 +88,11 @@ AllBinarySensor__m_getId_0 = (this_v) ->
     return 0
     0
 AllBinarySensor__m_shutdown_0 = (this_v) ->
-    jm_putF_3__hSOS(AllBinarySensor__uget_logUtil(this_v), jgetf_START(AllBinarySensor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa08f4c243a0cad2")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AllBinarySensor_String(AllBinarySensor__uget_logUtil(this_v), jgetf_START(AllBinarySensor__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa08f4c243a0cad2")))
     return 0
     0
 AllBinarySensor__m_onSensorChange_0 = (this_v) ->
-    ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinarySensor__uget_commonStrings(this_v)), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_AllBinarySensor(jgetf_NOT_IMPLEMENTED(AllBinarySensor__uget_commonStrings(this_v)), this_v)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

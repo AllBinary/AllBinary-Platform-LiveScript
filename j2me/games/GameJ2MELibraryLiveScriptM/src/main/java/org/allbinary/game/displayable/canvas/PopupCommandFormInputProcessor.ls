@@ -17,9 +17,14 @@
 # jclass PopupCommandFormInputProcessor extends CommandFormInputProcessor
 PopupCommandFormInputProcessor__sinit = 0
 PopupCommandFormInputProcessor__clinit = ->
+    if (PopupCommandFormInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_PopupCommandFormInputProcessor)
     if (PopupCommandFormInputProcessor__sinit != 0) then return 0
     PopupCommandFormInputProcessor__sinit := 1
-    CommandFormInputProcessor__clinit()
+    try
+        CommandFormInputProcessor__clinit()
+    catch jx_clinit
+        PopupCommandFormInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PopupCommandFormInputProcessor__initFields = (this_v) ->
@@ -32,7 +37,6 @@ PopupCommandFormInputProcessor__init_5 = (this_v, p_gameKeyEventList, p_playerIn
     l_form = p_form
     l_popupMenuInputProcessor = p_popupMenuInputProcessor
     CommandFormInputProcessor__init_4(this_v, l_gameKeyEventList, l_playerInputId, l_gameCanvas, l_form)
-    if (jexc != 0) then return 0
     PopupCommandFormInputProcessor__initFields(this_v)
     return 0
     0
@@ -40,7 +44,6 @@ PopupCommandFormInputProcessor__new_5 = (p_gameKeyEventList, p_playerInputId, p_
     PopupCommandFormInputProcessor__clinit()
     this_v = jnew(jcid_PopupCommandFormInputProcessor, jsize_PopupCommandFormInputProcessor)
     PopupCommandFormInputProcessor__init_5(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_form, p_popupMenuInputProcessor)
-    if (jexc != 0) then return 0
     return this_v
     0
 PopupCommandFormInputProcessor__m_processInput_1__pI = (this_v, p_key) ->
@@ -48,10 +51,9 @@ PopupCommandFormInputProcessor__m_processInput_1__pI = (this_v, p_key) ->
     return CommandFormInputProcessor__m_processInput_1__hI(this_v, l_key)
     return 0
     0
-PopupCommandFormInputProcessor__m_processMotionInput_1__pO = (this_v, p_motionGestureEvent) ->
+PopupCommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = (this_v, p_motionGestureEvent) ->
     l_motionGestureEvent = p_motionGestureEvent
-    CommandFormInputProcessor__m_processMotionInput_1__hO(this_v, l_motionGestureEvent)
-    if (jexc != 0) then return 0
+    CommandFormInputProcessor__m_processMotionInput_1__hO__xMotionGestureEvent(this_v, l_motionGestureEvent)
     return 0
     0
 

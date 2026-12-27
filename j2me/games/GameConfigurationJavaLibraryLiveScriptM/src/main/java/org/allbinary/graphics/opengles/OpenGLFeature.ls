@@ -17,9 +17,14 @@
 # jclass OpenGLFeature extends Feature
 OpenGLFeature__sinit = 0
 OpenGLFeature__clinit = ->
+    if (OpenGLFeature__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLFeature)
     if (OpenGLFeature__sinit != 0) then return 0
     OpenGLFeature__sinit := 1
-    Feature__clinit()
+    try
+        Feature__clinit()
+    catch jx_clinit
+        OpenGLFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLFeature__initFields = (this_v) ->
@@ -28,7 +33,6 @@ OpenGLFeature__initFields = (this_v) ->
 OpenGLFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Feature__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     OpenGLFeature__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ OpenGLFeature__new_1 = (p_name) ->
     OpenGLFeature__clinit()
     this_v = jnew(jcid_OpenGLFeature, jsize_OpenGLFeature)
     OpenGLFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

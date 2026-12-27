@@ -18,9 +18,14 @@
 # jfield LockableFeature name
 LockableFeature__sinit = 0
 LockableFeature__clinit = ->
+    if (LockableFeature__sinit == 2) then return jr_clinitErroneous(jcid_LockableFeature)
     if (LockableFeature__sinit != 0) then return 0
     LockableFeature__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LockableFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockableFeature__initFields = (this_v) ->
@@ -29,7 +34,6 @@ LockableFeature__initFields = (this_v) ->
 LockableFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LockableFeature__initFields(this_v)
     LockableFeature__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ LockableFeature__new_1 = (p_name) ->
     LockableFeature__clinit()
     this_v = jnew(jcid_LockableFeature, jsize_LockableFeature)
     LockableFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 LockableFeature__m_getName_0 = (this_v) ->

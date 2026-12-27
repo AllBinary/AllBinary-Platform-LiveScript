@@ -27,10 +27,15 @@ NotificationBuilder__sset_NULL_NOTIFICATION_BUILDER = (v) ->
     return v
     0
 NotificationBuilder__clinit = ->
+    if (NotificationBuilder__sinit == 2) then return jr_clinitErroneous(jcid_NotificationBuilder)
     if (NotificationBuilder__sinit != 0) then return 0
     NotificationBuilder__sinit := 1
-    Object__clinit()
-    NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER := NotificationBuilder__new_0()
+    try
+        Object__clinit()
+        NotificationBuilder__sv_NULL_NOTIFICATION_BUILDER := NotificationBuilder__new_0()
+    catch jx_clinit
+        NotificationBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NotificationBuilder__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NotificationBuilder__initFields = (this_v) ->
     0
 NotificationBuilder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NotificationBuilder__initFields(this_v)
     0
 NotificationBuilder__new_0 = ->
     NotificationBuilder__clinit()
     this_v = jnew(jcid_NotificationBuilder, jsize_NotificationBuilder)
     NotificationBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NotificationBuilder__m_build_5__pOOSOO = (this_v, p_context, p_command, p_message, p_integer, p_pendingIntent) ->
+NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_PendingIntent = (this_v, p_context, p_command, p_message, p_integer, p_pendingIntent) ->
     l_context = p_context
     l_command = p_command
     l_message = p_message

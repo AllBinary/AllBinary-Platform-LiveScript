@@ -18,9 +18,14 @@
 # jfield DownloadableItem id basicItemId enabled system platform specialName version changes licenseFile file size validTime retries
 DownloadableItem__sinit = 0
 DownloadableItem__clinit = ->
+    if (DownloadableItem__sinit == 2) then return jr_clinitErroneous(jcid_DownloadableItem)
     if (DownloadableItem__sinit != 0) then return 0
     DownloadableItem__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DownloadableItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadableItem__initFields = (this_v) ->
@@ -29,15 +34,11 @@ DownloadableItem__initFields = (this_v) ->
 DownloadableItem__init_1 = (this_v, p_id) ->
     l_id = p_id
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DownloadableItem__initFields(this_v)
     l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DownloadableItem__uset_id(this_v, jm_getNext_0(ProductIdGenerator__new_0()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_basicItemId(this_v, l_id)
     DownloadableItem__uset_enabled(this_v, jgetf_YES(EntryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_system(this_v, jr_str(jr_lit("jls_23722357ed4b9b90")))
     DownloadableItem__uset_platform(this_v, jr_str(jr_lit("jls_a9e74461cf426477")))
     DownloadableItem__uset_specialName(this_v, l_EMPTY_STRING)
@@ -46,9 +47,7 @@ DownloadableItem__init_1 = (this_v, p_id) ->
     DownloadableItem__uset_licenseFile(this_v, l_EMPTY_STRING)
     DownloadableItem__uset_file(this_v, l_EMPTY_STRING)
     DownloadableItem__uset_size(this_v, Long__s_valueOf_1__hI(0))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_validTime(this_v, Long__s_valueOf_1__hI(0))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_retries(this_v, l_EMPTY_STRING)
     return 0
     0
@@ -56,150 +55,88 @@ DownloadableItem__new_1 = (p_id) ->
     DownloadableItem__clinit()
     this_v = jnew(jcid_DownloadableItem, jsize_DownloadableItem)
     DownloadableItem__init_1(this_v, p_id)
-    if (jexc != 0) then return 0
     return this_v
     0
 DownloadableItem__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DownloadableItem__initFields(this_v)
     DownloadableItem__uset_id(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_ID()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_basicItemId(this_v, jm_get_1__hS(l_hashMap, jgetf_ID(BasicItemData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_enabled(this_v, jm_get_1__hS(l_hashMap, jgetf_ENABLE(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_system(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_SYSTEM()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_platform(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_PLATFORM()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_specialName(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_SPECIAL_NAME()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_version(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_VERSION()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_changes(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_CHANGES()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_licenseFile(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_LICENSE_FILE()))
-    if (jexc != 0) then return 0
     DownloadableItem__uset_file(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_FILE()))
-    if (jexc != 0) then return 0
     l_value = jm_get_1__hS(l_hashMap, DownloadItemData__sget_SIZE())
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_value)) != 0)
         DownloadableItem__uset_size(this_v, Long__s_valueOf_1__hS(l_value))
-        if (jexc != 0) then return 0
     else
         DownloadableItem__uset_size(this_v, Long__new_1(0))
-        if (jexc != 0) then return 0
     l_validTime = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME())
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_validTime)) != 0)
         DownloadableItem__uset_validTime(this_v, Long__s_valueOf_1__hS(l_validTime))
-        if (jexc != 0) then return 0
     else
         l_totalYears = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_YEARS())
-        if (jexc != 0) then return 0
         l_totalMonths = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_MONTHS())
-        if (jexc != 0) then return 0
         l_totalDays = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_DAYS())
-        if (jexc != 0) then return 0
         l_totalHours = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_HOURS())
-        if (jexc != 0) then return 0
         l_totalMinutes = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_MINUTES())
-        if (jexc != 0) then return 0
         l_totalSeconds = jm_get_1__hS(l_hashMap, DownloadItemData__sget_VALID_TIME_SECONDS())
-        if (jexc != 0) then return 0
         l_totalTime = jm_getTotalTime_6__hSSSSSS(TimeUtil__s_getInstance_0(), l_totalYears, l_totalMonths, l_totalDays, l_totalHours, l_totalMinutes, l_totalSeconds)
-        if (jexc != 0) then return 0
         DownloadableItem__uset_validTime(this_v, Long__new_1(l_totalTime))
-        if (jexc != 0) then return 0
     DownloadableItem__uset_retries(this_v, jm_get_1__hS(l_hashMap, DownloadItemData__sget_RETRIES()))
-    if (jexc != 0) then return 0
     return 0
     0
 DownloadableItem__new_b_1 = (p_hashMap) ->
     DownloadableItem__clinit()
     this_v = jnew(jcid_DownloadableItem, jsize_DownloadableItem)
     DownloadableItem__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 DownloadableItem__m_toVector_0 = (this_v) ->
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))
-    if (jexc != 0) then return 0
     l_values = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, DownloadableItem__u_getId_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_values, DownloadableItem__u_getId_0(this_v))
     jm_add_1__hS(l_values, DownloadableItem__uget_basicItemId(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, DownloadableItem__uget_enabled(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getSpecialName_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getVersion_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getChanges_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getSystem_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getPlatform_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getLicenseFile_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getFile_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_values, jm_getSpecialName_0(this_v))
+    jm_add_1__hS(l_values, jm_getVersion_0(this_v))
+    jm_add_1__hS(l_values, jm_getChanges_0(this_v))
+    jm_add_1__hS(l_values, jm_getSystem_0(this_v))
+    jm_add_1__hS(l_values, jm_getPlatform_0(this_v))
+    jm_add_1__hS(l_values, jm_getLicenseFile_0(this_v))
+    jm_add_1__hS(l_values, jm_getFile_0(this_v))
     jm_add_1__hS(l_values, jm_toString_0(jm_getSize_0(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, jm_toString_0(jm_getValidTime_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getRetries_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_values, jm_getRetries_0(this_v))
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0
 DownloadableItem__m_toHashMap_0 = (this_v) ->
     l_values = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_ID(), jm_getId_0(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_values, DownloadItemData__sget_ID(), jm_getId_0(this_v))
     jm_put_2__hSS(l_values, jgetf_ID(BasicItemData__s_getInstance_0()), DownloadableItem__uget_basicItemId(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, jgetf_ENABLE(EntryData__s_getInstance_0()), DownloadableItem__uget_enabled(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_SYSTEM(), jm_getSystem_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_PLATFORM(), jm_getPlatform_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_SPECIAL_NAME(), jm_getSpecialName_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_VERSION(), jm_getVersion_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_CHANGES(), jm_getChanges_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_LICENSE_FILE(), jm_getLicenseFile_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_FILE(), jm_getFile_0(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_values, DownloadItemData__sget_SYSTEM(), jm_getSystem_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_PLATFORM(), jm_getPlatform_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_SPECIAL_NAME(), jm_getSpecialName_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_VERSION(), jm_getVersion_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_CHANGES(), jm_getChanges_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_LICENSE_FILE(), jm_getLicenseFile_0(this_v))
+    jm_put_2__hSS(l_values, DownloadItemData__sget_FILE(), jm_getFile_0(this_v))
     jm_put_2__hSS(l_values, DownloadItemData__sget_SIZE(), jm_toString_0(jm_getSize_0(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, DownloadItemData__sget_VALID_TIME(), jm_toString_0(jm_getValidTime_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_values, DownloadItemData__sget_RETRIES(), jm_getRetries_0(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_values, DownloadItemData__sget_RETRIES(), jm_getRetries_0(this_v))
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0

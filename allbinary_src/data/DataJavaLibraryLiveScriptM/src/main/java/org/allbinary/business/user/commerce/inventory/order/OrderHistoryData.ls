@@ -427,50 +427,55 @@ OrderHistoryData__sset_SETSTATUS = (v) ->
     return v
     0
 OrderHistoryData__clinit = ->
+    if (OrderHistoryData__sinit == 2) then return jr_clinitErroneous(jcid_OrderHistoryData)
     if (OrderHistoryData__sinit != 0) then return 0
     OrderHistoryData__sinit := 1
-    Object__clinit()
-    OrderHistoryData__sv_MAXIDLEN := 19
-    OrderHistoryData__sv_DATEDELTA := jr_str(jr_lit("jls_626b4c65fbe73077"))
-    OrderHistoryData__sv_DATETYPE := jr_str(jr_lit("jls_e21b9d1486af9eba"))
-    OrderHistoryData__sv_TYPELONG := jr_str(jr_lit("jls_83be92aa67444a41"))
-    OrderHistoryData__sv_TYPECAESAR := jr_str(jr_lit("jls_babb3e6e0f7d3965"))
-    OrderHistoryData__sv_TODATE := jr_str(jr_lit("jls_14868bb4190c304c"))
-    OrderHistoryData__sv_FROMHOUR := jr_str(jr_lit("jls_cd9f6c7bd068c59c"))
-    OrderHistoryData__sv_FROMDAY := jr_str(jr_lit("jls_8911fd6941ae3639"))
-    OrderHistoryData__sv_FROMMONTH := jr_str(jr_lit("jls_b30e538a5ad09c92"))
-    OrderHistoryData__sv_FROMYEAR := jr_str(jr_lit("jls_7e5710f6d6c28c46"))
-    OrderHistoryData__sv_TOHOUR := jr_str(jr_lit("jls_8353c5c8805ddaed"))
-    OrderHistoryData__sv_TODAY := jr_str(jr_lit("jls_331e1cda130d6762"))
-    OrderHistoryData__sv_TOMONTH := jr_str(jr_lit("jls_e4cf7ca6a60cd570"))
-    OrderHistoryData__sv_TOYEAR := jr_str(jr_lit("jls_949fdf5b9be30352"))
-    OrderHistoryData__sv_ORDERHISTORY := jr_str(jr_lit("jls_e36d6735c1afb89f"))
-    OrderHistoryData__sv_SHIPPEDDATE := jr_str(jr_lit("jls_850c25387cf16e71"))
-    OrderHistoryData__sv_ORDERDATE := jr_str(jr_lit("jls_94837aaa6e1f39ae"))
-    OrderHistoryData__sv_TRANSDATE := jr_str(jr_lit("jls_3cfb9d40530b6669"))
-    OrderHistoryData__sv_CANCELDATE := jr_str(jr_lit("jls_7197bc4bbc2dd093"))
-    OrderHistoryData__sv_SHIPPEDDATEFORMATTED := jr_str(jr_lit("jls_d684e1a61764e461"))
-    OrderHistoryData__sv_ORDERDATEFORMATTED := jr_str(jr_lit("jls_0084093bb3ff0e6d"))
-    OrderHistoryData__sv_TRANSDATEFORMATTED := jr_str(jr_lit("jls_9ef784685c100afd"))
-    OrderHistoryData__sv_CANCELDATEFORMATTED := jr_str(jr_lit("jls_b6c95177273140f2"))
-    OrderHistoryData__sv_SUBTOTAL := jr_str(jr_lit("jls_c8000dd29ececcfb"))
-    OrderHistoryData__sv_SHIPPINGCOST := jr_str(jr_lit("jls_5e542b0606c9ea00"))
-    OrderHistoryData__sv_TAX := jr_str(jr_lit("jls_612b3f59dc120b32"))
-    OrderHistoryData__sv_TOTAL := jr_str(jr_lit("jls_b4643b93c49cad3c"))
-    OrderHistoryData__sv_CANCELINFO := jr_str(jr_lit("jls_e774964daff00440"))
-    OrderHistoryData__sv_CANCELTYPE := jr_str(jr_lit("jls_ece0d47ba098f82d"))
-    OrderHistoryData__sv_STATUS := jr_str(jr_lit("jls_bea58870ad8552f2"))
-    OrderHistoryData__sv_PREPROCESSINGNAME := jr_str(jr_lit("jls_99cbc7d7f771165d"))
-    OrderHistoryData__sv_PROCESSINGNAME := jr_str(jr_lit("jls_d141d01be63b9d66"))
-    OrderHistoryData__sv_CANCELLEDNAME := jr_str(jr_lit("jls_d359e25ebed333d0"))
-    OrderHistoryData__sv_PARTIALLYSHIPPEDNAME := jr_str(jr_lit("jls_abd858c5f6361cd2"))
-    OrderHistoryData__sv_SHIPPEDNAME := jr_str(jr_lit("jls_86380e5e3c542583"))
-    OrderHistoryData__sv_PREPROCESSING := jr_str(jr_lit("jls_7216cce5ea10f33a"))
-    OrderHistoryData__sv_PROCESSING := jr_str(jr_lit("jls_6a2b10b5ab0aa551"))
-    OrderHistoryData__sv_CANCELLED := jr_str(jr_lit("jls_f342cb1f3777a8b1"))
-    OrderHistoryData__sv_PARTIALLYSHIPPED := jr_str(jr_lit("jls_e01e2bfff3bf6180"))
-    OrderHistoryData__sv_SHIPPED := jr_str(jr_lit("jls_7a9c78b5fc59c6d2"))
-    OrderHistoryData__sv_SETSTATUS := jr_str(jr_lit("jls_c09b340584a7c765"))
+    try
+        Object__clinit()
+        OrderHistoryData__sv_MAXIDLEN := 19
+        OrderHistoryData__sv_DATEDELTA := jr_str(jr_lit("jls_626b4c65fbe73077"))
+        OrderHistoryData__sv_DATETYPE := jr_str(jr_lit("jls_e21b9d1486af9eba"))
+        OrderHistoryData__sv_TYPELONG := jr_str(jr_lit("jls_83be92aa67444a41"))
+        OrderHistoryData__sv_TYPECAESAR := jr_str(jr_lit("jls_babb3e6e0f7d3965"))
+        OrderHistoryData__sv_TODATE := jr_str(jr_lit("jls_14868bb4190c304c"))
+        OrderHistoryData__sv_FROMHOUR := jr_str(jr_lit("jls_cd9f6c7bd068c59c"))
+        OrderHistoryData__sv_FROMDAY := jr_str(jr_lit("jls_8911fd6941ae3639"))
+        OrderHistoryData__sv_FROMMONTH := jr_str(jr_lit("jls_b30e538a5ad09c92"))
+        OrderHistoryData__sv_FROMYEAR := jr_str(jr_lit("jls_7e5710f6d6c28c46"))
+        OrderHistoryData__sv_TOHOUR := jr_str(jr_lit("jls_8353c5c8805ddaed"))
+        OrderHistoryData__sv_TODAY := jr_str(jr_lit("jls_331e1cda130d6762"))
+        OrderHistoryData__sv_TOMONTH := jr_str(jr_lit("jls_e4cf7ca6a60cd570"))
+        OrderHistoryData__sv_TOYEAR := jr_str(jr_lit("jls_949fdf5b9be30352"))
+        OrderHistoryData__sv_ORDERHISTORY := jr_str(jr_lit("jls_e36d6735c1afb89f"))
+        OrderHistoryData__sv_SHIPPEDDATE := jr_str(jr_lit("jls_850c25387cf16e71"))
+        OrderHistoryData__sv_ORDERDATE := jr_str(jr_lit("jls_94837aaa6e1f39ae"))
+        OrderHistoryData__sv_TRANSDATE := jr_str(jr_lit("jls_3cfb9d40530b6669"))
+        OrderHistoryData__sv_CANCELDATE := jr_str(jr_lit("jls_7197bc4bbc2dd093"))
+        OrderHistoryData__sv_SHIPPEDDATEFORMATTED := jr_str(jr_lit("jls_d684e1a61764e461"))
+        OrderHistoryData__sv_ORDERDATEFORMATTED := jr_str(jr_lit("jls_0084093bb3ff0e6d"))
+        OrderHistoryData__sv_TRANSDATEFORMATTED := jr_str(jr_lit("jls_9ef784685c100afd"))
+        OrderHistoryData__sv_CANCELDATEFORMATTED := jr_str(jr_lit("jls_b6c95177273140f2"))
+        OrderHistoryData__sv_SUBTOTAL := jr_str(jr_lit("jls_c8000dd29ececcfb"))
+        OrderHistoryData__sv_SHIPPINGCOST := jr_str(jr_lit("jls_5e542b0606c9ea00"))
+        OrderHistoryData__sv_TAX := jr_str(jr_lit("jls_612b3f59dc120b32"))
+        OrderHistoryData__sv_TOTAL := jr_str(jr_lit("jls_b4643b93c49cad3c"))
+        OrderHistoryData__sv_CANCELINFO := jr_str(jr_lit("jls_e774964daff00440"))
+        OrderHistoryData__sv_CANCELTYPE := jr_str(jr_lit("jls_ece0d47ba098f82d"))
+        OrderHistoryData__sv_STATUS := jr_str(jr_lit("jls_bea58870ad8552f2"))
+        OrderHistoryData__sv_PREPROCESSINGNAME := jr_str(jr_lit("jls_99cbc7d7f771165d"))
+        OrderHistoryData__sv_PROCESSINGNAME := jr_str(jr_lit("jls_d141d01be63b9d66"))
+        OrderHistoryData__sv_CANCELLEDNAME := jr_str(jr_lit("jls_d359e25ebed333d0"))
+        OrderHistoryData__sv_PARTIALLYSHIPPEDNAME := jr_str(jr_lit("jls_abd858c5f6361cd2"))
+        OrderHistoryData__sv_SHIPPEDNAME := jr_str(jr_lit("jls_86380e5e3c542583"))
+        OrderHistoryData__sv_PREPROCESSING := jr_str(jr_lit("jls_7216cce5ea10f33a"))
+        OrderHistoryData__sv_PROCESSING := jr_str(jr_lit("jls_6a2b10b5ab0aa551"))
+        OrderHistoryData__sv_CANCELLED := jr_str(jr_lit("jls_f342cb1f3777a8b1"))
+        OrderHistoryData__sv_PARTIALLYSHIPPED := jr_str(jr_lit("jls_e01e2bfff3bf6180"))
+        OrderHistoryData__sv_SHIPPED := jr_str(jr_lit("jls_7a9c78b5fc59c6d2"))
+        OrderHistoryData__sv_SETSTATUS := jr_str(jr_lit("jls_c09b340584a7c765"))
+    catch jx_clinit
+        OrderHistoryData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderHistoryData__initFields = (this_v) ->
@@ -478,14 +483,12 @@ OrderHistoryData__initFields = (this_v) ->
     0
 OrderHistoryData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OrderHistoryData__initFields(this_v)
     0
 OrderHistoryData__new_0 = ->
     OrderHistoryData__clinit()
     this_v = jnew(jcid_OrderHistoryData, jsize_OrderHistoryData)
     OrderHistoryData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

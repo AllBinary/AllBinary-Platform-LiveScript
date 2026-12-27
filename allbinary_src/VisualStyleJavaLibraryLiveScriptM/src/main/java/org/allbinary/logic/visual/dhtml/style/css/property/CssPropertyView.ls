@@ -18,52 +18,49 @@
 # jfield CssPropertyView commonStrings cssProperty
 CssPropertyView__sinit = 0
 CssPropertyView__clinit = ->
+    if (CssPropertyView__sinit == 2) then return jr_clinitErroneous(jcid_CssPropertyView)
     if (CssPropertyView__sinit != 0) then return 0
     CssPropertyView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CssPropertyView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssPropertyView__initFields = (this_v) ->
     CssPropertyView__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CssPropertyView__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssPropertyView__initFields(this_v)
     CssPropertyView__uset_cssProperty(this_v, CssProperty__new_1(l_name))
-    if (jexc != 0) then return 0
     return 0
     0
 CssPropertyView__new_1 = (p_name) ->
     CssPropertyView__clinit()
     this_v = jnew(jcid_CssPropertyView, jsize_CssPropertyView)
     CssPropertyView__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssPropertyView__init_b_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssPropertyView__initFields(this_v)
-    CssPropertyView__uset_cssProperty(this_v, CssProperty__new_1(l_node))
-    if (jexc != 0) then return 0
+    CssPropertyView__uset_cssProperty(this_v, CssProperty__new_b_1(l_node))
     return 0
     0
 CssPropertyView__new_b_1 = (p_node) ->
     CssPropertyView__clinit()
     this_v = jnew(jcid_CssPropertyView, jsize_CssPropertyView)
     CssPropertyView__init_b_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssPropertyView__init_c_1 = (this_v, p_cssProperty) ->
     l_cssProperty = p_cssProperty
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CssPropertyView__initFields(this_v)
     CssPropertyView__uset_cssProperty(this_v, l_cssProperty)
     return 0
@@ -72,16 +69,15 @@ CssPropertyView__new_c_1 = (p_cssProperty) ->
     CssPropertyView__clinit()
     this_v = jnew(jcid_CssPropertyView, jsize_CssPropertyView)
     CssPropertyView__init_c_1(this_v, p_cssProperty)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssPropertyView__m_getProperty_0 = (this_v) ->
     return CssPropertyView__uget_cssProperty(this_v)
     return 0
     0
-CssPropertyView__m_toXmlNode_1__pO = (this_v, p_document) ->
+CssPropertyView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return jm_toXmlNode_1__hO(CssPropertyView__uget_cssProperty(this_v), l_document)
+    return jm_toXmlNode_1__hO__xDocument(CssPropertyView__uget_cssProperty(this_v), l_document)
     return 0
     0
 

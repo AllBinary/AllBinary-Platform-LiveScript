@@ -28,37 +28,34 @@ RemoteHighScoresData__sset_SINGLETON = (v) ->
     return v
     0
 RemoteHighScoresData__clinit = ->
+    if (RemoteHighScoresData__sinit == 2) then return jr_clinitErroneous(jcid_RemoteHighScoresData)
     if (RemoteHighScoresData__sinit != 0) then return 0
     RemoteHighScoresData__sinit := 1
-    Object__clinit()
-    RemoteHighScoresData__sv_SINGLETON := RemoteHighScoresData__new_0()
+    try
+        Object__clinit()
+        RemoteHighScoresData__sv_SINGLETON := RemoteHighScoresData__new_0()
+    catch jx_clinit
+        RemoteHighScoresData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RemoteHighScoresData__initFields = (this_v) ->
     RemoteHighScoresData__uset_HIGH_SCORES(this_v, jr_str(jr_lit("jls_77096b1b694adb90")))
-    if (jexc != 0) then return 0
     RemoteHighScoresData__uset_CUSTOMER_USER_NAME(this_v, jr_str(jr_lit("jls_6df791c755189bc4")))
-    if (jexc != 0) then return 0
     RemoteHighScoresData__uset_DISPLAY_NAME(this_v, jr_str(jr_lit("jls_f144d3d4c7ba20c5")))
-    if (jexc != 0) then return 0
     RemoteHighScoresData__uset_SCORE(this_v, jr_str(jr_lit("jls_c8b8bbf5751b44fd")))
-    if (jexc != 0) then return 0
     RemoteHighScoresData__uset_GAME_INFO(this_v, jr_str(jr_lit("jls_368e2436d4083e0d")))
-    if (jexc != 0) then return 0
     RemoteHighScoresData__uset_GAME_CONFIGURATION(this_v, jr_str(jr_lit("jls_4ca8f0574e8bd1d2")))
-    if (jexc != 0) then return 0
     return 0
     0
 RemoteHighScoresData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RemoteHighScoresData__initFields(this_v)
     0
 RemoteHighScoresData__new_0 = ->
     RemoteHighScoresData__clinit()
     this_v = jnew(jcid_RemoteHighScoresData, jsize_RemoteHighScoresData)
     RemoteHighScoresData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RemoteHighScoresData__s_getInstance_0 = ->

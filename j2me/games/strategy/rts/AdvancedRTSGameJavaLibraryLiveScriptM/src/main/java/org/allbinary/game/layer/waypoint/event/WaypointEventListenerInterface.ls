@@ -17,8 +17,14 @@
 # jabstract WaypointEventListenerInterface onWaypointEvent_1
 WaypointEventListenerInterface__sinit = 0
 WaypointEventListenerInterface__clinit = ->
+    if (WaypointEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_WaypointEventListenerInterface)
     if (WaypointEventListenerInterface__sinit != 0) then return 0
     WaypointEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        WaypointEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

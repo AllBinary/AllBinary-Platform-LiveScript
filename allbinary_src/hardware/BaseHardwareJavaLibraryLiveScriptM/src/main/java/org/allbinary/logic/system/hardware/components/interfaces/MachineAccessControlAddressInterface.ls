@@ -17,8 +17,14 @@
 # jinterface MachineAccessControlAddressInterface
 MachineAccessControlAddressInterface__sinit = 0
 MachineAccessControlAddressInterface__clinit = ->
+    if (MachineAccessControlAddressInterface__sinit == 2) then return jr_clinitErroneous(jcid_MachineAccessControlAddressInterface)
     if (MachineAccessControlAddressInterface__sinit != 0) then return 0
     MachineAccessControlAddressInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MachineAccessControlAddressInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

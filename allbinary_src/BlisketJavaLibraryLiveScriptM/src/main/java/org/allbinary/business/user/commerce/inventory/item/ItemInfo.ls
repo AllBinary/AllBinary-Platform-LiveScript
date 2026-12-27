@@ -18,9 +18,14 @@
 # jfield ItemInfo type view data creationDate lastModified
 ItemInfo__sinit = 0
 ItemInfo__clinit = ->
+    if (ItemInfo__sinit == 2) then return jr_clinitErroneous(jcid_ItemInfo)
     if (ItemInfo__sinit != 0) then return 0
     ItemInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ItemInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemInfo__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ItemInfo__initFields = (this_v) ->
     0
 ItemInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ItemInfo__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ ItemInfo__new_0 = ->
     ItemInfo__clinit()
     this_v = jnew(jcid_ItemInfo, jsize_ItemInfo)
     ItemInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

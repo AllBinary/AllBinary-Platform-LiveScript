@@ -18,49 +18,42 @@
 # jfield MyCanvas logUtil commonStrings canvasStrings stringUtil displayInfo name childNameList commandStack commandListener paused touchME
 MyCanvas__sinit = 0
 MyCanvas__clinit = ->
+    if (MyCanvas__sinit == 2) then return jr_clinitErroneous(jcid_MyCanvas)
     if (MyCanvas__sinit != 0) then return 0
     MyCanvas__sinit := 1
-    Canvas__clinit()
+    try
+        Canvas__clinit()
+    catch jx_clinit
+        MyCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyCanvas__initFields = (this_v) ->
     MyCanvas__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     MyCanvas__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     MyCanvas__uset_canvasStrings(this_v, CanvasStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     MyCanvas__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     MyCanvas__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     MyCanvas__uset_commandListener(this_v, NullCommandListener__sget_NULL_COMMAND_LISTENER())
-    if (jexc != 0) then return 0
     MyCanvas__uset_touchME(this_v, TouchJ2ME__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__init_2 = (this_v, p_name, p_childNameList) ->
     l_name = p_name
     l_childNameList = p_childNameList
     Canvas__init_0(this_v)
-    if (jexc != 0) then return 0
     MyCanvas__initFields(this_v)
-    jm_putF_3__hSOS(MyCanvas__uget_logUtil(this_v), jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_update_2__hOS(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_CONSTRUCTOR(MyCanvas__uget_canvasStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_MyCanvas_String(MyCanvas__uget_logUtil(this_v), jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(MyCanvas__uget_commonStrings(this_v)))
+    jm_update_2__hOS__xMyCanvas_String(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_CONSTRUCTOR(MyCanvas__uget_canvasStrings(this_v)))
     MyCanvas__uset_name(this_v, l_name)
     MyCanvas__uset_childNameList(this_v, l_childNameList)
     MyCanvas__uset_commandStack(this_v, jm_createStack_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__new_2 = (p_name, p_childNameList) ->
     MyCanvas__clinit()
     this_v = jnew(jcid_MyCanvas, jsize_MyCanvas)
     MyCanvas__init_2(this_v, p_name, p_childNameList)
-    if (jexc != 0) then return 0
     return this_v
     0
 MyCanvas__m_getWidth_0 = (this_v) ->
@@ -74,62 +67,51 @@ MyCanvas__m_getHeight_0 = (this_v) ->
 MyCanvas__m_setFullScreenMode_1__pZ = (this_v, p_mode) ->
     l_mode = p_mode
     Canvas__m_setFullScreenMode_1__hZ(this_v, l_mode)
-    if (jexc != 0) then return 0
-    jm_update_2__hOS(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_SET_FULL_SCREEN_MODE(MyCanvas__uget_canvasStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_update_2__hOS__xMyCanvas_String(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_SET_FULL_SCREEN_MODE(MyCanvas__uget_canvasStrings(this_v)))
     return 0
     0
 MyCanvas__m_sizeChanged_2__pII = (this_v, p_w, p_h) ->
     l_w = p_w
     l_h = p_h
-    jm_update_2__hOS(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_SIZE_CHANGED(MyCanvas__uget_canvasStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_update_2__hOS__xMyCanvas_String(MyCanvas__uget_displayInfo(this_v), this_v, jgetf_SIZE_CHANGED(MyCanvas__uget_canvasStrings(this_v)))
     return 0
     0
 MyCanvas__m_getCommandStack_0 = (this_v) ->
     return MyCanvas__uget_commandStack(this_v)
     return 0
     0
-MyCanvas__m_isCommand_1__pO = (this_v, p_command) ->
+MyCanvas__m_isCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
-    return jm_contains_1__hO(MyCanvas__uget_commandStack(this_v), l_command)
+    return jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this_v), l_command)
     return 0
     0
-MyCanvas__m_addCommand_1__pO = (this_v, p_command) ->
+MyCanvas__m_addCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
-    if (jnot(jm_contains_1__hO(MyCanvas__uget_commandStack(this_v), l_command)) != 0)
-        jm_push_1__hO(MyCanvas__uget_commandStack(this_v), l_command)
-        if (jexc != 0) then return 0
-        Canvas__m_addCommand_1__hO(this_v, l_command)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack(this_v), l_command)) != 0)
+        jm_push_1__hO__xCommand(MyCanvas__uget_commandStack(this_v), l_command)
+        Canvas__m_addCommand_1__hO__xCommand(this_v, l_command)
     return 0
     0
-MyCanvas__m_removeCommand_1__pO = (this_v, p_command) ->
+MyCanvas__m_removeCommand_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
-    jm_removeElement_1__hO(MyCanvas__uget_commandStack(this_v), l_command)
-    if (jexc != 0) then return 0
-    Canvas__m_removeCommand_1__hO(this_v, l_command)
-    if (jexc != 0) then return 0
+    jm_removeElement_1__hO__xCommand(MyCanvas__uget_commandStack(this_v), l_command)
+    Canvas__m_removeCommand_1__hO__xCommand(this_v, l_command)
     return 0
     0
 MyCanvas__m_removeAllCommands_0 = (this_v) ->
     l_size = jm_size_0(MyCanvas__uget_commandStack(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N80596 = 1
+    jfirst_N80755 = 1
     loop
-        if (!(jfirst_N80596 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N80596 = 0
+        if (!(jfirst_N80755 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N80755 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        Canvas__m_removeCommand_1__hO(this_v, jm_pop_0(MyCanvas__uget_commandStack(this_v)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        Canvas__m_removeCommand_1__hO__xCommand(this_v, jm_pop_0(MyCanvas__uget_commandStack(this_v)))
     return 0
     0
-MyCanvas__m_setCommandListener_1__pO = (this_v, p_l) ->
+MyCanvas__m_setCommandListener_1__pO__xCommandListener = (this_v, p_l) ->
     l_l = p_l
-    Canvas__m_setCommandListener_1__hO(this_v, l_l)
-    if (jexc != 0) then return 0
+    Canvas__m_setCommandListener_1__hO__xCommandListener(this_v, l_l)
     MyCanvas__uset_commandListener(this_v, l_l)
     return 0
     0
@@ -142,53 +124,42 @@ MyCanvas__m_isPaused_0 = (this_v) ->
     return 0
     0
 MyCanvas__m_removePauseCommand_0 = (this_v) ->
-    jm_removeCommand_1__hU(this_v, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_removeCommand_1__hO__xCommand(this_v, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()))
     return 0
     0
 MyCanvas__m_pause_0 = (this_v) ->
-    jm_putF_3__hSOS(MyCanvas__uget_logUtil(this_v), jgetf_START(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_PAUSE(MyCanvas__uget_canvasStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_MyCanvas_String(MyCanvas__uget_logUtil(this_v), jgetf_START(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_PAUSE(MyCanvas__uget_canvasStrings(this_v)))
     jm_removePauseCommand_0(this_v)
-    if (jexc != 0) then return 0
-    jm_addCommand_1__hU(this_v, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_addCommand_1__hO__xCommand(this_v, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()))
     jm_setPaused_1__hZ(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__m_unPause_0 = (this_v) ->
-    jm_putF_3__hSOS(MyCanvas__uget_logUtil(this_v), jgetf_START(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_UN_PAUSE(MyCanvas__uget_canvasStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_removeCommand_1__hU(this_v, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_addCommand_1__hU(this_v, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_MyCanvas_String(MyCanvas__uget_logUtil(this_v), jgetf_START(MyCanvas__uget_commonStrings(this_v)), this_v, jgetf_UN_PAUSE(MyCanvas__uget_canvasStrings(this_v)))
+    jm_removeCommand_1__hO__xCommand(this_v, jgetf_RESUME_COMMAND(MyCommandsFactory__s_getInstance_0()))
+    jm_addCommand_1__hO__xCommand(this_v, jgetf_PAUSE_COMMAND(MyCommandsFactory__s_getInstance_0()))
     jm_setPaused_1__hZ(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__m_process_0 = (this_v) ->
     jm_process_0(MyCanvas__uget_displayInfo(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
-MyCanvas__m_paint_1__pO = (this_v, p_graphics) ->
+MyCanvas__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-MyCanvas__m_draw_1__pO = (this_v, p_graphics) ->
+MyCanvas__m_draw_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-MyCanvas__m_hasChild_1__pO = (this_v, p_displayable) ->
+MyCanvas__m_hasChild_1__pO__xMyCanvas = (this_v, p_displayable) ->
     l_displayable = p_displayable
     return jm_contains_1__hS(MyCanvas__uget_childNameList(this_v), jgetf_name(l_displayable))
     return 0
     0
 MyCanvas__m_destroy_0 = (this_v) ->
-    jm_putF_3__hSOS(MyCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_fb1249e4d232fbf1")), this_v, jr_str(jr_lit("jls_8aa1bb0a85ca7bab")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_MyCanvas_String(MyCanvas__uget_logUtil(this_v), jr_str(jr_lit("jls_fb1249e4d232fbf1")), this_v, jr_str(jr_lit("jls_8aa1bb0a85ca7bab")))
     return 0
     0
 MyCanvas__m_setPaused_1__pZ = (this_v, p_isPaused) ->
@@ -215,24 +186,21 @@ MyCanvas__m_pointerDragged_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jm_pointerDragged_2__hII(MyCanvas__uget_touchME(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__m_pointerPressed_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jm_pointerPressed_2__hII(MyCanvas__uget_touchME(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
     return 0
     0
 MyCanvas__m_pointerReleased_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     jm_pointerReleased_2__hII(MyCanvas__uget_touchME(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
     return 0
     0
-MyCanvas__m_nextSong_3__pOII = (this_v, p_nextSongSound, p_leftVolume, p_rightVolume) ->
+MyCanvas__m_nextSong_3__pOII__xSound_int_int = (this_v, p_nextSongSound, p_leftVolume, p_rightVolume) ->
     l_nextSongSound = p_nextSongSound
     l_leftVolume = p_leftVolume
     l_rightVolume = p_rightVolume

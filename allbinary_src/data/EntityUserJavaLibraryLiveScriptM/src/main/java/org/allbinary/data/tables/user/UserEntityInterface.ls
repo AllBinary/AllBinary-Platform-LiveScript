@@ -27,8 +27,14 @@
 # jabstract UserEntityInterface update_2
 UserEntityInterface__sinit = 0
 UserEntityInterface__clinit = ->
+    if (UserEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_UserEntityInterface)
     if (UserEntityInterface__sinit != 0) then return 0
     UserEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UserEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

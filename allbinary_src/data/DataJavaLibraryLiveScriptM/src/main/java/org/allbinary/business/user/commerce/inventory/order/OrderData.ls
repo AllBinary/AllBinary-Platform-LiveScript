@@ -87,16 +87,21 @@ OrderData__sset_STORECANCELCOMMENT = (v) ->
     return v
     0
 OrderData__clinit = ->
+    if (OrderData__sinit == 2) then return jr_clinitErroneous(jcid_OrderData)
     if (OrderData__sinit != 0) then return 0
     OrderData__sinit := 1
-    Object__clinit()
-    OrderData__sv_ORDERS := jr_str(jr_lit("jls_75bc1a985ff0fa9d"))
-    OrderData__sv_ORDER := jr_str(jr_lit("jls_3cd6f5afd4a3382b"))
-    OrderData__sv_ID := jr_str(jr_lit("jls_b96ffc7355026732"))
-    OrderData__sv_CUSTOMERCOMMENT := jr_str(jr_lit("jls_78c17e90ba050db1"))
-    OrderData__sv_CUSTOMERCANCELCOMMENT := jr_str(jr_lit("jls_e81e7ea420f6c956"))
-    OrderData__sv_STORECOMMENT := jr_str(jr_lit("jls_e9cbc505571e1ca5"))
-    OrderData__sv_STORECANCELCOMMENT := jr_str(jr_lit("jls_b7e15d033f0f282c"))
+    try
+        Object__clinit()
+        OrderData__sv_ORDERS := jr_str(jr_lit("jls_75bc1a985ff0fa9d"))
+        OrderData__sv_ORDER := jr_str(jr_lit("jls_3cd6f5afd4a3382b"))
+        OrderData__sv_ID := jr_str(jr_lit("jls_b96ffc7355026732"))
+        OrderData__sv_CUSTOMERCOMMENT := jr_str(jr_lit("jls_78c17e90ba050db1"))
+        OrderData__sv_CUSTOMERCANCELCOMMENT := jr_str(jr_lit("jls_e81e7ea420f6c956"))
+        OrderData__sv_STORECOMMENT := jr_str(jr_lit("jls_e9cbc505571e1ca5"))
+        OrderData__sv_STORECANCELCOMMENT := jr_str(jr_lit("jls_b7e15d033f0f282c"))
+    catch jx_clinit
+        OrderData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderData__initFields = (this_v) ->
@@ -104,14 +109,12 @@ OrderData__initFields = (this_v) ->
     0
 OrderData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OrderData__initFields(this_v)
     0
 OrderData__new_0 = ->
     OrderData__clinit()
     this_v = jnew(jcid_OrderData, jsize_OrderData)
     OrderData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

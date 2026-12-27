@@ -18,22 +18,22 @@
 # jfield ScrollCurrentSelectionForm moveForSmallScreen updateMyFontProcessor myFontProcessor processor preItemIndexDx dx dy maxWidth
 ScrollCurrentSelectionForm__sinit = 0
 ScrollCurrentSelectionForm__clinit = ->
+    if (ScrollCurrentSelectionForm__sinit == 2) then return jr_clinitErroneous(jcid_ScrollCurrentSelectionForm)
     if (ScrollCurrentSelectionForm__sinit != 0) then return 0
     ScrollCurrentSelectionForm__sinit := 1
-    ScrollSelectionForm__clinit()
+    try
+        ScrollSelectionForm__clinit()
+    catch jx_clinit
+        ScrollCurrentSelectionForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollCurrentSelectionForm__initFields = (this_v) ->
     ScrollCurrentSelectionForm__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_myFontProcessor(this_v, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_processor(this_v, Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_preItemIndexDx(this_v, ItemIndexDx__s_getInstance_0())
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_maxWidth(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 ScrollCurrentSelectionForm__init_8 = (this_v, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) ->
@@ -46,7 +46,6 @@ ScrollCurrentSelectionForm__init_8 = (this_v, p_title, p_items, p_formPaintableF
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ScrollSelectionForm__init_7(this_v, l_title, l_items, l_formPaintableFactory, l_border, l_adjustedExtraBorder, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__initFields(this_v)
     ScrollCurrentSelectionForm__uset_moveForSmallScreen(this_v, l_moveForSmallScreen)
     return 0
@@ -55,71 +54,53 @@ ScrollCurrentSelectionForm__new_8 = (p_title, p_items, p_formPaintableFactory, p
     ScrollCurrentSelectionForm__clinit()
     this_v = jnew(jcid_ScrollCurrentSelectionForm, jsize_ScrollCurrentSelectionForm)
     ScrollCurrentSelectionForm__init_8(this_v, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScrollCurrentSelectionForm__m_init_2__pOO = (this_v, p_rectangle, p_formType) ->
+ScrollCurrentSelectionForm__m_init_2__pOO__xRectangle_FormType = (this_v, p_rectangle, p_formType) ->
     l_rectangle = p_rectangle
     l_formType = p_formType
-    ScrollSelectionForm__m_init_2__hOO(this_v, l_rectangle, l_formType)
-    if (jexc != 0) then return 0
+    ScrollSelectionForm__m_init_2__hOO__xRectangle_FormType(this_v, l_rectangle, l_formType)
     l_formTypeFactory = FormTypeFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
         ScrollCurrentSelectionForm__uset_processor(this_v, TempHorizontalFormProcessor__new_1(this_v))
-        if (jexc != 0) then return 0
         ScrollCurrentSelectionForm__uset_preItemIndexDx(this_v, TempHorizontalItemIndexDx__new_1(this_v))
-        if (jexc != 0) then return 0
     else if ((if (l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
         ScrollCurrentSelectionForm__uset_processor(this_v, HorizontalFormProcessor__new_1(this_v))
-        if (jexc != 0) then return 0
         ScrollCurrentSelectionForm__uset_preItemIndexDx(this_v, HorizontalItemIndexDx__new_1(this_v))
-        if (jexc != 0) then return 0
     else if ((if (l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) then 1 else 0) != 0)
         ScrollCurrentSelectionForm__uset_processor(this_v, VerticalFormProcessor__new_1(this_v))
-        if (jexc != 0) then return 0
         ScrollCurrentSelectionForm__uset_preItemIndexDx(this_v, VerticalItemIndexDx__new_1(this_v))
-        if (jexc != 0) then return 0
     else if ((if (l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory)) then 1 else 0) != 0)
         0
     else
-        jm_putF_3__hSOS(ScrollCurrentSelectionForm__uget_logUtil(this_v), jgetf_UNK(l_formTypeFactory), this_v, jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_ScrollCurrentSelectionForm_String(ScrollCurrentSelectionForm__uget_logUtil(this_v), jgetf_UNK(l_formTypeFactory), this_v, jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this_v)))
     ScrollCurrentSelectionForm__uset_myFontProcessor(this_v, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this_v))
     return 0
     0
-ScrollCurrentSelectionForm__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+ScrollCurrentSelectionForm__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     ScrollCurrentSelectionForm__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ScrollCurrentSelectionForm__m_processTempHorizontalForm_0 = (this_v) ->
     ScrollCurrentSelectionForm__uset_dx(this_v, ji((ji((ScrollCurrentSelectionForm__uget_x(this_v) - 30)) + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)), 1)))))
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_dy(this_v, ScrollCurrentSelectionForm__uget_y(this_v))
     return 0
     0
 ScrollCurrentSelectionForm__m_processHorizontalForm_0 = (this_v) ->
     l_size = jm_size_0(this_v)
-    if (jexc != 0) then return 0
     l_totalWidth = 0
     l_item = 0
     l_index = 0
-    jfirst_N75084 = 1
+    jfirst_N75562 = 1
     loop
-        if (!(jfirst_N75084 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75084 = 0
+        if (!(jfirst_N75562 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75562 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_item = jm_get_1__hI(this_v, l_index)
-        if (jexc != 0) then break
         l_totalWidth = ji((l_totalWidth + ji((jm_getMinimumWidth_0(l_item) + ScrollCurrentSelectionForm__uget_border(this_v)))))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_dx(this_v, ji((ji((ScrollCurrentSelectionForm__uget_x(this_v) + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)), 1)))) - (jishr(l_totalWidth, 1)))))
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_dy(this_v, ji((ScrollCurrentSelectionForm__uget_y(this_v) + (jishr(jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)), 1)))))
-    if (jexc != 0) then return 0
     if (ScrollCurrentSelectionForm__uget_moveForSmallScreen(this_v) != 0)
         l_maxTitleHeight = 175
         if ((if (ScrollCurrentSelectionForm__uget_dy(this_v) < l_maxTitleHeight) then 1 else 0) != 0) then ScrollCurrentSelectionForm__uset_dy(this_v, l_maxTitleHeight)
@@ -128,27 +109,19 @@ ScrollCurrentSelectionForm__m_processHorizontalForm_0 = (this_v) ->
 ScrollCurrentSelectionForm__m_processVerticalForm_0 = (this_v) ->
     l_totalHeight = 0
     l_size = jm_size_0(this_v)
-    if (jexc != 0) then return 0
     l_item2 = 0
     l_index = 0
-    jfirst_N75641 = 1
+    jfirst_N76119 = 1
     loop
-        if (!(jfirst_N75641 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75641 = 0
+        if (!(jfirst_N76119 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76119 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_item2 = jm_get_1__hI(this_v, l_index)
-        if (jexc != 0) then break
-        if ((if (ScrollCurrentSelectionForm__uget_maxWidth(this_v) < jm_getMinimumWidth_0(l_item2)) then 1 else 0) != 0)
-            ScrollCurrentSelectionForm__uset_maxWidth(this_v, jm_getMinimumWidth_0(l_item2))
-            if (jexc != 0) then break
+        if ((if (ScrollCurrentSelectionForm__uget_maxWidth(this_v) < jm_getMinimumWidth_0(l_item2)) then 1 else 0) != 0) then ScrollCurrentSelectionForm__uset_maxWidth(this_v, jm_getMinimumWidth_0(l_item2))
         l_totalHeight = ji((l_totalHeight + ji((jm_getMinimumHeight_0(l_item2) + ScrollCurrentSelectionForm__uget_border(this_v)))))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     ScrollCurrentSelectionForm__uset_dx(this_v, (jidiv((ji((jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)) - ScrollCurrentSelectionForm__uget_maxWidth(this_v)))), 2)))
-    if (jexc != 0) then return 0
     if ((if (jm_size_0(this_v) > 0) then 1 else 0) != 0)
         ScrollCurrentSelectionForm__uset_dy(this_v, ji((ScrollCurrentSelectionForm__uget_y(this_v) + (jidiv((ji((jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this_v)) - l_totalHeight))), 2)))))
-        if (jexc != 0) then return 0
         if (ScrollCurrentSelectionForm__uget_moveForSmallScreen(this_v) != 0)
             l_maxTitleHeight = 175
             if ((if (ScrollCurrentSelectionForm__uget_dy(this_v) < l_maxTitleHeight) then 1 else 0) != 0) then ScrollCurrentSelectionForm__uset_dy(this_v, l_maxTitleHeight)
@@ -156,15 +129,15 @@ ScrollCurrentSelectionForm__m_processVerticalForm_0 = (this_v) ->
         ScrollCurrentSelectionForm__uset_dy(this_v, ScrollCurrentSelectionForm__uget_y(this_v))
     return 0
     0
-ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_getDiffX_1__hO(this_v, l_item)
+    return jm_getDiffX_1__hO__xABCustomItem(this_v, l_item)
     return 0
     0
-ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
@@ -172,15 +145,15 @@ ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII = (this_v, p_index, p_
     return 0
     return 0
     0
-ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return ji((jm_getDiffX_1__hO(this_v, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(this_v)))
+    return ji((jm_getDiffX_1__hO__xABCustomItem(this_v, l_item) + ScrollCurrentSelectionForm__uget_halfBorder(this_v)))
     return 0
     0
-ScrollCurrentSelectionForm__m_getDiffX_1__pO = (this_v, p_item) ->
+ScrollCurrentSelectionForm__m_getDiffX_1__pO__xABCustomItem = (this_v, p_item) ->
     l_item = p_item
     return (jishr((ji((ScrollCurrentSelectionForm__uget_maxWidth(this_v) - jm_getMinimumWidth_0(l_item)))), 1))
     return 0
@@ -193,58 +166,47 @@ ScrollCurrentSelectionForm__m_getDy_0 = (this_v) ->
     return ScrollCurrentSelectionForm__uget_dy(this_v)
     return 0
     0
-ScrollCurrentSelectionForm__m_paint_1__pO = (this_v, p_graphics) ->
+ScrollCurrentSelectionForm__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    loop
-        jm_process_0(ScrollCurrentSelectionForm__uget_processor(this_v))
-        if (jexc != 0) then break
-        l_delta = 0
-        l_deltaX = jm_getDx_0(this_v)
-        if (jexc != 0) then break
-        l_deltaY = jm_getDy_0(this_v)
-        if (jexc != 0) then break
-        l_size = jm_size_0(this_v)
-        if (jexc != 0) then break
-        l_formTypeFactory = FormTypeFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_item = 0
-        l_index = 0
-        jfirst_N77097 = 1
+    try
         loop
-            if (!(jfirst_N77097 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N77097 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_item = jm_get_1__hI(this_v, l_index)
-            if (jexc != 0) then break
-            l_diffX = jm_getDx_4__hIOII(ScrollCurrentSelectionForm__uget_preItemIndexDx(this_v), l_index, l_item, ScrollCurrentSelectionForm__uget_dx(this_v), ScrollCurrentSelectionForm__uget_dy(this_v))
-            if (jexc != 0) then break
-            if ((if (l_index == jm_getSelectedIndex_0(this_v)) then 1 else 0) != 0)
-                l_delta = jm_paintItem_5__hOIOII(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
-                if (jexc != 0) then break
-                jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(this_v), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
-                if (jexc != 0) then break
-            else
-                l_delta = jm_paintUnselectedItem_5__hOIOII(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
-                if (jexc != 0) then break
-                jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(this_v), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
-                if (jexc != 0) then break
-            if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
-                0
-            else if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
-                l_deltaX = l_delta
-            else if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) then 1 else 0) != 0)
-                l_deltaY = l_delta
-            else
-                jthrow(Exception__new_1(jgetf_UNK(l_formTypeFactory)))
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            jm_process_0(ScrollCurrentSelectionForm__uget_processor(this_v))
+            l_delta = 0
+            l_deltaX = jm_getDx_0(this_v)
+            l_deltaY = jm_getDy_0(this_v)
+            l_size = jm_size_0(this_v)
+            l_formTypeFactory = FormTypeFactory__s_getInstance_0()
+            l_item = 0
+            l_index = 0
+            jfirst_N77575 = 1
+            loop
+                if (!(jfirst_N77575 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N77575 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_item = jm_get_1__hI(this_v, l_index)
+                l_diffX = jm_getDx_4__hIOII__xint_ABCustomItem_int_int(ScrollCurrentSelectionForm__uget_preItemIndexDx(this_v), l_index, l_item, ScrollCurrentSelectionForm__uget_dx(this_v), ScrollCurrentSelectionForm__uget_dy(this_v))
+                if ((if (l_index == jm_getSelectedIndex_0(this_v)) then 1 else 0) != 0)
+                    l_delta = jm_paintItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
+                    jm_paint_4__hOIII__xGraphics_int_int_int(ScrollCurrentSelectionForm__uget_paintable(this_v), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
+                else
+                    l_delta = jm_paintUnselectedItem_5__hOIOII__xGraphics_int_ABCustomItem_int_int(this_v, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
+                    jm_paint_4__hOIII__xGraphics_int_int_int(ScrollCurrentSelectionForm__uget_paintable(this_v), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
+                if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
+                    0
+                else if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) then 1 else 0) != 0)
+                    l_deltaX = l_delta
+                else if ((if (ScrollCurrentSelectionForm__uget_formType(this_v) == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) then 1 else 0) != 0)
+                    l_deltaY = l_delta
+                else
+                    jthrow(Exception__new_1(jgetf_UNK(l_formTypeFactory)))
+            break
+    catch jx_N77331
+        jr_caught(jx_N77331)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(ScrollCurrentSelectionForm__uget_logUtil(this_v), jgetf_EXCEPTION(ScrollCurrentSelectionForm__uget_commonStrings(this_v)), this_v, jgetf_PAINT(ScrollCurrentSelectionForm__uget_canvasStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ScrollCurrentSelectionForm_String_Exception(ScrollCurrentSelectionForm__uget_logUtil(this_v), jgetf_EXCEPTION(ScrollCurrentSelectionForm__uget_commonStrings(this_v)), this_v, jgetf_PAINT(ScrollCurrentSelectionForm__uget_canvasStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

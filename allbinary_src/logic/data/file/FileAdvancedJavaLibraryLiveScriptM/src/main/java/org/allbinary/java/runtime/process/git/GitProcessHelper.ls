@@ -28,15 +28,19 @@ GitProcessHelper__sset_instance = (v) ->
     return v
     0
 GitProcessHelper__clinit = ->
+    if (GitProcessHelper__sinit == 2) then return jr_clinitErroneous(jcid_GitProcessHelper)
     if (GitProcessHelper__sinit != 0) then return 0
     GitProcessHelper__sinit := 1
-    Object__clinit()
-    GitProcessHelper__sv_instance := GitProcessHelper__new_0()
+    try
+        Object__clinit()
+        GitProcessHelper__sv_instance := GitProcessHelper__new_0()
+    catch jx_clinit
+        GitProcessHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GitProcessHelper__initFields = (this_v) ->
     GitProcessHelper__uset_trackedStrings(this_v, TrackedStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GitProcessHelper__s_getInstance_0 = ->
@@ -46,22 +50,17 @@ GitProcessHelper__s_getInstance_0 = ->
     0
 GitProcessHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GitProcessHelper__initFields(this_v)
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_THIS_IS_SLOW = jr_str(jr_lit("jls_a495eec8050d1b3d"))
-    jm_putF_3__hSOS(l_logUtil, l_THIS_IS_SLOW, this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GitProcessHelper_String(l_logUtil, l_THIS_IS_SLOW, this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     return 0
     0
 GitProcessHelper__new_0 = ->
     GitProcessHelper__clinit()
     this_v = jnew(jcid_GitProcessHelper, jsize_GitProcessHelper)
     GitProcessHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GitProcessHelper__m_trackedFiles_2__pSS = (this_v, p_rootAsString, p_pathspec) ->
@@ -75,53 +74,42 @@ GitProcessHelper__m_trackedFiles_3__pSSS = (this_v, p_rootAsString, p_pathspec, 
     l_pathspec = p_pathspec
     l_suffix = p_suffix
     l_process = jm_start_0(jm_redirectError_1__hU(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this_v)), l_rootAsString, jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this_v)), l_pathspec), jgetf_INHERIT(ProcessBuilder__sget_Redirect())))
-    if (jexc != 0) then return 0
     l_output = jm_readAllBytes_0(jm_getInputStream_0(l_process))
-    if (jexc != 0) then return 0
     l_exitCode = jm_waitFor_0(l_process)
-    if (jexc != 0) then return 0
-    if ((if (l_exitCode != 0) then 1 else 0) != 0)
-        jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_4ef117cc2b00da8c"))), l_rootAsString), jr_str(jr_lit("jls_29074b2cd965057c"))), l_exitCode))))
-        if (jexc != 0) then return 0
+    if ((if (l_exitCode != 0) then 1 else 0) != 0) then jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_4ef117cc2b00da8c"))), l_rootAsString), jr_str(jr_lit("jls_29074b2cd965057c"))), l_exitCode))))
     l_files = ArrayList__new_0()
-    if (jexc != 0) then return 0
     l_start = 0
     l_relativePath = 0
     l_index = 0
-    jfirst_N78428 = 1
+    jfirst_N78660 = 1
     loop
-        if (!(jfirst_N78428 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N78428 = 0
+        if (!(jfirst_N78660 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N78660 = 0
         if (!((if (l_index < jr_alen(l_output)) then 1 else 0) != 0)) then break
         if ((if (jr_aget(l_output, l_index) == 0) then 1 else 0) != 0)
             l_relativePath = jr_newString1(l_output)
-            if (jexc != 0) then break
-            if (jm_endsWith_1__hS(l_relativePath, l_suffix) != 0)
-                jm_add_1__hS(l_files, l_relativePath)
-                if (jexc != 0) then break
+            if (jm_endsWith_1__hS(l_relativePath, l_suffix) != 0) then jm_add_1__hS(l_files, l_relativePath)
             l_start = ji((l_index + 1))
-    if (jexc != 0) then return 0
     return l_files
     return 0
     0
-GitProcessHelper__m_isTracked_1__pO = (this_v, p_file) ->
+GitProcessHelper__m_isTracked_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
-    loop
-        l_nativeFile = AbFileNativeUtil__s_get_1__hO(l_file)
-        if (jexc != 0) then break
-        l_parentFile = jm_getParentFile_0(l_nativeFile)
-        if (jexc != 0) then break
-        l_process = jm_start_0(jm_redirectErrorStream_1__hZ(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this_v)), jm_getPath_0(l_parentFile), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this_v)), jm_getName_0(l_nativeFile)), 1))
-        if (jexc != 0) then break
-        jm_readAllBytes_0(jm_getInputStream_0(l_process))
-        if (jexc != 0) then break
-        return (if (jm_waitFor_0(l_process) == 0) then 1 else 0)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_nativeFile = AbFileNativeUtil__s_get_1__hO__xAbFile(l_file)
+            l_parentFile = jm_getParentFile_0(l_nativeFile)
+            l_process = jm_start_0(jm_redirectErrorStream_1__hZ(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this_v)), jm_getPath_0(l_parentFile), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings(this_v)), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this_v)), jm_getName_0(l_nativeFile)), 1))
+            jm_readAllBytes_0(jm_getInputStream_0(l_process))
+            return (if (jm_waitFor_0(l_process) == 0) then 1 else 0)
+            break
+    catch jx_N79117
+        jr_caught(jx_N79117)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

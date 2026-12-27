@@ -28,48 +28,43 @@ GeographicMapCellPositionFactory__sset_hashtable = (v) ->
     return v
     0
 GeographicMapCellPositionFactory__clinit = ->
+    if (GeographicMapCellPositionFactory__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionFactory)
     if (GeographicMapCellPositionFactory__sinit != 0) then return 0
     GeographicMapCellPositionFactory__sinit := 1
-    GeographicMapCellPositionBaseFactory__clinit()
-    GeographicMapCellPositionFactory__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
+    try
+        GeographicMapCellPositionBaseFactory__clinit()
+        GeographicMapCellPositionFactory__sv_hashtable := jm_createHashtable_0(StdUtil__s_getInstance_0())
+    catch jx_clinit
+        GeographicMapCellPositionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellPositionFactory__initFields = (this_v) ->
     GeographicMapCellPositionFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellPositionFactory__init_0 = (this_v) ->
     GeographicMapCellPositionBaseFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return GeographicMapCellPositionFactory__initFields(this_v)
     0
 GeographicMapCellPositionFactory__new_0 = ->
     GeographicMapCellPositionFactory__clinit()
     this_v = jnew(jcid_GeographicMapCellPositionFactory, jsize_GeographicMapCellPositionFactory)
     GeographicMapCellPositionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeographicMapCellPositionFactory__m_getInstance_1__pO = (this_v, p_geographicMapInterface) ->
+GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
-    if (jexc != 0) then return 0
-    l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer))
-    if (jexc != 0) then return 0
+    l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hO__xInteger(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer))
     if ((if (l_geographicMapCellPositionFactoryCanBeNull == 0) then 1 else 0) != 0)
-        jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_a5fc2dbe48e5c091"))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GeographicMapCellPositionFactory_String(GeographicMapCellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_a5fc2dbe48e5c091"))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this_v, jgetf_GET_INSTANCE(l_commonStrings))
         l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1(l_geographicMapInterface)
-        if (jexc != 0) then return 0
-        jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer), l_geographicMapCellPositionFactoryCanBeNull)
-        if (jexc != 0) then return 0
+        jm_put_2__hOO__xInteger_Any(GeographicMapCellPositionFactory__sget_hashtable(), jm_getDataId_0(l_allBinaryTiledLayer), l_geographicMapCellPositionFactoryCanBeNull)
         return l_geographicMapCellPositionFactoryCanBeNull
     else
-        jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_6dbfcb237b50be2e"))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GeographicMapCellPositionFactory_String(GeographicMapCellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_6dbfcb237b50be2e"))), jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)))), this_v, jgetf_GET_INSTANCE(l_commonStrings))
         return l_geographicMapCellPositionFactoryCanBeNull
     return 0
     0

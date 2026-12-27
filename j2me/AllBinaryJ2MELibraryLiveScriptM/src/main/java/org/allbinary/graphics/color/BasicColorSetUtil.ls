@@ -27,10 +27,15 @@ BasicColorSetUtil__sset_instance = (v) ->
     return v
     0
 BasicColorSetUtil__clinit = ->
+    if (BasicColorSetUtil__sinit == 2) then return jr_clinitErroneous(jcid_BasicColorSetUtil)
     if (BasicColorSetUtil__sinit != 0) then return 0
     BasicColorSetUtil__sinit := 1
-    Object__clinit()
-    BasicColorSetUtil__sv_instance := BasicColorSetUtil__new_0()
+    try
+        Object__clinit()
+        BasicColorSetUtil__sv_instance := BasicColorSetUtil__new_0()
+    catch jx_clinit
+        BasicColorSetUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicColorSetUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ BasicColorSetUtil__s_getInstance_0 = ->
     0
 BasicColorSetUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicColorSetUtil__initFields(this_v)
     return 0
     0
@@ -51,22 +55,19 @@ BasicColorSetUtil__new_0 = ->
     BasicColorSetUtil__clinit()
     this_v = jnew(jcid_BasicColorSetUtil, jsize_BasicColorSetUtil)
     BasicColorSetUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicColorSetUtil__m_setBasicColorP_2__pOO = (this_v, p_graphics, p_basicColor) ->
+BasicColorSetUtil__m_setBasicColorP_2__pOO__xGraphics_BasicColor = (this_v, p_graphics, p_basicColor) ->
     l_graphics = p_graphics
     l_basicColor = p_basicColor
     jm_setColor_1__hI(l_graphics, jm_intValue_0(l_basicColor))
-    if (jexc != 0) then return 0
     return 0
     0
-BasicColorSetUtil__m_setBasicColorP3_3__pOOI = (this_v, p_graphics, p_basicColor, p_value) ->
+BasicColorSetUtil__m_setBasicColorP3_3__pOOI__xGraphics_BasicColor_int = (this_v, p_graphics, p_basicColor, p_value) ->
     l_graphics = p_graphics
     l_basicColor = p_basicColor
     l_value = p_value
     jm_setColor_1__hI(l_graphics, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 

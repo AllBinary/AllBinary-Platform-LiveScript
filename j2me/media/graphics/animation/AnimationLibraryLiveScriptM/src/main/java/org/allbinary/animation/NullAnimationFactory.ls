@@ -38,23 +38,25 @@ NullAnimationFactory__sset_NULL_ANIMATION_FACTORY = (v) ->
     return v
     0
 NullAnimationFactory__clinit = ->
+    if (NullAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_NullAnimationFactory)
     if (NullAnimationFactory__sinit != 0) then return 0
     NullAnimationFactory__sinit := 1
-    Object__clinit()
-    NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY := NullAnimationFactory__new_0()
-    NullAnimationFactory__sv_NULL_ANIMATION_FACTORY := NullAnimationFactory__new_0()
+    try
+        Object__clinit()
+        NullAnimationFactory__sv_NULL_NOT_FOR_USE_ANIMATION_FACTORY := NullAnimationFactory__new_0()
+        NullAnimationFactory__sv_NULL_ANIMATION_FACTORY := NullAnimationFactory__new_0()
+    catch jx_clinit
+        NullAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullAnimationFactory__initFields = (this_v) ->
     NullAnimationFactory__uset_NULL_ANIMATION(this_v, NullAnimationFactory_1__new_1(this_v))
-    if (jexc != 0) then return 0
     NullAnimationFactory__uset_EMPTY_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 NullAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullAnimationFactory__initFields(this_v)
     return 0
     0
@@ -62,7 +64,6 @@ NullAnimationFactory__new_0 = ->
     NullAnimationFactory__clinit()
     this_v = jnew(jcid_NullAnimationFactory, jsize_NullAnimationFactory)
     NullAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullAnimationFactory__s_getFactoryInstance_0 = ->
@@ -75,12 +76,12 @@ NullAnimationFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     return NullAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+NullAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     return NullAnimationFactory__uget_NULL_ANIMATION(this_v)
     return 0
     0
-NullAnimationFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+NullAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0
@@ -97,12 +98,10 @@ NullAnimationFactory_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_NullAnimationFactory_1, jsize_NullAnimationFactory_1)
     NullAnimationFactory_1__uset_jouter(this_v, p_jouter)
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     NullAnimationFactory_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullAnimationFactory_1__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+NullAnimationFactory_1__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

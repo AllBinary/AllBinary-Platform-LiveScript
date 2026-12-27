@@ -19,8 +19,14 @@
 # jabstract GeographicMapCellPositionEventListenerInterface onRemoveGeographicMapCellPositionEvent_1
 GeographicMapCellPositionEventListenerInterface__sinit = 0
 GeographicMapCellPositionEventListenerInterface__clinit = ->
+    if (GeographicMapCellPositionEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionEventListenerInterface)
     if (GeographicMapCellPositionEventListenerInterface__sinit != 0) then return 0
     GeographicMapCellPositionEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GeographicMapCellPositionEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

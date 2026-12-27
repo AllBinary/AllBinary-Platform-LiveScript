@@ -21,8 +21,14 @@
 # jabstract BasicTableInterface backup_0
 BasicTableInterface__sinit = 0
 BasicTableInterface__clinit = ->
+    if (BasicTableInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicTableInterface)
     if (BasicTableInterface__sinit != 0) then return 0
     BasicTableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicTableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

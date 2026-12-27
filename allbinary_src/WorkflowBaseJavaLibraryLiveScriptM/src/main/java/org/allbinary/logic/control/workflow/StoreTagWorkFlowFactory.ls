@@ -28,15 +28,19 @@ StoreTagWorkFlowFactory__sset_instance = (v) ->
     return v
     0
 StoreTagWorkFlowFactory__clinit = ->
+    if (StoreTagWorkFlowFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreTagWorkFlowFactory)
     if (StoreTagWorkFlowFactory__sinit != 0) then return 0
     StoreTagWorkFlowFactory__sinit := 1
-    Object__clinit()
-    StoreTagWorkFlowFactory__sv_instance := StoreTagWorkFlowFactory__new_0()
+    try
+        Object__clinit()
+        StoreTagWorkFlowFactory__sv_instance := StoreTagWorkFlowFactory__new_0()
+    catch jx_clinit
+        StoreTagWorkFlowFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreTagWorkFlowFactory__initFields = (this_v) ->
     StoreTagWorkFlowFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreTagWorkFlowFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ StoreTagWorkFlowFactory__s_getInstance_0 = ->
     0
 StoreTagWorkFlowFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreTagWorkFlowFactory__initFields(this_v)
     return 0
     0
@@ -54,90 +57,60 @@ StoreTagWorkFlowFactory__new_0 = ->
     StoreTagWorkFlowFactory__clinit()
     this_v = jnew(jcid_StoreTagWorkFlowFactory, jsize_StoreTagWorkFlowFactory)
     StoreTagWorkFlowFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreTagWorkFlowFactory__m_getInstance_3__pOOO = (this_v, p_abeClientInformation, p_propertiesHashMap, p_pageContext) ->
+StoreTagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = (this_v, p_abeClientInformation, p_propertiesHashMap, p_pageContext) ->
     l_abeClientInformation = p_abeClientInformation
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    loop
-        l_workFlowClassName = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_15476627b6470ca5")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4046b8e7ea8e484f")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
-            if (jexc != 0) then break
-            l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings))
-            if (jexc != 0) then break
-        l_params = jr_newArray(2)
-        if (jexc != 0) then break
-        l_classes = jr_newArray(2)
-        if (jexc != 0) then break
-        jr_aset(l_classes, 0, jr_classNameOf(l_propertiesHashMap))
-        if (jexc != 0) then break
-        jr_aset(l_classes, 1, jm_getClass_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, jr_str(jr_lit("jls_a9d13ba130eb6e27"))))
-        if (jexc != 0) then break
-        jr_aset(l_params, 0, l_propertiesHashMap)
-        if (jexc != 0) then break
-        jr_aset(l_params, 1, l_pageContext)
-        if (jexc != 0) then break
-        return jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_workFlowClassName, l_classes, l_params)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_workFlowClassName = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_15476627b6470ca5")))
+                jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4046b8e7ea8e484f")))
+                jm_append_1__hS(l_stringBuffer, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
+                l_commonStrings = CommonStrings__s_getInstance_0()
+                jm_putF_3__hSOS__xString_StoreTagWorkFlowFactory_String(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings))
+            l_params = jr_newArray(2)
+            l_classes = jr_newArray(2)
+            jr_aset(l_classes, 0, jr_classNameOf(l_propertiesHashMap))
+            jr_aset(l_classes, 1, jm_getClass_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0(), l_abeClientInformation, jr_str(jr_lit("jls_a9d13ba130eb6e27"))))
+            jr_aset(l_params, 0, l_propertiesHashMap)
+            jr_aset(l_params, 1, l_pageContext)
+            return jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_workFlowClassName, l_classes, l_params)
+            break
+    catch jx_N69841
+        jr_caught(jx_N69841)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_workFlowClassName = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
-            if (jexc != 0) then return 0
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c304e1703c88000d")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4046b8e7ea8e484f")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
-            if (jexc != 0) then return 0
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSOSU(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_StoreTagWorkFlowFactory_String_LicensingException(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_workFlowClassName = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
-            if (jexc != 0) then return 0
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_c304e1703c88000d")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4046b8e7ea8e484f")))
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
-            if (jexc != 0) then return 0
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSOSU(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_StoreTagWorkFlowFactory_String_Exception(StoreTagWorkFlowFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

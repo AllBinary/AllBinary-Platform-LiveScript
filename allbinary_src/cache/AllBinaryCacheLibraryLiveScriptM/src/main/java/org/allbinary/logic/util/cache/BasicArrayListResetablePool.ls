@@ -17,9 +17,14 @@
 # jclass BasicArrayListResetablePool extends AbstractArrayListPool
 BasicArrayListResetablePool__sinit = 0
 BasicArrayListResetablePool__clinit = ->
+    if (BasicArrayListResetablePool__sinit == 2) then return jr_clinitErroneous(jcid_BasicArrayListResetablePool)
     if (BasicArrayListResetablePool__sinit != 0) then return 0
     BasicArrayListResetablePool__sinit := 1
-    AbstractArrayListPool__clinit()
+    try
+        AbstractArrayListPool__clinit()
+    catch jx_clinit
+        BasicArrayListResetablePool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicArrayListResetablePool__initFields = (this_v) ->
@@ -28,7 +33,6 @@ BasicArrayListResetablePool__initFields = (this_v) ->
 BasicArrayListResetablePool__init_1 = (this_v, p_cacheableInterfaceFactoryInterface) ->
     l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface
     AbstractArrayListPool__init_1(this_v, l_cacheableInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
     BasicArrayListResetablePool__initFields(this_v)
     return 0
     0
@@ -36,20 +40,18 @@ BasicArrayListResetablePool__new_1 = (p_cacheableInterfaceFactoryInterface) ->
     BasicArrayListResetablePool__clinit()
     this_v = jnew(jcid_BasicArrayListResetablePool, jsize_BasicArrayListResetablePool)
     BasicArrayListResetablePool__init_1(this_v, p_cacheableInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicArrayListResetablePool__m_clear_0 = (this_v) ->
     return 0
     0
-BasicArrayListResetablePool__m_remove_1__pO = (this_v, p_key) ->
+BasicArrayListResetablePool__m_remove_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     l_size = jm_size_0(BasicArrayListResetablePool__uget_buffers(this_v))
-    if (jexc != 0) then return 0
     if ((if (l_size > 0) then 1 else 0) != 0)
         return jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers(this_v), ji((l_size - 1)))
     else
-        return jm_getInstance_1__hO(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(this_v), l_key)
+        return jm_getInstance_1__hO__xAny(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface(this_v), l_key)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield ImageIconUnique id
 ImageIconUnique__sinit = 0
 ImageIconUnique__clinit = ->
+    if (ImageIconUnique__sinit == 2) then return jr_clinitErroneous(jcid_ImageIconUnique)
     if (ImageIconUnique__sinit != 0) then return 0
     ImageIconUnique__sinit := 1
-    ImageIcon__clinit()
+    try
+        ImageIcon__clinit()
+    catch jx_clinit
+        ImageIconUnique__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageIconUnique__initFields = (this_v) ->
@@ -30,17 +35,14 @@ ImageIconUnique__init_2 = (this_v, p_bufferedImage, p_index) ->
     l_bufferedImage = p_bufferedImage
     l_index = p_index
     ImageIcon__init_1(this_v, l_bufferedImage)
-    if (jexc != 0) then return 0
     ImageIconUnique__initFields(this_v)
     jm_setId_1__hI(this_v, l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 ImageIconUnique__new_2 = (p_bufferedImage, p_index) ->
     ImageIconUnique__clinit()
     this_v = jnew(jcid_ImageIconUnique, jsize_ImageIconUnique)
     ImageIconUnique__init_2(this_v, p_bufferedImage, p_index)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageIconUnique__m_getId_0 = (this_v) ->

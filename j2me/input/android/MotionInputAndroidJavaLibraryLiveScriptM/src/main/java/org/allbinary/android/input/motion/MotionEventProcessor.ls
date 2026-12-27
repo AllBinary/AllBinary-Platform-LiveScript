@@ -17,9 +17,14 @@
 # jclass MotionEventProcessor extends Object
 MotionEventProcessor__sinit = 0
 MotionEventProcessor__clinit = ->
+    if (MotionEventProcessor__sinit == 2) then return jr_clinitErroneous(jcid_MotionEventProcessor)
     if (MotionEventProcessor__sinit != 0) then return 0
     MotionEventProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionEventProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionEventProcessor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ MotionEventProcessor__initFields = (this_v) ->
     0
 MotionEventProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionEventProcessor__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ MotionEventProcessor__new_0 = ->
     MotionEventProcessor__clinit()
     this_v = jnew(jcid_MotionEventProcessor, jsize_MotionEventProcessor)
     MotionEventProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MotionEventProcessor__m_process_1__pO = (this_v, p_motionEvent) ->
+MotionEventProcessor__m_process_1__pO__xMotionEvent = (this_v, p_motionEvent) ->
     l_motionEvent = p_motionEvent
     return 0
     0

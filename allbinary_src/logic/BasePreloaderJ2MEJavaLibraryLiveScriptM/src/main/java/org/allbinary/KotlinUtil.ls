@@ -3,9 +3,14 @@
 # jclass KotlinUtil extends Object
 KotlinUtil__sinit = 0
 KotlinUtil__clinit = ->
+    if (KotlinUtil__sinit == 2) then return jr_clinitErroneous(jcid_KotlinUtil)
     if (KotlinUtil__sinit != 0) then return 0
     KotlinUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        KotlinUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KotlinUtil__initFields = (this_v) ->
@@ -13,14 +18,12 @@ KotlinUtil__initFields = (this_v) ->
     0
 KotlinUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return KotlinUtil__initFields(this_v)
     0
 KotlinUtil__new_0 = ->
     KotlinUtil__clinit()
     this_v = jnew(jcid_KotlinUtil, jsize_KotlinUtil)
     KotlinUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 KotlinUtil__s_isKotlin_0 = ->

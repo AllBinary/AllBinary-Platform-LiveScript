@@ -18,43 +18,45 @@
 # jfield NoButtonsBuilder logUtil
 NoButtonsBuilder__sinit = 0
 NoButtonsBuilder__clinit = ->
+    if (NoButtonsBuilder__sinit == 2) then return jr_clinitErroneous(jcid_NoButtonsBuilder)
     if (NoButtonsBuilder__sinit != 0) then return 0
     NoButtonsBuilder__sinit := 1
-    BaseTouchInput__clinit()
+    try
+        BaseTouchInput__clinit()
+    catch jx_clinit
+        NoButtonsBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoButtonsBuilder__initFields = (this_v) ->
     NoButtonsBuilder__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NoButtonsBuilder__init_0 = (this_v) ->
     BaseTouchInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return NoButtonsBuilder__initFields(this_v)
     0
 NoButtonsBuilder__new_0 = ->
     NoButtonsBuilder__clinit()
     this_v = jnew(jcid_NoButtonsBuilder, jsize_NoButtonsBuilder)
     NoButtonsBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoButtonsBuilder__m_getList_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(NoButtonsBuilder__uget_logUtil(this_v), jgetf_START(NoButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(NoButtonsBuilder__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        l_list = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        return l_list
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_NoButtonsBuilder_String(NoButtonsBuilder__uget_logUtil(this_v), jgetf_START(NoButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(NoButtonsBuilder__uget_commonStrings(this_v)))
+            l_list = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+            return l_list
+            break
+    catch jx_N67831
+        jr_caught(jx_N67831)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(NoButtonsBuilder__uget_logUtil(this_v), jgetf_EXCEPTION(NoButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(NoButtonsBuilder__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_NoButtonsBuilder_String_Exception(NoButtonsBuilder__uget_logUtil(this_v), jgetf_EXCEPTION(NoButtonsBuilder__uget_commonStrings(this_v)), this_v, jgetf_GET_LIST(NoButtonsBuilder__uget_commonStrings(this_v)), l_e)
         return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

@@ -18,20 +18,21 @@
 # jfield AllBinaryNoFlickerAndroidImageRotationAnimation imageModifierUtil androidImageUtil matrix halfWidth halfHeight increment originalImage twoImages imageToShow bufferedImageIndex
 AllBinaryNoFlickerAndroidImageRotationAnimation__sinit = 0
 AllBinaryNoFlickerAndroidImageRotationAnimation__clinit = ->
+    if (AllBinaryNoFlickerAndroidImageRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryNoFlickerAndroidImageRotationAnimation)
     if (AllBinaryNoFlickerAndroidImageRotationAnimation__sinit != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__sinit := 1
-    ImageBaseRotationAnimation__clinit()
+    try
+        ImageBaseRotationAnimation__clinit()
+    catch jx_clinit
+        AllBinaryNoFlickerAndroidImageRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__initFields = (this_v) ->
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageModifierUtil(this_v, ImageModifierUtil__s_getInstanceOrCreate_0())
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_androidImageUtil(this_v, AndroidImageUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_matrix(this_v, Matrix__new_0())
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_twoImages(this_v, jr_newArray(2))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__init_5 = (this_v, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) ->
@@ -41,49 +42,37 @@ AllBinaryNoFlickerAndroidImageRotationAnimation__init_5 = (this_v, p_originalIma
     l_totalAngle = p_totalAngle
     l_animationBehavior = p_animationBehavior
     ImageBaseRotationAnimation__init_4(this_v, l_image, l_angleInfo, l_totalAngle, l_animationBehavior)
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__initFields(this_v)
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_originalImage(this_v, l_originalImage)
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_halfWidth(this_v, (jishr(jm_getWidth_0(l_image), 1)))
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_halfHeight(this_v, (jishr(jm_getHeight_0(l_image), 1)))
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_increment(this_v, (jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_angleInfo(this_v)))))
-    if (jexc != 0) then return 0
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageToShow(this_v, l_image)
     jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), 0, l_image)
-    if (jexc != 0) then return 0
-    jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), 1, jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0(), l_image))
-    if (jexc != 0) then return 0
+    jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), 1, jm_createImage_1__hO__xImage(ImageCopyUtil__s_getInstance_0(), l_image))
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__new_5 = (p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) ->
     AllBinaryNoFlickerAndroidImageRotationAnimation__clinit()
     this_v = jnew(jcid_AllBinaryNoFlickerAndroidImageRotationAnimation, jsize_AllBinaryNoFlickerAndroidImageRotationAnimation)
     AllBinaryNoFlickerAndroidImageRotationAnimation__init_5(this_v, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     l_changed = 0
     if ((if (((if (jm_getBasicColorP_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_intValue_0(jm_getBasicColorP_0(this_v)) != jm_intValue_0(l_basicColor)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_setColor_4__hOOIO(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), 0, l_basicColor)
-        if (jexc != 0) then return 0
+        jm_setColor_4__hOOIO__xImage_Image_int_BasicColor(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), 0, l_basicColor)
         l_changed = 1
-    ImageBaseRotationAnimation__m_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     if (l_changed != 0)
         jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), 0.0, jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this_v)))
-        if (jexc != 0) then return 0
         jm_updateImage_0(this_v)
-        if (jexc != 0) then return 0
     return 0
     0
-AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO = (this_v, p_basicColor) ->
+AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI = (this_v, p_alpha) ->
@@ -91,72 +80,52 @@ AllBinaryNoFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI = (this_v, p_a
     l_changed = 0
     if ((if (AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this_v) != l_alpha) then 1 else 0) != 0) then l_changed = 1
     ImageBaseRotationAnimation__m_setAlpha_1__hI(this_v, l_alpha)
-    if (jexc != 0) then return 0
-    jm_setAlpha_4__hOOIU(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), 0, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this_v))
-    if (jexc != 0) then return 0
+    jm_setAlpha_4__hOOII__xImage_Image_int_int(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), 0, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_alphaP(this_v))
     if (l_changed != 0)
         jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), 0.0, jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this_v)))
-        if (jexc != 0) then return 0
         jm_updateImage_0(this_v)
-        if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_nextRotation_0 = (this_v) ->
     ImageBaseRotationAnimation__m_nextRotation_0(this_v)
-    if (jexc != 0) then return 0
     jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this_v)))
-    if (jexc != 0) then return 0
     jm_updateImage_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_previousRotation_0 = (this_v) ->
     ImageBaseRotationAnimation__m_previousRotation_0(this_v)
-    if (jexc != 0) then return 0
     jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), jr_f32(ji((0 - AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(this_v)))), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this_v)))
-    if (jexc != 0) then return 0
     jm_updateImage_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_updateImage_0 = (this_v) ->
-    jm_rotate_4__hOOOU(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_androidImageUtil(this_v), jr_aget(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this_v)), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), jgetf_paint(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v)))
-    if (jexc != 0) then return 0
+    jm_rotate_4__hOOOO__xImage_Image_Matrix_Paint(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_androidImageUtil(this_v), jr_aget(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this_v)), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), jgetf_paint(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil(this_v)))
     jm_swap_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     l_currentFrame = jm_getIndex_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     jm_setIndex_1__hI(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(this_v), l_index)
-    if (jexc != 0) then return 0
     l_newFrame = jm_getIndex_0(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     jm_adjustAngle_1__hI(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_angleInfo(this_v), l_newFrame)
-    if (jexc != 0) then return 0
     jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix(this_v), jr_f32((jr_f32((ji((l_newFrame - l_currentFrame)))) * jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_increment(this_v)))), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth(this_v)), jr_f32(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight(this_v)))
-    if (jexc != 0) then return 0
     jm_updateImage_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryNoFlickerAndroidImageRotationAnimation__m_swap_0 = (this_v) ->
     AllBinaryNoFlickerAndroidImageRotationAnimation__uset_imageToShow(this_v, jr_aget(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages(this_v), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this_v)))
-    if (jexc != 0) then return 0
     if ((if (AllBinaryNoFlickerAndroidImageRotationAnimation__uget_bufferedImageIndex(this_v) == 0) then 1 else 0) != 0)
         AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(this_v, 1)
     else
         AllBinaryNoFlickerAndroidImageRotationAnimation__uset_bufferedImageIndex(this_v, 0)
     return 0
     0
-AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_drawImage_4__hOIIU(l_graphics, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), l_x, l_y, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor(this_v))
-    if (jexc != 0) then return 0
+    jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow(this_v), l_x, l_y, AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor(this_v))
     return 0
     0
 

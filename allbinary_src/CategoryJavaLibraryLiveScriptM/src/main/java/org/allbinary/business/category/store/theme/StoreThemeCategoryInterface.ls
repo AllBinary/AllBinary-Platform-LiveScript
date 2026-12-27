@@ -19,8 +19,14 @@
 # jabstract StoreThemeCategoryInterface getThemes_0
 StoreThemeCategoryInterface__sinit = 0
 StoreThemeCategoryInterface__clinit = ->
+    if (StoreThemeCategoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreThemeCategoryInterface)
     if (StoreThemeCategoryInterface__sinit != 0) then return 0
     StoreThemeCategoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreThemeCategoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass AbFileNativeUtil extends Object
 AbFileNativeUtil__sinit = 0
 AbFileNativeUtil__clinit = ->
+    if (AbFileNativeUtil__sinit == 2) then return jr_clinitErroneous(jcid_AbFileNativeUtil)
     if (AbFileNativeUtil__sinit != 0) then return 0
     AbFileNativeUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbFileNativeUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileNativeUtil__initFields = (this_v) ->
@@ -27,14 +32,12 @@ AbFileNativeUtil__initFields = (this_v) ->
     0
 AbFileNativeUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AbFileNativeUtil__initFields(this_v)
     0
 AbFileNativeUtil__new_0 = ->
     AbFileNativeUtil__clinit()
     this_v = jnew(jcid_AbFileNativeUtil, jsize_AbFileNativeUtil)
     AbFileNativeUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFileNativeUtil__s_get_1__pO = (p_file) ->

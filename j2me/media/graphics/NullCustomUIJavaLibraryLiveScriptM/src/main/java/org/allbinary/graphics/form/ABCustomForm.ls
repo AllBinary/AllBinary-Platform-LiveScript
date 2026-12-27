@@ -4,16 +4,19 @@
 # jfield ABCustomForm logUtil commonStrings
 ABCustomForm__sinit = 0
 ABCustomForm__clinit = ->
+    if (ABCustomForm__sinit == 2) then return jr_clinitErroneous(jcid_ABCustomForm)
     if (ABCustomForm__sinit != 0) then return 0
     ABCustomForm__sinit := 1
-    CustomScreen__clinit()
+    try
+        CustomScreen__clinit()
+    catch jx_clinit
+        ABCustomForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABCustomForm__initFields = (this_v) ->
     ABCustomForm__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ABCustomForm__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ABCustomForm__init_4 = (this_v, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor) ->
@@ -22,7 +25,6 @@ ABCustomForm__init_4 = (this_v, p_title, p_items, p_backgroundBasicColor, p_fore
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     CustomScreen__init_0(this_v)
-    if (jexc != 0) then return 0
     ABCustomForm__initFields(this_v)
     return 0
     0
@@ -30,7 +32,6 @@ ABCustomForm__new_4 = (p_title, p_items, p_backgroundBasicColor, p_foregroundBas
     ABCustomForm__clinit()
     this_v = jnew(jcid_ABCustomForm, jsize_ABCustomForm)
     ABCustomForm__init_4(this_v, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABCustomForm__m_getAllitems_0 = (this_v) ->
@@ -56,17 +57,17 @@ ABCustomForm__m_delete_1__pI = (this_v, p_itemNum) ->
     l_itemNum = p_itemNum
     return 0
     0
-ABCustomForm__m_append_1__pO = (this_v, p_item) ->
+ABCustomForm__m_append_1__pO__xABCustomItem = (this_v, p_item) ->
     l_item = p_item
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
-ABCustomForm__m_insert_2__pIO = (this_v, p_itemNum, p_item) ->
+ABCustomForm__m_insert_2__pIO__xint_ABCustomItem = (this_v, p_itemNum, p_item) ->
     l_itemNum = p_itemNum
     l_item = p_item
     return 0
     0
-ABCustomForm__m_set_2__pIO = (this_v, p_itemNum, p_item) ->
+ABCustomForm__m_set_2__pIO__xint_ABCustomItem = (this_v, p_itemNum, p_item) ->
     l_itemNum = p_itemNum
     l_item = p_item
     return 0
@@ -78,10 +79,9 @@ ABCustomForm__m_get_1__pI = (this_v, p_itemNum) ->
     0
 ABCustomForm__m_getWidth_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-ABCustomForm__m_paint_1__pO = (this_v, p_graphics) ->
+ABCustomForm__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

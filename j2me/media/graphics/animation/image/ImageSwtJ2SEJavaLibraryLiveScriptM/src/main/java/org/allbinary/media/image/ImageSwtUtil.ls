@@ -27,10 +27,15 @@ ImageSwtUtil__sset_instance = (v) ->
     return v
     0
 ImageSwtUtil__clinit = ->
+    if (ImageSwtUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageSwtUtil)
     if (ImageSwtUtil__sinit != 0) then return 0
     ImageSwtUtil__sinit := 1
-    Object__clinit()
-    ImageSwtUtil__sv_instance := ImageSwtUtil__new_0()
+    try
+        Object__clinit()
+        ImageSwtUtil__sv_instance := ImageSwtUtil__new_0()
+    catch jx_clinit
+        ImageSwtUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageSwtUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ImageSwtUtil__initFields = (this_v) ->
     0
 ImageSwtUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageSwtUtil__initFields(this_v)
     0
 ImageSwtUtil__new_0 = ->
     ImageSwtUtil__clinit()
     this_v = jnew(jcid_ImageSwtUtil, jsize_ImageSwtUtil)
     ImageSwtUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageSwtUtil__s_getInstance_0 = ->

@@ -17,9 +17,14 @@
 # jclass HtmlResetInput extends Object
 HtmlResetInput__sinit = 0
 HtmlResetInput__clinit = ->
+    if (HtmlResetInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlResetInput)
     if (HtmlResetInput__sinit != 0) then return 0
     HtmlResetInput__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlResetInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlResetInput__initFields = (this_v) ->
@@ -27,7 +32,6 @@ HtmlResetInput__initFields = (this_v) ->
     0
 HtmlResetInput__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlResetInput__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ HtmlResetInput__new_0 = ->
     HtmlResetInput__clinit()
     this_v = jnew(jcid_HtmlResetInput, jsize_HtmlResetInput)
     HtmlResetInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

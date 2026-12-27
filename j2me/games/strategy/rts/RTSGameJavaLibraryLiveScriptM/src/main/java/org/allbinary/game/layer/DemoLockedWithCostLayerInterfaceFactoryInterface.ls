@@ -18,8 +18,14 @@
 # jabstract DemoLockedWithCostLayerInterfaceFactoryInterface isDemoLocked_0
 DemoLockedWithCostLayerInterfaceFactoryInterface__sinit = 0
 DemoLockedWithCostLayerInterfaceFactoryInterface__clinit = ->
+    if (DemoLockedWithCostLayerInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_DemoLockedWithCostLayerInterfaceFactoryInterface)
     if (DemoLockedWithCostLayerInterfaceFactoryInterface__sinit != 0) then return 0
     DemoLockedWithCostLayerInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DemoLockedWithCostLayerInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

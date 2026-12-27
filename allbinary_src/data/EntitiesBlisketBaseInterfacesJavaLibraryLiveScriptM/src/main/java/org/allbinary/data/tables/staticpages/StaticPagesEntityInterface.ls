@@ -21,8 +21,14 @@
 # jabstract StaticPagesEntityInterface update_1
 StaticPagesEntityInterface__sinit = 0
 StaticPagesEntityInterface__clinit = ->
+    if (StaticPagesEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_StaticPagesEntityInterface)
     if (StaticPagesEntityInterface__sinit != 0) then return 0
     StaticPagesEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StaticPagesEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

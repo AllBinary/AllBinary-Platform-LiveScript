@@ -28,15 +28,19 @@ DestroyEventCircularStaticPool__sset_instance = (v) ->
     return v
     0
 DestroyEventCircularStaticPool__clinit = ->
+    if (DestroyEventCircularStaticPool__sinit == 2) then return jr_clinitErroneous(jcid_DestroyEventCircularStaticPool)
     if (DestroyEventCircularStaticPool__sinit != 0) then return 0
     DestroyEventCircularStaticPool__sinit := 1
-    Object__clinit()
-    DestroyEventCircularStaticPool__sv_instance := DestroyEventCircularStaticPool__new_0()
+    try
+        Object__clinit()
+        DestroyEventCircularStaticPool__sv_instance := DestroyEventCircularStaticPool__new_0()
+    catch jx_clinit
+        DestroyEventCircularStaticPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DestroyEventCircularStaticPool__initFields = (this_v) ->
     DestroyEventCircularStaticPool__uset_EVENT_POOL(this_v, AllBinaryEventCircularPool__new_1(20))
-    if (jexc != 0) then return 0
     return 0
     0
 DestroyEventCircularStaticPool__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ DestroyEventCircularStaticPool__s_getInstance_0 = ->
     0
 DestroyEventCircularStaticPool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DestroyEventCircularStaticPool__initFields(this_v)
     return 0
     0
@@ -54,21 +57,17 @@ DestroyEventCircularStaticPool__new_0 = ->
     DestroyEventCircularStaticPool__clinit()
     this_v = jnew(jcid_DestroyEventCircularStaticPool, jsize_DestroyEventCircularStaticPool)
     DestroyEventCircularStaticPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DestroyEventCircularStaticPool__m_init_1__pO = (this_v, p_combatGameCanvas) ->
+DestroyEventCircularStaticPool__m_init_1__pO__xAllBinaryGameCanvas = (this_v, p_combatGameCanvas) ->
     l_combatGameCanvas = p_combatGameCanvas
-    jm_initAllBinaryEventCircularPool_1__hO(DestroyEventCircularStaticPool__uget_EVENT_POOL(this_v), DestroyEventFactory__new_1(l_combatGameCanvas))
-    if (jexc != 0) then return 0
+    jm_initAllBinaryEventCircularPool_1__hO__xDestroyEventFactory(DestroyEventCircularStaticPool__uget_EVENT_POOL(this_v), DestroyEventFactory__new_1(l_combatGameCanvas))
     return 0
     0
-DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = (this_v, p_layerInterface) ->
+DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO__xAllBinaryLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     l_destroyedEvent = jm_getNextInstance_0(DestroyEventCircularStaticPool__uget_EVENT_POOL(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayerInterfaceForCircularStaticPool_1__hO(l_destroyedEvent, l_layerInterface)
-    if (jexc != 0) then return 0
+    jm_setLayerInterfaceForCircularStaticPool_1__hO__xAllBinaryLayer(l_destroyedEvent, l_layerInterface)
     return l_destroyedEvent
     return 0
     0

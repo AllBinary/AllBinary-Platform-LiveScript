@@ -37,11 +37,16 @@ FinalPositionRaceTrackFactory__sset_index = (v) ->
     return v
     0
 FinalPositionRaceTrackFactory__clinit = ->
+    if (FinalPositionRaceTrackFactory__sinit == 2) then return jr_clinitErroneous(jcid_FinalPositionRaceTrackFactory)
     if (FinalPositionRaceTrackFactory__sinit != 0) then return 0
     FinalPositionRaceTrackFactory__sinit := 1
-    Object__clinit()
-    FinalPositionRaceTrackFactory__sv_FIRST_POSITION := 1
-    FinalPositionRaceTrackFactory__sv_index := FinalPositionRaceTrackFactory__sget_FIRST_POSITION()
+    try
+        Object__clinit()
+        FinalPositionRaceTrackFactory__sv_FIRST_POSITION := 1
+        FinalPositionRaceTrackFactory__sv_index := FinalPositionRaceTrackFactory__sget_FIRST_POSITION()
+    catch jx_clinit
+        FinalPositionRaceTrackFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FinalPositionRaceTrackFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ FinalPositionRaceTrackFactory__initFields = (this_v) ->
     0
 FinalPositionRaceTrackFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FinalPositionRaceTrackFactory__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ FinalPositionRaceTrackFactory__new_0 = ->
     FinalPositionRaceTrackFactory__clinit()
     this_v = jnew(jcid_FinalPositionRaceTrackFactory, jsize_FinalPositionRaceTrackFactory)
     FinalPositionRaceTrackFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FinalPositionRaceTrackFactory__s_getInstance_0 = ->

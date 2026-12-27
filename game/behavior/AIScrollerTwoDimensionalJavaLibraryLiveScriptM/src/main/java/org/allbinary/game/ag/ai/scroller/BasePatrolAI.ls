@@ -58,20 +58,23 @@ BasePatrolAI__sset_SPEED = (v) ->
     return v
     0
 BasePatrolAI__clinit = ->
+    if (BasePatrolAI__sinit == 2) then return jr_clinitErroneous(jcid_BasePatrolAI)
     if (BasePatrolAI__sinit != 0) then return 0
     BasePatrolAI__sinit := 1
-    BasicAI__clinit()
-    BasePatrolAI__sv_MAX_DISTANCE := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
-    BasePatrolAI__sv_DIRECTION_ARRAY := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3)
-    BasePatrolAI__sv_FIRING_DISTANCE := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4)
-    BasePatrolAI__sv_SPEED := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5)
+    try
+        BasicAI__clinit()
+        BasePatrolAI__sv_MAX_DISTANCE := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
+        BasePatrolAI__sv_DIRECTION_ARRAY := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3)
+        BasePatrolAI__sv_FIRING_DISTANCE := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 4)
+        BasePatrolAI__sv_SPEED := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 5)
+    catch jx_clinit
+        BasePatrolAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasePatrolAI__initFields = (this_v) ->
     BasePatrolAI__uset_lastKeyDirection(this_v, Canvas__sget_RIGHT())
-    if (jexc != 0) then return 0
     BasePatrolAI__uset_keyDirection(this_v, Canvas__sget_RIGHT())
-    if (jexc != 0) then return 0
     return 0
     0
 BasePatrolAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
@@ -79,45 +82,32 @@ BasePatrolAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     BasicAI__init_2(this_v, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     BasePatrolAI__initFields(this_v)
-    BasePatrolAI__uset_maxDistance(this_v, jm_get_1__hO(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE()))
-    if (jexc != 0) then return 0
+    BasePatrolAI__uset_maxDistance(this_v, jm_get_1__hO__xInteger(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE()))
     BasePatrolAI__uset_currentDistance(this_v, jm_intValue_0(BasePatrolAI__uget_maxDistance(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 BasePatrolAI__new_3 = (p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     BasePatrolAI__clinit()
     this_v = jnew(jcid_BasePatrolAI, jsize_BasePatrolAI)
     BasePatrolAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasePatrolAI__m_update_0 = (this_v) ->
     jm_updateTotalDistance_0(this_v)
-    if (jexc != 0) then return 0
     jm_changeDirectionIfReachedPacingAreaMax_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BasePatrolAI__m_updateTotalDistance_0 = (this_v) ->
     l_velocityInterfaceCompositeInterface = jm_getOwnerLayerInterface_0(this_v)
-    if (jexc != 0) then return 0
     l_velocityProperties = jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface)
-    if (jexc != 0) then return 0
     BasePatrolAI__uset_xTotalDistance(this_v, ji((BasePatrolAI__uget_xTotalDistance(this_v) + jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties)))))
-    if (jexc != 0) then return 0
     return 0
     0
 BasePatrolAI__m_changeDirectionIfReachedPacingAreaMax_0 = (this_v) ->
     l_mathUtil = MathUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_totalDistance = jm_abs_1__hI(l_mathUtil, BasePatrolAI__uget_xTotalDistance(this_v))
-    if (jexc != 0) then return 0
-    if ((if (l_totalDistance > BasePatrolAI__uget_currentDistance(this_v)) then 1 else 0) != 0)
-        jm_nextDirection_0(this_v)
-        if (jexc != 0) then return 0
+    if ((if (l_totalDistance > BasePatrolAI__uget_currentDistance(this_v)) then 1 else 0) != 0) then jm_nextDirection_0(this_v)
     return 0
     0
 BasePatrolAI__m_nextDirection_0 = (this_v) ->

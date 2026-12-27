@@ -17,9 +17,14 @@
 # jclass DomDocumentHelper extends Object
 DomDocumentHelper__sinit = 0
 DomDocumentHelper__clinit = ->
+    if (DomDocumentHelper__sinit == 2) then return jr_clinitErroneous(jcid_DomDocumentHelper)
     if (DomDocumentHelper__sinit != 0) then return 0
     DomDocumentHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DomDocumentHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DomDocumentHelper__initFields = (this_v) ->
@@ -27,7 +32,6 @@ DomDocumentHelper__initFields = (this_v) ->
     0
 DomDocumentHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DomDocumentHelper__initFields(this_v)
     return 0
     0
@@ -35,82 +39,73 @@ DomDocumentHelper__new_0 = ->
     DomDocumentHelper__clinit()
     this_v = jnew(jcid_DomDocumentHelper, jsize_DomDocumentHelper)
     DomDocumentHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DomDocumentHelper__s_init_0 = ->
     DomDocumentHelper__clinit()
     l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     System__s_setProperty_2__hSS(jr_str(jr_lit("jls_0fd6fbfd0da371d6")), jgetf_ZERO(l_commonPhoneStrings))
-    if (jexc != 0) then return 0
     System__s_setProperty_2__hSS(jr_str(jr_lit("jls_3c4c990dcb3de65d")), jgetf_ZERO(l_commonPhoneStrings))
-    if (jexc != 0) then return 0
     System__s_setProperty_2__hSS(jr_str(jr_lit("jls_898db67284c05199")), jgetf_ZERO(l_commonPhoneStrings))
-    if (jexc != 0) then return 0
     l_LIMIT = jr_str(jr_lit("jls_0b8444cb58d601e0"))
     System__s_setProperty_2__hSS(jr_str(jr_lit("jls_dd4bf7d564125e10")), l_LIMIT)
-    if (jexc != 0) then return 0
     System__s_setProperty_2__hSS(jr_str(jr_lit("jls_b0c55b29a6cbf4cc")), l_LIMIT)
-    if (jexc != 0) then return 0
     return 0
     0
 DomDocumentHelper__s_create_0 = ->
     DomDocumentHelper__clinit()
-    loop
-        l_factory = DocumentBuilderFactory__s_newInstance_0()
-        if (jexc != 0) then break
-        l_builder = jm_newDocumentBuilder_0(l_factory)
-        if (jexc != 0) then break
-        l_document = jm_newDocument_0(l_builder)
-        if (jexc != 0) then break
-        return l_document
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_factory = DocumentBuilderFactory__s_newInstance_0()
+            l_builder = jm_newDocumentBuilder_0(l_factory)
+            l_document = jm_newDocument_0(l_builder)
+            return l_document
+            break
+    catch jx_N69962
+        jr_caught(jx_N69962)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DomDocumentHelper__s_create_1__pO = (p_inputStream) ->
     DomDocumentHelper__clinit()
     l_inputStream = p_inputStream
-    loop
-        l_factory = DocumentBuilderFactory__s_newInstance_0()
-        if (jexc != 0) then break
-        l_builder = jm_newDocumentBuilder_0(l_factory)
-        if (jexc != 0) then break
-        l_document = jm_parse_1__hO(l_builder, l_inputStream)
-        if (jexc != 0) then break
-        return l_document
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_factory = DocumentBuilderFactory__s_newInstance_0()
+            l_builder = jm_newDocumentBuilder_0(l_factory)
+            l_document = jm_parse_1__hO__xInputStream(l_builder, l_inputStream)
+            return l_document
+            break
+    catch jx_N70186
+        jr_caught(jx_N70186)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DomDocumentHelper__s_create_1__pS = (p_xmlString) ->
     DomDocumentHelper__clinit()
     l_xmlString = p_xmlString
-    loop
-        l_factory = DocumentBuilderFactory__s_newInstance_0()
-        if (jexc != 0) then break
-        l_builder = jm_newDocumentBuilder_0(l_factory)
-        if (jexc != 0) then break
-        l_document = jm_parse_1__hO(l_builder, StringBufferInputStream__new_1(l_xmlString))
-        if (jexc != 0) then break
-        return l_document
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_factory = DocumentBuilderFactory__s_newInstance_0()
+            l_builder = jm_newDocumentBuilder_0(l_factory)
+            l_document = jm_parse_1__hO__xStringBufferInputStream(l_builder, StringBufferInputStream__new_1(l_xmlString))
+            return l_document
+            break
+    catch jx_N70461
+        jr_caught(jx_N70461)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

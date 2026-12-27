@@ -27,10 +27,15 @@ LogDbInitInfo__sset_INITFILE = (v) ->
     return v
     0
 LogDbInitInfo__clinit = ->
+    if (LogDbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_LogDbInitInfo)
     if (LogDbInitInfo__sinit != 0) then return 0
     LogDbInitInfo__sinit := 1
-    DbInitInfo__clinit()
-    LogDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_9a37b3bb6579bc52"))
+    try
+        DbInitInfo__clinit()
+        LogDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_9a37b3bb6579bc52"))
+    catch jx_clinit
+        LogDbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogDbInitInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ LogDbInitInfo__initFields = (this_v) ->
     0
 LogDbInitInfo__init_0 = (this_v) ->
     DbInitInfo__init_2(this_v, LogDbInitInfo__uget_INITFILE(this_v), 1)
-    if (jexc != 0) then return 0
     LogDbInitInfo__initFields(this_v)
     return 0
     0
@@ -46,13 +50,11 @@ LogDbInitInfo__new_0 = ->
     LogDbInitInfo__clinit()
     this_v = jnew(jcid_LogDbInitInfo, jsize_LogDbInitInfo)
     LogDbInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogDbInitInfo__init_1 = (this_v, p_read) ->
     l_read = p_read
     DbInitInfo__init_2(this_v, LogDbInitInfo__uget_INITFILE(this_v), l_read)
-    if (jexc != 0) then return 0
     LogDbInitInfo__initFields(this_v)
     return 0
     0
@@ -60,7 +62,6 @@ LogDbInitInfo__new_1 = (p_read) ->
     LogDbInitInfo__clinit()
     this_v = jnew(jcid_LogDbInitInfo, jsize_LogDbInitInfo)
     LogDbInitInfo__init_1(this_v, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

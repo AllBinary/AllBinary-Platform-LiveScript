@@ -28,33 +28,32 @@ LicenseLoadingTypeFactory__sset_instance = (v) ->
     return v
     0
 LicenseLoadingTypeFactory__clinit = ->
+    if (LicenseLoadingTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_LicenseLoadingTypeFactory)
     if (LicenseLoadingTypeFactory__sinit != 0) then return 0
     LicenseLoadingTypeFactory__sinit := 1
-    Object__clinit()
-    LicenseLoadingTypeFactory__sv_instance := LicenseLoadingTypeFactory__new_0()
+    try
+        Object__clinit()
+        LicenseLoadingTypeFactory__sv_instance := LicenseLoadingTypeFactory__new_0()
+    catch jx_clinit
+        LicenseLoadingTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseLoadingTypeFactory__initFields = (this_v) ->
     LicenseLoadingTypeFactory__uset_INITIAL_LOADING(this_v, LicenseLoadingType__new_1(jr_str(jr_lit("jls_95eafab8573abfd2"))))
-    if (jexc != 0) then return 0
     LicenseLoadingTypeFactory__uset_GAME_START(this_v, LicenseLoadingType__new_1(jr_str(jr_lit("jls_577c666e61e42cb2"))))
-    if (jexc != 0) then return 0
     LicenseLoadingTypeFactory__uset_LOGIN(this_v, LicenseLoadingType__new_1(jr_str(jr_lit("jls_bc3f7c5629c67ddb"))))
-    if (jexc != 0) then return 0
     LicenseLoadingTypeFactory__uset_OTHER(this_v, LicenseLoadingType__new_1(jr_str(jr_lit("jls_7663aba90128d737"))))
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseLoadingTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseLoadingTypeFactory__initFields(this_v)
     0
 LicenseLoadingTypeFactory__new_0 = ->
     LicenseLoadingTypeFactory__clinit()
     this_v = jnew(jcid_LicenseLoadingTypeFactory, jsize_LicenseLoadingTypeFactory)
     LicenseLoadingTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseLoadingTypeFactory__s_getIntance_0 = ->

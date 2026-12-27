@@ -27,10 +27,15 @@ EchoResponseTypeOneData__sset_NAME = (v) ->
     return v
     0
 EchoResponseTypeOneData__clinit = ->
+    if (EchoResponseTypeOneData__sinit == 2) then return jr_clinitErroneous(jcid_EchoResponseTypeOneData)
     if (EchoResponseTypeOneData__sinit != 0) then return 0
     EchoResponseTypeOneData__sinit := 1
-    Object__clinit()
-    EchoResponseTypeOneData__sv_NAME := jr_str(jr_lit("jls_133ca8679d38a654"))
+    try
+        Object__clinit()
+        EchoResponseTypeOneData__sv_NAME := jr_str(jr_lit("jls_133ca8679d38a654"))
+    catch jx_clinit
+        EchoResponseTypeOneData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EchoResponseTypeOneData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ EchoResponseTypeOneData__initFields = (this_v) ->
     0
 EchoResponseTypeOneData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EchoResponseTypeOneData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ EchoResponseTypeOneData__new_0 = ->
     EchoResponseTypeOneData__clinit()
     this_v = jnew(jcid_EchoResponseTypeOneData, jsize_EchoResponseTypeOneData)
     EchoResponseTypeOneData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

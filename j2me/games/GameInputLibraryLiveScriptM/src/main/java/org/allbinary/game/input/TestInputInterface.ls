@@ -23,8 +23,14 @@
 # jabstract TestInputInterface strafeRight_0
 TestInputInterface__sinit = 0
 TestInputInterface__clinit = ->
+    if (TestInputInterface__sinit == 2) then return jr_clinitErroneous(jcid_TestInputInterface)
     if (TestInputInterface__sinit != 0) then return 0
     TestInputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TestInputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

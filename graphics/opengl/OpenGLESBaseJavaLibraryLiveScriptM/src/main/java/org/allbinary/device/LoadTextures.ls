@@ -17,9 +17,14 @@
 # jclass LoadTextures extends Object
 LoadTextures__sinit = 0
 LoadTextures__clinit = ->
+    if (LoadTextures__sinit == 2) then return jr_clinitErroneous(jcid_LoadTextures)
     if (LoadTextures__sinit != 0) then return 0
     LoadTextures__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LoadTextures__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LoadTextures__initFields = (this_v) ->
@@ -27,17 +32,15 @@ LoadTextures__initFields = (this_v) ->
     0
 LoadTextures__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LoadTextures__initFields(this_v)
     0
 LoadTextures__new_0 = ->
     LoadTextures__clinit()
     this_v = jnew(jcid_LoadTextures, jsize_LoadTextures)
     LoadTextures__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LoadTextures__m_load_1__pO = (this_v, p_gl) ->
+LoadTextures__m_load_1__pO__xGL10 = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0

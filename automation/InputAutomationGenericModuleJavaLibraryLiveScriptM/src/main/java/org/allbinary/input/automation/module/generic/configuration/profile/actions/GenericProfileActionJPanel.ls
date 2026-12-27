@@ -18,59 +18,50 @@
 # jfield GenericProfileActionJPanel logUtil genericProfileAction genericProfileActionScriptJPanel blankProfileActionScriptJPanel genericProfileActionScriptJScrollPane ifJLabel newAlwaysJButton newColorAtJButton newTimeIntervalJButton
 GenericProfileActionJPanel__sinit = 0
 GenericProfileActionJPanel__clinit = ->
+    if (GenericProfileActionJPanel__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActionJPanel)
     if (GenericProfileActionJPanel__sinit != 0) then return 0
     GenericProfileActionJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        GenericProfileActionJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActionJPanel__initFields = (this_v) ->
     GenericProfileActionJPanel__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActionJPanel__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfileActionJPanel__new_0 = ->
     GenericProfileActionJPanel__clinit()
     this_v = jnew(jcid_GenericProfileActionJPanel, jsize_GenericProfileActionJPanel)
     GenericProfileActionJPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfileActionJPanel__m_updateProfileActionUI_0 = (this_v) ->
     jm_removeAll_0(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v))
-    if (jexc != 0) then return 0
     l_genericProfileActionScriptJPanel = GenericProfileActionScriptJPanel__new_0()
-    if (jexc != 0) then return 0
-    jm_set_1__hO(JTreeInterfaceFactory__s_getInstance_0(), l_genericProfileActionScriptJPanel)
-    if (jexc != 0) then return 0
-    jm_setGenericProfileActionScriptJPanel_1__hO(this_v, l_genericProfileActionScriptJPanel)
-    if (jexc != 0) then return 0
-    jm_setGenericProfileActionScript_1__hU(jm_getGenericProfileActionScriptJPanel_0(this_v), jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_set_1__hO__xGenericProfileActionScriptJPanel(JTreeInterfaceFactory__s_getInstance_0(), l_genericProfileActionScriptJPanel)
+    jm_setGenericProfileActionScriptJPanel_1__hO__xGenericProfileActionScriptJPanel(this_v, l_genericProfileActionScriptJPanel)
+    jm_setGenericProfileActionScript_1__hO__xGenericProfileActionScript(jm_getGenericProfileActionScriptJPanel_0(this_v), jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)))
     jm_updateJTree_0(jm_getGenericProfileActionScriptJPanel_0(this_v))
-    if (jexc != 0) then return 0
     l_layout = jm_getLayout_0(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v))
-    if (jexc != 0) then return 0
     jm_setHorizontalGroup_1__hU(l_layout, jm_addComponent_4__hOUUU(jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 395, Short__sget_MAX_VALUE()), jm_getGenericProfileActionScriptJPanel_0(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))
-    if (jexc != 0) then return 0
     jm_setVerticalGroup_1__hU(l_layout, jm_addComponent_4__hOUUU(jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 256, Short__sget_MAX_VALUE()), jm_getGenericProfileActionScriptJPanel_0(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_7931f5f58d5a246b")), this_v, jr_str(jr_lit("jls_e0e5583dad543c0b")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionJPanel_String(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_7931f5f58d5a246b")), this_v, jr_str(jr_lit("jls_e0e5583dad543c0b")))
     return 0
     0
 GenericProfileActionJPanel__m_getGenericProfileAction_0 = (this_v) ->
     return GenericProfileActionJPanel__uget_genericProfileAction(this_v)
     return 0
     0
-GenericProfileActionJPanel__m_setGenericProfileAction_1__pO = (this_v, p_genericProfileAction) ->
+GenericProfileActionJPanel__m_setGenericProfileAction_1__pO__xGenericProfileAction = (this_v, p_genericProfileAction) ->
     l_genericProfileAction = p_genericProfileAction
     GenericProfileActionJPanel__uset_genericProfileAction(this_v, l_genericProfileAction)
     return 0
@@ -79,94 +70,59 @@ GenericProfileActionJPanel__m_getGenericProfileActionScriptJPanel_0 = (this_v) -
     return GenericProfileActionJPanel__uget_genericProfileActionScriptJPanel(this_v)
     return 0
     0
-GenericProfileActionJPanel__m_setGenericProfileActionScriptJPanel_1__pO = (this_v, p_genericProfileActionScriptJPanel) ->
+GenericProfileActionJPanel__m_setGenericProfileActionScriptJPanel_1__pO__xGenericProfileActionScriptJPanel = (this_v, p_genericProfileActionScriptJPanel) ->
     l_genericProfileActionScriptJPanel = p_genericProfileActionScriptJPanel
     GenericProfileActionJPanel__uset_genericProfileActionScriptJPanel(this_v, l_genericProfileActionScriptJPanel)
     return 0
     0
 GenericProfileActionJPanel__m_initComponents_0 = (this_v) ->
     GenericProfileActionJPanel__uset_genericProfileActionScriptJScrollPane(this_v, JScrollPane__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__uset_blankProfileActionScriptJPanel(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__uset_ifJLabel(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__uset_newColorAtJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__uset_newTimeIntervalJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel__uset_newAlwaysJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
-    GenericProfileActionJPanel__u_setMinimumSize_1__hO(this_v, Dimension__new_2(440, 275))
-    if (jexc != 0) then return 0
-    GenericProfileActionJPanel__u_setPreferredSize_1__hO(this_v, Dimension__new_2(440, 275))
-    if (jexc != 0) then return 0
-    jm_setPreferredSize_1__hO(GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), Dimension__new_2(474, 270))
-    if (jexc != 0) then return 0
-    jm_setMinimumSize_1__hO(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v), Dimension__new_2(400, 200))
-    if (jexc != 0) then return 0
+    GenericProfileActionJPanel__u_setMinimumSize_1__hO__xDimension(this_v, Dimension__new_2(440, 275))
+    GenericProfileActionJPanel__u_setPreferredSize_1__hO__xDimension(this_v, Dimension__new_2(440, 275))
+    jm_setPreferredSize_1__hO__xDimension(GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), Dimension__new_2(474, 270))
+    jm_setMinimumSize_1__hO__xDimension(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v), Dimension__new_2(400, 200))
     l_blankProfileActionScriptJPanelLayout = GroupLayout__new_1(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v), l_blankProfileActionScriptJPanelLayout)
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v), l_blankProfileActionScriptJPanelLayout)
     jm_setHorizontalGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 9996, Short__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
     jm_setVerticalGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jm_addGap_3__hIII(jm_createParallelGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())), 0, 9967, Short__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
-    jm_setViewportView_1__hO(GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v))
-    if (jexc != 0) then return 0
+    jm_setViewportView_1__hO__xJPanel(GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this_v))
     jm_setText_1__hS(GenericProfileActionJPanel__uget_ifJLabel(this_v), jr_str(jr_lit("jls_c8d18f0b6603f229")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(GenericProfileActionJPanel__uget_newColorAtJButton(this_v), jr_str(jr_lit("jls_9c900398925625eb")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(GenericProfileActionJPanel__uget_newColorAtJButton(this_v), GenericProfileActionJPanel_1__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(GenericProfileActionJPanel__uget_newColorAtJButton(this_v), GenericProfileActionJPanel_1__new_1(this_v))
     jm_setText_1__hS(GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v), jr_str(jr_lit("jls_c83670e45545a236")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v), GenericProfileActionJPanel_2__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v), GenericProfileActionJPanel_2__new_1(this_v))
     jm_setText_1__hS(GenericProfileActionJPanel__uget_newAlwaysJButton(this_v), jr_str(jr_lit("jls_dc553c9a523be9f8")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(GenericProfileActionJPanel__uget_newAlwaysJButton(this_v), GenericProfileActionJPanel_3__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(GenericProfileActionJPanel__uget_newAlwaysJButton(this_v), GenericProfileActionJPanel_3__new_1(this_v))
     l_layout = GroupLayout__new_1(this_v)
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(this_v, l_layout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_layout, jm_addComponent_4__hOUII(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0(l_layout), GenericProfileActionJPanel__uget_ifJLabel(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newColorAtJButton(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newAlwaysJButton(this_v)), 61, Short__sget_MAX_VALUE())), GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GroupLayout__sget_DEFAULT_SIZE(), 440, Short__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_4__hOUII(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_layout), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), GenericProfileActionJPanel__uget_ifJLabel(this_v), GroupLayout__sget_PREFERRED_SIZE(), 14, GroupLayout__sget_PREFERRED_SIZE()), GenericProfileActionJPanel__uget_newColorAtJButton(this_v)), GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v)), GenericProfileActionJPanel__uget_newAlwaysJButton(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GroupLayout__sget_DEFAULT_SIZE(), 246, Short__sget_MAX_VALUE())))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(this_v, l_layout)
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addComponent_4__hOUII(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0(l_layout), GenericProfileActionJPanel__uget_ifJLabel(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newColorAtJButton(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_newAlwaysJButton(this_v)), 61, Short__sget_MAX_VALUE())), GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GroupLayout__sget_DEFAULT_SIZE(), 440, Short__sget_MAX_VALUE()))
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addComponent_4__hOUII(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0(l_layout), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), GenericProfileActionJPanel__uget_ifJLabel(this_v), GroupLayout__sget_PREFERRED_SIZE(), 14, GroupLayout__sget_PREFERRED_SIZE()), GenericProfileActionJPanel__uget_newColorAtJButton(this_v)), GenericProfileActionJPanel__uget_newTimeIntervalJButton(this_v)), GenericProfileActionJPanel__uget_newAlwaysJButton(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this_v), GroupLayout__sget_DEFAULT_SIZE(), 246, Short__sget_MAX_VALUE())))
     return 0
     0
-GenericProfileActionJPanel__m_newTimeIntervalJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel__m_newTimeIntervalJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_9b4355360d2bb0bb")), this_v, jr_str(jr_lit("jls_445da22467bd9e32")))
-    if (jexc != 0) then return 0
-    jm_addCondition_1__hO(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), TimeIntervalActionScriptCondition__new_0())
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionJPanel_String(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_9b4355360d2bb0bb")), this_v, jr_str(jr_lit("jls_445da22467bd9e32")))
+    jm_addCondition_1__hO__xProfileActionScriptConditionInterface(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), TimeIntervalActionScriptCondition__new_0())
     jm_updateProfileActionUI_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-GenericProfileActionJPanel__m_newAlwaysJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel__m_newAlwaysJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_c5ff119e1560fa1c")), this_v, jr_str(jr_lit("jls_3a0a4d3b5d6a710e")))
-    if (jexc != 0) then return 0
-    jm_addCondition_1__hO(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), AlwaysActionScriptCondition__new_0())
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionJPanel_String(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_c5ff119e1560fa1c")), this_v, jr_str(jr_lit("jls_3a0a4d3b5d6a710e")))
+    jm_addCondition_1__hO__xProfileActionScriptConditionInterface(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), AlwaysActionScriptCondition__new_0())
     jm_updateProfileActionUI_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-GenericProfileActionJPanel__m_newColorAtJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel__m_newColorAtJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_2cdf8839c68ca5f7")), this_v, jr_str(jr_lit("jls_1412d8a5c57ebb2c")))
-    if (jexc != 0) then return 0
-    jm_addCondition_1__hO(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), ColorAtActionScriptCondition__new_0())
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfileActionJPanel_String(GenericProfileActionJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_2cdf8839c68ca5f7")), this_v, jr_str(jr_lit("jls_1412d8a5c57ebb2c")))
+    jm_addCondition_1__hO__xProfileActionScriptConditionInterface(jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this_v)), ColorAtActionScriptCondition__new_0())
     jm_updateProfileActionUI_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 # jclass GenericProfileActionJPanel_1 extends ActionListener
@@ -182,15 +138,12 @@ GenericProfileActionJPanel_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_GenericProfileActionJPanel_1, jsize_GenericProfileActionJPanel_1)
     GenericProfileActionJPanel_1__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfileActionJPanel_1__m_actionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel_1__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    GenericProfileActionJPanel_1__u_newColorAtJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    GenericProfileActionJPanel_1__u_newColorAtJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # jclass GenericProfileActionJPanel_2 extends ActionListener
@@ -206,15 +159,12 @@ GenericProfileActionJPanel_2__new_1 = (p_jouter) ->
     this_v = jnew(jcid_GenericProfileActionJPanel_2, jsize_GenericProfileActionJPanel_2)
     GenericProfileActionJPanel_2__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel_2__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfileActionJPanel_2__m_actionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel_2__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    GenericProfileActionJPanel_2__u_newTimeIntervalJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    GenericProfileActionJPanel_2__u_newTimeIntervalJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # jclass GenericProfileActionJPanel_3 extends ActionListener
@@ -230,15 +180,12 @@ GenericProfileActionJPanel_3__new_1 = (p_jouter) ->
     this_v = jnew(jcid_GenericProfileActionJPanel_3, jsize_GenericProfileActionJPanel_3)
     GenericProfileActionJPanel_3__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionJPanel_3__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfileActionJPanel_3__m_actionPerformed_1__pO = (this_v, p_evt) ->
+GenericProfileActionJPanel_3__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    GenericProfileActionJPanel_3__u_newAlwaysJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    GenericProfileActionJPanel_3__u_newAlwaysJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

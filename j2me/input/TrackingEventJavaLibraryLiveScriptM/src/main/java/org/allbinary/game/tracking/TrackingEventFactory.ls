@@ -17,9 +17,14 @@
 # jclass TrackingEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
 TrackingEventFactory__sinit = 0
 TrackingEventFactory__clinit = ->
+    if (TrackingEventFactory__sinit == 2) then return jr_clinitErroneous(jcid_TrackingEventFactory)
     if (TrackingEventFactory__sinit != 0) then return 0
     TrackingEventFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TrackingEventFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrackingEventFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TrackingEventFactory__initFields = (this_v) ->
     0
 TrackingEventFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TrackingEventFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TrackingEventFactory__new_0 = ->
     TrackingEventFactory__clinit()
     this_v = jnew(jcid_TrackingEventFactory, jsize_TrackingEventFactory)
     TrackingEventFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TrackingEventFactory__m_getInstance_0 = (this_v) ->

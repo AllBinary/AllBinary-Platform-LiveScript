@@ -17,9 +17,14 @@
 # jclass SimpleCompositeShaderUpdater extends CompositeShaderUpdater
 SimpleCompositeShaderUpdater__sinit = 0
 SimpleCompositeShaderUpdater__clinit = ->
+    if (SimpleCompositeShaderUpdater__sinit == 2) then return jr_clinitErroneous(jcid_SimpleCompositeShaderUpdater)
     if (SimpleCompositeShaderUpdater__sinit != 0) then return 0
     SimpleCompositeShaderUpdater__sinit := 1
-    CompositeShaderUpdater__clinit()
+    try
+        CompositeShaderUpdater__clinit()
+    catch jx_clinit
+        SimpleCompositeShaderUpdater__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleCompositeShaderUpdater__initFields = (this_v) ->
@@ -31,7 +36,6 @@ SimpleCompositeShaderUpdater__init_4 = (this_v, p_uniformBlockArray, p_uniformAr
     l_attributeArray = p_attributeArray
     l_attributeHandleArray = p_attributeHandleArray
     CompositeShaderUpdater__init_4(this_v, l_uniformBlockArray, l_uniformArray, l_attributeArray, l_attributeHandleArray)
-    if (jexc != 0) then return 0
     SimpleCompositeShaderUpdater__initFields(this_v)
     return 0
     0
@@ -39,7 +43,6 @@ SimpleCompositeShaderUpdater__new_4 = (p_uniformBlockArray, p_uniformArray, p_at
     SimpleCompositeShaderUpdater__clinit()
     this_v = jnew(jcid_SimpleCompositeShaderUpdater, jsize_SimpleCompositeShaderUpdater)
     SimpleCompositeShaderUpdater__init_4(this_v, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 

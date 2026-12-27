@@ -28,19 +28,21 @@ LogUtil__sset_instance = (v) ->
     return v
     0
 LogUtil__clinit = ->
+    if (LogUtil__sinit == 2) then return jr_clinitErroneous(jcid_LogUtil)
     if (LogUtil__sinit != 0) then return 0
     LogUtil__sinit := 1
-    Object__clinit()
-    LogUtil__sv_instance := LogUtil__new_0()
+    try
+        Object__clinit()
+        LogUtil__sv_instance := LogUtil__new_0()
+    catch jx_clinit
+        LogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogUtil__initFields = (this_v) ->
     LogUtil__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogUtil__uset_logFormatUtil(this_v, LogFormatUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LogUtil__uset_LABEL(this_v, jr_str(jr_lit("jls_a03ae6c1b80af8c7")))
-    if (jexc != 0) then return 0
     return 0
     0
 LogUtil__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ LogUtil__s_getInstance_0 = ->
     0
 LogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogUtil__initFields(this_v)
     return 0
     0
@@ -58,65 +59,51 @@ LogUtil__new_0 = ->
     LogUtil__clinit()
     this_v = jnew(jcid_LogUtil, jsize_LogUtil)
     LogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogUtil__m_putL_1__pO = (this_v, p_log) ->
+LogUtil__m_putL_1__pO__xLog = (this_v, p_log) ->
     l_log = p_log
     l_specialMessage = jm_getSpecialMessage_0(l_log)
-    if (jexc != 0) then return 0
     l_anyType = jm_getObject_0(l_log)
-    if (jexc != 0) then return 0
     l_functionName = jm_getFunctionName_0(l_log)
-    if (jexc != 0) then return 0
     l_exception = jm_getThrowable_0(l_log)
-    if (jexc != 0) then return 0
-    jm_put_4__hSOSO(this_v, l_specialMessage, l_anyType, l_functionName, l_exception)
-    if (jexc != 0) then return 0
+    jm_put_4__hSOSO__xString_Any_String_Any(this_v, l_specialMessage, l_anyType, l_functionName, l_exception)
     return 0
     0
-LogUtil__m_putF_3__pSOS = (this_v, p_specialMessage, p_anyType, p_functionName) ->
+LogUtil__m_putF_3__pSOS__xString_Any_String = (this_v, p_specialMessage, p_anyType, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    jm_put_4__hSOSU(this_v, l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_put_4__hSOSO__xString_Any_String_Any(this_v, l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     return 0
     0
 LogUtil__m_putFS_3__pSSS = (this_v, p_specialMessage, p_string, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_string = p_string
     l_functionName = p_functionName
-    jm_putS_4__hSSSU(this_v, l_specialMessage, l_string, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_putS_4__hSSSO__xString_String_String_Any(this_v, l_specialMessage, l_string, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     return 0
     0
-LogUtil__m_put_4__pSOSO = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception) ->
+LogUtil__m_put_4__pSOSO__xString_Any_String_Any = (this_v, p_specialMessage, p_anyType, p_functionName, p_exception) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
     l_className = LogUtil__uget_LABEL(this_v)
-    l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_classNameOf(l_anyType)), jgetf_COLON(LogUtil__uget_commonSeps(this_v))), Integer__s_toHexString_1__hI(jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_anyType)))))
-    if (jexc != 0) then return 0
-    l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception)
-    if (jexc != 0) then return 0
+    l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_classNameOf(l_anyType)), jgetf_COLON(LogUtil__uget_commonSeps(this_v))), Integer__s_toHexString_1__hI(jm_hashCode_1__hO__xAny(TsUtil__s_getInstance_0(), l_anyType)))))
+    l_message = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception)
     jm_i_2__hSS(jgetf_Log(android__sget_util()), LogUtil__uget_LABEL(this_v), l_message)
-    if (jexc != 0) then return 0
     return 0
     0
-LogUtil__m_putS_4__pSSSO = (this_v, p_specialMessage, p_string, p_functionName, p_exception) ->
+LogUtil__m_putS_4__pSSSO__xString_String_String_Any = (this_v, p_specialMessage, p_string, p_functionName, p_exception) ->
     l_specialMessage = p_specialMessage
     l_string = p_string
     l_functionName = p_functionName
     l_exception = p_exception
     l_className = LogUtil__uget_LABEL(this_v)
     l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_string), jgetf_COLON(LogUtil__uget_commonSeps(this_v))), Integer__s_toHexString_1__hI(jm_hashCode_1__hS(TsUtil__s_getInstance_0(), l_string)))))
-    if (jexc != 0) then return 0
-    l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception)
-    if (jexc != 0) then return 0
+    l_message = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil(this_v), l_className, l_functionName, l_specialMessage, l_exception)
     jm_i_2__hSS(jgetf_Log(android__sget_util()), LogUtil__uget_LABEL(this_v), l_message)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,352 +18,252 @@
 # jfield DateRangeOrderHistoryView logUtil VIEWALLORDERS VIEWORDERSINLASTHOUR VIEWORDERSINLASTDAY VIEWORDERSINLASTWEEK VIEWORDERSINLAST30DAYS request shipped partiallyShipped processing preprocessing cancelled dateType toDate fromDate fromYear fromMonth fromDay fromHour toYear toMonth toDay toHour command ON MAXLEN
 DateRangeOrderHistoryView__sinit = 0
 DateRangeOrderHistoryView__clinit = ->
+    if (DateRangeOrderHistoryView__sinit == 2) then return jr_clinitErroneous(jcid_DateRangeOrderHistoryView)
     if (DateRangeOrderHistoryView__sinit != 0) then return 0
     DateRangeOrderHistoryView__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        DateRangeOrderHistoryView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DateRangeOrderHistoryView__initFields = (this_v) ->
     DateRangeOrderHistoryView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_VIEWALLORDERS(this_v, jr_str(jr_lit("jls_ced41c7ced42a1ec")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_VIEWORDERSINLASTHOUR(this_v, jr_str(jr_lit("jls_840f300d7dae5254")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_VIEWORDERSINLASTDAY(this_v, jr_str(jr_lit("jls_ce37f92b650272c5")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_VIEWORDERSINLASTWEEK(this_v, jr_str(jr_lit("jls_57d9ddbcaa0f5006")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_VIEWORDERSINLAST30DAYS(this_v, jr_str(jr_lit("jls_1c0098daf04b6ec3")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_ON(this_v, jr_str(jr_lit("jls_75dc21ccc718618b")))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_MAXLEN(this_v, 15)
-    if (jexc != 0) then return 0
     return 0
     0
 DateRangeOrderHistoryView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__initFields(this_v)
     DateRangeOrderHistoryView__uset_request(this_v, jm_getRequest_0(jm_getPageContext_0(this_v)))
-    if (jexc != 0) then return 0
     jm_getFormData_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 DateRangeOrderHistoryView__new_1 = (p_transformInfoInterface) ->
     DateRangeOrderHistoryView__clinit()
     this_v = jnew(jcid_DateRangeOrderHistoryView, jsize_DateRangeOrderHistoryView)
     DateRangeOrderHistoryView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 DateRangeOrderHistoryView__m_getFormData_0 = (this_v) ->
     DateRangeOrderHistoryView__uset_dateType(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_DATETYPE()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_preprocessing(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PREPROCESSINGNAME()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_shipped(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_SHIPPEDNAME()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_partiallyShipped(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_processing(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_PROCESSINGNAME()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_cancelled(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_CANCELLEDNAME()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_fromYear(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_FROMYEAR()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_fromMonth(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_FROMMONTH()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_fromDay(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_FROMDAY()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_fromHour(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_FROMHOUR()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_toYear(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_TOYEAR()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_toMonth(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_TOMONTH()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_toDay(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_TODAY()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_toHour(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), OrderHistoryData__sget_TOHOUR()))
-    if (jexc != 0) then return 0
     DateRangeOrderHistoryView__uset_command(this_v, jm_getParameter_1__hS(DateRangeOrderHistoryView__uget_request(this_v), GLOBALS2__sget_ADMINCOMMAND()))
-    if (jexc != 0) then return 0
     return 0
     0
 DateRangeOrderHistoryView__m_addDomNodeInterfaces_0 = (this_v) ->
-    jm_addDomNodeInterface_1__hO(this_v, this_v)
-    if (jexc != 0) then return 0
+    jm_addDomNodeInterface_1__hO__xDomNodeInterface(this_v, this_v)
     return 0
     0
 DateRangeOrderHistoryView__m_view_0 = (this_v) ->
-    loop
-        jm_addDomNodeInterfaces_0(this_v)
-        if (jexc != 0) then break
-        return HttpStoreComponentView__m_view_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDomNodeInterfaces_0(this_v)
+            return HttpStoreComponentView__m_view_0(this_v)
+            break
+    catch jx_N77606
+        jr_caught(jx_N77606)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(this_v), jgetf_EXCEPTION(DateRangeOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DateRangeOrderHistoryView_String_Exception(DateRangeOrderHistoryView__uget_logUtil(this_v), jgetf_EXCEPTION(DateRangeOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-DateRangeOrderHistoryView__m_toXmlNode_1__pO = (this_v, p_document) ->
+DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_efd22a1df1b13533")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_464eccbaa9979291")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_05eb90c569a088ef")))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
-            if (jexc != 0) then break
-        l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
-        if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_preprocessing(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_preprocessing(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_bf43c630964ca401")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
-                if (jexc != 0) then break
-            l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PREPROCESSING(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_orderHistoryVector)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N77399 = 1
-            loop
-                if (!(jfirst_N77399 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N77399 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_shipped(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_shipped(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_5e5a5a0ecf88ceb0")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
-                if (jexc != 0) then break
-            l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_SHIPPED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_orderHistoryVector)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N77901 = 1
-            loop
-                if (!(jfirst_N77901 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N77901 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_partiallyShipped(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_partiallyShipped(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_c44ec5fdc6339d60")), this_v, jr_str(jr_lit("jls_8d40faa5a496a471")))
-                if (jexc != 0) then break
-            l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PARTIALLYSHIPPED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_orderHistoryVector)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N78399 = 1
-            loop
-                if (!(jfirst_N78399 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N78399 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_processing(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_processing(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_3ae336053fde3c54")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
-                if (jexc != 0) then break
-            l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PROCESSING(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_orderHistoryVector)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N78897 = 1
-            loop
-                if (!(jfirst_N78897 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N78897 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_cancelled(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_cancelled(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_d01bd5f07ff592f7")), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
-                if (jexc != 0) then break
-            l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_CANCELLED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_orderHistoryVector)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N79395 = 1
-            loop
-                if (!(jfirst_N79395 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N79395 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
-        if (jexc != 0) then break
-        return l_node
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_efd22a1df1b13533")))
+                jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_464eccbaa9979291")))
+                jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_05eb90c569a088ef")))
+                jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
+            l_node = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
+            if ((if (((if (DateRangeOrderHistoryView__uget_preprocessing(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_preprocessing(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_bf43c630964ca401")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
+                l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PREPROCESSING(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
+                l_size = jm_size_0(l_orderHistoryVector)
+                l_index = 0
+                jfirst_N78527 = 1
+                loop
+                    if (!(jfirst_N78527 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N78527 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
+                    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            if ((if (((if (DateRangeOrderHistoryView__uget_shipped(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_shipped(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_5e5a5a0ecf88ceb0")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
+                l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_SHIPPED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
+                l_size = jm_size_0(l_orderHistoryVector)
+                l_index = 0
+                jfirst_N79029 = 1
+                loop
+                    if (!(jfirst_N79029 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N79029 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
+                    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            if ((if (((if (DateRangeOrderHistoryView__uget_partiallyShipped(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_partiallyShipped(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_c44ec5fdc6339d60")), this_v, jr_str(jr_lit("jls_8d40faa5a496a471")))
+                l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PARTIALLYSHIPPED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
+                l_size = jm_size_0(l_orderHistoryVector)
+                l_index = 0
+                jfirst_N79527 = 1
+                loop
+                    if (!(jfirst_N79527 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N79527 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
+                    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            if ((if (((if (DateRangeOrderHistoryView__uget_processing(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_processing(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_3ae336053fde3c54")), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")))
+                l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_PROCESSING(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
+                l_size = jm_size_0(l_orderHistoryVector)
+                l_index = 0
+                jfirst_N80025 = 1
+                loop
+                    if (!(jfirst_N80025 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N80025 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
+                    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            if ((if (((if (DateRangeOrderHistoryView__uget_cancelled(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_cancelled(this_v), DateRangeOrderHistoryView__uget_ON(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_d01bd5f07ff592f7")), this_v, jr_str(jr_lit("jls_ff60c592e56c3339")))
+                l_orderHistoryVector = jm_getOrders_3__hSSS(OrderHistoryEntityFactory__s_getInstance_0(), OrderHistoryData__sget_CANCELLED(), DateRangeOrderHistoryView__uget_fromDate(this_v), DateRangeOrderHistoryView__uget_toDate(this_v))
+                l_size = jm_size_0(l_orderHistoryVector)
+                l_index = 0
+                jfirst_N80523 = 1
+                loop
+                    if (!(jfirst_N80523 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N80523 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_orderHistory = jm_get_1__hI(l_orderHistoryVector, l_index)
+                    jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_orderHistory, l_document))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PREPROCESSINGNAME(), OrderHistoryData__sget_PREPROCESSING()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PROCESSINGNAME(), OrderHistoryData__sget_PROCESSING()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_CANCELLEDNAME(), OrderHistoryData__sget_CANCELLED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_PARTIALLYSHIPPEDNAME(), OrderHistoryData__sget_PARTIALLYSHIPPED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, OrderHistoryData__sget_SHIPPEDNAME(), OrderHistoryData__sget_SHIPPED()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, GLOBALS2__sget_VIEWNAME(), GLOBALS2__sget_VIEW()))
+            return l_node
+            break
+    catch jx_N77853
+        jr_caught(jx_N77853)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(this_v), jgetf_FAILURE(DateRangeOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DateRangeOrderHistoryView_String_Exception(DateRangeOrderHistoryView__uget_logUtil(this_v), jgetf_FAILURE(DateRangeOrderHistoryView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DateRangeOrderHistoryView__m_isValid_0 = (this_v) ->
-    loop
-        l_isValid = 1
-        if ((if (((if (DateRangeOrderHistoryView__uget_dateType(this_v) == 0) then 1 else 0) != 0) || (((if (((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) != 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0) then l_isValid = 0
-        if ((if (DateRangeOrderHistoryView__uget_dateType(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) == 0) then 1 else 0) != 0)
-                l_calendar = Calendar__s_getInstance_0()
-                if (jexc != 0) then break
-                l_currentTime = jm_getTimeInMillis_0(l_calendar)
-                if (jexc != 0) then break
-                l_rangeDate = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-                if (jexc != 0) then break
-                if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTHOUR(this_v)) == 0) then 1 else 0) != 0)
-                    l_oneHour = jlmul(jlmul(60, 60), 1000)
-                    l_rangeDate = jm_toString_0(Long__new_1(l_oneHour))
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTDAY(this_v)) == 0) then 1 else 0) != 0)
-                    l_oneDay = jlmul(jlmul(jlmul(24, 60), 60), 1000)
-                    l_rangeDate = jm_toString_0(Long__new_1(l_oneDay))
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTWEEK(this_v)) == 0) then 1 else 0) != 0)
-                    l_oneWeek = jlmul(jlmul(jlmul(jlmul(7, 24), 60), 60), 1000)
-                    l_rangeDate = jm_toString_0(Long__new_1(l_oneWeek))
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLAST30DAYS(this_v)) == 0) then 1 else 0) != 0)
-                    l_thirtyDays = jlmul(jlmul(jlmul(jlmul(30, 24), 60), 60), 1000)
-                    l_rangeDate = jm_toString_0(Long__new_1(l_thirtyDays))
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWALLORDERS(this_v)) == 0) then 1 else 0) != 0)
-                    l_rangeDate = jm_toString_0(Long__new_1(l_currentTime))
-                    if (jexc != 0) then break
-                l_rangeDateLong = jm_longValue_0(Long__new_1(l_rangeDate))
-                if (jexc != 0) then break
-                DateRangeOrderHistoryView__uset_fromDate(this_v, jm_toString_0(Long__new_1(jlsub(l_currentTime, l_rangeDateLong))))
-                if (jexc != 0) then break
-                l_time = jr_newString1(jm_toString_0(Long__new_1(l_currentTime)))
-                if (jexc != 0) then break
-                DateRangeOrderHistoryView__uset_toDate(this_v, l_time)
-            else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) == 0) then 1 else 0) != 0)
-                l_calendar = Calendar__s_getInstance_0()
-                if (jexc != 0) then break
-                jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0(), l_calendar, DateRangeOrderHistoryView__uget_fromYear(this_v), DateRangeOrderHistoryView__uget_fromMonth(this_v), DateRangeOrderHistoryView__uget_fromDay(this_v), DateRangeOrderHistoryView__uget_fromHour(this_v))
-                if (jexc != 0) then break
-                DateRangeOrderHistoryView__uset_fromDate(this_v, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-                if (jexc != 0) then break
-                jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0(), l_calendar, DateRangeOrderHistoryView__uget_toYear(this_v), DateRangeOrderHistoryView__uget_toMonth(this_v), DateRangeOrderHistoryView__uget_toDay(this_v), DateRangeOrderHistoryView__uget_toHour(this_v))
-                if (jexc != 0) then break
-                DateRangeOrderHistoryView__uset_toDate(this_v, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-                if (jexc != 0) then break
-            if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_toDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_isValid = 0
-            if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_isValid = 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_efd22a1df1b13533")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_464eccbaa9979291")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this_v))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bd89b0f8193f8c54")))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_isValid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_isValid = 1
+            if ((if (((if (DateRangeOrderHistoryView__uget_dateType(this_v) == 0) then 1 else 0) != 0) || (((if (((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) != 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0) then l_isValid = 0
+            if ((if (DateRangeOrderHistoryView__uget_dateType(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) == 0) then 1 else 0) != 0)
+                    l_calendar = Calendar__s_getInstance_0()
+                    l_currentTime = jm_getTimeInMillis_0(l_calendar)
+                    l_rangeDate = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+                    if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTHOUR(this_v)) == 0) then 1 else 0) != 0)
+                        l_oneHour = jlmul(jlmul(60, 60), 1000)
+                        l_rangeDate = jm_toString_0(Long__new_1(l_oneHour))
+                    else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTDAY(this_v)) == 0) then 1 else 0) != 0)
+                        l_oneDay = jlmul(jlmul(jlmul(24, 60), 60), 1000)
+                        l_rangeDate = jm_toString_0(Long__new_1(l_oneDay))
+                    else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLASTWEEK(this_v)) == 0) then 1 else 0) != 0)
+                        l_oneWeek = jlmul(jlmul(jlmul(jlmul(7, 24), 60), 60), 1000)
+                        l_rangeDate = jm_toString_0(Long__new_1(l_oneWeek))
+                    else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWORDERSINLAST30DAYS(this_v)) == 0) then 1 else 0) != 0)
+                        l_thirtyDays = jlmul(jlmul(jlmul(jlmul(30, 24), 60), 60), 1000)
+                        l_rangeDate = jm_toString_0(Long__new_1(l_thirtyDays))
+                    else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_command(this_v), DateRangeOrderHistoryView__uget_VIEWALLORDERS(this_v)) == 0) then 1 else 0) != 0)
+                        l_rangeDate = jm_toString_0(Long__new_1(l_currentTime))
+                    l_rangeDateLong = jm_longValue_0(Long__new_1(l_rangeDate))
+                    DateRangeOrderHistoryView__uset_fromDate(this_v, jm_toString_0(Long__new_1(jlsub(l_currentTime, l_rangeDateLong))))
+                    l_time = jr_newString1(jm_toString_0(Long__new_1(l_currentTime)))
+                    DateRangeOrderHistoryView__uset_toDate(this_v, l_time)
+                else if ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) == 0) then 1 else 0) != 0)
+                    l_calendar = Calendar__s_getInstance_0()
+                    jm_setCalendar_5__hOSSSS__xCalendar_String_String_String_String(TimeUtil__s_getInstance_0(), l_calendar, DateRangeOrderHistoryView__uget_fromYear(this_v), DateRangeOrderHistoryView__uget_fromMonth(this_v), DateRangeOrderHistoryView__uget_fromDay(this_v), DateRangeOrderHistoryView__uget_fromHour(this_v))
+                    DateRangeOrderHistoryView__uset_fromDate(this_v, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+                    jm_setCalendar_5__hOSSSS__xCalendar_String_String_String_String(TimeUtil__s_getInstance_0(), l_calendar, DateRangeOrderHistoryView__uget_toYear(this_v), DateRangeOrderHistoryView__uget_toMonth(this_v), DateRangeOrderHistoryView__uget_toDay(this_v), DateRangeOrderHistoryView__uget_toHour(this_v))
+                    DateRangeOrderHistoryView__uset_toDate(this_v, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+                if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_toDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_isValid = 0
+                if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_isValid = 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_efd22a1df1b13533")))
+                jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_464eccbaa9979291")))
+                jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this_v))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bd89b0f8193f8c54")))
+                jm_putF_3__hSOS__xString_DateRangeOrderHistoryView_String(DateRangeOrderHistoryView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this_v)))
+            return l_isValid
+            break
+    catch jx_N81433
+        jr_caught(jx_N81433)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_ba9b3206e42a927e")), this_v, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DateRangeOrderHistoryView_String_Exception(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_ba9b3206e42a927e")), this_v, jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DateRangeOrderHistoryView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 DateRangeOrderHistoryView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_result = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (((if (DateRangeOrderHistoryView__uget_dateType(this_v) == 0) then 1 else 0) != 0) || (((if (((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) != 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0)
-            jm_append_1__hS(l_result, jr_str(jr_lit("jls_4a559d1fb5e14da6")))
-            if (jexc != 0) then break
-        if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_toDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_append_1__hS(l_result, jr_str(jr_lit("jls_d2368fa4ca39bfda")))
-            if (jexc != 0) then break
-        if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_append_1__hS(l_result, jr_str(jr_lit("jls_18405a6d18e34d9a")))
-            if (jexc != 0) then break
-        return jm_toString_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_result = StringMaker__new_0()
+            if ((if (((if (DateRangeOrderHistoryView__uget_dateType(this_v) == 0) then 1 else 0) != 0) || (((if (((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPELONG()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(DateRangeOrderHistoryView__uget_dateType(this_v), OrderHistoryData__sget_TYPECAESAR()) != 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_result, jr_str(jr_lit("jls_4a559d1fb5e14da6")))
+            if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_toDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_toDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_result, jr_str(jr_lit("jls_d2368fa4ca39bfda")))
+            if ((if ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), DateRangeOrderHistoryView__uget_fromDate(this_v)) != 0) || ((if (jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this_v)) > DateRangeOrderHistoryView__uget_MAXLEN(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_result, jr_str(jr_lit("jls_18405a6d18e34d9a")))
+            return jm_toString_0(l_result)
+            break
+    catch jx_N84116
+        jr_caught(jx_N84116)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_DateRangeOrderHistoryView_String_Exception(DateRangeOrderHistoryView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DateRangeOrderHistoryView__m_getTransformInfoInterface_0 = (this_v) ->

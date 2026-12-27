@@ -28,19 +28,21 @@ AbPathData__sset_instance = (v) ->
     return v
     0
 AbPathData__clinit = ->
+    if (AbPathData__sinit == 2) then return jr_clinitErroneous(jcid_AbPathData)
     if (AbPathData__sinit != 0) then return 0
     AbPathData__sinit := 1
-    Object__clinit()
-    AbPathData__sv_instance := AbPathData__new_0()
+    try
+        Object__clinit()
+        AbPathData__sv_instance := AbPathData__new_0()
+    catch jx_clinit
+        AbPathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbPathData__initFields = (this_v) ->
     AbPathData__uset_EXTENSION_SEP(this_v, jgetf_PERIOD(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     AbPathData__uset_SEPARATORCHAR(this_v, 47)
-    if (jexc != 0) then return 0
     AbPathData__uset_SEPARATOR(this_v, jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 AbPathData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ AbPathData__s_getInstance_0 = ->
     0
 AbPathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbPathData__initFields(this_v)
     return 0
     0
@@ -58,75 +59,55 @@ AbPathData__new_0 = ->
     AbPathData__clinit()
     this_v = jnew(jcid_AbPathData, jsize_AbPathData)
     AbPathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbPathData__m_getExtensionIndex_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
     l_indexOfFileExtensionDelmiter = jm_lastIndexOf_1__hS(l_filePath, AbPathData__uget_EXTENSION_SEP(this_v))
-    if (jexc != 0) then return 0
     l_indexOfLatDelimiter = String__m_lastIndexOfChar_1(l_filePath, AbPathData__uget_SEPARATORCHAR(this_v))
-    if (jexc != 0) then return 0
-    if ((if (l_indexOfFileExtensionDelmiter < 0) then 1 else 0) != 0) then return ((0 - 1))
-    if ((if (l_indexOfFileExtensionDelmiter < l_indexOfLatDelimiter) then 1 else 0) != 0) then return ((0 - 1))
+    if ((if (l_indexOfFileExtensionDelmiter < 0) then 1 else 0) != 0) then return (0 - 1)
+    if ((if (l_indexOfFileExtensionDelmiter < l_indexOfLatDelimiter) then 1 else 0) != 0) then return (0 - 1)
     return l_indexOfFileExtensionDelmiter
     return 0
     0
 AbPathData__m_getExtensionWithDot_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
     l_indexOfFileExtensionDelmiter = jm_getExtensionIndex_1__hS(this_v, l_filePath)
-    if (jexc != 0) then return 0
     l_extension = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0)
-        l_extension = jm_substring_1__hI(l_filePath, l_indexOfFileExtensionDelmiter)
-        if (jexc != 0) then return 0
+    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0) then l_extension = jm_substring_1__hI(l_filePath, l_indexOfFileExtensionDelmiter)
     return l_extension
     return 0
     0
 AbPathData__m_getExtension_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
     l_indexOfFileExtensionDelmiter = jm_getExtensionIndex_1__hS(this_v, l_filePath)
-    if (jexc != 0) then return 0
     l_extension = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0)
-        l_extension = jm_substring_1__hI(l_filePath, ji((l_indexOfFileExtensionDelmiter + 1)))
-        if (jexc != 0) then return 0
+    if ((if (l_indexOfFileExtensionDelmiter >= 0) then 1 else 0) != 0) then l_extension = jm_substring_1__hI(l_filePath, ji((l_indexOfFileExtensionDelmiter + 1)))
     return l_extension
     return 0
     0
 AbPathData__m_getNameFromPath_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_endIndex = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this_v))
-    if (jexc != 0) then return 0
-    if ((if (l_endIndex < 0) then 1 else 0) != 0)
-        l_endIndex = jm_lastIndexOf_1__hU(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
-        if (jexc != 0) then return 0
+    if ((if (l_endIndex < 0) then 1 else 0) != 0) then l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
     if ((if (l_endIndex < 0) then 1 else 0) != 0) then return l_path
     if ((if (jm_length_0(l_path) == ji((l_endIndex + 1))) then 1 else 0) != 0)
         l_categoryName = jm_substring_2__hII(l_path, 0, l_endIndex)
-        if (jexc != 0) then return 0
         return jm_getNameFromPath_1__hS(this_v, l_categoryName)
     else
         l_categoryName = jm_substring_1__hI(l_path, ji((l_endIndex + 1)))
-        if (jexc != 0) then return 0
         return l_categoryName
     return 0
     0
 AbPathData__m_removeNameFromPath_1__pS = (this_v, p_path) ->
     l_path = p_path
     l_endIndex = String__m_lastIndexOfChar_1(l_path, AbPathData__uget_SEPARATORCHAR(this_v))
-    if (jexc != 0) then return 0
-    if ((if (l_endIndex < 0) then 1 else 0) != 0)
-        l_endIndex = jm_lastIndexOf_1__hU(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
-        if (jexc != 0) then return 0
+    if ((if (l_endIndex < 0) then 1 else 0) != 0) then l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0()))
     if ((if (l_endIndex < 0) then 1 else 0) != 0) then return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
     if ((if (jm_length_0(l_path) == ji((l_endIndex + 1))) then 1 else 0) != 0)
         return jm_removeNameFromPath_1__hS(this_v, jm_substring_2__hII(l_path, 0, ji((l_endIndex - 1))))
     else
         l_pathWithoutName = jm_substring_2__hII(l_path, 0, l_endIndex)
-        if (jexc != 0) then return 0
         return l_pathWithoutName
     return 0
     0

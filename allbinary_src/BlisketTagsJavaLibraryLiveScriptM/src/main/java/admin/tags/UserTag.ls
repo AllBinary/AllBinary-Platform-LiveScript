@@ -18,9 +18,14 @@
 # jfield UserTag role enable
 UserTag__sinit = 0
 UserTag__clinit = ->
+    if (UserTag__sinit == 2) then return jr_clinitErroneous(jcid_UserTag)
     if (UserTag__sinit != 0) then return 0
     UserTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        UserTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserTag__initFields = (this_v) ->
@@ -28,47 +33,43 @@ UserTag__initFields = (this_v) ->
     0
 UserTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     UserTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, UserHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, UserHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xUserHelperFactory(this_v, UserHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xUserHelperFactory(this_v, UserHelperFactory__new_0())
     return 0
     0
 UserTag__new_0 = ->
     UserTag__clinit()
     this_v = jnew(jcid_UserTag, jsize_UserTag)
     UserTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserTag__m_setRole_1__pS = (this_v, p_value) ->
     l_value = p_value
     UserTag__uset_role(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), UserRoleData__sget_NAME(), UserTag__uget_role(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 UserTag__m_setEnable_1__pS = (this_v, p_value) ->
     l_value = p_value
     UserTag__uset_enable(this_v, l_value)
     jm_put_2__hSS(jm_getPropertiesHashMap_0(this_v), jgetf_ENABLE(EntryData__s_getInstance_0()), UserTag__uget_enable(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 UserTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if (jm_isEnabled_0(this_v) != 0) then return TableTag__m_doStartTag_0(this_v)
-        return UserTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_isEnabled_0(this_v) != 0) then return TableTag__m_doStartTag_0(this_v)
+            return UserTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N67539
+        jr_caught(jx_N67539)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(UserTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(UserTag__uget_pageContext(this_v), l_e)
         return UserTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

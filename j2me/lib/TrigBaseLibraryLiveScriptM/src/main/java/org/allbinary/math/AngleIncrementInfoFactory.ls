@@ -28,27 +28,29 @@ AngleIncrementInfoFactory__sset_instance = (v) ->
     return v
     0
 AngleIncrementInfoFactory__clinit = ->
+    if (AngleIncrementInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_AngleIncrementInfoFactory)
     if (AngleIncrementInfoFactory__sinit != 0) then return 0
     AngleIncrementInfoFactory__sinit := 1
-    Object__clinit()
-    AngleIncrementInfoFactory__sv_instance := AngleIncrementInfoFactory__new_0()
+    try
+        Object__clinit()
+        AngleIncrementInfoFactory__sv_instance := AngleIncrementInfoFactory__new_0()
+    catch jx_clinit
+        AngleIncrementInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AngleIncrementInfoFactory__initFields = (this_v) ->
     AngleIncrementInfoFactory__uset_angleIncrementInfo(this_v, jr_newArray(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 AngleIncrementInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AngleIncrementInfoFactory__initFields(this_v)
     0
 AngleIncrementInfoFactory__new_0 = ->
     AngleIncrementInfoFactory__clinit()
     this_v = jnew(jcid_AngleIncrementInfoFactory, jsize_AngleIncrementInfoFactory)
     AngleIncrementInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AngleIncrementInfoFactory__s_getInstance_0 = ->
@@ -61,12 +63,9 @@ AngleIncrementInfoFactory__m_getAt_1__pI = (this_v, p_angleIncrement) ->
     l_halfAngleIncrement = (jishr(l_angleIncrement, 1))
     l_angleIncrementInfo = 0
     l_angleIncrementInfoCanBeNull = jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo(this_v), l_halfAngleIncrement)
-    if (jexc != 0) then return 0
     if ((if (l_angleIncrementInfoCanBeNull == 0) then 1 else 0) != 0)
         l_angleIncrementInfo = AngleIncrementInfo__new_1(l_angleIncrement)
-        if (jexc != 0) then return 0
         jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo(this_v), l_halfAngleIncrement, l_angleIncrementInfo)
-        if (jexc != 0) then return 0
         return l_angleIncrementInfo
     else
         l_angleIncrementInfo = l_angleIncrementInfoCanBeNull

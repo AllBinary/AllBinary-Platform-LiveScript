@@ -22,8 +22,14 @@
 # jabstract OrderItemsEntityInterface insert_1
 OrderItemsEntityInterface__sinit = 0
 OrderItemsEntityInterface__clinit = ->
+    if (OrderItemsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_OrderItemsEntityInterface)
     if (OrderItemsEntityInterface__sinit != 0) then return 0
     OrderItemsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OrderItemsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

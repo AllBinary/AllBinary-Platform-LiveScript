@@ -18,9 +18,14 @@
 # jfield BasePathFinderGraphVisitor geographicMapInterface edgeMinimum minPathWeight maxPathWeight
 BasePathFinderGraphVisitor__sinit = 0
 BasePathFinderGraphVisitor__clinit = ->
+    if (BasePathFinderGraphVisitor__sinit == 2) then return jr_clinitErroneous(jcid_BasePathFinderGraphVisitor)
     if (BasePathFinderGraphVisitor__sinit != 0) then return 0
     BasePathFinderGraphVisitor__sinit := 1
-    PathFinderGraphVisitorBase__clinit()
+    try
+        PathFinderGraphVisitorBase__clinit()
+    catch jx_clinit
+        BasePathFinderGraphVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasePathFinderGraphVisitor__initFields = (this_v) ->
@@ -32,7 +37,6 @@ BasePathFinderGraphVisitor__init_4 = (this_v, p_geographicMapInterface, p_edgeMi
     l_minPathWeight = p_minPathWeight
     l_maxPathWeight = p_maxPathWeight
     PathFinderGraphVisitorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     BasePathFinderGraphVisitor__initFields(this_v)
     BasePathFinderGraphVisitor__uset_geographicMapInterface(this_v, l_geographicMapInterface)
     BasePathFinderGraphVisitor__uset_edgeMinimum(this_v, l_edgeMinimum)
@@ -44,35 +48,30 @@ BasePathFinderGraphVisitor__new_4 = (p_geographicMapInterface, p_edgeMinimum, p_
     BasePathFinderGraphVisitor__clinit()
     this_v = jnew(jcid_BasePathFinderGraphVisitor, jsize_BasePathFinderGraphVisitor)
     BasePathFinderGraphVisitor__init_4(this_v, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasePathFinderGraphVisitor__m_visit_3__pOOO = (this_v, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) ->
+BasePathFinderGraphVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = (this_v, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) ->
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     return 0
     0
-BasePathFinderGraphVisitor__m_fixPath_3__pOOO = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) ->
+BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) ->
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_pathList = p_pathList
     l_index = ji((jm_size_0(l_startPathFindingNodeList) - 1))
-    jfirst_N69098 = 1
+    jfirst_N70307 = 1
     loop
-        if (!(jfirst_N69098 != 0)) then l_index = ji((l_index - 1))
-        jfirst_N69098 = 0
+        if (!(jfirst_N70307 != 0)) then l_index = ji((l_index - 1))
+        jfirst_N70307 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         l_startPathFindingNode = jm_get_1__hI(l_startPathFindingNodeList, l_index)
-        if (jexc != 0) then break
-        jm_remove_1__hU(l_pathList, jgetf_geographicMapCellPosition(l_startPathFindingNode))
-        if (jexc != 0) then break
-        jm_addAt_2__hIU(l_pathList, 0, jgetf_geographicMapCellPosition(l_startPathFindingNode))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_remove_1__hO__xGeographicMapCellPosition(l_pathList, jgetf_geographicMapCellPosition(l_startPathFindingNode))
+        jm_addAt_2__hIO__xint_GeographicMapCellPosition(l_pathList, 0, jgetf_geographicMapCellPosition(l_startPathFindingNode))
     return 0
     0
-BasePathFinderGraphVisitor__m_isValid_1__pO = (this_v, p_graphPath) ->
+BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = (this_v, p_graphPath) ->
     l_graphPath = p_graphPath
     if ((if (((if (((if (jm_size_0(jm_getEdgeList_0(l_graphPath)) > BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) then 1 else 0) != 0) && ((if (jm_getWeight_0(l_graphPath) < BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_getWeight_0(l_graphPath) > BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
         return 1
@@ -80,19 +79,12 @@ BasePathFinderGraphVisitor__m_isValid_1__pO = (this_v, p_graphPath) ->
         return 0
     return 0
     0
-BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = (this_v, p_graphPath) ->
+BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = (this_v, p_graphPath) ->
     l_graphPath = p_graphPath
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    if ((if (jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) then 1 else 0) != 0)
-        jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_fc6f49738319b48b")), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath)))))
-        if (jexc != 0) then return 0
-    if ((if (jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) then 1 else 0) != 0)
-        jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_6efc13e1bf6f2f02")), jr_strOfLong(jm_getWeight_0(l_graphPath))))
-        if (jexc != 0) then return 0
-    if ((if (jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) then 1 else 0) != 0)
-        jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_9501c9647bb5268f")), jr_strOfLong(jm_getWeight_0(l_graphPath))))
-        if (jexc != 0) then return 0
+    if ((if (jm_size_0(jm_getEdgeList_0(l_graphPath)) < BasePathFinderGraphVisitor__uget_edgeMinimum(this_v)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_fc6f49738319b48b")), jr_strOfLong(jm_size_0(jm_getEdgeList_0(l_graphPath)))))
+    if ((if (jm_getWeight_0(l_graphPath) <= BasePathFinderGraphVisitor__uget_minPathWeight(this_v)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_6efc13e1bf6f2f02")), jr_strOfLong(jm_getWeight_0(l_graphPath))))
+    if ((if (jm_getWeight_0(l_graphPath) >= BasePathFinderGraphVisitor__uget_maxPathWeight(this_v)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_9501c9647bb5268f")), jr_strOfLong(jm_getWeight_0(l_graphPath))))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

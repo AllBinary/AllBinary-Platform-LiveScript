@@ -17,9 +17,14 @@
 # jclass GraphicsFeature extends Feature
 GraphicsFeature__sinit = 0
 GraphicsFeature__clinit = ->
+    if (GraphicsFeature__sinit == 2) then return jr_clinitErroneous(jcid_GraphicsFeature)
     if (GraphicsFeature__sinit != 0) then return 0
     GraphicsFeature__sinit := 1
-    Feature__clinit()
+    try
+        Feature__clinit()
+    catch jx_clinit
+        GraphicsFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GraphicsFeature__initFields = (this_v) ->
@@ -28,7 +33,6 @@ GraphicsFeature__initFields = (this_v) ->
 GraphicsFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Feature__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     GraphicsFeature__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ GraphicsFeature__new_1 = (p_name) ->
     GraphicsFeature__clinit()
     this_v = jnew(jcid_GraphicsFeature, jsize_GraphicsFeature)
     GraphicsFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

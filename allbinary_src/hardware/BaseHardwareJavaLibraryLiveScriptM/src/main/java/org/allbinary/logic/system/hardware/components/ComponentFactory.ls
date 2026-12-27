@@ -28,51 +28,41 @@ ComponentFactory__sset_instance = (v) ->
     return v
     0
 ComponentFactory__clinit = ->
+    if (ComponentFactory__sinit == 2) then return jr_clinitErroneous(jcid_ComponentFactory)
     if (ComponentFactory__sinit != 0) then return 0
     ComponentFactory__sinit := 1
-    Object__clinit()
-    ComponentFactory__sv_instance := ComponentFactory__new_0()
+    try
+        Object__clinit()
+        ComponentFactory__sv_instance := ComponentFactory__new_0()
+    catch jx_clinit
+        ComponentFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ComponentFactory__initFields = (this_v) ->
     ComponentFactory__uset_VGA(this_v, Component__new_1(jr_str(jr_lit("jls_7fb266fdaec51651"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_IDE(this_v, Component__new_1(jr_str(jr_lit("jls_0a66418f7cb7f7c9"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_SCSI(this_v, Component__new_1(jr_str(jr_lit("jls_aff75f976d752420"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_BRIDGE(this_v, Component__new_1(jr_str(jr_lit("jls_56d4709ddea0ca67"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_ETHERNET(this_v, Component__new_1(jr_str(jr_lit("jls_f0824aa394b8e187"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_USB(this_v, Component__new_1(jr_str(jr_lit("jls_6a53cac1812cba05"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_MULTIMEDIA(this_v, Component__new_1(jr_str(jr_lit("jls_3911281eaa736de7"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_PCI(this_v, Component__new_1(jr_str(jr_lit("jls_b0fdd74390f5f367"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_RAID(this_v, Component__new_1(jr_str(jr_lit("jls_ef232cab0c970a52"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_SMBUS(this_v, Component__new_1(jr_str(jr_lit("jls_cf30440fb9e6f068"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_PIC(this_v, Component__new_1(jr_str(jr_lit("jls_9680a640a99e8536"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_Class(this_v, Component__new_1(jr_str(jr_lit("jls_7833bf6ca9b5efa7"))))
-    if (jexc != 0) then return 0
     ComponentFactory__uset_UNKNOWN(this_v, Component__new_1(jgetf_UNKNOWN(CommonStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 ComponentFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ComponentFactory__initFields(this_v)
     0
 ComponentFactory__new_0 = ->
     ComponentFactory__clinit()
     this_v = jnew(jcid_ComponentFactory, jsize_ComponentFactory)
     ComponentFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ComponentFactory__s_getInstance_0 = ->

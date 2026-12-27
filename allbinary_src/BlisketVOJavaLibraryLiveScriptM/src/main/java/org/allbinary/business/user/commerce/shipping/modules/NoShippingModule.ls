@@ -18,23 +18,24 @@
 # jfield NoShippingModule commonStrings name description
 NoShippingModule__sinit = 0
 NoShippingModule__clinit = ->
+    if (NoShippingModule__sinit == 2) then return jr_clinitErroneous(jcid_NoShippingModule)
     if (NoShippingModule__sinit != 0) then return 0
     NoShippingModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NoShippingModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoShippingModule__initFields = (this_v) ->
     NoShippingModule__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     NoShippingModule__uset_name(this_v, jr_str(jr_lit("jls_604e5bc2f39a7330")))
-    if (jexc != 0) then return 0
     NoShippingModule__uset_description(this_v, jr_str(jr_lit("jls_c73b43c111c91d4a")))
-    if (jexc != 0) then return 0
     return 0
     0
 NoShippingModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NoShippingModule__initFields(this_v)
     return 0
     0
@@ -42,10 +43,9 @@ NoShippingModule__new_0 = ->
     NoShippingModule__clinit()
     this_v = jnew(jcid_NoShippingModule, jsize_NoShippingModule)
     NoShippingModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoShippingModule__m_getCost_1__pO = (this_v, p_order) ->
+NoShippingModule__m_getCost_1__pO__xOrderInterface = (this_v, p_order) ->
     l_order = p_order
     return Money__new_0()
     return 0

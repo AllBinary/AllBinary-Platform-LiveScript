@@ -18,43 +18,41 @@
 # jfield ModifyTable commonStrings tagStrings
 ModifyTable__sinit = 0
 ModifyTable__clinit = ->
+    if (ModifyTable__sinit == 2) then return jr_clinitErroneous(jcid_ModifyTable)
     if (ModifyTable__sinit != 0) then return 0
     ModifyTable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ModifyTable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ModifyTable__initFields = (this_v) ->
     ModifyTable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     ModifyTable__uset_tagStrings(this_v, TagStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ModifyTable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ModifyTable__initFields(this_v)
     0
 ModifyTable__new_0 = ->
     ModifyTable__clinit()
     this_v = jnew(jcid_ModifyTable, jsize_ModifyTable)
     ModifyTable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ModifyTable__m_insert_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ModifyTable__m_delete_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ModifyTable__m_update_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

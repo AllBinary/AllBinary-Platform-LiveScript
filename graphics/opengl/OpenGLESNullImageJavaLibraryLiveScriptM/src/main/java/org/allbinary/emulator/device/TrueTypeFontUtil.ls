@@ -28,15 +28,19 @@ TrueTypeFontUtil__sset_instance = (v) ->
     return v
     0
 TrueTypeFontUtil__clinit = ->
+    if (TrueTypeFontUtil__sinit == 2) then return jr_clinitErroneous(jcid_TrueTypeFontUtil)
     if (TrueTypeFontUtil__sinit != 0) then return 0
     TrueTypeFontUtil__sinit := 1
-    TrueTypeFontUtilBase__clinit()
-    TrueTypeFontUtil__sv_instance := TrueTypeFontUtil__new_0()
+    try
+        TrueTypeFontUtilBase__clinit()
+        TrueTypeFontUtil__sv_instance := TrueTypeFontUtil__new_0()
+    catch jx_clinit
+        TrueTypeFontUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrueTypeFontUtil__initFields = (this_v) ->
     TrueTypeFontUtil__uset_fontImage(this_v, OpenGLESImage__sget_NULL_OPENGL_IMAGE())
-    if (jexc != 0) then return 0
     return 0
     0
 TrueTypeFontUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ TrueTypeFontUtil__s_getInstance_0 = ->
     0
 TrueTypeFontUtil__init_0 = (this_v) ->
     TrueTypeFontUtilBase__init_1(this_v, 1)
-    if (jexc != 0) then return 0
     TrueTypeFontUtil__initFields(this_v)
     return 0
     0
@@ -54,47 +57,41 @@ TrueTypeFontUtil__new_0 = ->
     TrueTypeFontUtil__clinit()
     this_v = jnew(jcid_TrueTypeFontUtil, jsize_TrueTypeFontUtil)
     TrueTypeFontUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TrueTypeFontUtil__m_getAsTextureSize_1__pI = (this_v, p_textureSize) ->
     l_textureSize = p_textureSize
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TrueTypeFontUtil__m_getCellSize_1__pI = (this_v, p_cellSize) ->
     l_cellSize = p_cellSize
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = (this_v, p_filename, p_fontSize, p_cellSize, p_basicColor) ->
+TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor = (this_v, p_filename, p_fontSize, p_cellSize, p_basicColor) ->
     l_filename = p_filename
     l_fontSize = p_fontSize
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TrueTypeFontUtil__m_saveFontAtlasAsFile_0 = (this_v) ->
     return 0
     0
-TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = (this_v, p_gl, p_filename, p_cellSize, p_basicColor) ->
+TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = (this_v, p_gl, p_filename, p_cellSize, p_basicColor) ->
     l_gl = p_gl
     l_filename = p_filename
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TrueTypeFontUtil__m_getFontWidths_2__pSI = (this_v, p_filename, p_fontSize) ->
     l_filename = p_filename
     l_fontSize = p_fontSize
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass ScrollSelectionFormNoneFactory extends Object
 ScrollSelectionFormNoneFactory__sinit = 0
 ScrollSelectionFormNoneFactory__clinit = ->
+    if (ScrollSelectionFormNoneFactory__sinit == 2) then return jr_clinitErroneous(jcid_ScrollSelectionFormNoneFactory)
     if (ScrollSelectionFormNoneFactory__sinit != 0) then return 0
     ScrollSelectionFormNoneFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ScrollSelectionFormNoneFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollSelectionFormNoneFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ScrollSelectionFormNoneFactory__initFields = (this_v) ->
     0
 ScrollSelectionFormNoneFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScrollSelectionFormNoneFactory__initFields(this_v)
     0
 ScrollSelectionFormNoneFactory__new_0 = ->
     ScrollSelectionFormNoneFactory__clinit()
     this_v = jnew(jcid_ScrollSelectionFormNoneFactory, jsize_ScrollSelectionFormNoneFactory)
     ScrollSelectionFormNoneFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScrollSelectionFormNoneFactory__s_getInstance_0 = ->

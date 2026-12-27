@@ -31,8 +31,14 @@
 # jabstract AbeClientInformationInterface toShortString_0
 AbeClientInformationInterface__sinit = 0
 AbeClientInformationInterface__clinit = ->
+    if (AbeClientInformationInterface__sinit == 2) then return jr_clinitErroneous(jcid_AbeClientInformationInterface)
     if (AbeClientInformationInterface__sinit != 0) then return 0
     AbeClientInformationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AbeClientInformationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

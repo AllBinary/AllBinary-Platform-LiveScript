@@ -17,9 +17,14 @@
 # jclass CollidableHelperFactory extends Object
 CollidableHelperFactory__sinit = 0
 CollidableHelperFactory__clinit = ->
+    if (CollidableHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_CollidableHelperFactory)
     if (CollidableHelperFactory__sinit != 0) then return 0
     CollidableHelperFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CollidableHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableHelperFactory__initFields = (this_v) ->
@@ -27,19 +32,17 @@ CollidableHelperFactory__initFields = (this_v) ->
     0
 CollidableHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CollidableHelperFactory__initFields(this_v)
     0
 CollidableHelperFactory__new_0 = ->
     CollidableHelperFactory__clinit()
     this_v = jnew(jcid_CollidableHelperFactory, jsize_CollidableHelperFactory)
     CollidableHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CollidableHelperFactory__s_getInstance_0 = ->
     CollidableHelperFactory__clinit()
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0())) != 0)
         return CollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
     else
         return SourceCollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())

@@ -37,11 +37,16 @@ BasicTextEmailHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 BasicTextEmailHelperFactory__clinit = ->
+    if (BasicTextEmailHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicTextEmailHelperFactory)
     if (BasicTextEmailHelperFactory__sinit != 0) then return 0
     BasicTextEmailHelperFactory__sinit := 1
-    Object__clinit()
-    BasicTextEmailHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_5dcef0b8bf1836ad"))
-    BasicTextEmailHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_952666e3db08f7b5"))
+    try
+        Object__clinit()
+        BasicTextEmailHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_5dcef0b8bf1836ad"))
+        BasicTextEmailHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_952666e3db08f7b5"))
+    catch jx_clinit
+        BasicTextEmailHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTextEmailHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ BasicTextEmailHelperFactory__initFields = (this_v) ->
     0
 BasicTextEmailHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicTextEmailHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ BasicTextEmailHelperFactory__new_0 = ->
     BasicTextEmailHelperFactory__clinit()
     this_v = jnew(jcid_BasicTextEmailHelperFactory, jsize_BasicTextEmailHelperFactory)
     BasicTextEmailHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicTextEmailHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+BasicTextEmailHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(BasicTextEmailHelperFactory__uget_FACTORYNAME(this_v), BasicTextEmailHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(BasicTextEmailHelperFactory__uget_FACTORYNAME(this_v), BasicTextEmailHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

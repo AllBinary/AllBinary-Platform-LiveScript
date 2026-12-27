@@ -28,15 +28,19 @@ ValidationOnlyTempUtil__sset_instance = (v) ->
     return v
     0
 ValidationOnlyTempUtil__clinit = ->
+    if (ValidationOnlyTempUtil__sinit == 2) then return jr_clinitErroneous(jcid_ValidationOnlyTempUtil)
     if (ValidationOnlyTempUtil__sinit != 0) then return 0
     ValidationOnlyTempUtil__sinit := 1
-    Object__clinit()
-    ValidationOnlyTempUtil__sv_instance := ValidationOnlyTempUtil__new_0()
+    try
+        Object__clinit()
+        ValidationOnlyTempUtil__sv_instance := ValidationOnlyTempUtil__new_0()
+    catch jx_clinit
+        ValidationOnlyTempUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidationOnlyTempUtil__initFields = (this_v) ->
     ValidationOnlyTempUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ValidationOnlyTempUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ ValidationOnlyTempUtil__s_getInstance_0 = ->
     0
 ValidationOnlyTempUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ValidationOnlyTempUtil__initFields(this_v)
     return 0
     0
@@ -54,28 +57,24 @@ ValidationOnlyTempUtil__new_0 = ->
     ValidationOnlyTempUtil__clinit()
     this_v = jnew(jcid_ValidationOnlyTempUtil, jsize_ValidationOnlyTempUtil)
     ValidationOnlyTempUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ValidationOnlyTempUtil__m_view_1__pO = (this_v, p_validationComponentInterface) ->
+ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = (this_v, p_validationComponentInterface) ->
     l_validationComponentInterface = p_validationComponentInterface
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(ValidationOnlyTempUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(jm_getTransformInfoInterface_0(l_validationComponentInterface))), this_v, jr_str(jr_lit("jls_6080306ba09febb0")))
-            if (jexc != 0) then break
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ValidationOnlyTempUtil_String(ValidationOnlyTempUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(jm_getTransformInfoInterface_0(l_validationComponentInterface))), this_v, jr_str(jr_lit("jls_6080306ba09febb0")))
+            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            break
+    catch jx_N69103
+        jr_caught(jx_N69103)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ValidationOnlyTempUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ValidationOnlyTempUtil_String_Exception(ValidationOnlyTempUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

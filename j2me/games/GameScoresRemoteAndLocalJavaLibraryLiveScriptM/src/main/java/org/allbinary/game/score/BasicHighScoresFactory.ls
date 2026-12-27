@@ -18,33 +18,30 @@
 # jfield BasicHighScoresFactory logUtil abeClientInformation softwareInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES WORLD_TOP_SCORES FETCH
 BasicHighScoresFactory__sinit = 0
 BasicHighScoresFactory__clinit = ->
+    if (BasicHighScoresFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicHighScoresFactory)
     if (BasicHighScoresFactory__sinit != 0) then return 0
     BasicHighScoresFactory__sinit := 1
-    HighScoresBase__clinit()
+    try
+        HighScoresBase__clinit()
+    catch jx_clinit
+        BasicHighScoresFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicHighScoresFactory__initFields = (this_v) ->
     BasicHighScoresFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_highScoresArray(this_v, jr_newArray(2))
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_TOP(this_v, jr_str(jr_lit("jls_b5b273408b7f9cc6")))
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_SCORES(this_v, jr_str(jr_lit("jls_611583fa4fc1944d")))
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_PERSONAL_HIGH_SCORES(this_v, jr_str(jr_lit("jls_20bf5768dbe35235")))
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_WORLD_TOP_SCORES(this_v, jr_str(jr_lit("jls_93097805faa18eaa")))
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__uset_FETCH(this_v, jr_str(jr_lit("jls_62ed59126a358993")))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHighScoresFactory__init_2 = (this_v, p_abeClientInformation, p_softwareInformation) ->
     l_abeClientInformation = p_abeClientInformation
     l_softwareInformation = p_softwareInformation
     HighScoresBase__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicHighScoresFactory__initFields(this_v)
     BasicHighScoresFactory__uset_abeClientInformation(this_v, l_abeClientInformation)
     BasicHighScoresFactory__uset_softwareInformation(this_v, l_softwareInformation)
@@ -54,24 +51,20 @@ BasicHighScoresFactory__new_2 = (p_abeClientInformation, p_softwareInformation) 
     BasicHighScoresFactory__clinit()
     this_v = jnew(jcid_BasicHighScoresFactory, jsize_BasicHighScoresFactory)
     BasicHighScoresFactory__init_2(this_v, p_abeClientInformation, p_softwareInformation)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicHighScoresFactory__m_fetchHighScores_2__pOO = (this_v, p_gameInfo, p_highScoresResultsListener) ->
+BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = (this_v, p_gameInfo, p_highScoresResultsListener) ->
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
-    jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_4ee62af9d74c17e0")), this_v, BasicHighScoresFactory__uget_FETCH(this_v))
-    if (jexc != 0) then return 0
-    jm_fetchHighScoresPreload_3__hOOZ(this_v, l_gameInfo, l_highScoresResultsListener, 1)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_BasicHighScoresFactory_String(BasicHighScoresFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_4ee62af9d74c17e0")), this_v, BasicHighScoresFactory__uget_FETCH(this_v))
+    jm_fetchHighScoresPreload_3__hOOZ__xGameInfo_HighScoresResultsListener_boolean(this_v, l_gameInfo, l_highScoresResultsListener, 1)
     return 0
     0
-BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = (this_v, p_gameInfo, p_highScoresResultsListener, p_preload) ->
+BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = (this_v, p_gameInfo, p_highScoresResultsListener, p_preload) ->
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
     l_preload = p_preload
-    jm_runTask_1__hO(SecondaryThreadPool__s_getInstance_0(), BasicHighScoresFactory_1__new_4(this_v, l_gameInfo, l_preload, l_highScoresResultsListener))
-    if (jexc != 0) then return 0
+    jm_runTask_1__hO__xARunnable(SecondaryThreadPool__s_getInstance_0(), BasicHighScoresFactory_1__new_4(this_v, l_gameInfo, l_preload, l_highScoresResultsListener))
     return 0
     0
 BasicHighScoresFactory__m_createHighScoresHelper_0 = (this_v) ->
@@ -101,45 +94,34 @@ BasicHighScoresFactory_1__new_4 = (p_jouter, p_c_gameInfo, p_c_preload, p_c_high
     BasicHighScoresFactory_1__uset_c_preload(this_v, p_c_preload)
     BasicHighScoresFactory_1__uset_c_highScoresResultsListener(this_v, p_c_highScoresResultsListener)
     ARunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicHighScoresFactory_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicHighScoresFactory_1__m_run_0 = (this_v) ->
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        jm_putF_3__hSOS(l_logUtil, jgetf_START(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v))
-        if (jexc != 0) then break
-        jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(this_v), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(BasicHighScoresFactory_1__uget_abeClientInformation(this_v), BasicHighScoresFactory_1__uget_c_gameInfo(this_v), BasicHighScoresFactory_1__uget_TOP(this_v), BasicHighScoresFactory_1__uget_PERSONAL_HIGH_SCORES(this_v), BasicHighScoresFactory_1__uget_SCORES(this_v), ScoreComparator__new_1(1)))
-        if (jexc != 0) then break
-        l_gameType = jm_getGameType_0(BasicHighScoresFactory_1__uget_c_gameInfo(this_v))
-        if (jexc != 0) then break
-        l_gameTypeFactory = GameTypeFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_gameInfo2 = BasicHighScoresFactory_1__uget_c_gameInfo(this_v)
-        if ((if (((if (l_gameType == jgetf_SINGLE_PLAYER(l_gameTypeFactory)) then 1 else 0) != 0) || ((if (l_gameType == jgetf_BOT(l_gameTypeFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
-            l_gameInfo2 = jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0())
-            if (jexc != 0) then break
-        else if ((if (l_gameType == jgetf_MULTI_PLAYER(l_gameTypeFactory)) then 1 else 0) != 0)
-            l_gameInfo2 = jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0())
-            if (jexc != 0) then break
-        jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(this_v), 1, RemoteHighScores__s_getInstancePreload_7__hOOOSSUZ(BasicHighScoresFactory_1__uget_abeClientInformation(this_v), BasicHighScoresFactory_1__uget_softwareInformation(this_v), l_gameInfo2, BasicHighScoresFactory_1__uget_WORLD_TOP_SCORES(this_v), BasicHighScoresFactory_1__uget_SCORES(this_v), jgetf_FALSE(BooleanFactory__s_getInstance_0()), BasicHighScoresFactory_1__uget_c_preload(this_v)))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(l_logUtil, jgetf_END(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v))
-        if (jexc != 0) then break
-        jsetf_highScoresArray(LastFetchHighScoresFactory__s_getInstance_0(), BasicHighScoresFactory_1__uget_highScoresArray(this_v))
-        if (jexc != 0) then break
-        jm_setHighScoresArray_1__hA(BasicHighScoresFactory_1__uget_c_highScoresResultsListener(this_v), BasicHighScoresFactory_1__uget_highScoresArray(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS(l_logUtil, jgetf_START(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v))
+            jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(this_v), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO__xAbeClientInformationInterface_GameInfo_String_String_String_ScoreComparator(BasicHighScoresFactory_1__uget_abeClientInformation(this_v), BasicHighScoresFactory_1__uget_c_gameInfo(this_v), BasicHighScoresFactory_1__uget_TOP(this_v), BasicHighScoresFactory_1__uget_PERSONAL_HIGH_SCORES(this_v), BasicHighScoresFactory_1__uget_SCORES(this_v), ScoreComparator__new_1(1)))
+            l_gameType = jm_getGameType_0(BasicHighScoresFactory_1__uget_c_gameInfo(this_v))
+            l_gameTypeFactory = GameTypeFactory__s_getInstance_0()
+            l_gameInfo2 = BasicHighScoresFactory_1__uget_c_gameInfo(this_v)
+            if ((if (((if (l_gameType == jgetf_SINGLE_PLAYER(l_gameTypeFactory)) then 1 else 0) != 0) || ((if (l_gameType == jgetf_BOT(l_gameTypeFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
+                l_gameInfo2 = jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0())
+            else if ((if (l_gameType == jgetf_MULTI_PLAYER(l_gameTypeFactory)) then 1 else 0) != 0)
+                l_gameInfo2 = jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0())
+            jr_aset(BasicHighScoresFactory_1__uget_highScoresArray(this_v), 1, RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ__xAbeClientInformationInterface_SoftwareInformation_GameInfo_String_String_Boolean_boolean(BasicHighScoresFactory_1__uget_abeClientInformation(this_v), BasicHighScoresFactory_1__uget_softwareInformation(this_v), l_gameInfo2, BasicHighScoresFactory_1__uget_WORLD_TOP_SCORES(this_v), BasicHighScoresFactory_1__uget_SCORES(this_v), jgetf_FALSE(BooleanFactory__s_getInstance_0()), BasicHighScoresFactory_1__uget_c_preload(this_v)))
+            jm_putF_3__hSOS(l_logUtil, jgetf_END(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v))
+            jsetf_highScoresArray(LastFetchHighScoresFactory__s_getInstance_0(), BasicHighScoresFactory_1__uget_highScoresArray(this_v))
+            jm_setHighScoresArray_1__hA__xHighScoresA(BasicHighScoresFactory_1__uget_c_highScoresResultsListener(this_v), BasicHighScoresFactory_1__uget_highScoresArray(this_v))
+            break
+    catch jx_N70877
+        jr_caught(jx_N70877)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(l_logUtil, jgetf_EXCEPTION(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO(l_logUtil, jgetf_EXCEPTION(BasicHighScoresFactory_1__uget_commonStrings(this_v)), this_v, BasicHighScoresFactory_1__uget_FETCH(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

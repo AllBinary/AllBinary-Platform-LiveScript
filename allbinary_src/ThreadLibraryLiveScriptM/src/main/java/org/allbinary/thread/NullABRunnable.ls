@@ -27,10 +27,15 @@ NullABRunnable__sset_instance = (v) ->
     return v
     0
 NullABRunnable__clinit = ->
+    if (NullABRunnable__sinit == 2) then return jr_clinitErroneous(jcid_NullABRunnable)
     if (NullABRunnable__sinit != 0) then return 0
     NullABRunnable__sinit := 1
-    ABRunnable__clinit()
-    NullABRunnable__sv_instance := NullABRunnable__new_0()
+    try
+        ABRunnable__clinit()
+        NullABRunnable__sv_instance := NullABRunnable__new_0()
+    catch jx_clinit
+        NullABRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullABRunnable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullABRunnable__initFields = (this_v) ->
     0
 NullABRunnable__init_0 = (this_v) ->
     ABRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullABRunnable__initFields(this_v)
     0
 NullABRunnable__new_0 = ->
     NullABRunnable__clinit()
     this_v = jnew(jcid_NullABRunnable, jsize_NullABRunnable)
     NullABRunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullABRunnable__s_getInstance_0 = ->

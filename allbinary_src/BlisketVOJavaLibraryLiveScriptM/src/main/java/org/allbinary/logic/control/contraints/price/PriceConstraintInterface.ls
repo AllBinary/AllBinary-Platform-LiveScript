@@ -17,8 +17,14 @@
 # jinterface PriceConstraintInterface extends MinMaxDoubleConstraintInterface
 PriceConstraintInterface__sinit = 0
 PriceConstraintInterface__clinit = ->
+    if (PriceConstraintInterface__sinit == 2) then return jr_clinitErroneous(jcid_PriceConstraintInterface)
     if (PriceConstraintInterface__sinit != 0) then return 0
     PriceConstraintInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PriceConstraintInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

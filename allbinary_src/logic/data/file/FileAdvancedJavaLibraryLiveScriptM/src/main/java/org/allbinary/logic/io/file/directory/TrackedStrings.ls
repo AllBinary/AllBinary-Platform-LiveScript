@@ -28,47 +28,39 @@ TrackedStrings__sset_instance = (v) ->
     return v
     0
 TrackedStrings__clinit = ->
+    if (TrackedStrings__sinit == 2) then return jr_clinitErroneous(jcid_TrackedStrings)
     if (TrackedStrings__sinit != 0) then return 0
     TrackedStrings__sinit := 1
-    Object__clinit()
-    TrackedStrings__sv_instance := TrackedStrings__new_0()
+    try
+        Object__clinit()
+        TrackedStrings__sv_instance := TrackedStrings__new_0()
+    catch jx_clinit
+        TrackedStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TrackedStrings__initFields = (this_v) ->
     TrackedStrings__uset_TARGET_PATH_WINDOWS(this_v, jr_str(jr_lit("jls_04f3b2651c0bab80")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_TARGET_PATH_UNIX(this_v, jr_str(jr_lit("jls_9d7b1e091e4ce6e4")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_HTML_TEMP(this_v, jr_str(jr_lit("jls_b30c4d24bc43a359")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_APPLICATION(this_v, jr_str(jr_lit("jls_cc948a6c8608bed9")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_APP(this_v, jr_str(jr_lit("jls_2d0135b9316ac2c4")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_GIT_COMMAND(this_v, jr_str(jr_lit("jls_4a15d3dde540c07b")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_CHANGE_DIRECTORY_OPTION(this_v, jr_str(jr_lit("jls_31922d04b4b440e5")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_LIST_FILES_COMMAND(this_v, jr_str(jr_lit("jls_c878ee65c660d6b0")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_ERROR_UNMATCH_OPTION(this_v, jr_str(jr_lit("jls_19f56d44493d0a66")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_PATHSPEC_SEPARATOR(this_v, jr_str(jr_lit("jls_4baa2c81dce560e8")))
-    if (jexc != 0) then return 0
     TrackedStrings__uset_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(this_v, jr_str(jr_lit("jls_0ddc20dd1d65b373")))
-    if (jexc != 0) then return 0
     return 0
     0
 TrackedStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TrackedStrings__initFields(this_v)
     0
 TrackedStrings__new_0 = ->
     TrackedStrings__clinit()
     this_v = jnew(jcid_TrackedStrings, jsize_TrackedStrings)
     TrackedStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TrackedStrings__s_getInstance_0 = ->

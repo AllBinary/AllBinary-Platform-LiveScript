@@ -18,9 +18,14 @@
 # jfield NativeLibraryHelper library
 NativeLibraryHelper__sinit = 0
 NativeLibraryHelper__clinit = ->
+    if (NativeLibraryHelper__sinit == 2) then return jr_clinitErroneous(jcid_NativeLibraryHelper)
     if (NativeLibraryHelper__sinit != 0) then return 0
     NativeLibraryHelper__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NativeLibraryHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NativeLibraryHelper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ NativeLibraryHelper__initFields = (this_v) ->
 NativeLibraryHelper__init_1 = (this_v, p_library) ->
     l_library = p_library
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NativeLibraryHelper__initFields(this_v)
     NativeLibraryHelper__uset_library(this_v, l_library)
     return 0
@@ -38,12 +42,10 @@ NativeLibraryHelper__new_1 = (p_library) ->
     NativeLibraryHelper__clinit()
     this_v = jnew(jcid_NativeLibraryHelper, jsize_NativeLibraryHelper)
     NativeLibraryHelper__init_1(this_v, p_library)
-    if (jexc != 0) then return 0
     return this_v
     0
 NativeLibraryHelper__m_load_0 = (this_v) ->
     System__s_loadLibrary_1__hS(NativeLibraryHelper__uget_library(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

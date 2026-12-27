@@ -28,33 +28,32 @@ BasicColorUtil__sset_instance = (v) ->
     return v
     0
 BasicColorUtil__clinit = ->
+    if (BasicColorUtil__sinit == 2) then return jr_clinitErroneous(jcid_BasicColorUtil)
     if (BasicColorUtil__sinit != 0) then return 0
     BasicColorUtil__sinit := 1
-    Object__clinit()
-    BasicColorUtil__sv_instance := BasicColorUtil__new_0()
+    try
+        Object__clinit()
+        BasicColorUtil__sv_instance := BasicColorUtil__new_0()
+    catch jx_clinit
+        BasicColorUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicColorUtil__initFields = (this_v) ->
     BasicColorUtil__uset_ZERO_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     BasicColorUtil__uset_ALPHA(this_v, ji(4278190080))
-    if (jexc != 0) then return 0
     BasicColorUtil__uset_isAlpha(this_v, 1)
-    if (jexc != 0) then return 0
     BasicColorUtil__uset_ffOpaque(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 BasicColorUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicColorUtil__initFields(this_v)
     0
 BasicColorUtil__new_0 = ->
     BasicColorUtil__clinit()
     this_v = jnew(jcid_BasicColorUtil, jsize_BasicColorUtil)
     BasicColorUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicColorUtil__s_getInstance_0 = ->
@@ -69,9 +68,9 @@ BasicColorUtil__m_getRGB_3__pIII = (this_v, p_red, p_green, p_blue) ->
     l_value = 0
     if (BasicColorUtil__uget_isAlpha(this_v) != 0)
         if (BasicColorUtil__uget_ffOpaque(this_v) != 0) then l_value = BasicColorUtil__uget_ALPHA(this_v)
-    l_value = (jr_or((jishl(l_red, 16)), l_value))
-    l_value = (jr_or((jishl(l_green, 8)), l_value))
-    l_value = (jr_or(l_blue, l_value))
+    l_value = jr_or((jishl(l_red, 16)), l_value)
+    l_value = jr_or((jishl(l_green, 8)), l_value)
+    l_value = jr_or(l_blue, l_value)
     return l_value
     return 0
     0
@@ -80,18 +79,18 @@ BasicColorUtil__m_getARGB_4__pIIII = (this_v, p_alphaValue, p_r, p_g, p_b) ->
     l_r = p_r
     l_g = p_g
     l_b = p_b
-    return ji((ji((ji((((jr_and((jishl(l_alphaValue, 24)), BasicColorUtil__uget_ALPHA(this_v)))) + ((jr_and((jishl(l_r, 16)), 16711680))))) + ((jr_and((jishl(l_g, 8)), 65280))))) + ((jr_and(l_b, 255)))))
+    return ji((ji((ji(((jr_and((jishl(l_alphaValue, 24)), BasicColorUtil__uget_ALPHA(this_v))) + (jr_and((jishl(l_r, 16)), 16711680)))) + (jr_and((jishl(l_g, 8)), 65280)))) + (jr_and(l_b, 255))))
     return 0
     0
 BasicColorUtil__m_get_2__pII = (this_v, p_alphaValue, p_color) ->
     l_alphaValue = p_alphaValue
     l_color = p_color
-    return ji((((jr_and((jishl(l_alphaValue, 24)), BasicColorUtil__uget_ALPHA(this_v)))) + l_color))
+    return ji(((jr_and((jishl(l_alphaValue, 24)), BasicColorUtil__uget_ALPHA(this_v))) + l_color))
     return 0
     0
 BasicColorUtil__m_invert_1__pI = (this_v, p_color) ->
     l_color = p_color
-    return (jr_or((ji((16777215 - l_color))), BasicColorUtil__uget_ALPHA(this_v)))
+    return jr_or((ji((16777215 - l_color))), BasicColorUtil__uget_ALPHA(this_v))
     return 0
     0
 

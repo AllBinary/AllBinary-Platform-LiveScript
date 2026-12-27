@@ -28,15 +28,19 @@ AndroidSystemProperties__sset_SINGLETON = (v) ->
     return v
     0
 AndroidSystemProperties__clinit = ->
+    if (AndroidSystemProperties__sinit == 2) then return jr_clinitErroneous(jcid_AndroidSystemProperties)
     if (AndroidSystemProperties__sinit != 0) then return 0
     AndroidSystemProperties__sinit := 1
-    Object__clinit()
-    AndroidSystemProperties__sv_SINGLETON := AndroidSystemProperties__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        AndroidSystemProperties__sv_SINGLETON := AndroidSystemProperties__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+    catch jx_clinit
+        AndroidSystemProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidSystemProperties__initFields = (this_v) ->
     AndroidSystemProperties__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidSystemProperties__s_getInstance_0 = ->
@@ -47,7 +51,6 @@ AndroidSystemProperties__s_getInstance_0 = ->
 AndroidSystemProperties__init_1 = (this_v, p_context) ->
     l_context = p_context
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AndroidSystemProperties__initFields(this_v)
     return 0
     0
@@ -55,7 +58,6 @@ AndroidSystemProperties__new_1 = (p_context) ->
     AndroidSystemProperties__clinit()
     this_v = jnew(jcid_AndroidSystemProperties, jsize_AndroidSystemProperties)
     AndroidSystemProperties__init_1(this_v, p_context)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidSystemProperties__m_getDeviceId_0 = (this_v) ->
@@ -111,11 +113,11 @@ AndroidSystemProperties__m_getVoiceMailNumber_0 = (this_v) ->
     return 0
     0
 AndroidSystemProperties__m_getNetworkType_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 AndroidSystemProperties__m_getPhoneType_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 AndroidSystemProperties__m_getBoard_0 = (this_v) ->

@@ -27,10 +27,15 @@ SimulatedBuildingPropertiesFactory__sset_instanceC = (v) ->
     return v
     0
 SimulatedBuildingPropertiesFactory__clinit = ->
+    if (SimulatedBuildingPropertiesFactory__sinit == 2) then return jr_clinitErroneous(jcid_SimulatedBuildingPropertiesFactory)
     if (SimulatedBuildingPropertiesFactory__sinit != 0) then return 0
     SimulatedBuildingPropertiesFactory__sinit := 1
-    BuildingPropertiesFactory__clinit()
-    SimulatedBuildingPropertiesFactory__sv_instanceC := SimulatedBuildingPropertiesFactory__new_0()
+    try
+        BuildingPropertiesFactory__clinit()
+        SimulatedBuildingPropertiesFactory__sv_instanceC := SimulatedBuildingPropertiesFactory__new_0()
+    catch jx_clinit
+        SimulatedBuildingPropertiesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimulatedBuildingPropertiesFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SimulatedBuildingPropertiesFactory__initFields = (this_v) ->
     0
 SimulatedBuildingPropertiesFactory__init_0 = (this_v) ->
     BuildingPropertiesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return SimulatedBuildingPropertiesFactory__initFields(this_v)
     0
 SimulatedBuildingPropertiesFactory__new_0 = ->
     SimulatedBuildingPropertiesFactory__clinit()
     this_v = jnew(jcid_SimulatedBuildingPropertiesFactory, jsize_SimulatedBuildingPropertiesFactory)
     SimulatedBuildingPropertiesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SimulatedBuildingPropertiesFactory__s_getInstance_0 = ->
@@ -53,20 +56,19 @@ SimulatedBuildingPropertiesFactory__s_getInstance_0 = ->
     return SimulatedBuildingPropertiesFactory__sget_instanceC()
     return 0
     0
-SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO = (this_v, p_buildingLayer) ->
+SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     return 0
     return 0
     0
-SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO = (this_v, p_buildingLayer) ->
+SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     l_damageFloaters = DamageFloaters__s_getInstance_0()
-    if (jexc != 0) then return 0
     SimulatedBuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this_v, l_damageFloaters)
     return l_damageFloaters
     return 0
     0
-SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO = (this_v, p_buildingLayer) ->
+SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     return NullPaintable__s_getInstance_0()
     return 0
@@ -75,7 +77,7 @@ SimulatedBuildingPropertiesFactory__m_getHashtable_0 = (this_v) ->
     return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
     return 0
     0
-SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO = (this_v, p_buildingLayer) ->
+SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer = (this_v, p_buildingLayer) ->
     l_buildingLayer = p_buildingLayer
     return TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0())
     return 0

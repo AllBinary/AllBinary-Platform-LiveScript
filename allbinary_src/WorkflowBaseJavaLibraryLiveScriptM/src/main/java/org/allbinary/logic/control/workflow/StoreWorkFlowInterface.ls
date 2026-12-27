@@ -18,8 +18,14 @@
 # jabstract StoreWorkFlowInterface getStoreName_0
 StoreWorkFlowInterface__sinit = 0
 StoreWorkFlowInterface__clinit = ->
+    if (StoreWorkFlowInterface__sinit == 2) then return jr_clinitErroneous(jcid_StoreWorkFlowInterface)
     if (StoreWorkFlowInterface__sinit != 0) then return 0
     StoreWorkFlowInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StoreWorkFlowInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

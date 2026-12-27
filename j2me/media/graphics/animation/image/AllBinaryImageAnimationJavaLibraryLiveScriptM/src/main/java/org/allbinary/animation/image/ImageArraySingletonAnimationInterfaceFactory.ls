@@ -17,9 +17,14 @@
 # jclass ImageArraySingletonAnimationInterfaceFactory extends SingletonAnimationInterfaceFactory
 ImageArraySingletonAnimationInterfaceFactory__sinit = 0
 ImageArraySingletonAnimationInterfaceFactory__clinit = ->
+    if (ImageArraySingletonAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_ImageArraySingletonAnimationInterfaceFactory)
     if (ImageArraySingletonAnimationInterfaceFactory__sinit != 0) then return 0
     ImageArraySingletonAnimationInterfaceFactory__sinit := 1
-    SingletonAnimationInterfaceFactory__clinit()
+    try
+        SingletonAnimationInterfaceFactory__clinit()
+    catch jx_clinit
+        ImageArraySingletonAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArraySingletonAnimationInterfaceFactory__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ImageArraySingletonAnimationInterfaceFactory__initFields = (this_v) ->
 ImageArraySingletonAnimationInterfaceFactory__init_1 = (this_v, p_imageArray) ->
     l_imageArray = p_imageArray
     SingletonAnimationInterfaceFactory__init_1(this_v, ImageArrayAnimation__new_2(l_imageArray, AnimationBehavior__s_getInstance_0()))
-    if (jexc != 0) then return 0
     ImageArraySingletonAnimationInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ ImageArraySingletonAnimationInterfaceFactory__new_1 = (p_imageArray) ->
     ImageArraySingletonAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_ImageArraySingletonAnimationInterfaceFactory, jsize_ImageArraySingletonAnimationInterfaceFactory)
     ImageArraySingletonAnimationInterfaceFactory__init_1(this_v, p_imageArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 

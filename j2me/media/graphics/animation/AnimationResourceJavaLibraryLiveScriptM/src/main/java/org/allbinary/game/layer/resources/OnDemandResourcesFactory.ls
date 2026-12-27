@@ -17,9 +17,14 @@
 # jclass OnDemandResourcesFactory extends Object
 OnDemandResourcesFactory__sinit = 0
 OnDemandResourcesFactory__clinit = ->
+    if (OnDemandResourcesFactory__sinit == 2) then return jr_clinitErroneous(jcid_OnDemandResourcesFactory)
     if (OnDemandResourcesFactory__sinit != 0) then return 0
     OnDemandResourcesFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OnDemandResourcesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OnDemandResourcesFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ OnDemandResourcesFactory__initFields = (this_v) ->
     0
 OnDemandResourcesFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OnDemandResourcesFactory__initFields(this_v)
     0
 OnDemandResourcesFactory__new_0 = ->
     OnDemandResourcesFactory__clinit()
     this_v = jnew(jcid_OnDemandResourcesFactory, jsize_OnDemandResourcesFactory)
     OnDemandResourcesFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OnDemandResourcesFactory__m_size_0 = (this_v) ->

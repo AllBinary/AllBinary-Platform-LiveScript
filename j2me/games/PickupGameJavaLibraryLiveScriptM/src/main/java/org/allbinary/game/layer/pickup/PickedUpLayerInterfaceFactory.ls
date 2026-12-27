@@ -18,9 +18,14 @@
 # jfield PickedUpLayerInterfaceFactory pickedUpLayerType iconLayer animationInterface
 PickedUpLayerInterfaceFactory__sinit = 0
 PickedUpLayerInterfaceFactory__clinit = ->
+    if (PickedUpLayerInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_PickedUpLayerInterfaceFactory)
     if (PickedUpLayerInterfaceFactory__sinit != 0) then return 0
     PickedUpLayerInterfaceFactory__sinit := 1
-    PickedUpLayerInterfaceFactoryBase__clinit()
+    try
+        PickedUpLayerInterfaceFactoryBase__clinit()
+    catch jx_clinit
+        PickedUpLayerInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickedUpLayerInterfaceFactory__initFields = (this_v) ->
@@ -31,7 +36,6 @@ PickedUpLayerInterfaceFactory__init_3 = (this_v, p_pickeUpLayerType, p_iconLayer
     l_iconLayer = p_iconLayer
     l_animationInterface = p_animationInterface
     PickedUpLayerInterfaceFactoryBase__init_0(this_v)
-    if (jexc != 0) then return 0
     PickedUpLayerInterfaceFactory__initFields(this_v)
     PickedUpLayerInterfaceFactory__uset_pickedUpLayerType(this_v, l_pickeUpLayerType)
     PickedUpLayerInterfaceFactory__uset_animationInterface(this_v, l_animationInterface)
@@ -42,7 +46,6 @@ PickedUpLayerInterfaceFactory__new_3 = (p_pickeUpLayerType, p_iconLayer, p_anima
     PickedUpLayerInterfaceFactory__clinit()
     this_v = jnew(jcid_PickedUpLayerInterfaceFactory, jsize_PickedUpLayerInterfaceFactory)
     PickedUpLayerInterfaceFactory__init_3(this_v, p_pickeUpLayerType, p_iconLayer, p_animationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 PickedUpLayerInterfaceFactory__m_getIconLayer_0 = (this_v) ->

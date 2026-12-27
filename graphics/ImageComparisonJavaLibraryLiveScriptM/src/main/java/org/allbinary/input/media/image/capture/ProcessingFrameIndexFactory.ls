@@ -27,10 +27,15 @@ ProcessingFrameIndexFactory__sset_currentFrame = (v) ->
     return v
     0
 ProcessingFrameIndexFactory__clinit = ->
+    if (ProcessingFrameIndexFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProcessingFrameIndexFactory)
     if (ProcessingFrameIndexFactory__sinit != 0) then return 0
     ProcessingFrameIndexFactory__sinit := 1
-    Object__clinit()
-    ProcessingFrameIndexFactory__sv_currentFrame := 0
+    try
+        Object__clinit()
+        ProcessingFrameIndexFactory__sv_currentFrame := 0
+    catch jx_clinit
+        ProcessingFrameIndexFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProcessingFrameIndexFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ ProcessingFrameIndexFactory__initFields = (this_v) ->
     0
 ProcessingFrameIndexFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProcessingFrameIndexFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ ProcessingFrameIndexFactory__new_0 = ->
     ProcessingFrameIndexFactory__clinit()
     this_v = jnew(jcid_ProcessingFrameIndexFactory, jsize_ProcessingFrameIndexFactory)
     ProcessingFrameIndexFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProcessingFrameIndexFactory__s_next_0 = ->

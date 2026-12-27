@@ -27,10 +27,15 @@ HardwareFactory__sset_instance = (v) ->
     return v
     0
 HardwareFactory__clinit = ->
+    if (HardwareFactory__sinit == 2) then return jr_clinitErroneous(jcid_HardwareFactory)
     if (HardwareFactory__sinit != 0) then return 0
     HardwareFactory__sinit := 1
-    Object__clinit()
-    HardwareFactory__sv_instance := HardwareFactory__new_0()
+    try
+        Object__clinit()
+        HardwareFactory__sv_instance := HardwareFactory__new_0()
+    catch jx_clinit
+        HardwareFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HardwareFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ HardwareFactory__s_getInstance_0 = ->
     0
 HardwareFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HardwareFactory__initFields(this_v)
     return 0
     0
@@ -51,28 +55,27 @@ HardwareFactory__new_0 = ->
     HardwareFactory__clinit()
     this_v = jnew(jcid_HardwareFactory, jsize_HardwareFactory)
     HardwareFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HardwareFactory__s_getInstance_1__pO = (p_os) ->
     HardwareFactory__clinit()
     l_os = p_os
-    loop
-        l_operatingSystems = OperatingSystems__s_getInstance_0()
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0) then 1 else 0) != 0)
-            return LinuxHardware__new_0()
-        else if ((if (jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0) then 1 else 0) != 0)
-            return WindowsHardware__new_0()
-        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_operatingSystems = OperatingSystems__s_getInstance_0()
+            if ((if (jm_compareTo_1__hS(jm_getName_0(l_os), jgetf_LINUX(l_operatingSystems)) == 0) then 1 else 0) != 0)
+                return LinuxHardware__new_0()
+            else if ((if (jm_indexOf_1__hS(jm_getName_0(l_os), jgetf_WINDOWS(l_operatingSystems)) >= 0) then 1 else 0) != 0)
+                return WindowsHardware__new_0()
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))))
+            break
+    catch jx_N68198
+        jr_caught(jx_N68198)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

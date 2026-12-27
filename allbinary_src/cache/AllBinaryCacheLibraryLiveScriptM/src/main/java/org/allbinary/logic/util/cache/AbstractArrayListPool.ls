@@ -18,22 +18,24 @@
 # jfield AbstractArrayListPool commonStrings buffers cacheableInterfaceFactoryInterface
 AbstractArrayListPool__sinit = 0
 AbstractArrayListPool__clinit = ->
+    if (AbstractArrayListPool__sinit == 2) then return jr_clinitErroneous(jcid_AbstractArrayListPool)
     if (AbstractArrayListPool__sinit != 0) then return 0
     AbstractArrayListPool__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbstractArrayListPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbstractArrayListPool__initFields = (this_v) ->
     AbstractArrayListPool__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbstractArrayListPool__uset_buffers(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbstractArrayListPool__init_1 = (this_v, p_cacheableInterfaceFactoryInterface) ->
     l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbstractArrayListPool__initFields(this_v)
     AbstractArrayListPool__uset_cacheableInterfaceFactoryInterface(this_v, l_cacheableInterfaceFactoryInterface)
     return 0
@@ -42,27 +44,23 @@ AbstractArrayListPool__new_1 = (p_cacheableInterfaceFactoryInterface) ->
     AbstractArrayListPool__clinit()
     this_v = jnew(jcid_AbstractArrayListPool, jsize_AbstractArrayListPool)
     AbstractArrayListPool__init_1(this_v, p_cacheableInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbstractArrayListPool__m_clear_0 = (this_v) ->
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-AbstractArrayListPool__m_remove_1__pO = (this_v, p_key) ->
+AbstractArrayListPool__m_remove_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-AbstractArrayListPool__m_add_1__pO = (this_v, p_cacheableInterface) ->
+AbstractArrayListPool__m_add_1__pO__xCacheableInterface = (this_v, p_cacheableInterface) ->
     l_cacheableInterface = p_cacheableInterface
-    jm_add_1__hO(AbstractArrayListPool__uget_buffers(this_v), l_cacheableInterface)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xCacheableInterface(AbstractArrayListPool__uget_buffers(this_v), l_cacheableInterface)
     return 0
     0
-AbstractArrayListPool__m_addArray_1__pA = (this_v, p_cacheableInterfaces) ->
+AbstractArrayListPool__m_addArray_1__pA__xCacheableInterfaceA = (this_v, p_cacheableInterfaces) ->
     l_cacheableInterfaces = p_cacheableInterfaces
     l_index = 0
     jfirst_N67341 = 1
@@ -70,9 +68,7 @@ AbstractArrayListPool__m_addArray_1__pA = (this_v, p_cacheableInterfaces) ->
         if (!(jfirst_N67341 != 0)) then l_index = ji((l_index + 1))
         jfirst_N67341 = 0
         if (!((if (l_index < jr_alen(l_cacheableInterfaces)) then 1 else 0) != 0)) then break
-        jm_add_1__hO(AbstractArrayListPool__uget_buffers(this_v), jr_aget(l_cacheableInterfaces, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_add_1__hO__xCacheableInterface(AbstractArrayListPool__uget_buffers(this_v), jr_aget(l_cacheableInterfaces, l_index))
     return 0
     0
 

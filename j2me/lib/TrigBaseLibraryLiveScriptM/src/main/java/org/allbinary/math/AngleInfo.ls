@@ -28,17 +28,20 @@ AngleInfo__sset_ANGLE = (v) ->
     return v
     0
 AngleInfo__clinit = ->
+    if (AngleInfo__sinit == 2) then return jr_clinitErroneous(jcid_AngleInfo)
     if (AngleInfo__sinit != 0) then return 0
     AngleInfo__sinit := 1
-    Object__clinit()
-    AngleInfo__sv_ANGLE := jr_str(jr_lit("jls_b48cf3f7748ecd83"))
+    try
+        Object__clinit()
+        AngleInfo__sv_ANGLE := jr_str(jr_lit("jls_b48cf3f7748ecd83"))
+    catch jx_clinit
+        AngleInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AngleInfo__initFields = (this_v) ->
     AngleInfo__uset_angle(this_v, 0)
-    if (jexc != 0) then return 0
     AngleInfo__uset_frameUtil(this_v, FrameUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AngleInfo__s_getInstance_1__pI = (p_angleIncrement) ->
@@ -50,7 +53,6 @@ AngleInfo__s_getInstance_1__pI = (p_angleIncrement) ->
 AngleInfo__init_1 = (this_v, p_angleIncrementInfo) ->
     l_angleIncrementInfo = p_angleIncrementInfo
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AngleInfo__initFields(this_v)
     AngleInfo__uset_angleIncrementInfo(this_v, l_angleIncrementInfo)
     return 0
@@ -59,15 +61,12 @@ AngleInfo__new_1 = (p_angleIncrementInfo) ->
     AngleInfo__clinit()
     this_v = jnew(jcid_AngleInfo, jsize_AngleInfo)
     AngleInfo__init_1(this_v, p_angleIncrementInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 AngleInfo__m_adjustAngle_1__pI = (this_v, p_frame) ->
     l_frame = p_frame
     l_newAngle = ji((ji(jr_imul(jm_getAngleIncrement_0(AngleInfo__uget_angleIncrementInfo(this_v)), l_frame)) - 90))
-    if (jexc != 0) then return 0
     jm_setAngle_1__hI(this_v, jr_i16(jm_adjustAngleToFrameAngle_1__hI(AngleInfo__uget_frameUtil(this_v), l_newAngle)))
-    if (jexc != 0) then return 0
     return 0
     0
 AngleInfo__m_getAngle_0 = (this_v) ->
@@ -85,15 +84,10 @@ AngleInfo__m_getAngleIncrementInfo_0 = (this_v) ->
     0
 AngleInfo__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, AngleInfo__sget_ANGLE())
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, AngleInfo__uget_angle(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getAngleIncrementInfo_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xAngleIncrementInfo(StringUtil__s_getInstance_0(), jm_getAngleIncrementInfo_0(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

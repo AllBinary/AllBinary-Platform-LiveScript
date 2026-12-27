@@ -18,9 +18,14 @@
 # jfield MotionRectanglesResultsFrameCacheable motionRectangles frame
 MotionRectanglesResultsFrameCacheable__sinit = 0
 MotionRectanglesResultsFrameCacheable__clinit = ->
+    if (MotionRectanglesResultsFrameCacheable__sinit == 2) then return jr_clinitErroneous(jcid_MotionRectanglesResultsFrameCacheable)
     if (MotionRectanglesResultsFrameCacheable__sinit != 0) then return 0
     MotionRectanglesResultsFrameCacheable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionRectanglesResultsFrameCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRectanglesResultsFrameCacheable__initFields = (this_v) ->
@@ -30,18 +35,15 @@ MotionRectanglesResultsFrameCacheable__init_2 = (this_v, p_motionRectangles, p_f
     l_motionRectangles = p_motionRectangles
     l_frame = p_frame
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionRectanglesResultsFrameCacheable__initFields(this_v)
     MotionRectanglesResultsFrameCacheable__uset_frame(this_v, l_frame)
-    jm_setMotionRectangles_1__hO(this_v, l_motionRectangles)
-    if (jexc != 0) then return 0
+    jm_setMotionRectangles_1__hO__xMotionRectangles(this_v, l_motionRectangles)
     return 0
     0
 MotionRectanglesResultsFrameCacheable__new_2 = (p_motionRectangles, p_frame) ->
     MotionRectanglesResultsFrameCacheable__clinit()
     this_v = jnew(jcid_MotionRectanglesResultsFrameCacheable, jsize_MotionRectanglesResultsFrameCacheable)
     MotionRectanglesResultsFrameCacheable__init_2(this_v, p_motionRectangles, p_frame)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRectanglesResultsFrameCacheable__m_getKey_0 = (this_v) ->
@@ -52,20 +54,16 @@ MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0 = (this_v) ->
     return MotionRectanglesResultsFrameCacheable__uget_motionRectangles(this_v)
     return 0
     0
-MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO = (this_v, p_motionRectangles) ->
+MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO__xMotionRectangles = (this_v, p_motionRectangles) ->
     l_motionRectangles = p_motionRectangles
     MotionRectanglesResultsFrameCacheable__uset_motionRectangles(this_v, l_motionRectangles)
     return 0
     0
 MotionRectanglesResultsFrameCacheable__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fba78a80810c6ddb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getKey_0(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

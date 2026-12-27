@@ -18,8 +18,14 @@
 # jabstract RequestMapInterface getRequestHashMap_0
 RequestMapInterface__sinit = 0
 RequestMapInterface__clinit = ->
+    if (RequestMapInterface__sinit == 2) then return jr_clinitErroneous(jcid_RequestMapInterface)
     if (RequestMapInterface__sinit != 0) then return 0
     RequestMapInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RequestMapInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

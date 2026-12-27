@@ -17,9 +17,14 @@
 # jclass GameLayerUtil extends Object
 GameLayerUtil__sinit = 0
 GameLayerUtil__clinit = ->
+    if (GameLayerUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameLayerUtil)
     if (GameLayerUtil__sinit != 0) then return 0
     GameLayerUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameLayerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameLayerUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GameLayerUtil__initFields = (this_v) ->
     0
 GameLayerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameLayerUtil__initFields(this_v)
     return 0
     0
@@ -35,16 +39,13 @@ GameLayerUtil__new_0 = ->
     GameLayerUtil__clinit()
     this_v = jnew(jcid_GameLayerUtil, jsize_GameLayerUtil)
     GameLayerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameLayerUtil__s_isOnScreen_1__pO = (p_layer) ->
     GameLayerUtil__clinit()
     l_layer = p_layer
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_viewPosition = jm_getViewPosition_0(l_layer)
-    if (jexc != 0) then return 0
     return GameLayerUtil__s_isInside_8__hIIIIIIII(jm_getX_0(l_viewPosition), jm_getY_0(l_viewPosition), jm_getX2_0(l_viewPosition), jm_getY2_0(l_viewPosition), 0, 0, jm_getLastWidth_0(l_displayInfo), jm_getLastHeight_0(l_displayInfo))
     return 0
     0

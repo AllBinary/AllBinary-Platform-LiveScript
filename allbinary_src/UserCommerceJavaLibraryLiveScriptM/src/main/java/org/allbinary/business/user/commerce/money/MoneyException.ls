@@ -17,9 +17,14 @@
 # jclass MoneyException extends Exception
 MoneyException__sinit = 0
 MoneyException__clinit = ->
+    if (MoneyException__sinit == 2) then return jr_clinitErroneous(jcid_MoneyException)
     if (MoneyException__sinit != 0) then return 0
     MoneyException__sinit := 1
-    Exception__clinit()
+    try
+        Exception__clinit()
+    catch jx_clinit
+        MoneyException__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MoneyException__initFields = (this_v) ->
@@ -27,7 +32,6 @@ MoneyException__initFields = (this_v) ->
     0
 MoneyException__init_0 = (this_v) ->
     Exception__init_0(this_v)
-    if (jexc != 0) then return 0
     MoneyException__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ MoneyException__new_0 = ->
     MoneyException__clinit()
     this_v = jnew(jcid_MoneyException, jsize_MoneyException)
     MoneyException__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

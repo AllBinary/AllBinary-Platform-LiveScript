@@ -18,30 +18,26 @@
 # jfield BasicHud logUtil commonStrings canvasStrings basicSetColorUtil displayInfo updateMyFontProcessor myFontProcessor location direction bufferZone bufferZoneY hudGraphicsPosition x y basicColor color updateMaxWidth updateMaxHeight offsetY
 BasicHud__sinit = 0
 BasicHud__clinit = ->
+    if (BasicHud__sinit == 2) then return jr_clinitErroneous(jcid_BasicHud)
     if (BasicHud__sinit != 0) then return 0
     BasicHud__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicHud__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicHud__initFields = (this_v) ->
     BasicHud__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHud__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHud__uset_canvasStrings(this_v, CanvasStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHud__uset_basicSetColorUtil(this_v, BasicColorSetUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHud__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicHud__uset_updateMyFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     BasicHud__uset_myFontProcessor(this_v, BasicHud__uget_updateMyFontProcessor(this_v))
-    if (jexc != 0) then return 0
     BasicHud__uset_hudGraphicsPosition(this_v, HudGraphicsPosition__sget_NULL_HUD_GRAPHICS_POSITION())
-    if (jexc != 0) then return 0
     BasicHud__uset_basicColor(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHud__init_4 = (this_v, p_location, p_direction, p_bufferZone, p_basicColor) ->
@@ -50,49 +46,38 @@ BasicHud__init_4 = (this_v, p_location, p_direction, p_bufferZone, p_basicColor)
     l_bufferZone = p_bufferZone
     l_basicColor = p_basicColor
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicHud__initFields(this_v)
     jm_setLocation_1__hI(this_v, l_location)
-    if (jexc != 0) then return 0
     jm_setDirection_1__hI(this_v, l_direction)
-    if (jexc != 0) then return 0
     jm_setBufferZone_1__hI(this_v, l_bufferZone)
-    if (jexc != 0) then return 0
-    jm_onDisplayChangeEvent_1__hU(this_v, jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_onDisplayChangeEvent_1__hO__xDisplayChangeEvent(this_v, jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0()))
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     BasicHud__uset_color(this_v, jm_intValue_0(l_basicColor))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHud__new_4 = (p_location, p_direction, p_bufferZone, p_basicColor) ->
     BasicHud__clinit()
     this_v = jnew(jcid_BasicHud, jsize_BasicHud)
     BasicHud__init_4(this_v, p_location, p_direction, p_bufferZone, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicHud__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+BasicHud__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    loop
-        BasicHud__uset_hudGraphicsPosition(this_v, jm_getHudGraphicsPositionWH_4__hIIII(this_v, jm_getLastWidth_0(BasicHud__uget_displayInfo(this_v)), jm_getLastHeight_0(BasicHud__uget_displayInfo(this_v)), BasicHud__uget_updateMaxWidth(this_v), BasicHud__uget_updateMaxHeight(this_v)))
-        if (jexc != 0) then break
-        BasicHud__uset_x(this_v, jm_getX_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this_v))))
-        if (jexc != 0) then break
-        jm_setY_1__hU(this_v, jm_getY_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this_v))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            BasicHud__uset_hudGraphicsPosition(this_v, jm_getHudGraphicsPositionWH_4__hIIII(this_v, jm_getLastWidth_0(BasicHud__uget_displayInfo(this_v)), jm_getLastHeight_0(BasicHud__uget_displayInfo(this_v)), BasicHud__uget_updateMaxWidth(this_v), BasicHud__uget_updateMaxHeight(this_v)))
+            BasicHud__uset_x(this_v, jm_getX_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this_v))))
+            jm_setY_1__hI(this_v, jm_getY_0(jm_getPoint_0(BasicHud__uget_hudGraphicsPosition(this_v))))
+            break
+    catch jx_N71450
+        jr_caught(jx_N71450)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(BasicHud__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_ON_DISPLAY_CHANGE_EVENT(BasicHud__uget_canvasStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_BasicHud_String_Exception(BasicHud__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_ON_DISPLAY_CHANGE_EVENT(BasicHud__uget_canvasStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     BasicHud__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicHud__m_getLocation_0 = (this_v) ->
@@ -112,15 +97,14 @@ BasicHud__m_getHudGraphicsPositionWH_4__pIIII = (this_v, p_width, p_height, p_ma
     l_y = 0
     l_anchor = 0
     l_basicHudFactory = BasicHudFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (jgetf_BOTTOMLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = ji((BasicHud__uget_bufferZone(this_v) + 2))
         l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)))
-        l_anchor = (jr_and(Graphics__sget_BOTTOM(), Graphics__sget_LEFT()))
+        l_anchor = jr_and(Graphics__sget_BOTTOM(), Graphics__sget_LEFT())
     else if ((if (jgetf_BOTTOMRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = ji((l_width - l_maxWidth))
         l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)))
-        l_anchor = (jr_and(Graphics__sget_BOTTOM(), Graphics__sget_RIGHT()))
+        l_anchor = jr_and(Graphics__sget_BOTTOM(), Graphics__sget_RIGHT())
     else if ((if (jgetf_TOPLEFT(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = ji((BasicHud__uget_bufferZone(this_v) + 2))
         l_y = BasicHud__uget_bufferZoneY(this_v)
@@ -128,15 +112,15 @@ BasicHud__m_getHudGraphicsPositionWH_4__pIIII = (this_v, p_width, p_height, p_ma
     else if ((if (jgetf_TOPRIGHT(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = ji((l_width - l_maxWidth))
         l_y = BasicHud__uget_bufferZoneY(this_v)
-        l_anchor = (jr_and(Graphics__sget_TOP(), Graphics__sget_RIGHT()))
+        l_anchor = jr_and(Graphics__sget_TOP(), Graphics__sget_RIGHT())
     else if ((if (jgetf_TOPCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = (jidiv((ji((l_width - l_maxWidth))), 2))
         l_y = BasicHud__uget_bufferZoneY(this_v)
-        l_anchor = (jr_and(Graphics__sget_TOP(), Graphics__sget_HCENTER()))
+        l_anchor = jr_and(Graphics__sget_TOP(), Graphics__sget_HCENTER())
     else if ((if (jgetf_BOTTOMCENTER(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = (jidiv((ji((l_width - l_maxWidth))), 2))
         l_y = ji((ji((l_height - l_maxHeight)) - BasicHud__uget_bufferZone(this_v)))
-        l_anchor = (jr_and(Graphics__sget_BOTTOM(), Graphics__sget_HCENTER()))
+        l_anchor = jr_and(Graphics__sget_BOTTOM(), Graphics__sget_HCENTER())
     else if ((if (jgetf_ABSOLUTE(l_basicHudFactory) == jm_getLocation_0(this_v)) then 1 else 0) != 0)
         l_x = l_maxHeight
         l_y = l_maxWidth
@@ -144,13 +128,12 @@ BasicHud__m_getHudGraphicsPositionWH_4__pIIII = (this_v, p_width, p_height, p_ma
     return HudGraphicsPosition__new_2(jm_getPoint_2__hII(this_v, l_x, l_y), l_anchor)
     return 0
     0
-BasicHud__m_onEvent_1__pO = (this_v, p_eventObject) ->
+BasicHud__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_BasicHud(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-BasicHud__m_onDisplayChangeEvent_1__pO = (this_v, p_displayChangeEvent) ->
+BasicHud__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = (this_v, p_displayChangeEvent) ->
     l_displayChangeEvent = p_displayChangeEvent
     BasicHud__uset_myFontProcessor(this_v, BasicHud__uget_updateMyFontProcessor(this_v))
     return 0
@@ -201,7 +184,7 @@ BasicHud__m_setX_1__pI = (this_v, p_x) ->
     BasicHud__uset_x(this_v, l_x)
     return 0
     0
-BasicHud__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+BasicHud__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     BasicHud__uset_basicColor(this_v, l_basicColor)
     return 0
@@ -219,38 +202,30 @@ BasicHud__m_getY_0 = (this_v) ->
     return BasicHud__uget_y(this_v)
     return 0
     0
-BasicHud__m_paintSSO_4__pOSSI = (this_v, p_graphics, p_string, p_string2, p_offset) ->
+BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = (this_v, p_graphics, p_string, p_string2, p_offset) ->
     l_graphics = p_graphics
     l_string = p_string
     l_string2 = p_string2
     l_offset = p_offset
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
     jm_drawString_4__hSIII(l_graphics, l_string, BasicHud__uget_x(this_v), jm_getY_0(this_v), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, l_string2, ji((BasicHud__uget_x(this_v) + l_offset)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-BasicHud__m_paintSSOO_5__pOSSII = (this_v, p_graphics, p_string, p_string2, p_offset, p_offset2) ->
+BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = (this_v, p_graphics, p_string, p_string2, p_offset, p_offset2) ->
     l_graphics = p_graphics
     l_string = p_string
     l_string2 = p_string2
     l_offset = p_offset
     l_offset2 = p_offset2
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
     jm_setColor_1__hI(l_graphics, jm_getColor_0(this_v))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, l_string, ji((BasicHud__uget_x(this_v) + l_offset)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, l_string2, ji((BasicHud__uget_x(this_v) + l_offset2)), jm_getY_0(this_v), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-BasicHud__m_paintDXY_9__pOAIIAIIII = (this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset, p_xOffset2) ->
+BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = (this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset, p_xOffset2) ->
     l_graphics = p_graphics
     l_charArray = p_charArray
     l_offset = p_offset
@@ -260,19 +235,14 @@ BasicHud__m_paintDXY_9__pOAIIAIIII = (this_v, p_graphics, p_charArray, p_offset,
     l_len2 = p_len2
     l_xOffset = p_xOffset
     l_xOffset2 = p_xOffset2
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
     l_y = jm_getY_0(this_v)
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, ji((BasicHud__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud__uget_x(this_v) + l_xOffset2)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, ji((BasicHud__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud__uget_x(this_v) + l_xOffset2)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
     return 0
     0
-BasicHud__m_paintDX_8__pOAIIAIII = (this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset) ->
+BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = (this_v, p_graphics, p_charArray, p_offset, p_len, p_charArray2, p_offset2, p_len2, p_xOffset) ->
     l_graphics = p_graphics
     l_charArray = p_charArray
     l_offset = p_offset
@@ -281,44 +251,31 @@ BasicHud__m_paintDX_8__pOAIIAIII = (this_v, p_graphics, p_charArray, p_offset, p
     l_offset2 = p_offset2
     l_len2 = p_len2
     l_xOffset = p_xOffset
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
     l_y = jm_getY_0(this_v)
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, BasicHud__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray2, l_offset2, l_len2, ji((BasicHud__uget_x(this_v) + l_xOffset)), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
     return 0
     0
-BasicHud__m_paintOffsetAndLength_4__pOAII = (this_v, p_graphics, p_charArray, p_offset, p_len) ->
+BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = (this_v, p_graphics, p_charArray, p_offset, p_len) ->
     l_graphics = p_graphics
     l_charArray = p_charArray
     l_offset = p_offset
     l_len = p_len
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
     l_y = jm_getY_0(this_v)
-    if (jexc != 0) then return 0
-    jm_drawChars_6__hAIIIII(l_graphics, l_charArray, l_offset, l_len, BasicHud__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
+    jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int(l_graphics, l_charArray, l_offset, l_len, BasicHud__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
     return 0
     0
-BasicHud__m_paintString_2__pOS = (this_v, p_graphics, p_string) ->
+BasicHud__m_paintString_2__pOS__xGraphics_String = (this_v, p_graphics, p_string) ->
     l_graphics = p_graphics
     l_string = p_string
-    jm_process_1__hO(BasicHud__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor(this_v), l_graphics)
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(BasicHud__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v))
     l_y = ji((jm_getY_0(this_v) + BasicHud__uget_offsetY(this_v)))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, l_string, BasicHud__uget_x(this_v), l_y, jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 

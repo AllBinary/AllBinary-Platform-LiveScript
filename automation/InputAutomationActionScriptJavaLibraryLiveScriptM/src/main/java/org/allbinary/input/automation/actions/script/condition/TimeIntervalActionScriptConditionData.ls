@@ -37,11 +37,16 @@ TimeIntervalActionScriptConditionData__sset_TIME = (v) ->
     return v
     0
 TimeIntervalActionScriptConditionData__clinit = ->
+    if (TimeIntervalActionScriptConditionData__sinit == 2) then return jr_clinitErroneous(jcid_TimeIntervalActionScriptConditionData)
     if (TimeIntervalActionScriptConditionData__sinit != 0) then return 0
     TimeIntervalActionScriptConditionData__sinit := 1
-    Object__clinit()
-    TimeIntervalActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_18daa33e126ed4a5"))
-    TimeIntervalActionScriptConditionData__sv_TIME := jr_str(jr_lit("jls_7c573a46e6367c55"))
+    try
+        Object__clinit()
+        TimeIntervalActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_18daa33e126ed4a5"))
+        TimeIntervalActionScriptConditionData__sv_TIME := jr_str(jr_lit("jls_7c573a46e6367c55"))
+    catch jx_clinit
+        TimeIntervalActionScriptConditionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeIntervalActionScriptConditionData__initFields = (this_v) ->
@@ -49,7 +54,6 @@ TimeIntervalActionScriptConditionData__initFields = (this_v) ->
     0
 TimeIntervalActionScriptConditionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeIntervalActionScriptConditionData__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ TimeIntervalActionScriptConditionData__new_0 = ->
     TimeIntervalActionScriptConditionData__clinit()
     this_v = jnew(jcid_TimeIntervalActionScriptConditionData, jsize_TimeIntervalActionScriptConditionData)
     TimeIntervalActionScriptConditionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

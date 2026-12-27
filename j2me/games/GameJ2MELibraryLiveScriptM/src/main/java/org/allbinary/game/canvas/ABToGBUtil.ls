@@ -28,29 +28,30 @@ ABToGBUtil__sset_instance = (v) ->
     return v
     0
 ABToGBUtil__clinit = ->
+    if (ABToGBUtil__sinit == 2) then return jr_clinitErroneous(jcid_ABToGBUtil)
     if (ABToGBUtil__sinit != 0) then return 0
     ABToGBUtil__sinit := 1
-    Object__clinit()
-    ABToGBUtil__sv_instance := ABToGBUtil__new_0()
+    try
+        Object__clinit()
+        ABToGBUtil__sv_instance := ABToGBUtil__new_0()
+    catch jx_clinit
+        ABToGBUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABToGBUtil__initFields = (this_v) ->
     ABToGBUtil__uset_abCanvas(this_v, NullCanvas__sget_NULL_CANVAS())
-    if (jexc != 0) then return 0
     ABToGBUtil__uset_allBinaryGameLayerManager(this_v, AllBinaryGameLayerManager__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ABToGBUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABToGBUtil__initFields(this_v)
     0
 ABToGBUtil__new_0 = ->
     ABToGBUtil__clinit()
     this_v = jnew(jcid_ABToGBUtil, jsize_ABToGBUtil)
     ABToGBUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABToGBUtil__s_getInstance_0 = ->

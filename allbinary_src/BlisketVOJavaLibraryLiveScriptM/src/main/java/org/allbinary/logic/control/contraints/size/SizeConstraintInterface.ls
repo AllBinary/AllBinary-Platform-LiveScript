@@ -17,8 +17,14 @@
 # jinterface SizeConstraintInterface extends MinMaxIntConstraintInterface
 SizeConstraintInterface__sinit = 0
 SizeConstraintInterface__clinit = ->
+    if (SizeConstraintInterface__sinit == 2) then return jr_clinitErroneous(jcid_SizeConstraintInterface)
     if (SizeConstraintInterface__sinit != 0) then return 0
     SizeConstraintInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SizeConstraintInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

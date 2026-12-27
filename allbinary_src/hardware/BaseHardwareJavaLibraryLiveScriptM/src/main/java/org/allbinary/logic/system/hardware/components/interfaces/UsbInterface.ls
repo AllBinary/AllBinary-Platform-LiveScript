@@ -17,8 +17,14 @@
 # jinterface UsbInterface
 UsbInterface__sinit = 0
 UsbInterface__clinit = ->
+    if (UsbInterface__sinit == 2) then return jr_clinitErroneous(jcid_UsbInterface)
     if (UsbInterface__sinit != 0) then return 0
     UsbInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UsbInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

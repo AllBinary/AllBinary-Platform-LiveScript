@@ -18,14 +18,18 @@
 # jfield VectorAnimationInterfaceFactory currentPoints basicColor animationBehaviorFactory
 VectorAnimationInterfaceFactory__sinit = 0
 VectorAnimationInterfaceFactory__clinit = ->
+    if (VectorAnimationInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_VectorAnimationInterfaceFactory)
     if (VectorAnimationInterfaceFactory__sinit != 0) then return 0
     VectorAnimationInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VectorAnimationInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorAnimationInterfaceFactory__initFields = (this_v) ->
     VectorAnimationInterfaceFactory__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 VectorAnimationInterfaceFactory__init_3 = (this_v, p_currentPoints, p_basicColor, p_animationBehaviorFactory) ->
@@ -33,11 +37,9 @@ VectorAnimationInterfaceFactory__init_3 = (this_v, p_currentPoints, p_basicColor
     l_basicColor = p_basicColor
     l_animationBehaviorFactory = p_animationBehaviorFactory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VectorAnimationInterfaceFactory__initFields(this_v)
     VectorAnimationInterfaceFactory__uset_currentPoints(this_v, l_currentPoints)
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     VectorAnimationInterfaceFactory__uset_animationBehaviorFactory(this_v, l_animationBehaviorFactory)
     return 0
     0
@@ -45,7 +47,6 @@ VectorAnimationInterfaceFactory__new_3 = (p_currentPoints, p_basicColor, p_anima
     VectorAnimationInterfaceFactory__clinit()
     this_v = jnew(jcid_VectorAnimationInterfaceFactory, jsize_VectorAnimationInterfaceFactory)
     VectorAnimationInterfaceFactory__init_3(this_v, p_currentPoints, p_basicColor, p_animationBehaviorFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 VectorAnimationInterfaceFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
@@ -53,7 +54,7 @@ VectorAnimationInterfaceFactory__m_getInstance_1__pI = (this_v, p_instanceId) ->
     return VectorAnimation__new_3(VectorAnimationInterfaceFactory__uget_currentPoints(this_v), jm_getBasicColorP_0(this_v), jm_getOrCreateInstance_0(VectorAnimationInterfaceFactory__uget_animationBehaviorFactory(this_v)))
     return 0
     0
-VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     VectorAnimationInterfaceFactory__uset_basicColor(this_v, l_basicColor)
     return 0
@@ -62,7 +63,7 @@ VectorAnimationInterfaceFactory__m_getBasicColorP_0 = (this_v) ->
     return VectorAnimationInterfaceFactory__uget_basicColor(this_v)
     return 0
     0
-VectorAnimationInterfaceFactory__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+VectorAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

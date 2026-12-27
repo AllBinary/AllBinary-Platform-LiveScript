@@ -19,8 +19,14 @@
 # jabstract LogTableEntityInterface insert_1
 LogTableEntityInterface__sinit = 0
 LogTableEntityInterface__clinit = ->
+    if (LogTableEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_LogTableEntityInterface)
     if (LogTableEntityInterface__sinit != 0) then return 0
     LogTableEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LogTableEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

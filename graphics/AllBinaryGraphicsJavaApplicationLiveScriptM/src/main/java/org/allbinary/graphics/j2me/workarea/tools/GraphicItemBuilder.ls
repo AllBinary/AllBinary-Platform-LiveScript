@@ -17,9 +17,14 @@
 # jclass GraphicItemBuilder extends Object
 GraphicItemBuilder__sinit = 0
 GraphicItemBuilder__clinit = ->
+    if (GraphicItemBuilder__sinit == 2) then return jr_clinitErroneous(jcid_GraphicItemBuilder)
     if (GraphicItemBuilder__sinit != 0) then return 0
     GraphicItemBuilder__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GraphicItemBuilder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GraphicItemBuilder__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GraphicItemBuilder__initFields = (this_v) ->
     0
 GraphicItemBuilder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GraphicItemBuilder__initFields(this_v)
     return 0
     0
@@ -35,19 +39,16 @@ GraphicItemBuilder__new_0 = ->
     GraphicItemBuilder__clinit()
     this_v = jnew(jcid_GraphicItemBuilder, jsize_GraphicItemBuilder)
     GraphicItemBuilder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GraphicItemBuilder__s_getInstance_1__pO = (p_node) ->
     GraphicItemBuilder__clinit()
     l_node = p_node
     l_graphicItemName = jm_getNodeName_0(l_node)
-    if (jexc != 0) then return 0
     if ((if (jm_compareTo_1__hS(l_graphicItemName, jgetf_LINES(PointsDomUtil__s_getInstance_0())) == 0) then 1 else 0) != 0)
         return LinesGraphicItem__new_1(l_node)
     else
         jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_afccdf2ae6d0428b")), l_graphicItemName)))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

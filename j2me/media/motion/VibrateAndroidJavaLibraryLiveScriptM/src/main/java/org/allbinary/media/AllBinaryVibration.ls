@@ -28,20 +28,23 @@ AllBinaryVibration__sset_VIBRATION = (v) ->
     return v
     0
 AllBinaryVibration__clinit = ->
+    if (AllBinaryVibration__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryVibration)
     if (AllBinaryVibration__sinit != 0) then return 0
     AllBinaryVibration__sinit := 1
-    AllBinaryVibrationME__clinit()
-    AllBinaryVibration__sv_VIBRATION := AllBinaryNoVibration__sget_NO_VIBRATION()
+    try
+        AllBinaryVibrationME__clinit()
+        AllBinaryVibration__sv_VIBRATION := AllBinaryNoVibration__sget_NO_VIBRATION()
+    catch jx_clinit
+        AllBinaryVibration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryVibration__initFields = (this_v) ->
     AllBinaryVibration__uset_vibrator(this_v, jm_getSystemService_1__hU(jm_getContext_0(ResourceUtil__s_getInstance_0()), Context__sget_VIBRATOR_SERVICE()))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryVibration__init_0 = (this_v) ->
     AllBinaryVibrationME__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryVibration__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ AllBinaryVibration__new_0 = ->
     AllBinaryVibration__clinit()
     this_v = jnew(jcid_AllBinaryVibration, jsize_AllBinaryVibration)
     AllBinaryVibration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryVibration__s_getInstance_0 = ->
@@ -63,7 +65,6 @@ AllBinaryVibration__s_init_0 = ->
         AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION())
     else
         AllBinaryVibration__sset_VIBRATION(AllBinaryVibration__new_0())
-        if (jexc != 0) then return 0
     return 0
     0
 AllBinaryVibration__m_vibrate_3__pIII = (this_v, p_duration, p_type, p_volume) ->
@@ -71,7 +72,6 @@ AllBinaryVibration__m_vibrate_3__pIII = (this_v, p_duration, p_type, p_volume) -
     l_type = p_type
     l_volume = p_volume
     jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator(this_v), l_duration)
-    if (jexc != 0) then return 0
     return 0
     0
 

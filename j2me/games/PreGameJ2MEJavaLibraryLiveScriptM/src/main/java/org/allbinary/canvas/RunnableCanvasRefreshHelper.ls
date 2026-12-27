@@ -18,9 +18,14 @@
 # jfield RunnableCanvasRefreshHelper runnableCanvas
 RunnableCanvasRefreshHelper__sinit = 0
 RunnableCanvasRefreshHelper__clinit = ->
+    if (RunnableCanvasRefreshHelper__sinit == 2) then return jr_clinitErroneous(jcid_RunnableCanvasRefreshHelper)
     if (RunnableCanvasRefreshHelper__sinit != 0) then return 0
     RunnableCanvasRefreshHelper__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        RunnableCanvasRefreshHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RunnableCanvasRefreshHelper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ RunnableCanvasRefreshHelper__initFields = (this_v) ->
 RunnableCanvasRefreshHelper__init_1 = (this_v, p_runnableCanvas) ->
     l_runnableCanvas = p_runnableCanvas
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     RunnableCanvasRefreshHelper__initFields(this_v)
     RunnableCanvasRefreshHelper__uset_runnableCanvas(this_v, l_runnableCanvas)
     return 0
@@ -38,12 +42,10 @@ RunnableCanvasRefreshHelper__new_1 = (p_runnableCanvas) ->
     RunnableCanvasRefreshHelper__clinit()
     this_v = jnew(jcid_RunnableCanvasRefreshHelper, jsize_RunnableCanvasRefreshHelper)
     RunnableCanvasRefreshHelper__init_1(this_v, p_runnableCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 RunnableCanvasRefreshHelper__m_process_0 = (this_v) ->
     jm_repaint_0(RunnableCanvasRefreshHelper__uget_runnableCanvas(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

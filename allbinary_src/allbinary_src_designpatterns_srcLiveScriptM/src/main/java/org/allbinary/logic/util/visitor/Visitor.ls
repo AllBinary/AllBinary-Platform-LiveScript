@@ -28,30 +28,32 @@ Visitor__sset_instance = (v) ->
     return v
     0
 Visitor__clinit = ->
+    if (Visitor__sinit == 2) then return jr_clinitErroneous(jcid_Visitor)
     if (Visitor__sinit != 0) then return 0
     Visitor__sinit := 1
-    Object__clinit()
-    Visitor__sv_instance := Visitor__new_0()
+    try
+        Object__clinit()
+        Visitor__sv_instance := Visitor__new_0()
+    catch jx_clinit
+        Visitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Visitor__initFields = (this_v) ->
     Visitor__uset_nullUtil(this_v, NullUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Visitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Visitor__initFields(this_v)
     0
 Visitor__new_0 = ->
     Visitor__clinit()
     this_v = jnew(jcid_Visitor, jsize_Visitor)
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Visitor__m_visit_1__pO = (this_v, p_anyType) ->
+Visitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return jgetf_NULL_OBJECT(Visitor__uget_nullUtil(this_v))
     return 0

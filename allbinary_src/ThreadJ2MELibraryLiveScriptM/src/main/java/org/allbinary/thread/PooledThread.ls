@@ -18,29 +18,28 @@
 # jfield PooledThread logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
 PooledThread__sinit = 0
 PooledThread__clinit = ->
+    if (PooledThread__sinit == 2) then return jr_clinitErroneous(jcid_PooledThread)
     if (PooledThread__sinit != 0) then return 0
     PooledThread__sinit := 1
-    Thread__clinit()
+    try
+        Thread__clinit()
+    catch jx_clinit
+        PooledThread__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PooledThread__initFields = (this_v) ->
     PooledThread__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PooledThread__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     PooledThread__uset_threadObjectUtil(this_v, ThreadObjectUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PooledThread__uset_INTERRUPT_EXCEPTION(this_v, jr_str(jr_lit("jls_940f0d4efb99541f")))
-    if (jexc != 0) then return 0
     return 0
     0
 PooledThread__init_1 = (this_v, p_threadPool) ->
     l_threadPool = p_threadPool
     Thread__init_1(this_v, jm_createName_0(l_threadPool))
-    if (jexc != 0) then return 0
     PooledThread__initFields(this_v)
-    jm_putF_3__hSOS(PooledThread__uget_logUtil(this_v), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_PooledThread_String(PooledThread__uget_logUtil(this_v), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this_v)))
     PooledThread__uset_threadPool(this_v, l_threadPool)
     return 0
     0
@@ -48,49 +47,43 @@ PooledThread__new_1 = (p_threadPool) ->
     PooledThread__clinit()
     this_v = jnew(jcid_PooledThread, jsize_PooledThread)
     PooledThread__init_1(this_v, p_threadPool)
-    if (jexc != 0) then return 0
     return this_v
     0
 PooledThread__m_run_0 = (this_v) ->
     jm_threadStarted_0(PooledThread__uget_threadPool(this_v))
-    if (jexc != 0) then return 0
     while (1 != 0)
         l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this_v))
-        loop
-            l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this_v))
-            if (jexc != 0) then break
-            jsetf_runningTask(PooledThread__uget_threadPool(this_v), 1)
-            jm_startTask_1__hO(PooledThread__uget_threadPool(this_v), l_task2)
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_InterruptedException)) != 0))
+        try
+            loop
+                l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this_v))
+                jsetf_runningTask(PooledThread__uget_threadPool(this_v), 1)
+                jm_startTask_1__hO__xRunnable(PooledThread__uget_threadPool(this_v), l_task2)
+                break
+        catch jx_N70014
+            jr_caught(jx_N70014)
+        if ((jexc != 0) && ((jr_catch(jcid_InterruptedException) != 0)))
             l_ex = jexc
             jexc := 0
             l_logUtil = LogUtil__s_getInstance_0()
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(l_logUtil, PooledThread__uget_INTERRUPT_EXCEPTION(this_v), this_v, jgetf_RUN(PooledThread__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
+            jm_putF_3__hSOS__xString_PooledThread_String(l_logUtil, PooledThread__uget_INTERRUPT_EXCEPTION(this_v), this_v, jgetf_RUN(PooledThread__uget_commonStrings(this_v)))
             break
-        if (jexc != 0) then break
+        if (jexc != 0) then jr_rethrow()
         if ((if (l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this_v))) then 1 else 0) != 0) then break
-        loop
-            jm_run_0(l_task2)
-            if (jexc != 0) then break
-            jm_completedTask_1__hO(PooledThread__uget_threadPool(this_v), l_task2)
-            if (jexc != 0) then break
-            jsetf_runningTask(PooledThread__uget_threadPool(this_v), 0)
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                jm_run_0(l_task2)
+                jm_completedTask_1__hO__xRunnable(PooledThread__uget_threadPool(this_v), l_task2)
+                jsetf_runningTask(PooledThread__uget_threadPool(this_v), 0)
+                break
+        catch jx_N70317
+            jr_caught(jx_N70317)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
             l_logUtil = LogUtil__s_getInstance_0()
-            if (jexc != 0) then break
-            jm_put_4__hSOSU(l_logUtil, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task2))), this_v, jgetf_RUN(PooledThread__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_PooledThread_String_Exception(l_logUtil, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(this_v))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task2))), this_v, jgetf_RUN(PooledThread__uget_commonStrings(this_v)), l_e)
+        if (jexc != 0) then jr_rethrow()
     jm_threadStopped_0(PooledThread__uget_threadPool(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

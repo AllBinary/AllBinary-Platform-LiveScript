@@ -17,9 +17,14 @@
 # jclass ExitCloseListener extends Object implements CloseJDialogListenerInterface
 ExitCloseListener__sinit = 0
 ExitCloseListener__clinit = ->
+    if (ExitCloseListener__sinit == 2) then return jr_clinitErroneous(jcid_ExitCloseListener)
     if (ExitCloseListener__sinit != 0) then return 0
     ExitCloseListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ExitCloseListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExitCloseListener__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ExitCloseListener__initFields = (this_v) ->
     0
 ExitCloseListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ExitCloseListener__initFields(this_v)
     return 0
     0
@@ -35,12 +39,10 @@ ExitCloseListener__new_0 = ->
     ExitCloseListener__clinit()
     this_v = jnew(jcid_ExitCloseListener, jsize_ExitCloseListener)
     ExitCloseListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ExitCloseListener__m_onClose_0 = (this_v) ->
-    System__s_exit_1__hI(((0 - 1)))
-    if (jexc != 0) then return 0
+    System__s_exit_1__hI((0 - 1))
     return 0
     0
 

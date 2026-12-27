@@ -27,10 +27,15 @@ SystemProperties__sset_instance = (v) ->
     return v
     0
 SystemProperties__clinit = ->
+    if (SystemProperties__sinit == 2) then return jr_clinitErroneous(jcid_SystemProperties)
     if (SystemProperties__sinit != 0) then return 0
     SystemProperties__sinit := 1
-    Object__clinit()
-    SystemProperties__sv_instance := SystemProperties__new_0()
+    try
+        Object__clinit()
+        SystemProperties__sv_instance := SystemProperties__new_0()
+    catch jx_clinit
+        SystemProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SystemProperties__initFields = (this_v) ->
@@ -43,7 +48,6 @@ SystemProperties__s_getInstance_0 = ->
     0
 SystemProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SystemProperties__initFields(this_v)
     return 0
     0
@@ -51,27 +55,22 @@ SystemProperties__new_0 = ->
     SystemProperties__clinit()
     this_v = jnew(jcid_SystemProperties, jsize_SystemProperties)
     SystemProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SystemProperties__m_getName_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SystemProperties__m_getArch_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SystemProperties__m_getVersion_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SystemProperties__m_getUserHomePath_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

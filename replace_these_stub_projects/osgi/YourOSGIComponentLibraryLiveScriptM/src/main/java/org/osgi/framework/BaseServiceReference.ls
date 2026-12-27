@@ -17,9 +17,14 @@
 # jclass BaseServiceReference extends Object implements ServiceReference
 BaseServiceReference__sinit = 0
 BaseServiceReference__clinit = ->
+    if (BaseServiceReference__sinit == 2) then return jr_clinitErroneous(jcid_BaseServiceReference)
     if (BaseServiceReference__sinit != 0) then return 0
     BaseServiceReference__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseServiceReference__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseServiceReference__initFields = (this_v) ->
@@ -27,31 +32,26 @@ BaseServiceReference__initFields = (this_v) ->
     0
 BaseServiceReference__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseServiceReference__initFields(this_v)
     0
 BaseServiceReference__new_0 = ->
     BaseServiceReference__clinit()
     this_v = jnew(jcid_BaseServiceReference, jsize_BaseServiceReference)
     BaseServiceReference__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseServiceReference__m_getProperty_1__pS = (this_v, p_key) ->
     l_key = p_key
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BaseServiceReference__m_getPropertyKeys_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-BaseServiceReference__m_compareTo_1__pO = (this_v, p_o) ->
+BaseServiceReference__m_compareTo_1__pO__xAny = (this_v, p_o) ->
     l_o = p_o
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

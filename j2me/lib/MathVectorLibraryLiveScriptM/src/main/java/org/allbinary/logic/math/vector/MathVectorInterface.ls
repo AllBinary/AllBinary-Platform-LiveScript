@@ -20,8 +20,14 @@
 # jabstract MathVectorInterface getResult_0
 MathVectorInterface__sinit = 0
 MathVectorInterface__clinit = ->
+    if (MathVectorInterface__sinit == 2) then return jr_clinitErroneous(jcid_MathVectorInterface)
     if (MathVectorInterface__sinit != 0) then return 0
     MathVectorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MathVectorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

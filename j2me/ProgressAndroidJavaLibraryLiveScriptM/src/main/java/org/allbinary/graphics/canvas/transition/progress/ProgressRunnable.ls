@@ -18,9 +18,14 @@
 # jfield ProgressRunnable midletActivity progressCanvas
 ProgressRunnable__sinit = 0
 ProgressRunnable__clinit = ->
+    if (ProgressRunnable__sinit == 2) then return jr_clinitErroneous(jcid_ProgressRunnable)
     if (ProgressRunnable__sinit != 0) then return 0
     ProgressRunnable__sinit := 1
-    ARunnable__clinit()
+    try
+        ARunnable__clinit()
+    catch jx_clinit
+        ProgressRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressRunnable__initFields = (this_v) ->
@@ -30,7 +35,6 @@ ProgressRunnable__init_2 = (this_v, p_midletActivity, p_progressCanvas) ->
     l_midletActivity = p_midletActivity
     l_progressCanvas = p_progressCanvas
     ARunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     ProgressRunnable__initFields(this_v)
     l_midletActivity2 = l_midletActivity
     ProgressRunnable__uset_midletActivity(this_v, l_midletActivity2)
@@ -41,7 +45,6 @@ ProgressRunnable__new_2 = (p_midletActivity, p_progressCanvas) ->
     ProgressRunnable__clinit()
     this_v = jnew(jcid_ProgressRunnable, jsize_ProgressRunnable)
     ProgressRunnable__init_2(this_v, p_midletActivity, p_progressCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProgressRunnable__m_run_0 = (this_v) ->

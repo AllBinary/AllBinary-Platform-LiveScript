@@ -18,8 +18,14 @@
 # jabstract ResizableListenerInterface onResizable_1
 ResizableListenerInterface__sinit = 0
 ResizableListenerInterface__clinit = ->
+    if (ResizableListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_ResizableListenerInterface)
     if (ResizableListenerInterface__sinit != 0) then return 0
     ResizableListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ResizableListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

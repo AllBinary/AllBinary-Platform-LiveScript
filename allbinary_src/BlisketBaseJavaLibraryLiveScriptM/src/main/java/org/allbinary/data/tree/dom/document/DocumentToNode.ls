@@ -77,15 +77,20 @@ DocumentToNode__sset_XMLJSPROOTENDSTART = (v) ->
     return v
     0
 DocumentToNode__clinit = ->
+    if (DocumentToNode__sinit == 2) then return jr_clinitErroneous(jcid_DocumentToNode)
     if (DocumentToNode__sinit != 0) then return 0
     DocumentToNode__sinit := 1
-    Object__clinit()
-    DocumentToNode__sv_XMLROOT := jr_str(jr_lit("jls_fbc962b0c93b2c10"))
-    DocumentToNode__sv_XMLROOTSTART := jr_str(jr_lit("jls_e388a48858e251d1"))
-    DocumentToNode__sv_XMLROOTEND := jr_str(jr_lit("jls_5a0a2081d5d63dcc"))
-    DocumentToNode__sv_XMLJSPROOTSTART := jr_str(jr_lit("jls_a4582acd53e95d9e"))
-    DocumentToNode__sv_XMLEND := jr_str(jr_lit("jls_60f0933a262c16b7"))
-    DocumentToNode__sv_XMLJSPROOTENDSTART := jr_str(jr_lit("jls_b399b6962d0746c2"))
+    try
+        Object__clinit()
+        DocumentToNode__sv_XMLROOT := jr_str(jr_lit("jls_fbc962b0c93b2c10"))
+        DocumentToNode__sv_XMLROOTSTART := jr_str(jr_lit("jls_e388a48858e251d1"))
+        DocumentToNode__sv_XMLROOTEND := jr_str(jr_lit("jls_5a0a2081d5d63dcc"))
+        DocumentToNode__sv_XMLJSPROOTSTART := jr_str(jr_lit("jls_a4582acd53e95d9e"))
+        DocumentToNode__sv_XMLEND := jr_str(jr_lit("jls_60f0933a262c16b7"))
+        DocumentToNode__sv_XMLJSPROOTENDSTART := jr_str(jr_lit("jls_b399b6962d0746c2"))
+    catch jx_clinit
+        DocumentToNode__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DocumentToNode__initFields = (this_v) ->
@@ -93,7 +98,6 @@ DocumentToNode__initFields = (this_v) ->
     0
 DocumentToNode__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DocumentToNode__initFields(this_v)
     return 0
     0
@@ -101,18 +105,14 @@ DocumentToNode__new_0 = ->
     DocumentToNode__clinit()
     this_v = jnew(jcid_DocumentToNode, jsize_DocumentToNode)
     DocumentToNode__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DocumentToNode__s_convertDocumentToNodeString_1__pS = (p_documentString) ->
     DocumentToNode__clinit()
     l_documentString = p_documentString
     l_documentString = DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__sget_XMLJSPROOTSTART(), DocumentToNode__sget_XMLEND())
-    if (jexc != 0) then return 0
     l_documentString = DocumentToNode__s_remove_3__hSSS(l_documentString, DocumentToNode__sget_XMLJSPROOTENDSTART(), DocumentToNode__sget_XMLEND())
-    if (jexc != 0) then return 0
     l_replaceXmlRoot = Replace__new_2(DocumentToNode__uget_XMLROOT(0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return jm_all_1__hS(l_replaceXmlRoot, l_documentString)
     return 0
     0
@@ -128,17 +128,13 @@ DocumentToNode__s_remove_3__pSSS = (p_documentString, p_start, p_end) ->
     l_start = p_start
     l_end = p_end
     l_startIndex = 0
-    while ((if (((l_startIndex = jm_indexOf_1__hS(l_documentString, l_start))) != ((0 - 1))) then 1 else 0) != 0)
+    while ((if (((l_startIndex = jm_indexOf_1__hS(l_documentString, l_start))) != (0 - 1)) then 1 else 0) != 0)
         if ((if (l_startIndex >= 0) then 1 else 0) != 0)
             l_endIndex = jm_indexOf_2__hSI(l_documentString, l_end, l_startIndex)
-            if (jexc != 0) then break
             if ((if (l_endIndex >= 0) then 1 else 0) != 0)
                 l_startString = jm_substring_2__hII(l_documentString, 0, l_startIndex)
-                if (jexc != 0) then break
                 l_resultString = jm_substring_1__hI(l_documentString, ji((l_endIndex + 1)))
-                if (jexc != 0) then break
                 return jr_concat(l_startString, l_resultString)
-    if (jexc != 0) then return 0
     return l_documentString
     return 0
     0

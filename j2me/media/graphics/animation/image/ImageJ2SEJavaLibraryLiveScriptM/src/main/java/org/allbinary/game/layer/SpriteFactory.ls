@@ -28,27 +28,29 @@ SpriteFactory__sset_instance = (v) ->
     return v
     0
 SpriteFactory__clinit = ->
+    if (SpriteFactory__sinit == 2) then return jr_clinitErroneous(jcid_SpriteFactory)
     if (SpriteFactory__sinit != 0) then return 0
     SpriteFactory__sinit := 1
-    Object__clinit()
-    SpriteFactory__sv_instance := SpriteFactory__new_0()
+    try
+        Object__clinit()
+        SpriteFactory__sv_instance := SpriteFactory__new_0()
+    catch jx_clinit
+        SpriteFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpriteFactory__initFields = (this_v) ->
     SpriteFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SpriteFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpriteFactory__initFields(this_v)
     0
 SpriteFactory__new_0 = ->
     SpriteFactory__clinit()
     this_v = jnew(jcid_SpriteFactory, jsize_SpriteFactory)
     SpriteFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpriteFactory__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ SpriteFactory__s_getInstance_0 = ->
     return SpriteFactory__sget_instance()
     return 0
     0
-SpriteFactory__m_createSprite_3__pOII = (this_v, p_image, p_frameWidth, p_frameHeight) ->
+SpriteFactory__m_createSprite_3__pOII__xImage_int_int = (this_v, p_image, p_frameWidth, p_frameHeight) ->
     l_image = p_image
     l_frameWidth = p_frameWidth
     l_frameHeight = p_frameHeight

@@ -27,10 +27,15 @@ SelectSound__sset_soundInterface = (v) ->
     return v
     0
 SelectSound__clinit = ->
+    if (SelectSound__sinit == 2) then return jr_clinitErroneous(jcid_SelectSound)
     if (SelectSound__sinit != 0) then return 0
     SelectSound__sinit := 1
-    CompositeSound__clinit()
-    SelectSound__sv_soundInterface := SelectSound__new_0()
+    try
+        CompositeSound__clinit()
+        SelectSound__sv_soundInterface := SelectSound__new_0()
+    catch jx_clinit
+        SelectSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectSound__initFields = (this_v) ->
@@ -38,7 +43,6 @@ SelectSound__initFields = (this_v) ->
     0
 SelectSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_2d6491cf32201534")))
-    if (jexc != 0) then return 0
     SelectSound__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ SelectSound__new_0 = ->
     SelectSound__clinit()
     this_v = jnew(jcid_SelectSound, jsize_SelectSound)
     SelectSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SelectSound__s_getInstance_0 = ->

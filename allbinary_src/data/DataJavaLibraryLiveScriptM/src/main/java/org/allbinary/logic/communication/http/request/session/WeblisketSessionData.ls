@@ -97,17 +97,22 @@ WeblisketSessionData__sset_AUTHENTICATED = (v) ->
     return v
     0
 WeblisketSessionData__clinit = ->
+    if (WeblisketSessionData__sinit == 2) then return jr_clinitErroneous(jcid_WeblisketSessionData)
     if (WeblisketSessionData__sinit != 0) then return 0
     WeblisketSessionData__sinit := 1
-    Object__clinit()
-    WeblisketSessionData__sv_INVALIDATESESSION := jr_str(jr_lit("jls_c264f9adabb95788"))
-    WeblisketSessionData__sv_ATTEMPTS := jr_str(jr_lit("jls_fbb128dea51fa977"))
-    WeblisketSessionData__sv_TIMEOUT := jr_str(jr_lit("jls_aa8dda00f246b981"))
-    WeblisketSessionData__sv_REMOVABLEUSERNAME := jr_str(jr_lit("jls_97f076983737693b"))
-    WeblisketSessionData__sv_REMOVABLEPASSWORD := jr_str(jr_lit("jls_55dfc6495a2057e9"))
-    WeblisketSessionData__sv_REMOVABLENEWPASSWORD := jr_str(jr_lit("jls_e99fb2f3754bd549"))
-    WeblisketSessionData__sv_REMOVABLEREENTERNEWPASSWORD := jr_str(jr_lit("jls_3f6c23442909b7ea"))
-    WeblisketSessionData__sv_AUTHENTICATED := jr_str(jr_lit("jls_023f051115b47bbd"))
+    try
+        Object__clinit()
+        WeblisketSessionData__sv_INVALIDATESESSION := jr_str(jr_lit("jls_c264f9adabb95788"))
+        WeblisketSessionData__sv_ATTEMPTS := jr_str(jr_lit("jls_fbb128dea51fa977"))
+        WeblisketSessionData__sv_TIMEOUT := jr_str(jr_lit("jls_aa8dda00f246b981"))
+        WeblisketSessionData__sv_REMOVABLEUSERNAME := jr_str(jr_lit("jls_97f076983737693b"))
+        WeblisketSessionData__sv_REMOVABLEPASSWORD := jr_str(jr_lit("jls_55dfc6495a2057e9"))
+        WeblisketSessionData__sv_REMOVABLENEWPASSWORD := jr_str(jr_lit("jls_e99fb2f3754bd549"))
+        WeblisketSessionData__sv_REMOVABLEREENTERNEWPASSWORD := jr_str(jr_lit("jls_3f6c23442909b7ea"))
+        WeblisketSessionData__sv_AUTHENTICATED := jr_str(jr_lit("jls_023f051115b47bbd"))
+    catch jx_clinit
+        WeblisketSessionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WeblisketSessionData__initFields = (this_v) ->
@@ -115,7 +120,6 @@ WeblisketSessionData__initFields = (this_v) ->
     0
 WeblisketSessionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WeblisketSessionData__initFields(this_v)
     return 0
     0
@@ -123,7 +127,6 @@ WeblisketSessionData__new_0 = ->
     WeblisketSessionData__clinit()
     this_v = jnew(jcid_WeblisketSessionData, jsize_WeblisketSessionData)
     WeblisketSessionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

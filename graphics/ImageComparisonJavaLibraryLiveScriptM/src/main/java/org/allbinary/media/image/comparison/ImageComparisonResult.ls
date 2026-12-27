@@ -18,20 +18,21 @@
 # jfield ImageComparisonResult logUtil commonStrings bufferedImages name isSameHeight isSameWidth imageHeight imageWidth nonMatchingPixelVector frameOne frameTwo pixelsThatMatch pixelsIgnored tolerance matchingPercent
 ImageComparisonResult__sinit = 0
 ImageComparisonResult__clinit = ->
+    if (ImageComparisonResult__sinit == 2) then return jr_clinitErroneous(jcid_ImageComparisonResult)
     if (ImageComparisonResult__sinit != 0) then return 0
     ImageComparisonResult__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageComparisonResult__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageComparisonResult__initFields = (this_v) ->
     ImageComparisonResult__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageComparisonResult__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageComparisonResult__uset_bufferedImages(this_v, jr_newArray(2))
-    if (jexc != 0) then return 0
-    ImageComparisonResult__uset_matchingPercent(this_v, jr_f32(((0 - 1))))
-    if (jexc != 0) then return 0
+    ImageComparisonResult__uset_matchingPercent(this_v, jr_f32((0 - 1)))
     return 0
     0
 ImageComparisonResult__init_6 = (this_v, p_name, p_bufferedImage, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance) ->
@@ -42,66 +43,49 @@ ImageComparisonResult__init_6 = (this_v, p_name, p_bufferedImage, p_bufferedImag
     l_frameTwo = p_frameTwo
     l_tolerance = p_tolerance
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageComparisonResult__initFields(this_v)
     ImageComparisonResult__uset_name(this_v, l_name)
     ImageComparisonResult__uset_nonMatchingPixelVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     jr_aset(ImageComparisonResult__uget_bufferedImages(this_v), 0, l_bufferedImage)
-    if (jexc != 0) then return 0
     jr_aset(ImageComparisonResult__uget_bufferedImages(this_v), 1, l_bufferedImage2)
-    if (jexc != 0) then return 0
     ImageComparisonResult__uset_frameOne(this_v, l_frameOne)
     ImageComparisonResult__uset_frameTwo(this_v, l_frameTwo)
     jm_setTolerance_1__hI(this_v, 0)
-    if (jexc != 0) then return 0
     l_imageHeight = jm_getHeight_0(l_bufferedImage)
-    if (jexc != 0) then return 0
     l_imageWidth = jm_getWidth_0(l_bufferedImage)
-    if (jexc != 0) then return 0
     if ((if (jm_getHeight_0(l_bufferedImage) != jm_getHeight_0(l_bufferedImage2)) then 1 else 0) != 0)
         ImageComparisonResult__uset_isSameHeight(this_v, 0)
-        if ((if (l_imageHeight > jm_getHeight_0(l_bufferedImage2)) then 1 else 0) != 0)
-            l_imageHeight = jm_getHeight_0(l_bufferedImage2)
-            if (jexc != 0) then return 0
+        if ((if (l_imageHeight > jm_getHeight_0(l_bufferedImage2)) then 1 else 0) != 0) then l_imageHeight = jm_getHeight_0(l_bufferedImage2)
     else
         ImageComparisonResult__uset_isSameHeight(this_v, 1)
     if ((if (jm_getWidth_0(l_bufferedImage) != jm_getWidth_0(l_bufferedImage2)) then 1 else 0) != 0)
         ImageComparisonResult__uset_isSameWidth(this_v, 0)
-        if ((if (l_imageWidth > jm_getWidth_0(l_bufferedImage2)) then 1 else 0) != 0)
-            l_imageWidth = jm_getWidth_0(l_bufferedImage2)
-            if (jexc != 0) then return 0
+        if ((if (l_imageWidth > jm_getWidth_0(l_bufferedImage2)) then 1 else 0) != 0) then l_imageWidth = jm_getWidth_0(l_bufferedImage2)
     else
         ImageComparisonResult__uset_isSameWidth(this_v, 1)
     ImageComparisonResult__uset_imageWidth(this_v, l_imageWidth)
     ImageComparisonResult__uset_imageHeight(this_v, l_imageHeight)
     if ((if ((jnot(ImageComparisonResult__uget_isSameWidth(this_v)) != 0) || (jnot(ImageComparisonResult__uget_isSameHeight(this_v)) != 0)) then 1 else 0) != 0)
         l_imageUtil = ImageUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this_v), jr_str(jr_lit("jls_d989caefc99a66c7")), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ff0b9da417c2a626")), jm_toString_1__hO(l_imageUtil, l_bufferedImage)), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ffef5143d1b0528b")), jm_toString_1__hO(l_imageUtil, l_bufferedImage2)), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_ImageComparisonResult_String(ImageComparisonResult__uget_logUtil(this_v), jr_str(jr_lit("jls_d989caefc99a66c7")), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
+        jm_putF_3__hSOS__xString_ImageComparisonResult_String(ImageComparisonResult__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ff0b9da417c2a626")), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage)), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
+        jm_putF_3__hSOS__xString_ImageComparisonResult_String(ImageComparisonResult__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ffef5143d1b0528b")), jm_toString_1__hO__xBufferedImage(l_imageUtil, l_bufferedImage2)), this_v, jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this_v)))
     return 0
     0
 ImageComparisonResult__new_6 = (p_name, p_bufferedImage, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance) ->
     ImageComparisonResult__clinit()
     this_v = jnew(jcid_ImageComparisonResult, jsize_ImageComparisonResult)
     ImageComparisonResult__init_6(this_v, p_name, p_bufferedImage, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageComparisonResult__m_getMatchingPercent_0 = (this_v) ->
-    if ((if (ImageComparisonResult__uget_matchingPercent(this_v) == jr_f32(((0 - 1)))) then 1 else 0) != 0) then ImageComparisonResult__uset_matchingPercent(this_v, jr_f32((jr_f32(ImageComparisonResult__uget_pixelsThatMatch(this_v)) / jr_f32((ji(jr_imul(ImageComparisonResult__uget_imageWidth(this_v), ImageComparisonResult__uget_imageHeight(this_v))))))))
+    if ((if (ImageComparisonResult__uget_matchingPercent(this_v) == jr_f32((0 - 1))) then 1 else 0) != 0) then ImageComparisonResult__uset_matchingPercent(this_v, jr_f32((jr_f32(ImageComparisonResult__uget_pixelsThatMatch(this_v)) / jr_f32((ji(jr_imul(ImageComparisonResult__uget_imageWidth(this_v), ImageComparisonResult__uget_imageHeight(this_v))))))))
     return ImageComparisonResult__uget_matchingPercent(this_v)
     return 0
     0
-ImageComparisonResult__m_add_1__pO = (this_v, p_pixel) ->
+ImageComparisonResult__m_add_1__pO__xPixelDelta = (this_v, p_pixel) ->
     l_pixel = p_pixel
-    jm_add_1__hO(ImageComparisonResult__uget_nonMatchingPixelVector(this_v), l_pixel)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPixelDelta(ImageComparisonResult__uget_nonMatchingPixelVector(this_v), l_pixel)
     return 0
     0
 ImageComparisonResult__m_getNonMatchingPixelVector_0 = (this_v) ->

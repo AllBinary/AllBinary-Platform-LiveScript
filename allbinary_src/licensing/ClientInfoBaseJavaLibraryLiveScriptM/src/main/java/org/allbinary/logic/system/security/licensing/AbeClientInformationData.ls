@@ -28,45 +28,34 @@ AbeClientInformationData__sset_instance = (v) ->
     return v
     0
 AbeClientInformationData__clinit = ->
+    if (AbeClientInformationData__sinit == 2) then return jr_clinitErroneous(jcid_AbeClientInformationData)
     if (AbeClientInformationData__sinit != 0) then return 0
     AbeClientInformationData__sinit := 1
-    Object__clinit()
-    AbeClientInformationData__sv_instance := AbeClientInformationData__new_0()
+    try
+        Object__clinit()
+        AbeClientInformationData__sv_instance := AbeClientInformationData__new_0()
+    catch jx_clinit
+        AbeClientInformationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbeClientInformationData__initFields = (this_v) ->
     AbeClientInformationData__uset_KEY(this_v, jr_str(jr_lit("jls_da297f776a979678")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_NAME(this_v, jr_str(jr_lit("jls_935d7d391118d1e1")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_VERSION(this_v, jr_str(jr_lit("jls_3b75274f203ac863")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_SPECIALNAME(this_v, jr_str(jr_lit("jls_0bd9adccc5fa52a6")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_LICENSEID(this_v, jr_str(jr_lit("jls_ca36af36c4c8a271")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_LICENSE_TYPE(this_v, jr_str(jr_lit("jls_507ee1f84b756249")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_PREVIOUSLICENSEID(this_v, jr_str(jr_lit("jls_dcc0b8a4f8979244")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_OSNAME(this_v, jr_str(jr_lit("jls_2ed18dea6f8b8bc6")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_OSARCH(this_v, jr_str(jr_lit("jls_3cc75a72da28f813")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_OSVERSION(this_v, jr_str(jr_lit("jls_65d7bc1faa19384d")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_OS(this_v, jr_str(jr_lit("jls_27eab087ca5e24f9")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_HARDWARE(this_v, jr_str(jr_lit("jls_96d8ef75bc60621b")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_LICENSESERVERS(this_v, jr_str(jr_lit("jls_4a62ca45b4208c50")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_NEWLICENSE(this_v, jr_str(jr_lit("jls_ae62ccdaa2bdcae0")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_ISNEW(this_v, jr_str(jr_lit("jls_09579843eade15dc")))
-    if (jexc != 0) then return 0
     AbeClientInformationData__uset_SPECIAL(this_v, jr_str(jr_lit("jls_b4451f5b7390883c")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbeClientInformationData__s_getInstance_0 = ->
@@ -76,7 +65,6 @@ AbeClientInformationData__s_getInstance_0 = ->
     0
 AbeClientInformationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbeClientInformationData__initFields(this_v)
     return 0
     0
@@ -84,7 +72,6 @@ AbeClientInformationData__new_0 = ->
     AbeClientInformationData__clinit()
     this_v = jnew(jcid_AbeClientInformationData, jsize_AbeClientInformationData)
     AbeClientInformationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

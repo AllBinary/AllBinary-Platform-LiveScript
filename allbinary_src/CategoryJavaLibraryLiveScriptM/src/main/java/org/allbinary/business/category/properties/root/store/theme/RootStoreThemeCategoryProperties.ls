@@ -17,9 +17,14 @@
 # jclass RootStoreThemeCategoryProperties extends RootStoreCategoryProperties
 RootStoreThemeCategoryProperties__sinit = 0
 RootStoreThemeCategoryProperties__clinit = ->
+    if (RootStoreThemeCategoryProperties__sinit == 2) then return jr_clinitErroneous(jcid_RootStoreThemeCategoryProperties)
     if (RootStoreThemeCategoryProperties__sinit != 0) then return 0
     RootStoreThemeCategoryProperties__sinit := 1
-    RootStoreCategoryProperties__clinit()
+    try
+        RootStoreCategoryProperties__clinit()
+    catch jx_clinit
+        RootStoreThemeCategoryProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RootStoreThemeCategoryProperties__initFields = (this_v) ->
@@ -28,7 +33,6 @@ RootStoreThemeCategoryProperties__initFields = (this_v) ->
 RootStoreThemeCategoryProperties__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     RootStoreCategoryProperties__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     RootStoreThemeCategoryProperties__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ RootStoreThemeCategoryProperties__new_1 = (p_transformInfoInterface) ->
     RootStoreThemeCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreThemeCategoryProperties, jsize_RootStoreThemeCategoryProperties)
     RootStoreThemeCategoryProperties__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreThemeCategoryProperties__init_2 = (this_v, p_transformInfoInterface, p_abPath) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_abPath = p_abPath
     RootStoreCategoryProperties__init_2(this_v, l_transformInfoInterface, l_abPath)
-    if (jexc != 0) then return 0
     RootStoreThemeCategoryProperties__initFields(this_v)
     return 0
     0
@@ -51,14 +53,12 @@ RootStoreThemeCategoryProperties__new_2 = (p_transformInfoInterface, p_abPath) -
     RootStoreThemeCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreThemeCategoryProperties, jsize_RootStoreThemeCategoryProperties)
     RootStoreThemeCategoryProperties__init_2(this_v, p_transformInfoInterface, p_abPath)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreThemeCategoryProperties__init_b_2 = (this_v, p_transformInfoInterface, p_node) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_node = p_node
     RootStoreCategoryProperties__init_2(this_v, l_transformInfoInterface, l_node)
-    if (jexc != 0) then return 0
     RootStoreThemeCategoryProperties__initFields(this_v)
     return 0
     0
@@ -66,14 +66,12 @@ RootStoreThemeCategoryProperties__new_b_2 = (p_transformInfoInterface, p_node) -
     RootStoreThemeCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreThemeCategoryProperties, jsize_RootStoreThemeCategoryProperties)
     RootStoreThemeCategoryProperties__init_b_2(this_v, p_transformInfoInterface, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreThemeCategoryProperties__init_c_2 = (this_v, p_transformInfoInterface, p_categoryPropertiesHashMap) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_categoryPropertiesHashMap = p_categoryPropertiesHashMap
     RootStoreCategoryProperties__init_2(this_v, l_transformInfoInterface, l_categoryPropertiesHashMap)
-    if (jexc != 0) then return 0
     RootStoreThemeCategoryProperties__initFields(this_v)
     return 0
     0
@@ -81,33 +79,21 @@ RootStoreThemeCategoryProperties__new_c_2 = (p_transformInfoInterface, p_categor
     RootStoreThemeCategoryProperties__clinit()
     this_v = jnew(jcid_RootStoreThemeCategoryProperties, jsize_RootStoreThemeCategoryProperties)
     RootStoreThemeCategoryProperties__init_c_2(this_v, p_transformInfoInterface, p_categoryPropertiesHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 RootStoreThemeCategoryProperties__m_initPath_0 = (this_v) ->
     l_transformInfoHttpStoreInterface = RootStoreThemeCategoryProperties__uget_transformInfoInterface(this_v)
     l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoHttpStoreInterface))
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_THEMEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_abPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_httpServletRequest = jm_getRequest_0(jm_getPageContext_0(l_transformInfoHttpStoreInterface))
-    if (jexc != 0) then return 0
     RootStoreThemeCategoryProperties__uset_webAppAbPath(this_v, AbPath__new_2(jr_concat(jr_strOf(jm_getContextPath_0(l_httpServletRequest)), jm_toString_0(l_abPath)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    jm_setRootFilePath_1__hO(this_v, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), jm_toString_0(l_abPath)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
+    jm_setRootFilePath_1__hO__xAbPath(this_v, AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), jm_toString_0(l_abPath)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
     return 0
     0
 

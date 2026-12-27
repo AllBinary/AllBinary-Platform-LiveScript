@@ -17,9 +17,14 @@
 # jclass RaceTrackStartPointUtil extends Object
 RaceTrackStartPointUtil__sinit = 0
 RaceTrackStartPointUtil__clinit = ->
+    if (RaceTrackStartPointUtil__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackStartPointUtil)
     if (RaceTrackStartPointUtil__sinit != 0) then return 0
     RaceTrackStartPointUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTrackStartPointUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackStartPointUtil__initFields = (this_v) ->
@@ -27,14 +32,12 @@ RaceTrackStartPointUtil__initFields = (this_v) ->
     0
 RaceTrackStartPointUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RaceTrackStartPointUtil__initFields(this_v)
     0
 RaceTrackStartPointUtil__new_0 = ->
     RaceTrackStartPointUtil__clinit()
     this_v = jnew(jcid_RaceTrackStartPointUtil, jsize_RaceTrackStartPointUtil)
     RaceTrackStartPointUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackStartPointUtil__s_get_3__pOOI = (p_geographicMapInterface, p_pathFindingInfo, p_index) ->
@@ -43,12 +46,9 @@ RaceTrackStartPointUtil__s_get_3__pOOI = (p_geographicMapInterface, p_pathFindin
     l_pathFindingInfo = p_pathFindingInfo
     l_index = p_index
     l_list = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
-    if (jexc != 0) then return 0
     l_startPathFindingNode = jm_get_1__hI(l_list, l_index)
-    if (jexc != 0) then return 0
     l_geographicMapCellPosition = jgetf_geographicMapCellPosition(l_startPathFindingNode)
     l_point = jm_getPoint_0(l_geographicMapCellPosition)
-    if (jexc != 0) then return 0
     return jm_createXY_2__hII(PointFactory__s_getInstance_0(), jm_getX_0(l_point), ji((jm_getY_0(l_point) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)))))
     return 0
     0

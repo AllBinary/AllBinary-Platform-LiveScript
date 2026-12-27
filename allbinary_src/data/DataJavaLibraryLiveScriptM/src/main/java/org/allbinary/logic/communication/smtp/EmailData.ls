@@ -97,17 +97,22 @@ EmailData__sset_CONTENT = (v) ->
     return v
     0
 EmailData__clinit = ->
+    if (EmailData__sinit == 2) then return jr_clinitErroneous(jcid_EmailData)
     if (EmailData__sinit != 0) then return 0
     EmailData__sinit := 1
-    Object__clinit()
-    EmailData__sv_SERVER := jr_str(jr_lit("jls_db4a813d29d5be33"))
-    EmailData__sv_NAME := jr_str(jr_lit("jls_68e3375c85fc0a1a"))
-    EmailData__sv_FROM := jr_str(jr_lit("jls_7348c97bff4fbbcc"))
-    EmailData__sv_TO := jr_str(jr_lit("jls_9f036a0e6bf9eafc"))
-    EmailData__sv_CC := jr_str(jr_lit("jls_73b35d224ee6ca02"))
-    EmailData__sv_BCC := jr_str(jr_lit("jls_c152a9121f8cb177"))
-    EmailData__sv_SUBJECT := jr_str(jr_lit("jls_2e63c97bf4c90669"))
-    EmailData__sv_CONTENT := jr_str(jr_lit("jls_b70338bcfcdbc384"))
+    try
+        Object__clinit()
+        EmailData__sv_SERVER := jr_str(jr_lit("jls_db4a813d29d5be33"))
+        EmailData__sv_NAME := jr_str(jr_lit("jls_68e3375c85fc0a1a"))
+        EmailData__sv_FROM := jr_str(jr_lit("jls_7348c97bff4fbbcc"))
+        EmailData__sv_TO := jr_str(jr_lit("jls_9f036a0e6bf9eafc"))
+        EmailData__sv_CC := jr_str(jr_lit("jls_73b35d224ee6ca02"))
+        EmailData__sv_BCC := jr_str(jr_lit("jls_c152a9121f8cb177"))
+        EmailData__sv_SUBJECT := jr_str(jr_lit("jls_2e63c97bf4c90669"))
+        EmailData__sv_CONTENT := jr_str(jr_lit("jls_b70338bcfcdbc384"))
+    catch jx_clinit
+        EmailData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailData__initFields = (this_v) ->
@@ -115,7 +120,6 @@ EmailData__initFields = (this_v) ->
     0
 EmailData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailData__initFields(this_v)
     return 0
     0
@@ -123,7 +127,6 @@ EmailData__new_0 = ->
     EmailData__clinit()
     this_v = jnew(jcid_EmailData, jsize_EmailData)
     EmailData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

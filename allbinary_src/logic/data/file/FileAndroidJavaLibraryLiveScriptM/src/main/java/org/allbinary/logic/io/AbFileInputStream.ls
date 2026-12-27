@@ -18,9 +18,14 @@
 # jfield AbFileInputStream fileInputStream
 AbFileInputStream__sinit = 0
 AbFileInputStream__clinit = ->
+    if (AbFileInputStream__sinit == 2) then return jr_clinitErroneous(jcid_AbFileInputStream)
     if (AbFileInputStream__sinit != 0) then return 0
     AbFileInputStream__sinit := 1
-    InputStream__clinit()
+    try
+        InputStream__clinit()
+    catch jx_clinit
+        AbFileInputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileInputStream__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AbFileInputStream__initFields = (this_v) ->
 AbFileInputStream__init_1 = (this_v, p_fileInputStream) ->
     l_fileInputStream = p_fileInputStream
     InputStream__init_0(this_v)
-    if (jexc != 0) then return 0
     AbFileInputStream__initFields(this_v)
     AbFileInputStream__uset_fileInputStream(this_v, l_fileInputStream)
     return 0
@@ -38,13 +42,11 @@ AbFileInputStream__new_1 = (p_fileInputStream) ->
     AbFileInputStream__clinit()
     this_v = jnew(jcid_AbFileInputStream, jsize_AbFileInputStream)
     AbFileInputStream__init_1(this_v, p_fileInputStream)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFileInputStream__m_mark_1__pI = (this_v, p_readlimit) ->
     l_readlimit = p_readlimit
     jm_mark_1__hI(AbFileInputStream__uget_fileInputStream(this_v), l_readlimit)
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileInputStream__m_markSupported_0 = (this_v) ->
@@ -53,7 +55,6 @@ AbFileInputStream__m_markSupported_0 = (this_v) ->
     0
 AbFileInputStream__m_reset_0 = (this_v) ->
     jm_reset_0(AbFileInputStream__uget_fileInputStream(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileInputStream__m_available_0 = (this_v) ->
@@ -62,7 +63,6 @@ AbFileInputStream__m_available_0 = (this_v) ->
     0
 AbFileInputStream__m_close_0 = (this_v) ->
     jm_close_0(AbFileInputStream__uget_fileInputStream(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileInputStream__m_getChannel_0 = (this_v) ->
@@ -73,16 +73,16 @@ AbFileInputStream__m_read_0 = (this_v) ->
     return jm_read_0(AbFileInputStream__uget_fileInputStream(this_v))
     return 0
     0
-AbFileInputStream__m_read_1__pA = (this_v, p_b) ->
+AbFileInputStream__m_read_1__pA__xbyteA = (this_v, p_b) ->
     l_b = p_b
-    return jm_read_1__hA(AbFileInputStream__uget_fileInputStream(this_v), l_b)
+    return jm_read_1__hA__xbyteA(AbFileInputStream__uget_fileInputStream(this_v), l_b)
     return 0
     0
-AbFileInputStream__m_read_3__pAII = (this_v, p_buffer, p_offset, p_count) ->
+AbFileInputStream__m_read_3__pAII__xbyteA_int_int = (this_v, p_buffer, p_offset, p_count) ->
     l_buffer = p_buffer
     l_offset = p_offset
     l_count = p_count
-    return jm_read_3__hAII(AbFileInputStream__uget_fileInputStream(this_v), l_buffer, l_offset, l_count)
+    return jm_read_3__hAII__xbyteA_int_int(AbFileInputStream__uget_fileInputStream(this_v), l_buffer, l_offset, l_count)
     return 0
     0
 AbFileInputStream__m_skip_1__pL = (this_v, p_n) ->

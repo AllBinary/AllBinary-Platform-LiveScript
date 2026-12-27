@@ -18,141 +18,123 @@
 # jfield GenericBodyValidation logUtil body
 GenericBodyValidation__sinit = 0
 GenericBodyValidation__clinit = ->
+    if (GenericBodyValidation__sinit == 2) then return jr_clinitErroneous(jcid_GenericBodyValidation)
     if (GenericBodyValidation__sinit != 0) then return 0
     GenericBodyValidation__sinit := 1
-    Validation__clinit()
+    try
+        Validation__clinit()
+    catch jx_clinit
+        GenericBodyValidation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericBodyValidation__initFields = (this_v) ->
     GenericBodyValidation__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericBodyValidation__init_0 = (this_v) ->
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericBodyValidation__initFields(this_v)
     GenericBodyValidation__uset_body(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GenericBodyValidation__new_0 = ->
     GenericBodyValidation__clinit()
     this_v = jnew(jcid_GenericBodyValidation, jsize_GenericBodyValidation)
     GenericBodyValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericBodyValidation__init_1 = (this_v, p_document) ->
     l_document = p_document
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericBodyValidation__initFields(this_v)
     l_nodeList = jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(BodyData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70124 = 1
+    jfirst_N71391 = 1
     loop
-        if (!(jfirst_N70124 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70124 = 0
+        if (!(jfirst_N71391 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71391 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_aBodyNode = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
         l_aBodyValueNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE(), jm_getChildNodes_0(l_aBodyNode))
-        if (jexc != 0) then break
-        GenericBodyValidation__uset_body(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_aBodyValueNode))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        GenericBodyValidation__uset_body(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_aBodyValueNode))
     return 0
     0
 GenericBodyValidation__new_1 = (p_document) ->
     GenericBodyValidation__clinit()
     this_v = jnew(jcid_GenericBodyValidation, jsize_GenericBodyValidation)
     GenericBodyValidation__init_1(this_v, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericBodyValidation__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Validation__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericBodyValidation__initFields(this_v)
-    jm_getFormData_1__hO(this_v, l_hashMap)
-    if (jexc != 0) then return 0
+    jm_getFormData_1__hO__xHashMap(this_v, l_hashMap)
     return 0
     0
 GenericBodyValidation__new_b_1 = (p_hashMap) ->
     GenericBodyValidation__clinit()
     this_v = jnew(jcid_GenericBodyValidation, jsize_GenericBodyValidation)
     GenericBodyValidation__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericBodyValidation__m_getFormData_1__pO = (this_v, p_hashMap) ->
+GenericBodyValidation__m_getFormData_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     GenericBodyValidation__uset_body(this_v, jm_get_1__hS(l_hashMap, jgetf_NAME(BodyData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 GenericBodyValidation__m_isValid_0 = (this_v) ->
-    loop
-        l_isValid = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this_v), jgetf_START(GenericBodyValidation__uget_commonStrings(this_v)), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        if (jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this_v), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB())) != 0) then l_isValid = 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_2cdb1cfd690562e4")), jr_strOf(l_isValid)), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_isValid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_isValid = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_GenericBodyValidation_String(GenericBodyValidation__uget_logUtil(this_v), jgetf_START(GenericBodyValidation__uget_commonStrings(this_v)), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)))
+            if (jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0(), GenericBodyValidation__uget_body(this_v), jgetf_MIN(BodyData__s_getInstance_0()), AbSqlData__sget_MAXBLOB())) != 0) then l_isValid = 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_GenericBodyValidation_String(GenericBodyValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_2cdb1cfd690562e4")), jr_strOf(l_isValid)), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)))
+            return l_isValid
+            break
+    catch jx_N71915
+        jr_caught(jx_N71915)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_GenericBodyValidation_String_Exception(GenericBodyValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 GenericBodyValidation__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9cf24dfb0ca62f5a")))
-        if (jexc != 0) then break
-        jm_appendint_1__hI(l_stringBuffer, jgetf_MIN(BodyData__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3ec86d8f61ed679d")))
-        if (jexc != 0) then break
-        jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXBLOB())
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9cf24dfb0ca62f5a")))
+            jm_appendint_1__hI(l_stringBuffer, jgetf_MIN(BodyData__s_getInstance_0()))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3ec86d8f61ed679d")))
+            jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXBLOB())
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N72567
+        jr_caught(jx_N72567)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_GenericBodyValidation_String_Exception(GenericBodyValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 GenericBodyValidation__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-GenericBodyValidation__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+GenericBodyValidation__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
-GenericBodyValidation__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericBodyValidation__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_NAME(BodyData__s_getInstance_0()), GenericBodyValidation__uget_body(this_v))
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_NAME(BodyData__s_getInstance_0()), GenericBodyValidation__uget_body(this_v))
     return l_node
     return 0
     0

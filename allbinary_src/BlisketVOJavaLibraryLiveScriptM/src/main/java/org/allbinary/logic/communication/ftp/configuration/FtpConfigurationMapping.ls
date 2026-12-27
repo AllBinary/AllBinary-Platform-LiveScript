@@ -18,9 +18,14 @@
 # jfield FtpConfigurationMapping ftpConfigurationInterface
 FtpConfigurationMapping__sinit = 0
 FtpConfigurationMapping__clinit = ->
+    if (FtpConfigurationMapping__sinit == 2) then return jr_clinitErroneous(jcid_FtpConfigurationMapping)
     if (FtpConfigurationMapping__sinit != 0) then return 0
     FtpConfigurationMapping__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FtpConfigurationMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FtpConfigurationMapping__initFields = (this_v) ->
@@ -29,7 +34,6 @@ FtpConfigurationMapping__initFields = (this_v) ->
 FtpConfigurationMapping__init_1 = (this_v, p_ftpConfigurationInterface) ->
     l_ftpConfigurationInterface = p_ftpConfigurationInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FtpConfigurationMapping__initFields(this_v)
     FtpConfigurationMapping__uset_ftpConfigurationInterface(this_v, l_ftpConfigurationInterface)
     return 0
@@ -38,20 +42,14 @@ FtpConfigurationMapping__new_1 = (p_ftpConfigurationInterface) ->
     FtpConfigurationMapping__clinit()
     this_v = jnew(jcid_FtpConfigurationMapping, jsize_FtpConfigurationMapping)
     FtpConfigurationMapping__init_1(this_v, p_ftpConfigurationInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 FtpConfigurationMapping__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_SERVER(), jm_getServer_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_USERNAME(), jm_getUserName_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_PASSWORD(), jm_getPassword_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, FtpConfigurationData__sget_PATH(), jm_getPath_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
@@ -61,15 +59,10 @@ FtpConfigurationMapping__m_getKey_0 = (this_v) ->
     0
 FtpConfigurationMapping__m_toVector_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, jm_getServer_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, jm_getUserName_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, jm_getPassword_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, jm_getPath_0(FtpConfigurationMapping__uget_ftpConfigurationInterface(this_v)))
-    if (jexc != 0) then return 0
     return l_vector
     return 0
     0

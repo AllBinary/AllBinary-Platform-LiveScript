@@ -28,20 +28,23 @@ InputAutomationConfiguration__sset_FILENAME = (v) ->
     return v
     0
 InputAutomationConfiguration__clinit = ->
+    if (InputAutomationConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationConfiguration)
     if (InputAutomationConfiguration__sinit != 0) then return 0
     InputAutomationConfiguration__sinit := 1
-    Object__clinit()
-    InputAutomationConfiguration__sv_FILENAME := jr_str(jr_lit("jls_fd19ca9d314bc768"))
+    try
+        Object__clinit()
+        InputAutomationConfiguration__sv_FILENAME := jr_str(jr_lit("jls_fd19ca9d314bc768"))
+    catch jx_clinit
+        InputAutomationConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationConfiguration__initFields = (this_v) ->
     InputAutomationConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationConfiguration__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ InputAutomationConfiguration__new_0 = ->
     InputAutomationConfiguration__clinit()
     this_v = jnew(jcid_InputAutomationConfiguration, jsize_InputAutomationConfiguration)
     InputAutomationConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationConfiguration__s_getFile_0 = ->
@@ -64,8 +66,7 @@ InputAutomationConfiguration__m_isInstalled_0 = (this_v) ->
 InputAutomationConfiguration__m_setInstalled_1__pZ = (this_v, p_installed) ->
     l_installed = p_installed
     InputAutomationConfiguration__uset_installed(this_v, l_installed)
-    jm_putF_3__hSOS(InputAutomationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3ad2d79d94de4d99")), jr_strOfBool(l_installed)), this_v, jr_str(jr_lit("jls_9354a0bceb49d33e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationConfiguration_String(InputAutomationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3ad2d79d94de4d99")), jr_strOfBool(l_installed)), this_v, jr_str(jr_lit("jls_9354a0bceb49d33e")))
     return 0
     0
 InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0 = (this_v) ->
@@ -74,21 +75,13 @@ InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0 = (t
     0
 InputAutomationConfiguration__m_save_0 = (this_v) ->
     l_document = DomDocumentHelper__s_create_0()
-    if (jexc != 0) then return 0
     l_file = File__new_1(InputAutomationConfiguration__uget_FILENAME(this_v))
-    if (jexc != 0) then return 0
-    jm_copy_2__hOO(FileUtil__s_getInstance_0(), AbPath__new_2(jm_getAbsolutePath_0(l_file), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), AbPath__new_2(jr_concat(jm_getAbsolutePath_0(l_file), jr_str(jr_lit("jls_8c68e144684df0b3"))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str(jr_lit("jls_3974a5d0c2d02b73")))
-    if (jexc != 0) then return 0
+    jm_copy_2__hOO__xAbPath_AbPath(FileUtil__s_getInstance_0(), AbPath__new_2(jm_getAbsolutePath_0(l_file), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())), AbPath__new_2(jr_concat(jm_getAbsolutePath_0(l_file), jr_str(jr_lit("jls_8c68e144684df0b3"))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+    l_jaxbContext = JAXBContext__s_newInstance_1__hO__xClass(jr_classLiteral(jr_lit("jls_3974a5d0c2d02b73")))
     l_marshaller = jm_createMarshaller_0(l_jaxbContext)
-    if (jexc != 0) then return 0
     jm_setProperty_2__hUZ(l_marshaller, Marshaller__sget_JAXB_FORMATTED_OUTPUT(), 1)
-    if (jexc != 0) then return 0
-    jm_marshal_2__hOO(l_marshaller, this_v, l_document)
-    if (jexc != 0) then return 0
-    DomDocumentFileHelper__s_save_2__hUO(FileWrapperUtil__s_wrapFile_1__hO(l_file), l_document)
-    if (jexc != 0) then return 0
+    jm_marshal_2__hOO__xInputAutomationConfiguration_Document(l_marshaller, this_v, l_document)
+    DomDocumentFileHelper__s_save_2__hOO__xAbFile_Document(FileWrapperUtil__s_wrapFile_1__hO__xFile(l_file), l_document)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

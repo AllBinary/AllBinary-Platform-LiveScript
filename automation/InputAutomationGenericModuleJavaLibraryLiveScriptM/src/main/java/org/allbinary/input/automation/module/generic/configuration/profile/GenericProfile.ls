@@ -18,106 +18,87 @@
 # jfield GenericProfile logUtil name vector genericProfileActions
 GenericProfile__sinit = 0
 GenericProfile__clinit = ->
+    if (GenericProfile__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfile)
     if (GenericProfile__sinit != 0) then return 0
     GenericProfile__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GenericProfile__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfile__initFields = (this_v) ->
     GenericProfile__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfile__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfile__initFields(this_v)
-    jm_setName_1__hS(this_v, DomNodeHelper__s_getTextNodeValue_1__hO(l_node))
-    if (jexc != 0) then return 0
+    jm_setName_1__hS(this_v, DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_node))
     GenericProfile__uset_vector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     l_nodeList = jm_getChildNodes_0(l_node)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(GenericProfile__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), jm_getName_0(this_v)), jr_str(jr_lit("jls_d5d83e041301c7d1"))), jr_strOf(jm_getLength_0(l_nodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GenericProfile_String(GenericProfile__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), jm_getName_0(this_v)), jr_str(jr_lit("jls_d5d83e041301c7d1"))), jr_strOf(jm_getLength_0(l_nodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     l_index = 0
-    jfirst_N71119 = 1
+    jfirst_N72498 = 1
     loop
-        if (!(jfirst_N71119 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71119 = 0
+        if (!(jfirst_N72498 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72498 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_profileNode = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_profileNode), GenericProfileDataWorkerData__sget_NAME()) == 0) then 1 else 0) != 0)
-            l_genericProfileDataWorkerType = GenericProfileDataWorkerType__s_getInstance_1__hO(l_profileNode)
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(GenericProfile__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f757c29dedc478d8")), jm_toString_0(l_genericProfileDataWorkerType)), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-            if (jexc != 0) then break
-            jm_add_1__hO(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            l_genericProfileDataWorkerType = GenericProfileDataWorkerType__s_getInstance_1__hO__xNode(l_profileNode)
+            jm_putF_3__hSOS__xString_GenericProfile_String(GenericProfile__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f757c29dedc478d8")), jm_toString_0(l_genericProfileDataWorkerType)), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
+            jm_add_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
     return 0
     0
 GenericProfile__new_1 = (p_node) ->
     GenericProfile__clinit()
     this_v = jnew(jcid_GenericProfile, jsize_GenericProfile)
     GenericProfile__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfile__init_b_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfile__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     GenericProfile__uset_vector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfile__new_b_1 = (p_name) ->
     GenericProfile__clinit()
     this_v = jnew(jcid_GenericProfile, jsize_GenericProfile)
     GenericProfile__init_b_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericProfile__m_getGenericProfileDataWorkerTypeVector_0 = (this_v) ->
     return GenericProfile__uget_vector(this_v)
     return 0
     0
-GenericProfile__m_add_1__pO = (this_v, p_genericProfileDataWorkerType) ->
+GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType = (this_v, p_genericProfileDataWorkerType) ->
     l_genericProfileDataWorkerType = p_genericProfileDataWorkerType
-    if (jnot(jm_contains_1__hO(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)) != 0)
-        jm_add_1__hO(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
-        if (jexc != 0) then return 0
+    if (jnot(jm_contains_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)) != 0) then jm_add_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
     return 0
     0
-GenericProfile__m_remove_1__pO = (this_v, p_genericProfileDataWorkerType) ->
+GenericProfile__m_remove_1__pO__xGenericProfileDataWorkerType = (this_v, p_genericProfileDataWorkerType) ->
     l_genericProfileDataWorkerType = p_genericProfileDataWorkerType
-    jm_remove_1__hO(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
-    if (jexc != 0) then return 0
+    jm_remove_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector(this_v), l_genericProfileDataWorkerType)
     return 0
     0
-GenericProfile__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericProfile__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = ModDomHelper__s_createTextNode_3__hOSS(l_document, GenericProfileData__sget_NAME(), GenericProfile__uget_name(this_v))
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String(l_document, GenericProfileData__sget_NAME(), GenericProfile__uget_name(this_v))
     l_size = jm_size_0(GenericProfile__uget_vector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N71978 = 1
+    jfirst_N73357 = 1
     loop
-        if (!(jfirst_N71978 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71978 = 0
+        if (!(jfirst_N73357 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73357 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_genericProfileDataWorkerType = jm_get_1__hI(GenericProfile__uget_vector(this_v), l_index)
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_genericProfileDataWorkerType, l_document))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_genericProfileDataWorkerType, l_document))
     return l_node
     return 0
     0
@@ -134,7 +115,7 @@ GenericProfile__m_getGenericProfileActions_0 = (this_v) ->
     return GenericProfile__uget_genericProfileActions(this_v)
     return 0
     0
-GenericProfile__m_setGenericProfileActions_1__pO = (this_v, p_genericProfileActions) ->
+GenericProfile__m_setGenericProfileActions_1__pO__xGenericProfileActions = (this_v, p_genericProfileActions) ->
     l_genericProfileActions = p_genericProfileActions
     GenericProfile__uset_genericProfileActions(this_v, l_genericProfileActions)
     return 0

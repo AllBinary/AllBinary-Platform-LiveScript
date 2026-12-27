@@ -17,9 +17,14 @@
 # jclass StoreFrontTag extends StoreValidationTransformTag
 StoreFrontTag__sinit = 0
 StoreFrontTag__clinit = ->
+    if (StoreFrontTag__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontTag)
     if (StoreFrontTag__sinit != 0) then return 0
     StoreFrontTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        StoreFrontTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontTag__initFields = (this_v) ->
@@ -27,7 +32,6 @@ StoreFrontTag__initFields = (this_v) ->
     0
 StoreFrontTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontTag__initFields(this_v)
     return 0
     0
@@ -35,67 +39,52 @@ StoreFrontTag__new_0 = ->
     StoreFrontTag__clinit()
     this_v = jnew(jcid_StoreFrontTag, jsize_StoreFrontTag)
     StoreFrontTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_7c85c4cc7709cddf")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_1bf5462b0b8786f8")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_a3eb4097ff428b52")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_3806fb9e7b445277")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_UPDATE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebf4d55ef3980163")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_735b3bc56c1551ea")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jm_setName_1__hS(this_v, jr_str(jr_lit("jls_3a3087ea65cb43d8")))
-                if (jexc != 0) then break
-                jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_3c5006b4b3feff49")))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
-                if (jexc != 0) then break
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSERT(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_7c85c4cc7709cddf")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_1bf5462b0b8786f8")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_EDIT()) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_a3eb4097ff428b52")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_3806fb9e7b445277")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_UPDATE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_ebf4d55ef3980163")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_735b3bc56c1551ea")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DELETE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jm_setName_1__hS(this_v, jr_str(jr_lit("jls_3a3087ea65cb43d8")))
+                    jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_3c5006b4b3feff49")))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(StoreFrontTag__uget_commonStrings(this_v))) == 0) then 1 else 0) != 0)
+                    jthrow(Exception__new_1(jr_str(jr_lit("jls_1c8819a2be65933c"))))
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N67436
+        jr_caught(jx_N67436)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(StoreFrontTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(StoreFrontTag__uget_pageContext(this_v), l_e)
         return StoreFrontTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(StoreFrontTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(StoreFrontTag__uget_pageContext(this_v), l_e)
         return StoreFrontTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

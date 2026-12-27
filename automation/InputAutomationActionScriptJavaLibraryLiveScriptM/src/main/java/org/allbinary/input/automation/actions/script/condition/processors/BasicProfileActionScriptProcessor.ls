@@ -17,9 +17,14 @@
 # jclass BasicProfileActionScriptProcessor extends ProfileActionScriptItem implements ProfileActionScriptProcessorInterface
 BasicProfileActionScriptProcessor__sinit = 0
 BasicProfileActionScriptProcessor__clinit = ->
+    if (BasicProfileActionScriptProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BasicProfileActionScriptProcessor)
     if (BasicProfileActionScriptProcessor__sinit != 0) then return 0
     BasicProfileActionScriptProcessor__sinit := 1
-    ProfileActionScriptItem__clinit()
+    try
+        ProfileActionScriptItem__clinit()
+    catch jx_clinit
+        BasicProfileActionScriptProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicProfileActionScriptProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ BasicProfileActionScriptProcessor__init_2 = (this_v, p_label, p_node) ->
     l_label = p_label
     l_node = p_node
     ProfileActionScriptItem__init_2(this_v, l_label, l_node)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptProcessor__initFields(this_v)
     return 0
     0
@@ -37,13 +41,11 @@ BasicProfileActionScriptProcessor__new_2 = (p_label, p_node) ->
     BasicProfileActionScriptProcessor__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptProcessor, jsize_BasicProfileActionScriptProcessor)
     BasicProfileActionScriptProcessor__init_2(this_v, p_label, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicProfileActionScriptProcessor__init_1 = (this_v, p_label) ->
     l_label = p_label
     ProfileActionScriptItem__init_1(this_v, l_label)
-    if (jexc != 0) then return 0
     BasicProfileActionScriptProcessor__initFields(this_v)
     return 0
     0
@@ -51,27 +53,21 @@ BasicProfileActionScriptProcessor__new_1 = (p_label) ->
     BasicProfileActionScriptProcessor__clinit()
     this_v = jnew(jcid_BasicProfileActionScriptProcessor, jsize_BasicProfileActionScriptProcessor)
     BasicProfileActionScriptProcessor__init_1(this_v, p_label)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = (this_v, p_actionEvent) ->
+BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = (this_v, p_actionEvent) ->
     l_actionEvent = p_actionEvent
-    ProfileActionScriptItem__m_actionPerformed_1__hO(this_v, l_actionEvent)
-    if (jexc != 0) then return 0
-    if ((if (jm_compareTo_1__hU(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptProcessor__uget_DELETE(this_v)) == 0) then 1 else 0) != 0)
+    ProfileActionScriptItem__m_actionPerformed_1__hO__xActionEvent(this_v, l_actionEvent)
+    if ((if (jm_compareTo_1__hS(jm_getActionCommand_0(l_actionEvent), BasicProfileActionScriptProcessor__uget_DELETE(this_v)) == 0) then 1 else 0) != 0)
         if (jisa(jclass(jm_getParent_0(this_v)), jcid_ProfileActionScriptConditionInterface) != 0)
             l_profileActionScriptConditionInterface = jm_getParent_0(this_v)
-            if (jexc != 0) then return 0
-            jm_removeProcessor_1__hO(l_profileActionScriptConditionInterface, this_v)
-            if (jexc != 0) then return 0
+            jm_removeProcessor_1__hO__xProfileActionScriptProcessorInterface(l_profileActionScriptConditionInterface, this_v)
             jm_updateJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0()))
-            if (jexc != 0) then return 0
     return 0
     0
-BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = (this_v, p_document) ->
+BasicProfileActionScriptProcessor__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, GenericProfileActionScriptProcessorData__sget_NAME())
-    if (jexc != 0) then return 0
     return l_node
     return 0
     0

@@ -13,10 +13,15 @@ E__sset_e = (v) ->
     return v
     0
 E__clinit = ->
+    if (E__sinit == 2) then return jr_clinitErroneous(jcid_E)
     if (E__sinit != 0) then return 0
     E__sinit := 1
-    Object__clinit()
-    E__sv_e := E__new_0()
+    try
+        Object__clinit()
+        E__sv_e := E__new_0()
+    catch jx_clinit
+        E__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 E__initFields = (this_v) ->
@@ -24,14 +29,12 @@ E__initFields = (this_v) ->
     0
 E__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return E__initFields(this_v)
     0
 E__new_0 = ->
     E__clinit()
     this_v = jnew(jcid_E, jsize_E)
     E__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 E__m_newInstance_0 = (this_v) ->

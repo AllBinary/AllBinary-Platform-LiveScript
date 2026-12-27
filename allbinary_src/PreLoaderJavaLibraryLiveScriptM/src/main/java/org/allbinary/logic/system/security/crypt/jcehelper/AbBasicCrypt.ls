@@ -18,9 +18,14 @@
 # jfield AbBasicCrypt cipher secretKey algorithm key
 AbBasicCrypt__sinit = 0
 AbBasicCrypt__clinit = ->
+    if (AbBasicCrypt__sinit == 2) then return jr_clinitErroneous(jcid_AbBasicCrypt)
     if (AbBasicCrypt__sinit != 0) then return 0
     AbBasicCrypt__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbBasicCrypt__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbBasicCrypt__initFields = (this_v) ->
@@ -30,139 +35,117 @@ AbBasicCrypt__init_2 = (this_v, p_algorithm, p_key) ->
     l_algorithm = p_algorithm
     l_key = p_key
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbBasicCrypt__initFields(this_v)
-    loop
-        AbBasicCrypt__uset_algorithm(this_v, l_algorithm)
-        AbBasicCrypt__uset_key(this_v, jm_getBytes_0(l_key))
-        if (jexc != 0) then break
-        jm_init_0(this_v)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbBasicCrypt__uset_algorithm(this_v, l_algorithm)
+            AbBasicCrypt__uset_key(this_v, jm_getBytes_0(l_key))
+            jm_init_0(this_v)
+            break
+    catch jx_N66768
+        jr_caught(jx_N66768)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9af46513ee5478bc")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_AbBasicCrypt_String_Exception(jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_9af46513ee5478bc")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbBasicCrypt__new_2 = (p_algorithm, p_key) ->
     AbBasicCrypt__clinit()
     this_v = jnew(jcid_AbBasicCrypt, jsize_AbBasicCrypt)
     AbBasicCrypt__init_2(this_v, p_algorithm, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbBasicCrypt__m_init_0 = (this_v) ->
-    loop
-        l_sunJce = SunJCE__new_0()
-        if (jexc != 0) then break
-        Security__s_addProvider_1__hO(l_sunJce)
-        if (jexc != 0) then break
-        l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this_v), AbBasicCrypt__uget_key(this_v))
-        if (jexc != 0) then break
-        l_keyFactory = SecretKeyFactory__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v))
-        if (jexc != 0) then break
-        AbBasicCrypt__uset_secretKey(this_v, jm_generateSecret_1__hO(l_keyFactory, l_keySpec))
-        if (jexc != 0) then break
-        AbBasicCrypt__uset_cipher(this_v, Cipher__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_sunJce = SunJCE__new_0()
+            Security__s_addProvider_1__hO__xProvider(l_sunJce)
+            l_keySpec = jm_getInstance_2__hSA__xString_byteA(KeySpecFactory__s_getInstance_0(), AbBasicCrypt__uget_algorithm(this_v), AbBasicCrypt__uget_key(this_v))
+            l_keyFactory = SecretKeyFactory__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v))
+            AbBasicCrypt__uset_secretKey(this_v, jm_generateSecret_1__hO__xKeySpec(l_keyFactory, l_keySpec))
+            AbBasicCrypt__uset_cipher(this_v, Cipher__s_getInstance_1__hS(AbBasicCrypt__uget_algorithm(this_v)))
+            break
+    catch jx_N67056
+        jr_caught(jx_N67056)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_37c08f585c17f5d1")), this_v, jgetf_INIT(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_AbBasicCrypt_String_Exception(jr_str(jr_lit("jls_37c08f585c17f5d1")), this_v, jgetf_INIT(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-AbBasicCrypt__m_encrypt_1__pA = (this_v, p_array) ->
+AbBasicCrypt__m_encrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
-    loop
-        jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_ENCRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v))
-        if (jexc != 0) then break
-        l_ivArray = jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this_v))
-        if (jexc != 0) then break
-        l_encrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_array)
-        if (jexc != 0) then break
-        l_result = jr_newArray(ji((jr_alen(l_ivArray) + jr_alen(l_encrypted))))
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")))
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N67833 = 1
+    try
         loop
-            if (!(jfirst_N67833 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N67833 = 0
-            if (!((if (l_index < jr_alen(l_ivArray)) then 1 else 0) != 0)) then break
-            jr_aset(l_result, l_index, jr_aget(l_ivArray, l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N67968 = 1
-        loop
-            if (!(jfirst_N67968 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N67968 = 0
-            if (!((if (l_index < jr_alen(l_encrypted)) then 1 else 0) != 0)) then break
-            jr_aset(l_result, ji((l_index + jr_alen(l_ivArray))), jr_aget(l_encrypted, l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_ENCRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v))
+            l_ivArray = jm_getEncoded_0(AbBasicCrypt__uget_secretKey(this_v))
+            l_encrypted = jm_doFinal_1__hA__xbyteA(AbBasicCrypt__uget_cipher(this_v), l_array)
+            l_result = jr_newArray(ji((jr_alen(l_ivArray) + jr_alen(l_encrypted))))
+            PreLogUtil__s_put_3__hSOS__xString_AbBasicCrypt_String(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")))
+            l_index = 0
+            jfirst_N67833 = 1
+            loop
+                if (!(jfirst_N67833 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N67833 = 0
+                if (!((if (l_index < jr_alen(l_ivArray)) then 1 else 0) != 0)) then break
+                jr_aset(l_result, l_index, jr_aget(l_ivArray, l_index))
+            l_index = 0
+            jfirst_N67968 = 1
+            loop
+                if (!(jfirst_N67968 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N67968 = 0
+                if (!((if (l_index < jr_alen(l_encrypted)) then 1 else 0) != 0)) then break
+                jr_aset(l_result, ji((l_index + jr_alen(l_ivArray))), jr_aget(l_encrypted, l_index))
+            return l_result
+            break
+    catch jx_N67531
+        jr_caught(jx_N67531)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_AbBasicCrypt_String_Exception(jr_str(jr_lit("jls_dd73901c2fa68014")), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-AbBasicCrypt__m_decrypt_1__pA = (this_v, p_array) ->
+AbBasicCrypt__m_decrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
-    loop
-        jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_DECRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v))
-        if (jexc != 0) then break
-        l_ivArray = jr_newArray(8)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N68380 = 1
+    try
         loop
-            if (!(jfirst_N68380 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N68380 = 0
-            if (!((if (l_index < 8) then 1 else 0) != 0)) then break
-            jr_aset(l_ivArray, l_index, jr_aget(l_array, l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")))
-        if (jexc != 0) then break
-        l_result = jr_newArray(ji((jr_alen(l_array) - jr_alen(l_ivArray))))
-        if (jexc != 0) then break
-        l_index = jr_alen(l_ivArray)
-        jfirst_N68642 = 1
-        loop
-            if (!(jfirst_N68642 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N68642 = 0
-            if (!((if (l_index < jr_alen(l_array)) then 1 else 0) != 0)) then break
-            jr_aset(l_result, ji((l_index - jr_alen(l_ivArray))), jr_aget(l_array, l_index))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        l_decrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher(this_v), l_result)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            jm_init_2__hUO(AbBasicCrypt__uget_cipher(this_v), Cipher__sget_DECRYPT_MODE(), AbBasicCrypt__uget_secretKey(this_v))
+            l_ivArray = jr_newArray(8)
+            l_index = 0
+            jfirst_N68380 = 1
+            loop
+                if (!(jfirst_N68380 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N68380 = 0
+                if (!((if (l_index < 8) then 1 else 0) != 0)) then break
+                jr_aset(l_ivArray, l_index, jr_aget(l_array, l_index))
+            PreLogUtil__s_put_3__hSOS__xString_AbBasicCrypt_String(jr_concat(jr_str(jr_lit("jls_974aeea9f2f07c5d")), jr_strOfLong(jr_alen(l_ivArray))), this_v, jr_str(jr_lit("jls_a20a03fd57c26623")))
+            l_result = jr_newArray(ji((jr_alen(l_array) - jr_alen(l_ivArray))))
+            l_index = jr_alen(l_ivArray)
+            jfirst_N68642 = 1
+            loop
+                if (!(jfirst_N68642 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N68642 = 0
+                if (!((if (l_index < jr_alen(l_array)) then 1 else 0) != 0)) then break
+                jr_aset(l_result, ji((l_index - jr_alen(l_ivArray))), jr_aget(l_array, l_index))
+            l_decrypted = jm_doFinal_1__hA__xbyteA(AbBasicCrypt__uget_cipher(this_v), l_result)
+            return l_result
+            break
+    catch jx_N68275
+        jr_caught(jx_N68275)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSOSU(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e)
-        if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSOSO__xString_AbBasicCrypt_String_Exception(jr_str(jr_lit("jls_22f660162dab4e66")), this_v, jr_str(jr_lit("jls_e7f5efc7fcc17f95")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

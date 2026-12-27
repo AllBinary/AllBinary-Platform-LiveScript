@@ -17,9 +17,14 @@
 # jclass SelectRTSLayerVisitor extends Visitor
 SelectRTSLayerVisitor__sinit = 0
 SelectRTSLayerVisitor__clinit = ->
+    if (SelectRTSLayerVisitor__sinit == 2) then return jr_clinitErroneous(jcid_SelectRTSLayerVisitor)
     if (SelectRTSLayerVisitor__sinit != 0) then return 0
     SelectRTSLayerVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        SelectRTSLayerVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectRTSLayerVisitor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ SelectRTSLayerVisitor__initFields = (this_v) ->
     0
 SelectRTSLayerVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     SelectRTSLayerVisitor__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ SelectRTSLayerVisitor__new_0 = ->
     SelectRTSLayerVisitor__clinit()
     this_v = jnew(jcid_SelectRTSLayerVisitor, jsize_SelectRTSLayerVisitor)
     SelectRTSLayerVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

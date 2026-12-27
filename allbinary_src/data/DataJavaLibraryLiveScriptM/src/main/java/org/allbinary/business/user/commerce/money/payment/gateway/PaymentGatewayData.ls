@@ -338,41 +338,46 @@ PaymentGatewayData__sset_SPECIAL9 = (v) ->
     return v
     0
 PaymentGatewayData__clinit = ->
+    if (PaymentGatewayData__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewayData)
     if (PaymentGatewayData__sinit != 0) then return 0
     PaymentGatewayData__sinit := 1
-    Object__clinit()
-    PaymentGatewayData__sv_CRYPTNUM := 5
-    PaymentGatewayData__sv_ID := PaymentGatewayData__new_1(jr_str(jr_lit("jls_19699b243161a691")))
-    PaymentGatewayData__sv_NAME := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7be59d5db0e8f1e2")))
-    PaymentGatewayData__sv_VALUE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_c0c6d19fdcdade8d")))
-    PaymentGatewayData__sv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_1c9e4d166362324f")))
-    PaymentGatewayData__sv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_bd3d17d0ede636aa")))
-    PaymentGatewayData__sv_MODE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_53c000a39f57cbe7")))
-    PaymentGatewayData__sv_SERVERPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_db1894623c09e2df")))
-    PaymentGatewayData__sv_SERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_c9727d05617003f0")))
-    PaymentGatewayData__sv_SERVERPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_42900f9f4ca03f63")))
-    PaymentGatewayData__sv_SERVERPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7dffb1831017e3c8")))
-    PaymentGatewayData__sv_TESTPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_b4a529ac4e418f3f")))
-    PaymentGatewayData__sv_TESTSERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_74cd386acdfaeb37")))
-    PaymentGatewayData__sv_TESTPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_b55bf6ebb0568687")))
-    PaymentGatewayData__sv_TESTPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_55bcde0a1849c395")))
-    PaymentGatewayData__sv_TIMEOUT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_37ccdbf3b178b3b4")))
-    PaymentGatewayData__sv_PROXYPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_73922fcb1759237d")))
-    PaymentGatewayData__sv_PROXYSERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_9faa2c9038f92bb2")))
-    PaymentGatewayData__sv_PROXYPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_616840563d4e0a3a")))
-    PaymentGatewayData__sv_PROXYUSERNAME := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2e0f56de14a4a82a")))
-    PaymentGatewayData__sv_PROXYPASSWORD := PaymentGatewayData__new_1(jr_str(jr_lit("jls_037e86cb2579b267")))
-    PaymentGatewayData__sv_PROXYPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_e132a00e8de80d55")))
-    PaymentGatewayData__sv_PROXYTIMEOUT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_3c773ec58e64c73c")))
-    PaymentGatewayData__sv_SPECIAL1 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_979fd94c24887a34")))
-    PaymentGatewayData__sv_SPECIAL2 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_acd5a48e2c524fa3")))
-    PaymentGatewayData__sv_SPECIAL3 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7146df4a6f1faf17")))
-    PaymentGatewayData__sv_SPECIAL4 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2a3900b544f5723a")))
-    PaymentGatewayData__sv_SPECIAL5 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_62c030a4452115f3")))
-    PaymentGatewayData__sv_SPECIAL6 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_eeee50912142a031")))
-    PaymentGatewayData__sv_SPECIAL7 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2d3094851e06371e")))
-    PaymentGatewayData__sv_SPECIAL8 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_925314f43413824d")))
-    PaymentGatewayData__sv_SPECIAL9 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_982e301d2e6def8c")))
+    try
+        Object__clinit()
+        PaymentGatewayData__sv_CRYPTNUM := 5
+        PaymentGatewayData__sv_ID := PaymentGatewayData__new_1(jr_str(jr_lit("jls_19699b243161a691")))
+        PaymentGatewayData__sv_NAME := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7be59d5db0e8f1e2")))
+        PaymentGatewayData__sv_VALUE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_c0c6d19fdcdade8d")))
+        PaymentGatewayData__sv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_1c9e4d166362324f")))
+        PaymentGatewayData__sv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_bd3d17d0ede636aa")))
+        PaymentGatewayData__sv_MODE := PaymentGatewayData__new_1(jr_str(jr_lit("jls_53c000a39f57cbe7")))
+        PaymentGatewayData__sv_SERVERPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_db1894623c09e2df")))
+        PaymentGatewayData__sv_SERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_c9727d05617003f0")))
+        PaymentGatewayData__sv_SERVERPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_42900f9f4ca03f63")))
+        PaymentGatewayData__sv_SERVERPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7dffb1831017e3c8")))
+        PaymentGatewayData__sv_TESTPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_b4a529ac4e418f3f")))
+        PaymentGatewayData__sv_TESTSERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_74cd386acdfaeb37")))
+        PaymentGatewayData__sv_TESTPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_b55bf6ebb0568687")))
+        PaymentGatewayData__sv_TESTPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_55bcde0a1849c395")))
+        PaymentGatewayData__sv_TIMEOUT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_37ccdbf3b178b3b4")))
+        PaymentGatewayData__sv_PROXYPROTOCOL := PaymentGatewayData__new_1(jr_str(jr_lit("jls_73922fcb1759237d")))
+        PaymentGatewayData__sv_PROXYSERVER := PaymentGatewayData__new_1(jr_str(jr_lit("jls_9faa2c9038f92bb2")))
+        PaymentGatewayData__sv_PROXYPATH := PaymentGatewayData__new_1(jr_str(jr_lit("jls_616840563d4e0a3a")))
+        PaymentGatewayData__sv_PROXYUSERNAME := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2e0f56de14a4a82a")))
+        PaymentGatewayData__sv_PROXYPASSWORD := PaymentGatewayData__new_1(jr_str(jr_lit("jls_037e86cb2579b267")))
+        PaymentGatewayData__sv_PROXYPORT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_e132a00e8de80d55")))
+        PaymentGatewayData__sv_PROXYTIMEOUT := PaymentGatewayData__new_1(jr_str(jr_lit("jls_3c773ec58e64c73c")))
+        PaymentGatewayData__sv_SPECIAL1 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_979fd94c24887a34")))
+        PaymentGatewayData__sv_SPECIAL2 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_acd5a48e2c524fa3")))
+        PaymentGatewayData__sv_SPECIAL3 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_7146df4a6f1faf17")))
+        PaymentGatewayData__sv_SPECIAL4 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2a3900b544f5723a")))
+        PaymentGatewayData__sv_SPECIAL5 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_62c030a4452115f3")))
+        PaymentGatewayData__sv_SPECIAL6 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_eeee50912142a031")))
+        PaymentGatewayData__sv_SPECIAL7 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_2d3094851e06371e")))
+        PaymentGatewayData__sv_SPECIAL8 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_925314f43413824d")))
+        PaymentGatewayData__sv_SPECIAL9 := PaymentGatewayData__new_1(jr_str(jr_lit("jls_982e301d2e6def8c")))
+    catch jx_clinit
+        PaymentGatewayData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentGatewayData__initFields = (this_v) ->
@@ -381,7 +386,6 @@ PaymentGatewayData__initFields = (this_v) ->
 PaymentGatewayData__init_1 = (this_v, p_value) ->
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentGatewayData__initFields(this_v)
     PaymentGatewayData__uset_key(this_v, l_value)
     return 0
@@ -390,7 +394,6 @@ PaymentGatewayData__new_1 = (p_value) ->
     PaymentGatewayData__clinit()
     this_v = jnew(jcid_PaymentGatewayData, jsize_PaymentGatewayData)
     PaymentGatewayData__init_1(this_v, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentGatewayData__m_toString_0 = (this_v) ->

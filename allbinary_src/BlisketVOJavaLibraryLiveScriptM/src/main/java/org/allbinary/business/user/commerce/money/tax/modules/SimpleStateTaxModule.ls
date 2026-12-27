@@ -18,27 +18,26 @@
 # jfield SimpleStateTaxModule logUtil commonStrings streetAddress storeFrontInterface ALL STATETAXPATH STATETAXFILE document
 SimpleStateTaxModule__sinit = 0
 SimpleStateTaxModule__clinit = ->
+    if (SimpleStateTaxModule__sinit == 2) then return jr_clinitErroneous(jcid_SimpleStateTaxModule)
     if (SimpleStateTaxModule__sinit != 0) then return 0
     SimpleStateTaxModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SimpleStateTaxModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleStateTaxModule__initFields = (this_v) ->
     SimpleStateTaxModule__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     SimpleStateTaxModule__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     SimpleStateTaxModule__uset_ALL(this_v, jgetf_STAR(CommonPhoneStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     SimpleStateTaxModule__uset_STATETAXPATH(this_v, jr_str(jr_lit("jls_b87be7612548fa86")))
-    if (jexc != 0) then return 0
     SimpleStateTaxModule__uset_STATETAXFILE(this_v, jr_str(jr_lit("jls_2a782f5316e943f3")))
-    if (jexc != 0) then return 0
     return 0
     0
 SimpleStateTaxModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SimpleStateTaxModule__initFields(this_v)
     return 0
     0
@@ -46,130 +45,89 @@ SimpleStateTaxModule__new_0 = ->
     SimpleStateTaxModule__clinit()
     this_v = jnew(jcid_SimpleStateTaxModule, jsize_SimpleStateTaxModule)
     SimpleStateTaxModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SimpleStateTaxModule__m_getTaxRate_2__pOO = (this_v, p_streetAddress, p_storeFrontInterface) ->
+SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = (this_v, p_streetAddress, p_storeFrontInterface) ->
     l_streetAddress = p_streetAddress
     l_storeFrontInterface = p_storeFrontInterface
     SimpleStateTaxModule__uset_streetAddress(this_v, l_streetAddress)
     SimpleStateTaxModule__uset_storeFrontInterface(this_v, l_storeFrontInterface)
     l_fileAbPath = AbPath__new_2(jr_concat(jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getName_0(SimpleStateTaxModule__uget_storeFrontInterface(this_v))), SimpleStateTaxModule__uget_STATETAXPATH(this_v)), SimpleStateTaxModule__uget_STATETAXFILE(this_v))
-    if (jexc != 0) then return 0
-    l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_fileAbPath)
-    if (jexc != 0) then return 0
+    l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_fileAbPath)
     SimpleStateTaxModule__uset_document(this_v, DomDocumentHelper__s_create_1__hS(l_data))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(SimpleStateTaxModule__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b32f0a5dab8f8032")), XmlDocumentHelper__s_toString_1__hO(SimpleStateTaxModule__uget_document(this_v))), this_v, jr_str(jr_lit("jls_4e06f77262537841")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_SimpleStateTaxModule_String(SimpleStateTaxModule__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b32f0a5dab8f8032")), XmlDocumentHelper__s_toString_1__hO__xDocument(SimpleStateTaxModule__uget_document(this_v))), this_v, jr_str(jr_lit("jls_4e06f77262537841")))
     l_state = jm_getState_0(SimpleStateTaxModule__uget_streetAddress(this_v))
-    if (jexc != 0) then return 0
     l_country = jm_getCountry_0(SimpleStateTaxModule__uget_streetAddress(this_v))
-    if (jexc != 0) then return 0
     l_state = jm_toUpperCase_0(l_state)
-    if (jexc != 0) then return 0
     l_nodeList = jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document(this_v), TaxData__sget_NAME())
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N72908 = 1
+    jfirst_N74138 = 1
     loop
-        if (!(jfirst_N72908 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N72908 = 0
+        if (!(jfirst_N74138 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N74138 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_node = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
         l_taxNodeChildren = jm_getChildNodes_0(l_node)
-        if (jexc != 0) then break
-        l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO(StreetAddressData__sget_NAME(), l_taxNodeChildren)
-        if (jexc != 0) then break
+        l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(StreetAddressData__sget_NAME(), l_taxNodeChildren)
         l_taxableStreetAddress = StreetAddress__new_1(l_streetAddressNode)
-        if (jexc != 0) then break
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then break
         if ((if (((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_country)) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getCountry_0(l_taxableStreetAddress))) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_country, jm_getCountry_0(l_taxableStreetAddress)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
             if ((if (((if (((if (l_state != 0) then 1 else 0) != 0) && ((if (jm_getState_0(l_taxableStreetAddress) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_state, jm_getState_0(l_taxableStreetAddress)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                l_rateNode = DomSearchHelper__s_getNode_2__hSO(TaxData__sget_RATE(), l_taxNodeChildren)
-                if (jexc != 0) then break
-                l_taxRate = DomNodeHelper__s_getTextNodeValue_1__hO(l_rateNode)
-                if (jexc != 0) then break
+                l_rateNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(TaxData__sget_RATE(), l_taxNodeChildren)
+                l_taxRate = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_rateNode)
                 l_taxRateFloat = Float__new_1((jm_floatValue_0(Float__new_1(l_taxRate)) * 0.01))
-                if (jexc != 0) then break
                 return l_taxRateFloat
-    if (jexc != 0) then return 0
     return Float__new_1(0)
     return 0
     0
-SimpleStateTaxModule__m_isValid_2__pOO = (this_v, p_streetAddress, p_storeFrontInterface) ->
+SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = (this_v, p_streetAddress, p_storeFrontInterface) ->
     l_streetAddress = p_streetAddress
     l_storeFrontInterface = p_storeFrontInterface
-    loop
-        SimpleStateTaxModule__uset_streetAddress(this_v, l_streetAddress)
-        SimpleStateTaxModule__uset_storeFrontInterface(this_v, l_storeFrontInterface)
-        l_fileAbPath = AbPath__new_2(jr_concat(jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getName_0(SimpleStateTaxModule__uget_storeFrontInterface(this_v))), SimpleStateTaxModule__uget_STATETAXPATH(this_v)), SimpleStateTaxModule__uget_STATETAXFILE(this_v))
-        if (jexc != 0) then break
-        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_fileAbPath)
-        if (jexc != 0) then break
-        SimpleStateTaxModule__uset_document(this_v, DomDocumentHelper__s_create_1__hS(l_data))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(SimpleStateTaxModule__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b32f0a5dab8f8032")), XmlDocumentHelper__s_toString_1__hO(SimpleStateTaxModule__uget_document(this_v))), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        l_country = jm_getCountry_0(SimpleStateTaxModule__uget_streetAddress(this_v))
-        if (jexc != 0) then break
-        l_rootNode = jm_item_1__hI(jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document(this_v), jgetf_NAME(TransformInfoObjectConfigData__s_getInstance_0())), 0)
-        if (jexc != 0) then break
-        l_nodeList = jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document(this_v), TaxData__sget_NAME())
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N74525 = 1
+    try
         loop
-            if (!(jfirst_N74525 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N74525 = 0
-            if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
-            l_node = jm_item_1__hI(l_nodeList, l_index)
-            if (jexc != 0) then break
-            l_taxNodeChildren = jm_getChildNodes_0(l_node)
-            if (jexc != 0) then break
-            l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO(StreetAddressData__sget_NAME(), l_taxNodeChildren)
-            if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_de99f43ab4430545")))
-                if (jexc != 0) then break
-                jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(l_streetAddressNode))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_06241f176de8f913")))
-                if (jexc != 0) then break
-                jm_append_1__hU(l_stringBuffer, jm_getNodeValue_0(l_streetAddressNode))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_892e16946484736d")))
-                if (jexc != 0) then break
-                jm_appendint_1__hU(l_stringBuffer, ji(jm_getLength_0(jm_getChildNodes_0(l_streetAddressNode))))
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(SimpleStateTaxModule__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-            l_taxableStreetAddress = StreetAddress__new_1(l_streetAddressNode)
-            if (jexc != 0) then break
-            l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-            if (jexc != 0) then break
-            if ((if (((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_country)) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getCountry_0(l_taxableStreetAddress))) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCountry_0(l_taxableStreetAddress), SimpleStateTaxModule__uget_ALL(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
-            if ((if (((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_country)) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getCountry_0(l_taxableStreetAddress))) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_country, jm_getCountry_0(l_taxableStreetAddress)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                l_state = jm_getState_0(SimpleStateTaxModule__uget_streetAddress(this_v))
-                if (jexc != 0) then break
-                if ((if (l_state != 0) then 1 else 0) != 0) then return 1
-        if (jexc != 0) then break
-        return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            SimpleStateTaxModule__uset_streetAddress(this_v, l_streetAddress)
+            SimpleStateTaxModule__uset_storeFrontInterface(this_v, l_storeFrontInterface)
+            l_fileAbPath = AbPath__new_2(jr_concat(jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getName_0(SimpleStateTaxModule__uget_storeFrontInterface(this_v))), SimpleStateTaxModule__uget_STATETAXPATH(this_v)), SimpleStateTaxModule__uget_STATETAXFILE(this_v))
+            l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0())), l_fileAbPath)
+            SimpleStateTaxModule__uset_document(this_v, DomDocumentHelper__s_create_1__hS(l_data))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_SimpleStateTaxModule_String(SimpleStateTaxModule__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b32f0a5dab8f8032")), XmlDocumentHelper__s_toString_1__hO__xDocument(SimpleStateTaxModule__uget_document(this_v))), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)))
+            l_country = jm_getCountry_0(SimpleStateTaxModule__uget_streetAddress(this_v))
+            l_rootNode = jm_item_1__hI(jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document(this_v), jgetf_NAME(TransformInfoObjectConfigData__s_getInstance_0())), 0)
+            l_nodeList = jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document(this_v), TaxData__sget_NAME())
+            l_index = 0
+            jfirst_N75755 = 1
+            loop
+                if (!(jfirst_N75755 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N75755 = 0
+                if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
+                l_node = jm_item_1__hI(l_nodeList, l_index)
+                l_taxNodeChildren = jm_getChildNodes_0(l_node)
+                l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(StreetAddressData__sget_NAME(), l_taxNodeChildren)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAX(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_de99f43ab4430545")))
+                    jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(l_streetAddressNode))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_06241f176de8f913")))
+                    jm_append_1__hU(l_stringBuffer, jm_getNodeValue_0(l_streetAddressNode))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_892e16946484736d")))
+                    jm_appendint_1__hU(l_stringBuffer, jx2i(jm_getLength_0(jm_getChildNodes_0(l_streetAddressNode))))
+                    jm_putF_3__hSOS__xString_SimpleStateTaxModule_String(SimpleStateTaxModule__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)))
+                l_taxableStreetAddress = StreetAddress__new_1(l_streetAddressNode)
+                l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
+                if ((if (((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_country)) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getCountry_0(l_taxableStreetAddress))) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCountry_0(l_taxableStreetAddress), SimpleStateTaxModule__uget_ALL(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
+                if ((if (((if ((jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_country)) != 0) && (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_getCountry_0(l_taxableStreetAddress))) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_country, jm_getCountry_0(l_taxableStreetAddress)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                    l_state = jm_getState_0(SimpleStateTaxModule__uget_streetAddress(this_v))
+                    if ((if (l_state != 0) then 1 else 0) != 0) then return 1
+            return 0
+            break
+    catch jx_N75045
+        jr_caught(jx_N75045)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(SimpleStateTaxModule__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_SimpleStateTaxModule_String_Exception(SimpleStateTaxModule__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

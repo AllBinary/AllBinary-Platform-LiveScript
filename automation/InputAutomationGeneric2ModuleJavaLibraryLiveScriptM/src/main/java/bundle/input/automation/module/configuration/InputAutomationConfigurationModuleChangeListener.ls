@@ -19,8 +19,14 @@
 # jabstract InputAutomationConfigurationModuleChangeListener onRemove_1
 InputAutomationConfigurationModuleChangeListener__sinit = 0
 InputAutomationConfigurationModuleChangeListener__clinit = ->
+    if (InputAutomationConfigurationModuleChangeListener__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationConfigurationModuleChangeListener)
     if (InputAutomationConfigurationModuleChangeListener__sinit != 0) then return 0
     InputAutomationConfigurationModuleChangeListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InputAutomationConfigurationModuleChangeListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

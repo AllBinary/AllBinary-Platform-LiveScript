@@ -27,10 +27,15 @@ MultipartRequestParamsData__sset_HASHMAP = (v) ->
     return v
     0
 MultipartRequestParamsData__clinit = ->
+    if (MultipartRequestParamsData__sinit == 2) then return jr_clinitErroneous(jcid_MultipartRequestParamsData)
     if (MultipartRequestParamsData__sinit != 0) then return 0
     MultipartRequestParamsData__sinit := 1
-    Object__clinit()
-    MultipartRequestParamsData__sv_HASHMAP := jr_str(jr_lit("jls_1fb8359ef07e8a76"))
+    try
+        Object__clinit()
+        MultipartRequestParamsData__sv_HASHMAP := jr_str(jr_lit("jls_1fb8359ef07e8a76"))
+    catch jx_clinit
+        MultipartRequestParamsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultipartRequestParamsData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ MultipartRequestParamsData__initFields = (this_v) ->
     0
 MultipartRequestParamsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MultipartRequestParamsData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ MultipartRequestParamsData__new_0 = ->
     MultipartRequestParamsData__clinit()
     this_v = jnew(jcid_MultipartRequestParamsData, jsize_MultipartRequestParamsData)
     MultipartRequestParamsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

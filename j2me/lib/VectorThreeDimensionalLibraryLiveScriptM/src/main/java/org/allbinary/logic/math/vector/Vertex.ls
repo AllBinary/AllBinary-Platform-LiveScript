@@ -18,23 +18,24 @@
 # jfield Vertex x y z
 Vertex__sinit = 0
 Vertex__clinit = ->
+    if (Vertex__sinit == 2) then return jr_clinitErroneous(jcid_Vertex)
     if (Vertex__sinit != 0) then return 0
     Vertex__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Vertex__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Vertex__initFields = (this_v) ->
     Vertex__uset_x(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     Vertex__uset_y(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     Vertex__uset_z(this_v, BasicDecimal__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 Vertex__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Vertex__initFields(this_v)
     return 0
     0
@@ -42,30 +43,19 @@ Vertex__new_0 = ->
     Vertex__clinit()
     this_v = jnew(jcid_Vertex, jsize_Vertex)
     Vertex__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Vertex__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_positionStrings = PositionStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Vertex__uget_x(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Vertex__uget_y(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(Vertex__uget_z(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

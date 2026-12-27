@@ -20,8 +20,14 @@
 # jabstract CategoryLoaderInterface getAll_1
 CategoryLoaderInterface__sinit = 0
 CategoryLoaderInterface__clinit = ->
+    if (CategoryLoaderInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryLoaderInterface)
     if (CategoryLoaderInterface__sinit != 0) then return 0
     CategoryLoaderInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryLoaderInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

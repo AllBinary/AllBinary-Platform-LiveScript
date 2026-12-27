@@ -28,31 +28,31 @@ ThirdPartyMessageFactory__sset_instance = (v) ->
     return v
     0
 ThirdPartyMessageFactory__clinit = ->
+    if (ThirdPartyMessageFactory__sinit == 2) then return jr_clinitErroneous(jcid_ThirdPartyMessageFactory)
     if (ThirdPartyMessageFactory__sinit != 0) then return 0
     ThirdPartyMessageFactory__sinit := 1
-    Object__clinit()
-    ThirdPartyMessageFactory__sv_instance := ThirdPartyMessageFactory__new_0()
+    try
+        Object__clinit()
+        ThirdPartyMessageFactory__sv_instance := ThirdPartyMessageFactory__new_0()
+    catch jx_clinit
+        ThirdPartyMessageFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThirdPartyMessageFactory__initFields = (this_v) ->
     ThirdPartyMessageFactory__uset_AUTHORIZED(this_v, jr_str(jr_lit("jls_48d5fde43c1cc3b2")))
-    if (jexc != 0) then return 0
     ThirdPartyMessageFactory__uset_NOT_AUTHORIZED(this_v, jr_str(jr_lit("jls_5f6c04cc350696a0")))
-    if (jexc != 0) then return 0
     ThirdPartyMessageFactory__uset_LINKAGE_ERROR(this_v, jr_str(jr_lit("jls_5b61a6a613c6e453")))
-    if (jexc != 0) then return 0
     return 0
     0
 ThirdPartyMessageFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThirdPartyMessageFactory__initFields(this_v)
     0
 ThirdPartyMessageFactory__new_0 = ->
     ThirdPartyMessageFactory__clinit()
     this_v = jnew(jcid_ThirdPartyMessageFactory, jsize_ThirdPartyMessageFactory)
     ThirdPartyMessageFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThirdPartyMessageFactory__s_getInstance_0 = ->

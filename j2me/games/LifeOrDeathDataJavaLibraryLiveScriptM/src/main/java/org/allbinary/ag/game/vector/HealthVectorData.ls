@@ -27,10 +27,15 @@ HealthVectorData__sset_points = (v) ->
     return v
     0
 HealthVectorData__clinit = ->
+    if (HealthVectorData__sinit == 2) then return jr_clinitErroneous(jcid_HealthVectorData)
     if (HealthVectorData__sinit != 0) then return 0
     HealthVectorData__sinit := 1
-    Object__clinit()
-    HealthVectorData__sv_points := jr_arrayOfL([jr_arrayOfL([jr_arrayOfL([2, 1]), jr_arrayOfL([3, 2]), jr_arrayOfL([3, 2]), jr_arrayOfL([4, 1]), jr_arrayOfL([4, 1]), jr_arrayOfL([5, 1]), jr_arrayOfL([5, 1]), jr_arrayOfL([6, 2]), jr_arrayOfL([6, 2]), jr_arrayOfL([6, 3]), jr_arrayOfL([6, 3]), jr_arrayOfL([3, 6]), jr_arrayOfL([3, 6]), jr_arrayOfL([0, 3]), jr_arrayOfL([0, 3]), jr_arrayOfL([0, 2]), jr_arrayOfL([0, 2]), jr_arrayOfL([1, 1]), jr_arrayOfL([1, 1]), jr_arrayOfL([2, 1]), jr_arrayOfL([1000, 1000])])])
+    try
+        Object__clinit()
+        HealthVectorData__sv_points := jr_arrayOfL([jr_arrayOfL([jr_arrayOfL([2, 1]), jr_arrayOfL([3, 2]), jr_arrayOfL([3, 2]), jr_arrayOfL([4, 1]), jr_arrayOfL([4, 1]), jr_arrayOfL([5, 1]), jr_arrayOfL([5, 1]), jr_arrayOfL([6, 2]), jr_arrayOfL([6, 2]), jr_arrayOfL([6, 3]), jr_arrayOfL([6, 3]), jr_arrayOfL([3, 6]), jr_arrayOfL([3, 6]), jr_arrayOfL([0, 3]), jr_arrayOfL([0, 3]), jr_arrayOfL([0, 2]), jr_arrayOfL([0, 2]), jr_arrayOfL([1, 1]), jr_arrayOfL([1, 1]), jr_arrayOfL([2, 1]), jr_arrayOfL([1000, 1000])])])
+    catch jx_clinit
+        HealthVectorData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealthVectorData__initFields = (this_v) ->
@@ -38,14 +43,12 @@ HealthVectorData__initFields = (this_v) ->
     0
 HealthVectorData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HealthVectorData__initFields(this_v)
     0
 HealthVectorData__new_0 = ->
     HealthVectorData__clinit()
     this_v = jnew(jcid_HealthVectorData, jsize_HealthVectorData)
     HealthVectorData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield ToolJPanel arcJButton charJButton colorJList colorJPanel dottedArcJButton dottedFillArcJButton dottedFillRectJButton dottedFillRountRectJButton dottedLineJButton dottedRectButton fillArcJButton fillRectJButton fillRoundRectJButton imageJButton lineJButton rectJButton roundRectJButton stringJButton
 ToolJPanel__sinit = 0
 ToolJPanel__clinit = ->
+    if (ToolJPanel__sinit == 2) then return jr_clinitErroneous(jcid_ToolJPanel)
     if (ToolJPanel__sinit != 0) then return 0
     ToolJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        ToolJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ToolJPanel__initFields = (this_v) ->
@@ -28,288 +33,183 @@ ToolJPanel__initFields = (this_v) ->
     0
 ToolJPanel__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 ToolJPanel__new_0 = ->
     ToolJPanel__clinit()
     this_v = jnew(jcid_ToolJPanel, jsize_ToolJPanel)
     ToolJPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ToolJPanel__m_initComponents_0 = (this_v) ->
     ToolJPanel__uset_lineJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_rectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_arcJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_stringJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_charJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_roundRectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_imageJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_fillArcJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_fillRectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_fillRoundRectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedLineJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedRectButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedArcJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedFillRectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedFillArcJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_dottedFillRountRectJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_colorJPanel(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     ToolJPanel__uset_colorJList(this_v, JList__new_0())
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(this_v, GridLayout__new_2(17, 1))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_lineJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGridLayout(this_v, GridLayout__new_2(17, 1))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_lineJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_lineJButton(this_v), LinesGraphicItem__s_getStaticName_0())
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_lineJButton(this_v), ToolJPanel_1__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_lineJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_rectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_lineJButton(this_v), ToolJPanel_1__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_lineJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_rectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_rectJButton(this_v), jr_str(jr_lit("jls_b3a873940cd7b4fe")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_rectJButton(this_v), ToolJPanel_2__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_rectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_arcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_rectJButton(this_v), ToolJPanel_2__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_rectJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_arcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_arcJButton(this_v), jr_str(jr_lit("jls_8c6b583e79de1710")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_arcJButton(this_v), ToolJPanel_3__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_arcJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_stringJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_arcJButton(this_v), ToolJPanel_3__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_arcJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_stringJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_stringJButton(this_v), jr_str(jr_lit("jls_d59abd6dff2a59e1")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_stringJButton(this_v), ToolJPanel_4__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_stringJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_charJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_stringJButton(this_v), ToolJPanel_4__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_stringJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_charJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_charJButton(this_v), jr_str(jr_lit("jls_3563805af48b4482")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_charJButton(this_v), ToolJPanel_5__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_charJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_roundRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_charJButton(this_v), ToolJPanel_5__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_charJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_roundRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_roundRectJButton(this_v), jr_str(jr_lit("jls_c0898870de055282")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_roundRectJButton(this_v), ToolJPanel_6__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_roundRectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_imageJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_roundRectJButton(this_v), ToolJPanel_6__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_roundRectJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_imageJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_imageJButton(this_v), jr_str(jr_lit("jls_8769790bd895387c")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_imageJButton(this_v), ToolJPanel_7__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_imageJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_fillArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_imageJButton(this_v), ToolJPanel_7__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_imageJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_fillArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_fillArcJButton(this_v), jr_str(jr_lit("jls_bfc5ed915f5511ff")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_fillArcJButton(this_v), ToolJPanel_8__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_fillArcJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_fillRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillArcJButton(this_v), ToolJPanel_8__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_fillArcJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_fillRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_fillRectJButton(this_v), jr_str(jr_lit("jls_b589e143f852ad96")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_fillRectJButton(this_v), ToolJPanel_9__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_fillRectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_fillRoundRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillRectJButton(this_v), ToolJPanel_9__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_fillRectJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_fillRoundRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_fillRoundRectJButton(this_v), jr_str(jr_lit("jls_cadaa30530ed2dbd")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_fillRoundRectJButton(this_v), ToolJPanel_10__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_fillRoundRectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedLineJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillRoundRectJButton(this_v), ToolJPanel_10__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_fillRoundRectJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedLineJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedLineJButton(this_v), jr_str(jr_lit("jls_43ce612e36238dc6")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedLineJButton(this_v), ToolJPanel_11__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedLineJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedRectButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedLineJButton(this_v), ToolJPanel_11__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedLineJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedRectButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedRectButton(this_v), jr_str(jr_lit("jls_59603cae1b4664fe")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedRectButton(this_v), ToolJPanel_12__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedRectButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedRectButton(this_v), ToolJPanel_12__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedRectButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedArcJButton(this_v), jr_str(jr_lit("jls_9c0ca1fa613a425b")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedArcJButton(this_v), ToolJPanel_13__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedArcJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedFillRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedArcJButton(this_v), ToolJPanel_13__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedArcJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedFillRectJButton(this_v), jr_str(jr_lit("jls_8e6809f1e2384948")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillRectJButton(this_v), ToolJPanel_14__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedFillRectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedFillArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillRectJButton(this_v), ToolJPanel_14__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedFillRectJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillArcJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedFillArcJButton(this_v), jr_str(jr_lit("jls_db5487bb03744200")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillArcJButton(this_v), ToolJPanel_15__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedFillArcJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(ToolJPanel__uget_dottedFillRountRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillArcJButton(this_v), ToolJPanel_15__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedFillArcJButton(this_v))
+    jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillRountRectJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(ToolJPanel__uget_dottedFillRountRectJButton(this_v), jr_str(jr_lit("jls_574e6bfc8ea9b1e5")))
-    if (jexc != 0) then return 0
-    jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillRountRectJButton(this_v), ToolJPanel_16__new_1(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_dottedFillRountRectJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(ToolJPanel__uget_colorJPanel(this_v), GridLayout__new_2(1, 1))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(ToolJPanel__uget_colorJPanel(this_v), ToolJPanel__uget_colorJList(this_v))
-    if (jexc != 0) then return 0
-    ToolJPanel__u_add_1__hO(this_v, ToolJPanel__uget_colorJPanel(this_v))
-    if (jexc != 0) then return 0
+    jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillRountRectJButton(this_v), ToolJPanel_16__new_1(this_v))
+    ToolJPanel__u_add_1__hO__xJButton(this_v, ToolJPanel__uget_dottedFillRountRectJButton(this_v))
+    jm_setLayout_1__hO__xGridLayout(ToolJPanel__uget_colorJPanel(this_v), GridLayout__new_2(1, 1))
+    jm_add_1__hO__xJList(ToolJPanel__uget_colorJPanel(this_v), ToolJPanel__uget_colorJList(this_v))
+    ToolJPanel__u_add_1__hO__xJPanel(this_v, ToolJPanel__uget_colorJPanel(this_v))
     return 0
     0
-ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedFillRountRectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedFillArcJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedFillRectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_dottedArcJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedArcJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedArcJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_dottedRectButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedRectButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedRectButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_dottedLineJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_dottedLineJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_dottedLineJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_fillRoundRectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_fillRectJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_fillRectJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_fillRectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_fillArcJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_fillArcJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_fillArcJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_imageJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_imageJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_imageJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_roundRectJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_roundRectJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_roundRectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_charJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_charJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_charJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_stringJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_stringJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_stringJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_arcJButtonMousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_arcJButtonMousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_arcJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_rectJButtonMouseClicked_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_rectJButtonMouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_rectJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-ToolJPanel__m_lineJButtonMouseClicked_1__pO = (this_v, p_evt) ->
+ToolJPanel__m_lineJButtonMouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
     jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0(), jm_getText_0(ToolJPanel__uget_lineJButton(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 # jclass ToolJPanel_1 extends MouseAdapter
@@ -325,15 +225,12 @@ ToolJPanel_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_1, jsize_ToolJPanel_1)
     ToolJPanel_1__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_1__m_mouseClicked_1__pO = (this_v, p_evt) ->
+ToolJPanel_1__m_mouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_1__u_lineJButtonMouseClicked_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_1__u_lineJButtonMouseClicked_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_2 extends MouseAdapter
@@ -349,15 +246,12 @@ ToolJPanel_2__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_2, jsize_ToolJPanel_2)
     ToolJPanel_2__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_2__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_2__m_mouseClicked_1__pO = (this_v, p_evt) ->
+ToolJPanel_2__m_mouseClicked_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_2__u_rectJButtonMouseClicked_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_2__u_rectJButtonMouseClicked_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_3 extends MouseAdapter
@@ -373,15 +267,12 @@ ToolJPanel_3__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_3, jsize_ToolJPanel_3)
     ToolJPanel_3__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_3__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_3__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_3__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_3__u_arcJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_3__u_arcJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_4 extends MouseAdapter
@@ -397,15 +288,12 @@ ToolJPanel_4__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_4, jsize_ToolJPanel_4)
     ToolJPanel_4__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_4__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_4__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_4__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_4__u_stringJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_4__u_stringJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_5 extends MouseAdapter
@@ -421,15 +309,12 @@ ToolJPanel_5__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_5, jsize_ToolJPanel_5)
     ToolJPanel_5__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_5__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_5__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_5__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_5__u_charJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_5__u_charJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_6 extends MouseAdapter
@@ -445,15 +330,12 @@ ToolJPanel_6__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_6, jsize_ToolJPanel_6)
     ToolJPanel_6__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_6__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_6__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_6__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_6__u_roundRectJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_6__u_roundRectJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_7 extends MouseAdapter
@@ -469,15 +351,12 @@ ToolJPanel_7__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_7, jsize_ToolJPanel_7)
     ToolJPanel_7__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_7__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_7__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_7__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_7__u_imageJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_7__u_imageJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_8 extends MouseAdapter
@@ -493,15 +372,12 @@ ToolJPanel_8__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_8, jsize_ToolJPanel_8)
     ToolJPanel_8__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_8__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_8__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_8__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_8__u_fillArcJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_8__u_fillArcJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_9 extends MouseAdapter
@@ -517,15 +393,12 @@ ToolJPanel_9__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_9, jsize_ToolJPanel_9)
     ToolJPanel_9__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_9__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_9__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_9__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_9__u_fillRectJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_9__u_fillRectJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_10 extends MouseAdapter
@@ -541,15 +414,12 @@ ToolJPanel_10__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_10, jsize_ToolJPanel_10)
     ToolJPanel_10__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_10__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_10__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_10__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_10__u_fillRoundRectJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_10__u_fillRoundRectJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_11 extends MouseAdapter
@@ -565,15 +435,12 @@ ToolJPanel_11__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_11, jsize_ToolJPanel_11)
     ToolJPanel_11__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_11__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_11__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_11__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_11__u_dottedLineJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_11__u_dottedLineJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_12 extends MouseAdapter
@@ -589,15 +456,12 @@ ToolJPanel_12__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_12, jsize_ToolJPanel_12)
     ToolJPanel_12__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_12__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_12__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_12__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_12__u_dottedRectButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_12__u_dottedRectButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_13 extends MouseAdapter
@@ -613,15 +477,12 @@ ToolJPanel_13__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_13, jsize_ToolJPanel_13)
     ToolJPanel_13__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_13__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_13__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_13__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_13__u_dottedArcJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_13__u_dottedArcJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_14 extends MouseAdapter
@@ -637,15 +498,12 @@ ToolJPanel_14__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_14, jsize_ToolJPanel_14)
     ToolJPanel_14__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_14__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_14__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_14__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_14__u_dottedFillRectJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_14__u_dottedFillRectJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_15 extends MouseAdapter
@@ -661,15 +519,12 @@ ToolJPanel_15__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_15, jsize_ToolJPanel_15)
     ToolJPanel_15__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_15__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_15__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_15__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_15__u_dottedFillArcJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_15__u_dottedFillArcJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # jclass ToolJPanel_16 extends MouseAdapter
@@ -685,15 +540,12 @@ ToolJPanel_16__new_1 = (p_jouter) ->
     this_v = jnew(jcid_ToolJPanel_16, jsize_ToolJPanel_16)
     ToolJPanel_16__uset_jouter(this_v, p_jouter)
     MouseAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     ToolJPanel_16__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ToolJPanel_16__m_mousePressed_1__pO = (this_v, p_evt) ->
+ToolJPanel_16__m_mousePressed_1__pO__xMouseEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    ToolJPanel_16__u_dottedFillRountRectJButtonMousePressed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    ToolJPanel_16__u_dottedFillRountRectJButtonMousePressed_1__hO__xMouseEvent(this_v, l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

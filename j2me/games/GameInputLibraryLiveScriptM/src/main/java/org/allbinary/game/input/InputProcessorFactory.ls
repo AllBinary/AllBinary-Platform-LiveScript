@@ -28,27 +28,29 @@ InputProcessorFactory__sset_instance = (v) ->
     return v
     0
 InputProcessorFactory__clinit = ->
+    if (InputProcessorFactory__sinit == 2) then return jr_clinitErroneous(jcid_InputProcessorFactory)
     if (InputProcessorFactory__sinit != 0) then return 0
     InputProcessorFactory__sinit := 1
-    Object__clinit()
-    InputProcessorFactory__sv_instance := InputProcessorFactory__new_0()
+    try
+        Object__clinit()
+        InputProcessorFactory__sv_instance := InputProcessorFactory__new_0()
+    catch jx_clinit
+        InputProcessorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputProcessorFactory__initFields = (this_v) ->
     InputProcessorFactory__uset_inputProcessor(this_v, InputProcessor__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputProcessorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InputProcessorFactory__initFields(this_v)
     0
 InputProcessorFactory__new_0 = ->
     InputProcessorFactory__clinit()
     this_v = jnew(jcid_InputProcessorFactory, jsize_InputProcessorFactory)
     InputProcessorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputProcessorFactory__s_getInstance_0 = ->

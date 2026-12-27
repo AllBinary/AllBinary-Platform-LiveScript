@@ -13,10 +13,15 @@ OpenGLESNullGraphicsFactory__sset_instance = (v) ->
     return v
     0
 OpenGLESNullGraphicsFactory__clinit = ->
+    if (OpenGLESNullGraphicsFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESNullGraphicsFactory)
     if (OpenGLESNullGraphicsFactory__sinit != 0) then return 0
     OpenGLESNullGraphicsFactory__sinit := 1
-    Object__clinit()
-    OpenGLESNullGraphicsFactory__sv_instance := OpenGLESGraphics__new_0()
+    try
+        Object__clinit()
+        OpenGLESNullGraphicsFactory__sv_instance := OpenGLESGraphics__new_0()
+    catch jx_clinit
+        OpenGLESNullGraphicsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESNullGraphicsFactory__initFields = (this_v) ->
@@ -24,14 +29,12 @@ OpenGLESNullGraphicsFactory__initFields = (this_v) ->
     0
 OpenGLESNullGraphicsFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESNullGraphicsFactory__initFields(this_v)
     0
 OpenGLESNullGraphicsFactory__new_0 = ->
     OpenGLESNullGraphicsFactory__clinit()
     this_v = jnew(jcid_OpenGLESNullGraphicsFactory, jsize_OpenGLESNullGraphicsFactory)
     OpenGLESNullGraphicsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESNullGraphicsFactory__s_getInstance_0 = ->

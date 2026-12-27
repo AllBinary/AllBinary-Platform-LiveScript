@@ -17,8 +17,14 @@
 # jinterface PickupableInterface
 PickupableInterface__sinit = 0
 PickupableInterface__clinit = ->
+    if (PickupableInterface__sinit == 2) then return jr_clinitErroneous(jcid_PickupableInterface)
     if (PickupableInterface__sinit != 0) then return 0
     PickupableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PickupableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

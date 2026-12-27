@@ -18,21 +18,23 @@
 # jfield LicenseInitInfo id serverVector
 LicenseInitInfo__sinit = 0
 LicenseInitInfo__clinit = ->
+    if (LicenseInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_LicenseInitInfo)
     if (LicenseInitInfo__sinit != 0) then return 0
     LicenseInitInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseInitInfo__initFields = (this_v) ->
     LicenseInitInfo__uset_id(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     LicenseInitInfo__uset_serverVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseInitInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LicenseInitInfo__initFields(this_v)
     return 0
     0
@@ -40,7 +42,6 @@ LicenseInitInfo__new_0 = ->
     LicenseInitInfo__clinit()
     this_v = jnew(jcid_LicenseInitInfo, jsize_LicenseInitInfo)
     LicenseInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseInitInfo__m_getLicenseId_0 = (this_v) ->
@@ -63,27 +64,24 @@ LicenseInitInfo__m_setLicenseId_1__pS = (this_v, p_value) ->
     0
 LicenseInitInfo__m_clearServers_0 = (this_v) ->
     LicenseInitInfo__uset_serverVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseInitInfo__m_setServer_2__pSI = (this_v, p_value, p_index) ->
     l_value = p_value
     l_index = p_index
     jm_addAt_2__hIS(LicenseInitInfo__uget_serverVector(this_v), l_index, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseInitInfo__m_addServer_1__pS = (this_v, p_value) ->
     l_value = p_value
     jm_add_1__hS(LicenseInitInfo__uget_serverVector(this_v), l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseInitInfo__m_getServerList_0 = (this_v) ->
     return LicenseInitInfo__uget_serverVector(this_v)
     return 0
     0
-LicenseInitInfo__m_setServerList_1__pO = (this_v, p_servers) ->
+LicenseInitInfo__m_setServerList_1__pO__xBasicArrayList = (this_v, p_servers) ->
     l_servers = p_servers
     if ((if (DebugFactory__s_getInstance_0() == NoDebug__s_getInstance_0()) then 1 else 0) != 0) then LicenseInitInfo__uset_serverVector(this_v, l_servers)
     return 0

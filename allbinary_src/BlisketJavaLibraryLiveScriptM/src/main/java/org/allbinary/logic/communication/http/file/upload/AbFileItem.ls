@@ -18,16 +18,19 @@
 # jfield AbFileItem logUtil commonStrings name fieldName byteArray
 AbFileItem__sinit = 0
 AbFileItem__clinit = ->
+    if (AbFileItem__sinit == 2) then return jr_clinitErroneous(jcid_AbFileItem)
     if (AbFileItem__sinit != 0) then return 0
     AbFileItem__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbFileItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileItem__initFields = (this_v) ->
     AbFileItem__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbFileItem__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileItem__init_3 = (this_v, p_name, p_fieldName, p_byteArray) ->
@@ -35,7 +38,6 @@ AbFileItem__init_3 = (this_v, p_name, p_fieldName, p_byteArray) ->
     l_fieldName = p_fieldName
     l_byteArray = p_byteArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbFileItem__initFields(this_v)
     AbFileItem__uset_name(this_v, l_name)
     AbFileItem__uset_fieldName(this_v, l_fieldName)
@@ -46,12 +48,10 @@ AbFileItem__new_3 = (p_name, p_fieldName, p_byteArray) ->
     AbFileItem__clinit()
     this_v = jnew(jcid_AbFileItem, jsize_AbFileItem)
     AbFileItem__init_3(this_v, p_name, p_fieldName, p_byteArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFileItem__m_getInputStream_0 = (this_v) ->
     jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileItem__m_getContentType_0 = (this_v) ->
@@ -80,34 +80,32 @@ AbFileItem__m_getString_1__pS = (this_v, p_encoding) ->
     return 0
     0
 AbFileItem__m_getString_0 = (this_v) ->
-    loop
-        return jm_getString_1__hA(FileItemUtil__s_getInstance_0(), AbFileItem__uget_byteArray(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_getString_1__hA__xbyteA(FileItemUtil__s_getInstance_0(), AbFileItem__uget_byteArray(this_v))
+            break
+    catch jx_N72072
+        jr_caught(jx_N72072)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbFileItem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_370646b7eab26467")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbFileItem_String_Exception(AbFileItem__uget_logUtil(this_v), jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_370646b7eab26467")), l_e)
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-AbFileItem__m_write_1__pO = (this_v, p_file) ->
+AbFileItem__m_write_1__pO__xFile = (this_v, p_file) ->
     l_file = p_file
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-AbFileItem__m_write_1__pO = (this_v, p_file) ->
+AbFileItem__m_write_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileItem__m_delete_0 = (this_v) ->
     ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v)), jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileItem__m_getFieldName_0 = (this_v) ->
@@ -132,18 +130,15 @@ AbFileItem__m_setFormField_1__pZ = (this_v, p_state) ->
     0
 AbFileItem__m_getOutputStream_0 = (this_v) ->
     jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFileItem__m_getHeaders_0 = (this_v) ->
     jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
-AbFileItem__m_setHeaders_1__pO = (this_v, p_fih) ->
+AbFileItem__m_setHeaders_1__pO__xFileItemHeaders = (this_v, p_fih) ->
     l_fih = p_fih
     jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

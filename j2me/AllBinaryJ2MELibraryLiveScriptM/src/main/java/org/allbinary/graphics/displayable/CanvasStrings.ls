@@ -28,61 +28,46 @@ CanvasStrings__sset_instance = (v) ->
     return v
     0
 CanvasStrings__clinit = ->
+    if (CanvasStrings__sinit == 2) then return jr_clinitErroneous(jcid_CanvasStrings)
     if (CanvasStrings__sinit != 0) then return 0
     CanvasStrings__sinit := 1
-    Object__clinit()
-    CanvasStrings__sv_instance := CanvasStrings__new_0()
+    try
+        Object__clinit()
+        CanvasStrings__sv_instance := CanvasStrings__new_0()
+    catch jx_clinit
+        CanvasStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CanvasStrings__initFields = (this_v) ->
     CanvasStrings__uset_CONSTRUCTOR(this_v, jr_str(jr_lit("jls_53b9e0900334b739")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_PAUSE(this_v, jr_str(jr_lit("jls_e3737e3b46559229")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_UN_PAUSE(this_v, jr_str(jr_lit("jls_b2cd46670c05d74c")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_SET_FULL_SCREEN_MODE(this_v, jr_str(jr_lit("jls_2d6e7169bd238b6a")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_SIZE_CHANGED(this_v, jr_str(jr_lit("jls_8c5bb9a9fd5e6613")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_SCALED_IMAGES(this_v, jr_str(jr_lit("jls_03bdff50bb1ed325")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_PAINT(this_v, jr_str(jr_lit("jls_498e261d32a1180c")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_ON_DISPLAY_CHANGE_EVENT(this_v, jr_str(jr_lit("jls_ed36ff20917a0e9f")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_UPDATE_MEASUREMENT(this_v, jr_str(jr_lit("jls_beb8cbc7ff03c3d6")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_FD_WIDTH(this_v, jr_str(jr_lit("jls_61da42bb8234e3cc")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_FD_HEIGHT(this_v, jr_str(jr_lit("jls_ef23b3b0d0986472")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_EMPTY_CHILD_NAME_LIST(this_v, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_ABOUT(this_v, jr_str(jr_lit("jls_39e567d1a0945354")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_OPTIONS(this_v, jr_str(jr_lit("jls_bf9c01cb89a5c222")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_FONT_ATLAS(this_v, jr_str(jr_lit("jls_caf2633b1c61f533")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_OBJ_MODEL(this_v, jr_str(jr_lit("jls_9c0b453e24dbe4f6")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset_MD2_MODEL(this_v, jr_str(jr_lit("jls_71fb5cb2fbb20302")))
-    if (jexc != 0) then return 0
     CanvasStrings__uset__PNG(this_v, jr_str(jr_lit("jls_e0876fdacbeecbc2")))
-    if (jexc != 0) then return 0
     return 0
     0
 CanvasStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CanvasStrings__initFields(this_v)
     0
 CanvasStrings__new_0 = ->
     CanvasStrings__clinit()
     this_v = jnew(jcid_CanvasStrings, jsize_CanvasStrings)
     CanvasStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CanvasStrings__s_getInstance_0 = ->

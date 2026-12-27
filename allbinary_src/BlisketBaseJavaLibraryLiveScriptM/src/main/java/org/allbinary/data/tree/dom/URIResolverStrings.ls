@@ -28,41 +28,36 @@ URIResolverStrings__sset_instance = (v) ->
     return v
     0
 URIResolverStrings__clinit = ->
+    if (URIResolverStrings__sinit == 2) then return jr_clinitErroneous(jcid_URIResolverStrings)
     if (URIResolverStrings__sinit != 0) then return 0
     URIResolverStrings__sinit := 1
-    Object__clinit()
-    URIResolverStrings__sv_instance := URIResolverStrings__new_0()
+    try
+        Object__clinit()
+        URIResolverStrings__sv_instance := URIResolverStrings__new_0()
+    catch jx_clinit
+        URIResolverStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 URIResolverStrings__initFields = (this_v) ->
     URIResolverStrings__uset_IMPORT_URL(this_v, jr_str(jr_lit("jls_aa572c83b5faa587")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_ATTEMPT(this_v, jr_str(jr_lit("jls_a2a310b2b22306fd")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_BASE(this_v, jr_str(jr_lit("jls_813dc56a88f233c6")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_NEW_PATH(this_v, jr_str(jr_lit("jls_5c0749498f5a08ca")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_NOTE(this_v, jr_str(jr_lit("jls_1ed8ba155e2b75ad")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_URL_GLOBAL(this_v, jr_str(jr_lit("jls_e51e9e03e1fd119b")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_REQUIRED_EXTENSION(this_v, jr_str(jr_lit("jls_59eda9f1c83a7b52")))
-    if (jexc != 0) then return 0
     URIResolverStrings__uset_RESOLVE(this_v, jr_str(jr_lit("jls_e34470b0a4bd38c9")))
-    if (jexc != 0) then return 0
     return 0
     0
 URIResolverStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return URIResolverStrings__initFields(this_v)
     0
 URIResolverStrings__new_0 = ->
     URIResolverStrings__clinit()
     this_v = jnew(jcid_URIResolverStrings, jsize_URIResolverStrings)
     URIResolverStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 URIResolverStrings__s_getInstance_0 = ->

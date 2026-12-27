@@ -38,11 +38,16 @@ VirtualKeyboardAPI3__sset_MIN_API = (v) ->
     return v
     0
 VirtualKeyboardAPI3__clinit = ->
+    if (VirtualKeyboardAPI3__sinit == 2) then return jr_clinitErroneous(jcid_VirtualKeyboardAPI3)
     if (VirtualKeyboardAPI3__sinit != 0) then return 0
     VirtualKeyboardAPI3__sinit := 1
-    VirtualKeyboard__clinit()
-    VirtualKeyboardAPI3__sv_MAX_API := Integer__sget_MAX_VALUE()
-    VirtualKeyboardAPI3__sv_MIN_API := 3
+    try
+        VirtualKeyboard__clinit()
+        VirtualKeyboardAPI3__sv_MAX_API := Integer__sget_MAX_VALUE()
+        VirtualKeyboardAPI3__sv_MIN_API := 3
+    catch jx_clinit
+        VirtualKeyboardAPI3__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VirtualKeyboardAPI3__initFields = (this_v) ->
@@ -51,66 +56,50 @@ VirtualKeyboardAPI3__initFields = (this_v) ->
 VirtualKeyboardAPI3__init_1 = (this_v, p_activity) ->
     l_activity = p_activity
     VirtualKeyboard__init_0(this_v)
-    if (jexc != 0) then return 0
     VirtualKeyboardAPI3__initFields(this_v)
     VirtualKeyboardAPI3__uset_activity(this_v, l_activity)
     VirtualKeyboardAPI3__uset_showVirtualKeyboardRunnable(this_v, ShowVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)))
-    if (jexc != 0) then return 0
     VirtualKeyboardAPI3__uset_hideVirtualKeyboardRunnable(this_v, HideVirtualKeyboardRunnable__new_1(VirtualKeyboardAPI3__uget_activity(this_v)))
-    if (jexc != 0) then return 0
     l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_removeAllListeners_0(l_virtualKeyboardEventHandler)
-    if (jexc != 0) then return 0
-    jm_addListenerInterface_1__hO(l_virtualKeyboardEventHandler, this_v)
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xVirtualKeyboardAPI3(l_virtualKeyboardEventHandler, this_v)
     return 0
     0
 VirtualKeyboardAPI3__new_1 = (p_activity) ->
     VirtualKeyboardAPI3__clinit()
     this_v = jnew(jcid_VirtualKeyboardAPI3, jsize_VirtualKeyboardAPI3)
     VirtualKeyboardAPI3__init_1(this_v, p_activity)
-    if (jexc != 0) then return 0
     return this_v
     0
-VirtualKeyboardAPI3__m_onEvent_1__pO = (this_v, p_eventObject) ->
+VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_VirtualKeyboardAPI3(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO = (this_v, p_virtualKeyboardEvent) ->
+VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = (this_v, p_virtualKeyboardEvent) ->
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
     l_isShow = jm_getSource_0(l_virtualKeyboardEvent)
-    if (jexc != 0) then return 0
     if (jm_booleanValue_0(l_isShow) != 0)
         jm_showVirtualKeyboard_0(this_v)
-        if (jexc != 0) then return 0
     else
         jm_hideVirtualKeyboard_0(this_v)
-        if (jexc != 0) then return 0
     return 0
     0
 VirtualKeyboardAPI3__m_forceHide_0 = (this_v) ->
     jm_hideVirtualKeyboard_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 VirtualKeyboardAPI3__m_hide_0 = (this_v) ->
-    if (VirtualKeyboardAPI3__uget_virtualKeyboard(this_v) != 0)
-        jm_forceHide_0(this_v)
-        if (jexc != 0) then return 0
+    if (VirtualKeyboardAPI3__uget_virtualKeyboard(this_v) != 0) then jm_forceHide_0(this_v)
     return 0
     0
 VirtualKeyboardAPI3__m_showVirtualKeyboard_0 = (this_v) ->
-    jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_showVirtualKeyboardRunnable(this_v))
-    if (jexc != 0) then return 0
+    jm_runOnUiThread_1__hO__xRunnable(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_showVirtualKeyboardRunnable(this_v))
     VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 1)
     return 0
     0
 VirtualKeyboardAPI3__m_hideVirtualKeyboard_0 = (this_v) ->
-    jm_runOnUiThread_1__hO(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_hideVirtualKeyboardRunnable(this_v))
-    if (jexc != 0) then return 0
+    jm_runOnUiThread_1__hO__xRunnable(VirtualKeyboardAPI3__uget_activity(this_v), VirtualKeyboardAPI3__uget_hideVirtualKeyboardRunnable(this_v))
     VirtualKeyboardAPI3__uset_virtualKeyboard(this_v, 0)
     return 0
     0

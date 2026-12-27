@@ -27,10 +27,15 @@ NoCompleteMotionGestureInputEventListener__sset_instance = (v) ->
     return v
     0
 NoCompleteMotionGestureInputEventListener__clinit = ->
+    if (NoCompleteMotionGestureInputEventListener__sinit == 2) then return jr_clinitErroneous(jcid_NoCompleteMotionGestureInputEventListener)
     if (NoCompleteMotionGestureInputEventListener__sinit != 0) then return 0
     NoCompleteMotionGestureInputEventListener__sinit := 1
-    Object__clinit()
-    NoCompleteMotionGestureInputEventListener__sv_instance := NoCompleteMotionGestureInputEventListener__new_0()
+    try
+        Object__clinit()
+        NoCompleteMotionGestureInputEventListener__sv_instance := NoCompleteMotionGestureInputEventListener__new_0()
+    catch jx_clinit
+        NoCompleteMotionGestureInputEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoCompleteMotionGestureInputEventListener__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NoCompleteMotionGestureInputEventListener__initFields = (this_v) ->
     0
 NoCompleteMotionGestureInputEventListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NoCompleteMotionGestureInputEventListener__initFields(this_v)
     return 0
     0
@@ -46,16 +50,14 @@ NoCompleteMotionGestureInputEventListener__new_0 = ->
     NoCompleteMotionGestureInputEventListener__clinit()
     this_v = jnew(jcid_NoCompleteMotionGestureInputEventListener, jsize_NoCompleteMotionGestureInputEventListener)
     NoCompleteMotionGestureInputEventListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_NoCompleteMotionGestureInputEventListener(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO = (this_v, p_completeMotionGestureInputEvent) ->
+NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = (this_v, p_completeMotionGestureInputEvent) ->
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
     return 0
     0

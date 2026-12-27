@@ -18,9 +18,14 @@
 # jfield ColorDelta rgb1 rgb2 key
 ColorDelta__sinit = 0
 ColorDelta__clinit = ->
+    if (ColorDelta__sinit == 2) then return jr_clinitErroneous(jcid_ColorDelta)
     if (ColorDelta__sinit != 0) then return 0
     ColorDelta__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ColorDelta__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorDelta__initFields = (this_v) ->
@@ -30,21 +35,16 @@ ColorDelta__init_2 = (this_v, p_rgb1, p_rgb2) ->
     l_rgb1 = p_rgb1
     l_rgb2 = p_rgb2
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorDelta__initFields(this_v)
     jm_setRgb1_1__hI(this_v, l_rgb1)
-    if (jexc != 0) then return 0
     jm_setRgb2_1__hI(this_v, l_rgb2)
-    if (jexc != 0) then return 0
     ColorDelta__uset_key(this_v, ColorDelta__s_getKey_2__hII(l_rgb1, l_rgb2))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorDelta__new_2 = (p_rgb1, p_rgb2) ->
     ColorDelta__clinit()
     this_v = jnew(jcid_ColorDelta, jsize_ColorDelta)
     ColorDelta__init_2(this_v, p_rgb1, p_rgb2)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorDelta__m_getKey_0 = (this_v) ->
@@ -77,7 +77,7 @@ ColorDelta__m_setRgb2_1__pI = (this_v, p_rgb2) ->
     return 0
     0
 ColorDelta__m_toString_0 = (this_v) ->
-    return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7f9d8d5181b0fb3b"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getKey_0(this_v))), jr_str(jr_lit("jls_a6c7d9fef862c7a4"))), jm_getRgb1_0(this_v)), jr_str(jr_lit("jls_711d4598c4a085f7"))), jm_getRgb2_0(this_v)))
+    return jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7f9d8d5181b0fb3b"))), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0(), jm_getKey_0(this_v))), jr_str(jr_lit("jls_a6c7d9fef862c7a4"))), jm_getRgb1_0(this_v)), jr_str(jr_lit("jls_711d4598c4a085f7"))), jm_getRgb2_0(this_v)))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

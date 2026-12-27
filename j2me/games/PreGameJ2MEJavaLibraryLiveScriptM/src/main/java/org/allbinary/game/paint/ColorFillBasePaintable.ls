@@ -18,37 +18,37 @@
 # jfield ColorFillBasePaintable basicColor colorP
 ColorFillBasePaintable__sinit = 0
 ColorFillBasePaintable__clinit = ->
+    if (ColorFillBasePaintable__sinit == 2) then return jr_clinitErroneous(jcid_ColorFillBasePaintable)
     if (ColorFillBasePaintable__sinit != 0) then return 0
     ColorFillBasePaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        ColorFillBasePaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorFillBasePaintable__initFields = (this_v) ->
     ColorFillBasePaintable__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorFillBasePaintable__init_1 = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorFillBasePaintable__initFields(this_v)
-    jm_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
     return 0
     0
 ColorFillBasePaintable__new_1 = (p_basicColor) ->
     ColorFillBasePaintable__clinit()
     this_v = jnew(jcid_ColorFillBasePaintable, jsize_ColorFillBasePaintable)
     ColorFillBasePaintable__init_1(this_v, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-ColorFillBasePaintable__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+ColorFillBasePaintable__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     ColorFillBasePaintable__uset_basicColor(this_v, l_basicColor)
     jm_setColor_1__hI(this_v, jm_intValue_0(jm_getBasicColorP_0(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorFillBasePaintable__m_getBasicColorP_0 = (this_v) ->
@@ -64,7 +64,7 @@ ColorFillBasePaintable__m_setColor_1__pI = (this_v, p_color) ->
     ColorFillBasePaintable__uset_colorP(this_v, l_color)
     return 0
     0
-ColorFillBasePaintable__m_paint_1__pO = (this_v, p_graphics) ->
+ColorFillBasePaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

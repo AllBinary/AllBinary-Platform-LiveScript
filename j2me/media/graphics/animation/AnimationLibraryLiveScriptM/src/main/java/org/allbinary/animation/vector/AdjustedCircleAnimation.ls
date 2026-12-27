@@ -18,9 +18,14 @@
 # jfield AdjustedCircleAnimation xAdjustment yAdjustment
 AdjustedCircleAnimation__sinit = 0
 AdjustedCircleAnimation__clinit = ->
+    if (AdjustedCircleAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AdjustedCircleAnimation)
     if (AdjustedCircleAnimation__sinit != 0) then return 0
     AdjustedCircleAnimation__sinit := 1
-    CircleAnimation__clinit()
+    try
+        CircleAnimation__clinit()
+    catch jx_clinit
+        AdjustedCircleAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdjustedCircleAnimation__initFields = (this_v) ->
@@ -34,9 +39,7 @@ AdjustedCircleAnimation__s_createAnimation_5__pIIIIO = (p_width, p_height, p_xAd
     l_yAdjustment = p_yAdjustment
     l_basicColor = p_basicColor
     l_adjustedCircleAnimation = AdjustedCircleAnimation__new_3(l_width, l_height, l_basicColor)
-    if (jexc != 0) then return 0
     jm_initXY_2__hII(l_adjustedCircleAnimation, l_xAdjustment, l_yAdjustment)
-    if (jexc != 0) then return 0
     return l_adjustedCircleAnimation
     return 0
     0
@@ -47,9 +50,7 @@ AdjustedCircleAnimation__s_createW_4__pIIIO = (p_width, p_height, p_innerWidth, 
     l_innerWidth = p_innerWidth
     l_basicColor = p_basicColor
     l_adjustedCircleAnimation = AdjustedCircleAnimation__new_3(l_width, l_height, l_basicColor)
-    if (jexc != 0) then return 0
     jm_init_1__hI(l_adjustedCircleAnimation, l_innerWidth)
-    if (jexc != 0) then return 0
     return l_adjustedCircleAnimation
     return 0
     0
@@ -58,7 +59,6 @@ AdjustedCircleAnimation__init_3 = (this_v, p_width, p_height, p_basicColor) ->
     l_height = p_height
     l_basicColor = p_basicColor
     CircleAnimation__init_3(this_v, l_width, l_height, l_basicColor)
-    if (jexc != 0) then return 0
     AdjustedCircleAnimation__initFields(this_v)
     return 0
     0
@@ -66,7 +66,6 @@ AdjustedCircleAnimation__new_3 = (p_width, p_height, p_basicColor) ->
     AdjustedCircleAnimation__clinit()
     this_v = jnew(jcid_AdjustedCircleAnimation, jsize_AdjustedCircleAnimation)
     AdjustedCircleAnimation__init_3(this_v, p_width, p_height, p_basicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdjustedCircleAnimation__m_initXY_2__pII = (this_v, p_xAdjustment, p_yAdjustment) ->
@@ -87,14 +86,12 @@ AdjustedCircleAnimation__m_init_1__pI = (this_v, p_innerWidth) ->
         AdjustedCircleAnimation__uset_yAdjustment(this_v, AdjustedCircleAnimation__uget_xAdjustment(this_v))
     return 0
     0
-AdjustedCircleAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_setBasicColorP3_3__hOUI(AdjustedCircleAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-    if (jexc != 0) then return 0
-    jm_drawArc_6__hIIUUIU(l_graphics, ji((l_x + AdjustedCircleAnimation__uget_xAdjustment(this_v))), ji((l_y + AdjustedCircleAnimation__uget_yAdjustment(this_v))), AdjustedCircleAnimation__uget_width(this_v), AdjustedCircleAnimation__uget_height(this_v), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(AdjustedCircleAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
+    jm_drawArc_6__hIIIIII(l_graphics, ji((l_x + AdjustedCircleAnimation__uget_xAdjustment(this_v))), ji((l_y + AdjustedCircleAnimation__uget_yAdjustment(this_v))), AdjustedCircleAnimation__uget_width(this_v), AdjustedCircleAnimation__uget_height(this_v), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE(this_v))
     return 0
     0
 

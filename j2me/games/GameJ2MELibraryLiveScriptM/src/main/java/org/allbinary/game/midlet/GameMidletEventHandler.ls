@@ -27,10 +27,15 @@ GameMidletEventHandler__sset_gameKeyEventHandler = (v) ->
     return v
     0
 GameMidletEventHandler__clinit = ->
+    if (GameMidletEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_GameMidletEventHandler)
     if (GameMidletEventHandler__sinit != 0) then return 0
     GameMidletEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    GameMidletEventHandler__sv_gameKeyEventHandler := GameMidletEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        GameMidletEventHandler__sv_gameKeyEventHandler := GameMidletEventHandler__new_0()
+    catch jx_clinit
+        GameMidletEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameMidletEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GameMidletEventHandler__initFields = (this_v) ->
     0
 GameMidletEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     GameMidletEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GameMidletEventHandler__new_0 = ->
     GameMidletEventHandler__clinit()
     this_v = jnew(jcid_GameMidletEventHandler, jsize_GameMidletEventHandler)
     GameMidletEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameMidletEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ GameMidletEventHandler__s_getInstance_0 = ->
     return GameMidletEventHandler__sget_gameKeyEventHandler()
     return 0
     0
-GameMidletEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+GameMidletEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_gameMidletEventListener = l_eventListenerInterface
-    jm_onGameEnd_1__hO(l_gameMidletEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onGameEnd_1__hO__xAllBinaryEventObject(l_gameMidletEventListener, l_eventObject)
     return 0
     0
 

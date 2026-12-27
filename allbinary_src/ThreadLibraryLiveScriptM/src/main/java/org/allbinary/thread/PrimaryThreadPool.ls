@@ -27,10 +27,15 @@ PrimaryThreadPool__sset_THREAD_POOL = (v) ->
     return v
     0
 PrimaryThreadPool__clinit = ->
+    if (PrimaryThreadPool__sinit == 2) then return jr_clinitErroneous(jcid_PrimaryThreadPool)
     if (PrimaryThreadPool__sinit != 0) then return 0
     PrimaryThreadPool__sinit := 1
-    ThreadPool__clinit()
-    PrimaryThreadPool__sv_THREAD_POOL := ThreadPool__new_3(jr_str(jr_lit("jls_965471720c46f487")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    try
+        ThreadPool__clinit()
+        PrimaryThreadPool__sv_THREAD_POOL := ThreadPool__new_3(jr_str(jr_lit("jls_965471720c46f487")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    catch jx_clinit
+        PrimaryThreadPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimaryThreadPool__initFields = (this_v) ->
@@ -46,7 +51,6 @@ PrimaryThreadPool__init_3 = (this_v, p_poolName, p_numThreads, p_priority) ->
     l_numThreads = p_numThreads
     l_priority = p_priority
     ThreadPool__init_3(this_v, l_poolName, l_numThreads, l_priority)
-    if (jexc != 0) then return 0
     PrimaryThreadPool__initFields(this_v)
     return 0
     0
@@ -54,27 +58,22 @@ PrimaryThreadPool__new_3 = (p_poolName, p_numThreads, p_priority) ->
     PrimaryThreadPool__clinit()
     this_v = jnew(jcid_PrimaryThreadPool, jsize_PrimaryThreadPool)
     PrimaryThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority)
-    if (jexc != 0) then return 0
     return this_v
     0
-PrimaryThreadPool__m_runTask_1__pO = (this_v, p_task) ->
+PrimaryThreadPool__m_runTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
-    jm_putF_3__hSOS(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this_v, jgetf_ADD_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v)))
-    if (jexc != 0) then return 0
-    ThreadPool__m_runTask_1__hO(this_v, l_task)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_PrimaryThreadPool_String(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task)), System__s_currentTimeMillis_0())), this_v, jgetf_ADD_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v)))
+    ThreadPool__m_runTask_1__hO__xRunnable(this_v, l_task)
     return 0
     0
-PrimaryThreadPool__m_startTask_1__pO = (this_v, p_task) ->
+PrimaryThreadPool__m_startTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
-    jm_putF_3__hSOS(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task))), this_v, jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_PrimaryThreadPool_String(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_START_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task))), this_v, jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this_v)))
     return 0
     0
-PrimaryThreadPool__m_completedTask_1__pO = (this_v, p_task) ->
+PrimaryThreadPool__m_completedTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
-    jm_putF_3__hSOS(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task))), this_v, jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_PrimaryThreadPool_String(PrimaryThreadPool__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_COMPLETE_TASK(PrimaryThreadPool__uget_threadPoolStrings(this_v))), jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task))), this_v, jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this_v)))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ TransformTemplateCustomizersData__sset_NAME = (v) ->
     return v
     0
 TransformTemplateCustomizersData__clinit = ->
+    if (TransformTemplateCustomizersData__sinit == 2) then return jr_clinitErroneous(jcid_TransformTemplateCustomizersData)
     if (TransformTemplateCustomizersData__sinit != 0) then return 0
     TransformTemplateCustomizersData__sinit := 1
-    Object__clinit()
-    TransformTemplateCustomizersData__sv_NAME := jr_str(jr_lit("jls_43f4e012f1a3db58"))
+    try
+        Object__clinit()
+        TransformTemplateCustomizersData__sv_NAME := jr_str(jr_lit("jls_43f4e012f1a3db58"))
+    catch jx_clinit
+        TransformTemplateCustomizersData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformTemplateCustomizersData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ TransformTemplateCustomizersData__initFields = (this_v) ->
     0
 TransformTemplateCustomizersData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformTemplateCustomizersData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ TransformTemplateCustomizersData__new_0 = ->
     TransformTemplateCustomizersData__clinit()
     this_v = jnew(jcid_TransformTemplateCustomizersData, jsize_TransformTemplateCustomizersData)
     TransformTemplateCustomizersData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

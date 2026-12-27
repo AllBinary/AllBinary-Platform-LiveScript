@@ -18,47 +18,40 @@
 # jfield BasicStoreFrontsEntity logUtil tableName
 BasicStoreFrontsEntity__sinit = 0
 BasicStoreFrontsEntity__clinit = ->
+    if (BasicStoreFrontsEntity__sinit == 2) then return jr_clinitErroneous(jcid_BasicStoreFrontsEntity)
     if (BasicStoreFrontsEntity__sinit != 0) then return 0
     BasicStoreFrontsEntity__sinit := 1
-    InitSql__clinit()
+    try
+        InitSql__clinit()
+    catch jx_clinit
+        BasicStoreFrontsEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicStoreFrontsEntity__initFields = (this_v) ->
     BasicStoreFrontsEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicStoreFrontsEntity__uset_tableName(this_v, jr_str(jr_lit("jls_301aa24e7af137b2")))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicStoreFrontsEntity__init_0 = (this_v) ->
     InitSql__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     BasicStoreFrontsEntity__initFields(this_v)
     jm_setTable_1__hS(this_v, BasicStoreFrontsEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicStoreFrontsEntity__new_0 = ->
     BasicStoreFrontsEntity__clinit()
     this_v = jnew(jcid_BasicStoreFrontsEntity, jsize_BasicStoreFrontsEntity)
     BasicStoreFrontsEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = (this_v, p_name) ->
     l_name = p_name
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_name)
-    if (jexc != 0) then return 0
-    l_storeHashMap = InitSql__m_getRow_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
-    if ((if (l_storeHashMap == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_ac8aad1bde0db520")), l_name)))
-        if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_1b3658b38f0f84e5")), jm_toString_0(l_storeHashMap)), this_v, jr_str(jr_lit("jls_b28002be884e0271")))
-        if (jexc != 0) then return 0
+    l_storeHashMap = InitSql__m_getRow_1__hO__xHashMap(this_v, l_keysAndValues)
+    if ((if (l_storeHashMap == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_ac8aad1bde0db520")), l_name)))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BasicStoreFrontsEntity_String(BasicStoreFrontsEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_1b3658b38f0f84e5")), jm_toString_0(l_storeHashMap)), this_v, jr_str(jr_lit("jls_b28002be884e0271")))
     return BasicStoreFront__new_1(l_storeHashMap)
     return 0
     0

@@ -27,9 +27,14 @@ GyroSensorFactory__sset_allBinaryGyroSensor = (v) ->
     return v
     0
 GyroSensorFactory__clinit = ->
+    if (GyroSensorFactory__sinit == 2) then return jr_clinitErroneous(jcid_GyroSensorFactory)
     if (GyroSensorFactory__sinit != 0) then return 0
     GyroSensorFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GyroSensorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GyroSensorFactory__initFields = (this_v) ->
@@ -37,20 +42,17 @@ GyroSensorFactory__initFields = (this_v) ->
     0
 GyroSensorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GyroSensorFactory__initFields(this_v)
     0
 GyroSensorFactory__new_0 = ->
     GyroSensorFactory__clinit()
     this_v = jnew(jcid_GyroSensorFactory, jsize_GyroSensorFactory)
     GyroSensorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GyroSensorFactory__s_init_0 = ->
     GyroSensorFactory__clinit()
     GyroSensorFactory__sset_allBinaryGyroSensor(NoGyroSensor__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GyroSensorFactory__s_getInstance_0 = ->

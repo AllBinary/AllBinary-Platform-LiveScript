@@ -18,9 +18,14 @@
 # jfield AbEmail email
 AbEmail__sinit = 0
 AbEmail__clinit = ->
+    if (AbEmail__sinit == 2) then return jr_clinitErroneous(jcid_AbEmail)
     if (AbEmail__sinit != 0) then return 0
     AbEmail__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbEmail__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbEmail__initFields = (this_v) ->
@@ -35,21 +40,17 @@ AbEmail__init_7 = (this_v, p_server, p_from, p_to, p_subject, p_textBody, p_html
     l_htmlAttachment = p_htmlAttachment
     l_contentBase = p_contentBase
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbEmail__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
         AbEmail__uset_email(this_v, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1))
-        if (jexc != 0) then return 0
     else
         AbEmail__uset_email(this_v, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase))
-        if (jexc != 0) then return 0
     return 0
     0
 AbEmail__new_7 = (p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase) ->
     AbEmail__clinit()
     this_v = jnew(jcid_AbEmail, jsize_AbEmail)
     AbEmail__init_7(this_v, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbEmail__m_getMimeMessage_0 = (this_v) ->
@@ -68,9 +69,9 @@ AbEmail__m_toHashMap_0 = (this_v) ->
     return jm_toHashMap_0(AbEmail__uget_email(this_v))
     return 0
     0
-AbEmail__m_toXmlNode_1__pO = (this_v, p_document) ->
+AbEmail__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return jm_toXmlNode_1__hO(AbEmail__uget_email(this_v), l_document)
+    return jm_toXmlNode_1__hO__xDocument(AbEmail__uget_email(this_v), l_document)
     return 0
     0
 AbEmail__m_getEmail_0 = (this_v) ->

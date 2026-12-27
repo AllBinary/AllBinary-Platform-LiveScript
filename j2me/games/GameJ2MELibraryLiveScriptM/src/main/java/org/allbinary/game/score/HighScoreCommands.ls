@@ -28,31 +28,31 @@ HighScoreCommands__sset_instance = (v) ->
     return v
     0
 HighScoreCommands__clinit = ->
+    if (HighScoreCommands__sinit == 2) then return jr_clinitErroneous(jcid_HighScoreCommands)
     if (HighScoreCommands__sinit != 0) then return 0
     HighScoreCommands__sinit := 1
-    Object__clinit()
-    HighScoreCommands__sv_instance := HighScoreCommands__new_0()
+    try
+        Object__clinit()
+        HighScoreCommands__sv_instance := HighScoreCommands__new_0()
+    catch jx_clinit
+        HighScoreCommands__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScoreCommands__initFields = (this_v) ->
     HighScoreCommands__uset_DISPLAY(this_v, Command__new_4(jr_str(jr_lit("jls_611583fa4fc1944d")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     HighScoreCommands__uset_PERSONAL(this_v, Command__new_4(jr_str(jr_lit("jls_9d6448c1f28b3ac0")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     HighScoreCommands__uset_WORLD(this_v, Command__new_4(jr_str(jr_lit("jls_847cd007b0ca9b7c")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 1))
-    if (jexc != 0) then return 0
     return 0
     0
 HighScoreCommands__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HighScoreCommands__initFields(this_v)
     0
 HighScoreCommands__new_0 = ->
     HighScoreCommands__clinit()
     this_v = jnew(jcid_HighScoreCommands, jsize_HighScoreCommands)
     HighScoreCommands__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HighScoreCommands__s_getInstance_0 = ->

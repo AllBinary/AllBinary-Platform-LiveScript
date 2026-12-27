@@ -17,9 +17,14 @@
 # jclass HighScoresCanvasChangeLevelInputProcessorFactory extends Object implements HighScoresCanvasInputProcessorFactoryInterface
 HighScoresCanvasChangeLevelInputProcessorFactory__sinit = 0
 HighScoresCanvasChangeLevelInputProcessorFactory__clinit = ->
+    if (HighScoresCanvasChangeLevelInputProcessorFactory__sinit == 2) then return jr_clinitErroneous(jcid_HighScoresCanvasChangeLevelInputProcessorFactory)
     if (HighScoresCanvasChangeLevelInputProcessorFactory__sinit != 0) then return 0
     HighScoresCanvasChangeLevelInputProcessorFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HighScoresCanvasChangeLevelInputProcessorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScoresCanvasChangeLevelInputProcessorFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ HighScoresCanvasChangeLevelInputProcessorFactory__initFields = (this_v) ->
     0
 HighScoresCanvasChangeLevelInputProcessorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HighScoresCanvasChangeLevelInputProcessorFactory__initFields(this_v)
     0
 HighScoresCanvasChangeLevelInputProcessorFactory__new_0 = ->
     HighScoresCanvasChangeLevelInputProcessorFactory__clinit()
     this_v = jnew(jcid_HighScoresCanvasChangeLevelInputProcessorFactory, jsize_HighScoresCanvasChangeLevelInputProcessorFactory)
     HighScoresCanvasChangeLevelInputProcessorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO = (this_v, p_highScoresCanvas) ->
+HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO__xHighScoresCanvas = (this_v, p_highScoresCanvas) ->
     l_highScoresCanvas = p_highScoresCanvas
     return HighScoresCanvasLevelChangeInputProcessor__new_1(l_highScoresCanvas)
     return 0

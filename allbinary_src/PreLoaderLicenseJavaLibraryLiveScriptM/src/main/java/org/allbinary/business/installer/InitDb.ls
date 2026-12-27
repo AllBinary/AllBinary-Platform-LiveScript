@@ -18,29 +18,27 @@
 # jfield InitDb anyType METHOD_CALL_GET_HOST_NAME METHOD_CALL_ADD_USERS METHOD_CALL_ADD_DATABASES METHOD_CALL_ADD_TABLES METHOD_CALL_TEMP_MAIN_PATH METHOD_CALL_MAIN_PATH
 InitDb__sinit = 0
 InitDb__clinit = ->
+    if (InitDb__sinit == 2) then return jr_clinitErroneous(jcid_InitDb)
     if (InitDb__sinit != 0) then return 0
     InitDb__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InitDb__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitDb__initFields = (this_v) ->
     InitDb__uset_METHOD_CALL_GET_HOST_NAME(this_v, jr_str(jr_lit("jls_ea8e5b9e6200b254")))
-    if (jexc != 0) then return 0
     InitDb__uset_METHOD_CALL_ADD_USERS(this_v, jr_str(jr_lit("jls_49b8cfc0f348a068")))
-    if (jexc != 0) then return 0
     InitDb__uset_METHOD_CALL_ADD_DATABASES(this_v, jr_str(jr_lit("jls_876481f660207ccc")))
-    if (jexc != 0) then return 0
     InitDb__uset_METHOD_CALL_ADD_TABLES(this_v, jr_str(jr_lit("jls_214e3ffaa3a5b513")))
-    if (jexc != 0) then return 0
     InitDb__uset_METHOD_CALL_TEMP_MAIN_PATH(this_v, jr_str(jr_lit("jls_daf7e798784e6049")))
-    if (jexc != 0) then return 0
     InitDb__uset_METHOD_CALL_MAIN_PATH(this_v, jr_str(jr_lit("jls_de5d632918146c8f")))
-    if (jexc != 0) then return 0
     return 0
     0
 InitDb__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InitDb__initFields(this_v)
     return 0
     0
@@ -48,13 +46,11 @@ InitDb__new_0 = ->
     InitDb__clinit()
     this_v = jnew(jcid_InitDb, jsize_InitDb)
     InitDb__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InitDb__init_1 = (this_v, p_dbConnectionInfo) ->
     l_dbConnectionInfo = p_dbConnectionInfo
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InitDb__initFields(this_v)
     return 0
     0
@@ -62,10 +58,9 @@ InitDb__new_1 = (p_dbConnectionInfo) ->
     InitDb__clinit()
     this_v = jnew(jcid_InitDb, jsize_InitDb)
     InitDb__init_1(this_v, p_dbConnectionInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
-InitDb__m_setHelper_1__pO = (this_v, p_anyType) ->
+InitDb__m_setHelper_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     InitDb__uset_anyType(this_v, l_anyType)
     return 0
@@ -75,105 +70,105 @@ InitDb__m_getHelper_0 = (this_v) ->
     return 0
     0
 InitDb__m_getHostName_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_GET_HOST_NAME(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_GET_HOST_NAME(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return l_result
+            break
+    catch jx_N67868
+        jr_caught(jx_N67868)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InitDb__m_addUsers_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_USERS(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_USERS(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return jm_booleanValue_0(l_result)
+            break
+    catch jx_N68137
+        jr_caught(jx_N68137)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InitDb__m_addDatabases_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_DATABASES(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_DATABASES(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return jm_booleanValue_0(l_result)
+            break
+    catch jx_N68411
+        jr_caught(jx_N68411)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InitDb__m_addTables_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_TABLES(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_ADD_TABLES(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return jm_booleanValue_0(l_result)
+            break
+    catch jx_N68685
+        jr_caught(jx_N68685)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InitDb__m_useTemporaryMainPath_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_TEMP_MAIN_PATH(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_TEMP_MAIN_PATH(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return jm_booleanValue_0(l_result)
+            break
+    catch jx_N68959
+        jr_caught(jx_N68959)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InitDb__m_useNormalMainPath_0 = (this_v) ->
-    loop
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_MAIN_PATH(this_v), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(l_result)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType(this_v))
+            l_method = jm_getMethod_2__hSN(l_dynamicClass, InitDb__uget_METHOD_CALL_MAIN_PATH(this_v), 0)
+            l_result = jm_invoke_2__hON(l_method, InitDb__uget_anyType(this_v), 0)
+            return jm_booleanValue_0(l_result)
+            break
+    catch jx_N69233
+        jr_caught(jx_N69233)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

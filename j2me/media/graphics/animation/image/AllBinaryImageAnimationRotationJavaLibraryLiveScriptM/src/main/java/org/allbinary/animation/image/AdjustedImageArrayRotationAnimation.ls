@@ -18,9 +18,14 @@
 # jfield AdjustedImageArrayRotationAnimation dx dy
 AdjustedImageArrayRotationAnimation__sinit = 0
 AdjustedImageArrayRotationAnimation__clinit = ->
+    if (AdjustedImageArrayRotationAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AdjustedImageArrayRotationAnimation)
     if (AdjustedImageArrayRotationAnimation__sinit != 0) then return 0
     AdjustedImageArrayRotationAnimation__sinit := 1
-    ImageArrayRotationAnimation__clinit()
+    try
+        ImageArrayRotationAnimation__clinit()
+    catch jx_clinit
+        AdjustedImageArrayRotationAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdjustedImageArrayRotationAnimation__initFields = (this_v) ->
@@ -51,34 +56,28 @@ AdjustedImageArrayRotationAnimation__init_6 = (this_v, p_imageArray, p_angleInfo
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     ImageArrayRotationAnimation__init_4(this_v, l_imageArray, l_angleInfo, l_totalAngle, l_animationBehavior)
-    if (jexc != 0) then return 0
     AdjustedImageArrayRotationAnimation__initFields(this_v)
     jm_init_2__hII(this_v, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
 AdjustedImageArrayRotationAnimation__new_6 = (p_imageArray, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior) ->
     AdjustedImageArrayRotationAnimation__clinit()
     this_v = jnew(jcid_AdjustedImageArrayRotationAnimation, jsize_AdjustedImageArrayRotationAnimation)
     AdjustedImageArrayRotationAnimation__init_6(this_v, p_imageArray, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdjustedImageArrayRotationAnimation__m_init_2__pII = (this_v, p_dx, p_dy) ->
     l_dx = p_dx
     l_dy = p_dy
     jm_setDx_1__hI(this_v, l_dx)
-    if (jexc != 0) then return 0
     jm_setDy_1__hI(this_v, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
-AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ImageArrayRotationAnimation__m_paintXY_3__hOII(this_v, l_graphics, ji((l_x + AdjustedImageArrayRotationAnimation__uget_dx(this_v))), ji((l_y + AdjustedImageArrayRotationAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    ImageArrayRotationAnimation__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, ji((l_x + AdjustedImageArrayRotationAnimation__uget_dx(this_v))), ji((l_y + AdjustedImageArrayRotationAnimation__uget_dy(this_v))))
     return 0
     0
 AdjustedImageArrayRotationAnimation__m_setDx_1__pI = (this_v, p_dx) ->

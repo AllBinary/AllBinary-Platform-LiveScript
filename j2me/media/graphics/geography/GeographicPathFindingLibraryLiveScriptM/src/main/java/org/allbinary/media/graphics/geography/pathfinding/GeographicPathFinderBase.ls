@@ -28,44 +28,44 @@ GeographicPathFinderBase__sset_NULL_GEOGRAPHIC_PATH_FINDER_BASE = (v) ->
     return v
     0
 GeographicPathFinderBase__clinit = ->
+    if (GeographicPathFinderBase__sinit == 2) then return jr_clinitErroneous(jcid_GeographicPathFinderBase)
     if (GeographicPathFinderBase__sinit != 0) then return 0
     GeographicPathFinderBase__sinit := 1
-    Object__clinit()
-    GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE := GeographicPathFinderBase__new_0()
+    try
+        Object__clinit()
+        GeographicPathFinderBase__sv_NULL_GEOGRAPHIC_PATH_FINDER_BASE := GeographicPathFinderBase__new_0()
+    catch jx_clinit
+        GeographicPathFinderBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicPathFinderBase__initFields = (this_v) ->
     GeographicPathFinderBase__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicPathFinderBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GeographicPathFinderBase__initFields(this_v)
     0
 GeographicPathFinderBase__new_0 = ->
     GeographicPathFinderBase__clinit()
     this_v = jnew(jcid_GeographicPathFinderBase, jsize_GeographicPathFinderBase)
     GeographicPathFinderBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeographicPathFinderBase__m_searchTotalPath_3__pOOI = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths) ->
+GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths) ->
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_totalPaths = p_totalPaths
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths, p_multipassState) ->
+GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_totalPaths, p_multipassState) ->
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_totalPaths = p_totalPaths
     l_multipassState = p_multipassState
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

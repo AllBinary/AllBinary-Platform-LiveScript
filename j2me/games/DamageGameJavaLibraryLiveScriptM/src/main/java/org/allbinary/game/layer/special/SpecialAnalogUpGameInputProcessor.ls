@@ -17,9 +17,14 @@
 # jclass SpecialAnalogUpGameInputProcessor extends SpecialGameInputProcessor
 SpecialAnalogUpGameInputProcessor__sinit = 0
 SpecialAnalogUpGameInputProcessor__clinit = ->
+    if (SpecialAnalogUpGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialAnalogUpGameInputProcessor)
     if (SpecialAnalogUpGameInputProcessor__sinit != 0) then return 0
     SpecialAnalogUpGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialAnalogUpGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialAnalogUpGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialAnalogUpGameInputProcessor__initFields = (this_v) ->
 SpecialAnalogUpGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialAnalogUpGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,15 +40,13 @@ SpecialAnalogUpGameInputProcessor__new_1 = (p_collidableDestroyableDamageableLay
     SpecialAnalogUpGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialAnalogUpGameInputProcessor, jsize_SpecialAnalogUpGameInputProcessor)
     SpecialAnalogUpGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialAnalogUpGameInputProcessor__m_processAnalog_3__pOOI = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) ->
+SpecialAnalogUpGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_yAnalogValue = p_yAnalogValue
     jm_upAnalog_1__hI(SpecialAnalogUpGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_yAnalogValue)
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -27,10 +27,15 @@ GeologicalResourceInfoHudPaintableSingleton__sset_instance = (v) ->
     return v
     0
 GeologicalResourceInfoHudPaintableSingleton__clinit = ->
+    if (GeologicalResourceInfoHudPaintableSingleton__sinit == 2) then return jr_clinitErroneous(jcid_GeologicalResourceInfoHudPaintableSingleton)
     if (GeologicalResourceInfoHudPaintableSingleton__sinit != 0) then return 0
     GeologicalResourceInfoHudPaintableSingleton__sinit := 1
-    Object__clinit()
-    GeologicalResourceInfoHudPaintableSingleton__sv_instance := GeologicalResourceInfoHudPaintable__new_0()
+    try
+        Object__clinit()
+        GeologicalResourceInfoHudPaintableSingleton__sv_instance := GeologicalResourceInfoHudPaintable__new_0()
+    catch jx_clinit
+        GeologicalResourceInfoHudPaintableSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeologicalResourceInfoHudPaintableSingleton__initFields = (this_v) ->
@@ -38,14 +43,12 @@ GeologicalResourceInfoHudPaintableSingleton__initFields = (this_v) ->
     0
 GeologicalResourceInfoHudPaintableSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GeologicalResourceInfoHudPaintableSingleton__initFields(this_v)
     0
 GeologicalResourceInfoHudPaintableSingleton__new_0 = ->
     GeologicalResourceInfoHudPaintableSingleton__clinit()
     this_v = jnew(jcid_GeologicalResourceInfoHudPaintableSingleton, jsize_GeologicalResourceInfoHudPaintableSingleton)
     GeologicalResourceInfoHudPaintableSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0 = ->

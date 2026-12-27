@@ -18,8 +18,14 @@
 # jabstract ArtificialIntelligenceInterface processAI_1
 ArtificialIntelligenceInterface__sinit = 0
 ArtificialIntelligenceInterface__clinit = ->
+    if (ArtificialIntelligenceInterface__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligenceInterface)
     if (ArtificialIntelligenceInterface__sinit != 0) then return 0
     ArtificialIntelligenceInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ArtificialIntelligenceInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

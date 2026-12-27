@@ -27,10 +27,15 @@ TouchButtonDowngradeResource__sset_instance = (v) ->
     return v
     0
 TouchButtonDowngradeResource__clinit = ->
+    if (TouchButtonDowngradeResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonDowngradeResource)
     if (TouchButtonDowngradeResource__sinit != 0) then return 0
     TouchButtonDowngradeResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonDowngradeResource__sv_instance := TouchButtonDowngradeResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonDowngradeResource__sv_instance := TouchButtonDowngradeResource__new_0()
+    catch jx_clinit
+        TouchButtonDowngradeResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonDowngradeResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonDowngradeResource__s_getInstance_0 = ->
     0
 TouchButtonDowngradeResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_07c5e16268b40af6")), jr_str(jr_lit("jls_984f1ad70884355c")))
-    if (jexc != 0) then return 0
     TouchButtonDowngradeResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonDowngradeResource__new_0 = ->
     TouchButtonDowngradeResource__clinit()
     this_v = jnew(jcid_TouchButtonDowngradeResource, jsize_TouchButtonDowngradeResource)
     TouchButtonDowngradeResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

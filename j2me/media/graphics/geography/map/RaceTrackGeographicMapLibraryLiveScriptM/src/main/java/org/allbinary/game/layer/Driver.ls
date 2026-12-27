@@ -28,17 +28,20 @@ Driver__sset_NULL_DRIVER = (v) ->
     return v
     0
 Driver__clinit = ->
+    if (Driver__sinit == 2) then return jr_clinitErroneous(jcid_Driver)
     if (Driver__sinit != 0) then return 0
     Driver__sinit := 1
-    Object__clinit()
-    Driver__sv_NULL_DRIVER := Driver__new_3(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), Aggression__new_3(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0)))
+    try
+        Object__clinit()
+        Driver__sv_NULL_DRIVER := Driver__new_3(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), Aggression__new_3(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0)))
+    catch jx_clinit
+        Driver__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Driver__initFields = (this_v) ->
     Driver__uset_turnSpeed(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0))
-    if (jexc != 0) then return 0
     Driver__uset_trackPathSelectionSkill(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0))
-    if (jexc != 0) then return 0
     return 0
     0
 Driver__init_3 = (this_v, p_turnSpeed, p_trackPathSelectionSkill, p_aggression) ->
@@ -46,12 +49,9 @@ Driver__init_3 = (this_v, p_turnSpeed, p_trackPathSelectionSkill, p_aggression) 
     l_trackPathSelectionSkill = p_trackPathSelectionSkill
     l_aggression = p_aggression
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Driver__initFields(this_v)
-    jm_setTurnSpeed_1__hO(this_v, l_turnSpeed)
-    if (jexc != 0) then return 0
-    jm_setTrackPathSelectionSkill_1__hO(this_v, l_trackPathSelectionSkill)
-    if (jexc != 0) then return 0
+    jm_setTurnSpeed_1__hO__xInteger(this_v, l_turnSpeed)
+    jm_setTrackPathSelectionSkill_1__hO__xInteger(this_v, l_trackPathSelectionSkill)
     Driver__uset_aggression(this_v, l_aggression)
     return 0
     0
@@ -59,14 +59,13 @@ Driver__new_3 = (p_turnSpeed, p_trackPathSelectionSkill, p_aggression) ->
     Driver__clinit()
     this_v = jnew(jcid_Driver, jsize_Driver)
     Driver__init_3(this_v, p_turnSpeed, p_trackPathSelectionSkill, p_aggression)
-    if (jexc != 0) then return 0
     return this_v
     0
 Driver__m_getTurnSpeed_0 = (this_v) ->
     return Driver__uget_turnSpeed(this_v)
     return 0
     0
-Driver__m_setTurnSpeed_1__pO = (this_v, p_turnSpeed) ->
+Driver__m_setTurnSpeed_1__pO__xInteger = (this_v, p_turnSpeed) ->
     l_turnSpeed = p_turnSpeed
     Driver__uset_turnSpeed(this_v, l_turnSpeed)
     return 0
@@ -75,7 +74,7 @@ Driver__m_getTrackPathSelectionSkill_0 = (this_v) ->
     return Driver__uget_trackPathSelectionSkill(this_v)
     return 0
     0
-Driver__m_setTrackPathSelectionSkill_1__pO = (this_v, p_trackPathSelectionSkill) ->
+Driver__m_setTrackPathSelectionSkill_1__pO__xInteger = (this_v, p_trackPathSelectionSkill) ->
     l_trackPathSelectionSkill = p_trackPathSelectionSkill
     Driver__uset_trackPathSelectionSkill(this_v, l_trackPathSelectionSkill)
     return 0
@@ -84,7 +83,7 @@ Driver__m_getAggression_0 = (this_v) ->
     return Driver__uget_aggression(this_v)
     return 0
     0
-Driver__m_setAggression_1__pO = (this_v, p_aggression) ->
+Driver__m_setAggression_1__pO__xAggression = (this_v, p_aggression) ->
     l_aggression = p_aggression
     Driver__uset_aggression(this_v, l_aggression)
     return 0

@@ -17,9 +17,14 @@
 # jclass GameFeatureImageCacheFactory extends Object
 GameFeatureImageCacheFactory__sinit = 0
 GameFeatureImageCacheFactory__clinit = ->
+    if (GameFeatureImageCacheFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureImageCacheFactory)
     if (GameFeatureImageCacheFactory__sinit != 0) then return 0
     GameFeatureImageCacheFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameFeatureImageCacheFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeatureImageCacheFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ GameFeatureImageCacheFactory__initFields = (this_v) ->
     0
 GameFeatureImageCacheFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameFeatureImageCacheFactory__initFields(this_v)
     0
 GameFeatureImageCacheFactory__new_0 = ->
     GameFeatureImageCacheFactory__clinit()
     this_v = jnew(jcid_GameFeatureImageCacheFactory, jsize_GameFeatureImageCacheFactory)
     GameFeatureImageCacheFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameFeatureImageCacheFactory__s_getInstance_0 = ->
@@ -45,13 +48,11 @@ GameFeatureImageCacheFactory__s_getInstance_0 = ->
 GameFeatureImageCacheFactory__s_init_0 = ->
     GameFeatureImageCacheFactory__clinit()
     ImageCacheFactory__s_init_0()
-    if (jexc != 0) then return 0
     return 0
     0
 GameFeatureImageCacheFactory__s_releaseAll_0 = ->
     GameFeatureImageCacheFactory__clinit()
     jm_releaseAll_0(ImageCacheFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

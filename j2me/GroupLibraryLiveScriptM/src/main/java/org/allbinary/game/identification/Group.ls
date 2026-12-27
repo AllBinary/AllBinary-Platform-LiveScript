@@ -18,34 +18,34 @@
 # jfield Group name teamId string
 Group__sinit = 0
 Group__clinit = ->
+    if (Group__sinit == 2) then return jr_clinitErroneous(jcid_Group)
     if (Group__sinit != 0) then return 0
     Group__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Group__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Group__initFields = (this_v) ->
     Group__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     Group__uset_string(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 Group__init_2 = (this_v, p_teamName, p_teamId) ->
     l_teamName = p_teamName
     l_teamId = p_teamId
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Group__initFields(this_v)
     Group__uset_teamId(this_v, l_teamId)
     jm_setName_1__hS(this_v, l_teamName)
-    if (jexc != 0) then return 0
     return 0
     0
 Group__new_2 = (p_teamName, p_teamId) ->
     Group__clinit()
     this_v = jnew(jcid_Group, jsize_Group)
     Group__init_2(this_v, p_teamName, p_teamId)
-    if (jexc != 0) then return 0
     return this_v
     0
 Group__m_getGroupName_0 = (this_v) ->
@@ -56,19 +56,12 @@ Group__m_setName_1__pS = (this_v, p_name) ->
     l_name = p_name
     Group__uset_name(this_v, l_name)
     l_groupCommonFactory = GroupCommonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_GROUP_NAME_LABEL(l_groupCommonFactory))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, Group__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_ID_LABEL(l_groupCommonFactory))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, Group__uget_teamId(this_v))
-    if (jexc != 0) then return 0
     Group__uset_string(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     return 0
     0
 Group__m_getGroupId_0 = (this_v) ->

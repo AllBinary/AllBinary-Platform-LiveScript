@@ -167,24 +167,29 @@ ShippingAddressData__sset_TAX = (v) ->
     return v
     0
 ShippingAddressData__clinit = ->
+    if (ShippingAddressData__sinit == 2) then return jr_clinitErroneous(jcid_ShippingAddressData)
     if (ShippingAddressData__sinit != 0) then return 0
     ShippingAddressData__sinit := 1
-    Object__clinit()
-    ShippingAddressData__sv_SETTOBILLINGADDRESS := jr_str(jr_lit("jls_2c30faaf6800ff1e"))
-    ShippingAddressData__sv_SELECT := jr_str(jr_lit("jls_de137ca1c776374c"))
-    ShippingAddressData__sv_SELECTNAME := jr_str(jr_lit("jls_2aba0b387a4e36c8"))
-    ShippingAddressData__sv_MULTIPLE := jr_str(jr_lit("jls_9c5c011b4f879e7f"))
-    ShippingAddressData__sv_SHIPPINGADDRESSES := jr_str(jr_lit("jls_9c5c011b4f879e7f"))
-    ShippingAddressData__sv_SHIPPINGADDRESS := jr_str(jr_lit("jls_2860d6285ee1c6bd"))
-    ShippingAddressData__sv_ID := jr_str(jr_lit("jls_d76f58fe7b8004cf"))
-    ShippingAddressData__sv_ADDRESS := jr_str(jr_lit("jls_b6ef7b167fdd7a8b"))
-    ShippingAddressData__sv_NAME := jr_str(jr_lit("jls_be233e223aba2f00"))
-    ShippingAddressData__sv_STREET := jr_str(jr_lit("jls_23b56b9ee7ca3bd7"))
-    ShippingAddressData__sv_CITY := jr_str(jr_lit("jls_d061383f77e5b79f"))
-    ShippingAddressData__sv_STATE := jr_str(jr_lit("jls_a8a86076035c14b9"))
-    ShippingAddressData__sv_CODE := jr_str(jr_lit("jls_a8ca0cd8e77690cd"))
-    ShippingAddressData__sv_COUNTRY := jr_str(jr_lit("jls_f2e279389a1c6b98"))
-    ShippingAddressData__sv_TAX := jr_str(jr_lit("jls_4609ac9697241489"))
+    try
+        Object__clinit()
+        ShippingAddressData__sv_SETTOBILLINGADDRESS := jr_str(jr_lit("jls_2c30faaf6800ff1e"))
+        ShippingAddressData__sv_SELECT := jr_str(jr_lit("jls_de137ca1c776374c"))
+        ShippingAddressData__sv_SELECTNAME := jr_str(jr_lit("jls_2aba0b387a4e36c8"))
+        ShippingAddressData__sv_MULTIPLE := jr_str(jr_lit("jls_9c5c011b4f879e7f"))
+        ShippingAddressData__sv_SHIPPINGADDRESSES := jr_str(jr_lit("jls_9c5c011b4f879e7f"))
+        ShippingAddressData__sv_SHIPPINGADDRESS := jr_str(jr_lit("jls_2860d6285ee1c6bd"))
+        ShippingAddressData__sv_ID := jr_str(jr_lit("jls_d76f58fe7b8004cf"))
+        ShippingAddressData__sv_ADDRESS := jr_str(jr_lit("jls_b6ef7b167fdd7a8b"))
+        ShippingAddressData__sv_NAME := jr_str(jr_lit("jls_be233e223aba2f00"))
+        ShippingAddressData__sv_STREET := jr_str(jr_lit("jls_23b56b9ee7ca3bd7"))
+        ShippingAddressData__sv_CITY := jr_str(jr_lit("jls_d061383f77e5b79f"))
+        ShippingAddressData__sv_STATE := jr_str(jr_lit("jls_a8a86076035c14b9"))
+        ShippingAddressData__sv_CODE := jr_str(jr_lit("jls_a8ca0cd8e77690cd"))
+        ShippingAddressData__sv_COUNTRY := jr_str(jr_lit("jls_f2e279389a1c6b98"))
+        ShippingAddressData__sv_TAX := jr_str(jr_lit("jls_4609ac9697241489"))
+    catch jx_clinit
+        ShippingAddressData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingAddressData__initFields = (this_v) ->
@@ -192,7 +197,6 @@ ShippingAddressData__initFields = (this_v) ->
     0
 ShippingAddressData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ShippingAddressData__initFields(this_v)
     return 0
     0
@@ -200,7 +204,6 @@ ShippingAddressData__new_0 = ->
     ShippingAddressData__clinit()
     this_v = jnew(jcid_ShippingAddressData, jsize_ShippingAddressData)
     ShippingAddressData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

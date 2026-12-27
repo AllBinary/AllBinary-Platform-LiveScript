@@ -17,9 +17,14 @@
 # jclass GenericInputAutomationAction extends Object implements InputAutomationActionInterface
 GenericInputAutomationAction__sinit = 0
 GenericInputAutomationAction__clinit = ->
+    if (GenericInputAutomationAction__sinit == 2) then return jr_clinitErroneous(jcid_GenericInputAutomationAction)
     if (GenericInputAutomationAction__sinit != 0) then return 0
     GenericInputAutomationAction__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GenericInputAutomationAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericInputAutomationAction__initFields = (this_v) ->
@@ -27,7 +32,6 @@ GenericInputAutomationAction__initFields = (this_v) ->
     0
 GenericInputAutomationAction__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericInputAutomationAction__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ GenericInputAutomationAction__new_0 = ->
     GenericInputAutomationAction__clinit()
     this_v = jnew(jcid_GenericInputAutomationAction, jsize_GenericInputAutomationAction)
     GenericInputAutomationAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericInputAutomationAction__m_test_0 = (this_v) ->

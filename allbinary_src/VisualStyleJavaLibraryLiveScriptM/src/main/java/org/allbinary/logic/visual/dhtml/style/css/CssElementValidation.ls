@@ -18,19 +18,22 @@
 # jfield CssElementValidation logUtil
 CssElementValidation__sinit = 0
 CssElementValidation__clinit = ->
+    if (CssElementValidation__sinit == 2) then return jr_clinitErroneous(jcid_CssElementValidation)
     if (CssElementValidation__sinit != 0) then return 0
     CssElementValidation__sinit := 1
-    CssElementView__clinit()
+    try
+        CssElementView__clinit()
+    catch jx_clinit
+        CssElementValidation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CssElementValidation__initFields = (this_v) ->
     CssElementValidation__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CssElementValidation__init_0 = (this_v) ->
     CssElementView__init_0(this_v)
-    if (jexc != 0) then return 0
     CssElementValidation__initFields(this_v)
     return 0
     0
@@ -38,13 +41,11 @@ CssElementValidation__new_0 = ->
     CssElementValidation__clinit()
     this_v = jnew(jcid_CssElementValidation, jsize_CssElementValidation)
     CssElementValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssElementValidation__init_1 = (this_v, p_node) ->
     l_node = p_node
     CssElementView__init_1(this_v, l_node)
-    if (jexc != 0) then return 0
     CssElementValidation__initFields(this_v)
     return 0
     0
@@ -52,55 +53,49 @@ CssElementValidation__new_1 = (p_node) ->
     CssElementValidation__clinit()
     this_v = jnew(jcid_CssElementValidation, jsize_CssElementValidation)
     CssElementValidation__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 CssElementValidation__m_isValid_0 = (this_v) ->
-    loop
-        l_valid = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_4573d137026051aa")), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CssElementValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b9ca75b6a168c8bb")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_valid = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CssElementValidation_String(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_4573d137026051aa")), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CssElementValidation_String(CssElementValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b9ca75b6a168c8bb")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)))
+            return l_valid
+            break
+    catch jx_N70331
+        jr_caught(jx_N70331)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_4c332151e1c4e178")), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CssElementValidation_String_Exception(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_4c332151e1c4e178")), this_v, jgetf_IS_VALID(CssElementValidation__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CssElementValidation__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hU(l_stringBuffer, jm_getValue_0(this_v))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_820a1af53cc59895")))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jm_getValue_0(this_v))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_820a1af53cc59895")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N70849
+        jr_caught(jx_N70849)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_199b05cf1afe0de7")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CssElementValidation_String_Exception(CssElementValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_199b05cf1afe0de7")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_363af1e4d7468715"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CssElementValidation__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-CssElementValidation__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+CssElementValidation__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

@@ -17,9 +17,14 @@
 # jclass TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory extends TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit = 0
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__clinit = ->
+    if (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
     if (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit != 0) then return 0
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit := 1
-    TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__clinit()
+    try
+        TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__clinit()
+    catch jx_clinit
+        TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields
     0
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0 = (this_v) ->
     TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__init_1(this_v, jr_str(jr_lit("jls_1719f063943f6cd8")))
-    if (jexc != 0) then return 0
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -35,17 +39,15 @@ TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__new_0 = ->
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__clinit()
     this_v = jnew(jcid_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory, jsize_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory)
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = (this_v, p_level) ->
     l_level = p_level
-    TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__hUI(this_v, OpenGLImageCacheFactory__s_getInstance_0(), l_level)
-    if (jexc != 0) then return 0
+    TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__hOI__xImageCache_int(this_v, OpenGLImageCacheFactory__s_getInstance_0(), l_level)
     return 0
     0
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = (this_v) ->
-    if (jm_isDefault_1__hU(Features__s_getInstance_0(), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isDefault_1__hO__xOpenGLFeature(Features__s_getInstance_0(), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0())) != 0)
         return 1
     else
         return 0

@@ -38,24 +38,24 @@ GameInfo__sset_LEVEL_NAME = (v) ->
     return v
     0
 GameInfo__clinit = ->
+    if (GameInfo__sinit == 2) then return jr_clinitErroneous(jcid_GameInfo)
     if (GameInfo__sinit != 0) then return 0
     GameInfo__sinit := 1
-    Object__clinit()
-    GameInfo__sv_NONE := GameInfo__new_5(jgetf_NONE(GameTypeFactory__s_getInstance_0()), GameMode__sget_NONE(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), ((0 - 1)), ((0 - 1)))
-    GameInfo__sv_LEVEL_NAME := jr_str(jr_lit("jls_fd94b48ea1a93cff"))
+    try
+        Object__clinit()
+        GameInfo__sv_NONE := GameInfo__new_5(jgetf_NONE(GameTypeFactory__s_getInstance_0()), GameMode__sget_NONE(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), (0 - 1), (0 - 1))
+        GameInfo__sv_LEVEL_NAME := jr_str(jr_lit("jls_fd94b48ea1a93cff"))
+    catch jx_clinit
+        GameInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInfo__initFields = (this_v) ->
     GameInfo__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameInfo__uset_gameInfoData(this_v, GameInfoData__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameInfo__uset_NEW_LEVEL(this_v, jr_str(jr_lit("jls_c510b5dbb6cba992")))
-    if (jexc != 0) then return 0
     GameInfo__uset_SET_CURRENT_LEVEL(this_v, jr_str(jr_lit("jls_cba2a4228740222d")))
-    if (jexc != 0) then return 0
     GameInfo__uset_NEXT_GAME_LEVEL(this_v, jr_str(jr_lit("jls_13b48b8d6d01b42c")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInfo__init_5 = (this_v, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel) ->
@@ -65,12 +65,10 @@ GameInfo__init_5 = (this_v, p_gameType, p_gameMode, p_playerType, p_highestLevel
     l_highestLevel = p_highestLevel
     l_currentLevel = p_currentLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInfo__initFields(this_v)
     GameInfo__uset_gameType(this_v, l_gameType)
     GameInfo__uset_gameMode(this_v, l_gameMode)
     jm_setHighestLevel_1__hI(this_v, l_highestLevel)
-    if (jexc != 0) then return 0
     GameInfo__uset_currentLevel(this_v, l_currentLevel)
     GameInfo__uset_playerType(this_v, l_playerType)
     return 0
@@ -79,7 +77,6 @@ GameInfo__new_5 = (p_gameType, p_gameMode, p_playerType, p_highestLevel, p_curre
     GameInfo__clinit()
     this_v = jnew(jcid_GameInfo, jsize_GameInfo)
     GameInfo__init_5(this_v, p_gameType, p_gameMode, p_playerType, p_highestLevel, p_currentLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInfo__m_getGameType_0 = (this_v) ->
@@ -110,14 +107,12 @@ GameInfo__m_getCurrentLevel_0 = (this_v) ->
 GameInfo__m_setCurrentLevel_1__pI = (this_v, p_currentLevel) ->
     l_currentLevel = p_currentLevel
     GameInfo__uset_currentLevel(this_v, l_currentLevel)
-    jm_putF_3__hSOS(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_SET_CURRENT_LEVEL(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameInfo_String(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_SET_CURRENT_LEVEL(this_v))
     return 0
     0
 GameInfo__m_nextGameLevel_0 = (this_v) ->
     if ((if (jm_getCurrentLevel_0(this_v) < jm_getHighestLevel_0(this_v)) then 1 else 0) != 0) then GameInfo__uset_currentLevel(this_v, ji((GameInfo__uget_currentLevel(this_v) + 1)))
-    jm_putF_3__hSOS(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_NEXT_GAME_LEVEL(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameInfo_String(GameInfo__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_NEXT(CommonLabels__s_getInstance_0())), jgetf_SPACE(CommonSeps__s_getInstance_0())), GameInfo__uget_NEW_LEVEL(this_v)), jm_getCurrentLevel_0(this_v))), this_v, GameInfo__uget_NEXT_GAME_LEVEL(this_v))
     return 0
     0
 GameInfo__m_previousGameLevel_0 = (this_v) ->
@@ -133,63 +128,36 @@ GameInfo__m_isLastLevel_0 = (this_v) ->
     0
 GameInfo__m_toHashtable_0 = (this_v) ->
     l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashtable, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(jm_getGameType_0(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashtable, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(GameInfo__uget_gameMode(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashtable, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this_v)), jm_toString_0(GameInfo__uget_playerType(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashtable, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this_v)), jr_strOfLong(jm_getHighestLevel_0(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashtable, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this_v)), jr_strOfLong(GameInfo__uget_currentLevel(this_v)))
-    if (jexc != 0) then return 0
     return l_hashtable
     return 0
     0
 GameInfo__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_GAME_TYPE(GameInfo__uget_gameInfoData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameType_0(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_GAME_MODE(GameInfo__uget_gameInfoData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(GameInfo__uget_gameMode(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PLAYER_TYPE(GameInfo__uget_gameInfoData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), GameInfo__uget_playerType(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xPlayerType(StringUtil__s_getInstance_0(), GameInfo__uget_playerType(this_v)))
     jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_HIGHEST_LEVEL(GameInfo__uget_gameInfoData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getHighestLevel_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_CURRENT_LEVEL(GameInfo__uget_gameInfoData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, GameInfo__uget_currentLevel(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

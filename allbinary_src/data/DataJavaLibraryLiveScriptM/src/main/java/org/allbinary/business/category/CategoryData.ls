@@ -28,33 +28,28 @@ CategoryData__sset_instance = (v) ->
     return v
     0
 CategoryData__clinit = ->
+    if (CategoryData__sinit == 2) then return jr_clinitErroneous(jcid_CategoryData)
     if (CategoryData__sinit != 0) then return 0
     CategoryData__sinit := 1
-    Object__clinit()
-    CategoryData__sv_instance := CategoryData__new_0()
+    try
+        Object__clinit()
+        CategoryData__sv_instance := CategoryData__new_0()
+    catch jx_clinit
+        CategoryData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryData__initFields = (this_v) ->
     CategoryData__uset_PARENT(this_v, jr_str(jr_lit("jls_b7d980e21bd59499")))
-    if (jexc != 0) then return 0
     CategoryData__uset_NAME(this_v, jr_str(jr_lit("jls_9f82b7523f592b23")))
-    if (jexc != 0) then return 0
     CategoryData__uset_PATH(this_v, jr_str(jr_lit("jls_3f8aaad192daac04")))
-    if (jexc != 0) then return 0
     CategoryData__uset_LABEL(this_v, jr_str(jr_lit("jls_ecccf94ddda0d11b")))
-    if (jexc != 0) then return 0
     CategoryData__uset_VIEW(this_v, jr_str(jr_lit("jls_470bd6afa92f664b")))
-    if (jexc != 0) then return 0
     CategoryData__uset_LEVEL(this_v, jr_str(jr_lit("jls_8d3bf06f381ba1cb")))
-    if (jexc != 0) then return 0
     CategoryData__uset_REQUEST(this_v, jr_str(jr_lit("jls_a8ce454a5b102ed6")))
-    if (jexc != 0) then return 0
     CategoryData__uset_ROOTCATEGORY(this_v, jr_str(jr_lit("jls_7ff36c7aeab13bf7")))
-    if (jexc != 0) then return 0
     CategoryData__uset_UNCRYPTED_EXTENSION(this_v, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     CategoryData__uset_ENCRYPTED_EXTENSION(this_v, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryData__s_getInstance_0 = ->
@@ -64,7 +59,6 @@ CategoryData__s_getInstance_0 = ->
     0
 CategoryData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryData__initFields(this_v)
     return 0
     0
@@ -72,7 +66,6 @@ CategoryData__new_0 = ->
     CategoryData__clinit()
     this_v = jnew(jcid_CategoryData, jsize_CategoryData)
     CategoryData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

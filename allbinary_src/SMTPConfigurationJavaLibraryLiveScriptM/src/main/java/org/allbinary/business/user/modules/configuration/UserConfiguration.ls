@@ -18,9 +18,14 @@
 # jfield UserConfiguration userEmailConfigurationInterface timeCreated timeLastModified
 UserConfiguration__sinit = 0
 UserConfiguration__clinit = ->
+    if (UserConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_UserConfiguration)
     if (UserConfiguration__sinit != 0) then return 0
     UserConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserConfiguration__initFields = (this_v) ->
@@ -28,48 +33,38 @@ UserConfiguration__initFields = (this_v) ->
     0
 UserConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserConfiguration__initFields(this_v)
     UserConfiguration__uset_userEmailConfigurationInterface(this_v, UserEmailConfiguration__new_0())
-    if (jexc != 0) then return 0
-    UserConfiguration__uset_timeCreated(this_v, TimeCreated__new_1(0))
-    if (jexc != 0) then return 0
-    UserConfiguration__uset_timeLastModified(this_v, TimeLastModified__new_1(0))
-    if (jexc != 0) then return 0
+    UserConfiguration__uset_timeCreated(this_v, TimeCreated__new_b_1(0))
+    UserConfiguration__uset_timeLastModified(this_v, TimeLastModified__new_b_1(0))
     return 0
     0
 UserConfiguration__new_0 = ->
     UserConfiguration__clinit()
     this_v = jnew(jcid_UserConfiguration, jsize_UserConfiguration)
     UserConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserConfiguration__initFields(this_v)
     UserConfiguration__uset_userEmailConfigurationInterface(this_v, UserEmailConfiguration__new_1(l_hashMap))
-    if (jexc != 0) then return 0
     UserConfiguration__uset_timeCreated(this_v, TimeCreated__new_1(jm_get_1__hS(l_hashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     UserConfiguration__uset_timeLastModified(this_v, TimeLastModified__new_1(jm_get_1__hS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     return 0
     0
 UserConfiguration__new_1 = (p_hashMap) ->
     UserConfiguration__clinit()
     this_v = jnew(jcid_UserConfiguration, jsize_UserConfiguration)
     UserConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserConfiguration__m_getUserEmailConfigurationInterface_0 = (this_v) ->
     return UserConfiguration__uget_userEmailConfigurationInterface(this_v)
     return 0
     0
-UserConfiguration__m_setUserEmailConfigurationInterface_1__pO = (this_v, p_userEmailConfigurationInterface) ->
+UserConfiguration__m_setUserEmailConfigurationInterface_1__pO__xUserEmailConfigurationInterface = (this_v, p_userEmailConfigurationInterface) ->
     l_userEmailConfigurationInterface = p_userEmailConfigurationInterface
     UserConfiguration__uset_userEmailConfigurationInterface(this_v, l_userEmailConfigurationInterface)
     return 0
@@ -82,12 +77,12 @@ UserConfiguration__m_getTimeLastModified_0 = (this_v) ->
     return UserConfiguration__uget_timeLastModified(this_v)
     return 0
     0
-UserConfiguration__m_setTimeCreated_1__pO = (this_v, p_timeCreated) ->
+UserConfiguration__m_setTimeCreated_1__pO__xTimeCreated = (this_v, p_timeCreated) ->
     l_timeCreated = p_timeCreated
     UserConfiguration__uset_timeCreated(this_v, l_timeCreated)
     return 0
     0
-UserConfiguration__m_setTimeLastModified_1__pO = (this_v, p_timeLastModified) ->
+UserConfiguration__m_setTimeLastModified_1__pO__xTimeLastModified = (this_v, p_timeLastModified) ->
     l_timeLastModified = p_timeLastModified
     UserConfiguration__uset_timeLastModified(this_v, l_timeLastModified)
     return 0

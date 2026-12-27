@@ -18,9 +18,14 @@
 # jfield TransformInfoBasic storeFrontInterface
 TransformInfoBasic__sinit = 0
 TransformInfoBasic__clinit = ->
+    if (TransformInfoBasic__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoBasic)
     if (TransformInfoBasic__sinit != 0) then return 0
     TransformInfoBasic__sinit := 1
-    AbContext__clinit()
+    try
+        AbContext__clinit()
+    catch jx_clinit
+        TransformInfoBasic__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoBasic__initFields = (this_v) ->
@@ -31,7 +36,6 @@ TransformInfoBasic__init_3 = (this_v, p_storeFrontInterface, p_propertiesHashMap
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     AbContext__init_2(this_v, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     TransformInfoBasic__initFields(this_v)
     TransformInfoBasic__uset_storeFrontInterface(this_v, l_storeFrontInterface)
     return 0
@@ -40,7 +44,6 @@ TransformInfoBasic__new_3 = (p_storeFrontInterface, p_propertiesHashMap, p_pageC
     TransformInfoBasic__clinit()
     this_v = jnew(jcid_TransformInfoBasic, jsize_TransformInfoBasic)
     TransformInfoBasic__init_3(this_v, p_storeFrontInterface, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoBasic__m_getStoreName_0 = (this_v) ->
@@ -51,7 +54,7 @@ TransformInfoBasic__m_log_0 = (this_v) ->
     return jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings(this_v))
     return 0
     0
-TransformInfoBasic__m_override_1__pO = (this_v, p_hashMap) ->
+TransformInfoBasic__m_override_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return 0
     0
@@ -71,7 +74,7 @@ TransformInfoBasic__m_getObjectConfigInterface_0 = (this_v) ->
     return 0
     return 0
     0
-TransformInfoBasic__m_setObjectConfigInterface_1__pO = (this_v, p_transformInfoObjectConfigInterface) ->
+TransformInfoBasic__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface = (this_v, p_transformInfoObjectConfigInterface) ->
     l_transformInfoObjectConfigInterface = p_transformInfoObjectConfigInterface
     return 0
     0
@@ -97,7 +100,6 @@ TransformInfoBasic__m_getDataFile_0 = (this_v) ->
     0
 TransformInfoBasic__m_getDataDocument_0 = (this_v) ->
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoBasic__m_setName_1__pS = (this_v, p_value) ->
@@ -112,7 +114,7 @@ TransformInfoBasic__m_setObjectFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     return 0
     0
-TransformInfoBasic__m_setObject_1__pO = (this_v, p_anyType) ->
+TransformInfoBasic__m_setObject_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0

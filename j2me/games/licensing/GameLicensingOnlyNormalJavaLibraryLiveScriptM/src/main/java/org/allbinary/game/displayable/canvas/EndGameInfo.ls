@@ -18,25 +18,25 @@
 # jfield EndGameInfo NORMAL_GAME_OVER NORMAL_GAME_OVER_WIN gameOverStr winStr
 EndGameInfo__sinit = 0
 EndGameInfo__clinit = ->
+    if (EndGameInfo__sinit == 2) then return jr_clinitErroneous(jcid_EndGameInfo)
     if (EndGameInfo__sinit != 0) then return 0
     EndGameInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        EndGameInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EndGameInfo__initFields = (this_v) ->
     EndGameInfo__uset_NORMAL_GAME_OVER(this_v, jr_str(jr_lit("jls_9bb53320aeab8c98")))
-    if (jexc != 0) then return 0
     EndGameInfo__uset_NORMAL_GAME_OVER_WIN(this_v, jr_str(jr_lit("jls_ccb825be60a0ec83")))
-    if (jexc != 0) then return 0
     EndGameInfo__uset_gameOverStr(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     EndGameInfo__uset_winStr(this_v, EndGameInfo__uget_gameOverStr(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 EndGameInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EndGameInfo__initFields(this_v)
     return 0
     0
@@ -44,16 +44,13 @@ EndGameInfo__new_0 = ->
     EndGameInfo__clinit()
     this_v = jnew(jcid_EndGameInfo, jsize_EndGameInfo)
     EndGameInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-EndGameInfo__m_update_2__pOO = (this_v, p_gameInfo, p_myCanvas) ->
+EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = (this_v, p_gameInfo, p_myCanvas) ->
     l_gameInfo = p_gameInfo
     l_myCanvas = p_myCanvas
     jm_setGameOverStr_1__hS(this_v, EndGameInfo__uget_NORMAL_GAME_OVER(this_v))
-    if (jexc != 0) then return 0
     jm_setWinStr_1__hS(this_v, EndGameInfo__uget_NORMAL_GAME_OVER_WIN(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 EndGameInfo__m_getGameOverStr_0 = (this_v) ->

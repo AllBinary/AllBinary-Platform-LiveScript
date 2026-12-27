@@ -18,23 +18,25 @@
 # jfield StoreUriResolver logUtil uriResolverStrings basicURIResolver parentTransformInfoInterface
 StoreUriResolver__sinit = 0
 StoreUriResolver__clinit = ->
+    if (StoreUriResolver__sinit == 2) then return jr_clinitErroneous(jcid_StoreUriResolver)
     if (StoreUriResolver__sinit != 0) then return 0
     StoreUriResolver__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StoreUriResolver__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreUriResolver__initFields = (this_v) ->
     StoreUriResolver__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreUriResolver__uset_uriResolverStrings(this_v, URIResolverStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreUriResolver__init_2 = (this_v, p_parentTransformInfoInterface, p_basicURIResolver) ->
     l_parentTransformInfoInterface = p_parentTransformInfoInterface
     l_basicURIResolver = p_basicURIResolver
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreUriResolver__initFields(this_v)
     StoreUriResolver__uset_parentTransformInfoInterface(this_v, l_parentTransformInfoInterface)
     StoreUriResolver__uset_basicURIResolver(this_v, l_basicURIResolver)
@@ -44,71 +46,58 @@ StoreUriResolver__new_2 = (p_parentTransformInfoInterface, p_basicURIResolver) -
     StoreUriResolver__clinit()
     this_v = jnew(jcid_StoreUriResolver, jsize_StoreUriResolver)
     StoreUriResolver__init_2(this_v, p_parentTransformInfoInterface, p_basicURIResolver)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreUriResolver__m_resolve_2__pSS = (this_v, p_href, p_base) ->
     l_href = p_href
     l_base = p_base
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        l_transformInfoHttpStoreInterface = StoreUriResolver__uget_parentTransformInfoInterface(this_v)
-        jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getStoreName_0(l_transformInfoHttpStoreInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href)
-        if (jexc != 0) then break
-        l_fileAbPath = AbFilePath__new_1(jm_toString_0(l_stringBuffer))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, l_href)
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, l_base)
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this_v)))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(StoreUriResolver__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this_v)))
-            if (jexc != 0) then break
-        return StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_TransformerException)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            l_transformInfoHttpStoreInterface = StoreUriResolver__uget_parentTransformInfoInterface(this_v)
+            jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jm_getStoreName_0(l_transformInfoHttpStoreInterface)), jgetf_SEPARATOR(AbPathData__s_getInstance_0())), l_href)
+            l_fileAbPath = AbFilePath__new_1(jm_toString_0(l_stringBuffer))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+                jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, l_href)
+                jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, l_base)
+                jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath))
+                jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+                jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this_v)))
+                jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this_v)))
+                jm_putF_3__hSOS__xString_StoreUriResolver_String(StoreUriResolver__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this_v)))
+            return StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), l_fileAbPath))
+            break
+    catch jx_N70727
+        jr_caught(jx_N70727)
+    if ((jexc != 0) && ((jr_catch(jcid_TransformerException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(TransformerException__new_1(l_e))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreUriResolver__m_toString_0 = (this_v) ->
-    loop
-        return jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("jls_6ed4fb75008b47a1")))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0(), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0())), jr_str(jr_lit("jls_6ed4fb75008b47a1")))
+            break
+    catch jx_N71961
+        jr_caught(jx_N71961)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         return jr_str(jr_lit("jls_cd5fabf8ee58681d"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass ScrollMapRightGameInputProcessor extends ScrollMapGameInputProcessor
 ScrollMapRightGameInputProcessor__sinit = 0
 ScrollMapRightGameInputProcessor__clinit = ->
+    if (ScrollMapRightGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ScrollMapRightGameInputProcessor)
     if (ScrollMapRightGameInputProcessor__sinit != 0) then return 0
     ScrollMapRightGameInputProcessor__sinit := 1
-    ScrollMapGameInputProcessor__clinit()
+    try
+        ScrollMapGameInputProcessor__clinit()
+    catch jx_clinit
+        ScrollMapRightGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollMapRightGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ ScrollMapRightGameInputProcessor__initFields = (this_v) ->
 ScrollMapRightGameInputProcessor__init_1 = (this_v, p_scrollMapPlayerGameInput) ->
     l_scrollMapPlayerGameInput = p_scrollMapPlayerGameInput
     ScrollMapGameInputProcessor__init_1(this_v, l_scrollMapPlayerGameInput)
-    if (jexc != 0) then return 0
     ScrollMapRightGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ ScrollMapRightGameInputProcessor__new_1 = (p_scrollMapPlayerGameInput) ->
     ScrollMapRightGameInputProcessor__clinit()
     this_v = jnew(jcid_ScrollMapRightGameInputProcessor, jsize_ScrollMapRightGameInputProcessor)
     ScrollMapRightGameInputProcessor__init_1(this_v, p_scrollMapPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScrollMapRightGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+ScrollMapRightGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_right_0(ScrollMapRightGameInputProcessor__uget_scrollMapPlayerGameInput(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

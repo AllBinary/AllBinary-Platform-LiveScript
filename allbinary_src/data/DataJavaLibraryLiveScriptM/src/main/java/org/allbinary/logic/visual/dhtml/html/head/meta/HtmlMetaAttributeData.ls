@@ -18,9 +18,14 @@
 # jfield HtmlMetaAttributeData id name
 HtmlMetaAttributeData__sinit = 0
 HtmlMetaAttributeData__clinit = ->
+    if (HtmlMetaAttributeData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlMetaAttributeData)
     if (HtmlMetaAttributeData__sinit != 0) then return 0
     HtmlMetaAttributeData__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlMetaAttributeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlMetaAttributeData__initFields = (this_v) ->
@@ -30,7 +35,6 @@ HtmlMetaAttributeData__init_2 = (this_v, p_id, p_value) ->
     l_id = p_id
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlMetaAttributeData__initFields(this_v)
     HtmlMetaAttributeData__uset_name(this_v, l_value)
     HtmlMetaAttributeData__uset_id(this_v, l_id)
@@ -40,10 +44,9 @@ HtmlMetaAttributeData__new_2 = (p_id, p_value) ->
     HtmlMetaAttributeData__clinit()
     this_v = jnew(jcid_HtmlMetaAttributeData, jsize_HtmlMetaAttributeData)
     HtmlMetaAttributeData__init_2(this_v, p_id, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
-HtmlMetaAttributeData__m_equals_1__pO = (this_v, p_htmlMetaAttributeData) ->
+HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = (this_v, p_htmlMetaAttributeData) ->
     l_htmlMetaAttributeData = p_htmlMetaAttributeData
     if ((if (jgetf_id(l_htmlMetaAttributeData) == HtmlMetaAttributeData__uget_id(this_v)) then 1 else 0) != 0)
         return 1

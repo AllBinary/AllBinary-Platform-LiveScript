@@ -22,8 +22,14 @@
 # jabstract UserEmailEventConfigurationInterface log_0
 UserEmailEventConfigurationInterface__sinit = 0
 UserEmailEventConfigurationInterface__clinit = ->
+    if (UserEmailEventConfigurationInterface__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventConfigurationInterface)
     if (UserEmailEventConfigurationInterface__sinit != 0) then return 0
     UserEmailEventConfigurationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UserEmailEventConfigurationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

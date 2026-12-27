@@ -28,19 +28,21 @@ HtmlMetaAttributeValuesData__sset_instance = (v) ->
     return v
     0
 HtmlMetaAttributeValuesData__clinit = ->
+    if (HtmlMetaAttributeValuesData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlMetaAttributeValuesData)
     if (HtmlMetaAttributeValuesData__sinit != 0) then return 0
     HtmlMetaAttributeValuesData__sinit := 1
-    Object__clinit()
-    HtmlMetaAttributeValuesData__sv_instance := HtmlMetaAttributeValuesData__new_0()
+    try
+        Object__clinit()
+        HtmlMetaAttributeValuesData__sv_instance := HtmlMetaAttributeValuesData__new_0()
+    catch jx_clinit
+        HtmlMetaAttributeValuesData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlMetaAttributeValuesData__initFields = (this_v) ->
     HtmlMetaAttributeValuesData__uset_ABSTRACT(this_v, jr_str(jr_lit("jls_7468a228937479cc")))
-    if (jexc != 0) then return 0
     HtmlMetaAttributeValuesData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_4561002d22704a42")))
-    if (jexc != 0) then return 0
     HtmlMetaAttributeValuesData__uset_KEYWORDS(this_v, jr_str(jr_lit("jls_e66468b24366f509")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlMetaAttributeValuesData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ HtmlMetaAttributeValuesData__s_getInstance_0 = ->
     0
 HtmlMetaAttributeValuesData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlMetaAttributeValuesData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ HtmlMetaAttributeValuesData__new_0 = ->
     HtmlMetaAttributeValuesData__clinit()
     this_v = jnew(jcid_HtmlMetaAttributeValuesData, jsize_HtmlMetaAttributeValuesData)
     HtmlMetaAttributeValuesData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

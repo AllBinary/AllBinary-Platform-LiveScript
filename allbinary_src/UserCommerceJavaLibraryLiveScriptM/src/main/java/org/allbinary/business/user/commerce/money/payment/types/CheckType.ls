@@ -18,19 +18,22 @@
 # jfield CheckType types
 CheckType__sinit = 0
 CheckType__clinit = ->
+    if (CheckType__sinit == 2) then return jr_clinitErroneous(jcid_CheckType)
     if (CheckType__sinit != 0) then return 0
     CheckType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CheckType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CheckType__initFields = (this_v) ->
     CheckType__uset_types(this_v, jr_arrayOfL([jr_str(jr_lit("jls_8c327a8598a4596f")), jr_str(jr_lit("jls_2e17521ac6621df6")), jr_str(jr_lit("jls_a05f92e46d821adb"))]))
-    if (jexc != 0) then return 0
     return 0
     0
 CheckType__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CheckType__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ CheckType__new_0 = ->
     CheckType__clinit()
     this_v = jnew(jcid_CheckType, jsize_CheckType)
     CheckType__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

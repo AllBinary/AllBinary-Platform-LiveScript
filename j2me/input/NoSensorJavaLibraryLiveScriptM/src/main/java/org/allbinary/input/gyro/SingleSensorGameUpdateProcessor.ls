@@ -17,9 +17,14 @@
 # jclass SingleSensorGameUpdateProcessor extends SensorGameUpdateProcessor
 SingleSensorGameUpdateProcessor__sinit = 0
 SingleSensorGameUpdateProcessor__clinit = ->
+    if (SingleSensorGameUpdateProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SingleSensorGameUpdateProcessor)
     if (SingleSensorGameUpdateProcessor__sinit != 0) then return 0
     SingleSensorGameUpdateProcessor__sinit := 1
-    SensorGameUpdateProcessor__clinit()
+    try
+        SensorGameUpdateProcessor__clinit()
+    catch jx_clinit
+        SingleSensorGameUpdateProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SingleSensorGameUpdateProcessor__initFields = (this_v) ->
@@ -27,21 +32,19 @@ SingleSensorGameUpdateProcessor__initFields = (this_v) ->
     0
 SingleSensorGameUpdateProcessor__init_0 = (this_v) ->
     SensorGameUpdateProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return SingleSensorGameUpdateProcessor__initFields(this_v)
     0
 SingleSensorGameUpdateProcessor__new_0 = ->
     SingleSensorGameUpdateProcessor__clinit()
     this_v = jnew(jcid_SingleSensorGameUpdateProcessor, jsize_SingleSensorGameUpdateProcessor)
     SingleSensorGameUpdateProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SingleSensorGameUpdateProcessor__m_process_1__pO = (this_v, p_anyType) ->
+SingleSensorGameUpdateProcessor__m_process_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
-SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO = (this_v, p_anyType) ->
+SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0

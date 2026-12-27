@@ -19,8 +19,14 @@
 # jabstract TransactionEntityInterface add_3
 TransactionEntityInterface__sinit = 0
 TransactionEntityInterface__clinit = ->
+    if (TransactionEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransactionEntityInterface)
     if (TransactionEntityInterface__sinit != 0) then return 0
     TransactionEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransactionEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

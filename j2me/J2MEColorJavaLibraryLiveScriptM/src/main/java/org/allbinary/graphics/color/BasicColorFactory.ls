@@ -28,83 +28,57 @@ BasicColorFactory__sset_instance = (v) ->
     return v
     0
 BasicColorFactory__clinit = ->
+    if (BasicColorFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicColorFactory)
     if (BasicColorFactory__sinit != 0) then return 0
     BasicColorFactory__sinit := 1
-    Object__clinit()
-    BasicColorFactory__sv_instance := BasicColorFactory__new_0()
+    try
+        Object__clinit()
+        BasicColorFactory__sv_instance := BasicColorFactory__new_0()
+    catch jx_clinit
+        BasicColorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicColorFactory__initFields = (this_v) ->
     BasicColorFactory__uset_NULL_COLOR(this_v, jm_createInstanceARGB_5__hIIIIS(this_v, 255, 255, 255, 255, jr_str(jr_lit("jls_938084011903f4b4"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_TAN(this_v, jm_createInstance_1__hI(this_v, 15325365))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_SKIN_PINK(this_v, jm_createInstance_1__hI(this_v, 16633550))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_RED(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 16711680, jr_str(jr_lit("jls_9006cbd470b29801"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_LIGHT_RED(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 16752800, jr_str(jr_lit("jls_52b92c0642f83970"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_DARK_GREEN(this_v, jm_createInstance_1__hI(this_v, 65280))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_GREEN(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 56576, jr_str(jr_lit("jls_ead7dbfc8a89fb2e"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_LIGHT_GREEN(this_v, jm_createInstance_1__hI(this_v, 30464))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_PURPLE(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 4194368, jr_str(jr_lit("jls_d656aa9eec401dc2"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_BLUE(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 255, jr_str(jr_lit("jls_b6e70a305329d9b5"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_LIGHT_BLUE(this_v, jm_createInstance_1__hI(this_v, 43775))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_VERY_LIGHT_BLUE(this_v, jm_createInstance_1__hI(this_v, 51))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_PUCE(this_v, jm_createInstance_1__hI(this_v, 16711850))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_AQUA(this_v, jm_createInstance_1__hI(this_v, 65535))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_YELLOW(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 16776960, jr_str(jr_lit("jls_a0938e9d17780605"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_PINK(this_v, jm_createInstance_1__hI(this_v, 16711935))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_BLACK(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 0, jr_str(jr_lit("jls_d64ba8ec6f9e5d21"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_GREY(this_v, jm_createInstanceAN_3__hIIS(this_v, jgetf_ALPHA(BasicColorUtil__s_getInstance_0()), 11184810, jr_str(jr_lit("jls_9115c9af4e7385ed"))))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_LIGHT_GREY(this_v, jm_createInstance_1__hI(this_v, 12632256))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_DARK_GREY(this_v, jm_createInstance_1__hI(this_v, 4210752))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_ORANGE(this_v, jm_createInstance_1__hI(this_v, 14710552))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_BROWN(this_v, jm_createInstance_1__hI(this_v, 9792256))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_WHITE(this_v, jm_createInstance_1__hI(this_v, 16777215))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_TRANSPARENT_COLOR(this_v, jm_createInstanceAN_3__hIIS(this_v, 0, 0, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_TRANSPARENT_GREY(this_v, jm_createInstanceAN_3__hIIS(this_v, 1375731712, 15527148, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_TRANSPARENT_BLACK(this_v, jm_createInstanceAN_3__hIIS(this_v, 1375731712, 0, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_TRANSPARENT_RED(this_v, jm_createInstanceAN_3__hIIS(this_v, 1375731712, 16711680, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_CLEAR_COLOR(this_v, BasicColorFactory__uget_BLACK(this_v))
-    if (jexc != 0) then return 0
     BasicColorFactory__uset_BORDER_COLOR(this_v, BasicColorFactory__uget_WHITE(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicColorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicColorFactory__initFields(this_v)
     0
 BasicColorFactory__new_0 = ->
     BasicColorFactory__clinit()
     this_v = jnew(jcid_BasicColorFactory, jsize_BasicColorFactory)
     BasicColorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicColorFactory__s_getInstance_0 = ->
@@ -137,7 +111,7 @@ BasicColorFactory__m_createInstanceARGB_5__pIIIIS = (this_v, p_alphaValue, p_r, 
     l_b = p_b
     l_name = p_name
     l_ALPHA_MASK = ji(4278190080)
-    return BasicColor__new_3(l_alphaValue, ji((ji((ji((((jr_and((jishl(l_alphaValue, 24)), l_ALPHA_MASK))) + ((jr_and((jishl(l_r, 16)), 16711680))))) + ((jr_and((jishl(l_g, 8)), 65280))))) + ((jr_and(l_b, 255))))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    return BasicColor__new_3(l_alphaValue, ji((ji((ji(((jr_and((jishl(l_alphaValue, 24)), l_ALPHA_MASK)) + (jr_and((jishl(l_r, 16)), 16711680)))) + (jr_and((jishl(l_g, 8)), 65280)))) + (jr_and(l_b, 255)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

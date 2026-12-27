@@ -67,14 +67,19 @@ FtpConfigurationData__sset_PASSWORD = (v) ->
     return v
     0
 FtpConfigurationData__clinit = ->
+    if (FtpConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_FtpConfigurationData)
     if (FtpConfigurationData__sinit != 0) then return 0
     FtpConfigurationData__sinit := 1
-    Object__clinit()
-    FtpConfigurationData__sv_NAME := jr_str(jr_lit("jls_bdafec0570da05c4"))
-    FtpConfigurationData__sv_SERVER := jr_str(jr_lit("jls_84274411c72d203a"))
-    FtpConfigurationData__sv_PATH := jr_str(jr_lit("jls_3eee1d541ad12131"))
-    FtpConfigurationData__sv_USERNAME := jr_str(jr_lit("jls_12d58d385268741c"))
-    FtpConfigurationData__sv_PASSWORD := jr_str(jr_lit("jls_bf95b81f6b6f30f0"))
+    try
+        Object__clinit()
+        FtpConfigurationData__sv_NAME := jr_str(jr_lit("jls_bdafec0570da05c4"))
+        FtpConfigurationData__sv_SERVER := jr_str(jr_lit("jls_84274411c72d203a"))
+        FtpConfigurationData__sv_PATH := jr_str(jr_lit("jls_3eee1d541ad12131"))
+        FtpConfigurationData__sv_USERNAME := jr_str(jr_lit("jls_12d58d385268741c"))
+        FtpConfigurationData__sv_PASSWORD := jr_str(jr_lit("jls_bf95b81f6b6f30f0"))
+    catch jx_clinit
+        FtpConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FtpConfigurationData__initFields = (this_v) ->
@@ -82,7 +87,6 @@ FtpConfigurationData__initFields = (this_v) ->
     0
 FtpConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FtpConfigurationData__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ FtpConfigurationData__new_0 = ->
     FtpConfigurationData__clinit()
     this_v = jnew(jcid_FtpConfigurationData, jsize_FtpConfigurationData)
     FtpConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

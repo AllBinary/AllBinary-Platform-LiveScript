@@ -17,9 +17,14 @@
 # jclass ArtificialIntelligenceLayerManager extends LayerManager
 ArtificialIntelligenceLayerManager__sinit = 0
 ArtificialIntelligenceLayerManager__clinit = ->
+    if (ArtificialIntelligenceLayerManager__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligenceLayerManager)
     if (ArtificialIntelligenceLayerManager__sinit != 0) then return 0
     ArtificialIntelligenceLayerManager__sinit := 1
-    LayerManager__clinit()
+    try
+        LayerManager__clinit()
+    catch jx_clinit
+        ArtificialIntelligenceLayerManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ArtificialIntelligenceLayerManager__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ArtificialIntelligenceLayerManager__initFields = (this_v) ->
     0
 ArtificialIntelligenceLayerManager__init_0 = (this_v) ->
     LayerManager__init_1(this_v, LayerManagerNoDebug__s_getInstance_0())
-    if (jexc != 0) then return 0
     ArtificialIntelligenceLayerManager__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ArtificialIntelligenceLayerManager__new_0 = ->
     ArtificialIntelligenceLayerManager__clinit()
     this_v = jnew(jcid_ArtificialIntelligenceLayerManager, jsize_ArtificialIntelligenceLayerManager)
     ArtificialIntelligenceLayerManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,40 +18,35 @@
 # jfield OpenGLESImageProperties textureID scaleX scaleY scaleX2 scaleY2 angle redf greenf bluef alphaf
 OpenGLESImageProperties__sinit = 0
 OpenGLESImageProperties__clinit = ->
+    if (OpenGLESImageProperties__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImageProperties)
     if (OpenGLESImageProperties__sinit != 0) then return 0
     OpenGLESImageProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OpenGLESImageProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImageProperties__initFields = (this_v) ->
-    OpenGLESImageProperties__uset_textureID(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
+    OpenGLESImageProperties__uset_textureID(this_v, (0 - 1))
     OpenGLESImageProperties__uset_scaleX(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_scaleY(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_scaleX2(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_scaleY2(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_redf(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_greenf(this_v, 1.0)
-    if (jexc != 0) then return 0
     OpenGLESImageProperties__uset_bluef(this_v, 1.0)
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESImageProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESImageProperties__initFields(this_v)
     0
 OpenGLESImageProperties__new_0 = ->
     OpenGLESImageProperties__clinit()
     this_v = jnew(jcid_OpenGLESImageProperties, jsize_OpenGLESImageProperties)
     OpenGLESImageProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

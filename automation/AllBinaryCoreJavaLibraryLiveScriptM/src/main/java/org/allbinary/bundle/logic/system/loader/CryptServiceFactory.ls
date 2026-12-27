@@ -18,23 +18,24 @@
 # jfield CryptServiceFactory logUtil commonStrings cryptService
 CryptServiceFactory__sinit = 0
 CryptServiceFactory__clinit = ->
+    if (CryptServiceFactory__sinit == 2) then return jr_clinitErroneous(jcid_CryptServiceFactory)
     if (CryptServiceFactory__sinit != 0) then return 0
     CryptServiceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CryptServiceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CryptServiceFactory__initFields = (this_v) ->
     CryptServiceFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CryptServiceFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     CryptServiceFactory__uset_cryptService(this_v, CryptService__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CryptServiceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CryptServiceFactory__initFields(this_v)
     return 0
     0
@@ -42,18 +43,16 @@ CryptServiceFactory__new_0 = ->
     CryptServiceFactory__clinit()
     this_v = jnew(jcid_CryptServiceFactory, jsize_CryptServiceFactory)
     CryptServiceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CryptServiceFactory__m_getService_2__pOO = (this_v, p_bundle, p_registration) ->
+CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = (this_v, p_bundle, p_registration) ->
     l_bundle = p_bundle
     l_registration = p_registration
-    jm_putF_3__hSOS(CryptServiceFactory__uget_logUtil(this_v), jgetf_START(CryptServiceFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b2fafe0bcd56c223")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_CryptServiceFactory_String(CryptServiceFactory__uget_logUtil(this_v), jgetf_START(CryptServiceFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b2fafe0bcd56c223")))
     return CryptServiceFactory__uget_cryptService(this_v)
     return 0
     0
-CryptServiceFactory__m_ungetService_3__pOOO = (this_v, p_bundle, p_registration, p_service) ->
+CryptServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any = (this_v, p_bundle, p_registration, p_service) ->
     l_bundle = p_bundle
     l_registration = p_registration
     l_service = p_service

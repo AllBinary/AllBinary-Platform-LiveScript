@@ -26,10 +26,15 @@ LocalPlayerBuildingEventHandler__sset_eventHandler = (v) ->
     return v
     0
 LocalPlayerBuildingEventHandler__clinit = ->
+    if (LocalPlayerBuildingEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_LocalPlayerBuildingEventHandler)
     if (LocalPlayerBuildingEventHandler__sinit != 0) then return 0
     LocalPlayerBuildingEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    LocalPlayerBuildingEventHandler__sv_eventHandler := LocalPlayerBuildingEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        LocalPlayerBuildingEventHandler__sv_eventHandler := LocalPlayerBuildingEventHandler__new_0()
+    catch jx_clinit
+        LocalPlayerBuildingEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LocalPlayerBuildingEventHandler__initFields = (this_v) ->
@@ -37,7 +42,6 @@ LocalPlayerBuildingEventHandler__initFields = (this_v) ->
     0
 LocalPlayerBuildingEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     LocalPlayerBuildingEventHandler__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ LocalPlayerBuildingEventHandler__new_0 = ->
     LocalPlayerBuildingEventHandler__clinit()
     this_v = jnew(jcid_LocalPlayerBuildingEventHandler, jsize_LocalPlayerBuildingEventHandler)
     LocalPlayerBuildingEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LocalPlayerBuildingEventHandler__s_getInstance_0 = ->
@@ -53,12 +56,11 @@ LocalPlayerBuildingEventHandler__s_getInstance_0 = ->
     return LocalPlayerBuildingEventHandler__sget_eventHandler()
     return 0
     0
-LocalPlayerBuildingEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+LocalPlayerBuildingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_buildingEventListenerInterface = (l_eventListenerInterface)
-    jm_onBuildingEvent_1__hO(l_buildingEventListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onBuildingEvent_1__hO__xRTSLayerEvent(l_buildingEventListenerInterface, l_eventObject)
     return 0
     0
 

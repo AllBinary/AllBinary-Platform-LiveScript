@@ -17,9 +17,14 @@
 # jclass AnalogControllerConfigurationEvent extends AllBinaryEventObject
 AnalogControllerConfigurationEvent__sinit = 0
 AnalogControllerConfigurationEvent__clinit = ->
+    if (AnalogControllerConfigurationEvent__sinit == 2) then return jr_clinitErroneous(jcid_AnalogControllerConfigurationEvent)
     if (AnalogControllerConfigurationEvent__sinit != 0) then return 0
     AnalogControllerConfigurationEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        AnalogControllerConfigurationEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnalogControllerConfigurationEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AnalogControllerConfigurationEvent__initFields = (this_v) ->
 AnalogControllerConfigurationEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     AnalogControllerConfigurationEvent__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AnalogControllerConfigurationEvent__new_1 = (p_anyType) ->
     AnalogControllerConfigurationEvent__clinit()
     this_v = jnew(jcid_AnalogControllerConfigurationEvent, jsize_AnalogControllerConfigurationEvent)
     AnalogControllerConfigurationEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 

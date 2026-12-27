@@ -13,10 +13,15 @@ SuperCrypt__sset_KEYMAX = (v) ->
     return v
     0
 SuperCrypt__clinit = ->
+    if (SuperCrypt__sinit == 2) then return jr_clinitErroneous(jcid_SuperCrypt)
     if (SuperCrypt__sinit != 0) then return 0
     SuperCrypt__sinit := 1
-    Object__clinit()
-    SuperCrypt__sv_KEYMAX := 0
+    try
+        Object__clinit()
+        SuperCrypt__sv_KEYMAX := 0
+    catch jx_clinit
+        SuperCrypt__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SuperCrypt__initFields = (this_v) ->
@@ -25,7 +30,6 @@ SuperCrypt__initFields = (this_v) ->
 SuperCrypt__init_1 = (this_v, p_key) ->
     l_key = p_key
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SuperCrypt__initFields(this_v)
     return 0
     0
@@ -33,7 +37,6 @@ SuperCrypt__new_1 = (p_key) ->
     SuperCrypt__clinit()
     this_v = jnew(jcid_SuperCrypt, jsize_SuperCrypt)
     SuperCrypt__init_1(this_v, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
 SuperCrypt__m_encrypt_1__pS = (this_v, p_value) ->

@@ -27,10 +27,15 @@ ImageToRotationImageArrayUtil__sset_instance = (v) ->
     return v
     0
 ImageToRotationImageArrayUtil__clinit = ->
+    if (ImageToRotationImageArrayUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageToRotationImageArrayUtil)
     if (ImageToRotationImageArrayUtil__sinit != 0) then return 0
     ImageToRotationImageArrayUtil__sinit := 1
-    Object__clinit()
-    ImageToRotationImageArrayUtil__sv_instance := ImageToRotationImageArrayUtil__new_0()
+    try
+        Object__clinit()
+        ImageToRotationImageArrayUtil__sv_instance := ImageToRotationImageArrayUtil__new_0()
+    catch jx_clinit
+        ImageToRotationImageArrayUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageToRotationImageArrayUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ImageToRotationImageArrayUtil__s_getInstance_0 = ->
     0
 ImageToRotationImageArrayUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageToRotationImageArrayUtil__initFields(this_v)
     return 0
     0
@@ -51,29 +55,23 @@ ImageToRotationImageArrayUtil__new_0 = ->
     ImageToRotationImageArrayUtil__clinit()
     this_v = jnew(jcid_ImageToRotationImageArrayUtil, jsize_ImageToRotationImageArrayUtil)
     ImageToRotationImageArrayUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageToRotationImageArrayUtil__m_generate_3__pOII = (this_v, p_image, p_angleIncrement, p_totalAngle) ->
+ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = (this_v, p_image, p_angleIncrement, p_totalAngle) ->
     l_image = p_image
     l_angleIncrement = p_angleIncrement
     l_totalAngle = p_totalAngle
     l_imageRotationUtil = ImageRotationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_totalFrames = jidiv(l_totalAngle, l_angleIncrement)
     l_imageArray = jr_newArray(l_totalFrames)
-    if (jexc != 0) then return 0
     jr_aset(l_imageArray, 0, l_image)
-    if (jexc != 0) then return 0
     l_index = 1
-    jfirst_N70815 = 1
+    jfirst_N70883 = 1
     loop
-        if (!(jfirst_N70815 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70815 = 0
+        if (!(jfirst_N70883 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70883 = 0
         if (!((if (l_index < l_totalFrames) then 1 else 0) != 0)) then break
-        jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI(l_imageRotationUtil, l_image, ji(jr_imul(l_index, l_angleIncrement))))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jr_aset(l_imageArray, l_index, jm_createRotatedImage_2__hOI__xImage_int(l_imageRotationUtil, l_image, ji(jr_imul(l_index, l_angleIncrement))))
     return l_imageArray
     return 0
     0

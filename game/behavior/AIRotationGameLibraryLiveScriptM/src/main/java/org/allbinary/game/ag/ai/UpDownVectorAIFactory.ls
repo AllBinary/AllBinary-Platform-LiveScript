@@ -17,9 +17,14 @@
 # jclass UpDownVectorAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 UpDownVectorAIFactory__sinit = 0
 UpDownVectorAIFactory__clinit = ->
+    if (UpDownVectorAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_UpDownVectorAIFactory)
     if (UpDownVectorAIFactory__sinit != 0) then return 0
     UpDownVectorAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UpDownVectorAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpDownVectorAIFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ UpDownVectorAIFactory__initFields = (this_v) ->
     0
 UpDownVectorAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return UpDownVectorAIFactory__initFields(this_v)
     0
 UpDownVectorAIFactory__new_0 = ->
     UpDownVectorAIFactory__clinit()
     this_v = jnew(jcid_UpDownVectorAIFactory, jsize_UpDownVectorAIFactory)
     UpDownVectorAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UpDownVectorAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+UpDownVectorAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput

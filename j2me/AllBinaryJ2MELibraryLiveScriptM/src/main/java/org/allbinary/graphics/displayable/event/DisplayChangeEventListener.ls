@@ -18,8 +18,14 @@
 # jabstract DisplayChangeEventListener onDisplayChangeEvent_1
 DisplayChangeEventListener__sinit = 0
 DisplayChangeEventListener__clinit = ->
+    if (DisplayChangeEventListener__sinit == 2) then return jr_clinitErroneous(jcid_DisplayChangeEventListener)
     if (DisplayChangeEventListener__sinit != 0) then return 0
     DisplayChangeEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DisplayChangeEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass ResourceInitialization extends Init
 ResourceInitialization__sinit = 0
 ResourceInitialization__clinit = ->
+    if (ResourceInitialization__sinit == 2) then return jr_clinitErroneous(jcid_ResourceInitialization)
     if (ResourceInitialization__sinit != 0) then return 0
     ResourceInitialization__sinit := 1
-    Init__clinit()
+    try
+        Init__clinit()
+    catch jx_clinit
+        ResourceInitialization__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ResourceInitialization__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ResourceInitialization__initFields = (this_v) ->
     0
 ResourceInitialization__init_0 = (this_v) ->
     Init__init_0(this_v)
-    if (jexc != 0) then return 0
     return ResourceInitialization__initFields(this_v)
     0
 ResourceInitialization__new_0 = ->
     ResourceInitialization__clinit()
     this_v = jnew(jcid_ResourceInitialization, jsize_ResourceInitialization)
     ResourceInitialization__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield ImageSegmentAnimation startX startY drawWidth drawHeight circularIndexUtil sequenceArray
 ImageSegmentAnimation__sinit = 0
 ImageSegmentAnimation__clinit = ->
+    if (ImageSegmentAnimation__sinit == 2) then return jr_clinitErroneous(jcid_ImageSegmentAnimation)
     if (ImageSegmentAnimation__sinit != 0) then return 0
     ImageSegmentAnimation__sinit := 1
-    ImageAnimation__clinit()
+    try
+        ImageAnimation__clinit()
+    catch jx_clinit
+        ImageSegmentAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageSegmentAnimation__initFields = (this_v) ->
@@ -31,16 +36,12 @@ ImageSegmentAnimation__init_3 = (this_v, p_image, p_sequenceArray, p_animationBe
     l_sequenceArray = p_sequenceArray
     l_animationBehavior = p_animationBehavior
     ImageAnimation__init_2(this_v, l_image, l_animationBehavior)
-    if (jexc != 0) then return 0
     ImageSegmentAnimation__initFields(this_v)
     ImageSegmentAnimation__uset_startX(this_v, 0)
     ImageSegmentAnimation__uset_startY(this_v, 0)
     ImageSegmentAnimation__uset_drawWidth(this_v, jm_getWidth_0(jm_getImage_0(this_v)))
-    if (jexc != 0) then return 0
     ImageSegmentAnimation__uset_drawHeight(this_v, jm_getHeight_0(jm_getImage_0(this_v)))
-    if (jexc != 0) then return 0
     ImageSegmentAnimation__uset_circularIndexUtil(this_v, CircularIndexUtil__s_createInstance_1__hI(ImageSegmentAnimation__uget_drawHeight(this_v)))
-    if (jexc != 0) then return 0
     ImageSegmentAnimation__uset_sequenceArray(this_v, l_sequenceArray)
     return 0
     0
@@ -48,23 +49,19 @@ ImageSegmentAnimation__new_3 = (p_image, p_sequenceArray, p_animationBehavior) -
     ImageSegmentAnimation__clinit()
     this_v = jnew(jcid_ImageSegmentAnimation, jsize_ImageSegmentAnimation)
     ImageSegmentAnimation__init_3(this_v, p_image, p_sequenceArray, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageSegmentAnimation__m_nextFrame_0 = (this_v) ->
     jm_next_0(ImageSegmentAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageSegmentAnimation__m_previousFrame_0 = (this_v) ->
     jm_previous_0(ImageSegmentAnimation__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageSegmentAnimation__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     jm_setIndex_1__hI(ImageSegmentAnimation__uget_circularIndexUtil(this_v), l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 ImageSegmentAnimation__m_getFrame_0 = (this_v) ->
@@ -75,7 +72,7 @@ ImageSegmentAnimation__m_getSize_0 = (this_v) ->
     return jm_getSize_0(ImageSegmentAnimation__uget_circularIndexUtil(this_v))
     return 0
     0
-ImageSegmentAnimation__m_setSequence_1__pA = (this_v, p_sequenceArray) ->
+ImageSegmentAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequenceArray) ->
     l_sequenceArray = p_sequenceArray
     ImageSegmentAnimation__uset_sequenceArray(this_v, l_sequenceArray)
     return 0
@@ -84,7 +81,7 @@ ImageSegmentAnimation__m_getSequence_0 = (this_v) ->
     return ImageSegmentAnimation__uget_sequenceArray(this_v)
     return 0
     0
-ImageSegmentAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+ImageSegmentAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y

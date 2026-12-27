@@ -18,35 +18,34 @@
 # jfield EmailInfo logUtil basicEmailInfo htmlAttachment contentBase
 EmailInfo__sinit = 0
 EmailInfo__clinit = ->
+    if (EmailInfo__sinit == 2) then return jr_clinitErroneous(jcid_EmailInfo)
     if (EmailInfo__sinit != 0) then return 0
     EmailInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        EmailInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailInfo__initFields = (this_v) ->
     EmailInfo__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 EmailInfo__init_1 = (this_v, p_basicEmailInfo) ->
     l_basicEmailInfo = p_basicEmailInfo
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailInfo__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(EmailInfo__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_EmailInfo_String(EmailInfo__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     jm_init_3__hONN(this_v, l_basicEmailInfo, 0, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 EmailInfo__new_1 = (p_basicEmailInfo) ->
     EmailInfo__clinit()
     this_v = jnew(jcid_EmailInfo, jsize_EmailInfo)
     EmailInfo__init_1(this_v, p_basicEmailInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailInfo__init_3 = (this_v, p_basicEmailInfo, p_htmlAttachment, p_contentBase) ->
@@ -54,25 +53,20 @@ EmailInfo__init_3 = (this_v, p_basicEmailInfo, p_htmlAttachment, p_contentBase) 
     l_htmlAttachment = p_htmlAttachment
     l_contentBase = p_contentBase
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailInfo__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(EmailInfo__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_EmailInfo_String(EmailInfo__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     jm_init_3__hONN(this_v, l_basicEmailInfo, 0, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 EmailInfo__new_3 = (p_basicEmailInfo, p_htmlAttachment, p_contentBase) ->
     EmailInfo__clinit()
     this_v = jnew(jcid_EmailInfo, jsize_EmailInfo)
     EmailInfo__init_3(this_v, p_basicEmailInfo, p_htmlAttachment, p_contentBase)
-    if (jexc != 0) then return 0
     return this_v
     0
-EmailInfo__m_init_3__pOSS = (this_v, p_basicEmailInfo, p_htmlAttachment, p_contentBase) ->
+EmailInfo__m_init_3__pOSS__xBasicEmailInfo_String_String = (this_v, p_basicEmailInfo, p_htmlAttachment, p_contentBase) ->
     l_basicEmailInfo = p_basicEmailInfo
     l_htmlAttachment = p_htmlAttachment
     l_contentBase = p_contentBase

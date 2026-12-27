@@ -18,8 +18,14 @@
 # jabstract CompleteMotionGestureListenerInterface onMotionGestureCompleted_1
 CompleteMotionGestureListenerInterface__sinit = 0
 CompleteMotionGestureListenerInterface__clinit = ->
+    if (CompleteMotionGestureListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_CompleteMotionGestureListenerInterface)
     if (CompleteMotionGestureListenerInterface__sinit != 0) then return 0
     CompleteMotionGestureListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CompleteMotionGestureListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -14,27 +14,29 @@ FontDebugBase__sset_instanceBase = (v) ->
     return v
     0
 FontDebugBase__clinit = ->
+    if (FontDebugBase__sinit == 2) then return jr_clinitErroneous(jcid_FontDebugBase)
     if (FontDebugBase__sinit != 0) then return 0
     FontDebugBase__sinit := 1
-    Object__clinit()
-    FontDebugBase__sv_instanceBase := FontDebugBase__new_0()
+    try
+        Object__clinit()
+        FontDebugBase__sv_instanceBase := FontDebugBase__new_0()
+    catch jx_clinit
+        FontDebugBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FontDebugBase__initFields = (this_v) ->
     FontDebugBase__uset_SET_FONT(this_v, jr_str(jr_lit("jls_ad4bc0c1f62ca99d")))
-    if (jexc != 0) then return 0
     return 0
     0
 FontDebugBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FontDebugBase__initFields(this_v)
     0
 FontDebugBase__new_0 = ->
     FontDebugBase__clinit()
     this_v = jnew(jcid_FontDebugBase, jsize_FontDebugBase)
     FontDebugBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FontDebugBase__s_getInstance_0 = ->
@@ -42,19 +44,19 @@ FontDebugBase__s_getInstance_0 = ->
     return FontDebugBase__sget_instanceBase()
     return 0
     0
-FontDebugBase__m_debugMetrics_4__pODOO = (this_v, p_currentFont, p_convertedTextSize, p_displayMetrics, p_stringBuffer) ->
+FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker = (this_v, p_currentFont, p_convertedTextSize, p_displayMetrics, p_stringBuffer) ->
     l_currentFont = p_currentFont
     l_convertedTextSize = p_convertedTextSize
     l_displayMetrics = p_displayMetrics
     l_stringBuffer = p_stringBuffer
     return 0
     0
-FontDebugBase__m_debugDpi_2__pIO = (this_v, p_densityDpi, p_stringBuffer) ->
+FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker = (this_v, p_densityDpi, p_stringBuffer) ->
     l_densityDpi = p_densityDpi
     l_stringBuffer = p_stringBuffer
     return 0
     0
-FontDebugBase__m_debugDimension_4__pODIO = (this_v, p_currentFont, p_convertedTextSize, p_longestDimensionTotalPixels, p_stringBuffer) ->
+FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker = (this_v, p_currentFont, p_convertedTextSize, p_longestDimensionTotalPixels, p_stringBuffer) ->
     l_currentFont = p_currentFont
     l_convertedTextSize = p_convertedTextSize
     l_longestDimensionTotalPixels = p_longestDimensionTotalPixels

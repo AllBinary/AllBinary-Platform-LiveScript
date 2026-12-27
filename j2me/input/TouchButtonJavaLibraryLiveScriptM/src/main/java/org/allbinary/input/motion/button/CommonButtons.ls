@@ -28,10 +28,15 @@ CommonButtons__sset_instance = (v) ->
     return v
     0
 CommonButtons__clinit = ->
+    if (CommonButtons__sinit == 2) then return jr_clinitErroneous(jcid_CommonButtons)
     if (CommonButtons__sinit != 0) then return 0
     CommonButtons__sinit := 1
-    Object__clinit()
-    CommonButtons__sv_instance := CommonButtons__new_0()
+    try
+        Object__clinit()
+        CommonButtons__sv_instance := CommonButtons__new_0()
+    catch jx_clinit
+        CommonButtons__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonButtons__initFields = (this_v) ->
@@ -44,33 +49,25 @@ CommonButtons__s_getInstance_0 = ->
     0
 CommonButtons__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CommonButtons__initFields(this_v)
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonButtonSize = 128
     while ((if (l_commonButtonSize > 64) then 1 else 0) != 0)
         l_totalColumns = jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize)
-        if (jexc != 0) then break
         l_totalRows = jidiv(jm_getLastHeight_0(l_displayInfo), l_commonButtonSize)
-        if (jexc != 0) then break
         l_max = l_totalColumns
         if ((if (l_totalRows > l_max) then 1 else 0) != 0) then l_max = l_totalRows
         if ((if (l_max > 9) then 1 else 0) != 0) then break
         l_commonButtonSize = jishr(l_commonButtonSize, 1)
-    if (jexc != 0) then return 0
     CommonButtons__uset_STANDARD_BUTTON_SIZE(this_v, l_commonButtonSize)
     CommonButtons__uset_NORMAL_BUTTON(this_v, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v)))
-    if (jexc != 0) then return 0
     CommonButtons__uset_LARGE_BUTTON(this_v, Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), 1), jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this_v), 1)))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonButtons__new_0 = ->
     CommonButtons__clinit()
     this_v = jnew(jcid_CommonButtons, jsize_CommonButtons)
     CommonButtons__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

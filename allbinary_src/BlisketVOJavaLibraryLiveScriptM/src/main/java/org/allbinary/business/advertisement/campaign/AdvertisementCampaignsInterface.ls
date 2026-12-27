@@ -21,8 +21,14 @@
 # jabstract AdvertisementCampaignsInterface isEnabled_0
 AdvertisementCampaignsInterface__sinit = 0
 AdvertisementCampaignsInterface__clinit = ->
+    if (AdvertisementCampaignsInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementCampaignsInterface)
     if (AdvertisementCampaignsInterface__sinit != 0) then return 0
     AdvertisementCampaignsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementCampaignsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

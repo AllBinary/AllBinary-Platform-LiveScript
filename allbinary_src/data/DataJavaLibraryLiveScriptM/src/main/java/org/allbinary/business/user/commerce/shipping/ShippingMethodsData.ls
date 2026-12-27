@@ -107,18 +107,23 @@ ShippingMethodsData__sset_TOTAL = (v) ->
     return v
     0
 ShippingMethodsData__clinit = ->
+    if (ShippingMethodsData__sinit == 2) then return jr_clinitErroneous(jcid_ShippingMethodsData)
     if (ShippingMethodsData__sinit != 0) then return 0
     ShippingMethodsData__sinit := 1
-    Object__clinit()
-    ShippingMethodsData__sv_SHIPPINGMETHODSORDERSUMMARIES := jr_str(jr_lit("jls_3c3849e32c222efa"))
-    ShippingMethodsData__sv_SHIPPINGMETHODORDERSUMMARY := jr_str(jr_lit("jls_2547536bbcd950e4"))
-    ShippingMethodsData__sv_SHIPPINGMETHODS := jr_str(jr_lit("jls_7fba79e75e59a122"))
-    ShippingMethodsData__sv_NAME := jr_str(jr_lit("jls_ccad2ceb339ac367"))
-    ShippingMethodsData__sv_SHIPPINGCOST := jr_str(jr_lit("jls_294a0cb9973668a5"))
-    ShippingMethodsData__sv_TAXRATE := jr_str(jr_lit("jls_bcf009d73c09f2ca"))
-    ShippingMethodsData__sv_SUBTOTAL := jr_str(jr_lit("jls_97232269424cd63d"))
-    ShippingMethodsData__sv_TAX := jr_str(jr_lit("jls_7dde0c80fc5d2e2d"))
-    ShippingMethodsData__sv_TOTAL := jr_str(jr_lit("jls_3eba0df0b976acce"))
+    try
+        Object__clinit()
+        ShippingMethodsData__sv_SHIPPINGMETHODSORDERSUMMARIES := jr_str(jr_lit("jls_3c3849e32c222efa"))
+        ShippingMethodsData__sv_SHIPPINGMETHODORDERSUMMARY := jr_str(jr_lit("jls_2547536bbcd950e4"))
+        ShippingMethodsData__sv_SHIPPINGMETHODS := jr_str(jr_lit("jls_7fba79e75e59a122"))
+        ShippingMethodsData__sv_NAME := jr_str(jr_lit("jls_ccad2ceb339ac367"))
+        ShippingMethodsData__sv_SHIPPINGCOST := jr_str(jr_lit("jls_294a0cb9973668a5"))
+        ShippingMethodsData__sv_TAXRATE := jr_str(jr_lit("jls_bcf009d73c09f2ca"))
+        ShippingMethodsData__sv_SUBTOTAL := jr_str(jr_lit("jls_97232269424cd63d"))
+        ShippingMethodsData__sv_TAX := jr_str(jr_lit("jls_7dde0c80fc5d2e2d"))
+        ShippingMethodsData__sv_TOTAL := jr_str(jr_lit("jls_3eba0df0b976acce"))
+    catch jx_clinit
+        ShippingMethodsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingMethodsData__initFields = (this_v) ->
@@ -126,14 +131,12 @@ ShippingMethodsData__initFields = (this_v) ->
     0
 ShippingMethodsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShippingMethodsData__initFields(this_v)
     0
 ShippingMethodsData__new_0 = ->
     ShippingMethodsData__clinit()
     this_v = jnew(jcid_ShippingMethodsData, jsize_ShippingMethodsData)
     ShippingMethodsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

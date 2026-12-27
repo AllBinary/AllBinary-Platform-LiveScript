@@ -17,9 +17,14 @@
 # jclass GameInputMotionInfoFactory extends Object
 GameInputMotionInfoFactory__sinit = 0
 GameInputMotionInfoFactory__clinit = ->
+    if (GameInputMotionInfoFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameInputMotionInfoFactory)
     if (GameInputMotionInfoFactory__sinit != 0) then return 0
     GameInputMotionInfoFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInputMotionInfoFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputMotionInfoFactory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ GameInputMotionInfoFactory__initFields = (this_v) ->
     0
 GameInputMotionInfoFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameInputMotionInfoFactory__initFields(this_v)
     0
 GameInputMotionInfoFactory__new_0 = ->
     GameInputMotionInfoFactory__clinit()
     this_v = jnew(jcid_GameInputMotionInfoFactory, jsize_GameInputMotionInfoFactory)
     GameInputMotionInfoFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInputMotionInfoFactory__s_getInstance_0 = ->
     GameInputMotionInfoFactory__clinit()
     l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if ((if (l_SDK_VERSION <= 4) then 1 else 0) != 0)
         return GameInputMotionInfoAPI1__s_getInstance_0()
     else

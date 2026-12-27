@@ -28,29 +28,30 @@ ThreadUtil__sset_instance = (v) ->
     return v
     0
 ThreadUtil__clinit = ->
+    if (ThreadUtil__sinit == 2) then return jr_clinitErroneous(jcid_ThreadUtil)
     if (ThreadUtil__sinit != 0) then return 0
     ThreadUtil__sinit := 1
-    Object__clinit()
-    ThreadUtil__sv_instance := ThreadUtil__new_0()
+    try
+        Object__clinit()
+        ThreadUtil__sv_instance := ThreadUtil__new_0()
+    catch jx_clinit
+        ThreadUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThreadUtil__initFields = (this_v) ->
     ThreadUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ThreadUtil__uset_JOIN(this_v, jr_str(jr_lit("jls_ac07b2ee34bad6ef")))
-    if (jexc != 0) then return 0
     return 0
     0
 ThreadUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThreadUtil__initFields(this_v)
     0
 ThreadUtil__new_0 = ->
     ThreadUtil__clinit()
     this_v = jnew(jcid_ThreadUtil, jsize_ThreadUtil)
     ThreadUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThreadUtil__s_getInstance_0 = ->
@@ -58,7 +59,7 @@ ThreadUtil__s_getInstance_0 = ->
     return ThreadUtil__sget_instance()
     return 0
     0
-ThreadUtil__m_isRunning_1__pO = (this_v, p_thread) ->
+ThreadUtil__m_isRunning_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     if ((if (((if (l_thread != 0) then 1 else 0) != 0) && (jm_isAlive_0(l_thread) != 0)) then 1 else 0) != 0)
         return 1
@@ -66,13 +67,11 @@ ThreadUtil__m_isRunning_1__pO = (this_v, p_thread) ->
         return 0
     return 0
     0
-ThreadUtil__m_join_1__pO = (this_v, p_thread) ->
+ThreadUtil__m_join_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
-    if (jm_isRunning_1__hO(ThreadUtil__s_getInstance_0(), l_thread) != 0)
-        jm_putF_3__hSOS(ThreadUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_2c3e22031e8f6cc5")), this_v, ThreadUtil__uget_JOIN(this_v))
-        if (jexc != 0) then return 0
+    if (jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0(), l_thread) != 0)
+        jm_putF_3__hSOS__xString_ThreadUtil_String(ThreadUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_2c3e22031e8f6cc5")), this_v, ThreadUtil__uget_JOIN(this_v))
         jm_join_0(l_thread)
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

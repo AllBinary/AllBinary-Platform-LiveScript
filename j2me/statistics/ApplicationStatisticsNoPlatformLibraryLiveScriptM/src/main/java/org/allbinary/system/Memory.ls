@@ -17,9 +17,14 @@
 # jclass Memory extends Object
 Memory__sinit = 0
 Memory__clinit = ->
+    if (Memory__sinit == 2) then return jr_clinitErroneous(jcid_Memory)
     if (Memory__sinit != 0) then return 0
     Memory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Memory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Memory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ Memory__initFields = (this_v) ->
     0
 Memory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Memory__initFields(this_v)
     0
 Memory__new_0 = ->
     Memory__clinit()
     this_v = jnew(jcid_Memory, jsize_Memory)
     Memory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Memory__s_getInfo_0 = ->
     Memory__clinit()
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

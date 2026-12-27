@@ -17,9 +17,14 @@
 # jclass SelectedRTSLayersPlayerDowngradeGameInputProcessor extends SelectedRTSLayersPlayerGameInputProcessor
 SelectedRTSLayersPlayerDowngradeGameInputProcessor__sinit = 0
 SelectedRTSLayersPlayerDowngradeGameInputProcessor__clinit = ->
+    if (SelectedRTSLayersPlayerDowngradeGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SelectedRTSLayersPlayerDowngradeGameInputProcessor)
     if (SelectedRTSLayersPlayerDowngradeGameInputProcessor__sinit != 0) then return 0
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__sinit := 1
-    SelectedRTSLayersPlayerGameInputProcessor__clinit()
+    try
+        SelectedRTSLayersPlayerGameInputProcessor__clinit()
+    catch jx_clinit
+        SelectedRTSLayersPlayerDowngradeGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectedRTSLayersPlayerDowngradeGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SelectedRTSLayersPlayerDowngradeGameInputProcessor__initFields = (this_v) ->
 SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1 = (this_v, p_selectedRTSLayersPlayerGameInput) ->
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
     SelectedRTSLayersPlayerGameInputProcessor__init_1(this_v, l_selectedRTSLayersPlayerGameInput)
-    if (jexc != 0) then return 0
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SelectedRTSLayersPlayerDowngradeGameInputProcessor__new_1 = (p_selectedRTSLayers
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__clinit()
     this_v = jnew(jcid_SelectedRTSLayersPlayerDowngradeGameInputProcessor, jsize_SelectedRTSLayersPlayerDowngradeGameInputProcessor)
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1(this_v, p_selectedRTSLayersPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_downgrade_0(SelectedRTSLayersPlayerDowngradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

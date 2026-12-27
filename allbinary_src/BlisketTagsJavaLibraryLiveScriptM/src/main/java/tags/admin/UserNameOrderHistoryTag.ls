@@ -18,9 +18,14 @@
 # jfield UserNameOrderHistoryTag status
 UserNameOrderHistoryTag__sinit = 0
 UserNameOrderHistoryTag__clinit = ->
+    if (UserNameOrderHistoryTag__sinit == 2) then return jr_clinitErroneous(jcid_UserNameOrderHistoryTag)
     if (UserNameOrderHistoryTag__sinit != 0) then return 0
     UserNameOrderHistoryTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        UserNameOrderHistoryTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserNameOrderHistoryTag__initFields = (this_v) ->
@@ -28,7 +33,6 @@ UserNameOrderHistoryTag__initFields = (this_v) ->
     0
 UserNameOrderHistoryTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     UserNameOrderHistoryTag__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ UserNameOrderHistoryTag__new_0 = ->
     UserNameOrderHistoryTag__clinit()
     this_v = jnew(jcid_UserNameOrderHistoryTag, jsize_UserNameOrderHistoryTag)
     UserNameOrderHistoryTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserNameOrderHistoryTag__m_setStatus_1__pS = (this_v, p_value) ->
@@ -45,28 +48,26 @@ UserNameOrderHistoryTag__m_setStatus_1__pS = (this_v, p_value) ->
     return 0
     0
 UserNameOrderHistoryTag__m_doStartTag_0 = (this_v) ->
-    loop
-        jm_setName_1__hS(this_v, jr_str(jr_lit("jls_8fd228b943223a57")))
-        if (jexc != 0) then break
-        jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_f60c481bdfee48c4")))
-        if (jexc != 0) then break
-        if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
-                0
-            else
-                jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jr_strOf(jm_getCommand_0(this_v)))))
-                if (jexc != 0) then break
-            return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_setName_1__hS(this_v, jr_str(jr_lit("jls_8fd228b943223a57")))
+            jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_f60c481bdfee48c4")))
+            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_VIEW()) == 0) then 1 else 0) != 0)
+                    0
+                else
+                    jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_2a429857243b2311")), jm_getCommand_0(this_v))))
+                return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            jthrow(Exception__new_1(jr_str(jr_lit("jls_f4a326b5ac1faccd"))))
+            break
+    catch jx_N67506
+        jr_caught(jx_N67506)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(UserNameOrderHistoryTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(UserNameOrderHistoryTag__uget_pageContext(this_v), l_e)
         return UserNameOrderHistoryTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

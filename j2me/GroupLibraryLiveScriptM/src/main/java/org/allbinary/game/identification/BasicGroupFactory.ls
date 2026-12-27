@@ -28,52 +28,43 @@ BasicGroupFactory__sset_instance = (v) ->
     return v
     0
 BasicGroupFactory__clinit = ->
+    if (BasicGroupFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicGroupFactory)
     if (BasicGroupFactory__sinit != 0) then return 0
     BasicGroupFactory__sinit := 1
-    Object__clinit()
-    BasicGroupFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        BasicGroupFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        BasicGroupFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicGroupFactory__initFields = (this_v) ->
     BasicGroupFactory__uset_NAME(this_v, jr_str(jr_lit("jls_282250c5b3201919")))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_NO_SUCH_GROUP(this_v, jr_str(jr_lit("jls_0fe6d1405ce3dcdf")))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_GOOD(this_v, Group__new_2(jr_str(jr_lit("jls_1e1487654c90e4c8")), jr_i16(0)))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_ENEMY(this_v, Group__new_2(jr_str(jr_lit("jls_499420ba15ea3a83")), jr_i16(1)))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_ENEMY_ON_LEVEL(this_v, Group__new_2(jr_str(jr_lit("jls_d87ae7f01756071d")), jr_i16(2)))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_NONE(this_v, Group__new_2(jr_str(jr_lit("jls_0a7765916a9afae1")), jr_i16(3)))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_GOOD_ARRAY(this_v, jr_arrayOfL([BasicGroupFactory__uget_GOOD(this_v)]))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_ENEMY_ARRAY(this_v, jr_arrayOfL([BasicGroupFactory__uget_ENEMY(this_v)]))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_ENEMY_ON_LEVEL_ARRAY(this_v, jr_arrayOfL([BasicGroupFactory__uget_ENEMY(this_v), BasicGroupFactory__uget_ENEMY_ON_LEVEL(this_v)]))
-    if (jexc != 0) then return 0
     BasicGroupFactory__uset_NONE_ARRAY(this_v, jr_arrayOfL([BasicGroupFactory__uget_NONE(this_v)]))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicGroupFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicGroupFactory__initFields(this_v)
     0
 BasicGroupFactory__new_0 = ->
     BasicGroupFactory__clinit()
     this_v = jnew(jcid_BasicGroupFactory, jsize_BasicGroupFactory)
     BasicGroupFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicGroupFactory__s_getInstance_0 = ->
     BasicGroupFactory__clinit()
-    if ((if (BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        BasicGroupFactory__sset_instance(BasicGroupFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (BasicGroupFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then BasicGroupFactory__sset_instance(BasicGroupFactory__new_0())
     return BasicGroupFactory__sget_instance()
     return 0
     0

@@ -20,8 +20,14 @@
 # jabstract EmailInterface log_0
 EmailInterface__sinit = 0
 EmailInterface__clinit = ->
+    if (EmailInterface__sinit == 2) then return jr_clinitErroneous(jcid_EmailInterface)
     if (EmailInterface__sinit != 0) then return 0
     EmailInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        EmailInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

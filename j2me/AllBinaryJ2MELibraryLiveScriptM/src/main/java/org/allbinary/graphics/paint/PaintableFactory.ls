@@ -17,9 +17,14 @@
 # jclass PaintableFactory extends Object
 PaintableFactory__sinit = 0
 PaintableFactory__clinit = ->
+    if (PaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaintableFactory)
     if (PaintableFactory__sinit != 0) then return 0
     PaintableFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaintableFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ PaintableFactory__initFields = (this_v) ->
     0
 PaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PaintableFactory__initFields(this_v)
     0
 PaintableFactory__new_0 = ->
     PaintableFactory__clinit()
     this_v = jnew(jcid_PaintableFactory, jsize_PaintableFactory)
     PaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaintableFactory__m_getInstance_0 = (this_v) ->

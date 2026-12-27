@@ -27,10 +27,15 @@ NullPlayerGameInputComposite__sset_NULL_PLAYER_GAME_INPUT_COMPOSITE = (v) ->
     return v
     0
 NullPlayerGameInputComposite__clinit = ->
+    if (NullPlayerGameInputComposite__sinit == 2) then return jr_clinitErroneous(jcid_NullPlayerGameInputComposite)
     if (NullPlayerGameInputComposite__sinit != 0) then return 0
     NullPlayerGameInputComposite__sinit := 1
-    Object__clinit()
-    NullPlayerGameInputComposite__sv_NULL_PLAYER_GAME_INPUT_COMPOSITE := NullPlayerGameInputComposite__new_0()
+    try
+        Object__clinit()
+        NullPlayerGameInputComposite__sv_NULL_PLAYER_GAME_INPUT_COMPOSITE := NullPlayerGameInputComposite__new_0()
+    catch jx_clinit
+        NullPlayerGameInputComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullPlayerGameInputComposite__initFields = (this_v) ->
@@ -38,21 +43,19 @@ NullPlayerGameInputComposite__initFields = (this_v) ->
     0
 NullPlayerGameInputComposite__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullPlayerGameInputComposite__initFields(this_v)
     0
 NullPlayerGameInputComposite__new_0 = ->
     NullPlayerGameInputComposite__clinit()
     this_v = jnew(jcid_NullPlayerGameInputComposite, jsize_NullPlayerGameInputComposite)
     NullPlayerGameInputComposite__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullPlayerGameInputComposite__m_getName_0 = (this_v) ->
     return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
     return 0
     0
-NullPlayerGameInputComposite__m_processInput_1__pO = (this_v, p_layerManager) ->
+NullPlayerGameInputComposite__m_processInput_1__pO__xAllBinaryLayerManager = (this_v, p_layerManager) ->
     l_layerManager = p_layerManager
     return 0
     0

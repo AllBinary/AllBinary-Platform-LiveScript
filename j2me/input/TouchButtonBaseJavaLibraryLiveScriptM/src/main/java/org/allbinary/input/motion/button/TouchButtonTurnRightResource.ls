@@ -27,10 +27,15 @@ TouchButtonTurnRightResource__sset_instance = (v) ->
     return v
     0
 TouchButtonTurnRightResource__clinit = ->
+    if (TouchButtonTurnRightResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonTurnRightResource)
     if (TouchButtonTurnRightResource__sinit != 0) then return 0
     TouchButtonTurnRightResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonTurnRightResource__sv_instance := TouchButtonTurnRightResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonTurnRightResource__sv_instance := TouchButtonTurnRightResource__new_0()
+    catch jx_clinit
+        TouchButtonTurnRightResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonTurnRightResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonTurnRightResource__s_getInstance_0 = ->
     0
 TouchButtonTurnRightResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_d87c9136eb4a19bd")), jr_str(jr_lit("jls_e858ff94c3b9fc19")))
-    if (jexc != 0) then return 0
     TouchButtonTurnRightResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonTurnRightResource__new_0 = ->
     TouchButtonTurnRightResource__clinit()
     this_v = jnew(jcid_TouchButtonTurnRightResource, jsize_TouchButtonTurnRightResource)
     TouchButtonTurnRightResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

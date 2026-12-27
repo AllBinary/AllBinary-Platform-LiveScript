@@ -28,23 +28,23 @@ JavaHelpUtil__sset_instance = (v) ->
     return v
     0
 JavaHelpUtil__clinit = ->
+    if (JavaHelpUtil__sinit == 2) then return jr_clinitErroneous(jcid_JavaHelpUtil)
     if (JavaHelpUtil__sinit != 0) then return 0
     JavaHelpUtil__sinit := 1
-    Object__clinit()
-    JavaHelpUtil__sv_instance := JavaHelpUtil__new_0()
+    try
+        Object__clinit()
+        JavaHelpUtil__sv_instance := JavaHelpUtil__new_0()
+    catch jx_clinit
+        JavaHelpUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JavaHelpUtil__initFields = (this_v) ->
     JavaHelpUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     JavaHelpUtil__uset_point(this_v, Point__new_2(0, 0))
-    if (jexc != 0) then return 0
     JavaHelpUtil__uset_dimension(this_v, Dimension__new_2(640, 480))
-    if (jexc != 0) then return 0
     JavaHelpUtil__uset_contextSensitiveHelpActionEvent(this_v, ActionEvent__new_3(JLabel__new_0(), ActionEvent__sget_ACTION_FIRST(), 0))
-    if (jexc != 0) then return 0
     JavaHelpUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 JavaHelpUtil__s_getInstance_0 = ->
@@ -54,7 +54,6 @@ JavaHelpUtil__s_getInstance_0 = ->
     0
 JavaHelpUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     JavaHelpUtil__initFields(this_v)
     return 0
     0
@@ -62,76 +61,75 @@ JavaHelpUtil__new_0 = ->
     JavaHelpUtil__clinit()
     this_v = jnew(jcid_JavaHelpUtil, jsize_JavaHelpUtil)
     JavaHelpUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 JavaHelpUtil__m_getHelpSet_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
-    loop
-        l_helpSetURI = jm_toURI_0(File__new_1(l_filePath))
-        if (jexc != 0) then break
-        l_helpSetURL = jm_toURL_0(l_helpSetURI)
-        if (jexc != 0) then break
-        return jm_getHelpSet_1__hO(this_v, l_helpSetURL)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_helpSetURI = jm_toURI_0(File__new_1(l_filePath))
+            l_helpSetURL = jm_toURL_0(l_helpSetURI)
+            return jm_getHelpSet_1__hO__xURL(this_v, l_helpSetURL)
+            break
+    catch jx_N69035
+        jr_caught(jx_N69035)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_88086a3f729e44aa")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_JavaHelpUtil_String_Exception(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_88086a3f729e44aa")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-JavaHelpUtil__m_getHelpSet_1__pO = (this_v, p_url) ->
+JavaHelpUtil__m_getHelpSet_1__pO__xURL = (this_v, p_url) ->
     l_url = p_url
-    loop
-        return HelpSet__new_2(0, l_url)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return HelpSet__new_2(0, l_url)
+            break
+    catch jx_N69326
+        jr_caught(jx_N69326)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_88086a3f729e44aa")), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_JavaHelpUtil_String_Exception(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_88086a3f729e44aa")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-JavaHelpUtil__m_show_1__pO = (this_v, p_helpSet) ->
+JavaHelpUtil__m_show_1__pO__xHelpSet = (this_v, p_helpSet) ->
     l_helpSet = p_helpSet
-    loop
-        l_helpBroker = jm_createHelpBroker_0(l_helpSet)
-        if (jexc != 0) then break
-        jm_setLocation_1__hO(l_helpBroker, JavaHelpUtil__uget_point(this_v))
-        if (jexc != 0) then break
-        jm_setSize_1__hO(l_helpBroker, JavaHelpUtil__uget_dimension(this_v))
-        if (jexc != 0) then break
-        jm_actionPerformed_1__hO(DisplayHelpFromSource__new_1(l_helpBroker), JavaHelpUtil__uget_contextSensitiveHelpActionEvent(this_v))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(JavaHelpUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_abbd07f2c2ce4954")), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_86750bba1587e1b3")))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_helpBroker = jm_createHelpBroker_0(l_helpSet)
+            jm_setLocation_1__hO__xPoint(l_helpBroker, JavaHelpUtil__uget_point(this_v))
+            jm_setSize_1__hO__xDimension(l_helpBroker, JavaHelpUtil__uget_dimension(this_v))
+            jm_actionPerformed_1__hO__xActionEvent(DisplayHelpFromSource__new_1(l_helpBroker), JavaHelpUtil__uget_contextSensitiveHelpActionEvent(this_v))
+            jm_putF_3__hSOS__xString_JavaHelpUtil_String(JavaHelpUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_abbd07f2c2ce4954")), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_86750bba1587e1b3")))
+            break
+    catch jx_N69520
+        jr_caught(jx_N69520)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_86750bba1587e1b3")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_JavaHelpUtil_String_Exception(JavaHelpUtil__uget_logUtil(this_v), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this_v)), JavaHelpUtil__s_getInstance_0(), jr_str(jr_lit("jls_86750bba1587e1b3")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 JavaHelpUtil__s_main_1__pA = (p_args) ->
     JavaHelpUtil__clinit()
     l_args = p_args
-    loop
-        l_javaHelpUtil = JavaHelpUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        jm_show_1__hO(l_javaHelpUtil, jm_getHelpSet_1__hS(l_javaHelpUtil, jr_str(jr_lit("jls_89b10a3d9c212f69"))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_javaHelpUtil = JavaHelpUtil__s_getInstance_0()
+            jm_show_1__hO__xHelpSet(l_javaHelpUtil, jm_getHelpSet_1__hS(l_javaHelpUtil, jr_str(jr_lit("jls_89b10a3d9c212f69"))))
+            break
+    catch jx_N69882
+        jr_caught(jx_N69882)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -28,27 +28,29 @@ LockedFeatureNotificationUtil__sset_instance = (v) ->
     return v
     0
 LockedFeatureNotificationUtil__clinit = ->
+    if (LockedFeatureNotificationUtil__sinit == 2) then return jr_clinitErroneous(jcid_LockedFeatureNotificationUtil)
     if (LockedFeatureNotificationUtil__sinit != 0) then return 0
     LockedFeatureNotificationUtil__sinit := 1
-    Object__clinit()
-    LockedFeatureNotificationUtil__sv_instance := LockedFeatureNotificationUtil__new_0()
+    try
+        Object__clinit()
+        LockedFeatureNotificationUtil__sv_instance := LockedFeatureNotificationUtil__new_0()
+    catch jx_clinit
+        LockedFeatureNotificationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockedFeatureNotificationUtil__initFields = (this_v) ->
     LockedFeatureNotificationUtil__uset_gameNotificationEvent(this_v, GameNotificationEvent__new_5(this_v, jgetf_LOCKED(LicenseStrings__s_getInstance_0()), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3), jgetf_RED(BasicColorFactory__s_getInstance_0()), jgetf_FALSE(BooleanFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 LockedFeatureNotificationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LockedFeatureNotificationUtil__initFields(this_v)
     0
 LockedFeatureNotificationUtil__new_0 = ->
     LockedFeatureNotificationUtil__clinit()
     this_v = jnew(jcid_LockedFeatureNotificationUtil, jsize_LockedFeatureNotificationUtil)
     LockedFeatureNotificationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LockedFeatureNotificationUtil__s_getInstance_0 = ->
@@ -57,20 +59,15 @@ LockedFeatureNotificationUtil__s_getInstance_0 = ->
     return 0
     0
 LockedFeatureNotificationUtil__m_fire_0 = (this_v) ->
-    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xSound(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
+    jm_fireEvent_1__hO__xGameNotificationEvent(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v))
     return 0
     0
-LockedFeatureNotificationUtil__m_fireWithColor_1__pO = (this_v, p_basicColor) ->
+LockedFeatureNotificationUtil__m_fireWithColor_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
-    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_setBasicColorP_1__hO(LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v), l_basicColor)
-    if (jexc != 0) then return 0
-    jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xSound(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
+    jm_setBasicColorP_1__hO__xBasicColor(LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v), l_basicColor)
+    jm_fireEvent_1__hO__xGameNotificationEvent(GameNotificationEventHandler__s_getInstance_0(), LockedFeatureNotificationUtil__uget_gameNotificationEvent(this_v))
     return 0
     0
 

@@ -18,31 +18,32 @@
 # jfield KeyFactoryInitializer logUtil
 KeyFactoryInitializer__sinit = 0
 KeyFactoryInitializer__clinit = ->
+    if (KeyFactoryInitializer__sinit == 2) then return jr_clinitErroneous(jcid_KeyFactoryInitializer)
     if (KeyFactoryInitializer__sinit != 0) then return 0
     KeyFactoryInitializer__sinit := 1
-    Init__clinit()
+    try
+        Init__clinit()
+    catch jx_clinit
+        KeyFactoryInitializer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyFactoryInitializer__initFields = (this_v) ->
     KeyFactoryInitializer__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 KeyFactoryInitializer__init_0 = (this_v) ->
     Init__init_0(this_v)
-    if (jexc != 0) then return 0
     return KeyFactoryInitializer__initFields(this_v)
     0
 KeyFactoryInitializer__new_0 = ->
     KeyFactoryInitializer__clinit()
     this_v = jnew(jcid_KeyFactoryInitializer, jsize_KeyFactoryInitializer)
     KeyFactoryInitializer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 KeyFactoryInitializer__m_init_0 = (this_v) ->
-    jm_putF_3__hSOS(KeyFactoryInitializer__uget_logUtil(this_v), jgetf_START(KeyFactoryInitializer__uget_commonStrings(this_v)), this_v, jgetf_INIT(KeyFactoryInitializer__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_KeyFactoryInitializer_String(KeyFactoryInitializer__uget_logUtil(this_v), jgetf_START(KeyFactoryInitializer__uget_commonStrings(this_v)), this_v, jgetf_INIT(KeyFactoryInitializer__uget_commonStrings(this_v)))
     return 0
     0
 

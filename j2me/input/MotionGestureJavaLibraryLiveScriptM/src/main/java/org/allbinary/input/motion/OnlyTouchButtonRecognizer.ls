@@ -18,29 +18,30 @@
 # jfield OnlyTouchButtonRecognizer touchButtonRecognizer touchButtonProcessing
 OnlyTouchButtonRecognizer__sinit = 0
 OnlyTouchButtonRecognizer__clinit = ->
+    if (OnlyTouchButtonRecognizer__sinit == 2) then return jr_clinitErroneous(jcid_OnlyTouchButtonRecognizer)
     if (OnlyTouchButtonRecognizer__sinit != 0) then return 0
     OnlyTouchButtonRecognizer__sinit := 1
-    MotionRecognizer__clinit()
+    try
+        MotionRecognizer__clinit()
+    catch jx_clinit
+        OnlyTouchButtonRecognizer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OnlyTouchButtonRecognizer__initFields = (this_v) ->
     OnlyTouchButtonRecognizer__uset_touchButtonProcessing(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 OnlyTouchButtonRecognizer__init_0 = (this_v) ->
     MotionRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     OnlyTouchButtonRecognizer__initFields(this_v)
     OnlyTouchButtonRecognizer__uset_touchButtonRecognizer(this_v, TouchButtonRecognizer__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OnlyTouchButtonRecognizer__new_0 = ->
     OnlyTouchButtonRecognizer__clinit()
     this_v = jnew(jcid_OnlyTouchButtonRecognizer, jsize_OnlyTouchButtonRecognizer)
     OnlyTouchButtonRecognizer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OnlyTouchButtonRecognizer__m_processStartMotionEvent_4__pIIII = (this_v, p_x, p_y, p_deviceId, p_modifiers) ->
@@ -65,9 +66,7 @@ OnlyTouchButtonRecognizer__m_processDraggedMotionEvent_4__pIIII = (this_v, p_x, 
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    if (OnlyTouchButtonRecognizer__uget_touchButtonProcessing(this_v) != 0)
-        jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId)
-        if (jexc != 0) then return 0
+    if (OnlyTouchButtonRecognizer__uget_touchButtonProcessing(this_v) != 0) then jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer(this_v), l_x, l_y, l_deviceId)
     return 0
     0
 

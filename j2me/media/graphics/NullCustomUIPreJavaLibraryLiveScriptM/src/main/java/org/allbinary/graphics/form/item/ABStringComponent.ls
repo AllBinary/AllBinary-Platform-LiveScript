@@ -13,10 +13,15 @@ ABStringComponent__sset_NULL_STRING_COMPONENT = (v) ->
     return v
     0
 ABStringComponent__clinit = ->
+    if (ABStringComponent__sinit == 2) then return jr_clinitErroneous(jcid_ABStringComponent)
     if (ABStringComponent__sinit != 0) then return 0
     ABStringComponent__sinit := 1
-    Object__clinit()
-    ABStringComponent__sv_NULL_STRING_COMPONENT := ABStringComponent__new_2(jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    try
+        Object__clinit()
+        ABStringComponent__sv_NULL_STRING_COMPONENT := ABStringComponent__new_2(jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+    catch jx_clinit
+        ABStringComponent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABStringComponent__initFields = (this_v) ->
@@ -30,7 +35,6 @@ ABStringComponent__init_2 = (this_v, p_backgroundBasicColor, p_foregroundBasicCo
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ABStringComponent__initFields(this_v)
     return 0
     0
@@ -38,14 +42,13 @@ ABStringComponent__new_2 = (p_backgroundBasicColor, p_foregroundBasicColor) ->
     ABStringComponent__clinit()
     this_v = jnew(jcid_ABStringComponent, jsize_ABStringComponent)
     ABStringComponent__init_2(this_v, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABStringComponent__m_getForegroundBasicColor_0 = (this_v) ->
     return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
     return 0
     0
-ABStringComponent__m_setForegroundBasicColor_1__pO = (this_v, p_foregroundBasicColor) ->
+ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor = (this_v, p_foregroundBasicColor) ->
     l_foregroundBasicColor = p_foregroundBasicColor
     return 0
     0

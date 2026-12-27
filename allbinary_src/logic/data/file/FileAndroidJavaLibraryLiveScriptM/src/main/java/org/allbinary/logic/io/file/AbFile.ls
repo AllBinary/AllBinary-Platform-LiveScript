@@ -28,10 +28,15 @@ AbFile__sset_NULL_FILE = (v) ->
     return v
     0
 AbFile__clinit = ->
+    if (AbFile__sinit == 2) then return jr_clinitErroneous(jcid_AbFile)
     if (AbFile__sinit != 0) then return 0
     AbFile__sinit := 1
-    Object__clinit()
-    AbFile__sv_NULL_FILE := AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        AbFile__sv_NULL_FILE := AbFile__s_createAbFileFromRawPath_1__hS(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+    catch jx_clinit
+        AbFile__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFile__initFields = (this_v) ->
@@ -72,7 +77,6 @@ AbFile__s_createAbFileFromRawPath_1__pS = (p_filePath) ->
 AbFile__init_1 = (this_v, p_file) ->
     l_file = p_file
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbFile__initFields(this_v)
     AbFile__uset_file(this_v, l_file)
     return 0
@@ -81,7 +85,6 @@ AbFile__new_1 = (p_file) ->
     AbFile__clinit()
     this_v = jnew(jcid_AbFile, jsize_AbFile)
     AbFile__init_1(this_v, p_file)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbFile__m_getFile_0 = (this_v) ->
@@ -170,30 +173,29 @@ AbFile__m_delete_0 = (this_v) ->
     0
 AbFile__m_deleteOnExit_0 = (this_v) ->
     jm_deleteOnExit_0(AbFile__uget_file(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 AbFile__m_list_0 = (this_v) ->
     return jm_list_0(AbFile__uget_file(this_v))
     return 0
     0
-AbFile__m_listWithFilter_1__pO = (this_v, p_filter) ->
+AbFile__m_listWithFilter_1__pO__xFilenameFilter = (this_v, p_filter) ->
     l_filter = p_filter
-    return jm_list_1__hO(AbFile__uget_file(this_v), l_filter)
+    return jm_list_1__hO__xFilenameFilter(AbFile__uget_file(this_v), l_filter)
     return 0
     0
 AbFile__m_listFiles_0 = (this_v) ->
     return jm_listFiles_0(AbFile__uget_file(this_v))
     return 0
     0
-AbFile__m_listFilesFileNameFilter_1__pO = (this_v, p_filter) ->
+AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter = (this_v, p_filter) ->
     l_filter = p_filter
-    return jm_listFiles_1__hO(AbFile__uget_file(this_v), l_filter)
+    return jm_listFiles_1__hO__xFilenameFilter(AbFile__uget_file(this_v), l_filter)
     return 0
     0
-AbFile__m_listFilesFileFilter_1__pO = (this_v, p_filter) ->
+AbFile__m_listFilesFileFilter_1__pO__xFileFilter = (this_v, p_filter) ->
     l_filter = p_filter
-    return jm_listFiles_1__hO(AbFile__uget_file(this_v), l_filter)
+    return jm_listFiles_1__hO__xFileFilter(AbFile__uget_file(this_v), l_filter)
     return 0
     0
 AbFile__m_mkdir_0 = (this_v) ->
@@ -204,9 +206,9 @@ AbFile__m_mkdirs_0 = (this_v) ->
     return jm_mkdirs_0(AbFile__uget_file(this_v))
     return 0
     0
-AbFile__m_renameTo_1__pO = (this_v, p_dest) ->
+AbFile__m_renameTo_1__pO__xAbFile = (this_v, p_dest) ->
     l_dest = p_dest
-    return jm_renameTo_1__hO(AbFile__uget_file(this_v), jm_getFile_0(l_dest))
+    return jm_renameTo_1__hO__xFile(AbFile__uget_file(this_v), jm_getFile_0(l_dest))
     return 0
     0
 AbFile__m_setLastModified_1__pL = (this_v, p_time) ->
@@ -218,14 +220,14 @@ AbFile__m_setReadOnly_0 = (this_v) ->
     return jm_setReadOnly_0(AbFile__uget_file(this_v))
     return 0
     0
-AbFile__m_compareTo_1__pO = (this_v, p_pathname) ->
+AbFile__m_compareTo_1__pO__xFile = (this_v, p_pathname) ->
     l_pathname = p_pathname
-    return jm_compareTo_1__hO(AbFile__uget_file(this_v), l_pathname)
+    return jm_compareTo_1__hO__xFile(AbFile__uget_file(this_v), l_pathname)
     return 0
     0
-AbFile__m_equals_1__pO = (this_v, p_obj) ->
+AbFile__m_equals_1__pO__xAny = (this_v, p_obj) ->
     l_obj = p_obj
-    return jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0(), AbFile__uget_file(this_v), l_obj)
+    return jm_equalsNotstring_2__hOO__xFile_Any(TsUtil__s_getInstance_0(), AbFile__uget_file(this_v), l_obj)
     return 0
     0
 AbFile__m_hashCode_0 = (this_v) ->

@@ -18,9 +18,14 @@
 # jfield UserRole basicUserRole userFactoryInterface
 UserRole__sinit = 0
 UserRole__clinit = ->
+    if (UserRole__sinit == 2) then return jr_clinitErroneous(jcid_UserRole)
     if (UserRole__sinit != 0) then return 0
     UserRole__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UserRole__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserRole__initFields = (this_v) ->
@@ -30,7 +35,6 @@ UserRole__init_2 = (this_v, p_aBasicUserRole, p_aUserFactoryInterface) ->
     l_aBasicUserRole = p_aBasicUserRole
     l_aUserFactoryInterface = p_aUserFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserRole__initFields(this_v)
     UserRole__uset_basicUserRole(this_v, l_aBasicUserRole)
     UserRole__uset_userFactoryInterface(this_v, l_aUserFactoryInterface)
@@ -40,7 +44,6 @@ UserRole__new_2 = (p_aBasicUserRole, p_aUserFactoryInterface) ->
     UserRole__clinit()
     this_v = jnew(jcid_UserRole, jsize_UserRole)
     UserRole__init_2(this_v, p_aBasicUserRole, p_aUserFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UserRole__m_toString_0 = (this_v) ->

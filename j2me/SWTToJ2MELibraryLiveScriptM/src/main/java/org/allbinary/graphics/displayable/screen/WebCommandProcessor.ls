@@ -28,31 +28,31 @@ WebCommandProcessor__sset_instance = (v) ->
     return v
     0
 WebCommandProcessor__clinit = ->
+    if (WebCommandProcessor__sinit == 2) then return jr_clinitErroneous(jcid_WebCommandProcessor)
     if (WebCommandProcessor__sinit != 0) then return 0
     WebCommandProcessor__sinit := 1
-    Object__clinit()
-    WebCommandProcessor__sv_instance := WebCommandProcessor__new_0()
+    try
+        Object__clinit()
+        WebCommandProcessor__sv_instance := WebCommandProcessor__new_0()
+    catch jx_clinit
+        WebCommandProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WebCommandProcessor__initFields = (this_v) ->
     WebCommandProcessor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     WebCommandProcessor__uset_aboutCommandProcessor(this_v, AboutCommandProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     WebCommandProcessor__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 WebCommandProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return WebCommandProcessor__initFields(this_v)
     0
 WebCommandProcessor__new_0 = ->
     WebCommandProcessor__clinit()
     this_v = jnew(jcid_WebCommandProcessor, jsize_WebCommandProcessor)
     WebCommandProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WebCommandProcessor__s_getInstance_0 = ->
@@ -60,23 +60,22 @@ WebCommandProcessor__s_getInstance_0 = ->
     return WebCommandProcessor__sget_instance()
     return 0
     0
-WebCommandProcessor__m_process_3__pOOO = (this_v, p_midletCommandListener, p_command, p_canvas) ->
+WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = (this_v, p_midletCommandListener, p_command, p_canvas) ->
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-    loop
-        if ((if ((Desktop__s_isDesktopSupported_0() != 0) && (jm_isSupported_1__hU(Desktop__s_getDesktop_0(), jgetf_BROWSE(Desktop__sget_Action())) != 0)) then 1 else 0) != 0)
-            jm_browse_1__hO(Desktop__s_getDesktop_0(), URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list(this_v), 0)))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if ((Desktop__s_isDesktopSupported_0() != 0) && (jm_isSupported_1__hU(Desktop__s_getDesktop_0(), jgetf_BROWSE(Desktop__sget_Action())) != 0)) then 1 else 0) != 0) then jm_browse_1__hO__xURI(Desktop__s_getDesktop_0(), URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list(this_v), 0)))
+            break
+    catch jx_N76571
+        jr_caught(jx_N76571)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_2f87bba8eb4a1e52")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_WebCommandProcessor_String_Exception(WebCommandProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_2f87bba8eb4a1e52")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass BasicRandomAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 BasicRandomAIFactory__sinit = 0
 BasicRandomAIFactory__clinit = ->
+    if (BasicRandomAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicRandomAIFactory)
     if (BasicRandomAIFactory__sinit != 0) then return 0
     BasicRandomAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicRandomAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicRandomAIFactory__initFields = (this_v) ->
@@ -27,27 +32,21 @@ BasicRandomAIFactory__initFields = (this_v) ->
     0
 BasicRandomAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicRandomAIFactory__initFields(this_v)
     0
 BasicRandomAIFactory__new_0 = ->
     BasicRandomAIFactory__clinit()
     this_v = jnew(jcid_BasicRandomAIFactory, jsize_BasicRandomAIFactory)
     BasicRandomAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicRandomAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+BasicRandomAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_visitor = jm_get_1__hO(l_hashtable, BasicAI__sget_AI_VISITOR())
-    if (jexc != 0) then return 0
-    if ((if (l_visitor == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_08b14a310e209c91"))))
-        if (jexc != 0) then return 0
-    l_inputProbability = jm_get_1__hO(l_hashtable, InputProbability__sget_INPUT_PROBABILITY())
-    if (jexc != 0) then return 0
+    l_visitor = jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR())
+    if ((if (l_visitor == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_08b14a310e209c91"))))
+    l_inputProbability = jm_get_1__hO__xAny(l_hashtable, InputProbability__sget_INPUT_PROBABILITY())
     return BasicRandomAI__new_4(l_ownerLayerInterface, l_gameInput, l_inputProbability, l_visitor)
     return 0
     0

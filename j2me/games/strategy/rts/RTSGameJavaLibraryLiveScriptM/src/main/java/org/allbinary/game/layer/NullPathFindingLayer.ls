@@ -27,10 +27,15 @@ NullPathFindingLayer__sset_NULL_PATH_FINDING_LAYER = (v) ->
     return v
     0
 NullPathFindingLayer__clinit = ->
+    if (NullPathFindingLayer__sinit == 2) then return jr_clinitErroneous(jcid_NullPathFindingLayer)
     if (NullPathFindingLayer__sinit != 0) then return 0
     NullPathFindingLayer__sinit := 1
-    Object__clinit()
-    NullPathFindingLayer__sv_NULL_PATH_FINDING_LAYER := NullPathFindingLayer__new_0()
+    try
+        Object__clinit()
+        NullPathFindingLayer__sv_NULL_PATH_FINDING_LAYER := NullPathFindingLayer__new_0()
+    catch jx_clinit
+        NullPathFindingLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullPathFindingLayer__initFields = (this_v) ->
@@ -38,197 +43,161 @@ NullPathFindingLayer__initFields = (this_v) ->
     0
 NullPathFindingLayer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullPathFindingLayer__initFields(this_v)
     0
 NullPathFindingLayer__new_0 = ->
     NullPathFindingLayer__clinit()
     this_v = jnew(jcid_NullPathFindingLayer, jsize_NullPathFindingLayer)
     NullPathFindingLayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullPathFindingLayer__m_getName_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getEndGeographicMapCellPositionList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_shouldHandleStartSameAsEnd_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getGeographicMapCellPositionArea_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getHudPaintable_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_handleCost_1__pO = (this_v, p_ownerLayer) ->
+NullPathFindingLayer__m_handleCost_1__pO__xPathFindingLayerInterface = (this_v, p_ownerLayer) ->
     l_ownerLayer = p_ownerLayer
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getParentLayer_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getRTSLayer2LogHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_setTarget_1__pO = (this_v, p_targetGameLayer) ->
+NullPathFindingLayer__m_setTarget_1__pO__xPathFindingLayerInterface = (this_v, p_targetGameLayer) ->
     l_targetGameLayer = p_targetGameLayer
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_init_2__pOO = (this_v, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) ->
+NullPathFindingLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = (this_v, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) ->
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_geographicMapCellPositionBasicArrayList = p_geographicMapCellPositionBasicArrayList
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO = (this_v, p_geographicMapCellPosition) ->
+NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO = (this_v, p_pathsList) ->
+NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = (this_v, p_pathsList) ->
     l_pathsList = p_pathsList
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_teleportTo_1__pO = (this_v, p_geographicMapCellPosition) ->
+NullPathFindingLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_setLoad_1__pI = (this_v, p_resource) ->
     l_resource = p_resource
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getSurroundingGeographicMapCellPositionList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_isSelected_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_shouldAddWaypointFromBuilding_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_isShowMoreCaptionStates_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_trackTo_1__pS = (this_v, p_reason) ->
     l_reason = p_reason
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_trackToDXY_2__pII = (this_v, p_dx, p_dy) ->
     l_dx = p_dx
     l_dy = p_dy
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-NullPathFindingLayer__m_buildingChase_2__pOO = (this_v, p_allbinaryLayer, p_cellPosition) ->
+NullPathFindingLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = (this_v, p_allbinaryLayer, p_cellPosition) ->
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getTrackingEvent_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_allStop_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_isWaypointListEmptyOrOnlyTargets_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getCurrentGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getTopLeftGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getCaptionAnimationHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getWaypointBehavior_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getWaypointLogHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getWaypoint2LogHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getWaypointRunnableLogHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getGroupInterface_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_isDestroyed_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullPathFindingLayer__m_getSourceId_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

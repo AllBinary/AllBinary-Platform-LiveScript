@@ -29,8 +29,14 @@
 # jabstract VehicleLayerInterface setGeographicMapCellHistoryArray_1
 VehicleLayerInterface__sinit = 0
 VehicleLayerInterface__clinit = ->
+    if (VehicleLayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_VehicleLayerInterface)
     if (VehicleLayerInterface__sinit != 0) then return 0
     VehicleLayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        VehicleLayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

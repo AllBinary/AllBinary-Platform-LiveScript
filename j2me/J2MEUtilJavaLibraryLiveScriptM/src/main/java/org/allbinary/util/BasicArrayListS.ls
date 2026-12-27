@@ -17,9 +17,14 @@
 # jclass BasicArrayListS extends BasicArrayList
 BasicArrayListS__sinit = 0
 BasicArrayListS__clinit = ->
+    if (BasicArrayListS__sinit == 2) then return jr_clinitErroneous(jcid_BasicArrayListS)
     if (BasicArrayListS__sinit != 0) then return 0
     BasicArrayListS__sinit := 1
-    BasicArrayList__clinit()
+    try
+        BasicArrayList__clinit()
+    catch jx_clinit
+        BasicArrayListS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicArrayListS__initFields = (this_v) ->
@@ -28,20 +33,15 @@ BasicArrayListS__initFields = (this_v) ->
 BasicArrayListS__init_1 = (this_v, p_size) ->
     l_size = p_size
     BasicArrayList__init_1(this_v, jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     BasicArrayListS__initFields(this_v)
-    if ((if (l_size < 0) then 1 else 0) != 0)
-        jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7c248a63701fb5c5"))), l_size))))
-        if (jexc != 0) then return 0
+    if ((if (l_size < 0) then 1 else 0) != 0) then jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_7c248a63701fb5c5"))), l_size))))
     BasicArrayListS__uset_objectArray(this_v, jr_newArray(l_size))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicArrayListS__new_1 = (p_size) ->
     BasicArrayListS__clinit()
     this_v = jnew(jcid_BasicArrayListS, jsize_BasicArrayListS)
     BasicArrayListS__init_1(this_v, p_size)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,9 +18,14 @@
 # jfield FormPaintable form
 FormPaintable__sinit = 0
 FormPaintable__clinit = ->
+    if (FormPaintable__sinit == 2) then return jr_clinitErroneous(jcid_FormPaintable)
     if (FormPaintable__sinit != 0) then return 0
     FormPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        FormPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FormPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ FormPaintable__initFields = (this_v) ->
 FormPaintable__init_1 = (this_v, p_form) ->
     l_form = p_form
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     FormPaintable__initFields(this_v)
     FormPaintable__uset_form(this_v, l_form)
     return 0
@@ -38,13 +42,11 @@ FormPaintable__new_1 = (p_form) ->
     FormPaintable__clinit()
     this_v = jnew(jcid_FormPaintable, jsize_FormPaintable)
     FormPaintable__init_1(this_v, p_form)
-    if (jexc != 0) then return 0
     return this_v
     0
-FormPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+FormPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(FormPaintable__uget_form(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(FormPaintable__uget_form(this_v), l_graphics)
     return 0
     0
 FormPaintable__m_getForm_0 = (this_v) ->

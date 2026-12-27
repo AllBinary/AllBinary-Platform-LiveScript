@@ -18,8 +18,14 @@
 # jabstract ProfileActionScriptItemInterface process_1
 ProfileActionScriptItemInterface__sinit = 0
 ProfileActionScriptItemInterface__clinit = ->
+    if (ProfileActionScriptItemInterface__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptItemInterface)
     if (ProfileActionScriptItemInterface__sinit != 0) then return 0
     ProfileActionScriptItemInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ProfileActionScriptItemInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

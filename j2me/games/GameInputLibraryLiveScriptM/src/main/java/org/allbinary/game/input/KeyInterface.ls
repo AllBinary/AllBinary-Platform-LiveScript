@@ -21,8 +21,14 @@
 # jabstract KeyInterface keyReleasedByDevice_2
 KeyInterface__sinit = 0
 KeyInterface__clinit = ->
+    if (KeyInterface__sinit == 2) then return jr_clinitErroneous(jcid_KeyInterface)
     if (KeyInterface__sinit != 0) then return 0
     KeyInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        KeyInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

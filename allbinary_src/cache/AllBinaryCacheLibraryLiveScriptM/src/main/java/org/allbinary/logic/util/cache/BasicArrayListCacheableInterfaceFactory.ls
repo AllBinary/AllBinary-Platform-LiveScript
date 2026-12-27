@@ -17,9 +17,14 @@
 # jclass BasicArrayListCacheableInterfaceFactory extends Object implements CacheableInterfaceFactoryInterface
 BasicArrayListCacheableInterfaceFactory__sinit = 0
 BasicArrayListCacheableInterfaceFactory__clinit = ->
+    if (BasicArrayListCacheableInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_BasicArrayListCacheableInterfaceFactory)
     if (BasicArrayListCacheableInterfaceFactory__sinit != 0) then return 0
     BasicArrayListCacheableInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicArrayListCacheableInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicArrayListCacheableInterfaceFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ BasicArrayListCacheableInterfaceFactory__initFields = (this_v) ->
     0
 BasicArrayListCacheableInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicArrayListCacheableInterfaceFactory__initFields(this_v)
     0
 BasicArrayListCacheableInterfaceFactory__new_0 = ->
     BasicArrayListCacheableInterfaceFactory__clinit()
     this_v = jnew(jcid_BasicArrayListCacheableInterfaceFactory, jsize_BasicArrayListCacheableInterfaceFactory)
     BasicArrayListCacheableInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO = (this_v, p_key) ->
+BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     return BasicArrayListCacheable__new_0()
     return 0

@@ -18,14 +18,18 @@
 # jfield KeyPressesAI on keys
 KeyPressesAI__sinit = 0
 KeyPressesAI__clinit = ->
+    if (KeyPressesAI__sinit == 2) then return jr_clinitErroneous(jcid_KeyPressesAI)
     if (KeyPressesAI__sinit != 0) then return 0
     KeyPressesAI__sinit := 1
-    BasicAI__clinit()
+    try
+        BasicAI__clinit()
+    catch jx_clinit
+        KeyPressesAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyPressesAI__initFields = (this_v) ->
     KeyPressesAI__uset_on(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 KeyPressesAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
@@ -33,62 +37,50 @@ KeyPressesAI__init_3 = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     BasicAI__init_2(this_v, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     KeyPressesAI__initFields(this_v)
     KeyPressesAI__uset_keys(this_v, jr_newArray(jm_size_0(l_hashtable)))
-    if (jexc != 0) then return 0
-    l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable)
-    if (jexc != 0) then return 0
+    l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0(), l_hashtable)
     l_size = jr_alen(l_objectArray)
     l_index = 0
-    jfirst_N71134 = 1
+    jfirst_N71198 = 1
     loop
-        if (!(jfirst_N71134 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71134 = 0
+        if (!(jfirst_N71198 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71198 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        jr_aset(KeyPressesAI__uget_keys(this_v), l_index, jm_get_1__hO(l_hashtable, jr_aget(l_objectArray, l_index)))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jr_aset(KeyPressesAI__uget_keys(this_v), l_index, jm_get_1__hO__xAny(l_hashtable, jr_aget(l_objectArray, l_index)))
     return 0
     0
 KeyPressesAI__new_3 = (p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     KeyPressesAI__clinit()
     this_v = jnew(jcid_KeyPressesAI, jsize_KeyPressesAI)
     KeyPressesAI__init_3(this_v, p_hashtable, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-KeyPressesAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     if (KeyPressesAI__uget_on(this_v) != 0)
         l_index = 0
-        jfirst_N71417 = 1
+        jfirst_N71481 = 1
         loop
-            if (!(jfirst_N71417 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N71417 = 0
+            if (!(jfirst_N71481 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N71481 = 0
             if (!((if (l_index < jr_alen(KeyPressesAI__uget_keys(this_v))) then 1 else 0) != 0)) then break
             BasicAI__m_processKeyAI_1__hI(this_v, jm_intValue_0(jr_aget(KeyPressesAI__uget_keys(this_v), l_index)))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
     return 0
     0
 KeyPressesAI__m_toggle_0 = (this_v) ->
     if (jm_isOn_0(this_v) != 0)
         jm_setOn_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     else
         jm_setOn_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     return 0
     0
 KeyPressesAI__m_disable_0 = (this_v) ->
     jm_setOn_1__hZ(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 KeyPressesAI__m_enable_0 = (this_v) ->
     jm_setOn_1__hZ(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 KeyPressesAI__m_setOn_1__pZ = (this_v, p_on) ->

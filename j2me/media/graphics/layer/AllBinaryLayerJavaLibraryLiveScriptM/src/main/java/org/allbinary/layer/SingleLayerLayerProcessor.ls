@@ -17,9 +17,14 @@
 # jclass SingleLayerLayerProcessor extends LayerProcessor
 SingleLayerLayerProcessor__sinit = 0
 SingleLayerLayerProcessor__clinit = ->
+    if (SingleLayerLayerProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SingleLayerLayerProcessor)
     if (SingleLayerLayerProcessor__sinit != 0) then return 0
     SingleLayerLayerProcessor__sinit := 1
-    LayerProcessor__clinit()
+    try
+        LayerProcessor__clinit()
+    catch jx_clinit
+        SingleLayerLayerProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SingleLayerLayerProcessor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ SingleLayerLayerProcessor__initFields = (this_v) ->
     0
 SingleLayerLayerProcessor__init_0 = (this_v) ->
     LayerProcessor__init_1(this_v, SingleLayerLayerManager__new_0())
-    if (jexc != 0) then return 0
     SingleLayerLayerProcessor__initFields(this_v)
     return 0
     0
@@ -35,15 +39,12 @@ SingleLayerLayerProcessor__new_0 = ->
     SingleLayerLayerProcessor__clinit()
     this_v = jnew(jcid_SingleLayerLayerProcessor, jsize_SingleLayerLayerProcessor)
     SingleLayerLayerProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SingleLayerLayerProcessor__m_process_1__pO = (this_v, p_allBinaryLayerManager) ->
+SingleLayerLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerManager = jm_getLayerManager_0(this_v)
-    if (jexc != 0) then return 0
-    jm_processAt_3__hOOI(this_v, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, 0), 0)
-    if (jexc != 0) then return 0
+    jm_processAt_3__hOOI__xAllBinaryLayerManager_AllBinaryLayer_int(this_v, l_allBinaryLayerManager, jm_getLayerAt_1__hI(l_layerManager, 0), 0)
     return 0
     0
 

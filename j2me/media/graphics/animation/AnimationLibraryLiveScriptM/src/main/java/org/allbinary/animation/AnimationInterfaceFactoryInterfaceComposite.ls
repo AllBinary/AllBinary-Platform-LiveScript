@@ -18,9 +18,14 @@
 # jfield AnimationInterfaceFactoryInterfaceComposite animationInterfaceFactoryInterfaceArray
 AnimationInterfaceFactoryInterfaceComposite__sinit = 0
 AnimationInterfaceFactoryInterfaceComposite__clinit = ->
+    if (AnimationInterfaceFactoryInterfaceComposite__sinit == 2) then return jr_clinitErroneous(jcid_AnimationInterfaceFactoryInterfaceComposite)
     if (AnimationInterfaceFactoryInterfaceComposite__sinit != 0) then return 0
     AnimationInterfaceFactoryInterfaceComposite__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AnimationInterfaceFactoryInterfaceComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationInterfaceFactoryInterfaceComposite__initFields = (this_v) ->
@@ -29,7 +34,6 @@ AnimationInterfaceFactoryInterfaceComposite__initFields = (this_v) ->
 AnimationInterfaceFactoryInterfaceComposite__init_1 = (this_v, p_basicAnimationInterfaceFactoryInterfaceArray) ->
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AnimationInterfaceFactoryInterfaceComposite__initFields(this_v)
     AnimationInterfaceFactoryInterfaceComposite__uset_animationInterfaceFactoryInterfaceArray(this_v, l_basicAnimationInterfaceFactoryInterfaceArray)
     return 0
@@ -38,7 +42,6 @@ AnimationInterfaceFactoryInterfaceComposite__new_1 = (p_basicAnimationInterfaceF
     AnimationInterfaceFactoryInterfaceComposite__clinit()
     this_v = jnew(jcid_AnimationInterfaceFactoryInterfaceComposite, jsize_AnimationInterfaceFactoryInterfaceComposite)
     AnimationInterfaceFactoryInterfaceComposite__init_1(this_v, p_basicAnimationInterfaceFactoryInterfaceArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI = (this_v, p_instanceId) ->
@@ -50,7 +53,7 @@ AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInter
     return AnimationInterfaceFactoryInterfaceComposite__uget_animationInterfaceFactoryInterfaceArray(this_v)
     return 0
     0
-AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO = (this_v, p_scaleProperties) ->
+AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO__xScaleProperties = (this_v, p_scaleProperties) ->
     l_scaleProperties = p_scaleProperties
     return 0
     0

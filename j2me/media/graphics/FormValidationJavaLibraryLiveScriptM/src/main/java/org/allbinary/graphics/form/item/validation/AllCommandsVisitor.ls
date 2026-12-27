@@ -17,9 +17,14 @@
 # jclass AllCommandsVisitor extends Visitor
 AllCommandsVisitor__sinit = 0
 AllCommandsVisitor__clinit = ->
+    if (AllCommandsVisitor__sinit == 2) then return jr_clinitErroneous(jcid_AllCommandsVisitor)
     if (AllCommandsVisitor__sinit != 0) then return 0
     AllCommandsVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        AllCommandsVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllCommandsVisitor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AllCommandsVisitor__initFields = (this_v) ->
     0
 AllCommandsVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     AllCommandsVisitor__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ AllCommandsVisitor__new_0 = ->
     AllCommandsVisitor__clinit()
     this_v = jnew(jcid_AllCommandsVisitor, jsize_AllCommandsVisitor)
     AllCommandsVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllCommandsVisitor__m_visit_1__pO = (this_v, p_anyType) ->
+AllCommandsVisitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return jgetf_TRUE(BooleanFactory__s_getInstance_0())
     return 0

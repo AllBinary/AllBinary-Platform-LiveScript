@@ -28,15 +28,19 @@ AcceptableResponseGenerator__sset_instance = (v) ->
     return v
     0
 AcceptableResponseGenerator__clinit = ->
+    if (AcceptableResponseGenerator__sinit == 2) then return jr_clinitErroneous(jcid_AcceptableResponseGenerator)
     if (AcceptableResponseGenerator__sinit != 0) then return 0
     AcceptableResponseGenerator__sinit := 1
-    Object__clinit()
-    AcceptableResponseGenerator__sv_instance := AcceptableResponseGenerator__new_0()
+    try
+        Object__clinit()
+        AcceptableResponseGenerator__sv_instance := AcceptableResponseGenerator__new_0()
+    catch jx_clinit
+        AcceptableResponseGenerator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AcceptableResponseGenerator__initFields = (this_v) ->
     AcceptableResponseGenerator__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AcceptableResponseGenerator__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ AcceptableResponseGenerator__s_getInstance_0 = ->
     0
 AcceptableResponseGenerator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AcceptableResponseGenerator__initFields(this_v)
     return 0
     0
@@ -54,50 +57,37 @@ AcceptableResponseGenerator__new_0 = ->
     AcceptableResponseGenerator__clinit()
     this_v = jnew(jcid_AcceptableResponseGenerator, jsize_AcceptableResponseGenerator)
     AcceptableResponseGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AcceptableResponseGenerator__m_get_1__pO = (this_v, p_httpServletRequest) ->
+AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = (this_v, p_httpServletRequest) ->
     l_httpServletRequest = p_httpServletRequest
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        l_acceptableResponseUtil = AcceptableResponseUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_acceptable = jm_getHeader_1__hS(l_httpServletRequest, jr_str(jr_lit("jls_458b3fc68358dfbe")))
-        if (jexc != 0) then break
-        l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, 0)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_aa768c412713c340")), l_acceptable), this_v, jgetf_GET(l_commonStrings))
-            if (jexc != 0) then break
-        if ((if (l_acceptable != 0) then 1 else 0) != 0)
-            l_size = jm_size_0(l_acceptableResponseUtil)
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N68742 = 1
-            loop
-                if (!(jfirst_N68742 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N68742 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                if ((if (jm_compareTo_1__hU(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0) then 1 else 0) != 0)
-                    l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, l_index)
-                    if (jexc != 0) then break
-            if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_59d2f7c8987bafba")), l_result), this_v, jgetf_GET(l_commonStrings))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_acceptableResponseUtil = AcceptableResponseUtil__s_getInstance_0()
+            l_acceptable = jm_getHeader_1__hS(l_httpServletRequest, jr_str(jr_lit("jls_458b3fc68358dfbe")))
+            l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, 0)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AcceptableResponseGenerator_String(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_aa768c412713c340")), l_acceptable), this_v, jgetf_GET(l_commonStrings))
+            if ((if (l_acceptable != 0) then 1 else 0) != 0)
+                l_size = jm_size_0(l_acceptableResponseUtil)
+                l_index = 0
+                jfirst_N68804 = 1
+                loop
+                    if (!(jfirst_N68804 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N68804 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    if ((if (jm_compareTo_1__hS(l_acceptable, jm_get_1__hI(l_acceptableResponseUtil, l_index)) == 0) then 1 else 0) != 0) then l_result = jm_getTagName_1__hI(l_acceptableResponseUtil, l_index)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AcceptableResponseGenerator_String(AcceptableResponseGenerator__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_59d2f7c8987bafba")), l_result), this_v, jgetf_GET(l_commonStrings))
+            return l_result
+            break
+    catch jx_N68466
+        jr_caught(jx_N68466)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AcceptableResponseGenerator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AcceptableResponseGenerator_String_Exception(AcceptableResponseGenerator__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET(l_commonStrings), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

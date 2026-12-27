@@ -27,10 +27,15 @@ NullRecordComparator__sset_NULL_RECORD_COMPARATOR = (v) ->
     return v
     0
 NullRecordComparator__clinit = ->
+    if (NullRecordComparator__sinit == 2) then return jr_clinitErroneous(jcid_NullRecordComparator)
     if (NullRecordComparator__sinit != 0) then return 0
     NullRecordComparator__sinit := 1
-    Object__clinit()
-    NullRecordComparator__sv_NULL_RECORD_COMPARATOR := NullRecordComparator__new_0()
+    try
+        Object__clinit()
+        NullRecordComparator__sv_NULL_RECORD_COMPARATOR := NullRecordComparator__new_0()
+    catch jx_clinit
+        NullRecordComparator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRecordComparator__initFields = (this_v) ->
@@ -38,17 +43,15 @@ NullRecordComparator__initFields = (this_v) ->
     0
 NullRecordComparator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullRecordComparator__initFields(this_v)
     0
 NullRecordComparator__new_0 = ->
     NullRecordComparator__clinit()
     this_v = jnew(jcid_NullRecordComparator, jsize_NullRecordComparator)
     NullRecordComparator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullRecordComparator__m_compare_2__pAA = (this_v, p_rec1, p_rec2) ->
+NullRecordComparator__m_compare_2__pAA__xbyteA_byteA = (this_v, p_rec1, p_rec2) ->
     l_rec1 = p_rec1
     l_rec2 = p_rec2
     return 0

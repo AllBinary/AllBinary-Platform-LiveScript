@@ -17,9 +17,14 @@
 # jclass SourceCollisionHelper extends CollisionHelper
 SourceCollisionHelper__sinit = 0
 SourceCollisionHelper__clinit = ->
+    if (SourceCollisionHelper__sinit == 2) then return jr_clinitErroneous(jcid_SourceCollisionHelper)
     if (SourceCollisionHelper__sinit != 0) then return 0
     SourceCollisionHelper__sinit := 1
-    CollisionHelper__clinit()
+    try
+        CollisionHelper__clinit()
+    catch jx_clinit
+        SourceCollisionHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SourceCollisionHelper__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SourceCollisionHelper__initFields = (this_v) ->
 SourceCollisionHelper__init_1 = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     CollisionHelper__init_1(this_v, l_layerInterface)
-    if (jexc != 0) then return 0
     SourceCollisionHelper__initFields(this_v)
     return 0
     0
@@ -36,10 +40,9 @@ SourceCollisionHelper__new_1 = (p_layerInterface) ->
     SourceCollisionHelper__clinit()
     this_v = jnew(jcid_SourceCollisionHelper, jsize_SourceCollisionHelper)
     SourceCollisionHelper__init_1(this_v, p_layerInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-SourceCollisionHelper__m_isCollidable_1__pO = (this_v, p_layerInterface) ->
+SourceCollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     if ((if (SourceCollisionHelper__uget_sourceLayerInterface(this_v) != l_layerInterface) then 1 else 0) != 0) then return 1
     return 0

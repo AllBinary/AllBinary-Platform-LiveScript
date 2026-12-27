@@ -13,10 +13,15 @@ OpenGLGLU__sset_instance = (v) ->
     return v
     0
 OpenGLGLU__clinit = ->
+    if (OpenGLGLU__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLGLU)
     if (OpenGLGLU__sinit != 0) then return 0
     OpenGLGLU__sinit := 1
-    Object__clinit()
-    OpenGLGLU__sv_instance := OpenGLGLU__new_0()
+    try
+        Object__clinit()
+        OpenGLGLU__sv_instance := OpenGLGLU__new_0()
+    catch jx_clinit
+        OpenGLGLU__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLGLU__initFields = (this_v) ->
@@ -24,14 +29,12 @@ OpenGLGLU__initFields = (this_v) ->
     0
 OpenGLGLU__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLGLU__initFields(this_v)
     0
 OpenGLGLU__new_0 = ->
     OpenGLGLU__clinit()
     this_v = jnew(jcid_OpenGLGLU, jsize_OpenGLGLU)
     OpenGLGLU__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLGLU__s_getInstance_0 = ->
@@ -39,7 +42,7 @@ OpenGLGLU__s_getInstance_0 = ->
     return OpenGLGLU__sget_instance()
     return 0
     0
-OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = (this_v, p_gl, p_eyeX, p_eyeY, p_eyeZ, p_centerX, p_centerY, p_centerZ, p_upX, p_upY, p_upZ) ->
+OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float = (this_v, p_gl, p_eyeX, p_eyeY, p_eyeZ, p_centerX, p_centerY, p_centerZ, p_upX, p_upY, p_upZ) ->
     l_gl = p_gl
     l_eyeX = p_eyeX
     l_eyeY = p_eyeY
@@ -51,10 +54,9 @@ OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = (this_v, p_gl, p_eyeX, p_eyeY, p_eyeZ, 
     l_upY = p_upY
     l_upZ = p_upZ
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = (this_v, p_gl, p_objX, p_objY, p_objZ, p_model, p_modelOffset, p_project, p_projectOffset, p_view, p_viewOffset, p_win, p_winOffset) ->
+OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = (this_v, p_gl, p_objX, p_objY, p_objZ, p_model, p_modelOffset, p_project, p_projectOffset, p_view, p_viewOffset, p_win, p_winOffset) ->
     l_gl = p_gl
     l_objX = p_objX
     l_objY = p_objY
@@ -68,10 +70,9 @@ OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = (this_v, p_gl, p_objX, p_objY, p_obj
     l_win = p_win
     l_winOffset = p_winOffset
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = (this_v, p_gl, p_winX, p_winY, p_winZ, p_model, p_modelOffset, p_project, p_projectOffset, p_view, p_viewOffset, p_obj, p_objOffset) ->
+OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = (this_v, p_gl, p_winX, p_winY, p_winZ, p_model, p_modelOffset, p_project, p_projectOffset, p_view, p_viewOffset, p_obj, p_objOffset) ->
     l_gl = p_gl
     l_winX = p_winX
     l_winY = p_winY
@@ -85,10 +86,9 @@ OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = (this_v, p_gl, p_winX, p_winY, p_w
     l_obj = p_obj
     l_objOffset = p_objOffset
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLGLU__m_glFrustumf_7__pODDDDDD = (this_v, p_gl, p_lt, p_rt, p_btm, p_top, p_zNear, p_zFar) ->
+OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float = (this_v, p_gl, p_lt, p_rt, p_btm, p_top, p_zNear, p_zFar) ->
     l_gl = p_gl
     l_lt = p_lt
     l_rt = p_rt
@@ -97,7 +97,6 @@ OpenGLGLU__m_glFrustumf_7__pODDDDDD = (this_v, p_gl, p_lt, p_rt, p_btm, p_top, p
     l_zNear = p_zNear
     l_zFar = p_zFar
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

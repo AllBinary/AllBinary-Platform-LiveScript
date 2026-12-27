@@ -27,10 +27,15 @@ ModelViewProjection__sset_instance = (v) ->
     return v
     0
 ModelViewProjection__clinit = ->
+    if (ModelViewProjection__sinit == 2) then return jr_clinitErroneous(jcid_ModelViewProjection)
     if (ModelViewProjection__sinit != 0) then return 0
     ModelViewProjection__sinit := 1
-    Object__clinit()
-    ModelViewProjection__sv_instance := ModelViewProjection__new_0()
+    try
+        Object__clinit()
+        ModelViewProjection__sv_instance := ModelViewProjection__new_0()
+    catch jx_clinit
+        ModelViewProjection__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ModelViewProjection__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ModelViewProjection__initFields = (this_v) ->
     0
 ModelViewProjection__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ModelViewProjection__initFields(this_v)
     0
 ModelViewProjection__new_0 = ->
     ModelViewProjection__clinit()
     this_v = jnew(jcid_ModelViewProjection, jsize_ModelViewProjection)
     ModelViewProjection__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ModelViewProjection__s_getInstance_0 = ->

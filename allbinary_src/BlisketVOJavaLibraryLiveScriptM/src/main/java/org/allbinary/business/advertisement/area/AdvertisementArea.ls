@@ -18,9 +18,14 @@
 # jfield AdvertisementArea name storeName description advertisementAreaConstraintsInterface campaign
 AdvertisementArea__sinit = 0
 AdvertisementArea__clinit = ->
+    if (AdvertisementArea__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementArea)
     if (AdvertisementArea__sinit != 0) then return 0
     AdvertisementArea__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvertisementArea__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementArea__initFields = (this_v) ->
@@ -29,29 +34,20 @@ AdvertisementArea__initFields = (this_v) ->
 AdvertisementArea__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementArea__initFields(this_v)
     AdvertisementArea__uset_name(this_v, jm_get_1__hS(l_hashMap, jgetf_NAME(AdvertisementAreaData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     AdvertisementArea__uset_storeName(this_v, jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     AdvertisementArea__uset_description(this_v, jm_get_1__hS(l_hashMap, jgetf_DESCRIPTION(AdvertisementAreaData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     l_constraintsDomString = jm_get_1__hS(l_hashMap, jgetf_CONSTRAINTS(AdvertisementAreaData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_document = DomDocumentHelper__s_create_1__hS(l_constraintsDomString)
-    if (jexc != 0) then return 0
     AdvertisementArea__uset_advertisementAreaConstraintsInterface(this_v, AdvertisementAreaConstraints__new_1(l_document))
-    if (jexc != 0) then return 0
     AdvertisementArea__uset_campaign(this_v, jm_get_1__hS(l_hashMap, jgetf_NAME(AdvertisementCampaignData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 AdvertisementArea__new_1 = (p_hashMap) ->
     AdvertisementArea__clinit()
     this_v = jnew(jcid_AdvertisementArea, jsize_AdvertisementArea)
     AdvertisementArea__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementArea__m_getName_0 = (this_v) ->
@@ -89,7 +85,7 @@ AdvertisementArea__m_setDescription_1__pS = (this_v, p_description) ->
     AdvertisementArea__uset_description(this_v, l_description)
     return 0
     0
-AdvertisementArea__m_setConstraints_1__pO = (this_v, p_advertisementConstraintsInterface) ->
+AdvertisementArea__m_setConstraints_1__pO__xAdvertisementAreaConstraintsInterface = (this_v, p_advertisementConstraintsInterface) ->
     l_advertisementConstraintsInterface = p_advertisementConstraintsInterface
     AdvertisementArea__uset_advertisementAreaConstraintsInterface(this_v, AdvertisementArea__uget_advertisementAreaConstraintsInterface(this_v))
     return 0

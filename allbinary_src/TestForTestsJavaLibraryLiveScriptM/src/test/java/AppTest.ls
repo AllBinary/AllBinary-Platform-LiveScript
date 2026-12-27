@@ -2,9 +2,14 @@
 # jclass AppTest extends Object
 AppTest__sinit = 0
 AppTest__clinit = ->
+    if (AppTest__sinit == 2) then return jr_clinitErroneous(jcid_AppTest)
     if (AppTest__sinit != 0) then return 0
     AppTest__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AppTest__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AppTest__initFields = (this_v) ->
@@ -12,33 +17,27 @@ AppTest__initFields = (this_v) ->
     0
 AppTest__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AppTest__initFields(this_v)
     0
 AppTest__new_0 = ->
     AppTest__clinit()
     this_v = jnew(jcid_AppTest, jsize_AppTest)
     AppTest__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AppTest__m_testAddition_0 = (this_v) ->
     Assertions__s_assertEquals_2__hII(2, ji((1 + 1)))
-    if (jexc != 0) then return 0
     return 0
     0
 AppTest__m_testStringEquality_0 = (this_v) ->
     l_expected = jr_str(jr_lit("jls_71c8744e40e6596f"))
     l_actual = jr_str(jr_lit("jls_71c8744e40e6596f"))
     Assertions__s_assertEquals_2__hSS(l_expected, l_actual)
-    if (jexc != 0) then return 0
     return 0
     0
 AppTest__m_testBooleanAssertions_0 = (this_v) ->
     Assertions__s_assertTrue_1__hZ(1)
-    if (jexc != 0) then return 0
     Assertions__s_assertFalse_1__hZ(0)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

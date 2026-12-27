@@ -20,8 +20,14 @@
 # jabstract PathFindingInfoInterface getPathFinder_0
 PathFindingInfoInterface__sinit = 0
 PathFindingInfoInterface__clinit = ->
+    if (PathFindingInfoInterface__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingInfoInterface)
     if (PathFindingInfoInterface__sinit != 0) then return 0
     PathFindingInfoInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PathFindingInfoInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,25 +28,24 @@ GameInfoData__sset_instance = (v) ->
     return v
     0
 GameInfoData__clinit = ->
+    if (GameInfoData__sinit == 2) then return jr_clinitErroneous(jcid_GameInfoData)
     if (GameInfoData__sinit != 0) then return 0
     GameInfoData__sinit := 1
-    Object__clinit()
-    GameInfoData__sv_instance := GameInfoData__new_0()
+    try
+        Object__clinit()
+        GameInfoData__sv_instance := GameInfoData__new_0()
+    catch jx_clinit
+        GameInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInfoData__initFields = (this_v) ->
     GameInfoData__uset_GAME_TYPE(this_v, jr_str(jr_lit("jls_8393957c8ae47552")))
-    if (jexc != 0) then return 0
     GameInfoData__uset_GAME_MODE(this_v, jr_str(jr_lit("jls_4b19f22418df5873")))
-    if (jexc != 0) then return 0
     GameInfoData__uset_PLAYER_TYPE(this_v, jr_str(jr_lit("jls_b1e630ac05f25631")))
-    if (jexc != 0) then return 0
     GameInfoData__uset_HIGHEST_LEVEL(this_v, jr_str(jr_lit("jls_cd8a4f39c65950e0")))
-    if (jexc != 0) then return 0
     GameInfoData__uset_CURRENT_LEVEL(this_v, jr_str(jr_lit("jls_458dcb6973cdf6f7")))
-    if (jexc != 0) then return 0
     GameInfoData__uset_SOFTWARE_INFORMATION(this_v, jr_str(jr_lit("jls_5a8c3c56b9d09750")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInfoData__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ GameInfoData__s_getInstance_0 = ->
     0
 GameInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInfoData__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ GameInfoData__new_0 = ->
     GameInfoData__clinit()
     this_v = jnew(jcid_GameInfoData, jsize_GameInfoData)
     GameInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -28,17 +28,20 @@ ExceptionUtil__sset_instance = (v) ->
     return v
     0
 ExceptionUtil__clinit = ->
+    if (ExceptionUtil__sinit == 2) then return jr_clinitErroneous(jcid_ExceptionUtil)
     if (ExceptionUtil__sinit != 0) then return 0
     ExceptionUtil__sinit := 1
-    Object__clinit()
-    ExceptionUtil__sv_instance := ExceptionUtil__new_0()
+    try
+        Object__clinit()
+        ExceptionUtil__sv_instance := ExceptionUtil__new_0()
+    catch jx_clinit
+        ExceptionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExceptionUtil__initFields = (this_v) ->
     ExceptionUtil__uset_PRETEND_EXCEPTION(this_v, Exception__new_1(jr_str(jr_lit("jls_53e6509602514db1"))))
-    if (jexc != 0) then return 0
     ExceptionUtil__uset_NONE(this_v, jr_str(jr_lit("jls_9ef989fb7646336d")))
-    if (jexc != 0) then return 0
     return 0
     0
 ExceptionUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ ExceptionUtil__s_getInstance_0 = ->
     0
 ExceptionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ExceptionUtil__initFields(this_v)
     return 0
     0
@@ -56,18 +58,16 @@ ExceptionUtil__new_0 = ->
     ExceptionUtil__clinit()
     this_v = jnew(jcid_ExceptionUtil, jsize_ExceptionUtil)
     ExceptionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ExceptionUtil__m_getStackTrace_1__pO = (this_v, p_e) ->
+ExceptionUtil__m_getStackTrace_1__pO__xThrowable = (this_v, p_e) ->
     l_e = p_e
-    l_bs = ByteArrayOutputStream__new_0()
-    if (jexc != 0) then return 0
-    jm_printStackTrace_0(l_e)
-    if (jexc != 0) then return 0
-    l_output = jm_toString_0(l_bs)
-    if (jexc != 0) then return 0
-    return jr_newString1(l_output)
+    if ((if (l_e != 0) then 1 else 0) != 0)
+        l_bs = ByteArrayOutputStream__new_0()
+        jm_printStackTrace_0(l_e)
+        l_output = jm_toString_0(l_bs)
+        return jr_newString1(l_output)
+    return ExceptionUtil__uget_NONE(this_v)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

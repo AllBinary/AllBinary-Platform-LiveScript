@@ -18,21 +18,24 @@
 # jfield GeographicMapCellPositionEvent geographicMapCellPosition
 GeographicMapCellPositionEvent__sinit = 0
 GeographicMapCellPositionEvent__clinit = ->
+    if (GeographicMapCellPositionEvent__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionEvent)
     if (GeographicMapCellPositionEvent__sinit != 0) then return 0
     GeographicMapCellPositionEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        GeographicMapCellPositionEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellPositionEvent__initFields = (this_v) ->
     GeographicMapCellPositionEvent__uset_geographicMapCellPosition(this_v, jgetf_NONE(CellPositionFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellPositionEvent__init_2 = (this_v, p_anyType, p_geographicMapCellPosition) ->
     l_anyType = p_anyType
     l_geographicMapCellPosition = p_geographicMapCellPosition
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     GeographicMapCellPositionEvent__initFields(this_v)
     GeographicMapCellPositionEvent__uset_geographicMapCellPosition(this_v, l_geographicMapCellPosition)
     return 0
@@ -41,16 +44,14 @@ GeographicMapCellPositionEvent__new_2 = (p_anyType, p_geographicMapCellPosition)
     GeographicMapCellPositionEvent__clinit()
     this_v = jnew(jcid_GeographicMapCellPositionEvent, jsize_GeographicMapCellPositionEvent)
     GeographicMapCellPositionEvent__init_2(this_v, p_anyType, p_geographicMapCellPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeographicMapCellPositionEvent__m_init_1__pO = (this_v, p_anyType) ->
+GeographicMapCellPositionEvent__m_init_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    jm_setSource_1__hO(this_v, l_anyType)
-    if (jexc != 0) then return 0
+    jm_setSource_1__hO__xAny(this_v, l_anyType)
     return 0
     0
-GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO = (this_v, p_geographicMapCellPosition) ->
+GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     GeographicMapCellPositionEvent__uset_geographicMapCellPosition(this_v, l_geographicMapCellPosition)
     return 0
@@ -61,13 +62,9 @@ GeographicMapCellPositionEvent__m_getGeographicMapCellPosition_0 = (this_v) ->
     0
 GeographicMapCellPositionEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_db6d81bf5d8a9f12")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_eddd79160433bfe2")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getGeographicMapCellPosition_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGeographicMapCellPosition(StringUtil__s_getInstance_0(), jm_getGeographicMapCellPosition_0(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

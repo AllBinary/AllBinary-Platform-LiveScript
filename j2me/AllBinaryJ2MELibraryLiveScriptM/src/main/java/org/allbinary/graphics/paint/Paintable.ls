@@ -17,9 +17,14 @@
 # jclass Paintable extends Object implements PaintableInterface
 Paintable__sinit = 0
 Paintable__clinit = ->
+    if (Paintable__sinit == 2) then return jr_clinitErroneous(jcid_Paintable)
     if (Paintable__sinit != 0) then return 0
     Paintable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Paintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Paintable__initFields = (this_v) ->
@@ -27,25 +32,23 @@ Paintable__initFields = (this_v) ->
     0
 Paintable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Paintable__initFields(this_v)
     0
 Paintable__new_0 = ->
     Paintable__clinit()
     this_v = jnew(jcid_Paintable, jsize_Paintable)
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Paintable__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+Paintable__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     return 0
     0
-Paintable__m_paint_1__pO = (this_v, p_graphics) ->
+Paintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-Paintable__m_paintThreed_1__pO = (this_v, p_graphics) ->
+Paintable__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

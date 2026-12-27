@@ -20,8 +20,14 @@
 # jabstract MeteredGameObjectInterface isDropping_0
 MeteredGameObjectInterface__sinit = 0
 MeteredGameObjectInterface__clinit = ->
+    if (MeteredGameObjectInterface__sinit == 2) then return jr_clinitErroneous(jcid_MeteredGameObjectInterface)
     if (MeteredGameObjectInterface__sinit != 0) then return 0
     MeteredGameObjectInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MeteredGameObjectInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass ParamsUtil extends Object
 ParamsUtil__sinit = 0
 ParamsUtil__clinit = ->
+    if (ParamsUtil__sinit == 2) then return jr_clinitErroneous(jcid_ParamsUtil)
     if (ParamsUtil__sinit != 0) then return 0
     ParamsUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ParamsUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ParamsUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ParamsUtil__initFields = (this_v) ->
     0
 ParamsUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ParamsUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ParamsUtil__new_0 = ->
     ParamsUtil__clinit()
     this_v = jnew(jcid_ParamsUtil, jsize_ParamsUtil)
     ParamsUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ParamsUtil__s_viewParams_1__pA = (p_params) ->
@@ -43,7 +46,6 @@ ParamsUtil__s_viewParams_1__pA = (p_params) ->
     l_params = p_params
     if ((if (l_params != 0) then 1 else 0) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         l_index = 0
         jfirst_N66550 = 1
         loop
@@ -51,10 +53,7 @@ ParamsUtil__s_viewParams_1__pA = (p_params) ->
             jfirst_N66550 = 0
             if (!((if (l_index < jr_alen(l_params)) then 1 else 0) != 0)) then break
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_9286618fe0b2c104")))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_params, l_index)))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
         return jm_toString_0(l_stringBuffer)
     else
         return jr_str(jr_lit("jls_446c32125af59227"))

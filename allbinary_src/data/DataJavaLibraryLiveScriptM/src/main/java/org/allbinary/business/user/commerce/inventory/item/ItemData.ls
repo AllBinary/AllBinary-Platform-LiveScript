@@ -27,10 +27,15 @@ ItemData__sset_ITEM = (v) ->
     return v
     0
 ItemData__clinit = ->
+    if (ItemData__sinit == 2) then return jr_clinitErroneous(jcid_ItemData)
     if (ItemData__sinit != 0) then return 0
     ItemData__sinit := 1
-    Object__clinit()
-    ItemData__sv_ITEM := jr_str(jr_lit("jls_4cad280678155699"))
+    try
+        Object__clinit()
+        ItemData__sv_ITEM := jr_str(jr_lit("jls_4cad280678155699"))
+    catch jx_clinit
+        ItemData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemData__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ItemData__initFields = (this_v) ->
     0
 ItemData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ItemData__initFields(this_v)
     0
 ItemData__new_0 = ->
     ItemData__clinit()
     this_v = jnew(jcid_ItemData, jsize_ItemData)
     ItemData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

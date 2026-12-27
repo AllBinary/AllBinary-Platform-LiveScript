@@ -28,17 +28,20 @@ FontFamilyData__sset_instance = (v) ->
     return v
     0
 FontFamilyData__clinit = ->
+    if (FontFamilyData__sinit == 2) then return jr_clinitErroneous(jcid_FontFamilyData)
     if (FontFamilyData__sinit != 0) then return 0
     FontFamilyData__sinit := 1
-    Object__clinit()
-    FontFamilyData__sv_instance := FontFamilyData__new_0()
+    try
+        Object__clinit()
+        FontFamilyData__sv_instance := FontFamilyData__new_0()
+    catch jx_clinit
+        FontFamilyData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FontFamilyData__initFields = (this_v) ->
     FontFamilyData__uset_NAME(this_v, jr_str(jr_lit("jls_9cc6e74c72c9331e")))
-    if (jexc != 0) then return 0
     FontFamilyData__uset_VALUE(this_v, jr_str(jr_lit("jls_3196dfa57276a3f0")))
-    if (jexc != 0) then return 0
     return 0
     0
 FontFamilyData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ FontFamilyData__s_getInstance_0 = ->
     0
 FontFamilyData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FontFamilyData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ FontFamilyData__new_0 = ->
     FontFamilyData__clinit()
     this_v = jnew(jcid_FontFamilyData, jsize_FontFamilyData)
     FontFamilyData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

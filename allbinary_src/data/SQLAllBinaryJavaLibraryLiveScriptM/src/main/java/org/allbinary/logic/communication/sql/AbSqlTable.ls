@@ -18,28 +18,27 @@
 # jfield AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
 AbSqlTable__sinit = 0
 AbSqlTable__clinit = ->
+    if (AbSqlTable__sinit == 2) then return jr_clinitErroneous(jcid_AbSqlTable)
     if (AbSqlTable__sinit != 0) then return 0
     AbSqlTable__sinit := 1
-    AbSqlBasic__clinit()
+    try
+        AbSqlBasic__clinit()
+    catch jx_clinit
+        AbSqlTable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbSqlTable__initFields = (this_v) ->
     AbSqlTable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbSqlTable__uset_METHOD_CREATED_TABLE(this_v, jr_str(jr_lit("jls_327c8a1acb5ac804")))
-    if (jexc != 0) then return 0
     AbSqlTable__uset_METHOD_DROP_TABLE(this_v, jr_str(jr_lit("jls_d17e9bbdd1e9ac41")))
-    if (jexc != 0) then return 0
     AbSqlTable__uset_TABLE_CREATION_SUCCESS(this_v, jr_str(jr_lit("jls_19edb4f6074744d0")))
-    if (jexc != 0) then return 0
     AbSqlTable__uset_DROPPED_SUCCESS(this_v, jr_str(jr_lit("jls_4a4fc01449a39cda")))
-    if (jexc != 0) then return 0
     return 0
     0
 AbSqlTable__init_1 = (this_v, p_databaseConnectionInfoInterface) ->
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
     AbSqlBasic__init_1(this_v, l_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     AbSqlTable__initFields(this_v)
     return 0
     0
@@ -47,7 +46,6 @@ AbSqlTable__new_1 = (p_databaseConnectionInfoInterface) ->
     AbSqlTable__clinit()
     this_v = jnew(jcid_AbSqlTable, jsize_AbSqlTable)
     AbSqlTable__init_1(this_v, p_databaseConnectionInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbSqlTable__m_setTableName_1__pS = (this_v, p_tableName) ->
@@ -61,42 +59,38 @@ AbSqlTable__m_getTableName_0 = (this_v) ->
     0
 AbSqlTable__m_createTable_1__pS = (this_v, p_data) ->
     l_data = p_data
-    loop
-        jm_executeSQLStatement_1__hS(this_v, l_data)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(this_v), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v))
-            if (jexc != 0) then break
-        return jr_concat(AbSqlTable__uget_tableName(this_v), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(this_v)))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_executeSQLStatement_1__hS(this_v, l_data)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AbSqlTable_String(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS(this_v), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v))
+            return jr_concat(AbSqlTable__uget_tableName(this_v), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings(this_v)))
+            break
+    catch jx_N72130
+        jr_caught(jx_N72130)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_c86f8eee20025c11")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlTable_String_Exception(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_c86f8eee20025c11")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_206d87189bbf8614"))), l_data), this_v, AbSqlTable__uget_METHOD_CREATED_TABLE(this_v), l_e)
         return jr_concat(jr_concat(jr_str(jr_lit("jls_f7f5874577abbb50")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_e9d1626921d30690")))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbSqlTable__m_dropTable_0 = (this_v) ->
     l_sqlStatement = jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings(this_v)), AbSqlTable__uget_tableName(this_v))
-    loop
-        jm_executeSQLStatement_1__hS(this_v, l_sqlStatement)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlTable__uget_SUCCESS_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v))
-            if (jexc != 0) then break
-        return jr_concat(AbSqlTable__uget_tableName(this_v), AbSqlTable__uget_DROPPED_SUCCESS(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_executeSQLStatement_1__hS(this_v, l_sqlStatement)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AbSqlTable_String(AbSqlTable__uget_logUtil(this_v), jr_concat(AbSqlTable__uget_SUCCESS_SQL_STATEMENT(this_v), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v))
+            return jr_concat(AbSqlTable__uget_tableName(this_v), AbSqlTable__uget_DROPPED_SUCCESS(this_v))
+            break
+    catch jx_N72689
+        jr_caught(jx_N72689)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(AbSqlTable__uget_logUtil(this_v), jr_concat(jr_strOf(AbSqlTable__uget_FAILED_SQL_STATEMENT(this_v)), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_AbSqlTable_String_Exception(AbSqlTable__uget_logUtil(this_v), jr_concat(AbSqlTable__uget_FAILED_SQL_STATEMENT(this_v), l_sqlStatement), this_v, AbSqlTable__uget_METHOD_DROP_TABLE(this_v), l_e)
         return jr_concat(jr_concat(jr_str(jr_lit("jls_03ae5000dc358b6b")), AbSqlTable__uget_tableName(this_v)), jr_str(jr_lit("jls_e9d1626921d30690")))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

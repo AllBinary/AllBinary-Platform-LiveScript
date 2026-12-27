@@ -78,25 +78,28 @@ InstallerInfo__sset_hasRead = (v) ->
     return v
     0
 InstallerInfo__clinit = ->
+    if (InstallerInfo__sinit == 2) then return jr_clinitErroneous(jcid_InstallerInfo)
     if (InstallerInfo__sinit != 0) then return 0
     InstallerInfo__sinit := 1
-    Object__clinit()
-    InstallerInfo__sv_instance := InstallerInfo__new_0()
-    InstallerInfo__sv_INITFILENAME := jr_str(jr_lit("jls_246112c0d04a25ef"))
-    InstallerInfo__sv_PACKAGE := jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())
-    InstallerInfo__sv_userName := jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    InstallerInfo__sv_password := jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    InstallerInfo__sv_hasRead := 0
+    try
+        Object__clinit()
+        InstallerInfo__sv_instance := InstallerInfo__new_0()
+        InstallerInfo__sv_INITFILENAME := jr_str(jr_lit("jls_246112c0d04a25ef"))
+        InstallerInfo__sv_PACKAGE := jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())
+        InstallerInfo__sv_userName := jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        InstallerInfo__sv_password := jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+        InstallerInfo__sv_hasRead := 0
+    catch jx_clinit
+        InstallerInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InstallerInfo__initFields = (this_v) ->
     InstallerInfo__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InstallerInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InstallerInfo__initFields(this_v)
     return 0
     0
@@ -104,71 +107,53 @@ InstallerInfo__new_0 = ->
     InstallerInfo__clinit()
     this_v = jnew(jcid_InstallerInfo, jsize_InstallerInfo)
     InstallerInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InstallerInfo__m_write_0 = (this_v) ->
     l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME())
-    if (jexc != 0) then return 0
-    loop
-        l_newFile = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
-        if (jexc != 0) then break
-        jm_createNewFile_0(l_newFile)
-        if (jexc != 0) then break
-        l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
-        if (jexc != 0) then break
-        l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(1), jm_getUserName_0(this_v)))
-        if (jexc != 0) then break
-        l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(2), jm_getPassword_0(this_v)))
-        if (jexc != 0) then break
-        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedUserName))
-        if (jexc != 0) then break
-        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPassword))
-        if (jexc != 0) then break
-        InstallerInfo__sset_hasRead(0)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            jm_createNewFile_0(l_newFile)
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+            l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getUserName_0(this_v)))
+            l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getPassword_0(this_v)))
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedUserName))
+            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedPassword))
+            InstallerInfo__sset_hasRead(0)
+            break
+    catch jx_N72779
+        jr_caught(jx_N72779)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_80d0afcb851477df")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InstallerInfo_String(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_80d0afcb851477df")))
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InstallerInfo__m_read_0 = (this_v) ->
     l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0(), InstallerInfo__sget_PACKAGE()), InstallerInfo__sget_INITFILENAME())
-    if (jexc != 0) then return 0
-    loop
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
-        if (jexc != 0) then break
-        if (jm_isFile_0(l_file) != 0)
-            l_iFile = AbFileLocalInputStream__new_1(l_file)
-            if (jexc != 0) then break
-            l_iData = AbDataInputStream__new_1(l_iFile)
-            if (jexc != 0) then break
-            l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-            if (jexc != 0) then break
-            l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-            if (jexc != 0) then break
-            jm_setUserName_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedUserName))
-            if (jexc != 0) then break
-            jm_setPassword_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedPassword))
-            if (jexc != 0) then break
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9a5737b524e62429")), jm_toString_0(l_FILEABPATH)), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
-                if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            if (jm_isFile_0(l_file) != 0)
+                l_iFile = AbFileLocalInputStream__new_1(l_file)
+                l_iData = AbDataInputStream__new_1(l_iFile)
+                l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                jm_setUserName_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedUserName))
+                jm_setPassword_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedPassword))
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InstallerInfo_String(InstallerInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9a5737b524e62429")), jm_toString_0(l_FILEABPATH)), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
+            break
+    catch jx_N73486
+        jr_caught(jx_N73486)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InstallerInfo_String(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InstallerInfo__s_setHasRead_1__pZ = (p_value) ->
@@ -191,22 +176,17 @@ InstallerInfo__m_updateIfNeeded_0 = (this_v) ->
     if (jnot(InstallerInfo__sget_hasRead()) != 0)
         InstallerInfo__sset_hasRead(1)
         jm_read_0(this_v)
-        if (jexc != 0) then return 0
         if ((if (((if (InstallerInfo__sget_userName() == 0) then 1 else 0) != 0) || ((if (InstallerInfo__sget_password() == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_7baea45d7bb81817")))
-                if (jexc != 0) then return 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InstallerInfo_String(InstallerInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_8c016918c402658d")), this_v, jr_str(jr_lit("jls_7baea45d7bb81817")))
     return 0
     0
 InstallerInfo__m_getUserName_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return InstallerInfo__sget_userName()
     return 0
     0
 InstallerInfo__m_getPassword_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return InstallerInfo__sget_password()
     return 0
     0
@@ -214,7 +194,6 @@ InstallerInfo__m_isValid_2__pSS = (this_v, p_userName, p_password) ->
     l_userName = p_userName
     l_password = p_password
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     if ((if (((if (((if (((if (InstallerInfo__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(InstallerInfo__uget_userName(this_v), l_userName) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (InstallerInfo__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(InstallerInfo__uget_password(this_v), l_password) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
     return 0
     return 0

@@ -27,10 +27,15 @@ AllBinaryRenderer__sset_instance = (v) ->
     return v
     0
 AllBinaryRenderer__clinit = ->
+    if (AllBinaryRenderer__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryRenderer)
     if (AllBinaryRenderer__sinit != 0) then return 0
     AllBinaryRenderer__sinit := 1
-    Object__clinit()
-    AllBinaryRenderer__sv_instance := AllBinaryRenderer__new_0()
+    try
+        Object__clinit()
+        AllBinaryRenderer__sv_instance := AllBinaryRenderer__new_0()
+    catch jx_clinit
+        AllBinaryRenderer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryRenderer__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AllBinaryRenderer__initFields = (this_v) ->
     0
 AllBinaryRenderer__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryRenderer__initFields(this_v)
     0
 AllBinaryRenderer__new_0 = ->
     AllBinaryRenderer__clinit()
     this_v = jnew(jcid_AllBinaryRenderer, jsize_AllBinaryRenderer)
     AllBinaryRenderer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryRenderer__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ AllBinaryRenderer__s_getInstance_0 = ->
     return AllBinaryRenderer__sget_instance()
     return 0
     0
-AllBinaryRenderer__m_setRunnable_1__pO = (this_v, p_runnable) ->
+AllBinaryRenderer__m_setRunnable_1__pO__xRunnable = (this_v, p_runnable) ->
     l_runnable = p_runnable
     return 0
     0

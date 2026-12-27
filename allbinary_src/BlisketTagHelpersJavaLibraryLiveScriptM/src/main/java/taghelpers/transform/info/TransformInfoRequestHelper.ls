@@ -18,98 +18,91 @@
 # jfield TransformInfoRequestHelper logUtil transformInfoInterface
 TransformInfoRequestHelper__sinit = 0
 TransformInfoRequestHelper__clinit = ->
+    if (TransformInfoRequestHelper__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoRequestHelper)
     if (TransformInfoRequestHelper__sinit != 0) then return 0
     TransformInfoRequestHelper__sinit := 1
-    ModifyTable__clinit()
+    try
+        ModifyTable__clinit()
+    catch jx_clinit
+        TransformInfoRequestHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoRequestHelper__initFields = (this_v) ->
     TransformInfoRequestHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoRequestHelper__init_2 = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     ModifyTable__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoRequestHelper__initFields(this_v)
     TransformInfoRequestHelper__uset_transformInfoInterface(this_v, TransformInfoHttpStoreNoManipulation__new_2(l_propertiesHashMap, l_pageContext))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoRequestHelper__new_2 = (p_propertiesHashMap, p_pageContext) ->
     TransformInfoRequestHelper__clinit()
     this_v = jnew(jcid_TransformInfoRequestHelper, jsize_TransformInfoRequestHelper)
     TransformInfoRequestHelper__init_2(this_v, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoRequestHelper__m_update_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_d1b4c716c7fa3ad1"))
-        l_hashMapData = jm_toHashMap_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v))
-        if (jexc != 0) then break
-        jm_update_1__hO(TransformInfoEntityBuilder__s_getInstance_0(), l_hashMapData)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_d1b4c716c7fa3ad1"))
+            l_hashMapData = jm_toHashMap_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v))
+            jm_update_1__hO__xHashMap(TransformInfoEntityBuilder__s_getInstance_0(), l_hashMapData)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoRequestHelper_String(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return l_success
+            break
+    catch jx_N71081
+        jr_caught(jx_N71081)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_77497296a390cdd3"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoRequestHelper_String_Exception(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TransformInfoRequestHelper__m_insert_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_5f758133b88450d1"))
-        l_values = jm_toVector_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v))
-        if (jexc != 0) then break
-        jm_insert_1__hO(TransformInfoEntityBuilder__s_getInstance_0(), l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_5f758133b88450d1"))
+            l_values = jm_toVector_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v))
+            jm_insert_1__hO__xBasicArrayList(TransformInfoEntityBuilder__s_getInstance_0(), l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoRequestHelper_String(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            return l_success
+            break
+    catch jx_N71549
+        jr_caught(jx_N71549)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9bf0f4ce19b59d19"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoRequestHelper_String_Exception(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TransformInfoRequestHelper__m_delete_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_c4230c6bef3d55bd"))
-        jm_delete_1__hO(TransformInfoEntityBuilder__s_getInstance_0(), jm_getKey_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v)))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_c4230c6bef3d55bd"))
+            jm_delete_1__hS(TransformInfoEntityBuilder__s_getInstance_0(), jm_getKey_0(TransformInfoRequestHelper__uget_transformInfoInterface(this_v)))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoRequestHelper_String(TransformInfoRequestHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
+            return l_success
+            break
+    catch jx_N72017
+        jr_caught(jx_N72017)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_fe3b8aada2f38ce0"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfoRequestHelper_String_Exception(TransformInfoRequestHelper__uget_logUtil(this_v), jgetf_EXCEPTION(TransformInfoRequestHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass NoGameGameNotificationHud extends GameNotificationHud
 NoGameGameNotificationHud__sinit = 0
 NoGameGameNotificationHud__clinit = ->
+    if (NoGameGameNotificationHud__sinit == 2) then return jr_clinitErroneous(jcid_NoGameGameNotificationHud)
     if (NoGameGameNotificationHud__sinit != 0) then return 0
     NoGameGameNotificationHud__sinit := 1
-    GameNotificationHud__clinit()
+    try
+        GameNotificationHud__clinit()
+    catch jx_clinit
+        NoGameGameNotificationHud__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoGameGameNotificationHud__initFields = (this_v) ->
@@ -27,7 +32,6 @@ NoGameGameNotificationHud__initFields = (this_v) ->
     0
 NoGameGameNotificationHud__init_0 = (this_v) ->
     GameNotificationHud__init_4(this_v, jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0()), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0()), 2, jgetf_RED(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     NoGameGameNotificationHud__initFields(this_v)
     NoGameGameNotificationHud__uset_updateMaxWidth(this_v, 40)
     NoGameGameNotificationHud__uset_updateMaxHeight(this_v, 14)
@@ -37,7 +41,6 @@ NoGameGameNotificationHud__new_0 = ->
     NoGameGameNotificationHud__clinit()
     this_v = jnew(jcid_NoGameGameNotificationHud, jsize_NoGameGameNotificationHud)
     NoGameGameNotificationHud__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -27,10 +27,15 @@ RightTrackballInputToGameKeyEventAction__sset_instance = (v) ->
     return v
     0
 RightTrackballInputToGameKeyEventAction__clinit = ->
+    if (RightTrackballInputToGameKeyEventAction__sinit == 2) then return jr_clinitErroneous(jcid_RightTrackballInputToGameKeyEventAction)
     if (RightTrackballInputToGameKeyEventAction__sinit != 0) then return 0
     RightTrackballInputToGameKeyEventAction__sinit := 1
-    GameKeyCompleteMotionGestureInputEvent__clinit()
-    RightTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        GameKeyCompleteMotionGestureInputEvent__clinit()
+        RightTrackballInputToGameKeyEventAction__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        RightTrackballInputToGameKeyEventAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RightTrackballInputToGameKeyEventAction__initFields = (this_v) ->
@@ -38,15 +43,12 @@ RightTrackballInputToGameKeyEventAction__initFields = (this_v) ->
     0
 RightTrackballInputToGameKeyEventAction__s_getInstance_0 = ->
     RightTrackballInputToGameKeyEventAction__clinit()
-    if ((if (RightTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        RightTrackballInputToGameKeyEventAction__sset_instance(RightTrackballInputToGameKeyEventAction__new_0())
-        if (jexc != 0) then return 0
+    if ((if (RightTrackballInputToGameKeyEventAction__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then RightTrackballInputToGameKeyEventAction__sset_instance(RightTrackballInputToGameKeyEventAction__new_0())
     return RightTrackballInputToGameKeyEventAction__sget_instance()
     return 0
     0
 RightTrackballInputToGameKeyEventAction__init_0 = (this_v) ->
     GameKeyCompleteMotionGestureInputEvent__init_3(this_v, jr_str(jr_lit("jls_227d29b9460c6a4f")), jgetf_RIGHT(TrackballMotionGestureFactory__s_getInstance_0()), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RightTrackballInputToGameKeyEventAction__initFields(this_v)
     return 0
     0
@@ -54,7 +56,6 @@ RightTrackballInputToGameKeyEventAction__new_0 = ->
     RightTrackballInputToGameKeyEventAction__clinit()
     this_v = jnew(jcid_RightTrackballInputToGameKeyEventAction, jsize_RightTrackballInputToGameKeyEventAction)
     RightTrackballInputToGameKeyEventAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

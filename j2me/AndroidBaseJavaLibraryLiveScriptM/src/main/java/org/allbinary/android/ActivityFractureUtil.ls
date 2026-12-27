@@ -17,9 +17,14 @@
 # jclass ActivityFractureUtil extends Object
 ActivityFractureUtil__sinit = 0
 ActivityFractureUtil__clinit = ->
+    if (ActivityFractureUtil__sinit == 2) then return jr_clinitErroneous(jcid_ActivityFractureUtil)
     if (ActivityFractureUtil__sinit != 0) then return 0
     ActivityFractureUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ActivityFractureUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ActivityFractureUtil__initFields = (this_v) ->
@@ -27,21 +32,19 @@ ActivityFractureUtil__initFields = (this_v) ->
     0
 ActivityFractureUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ActivityFractureUtil__initFields(this_v)
     0
 ActivityFractureUtil__new_0 = ->
     ActivityFractureUtil__clinit()
     this_v = jnew(jcid_ActivityFractureUtil, jsize_ActivityFractureUtil)
     ActivityFractureUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ActivityFractureUtil__m_process_1__pO = (this_v, p_activity) ->
+ActivityFractureUtil__m_process_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     return 0
     0
-ActivityFractureUtil__m_setFullScreen_1__pO = (this_v, p_activity) ->
+ActivityFractureUtil__m_setFullScreen_1__pO__xActivity = (this_v, p_activity) ->
     l_activity = p_activity
     return 0
     0

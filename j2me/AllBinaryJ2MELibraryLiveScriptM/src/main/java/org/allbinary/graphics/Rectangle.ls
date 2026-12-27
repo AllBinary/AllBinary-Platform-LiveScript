@@ -18,9 +18,14 @@
 # jfield Rectangle point width height
 Rectangle__sinit = 0
 Rectangle__clinit = ->
+    if (Rectangle__sinit == 2) then return jr_clinitErroneous(jcid_Rectangle)
     if (Rectangle__sinit != 0) then return 0
     Rectangle__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Rectangle__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Rectangle__initFields = (this_v) ->
@@ -31,7 +36,6 @@ Rectangle__init_3 = (this_v, p_point, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Rectangle__initFields(this_v)
     Rectangle__uset_point(this_v, l_point)
     Rectangle__uset_width(this_v, l_width)
@@ -42,14 +46,13 @@ Rectangle__new_3 = (p_point, p_width, p_height) ->
     Rectangle__clinit()
     this_v = jnew(jcid_Rectangle, jsize_Rectangle)
     Rectangle__init_3(this_v, p_point, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
 Rectangle__m_getPoint_0 = (this_v) ->
     return Rectangle__uget_point(this_v)
     return 0
     0
-Rectangle__m_setPoint_1__pO = (this_v, p_point) ->
+Rectangle__m_setPoint_1__pO__xGPoint = (this_v, p_point) ->
     l_point = p_point
     Rectangle__uset_point(this_v, l_point)
     return 0
@@ -82,29 +85,17 @@ Rectangle__m_setHeight_1__pI = (this_v, p_height) ->
     0
 Rectangle__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPoint_0(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getWidth_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3c82654725cd8492")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMaxX_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ae47d47e4ee25f68")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getMaxY_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass DownloadItemsTag extends TableTag
 DownloadItemsTag__sinit = 0
 DownloadItemsTag__clinit = ->
+    if (DownloadItemsTag__sinit == 2) then return jr_clinitErroneous(jcid_DownloadItemsTag)
     if (DownloadItemsTag__sinit != 0) then return 0
     DownloadItemsTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        DownloadItemsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DownloadItemsTag__initFields = (this_v) ->
@@ -27,42 +32,37 @@ DownloadItemsTag__initFields = (this_v) ->
     0
 DownloadItemsTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     DownloadItemsTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, DownloadItemsHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, DownloadItemsRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xDownloadItemsHelperFactory(this_v, DownloadItemsHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xDownloadItemsRequestHelperFactory(this_v, DownloadItemsRequestHelperFactory__new_0())
     return 0
     0
 DownloadItemsTag__new_0 = ->
     DownloadItemsTag__clinit()
     this_v = jnew(jcid_DownloadItemsTag, jsize_DownloadItemsTag)
     DownloadItemsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DownloadItemsTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if (jm_isEnabled_0(this_v) != 0)
-            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-                if ((if (((if (((if (((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(DownloadItemsTag__uget_commonStrings(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(DownloadItemsTag__uget_commonStrings(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                    l_parentTag = jm_getParent_0(this_v)
-                    if (jexc != 0) then break
-                    jm_isValid_2__hOO(ParentInventoryTagHelper__s_getInstance_0(), this_v, l_parentTag)
-                    if (jexc != 0) then break
-                    jm_put_2__hSO(jm_getPropertiesHashMap_0(this_v), AbTagData__sget_PARENT(), l_parentTag)
-                    if (jexc != 0) then break
-                return TableTag__m_doStartTag_0(this_v)
-        return DownloadItemsTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_isEnabled_0(this_v) != 0)
+                if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                    if ((if (((if (((if (((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_BACKUP()) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), GLOBALS2__sget_RESTORE()) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_CREATE(DownloadItemsTag__uget_commonStrings(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_DROP(DownloadItemsTag__uget_commonStrings(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                        l_parentTag = jm_getParent_0(this_v)
+                        jm_isValid_2__hOO__xDownloadItemsTag_Tag(ParentInventoryTagHelper__s_getInstance_0(), this_v, l_parentTag)
+                        jm_put_2__hSO__xString_Tag(jm_getPropertiesHashMap_0(this_v), AbTagData__sget_PARENT(), l_parentTag)
+                    return TableTag__m_doStartTag_0(this_v)
+            return DownloadItemsTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N68333
+        jr_caught(jx_N68333)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(DownloadItemsTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(DownloadItemsTag__uget_pageContext(this_v), l_e)
         return DownloadItemsTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

@@ -18,8 +18,14 @@
 # jabstract SelectRTSLayerVisitorFactoryInterface create_1
 SelectRTSLayerVisitorFactoryInterface__sinit = 0
 SelectRTSLayerVisitorFactoryInterface__clinit = ->
+    if (SelectRTSLayerVisitorFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_SelectRTSLayerVisitorFactoryInterface)
     if (SelectRTSLayerVisitorFactoryInterface__sinit != 0) then return 0
     SelectRTSLayerVisitorFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SelectRTSLayerVisitorFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

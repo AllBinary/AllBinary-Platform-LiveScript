@@ -18,9 +18,14 @@
 # jfield BasicColor name value redComponent greenComponent blueComponent alphaComponent red green blue alpha
 BasicColor__sinit = 0
 BasicColor__clinit = ->
+    if (BasicColor__sinit == 2) then return jr_clinitErroneous(jcid_BasicColor)
     if (BasicColor__sinit != 0) then return 0
     BasicColor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicColor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicColor__initFields = (this_v) ->
@@ -31,29 +36,27 @@ BasicColor__init_3 = (this_v, p_alphaValue, p_value, p_name) ->
     l_value = p_value
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicColor__initFields(this_v)
     BasicColor__uset_name(this_v, l_name)
     l_tempValue = 0
     l_basicColorUtil = BasicColorUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jgetf_isAlpha(l_basicColorUtil) != 0)
         if (jgetf_ffOpaque(l_basicColorUtil) != 0)
-            l_tempValue = (jr_or(l_alphaValue, l_value))
+            l_tempValue = jr_or(l_alphaValue, l_value)
         else
-            l_tempValue = (jr_or(0, l_value))
+            l_tempValue = jr_or(0, l_value)
     else
         l_tempValue = l_value
-    l_alphaInt = ((jr_and((jishr(l_tempValue, 24)), 255)))
+    l_alphaInt = (jr_and((jishr(l_tempValue, 24)), 255))
     BasicColor__uset_alpha(this_v, jr_i16(l_alphaInt))
     BasicColor__uset_alphaComponent(this_v, jr_f32(((jr_f32(l_alphaInt)) / 255.0)))
-    l_redInt = ((jr_and((jishr(l_tempValue, 16)), 255)))
+    l_redInt = (jr_and((jishr(l_tempValue, 16)), 255))
     BasicColor__uset_red(this_v, jr_i16(l_redInt))
     BasicColor__uset_redComponent(this_v, jr_f32(((jr_f32(l_redInt)) / 255.0)))
-    l_greenInt = ((jr_and((jishr(l_tempValue, 8)), 255)))
+    l_greenInt = (jr_and((jishr(l_tempValue, 8)), 255))
     BasicColor__uset_green(this_v, jr_i16(l_greenInt))
     BasicColor__uset_greenComponent(this_v, jr_f32(((jr_f32(l_greenInt)) / 255.0)))
-    l_blueInt = ((jr_and((l_tempValue), 255)))
+    l_blueInt = (jr_and((l_tempValue), 255))
     BasicColor__uset_blue(this_v, jr_i16(l_blueInt))
     BasicColor__uset_blueComponent(this_v, jr_f32(((jr_f32(l_blueInt)) / 255.0)))
     BasicColor__uset_value(this_v, l_tempValue)
@@ -63,7 +66,6 @@ BasicColor__new_3 = (p_alphaValue, p_value, p_name) ->
     BasicColor__clinit()
     this_v = jnew(jcid_BasicColor, jsize_BasicColor)
     BasicColor__init_3(this_v, p_alphaValue, p_value, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicColor__m_intValue_0 = (this_v) ->
@@ -76,29 +78,17 @@ BasicColor__m_toInt_0 = (this_v) ->
     0
 BasicColor__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2441986de2a7f24a")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_10813e7bfcdc4a1a")))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_alpha(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4dc4b86a2524570d")))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_red(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1227361bde46455d")))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_green(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ade6b8c4c26da0bd")))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, BasicColor__uget_blue(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_06241f176de8f913")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, BasicColor__uget_value(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

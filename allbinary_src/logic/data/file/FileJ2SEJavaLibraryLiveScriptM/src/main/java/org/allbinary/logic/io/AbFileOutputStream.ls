@@ -17,9 +17,14 @@
 # jclass AbFileOutputStream extends FileOutputStream
 AbFileOutputStream__sinit = 0
 AbFileOutputStream__clinit = ->
+    if (AbFileOutputStream__sinit == 2) then return jr_clinitErroneous(jcid_AbFileOutputStream)
     if (AbFileOutputStream__sinit != 0) then return 0
     AbFileOutputStream__sinit := 1
-    FileOutputStream__clinit()
+    try
+        FileOutputStream__clinit()
+    catch jx_clinit
+        AbFileOutputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileOutputStream__initFields = (this_v) ->
@@ -55,7 +60,6 @@ AbFileOutputStream__init_2 = (this_v, p_name, p_append) ->
     l_name = p_name
     l_append = p_append
     FileOutputStream__init_2(this_v, l_name, l_append)
-    if (jexc != 0) then return 0
     AbFileOutputStream__initFields(this_v)
     return 0
     0
@@ -63,7 +67,6 @@ AbFileOutputStream__new_2 = (p_name, p_append) ->
     AbFileOutputStream__clinit()
     this_v = jnew(jcid_AbFileOutputStream, jsize_AbFileOutputStream)
     AbFileOutputStream__init_2(this_v, p_name, p_append)
-    if (jexc != 0) then return 0
     return this_v
     0
 

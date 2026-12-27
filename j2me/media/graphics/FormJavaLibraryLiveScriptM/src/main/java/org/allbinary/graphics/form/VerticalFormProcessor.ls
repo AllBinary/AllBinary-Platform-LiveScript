@@ -18,9 +18,14 @@
 # jfield VerticalFormProcessor scrollCurrentSelectionForm
 VerticalFormProcessor__sinit = 0
 VerticalFormProcessor__clinit = ->
+    if (VerticalFormProcessor__sinit == 2) then return jr_clinitErroneous(jcid_VerticalFormProcessor)
     if (VerticalFormProcessor__sinit != 0) then return 0
     VerticalFormProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        VerticalFormProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VerticalFormProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ VerticalFormProcessor__initFields = (this_v) ->
 VerticalFormProcessor__init_1 = (this_v, p_scrollCurrentSelectionForm) ->
     l_scrollCurrentSelectionForm = p_scrollCurrentSelectionForm
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     VerticalFormProcessor__initFields(this_v)
     VerticalFormProcessor__uset_scrollCurrentSelectionForm(this_v, l_scrollCurrentSelectionForm)
     return 0
@@ -38,14 +42,11 @@ VerticalFormProcessor__new_1 = (p_scrollCurrentSelectionForm) ->
     VerticalFormProcessor__clinit()
     this_v = jnew(jcid_VerticalFormProcessor, jsize_VerticalFormProcessor)
     VerticalFormProcessor__init_1(this_v, p_scrollCurrentSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
 VerticalFormProcessor__m_process_0 = (this_v) ->
     jm_processVerticalForm_0(VerticalFormProcessor__uget_scrollCurrentSelectionForm(this_v))
-    if (jexc != 0) then return 0
     jsetf_processor(VerticalFormProcessor__uget_scrollCurrentSelectionForm(this_v), Processor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

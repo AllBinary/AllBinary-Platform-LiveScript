@@ -31,8 +31,14 @@
 # jabstract CategoryInterface log_0
 CategoryInterface__sinit = 0
 CategoryInterface__clinit = ->
+    if (CategoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryInterface)
     if (CategoryInterface__sinit != 0) then return 0
     CategoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

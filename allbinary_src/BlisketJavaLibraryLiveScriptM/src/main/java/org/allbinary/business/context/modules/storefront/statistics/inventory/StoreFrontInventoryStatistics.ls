@@ -18,9 +18,14 @@
 # jfield StoreFrontInventoryStatistics totalNumberOfItems totalInventorySaleValueMoney
 StoreFrontInventoryStatistics__sinit = 0
 StoreFrontInventoryStatistics__clinit = ->
+    if (StoreFrontInventoryStatistics__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontInventoryStatistics)
     if (StoreFrontInventoryStatistics__sinit != 0) then return 0
     StoreFrontInventoryStatistics__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StoreFrontInventoryStatistics__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontInventoryStatistics__initFields = (this_v) ->
@@ -29,41 +34,29 @@ StoreFrontInventoryStatistics__initFields = (this_v) ->
 StoreFrontInventoryStatistics__init_1 = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontInventoryStatistics__initFields(this_v)
     StoreFrontInventoryStatistics__uset_totalInventorySaleValueMoney(this_v, Money__new_0())
-    if (jexc != 0) then return 0
     l_inventoryEntityInterface = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    l_itemVector = jm_getItems_1__hO(l_inventoryEntityInterface, l_storeFrontInterface)
-    if (jexc != 0) then return 0
+    l_itemVector = jm_getItems_1__hO__xStoreFrontInterface(l_inventoryEntityInterface, l_storeFrontInterface)
     l_size = jm_size_0(l_itemVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69906 = 1
+    jfirst_N70081 = 1
     loop
-        if (!(jfirst_N69906 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69906 = 0
+        if (!(jfirst_N70081 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70081 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_itemInterface = jm_get_1__hI(l_itemVector, l_index)
-        if (jexc != 0) then break
-        l_numberInStock = jm_intValue_0(Integer__s_valueOf_1__hU(jm_getNumber_0(l_itemInterface)))
-        if (jexc != 0) then break
+        l_numberInStock = jm_intValue_0(Integer__s_valueOfString_1(jm_getNumber_0(l_itemInterface)))
         StoreFrontInventoryStatistics__uset_totalNumberOfItems(this_v, jladd(StoreFrontInventoryStatistics__uget_totalNumberOfItems(this_v), l_numberInStock))
         l_itemPriceMoney = jm_getPrice_0(l_itemInterface)
-        if (jexc != 0) then break
         jm_multiply_1__hI(l_itemPriceMoney, l_numberInStock)
-        if (jexc != 0) then break
         jm_add_1__hS(StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney(this_v), jm_toString_0(l_itemPriceMoney))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontInventoryStatistics__new_1 = (p_storeFrontInterface) ->
     StoreFrontInventoryStatistics__clinit()
     this_v = jnew(jcid_StoreFrontInventoryStatistics, jsize_StoreFrontInventoryStatistics)
     StoreFrontInventoryStatistics__init_1(this_v, p_storeFrontInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontInventoryStatistics__m_getNumber_0 = (this_v) ->
@@ -76,11 +69,8 @@ StoreFrontInventoryStatistics__m_getTotal_0 = (this_v) ->
     0
 StoreFrontInventoryStatistics__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NUMBEROFITEMS(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getNumber_0(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_TOTALVALUE(StoreFrontInventoryStatisticsData__s_getInstance_0()), jm_toString_0(jm_getTotal_0(this_v)))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0

@@ -28,15 +28,19 @@ Globals__sset_instance = (v) ->
     return v
     0
 Globals__clinit = ->
+    if (Globals__sinit == 2) then return jr_clinitErroneous(jcid_Globals)
     if (Globals__sinit != 0) then return 0
     Globals__sinit := 1
-    Object__clinit()
-    Globals__sv_instance := Globals__new_0()
+    try
+        Object__clinit()
+        Globals__sv_instance := Globals__new_0()
+    catch jx_clinit
+        Globals__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Globals__initFields = (this_v) ->
     Globals__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Globals__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ Globals__s_getInstance_0 = ->
     0
 Globals__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Globals__initFields(this_v)
     return 0
     0
@@ -54,61 +57,36 @@ Globals__new_0 = ->
     Globals__clinit()
     this_v = jnew(jcid_Globals, jsize_Globals)
     Globals__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Globals__m_init_2__pOS = (this_v, p_classLoader, p_pathString) ->
+Globals__m_init_2__pOS__xClassLoader_String = (this_v, p_classLoader, p_pathString) ->
     l_classLoader = p_classLoader
     l_pathString = p_pathString
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_appUrlGlobals = AppUrlGlobals__new_0()
-    if (jexc != 0) then return 0
     jm_setWebappPath_1__hS(l_appUrlGlobals, l_pathString)
-    if (jexc != 0) then return 0
-    URLGLOBALS__s_init_1__hO(l_appUrlGlobals)
-    if (jexc != 0) then return 0
-    WebappClassLoaderInfo__s_setLoader_1__hO(l_classLoader)
-    if (jexc != 0) then return 0
+    URLGLOBALS__s_init_1__hO__xAppUrlGlobals(l_appUrlGlobals)
+    WebappClassLoaderInfo__s_setLoader_1__hO__xClassLoader(l_classLoader)
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_93c24420b6218a14")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_pathString)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_948eb83d55e491b1")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_classLoader))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_Globals_String(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(l_stringValidationUtil, l_pathString) != 0)
         jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_968dbac7f82a0424")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_pathString)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_Globals_String(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ec2f04282d9bb921")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_Globals_String(Globals__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

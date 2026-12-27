@@ -67,14 +67,19 @@ ColorLevel__sset_HIGH = (v) ->
     return v
     0
 ColorLevel__clinit = ->
+    if (ColorLevel__sinit == 2) then return jr_clinitErroneous(jcid_ColorLevel)
     if (ColorLevel__sinit != 0) then return 0
     ColorLevel__sinit := 1
-    Object__clinit()
-    ColorLevel__sv_COLOR_MASK := 16777215
-    ColorLevel__sv_MIN := 68
-    ColorLevel__sv_AVG := 119
-    ColorLevel__sv_LIGHT := 170
-    ColorLevel__sv_HIGH := 238
+    try
+        Object__clinit()
+        ColorLevel__sv_COLOR_MASK := 16777215
+        ColorLevel__sv_MIN := 68
+        ColorLevel__sv_AVG := 119
+        ColorLevel__sv_LIGHT := 170
+        ColorLevel__sv_HIGH := 238
+    catch jx_clinit
+        ColorLevel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorLevel__initFields = (this_v) ->
@@ -82,7 +87,6 @@ ColorLevel__initFields = (this_v) ->
     0
 ColorLevel__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorLevel__initFields(this_v)
     return 0
     0
@@ -90,7 +94,6 @@ ColorLevel__new_0 = ->
     ColorLevel__clinit()
     this_v = jnew(jcid_ColorLevel, jsize_ColorLevel)
     ColorLevel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

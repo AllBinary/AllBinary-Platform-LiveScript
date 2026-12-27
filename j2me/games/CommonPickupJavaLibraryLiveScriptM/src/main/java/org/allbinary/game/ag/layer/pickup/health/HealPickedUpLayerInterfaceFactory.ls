@@ -28,26 +28,28 @@ HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface =
     return v
     0
 HealPickedUpLayerInterfaceFactory__clinit = ->
+    if (HealPickedUpLayerInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_HealPickedUpLayerInterfaceFactory)
     if (HealPickedUpLayerInterfaceFactory__sinit != 0) then return 0
     HealPickedUpLayerInterfaceFactory__sinit := 1
-    PickedUpLayerInterfaceFactory__clinit()
-    HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface := CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    try
+        PickedUpLayerInterfaceFactory__clinit()
+        HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface := CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+    catch jx_clinit
+        HealPickedUpLayerInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HealPickedUpLayerInterfaceFactory__initFields = (this_v) ->
     HealPickedUpLayerInterfaceFactory__uset_pool(this_v, HealLayerCircularStaticPool__new_2(HealLayerFactory__new_0(), 1))
-    if (jexc != 0) then return 0
     return 0
     0
 HealPickedUpLayerInterfaceFactory__s_init_0 = ->
     HealPickedUpLayerInterfaceFactory__clinit()
     HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HealPickedUpLayerInterfaceFactory__init_0 = (this_v) ->
-    PickedUpLayerInterfaceFactory__init_3(this_v, jgetf_HEAL(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(HealthResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(HealthResources__s_getInstance_0())), 0))
-    if (jexc != 0) then return 0
+    PickedUpLayerInterfaceFactory__init_3(this_v, jgetf_HEAL(PickedUpLayerTypeFactory__s_getInstance_0()), IconLayerFactory__s_getInstance_3__hOII__xAnimation_int_int(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(HealthResources__s_getInstance_0())), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0(), jgetf_RESOURCE(HealthResources__s_getInstance_0())), 0))
     HealPickedUpLayerInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -55,7 +57,6 @@ HealPickedUpLayerInterfaceFactory__new_0 = ->
     HealPickedUpLayerInterfaceFactory__clinit()
     this_v = jnew(jcid_HealPickedUpLayerInterfaceFactory, jsize_HealPickedUpLayerInterfaceFactory)
     HealPickedUpLayerInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HealPickedUpLayerInterfaceFactory__m_getTotal_0 = (this_v) ->
@@ -67,10 +68,9 @@ HealPickedUpLayerInterfaceFactory__s_getInstance_0 = ->
     return HealPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface()
     return 0
     0
-HealPickedUpLayerInterfaceFactory__m_process_1__pO = (this_v, p_sourceLayerInterface) ->
+HealPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = (this_v, p_sourceLayerInterface) ->
     l_sourceLayerInterface = p_sourceLayerInterface
-    jm_visit_1__hO(HealPickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
-    if (jexc != 0) then return 0
+    jm_visit_1__hO__xAllBinaryLayer(HealPickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
     return 0
     0
 

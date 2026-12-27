@@ -28,27 +28,29 @@ OpenGLESGraphicsCompositeFactory__sset_instance = (v) ->
     return v
     0
 OpenGLESGraphicsCompositeFactory__clinit = ->
+    if (OpenGLESGraphicsCompositeFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESGraphicsCompositeFactory)
     if (OpenGLESGraphicsCompositeFactory__sinit != 0) then return 0
     OpenGLESGraphicsCompositeFactory__sinit := 1
-    Object__clinit()
-    OpenGLESGraphicsCompositeFactory__sv_instance := OpenGLESGraphicsCompositeFactory__new_0()
+    try
+        Object__clinit()
+        OpenGLESGraphicsCompositeFactory__sv_instance := OpenGLESGraphicsCompositeFactory__new_0()
+    catch jx_clinit
+        OpenGLESGraphicsCompositeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESGraphicsCompositeFactory__initFields = (this_v) ->
     OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory(this_v, OpenGLESGraphicsFactory__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESGraphicsCompositeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESGraphicsCompositeFactory__initFields(this_v)
     0
 OpenGLESGraphicsCompositeFactory__new_0 = ->
     OpenGLESGraphicsCompositeFactory__clinit()
     this_v = jnew(jcid_OpenGLESGraphicsCompositeFactory, jsize_OpenGLESGraphicsCompositeFactory)
     OpenGLESGraphicsCompositeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESGraphicsCompositeFactory__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ OpenGLESGraphicsCompositeFactory__s_getInstance_0 = ->
     return OpenGLESGraphicsCompositeFactory__sget_instance()
     return 0
     0
-OpenGLESGraphicsCompositeFactory__m_set_1__pO = (this_v, p_openGLESGraphicsFactory) ->
+OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory = (this_v, p_openGLESGraphicsFactory) ->
     l_openGLESGraphicsFactory = p_openGLESGraphicsFactory
     OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory(this_v, l_openGLESGraphicsFactory)
     return 0

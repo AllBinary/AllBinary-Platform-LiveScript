@@ -18,9 +18,14 @@
 # jfield NamedAngle name
 NamedAngle__sinit = 0
 NamedAngle__clinit = ->
+    if (NamedAngle__sinit == 2) then return jr_clinitErroneous(jcid_NamedAngle)
     if (NamedAngle__sinit != 0) then return 0
     NamedAngle__sinit := 1
-    Angle__clinit()
+    try
+        Angle__clinit()
+    catch jx_clinit
+        NamedAngle__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NamedAngle__initFields = (this_v) ->
@@ -30,7 +35,6 @@ NamedAngle__init_2 = (this_v, p_angle, p_name) ->
     l_angle = p_angle
     l_name = p_name
     Angle__init_1(this_v, l_angle)
-    if (jexc != 0) then return 0
     NamedAngle__initFields(this_v)
     NamedAngle__uset_name(this_v, l_name)
     return 0
@@ -39,7 +43,6 @@ NamedAngle__new_2 = (p_angle, p_name) ->
     NamedAngle__clinit()
     this_v = jnew(jcid_NamedAngle, jsize_NamedAngle)
     NamedAngle__init_2(this_v, p_angle, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

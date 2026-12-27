@@ -18,19 +18,22 @@
 # jfield TitleValidation logUtil
 TitleValidation__sinit = 0
 TitleValidation__clinit = ->
+    if (TitleValidation__sinit == 2) then return jr_clinitErroneous(jcid_TitleValidation)
     if (TitleValidation__sinit != 0) then return 0
     TitleValidation__sinit := 1
-    TitleView__clinit()
+    try
+        TitleView__clinit()
+    catch jx_clinit
+        TitleValidation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TitleValidation__initFields = (this_v) ->
     TitleValidation__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TitleValidation__init_0 = (this_v) ->
     TitleView__init_0(this_v)
-    if (jexc != 0) then return 0
     TitleValidation__initFields(this_v)
     return 0
     0
@@ -38,13 +41,11 @@ TitleValidation__new_0 = ->
     TitleValidation__clinit()
     this_v = jnew(jcid_TitleValidation, jsize_TitleValidation)
     TitleValidation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TitleValidation__init_1 = (this_v, p_node) ->
     l_node = p_node
     TitleView__init_1(this_v, l_node)
-    if (jexc != 0) then return 0
     TitleValidation__initFields(this_v)
     return 0
     0
@@ -52,13 +53,11 @@ TitleValidation__new_1 = (p_node) ->
     TitleValidation__clinit()
     this_v = jnew(jcid_TitleValidation, jsize_TitleValidation)
     TitleValidation__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 TitleValidation__init_b_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     TitleView__init_1(this_v, l_hashMap)
-    if (jexc != 0) then return 0
     TitleValidation__initFields(this_v)
     return 0
     0
@@ -66,54 +65,49 @@ TitleValidation__new_b_1 = (p_hashMap) ->
     TitleValidation__clinit()
     this_v = jnew(jcid_TitleValidation, jsize_TitleValidation)
     TitleValidation__init_b_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 TitleValidation__m_isValid_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_01dedb9ca9030bfc")), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        l_valid = 1
-        if (jnot(jm_isValidRequired_3__hUII(StringValidationUtil__s_getInstance_0(), jm_getTitle_0(this_v), 1, jgetf_MAXLEN(TitleData__s_getInstance_0()))) != 0) then l_valid = 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TitleValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab10ac864e741e4f")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TitleValidation_String(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_01dedb9ca9030bfc")), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)))
+            l_valid = 1
+            if (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0(), jm_getTitle_0(this_v), 1, jgetf_MAXLEN(TitleData__s_getInstance_0()))) != 0) then l_valid = 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TitleValidation_String(TitleValidation__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab10ac864e741e4f")), jr_strOf(l_valid)), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)))
+            return l_valid
+            break
+    catch jx_N70888
+        jr_caught(jx_N70888)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TitleValidation_String_Exception(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(TitleValidation__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TitleValidation__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d5aad7c3962b5cf5")))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d5aad7c3962b5cf5")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N71513
+        jr_caught(jx_N71513)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TitleValidation_String_Exception(TitleValidation__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TitleValidation__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-TitleValidation__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+TitleValidation__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

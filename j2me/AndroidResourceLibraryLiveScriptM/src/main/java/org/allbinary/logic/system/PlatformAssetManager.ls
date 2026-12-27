@@ -27,10 +27,15 @@ PlatformAssetManager__sset_instance = (v) ->
     return v
     0
 PlatformAssetManager__clinit = ->
+    if (PlatformAssetManager__sinit == 2) then return jr_clinitErroneous(jcid_PlatformAssetManager)
     if (PlatformAssetManager__sinit != 0) then return 0
     PlatformAssetManager__sinit := 1
-    Object__clinit()
-    PlatformAssetManager__sv_instance := PlatformAssetManager__new_0()
+    try
+        Object__clinit()
+        PlatformAssetManager__sv_instance := PlatformAssetManager__new_0()
+    catch jx_clinit
+        PlatformAssetManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlatformAssetManager__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PlatformAssetManager__initFields = (this_v) ->
     0
 PlatformAssetManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlatformAssetManager__initFields(this_v)
     0
 PlatformAssetManager__new_0 = ->
     PlatformAssetManager__clinit()
     this_v = jnew(jcid_PlatformAssetManager, jsize_PlatformAssetManager)
     PlatformAssetManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlatformAssetManager__s_getInstance_0 = ->
@@ -56,9 +59,7 @@ PlatformAssetManager__s_getInstance_0 = ->
 PlatformAssetManager__m_getResourceAsStream_1__pS = (this_v, p_resource) ->
     l_resource = p_resource
     l_resourceUtil = ResourceUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_inputStream = jm_getResourceAsStream_1__hS(l_resourceUtil, l_resource)
-    if (jexc != 0) then return 0
     return l_inputStream
     return 0
     0

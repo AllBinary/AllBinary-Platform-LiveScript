@@ -27,10 +27,15 @@ LongData__sset_MAX_LONG_LENGTH = (v) ->
     return v
     0
 LongData__clinit = ->
+    if (LongData__sinit == 2) then return jr_clinitErroneous(jcid_LongData)
     if (LongData__sinit != 0) then return 0
     LongData__sinit := 1
-    Object__clinit()
-    LongData__sv_MAX_LONG_LENGTH := jm_length_0(jm_toString_0(Long__new_1(Long__sget_MAX_VALUE())))
+    try
+        Object__clinit()
+        LongData__sv_MAX_LONG_LENGTH := jm_length_0(jm_toString_0(Long__new_1(Long__sget_MAX_VALUE())))
+    catch jx_clinit
+        LongData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LongData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ LongData__initFields = (this_v) ->
     0
 LongData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LongData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ LongData__new_0 = ->
     LongData__clinit()
     this_v = jnew(jcid_LongData, jsize_LongData)
     LongData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

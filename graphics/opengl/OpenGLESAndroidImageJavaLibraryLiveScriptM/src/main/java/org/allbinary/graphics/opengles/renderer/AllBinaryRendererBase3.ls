@@ -18,43 +18,40 @@
 # jfield AllBinaryRendererBase3 list
 AllBinaryRendererBase3__sinit = 0
 AllBinaryRendererBase3__clinit = ->
+    if (AllBinaryRendererBase3__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryRendererBase3)
     if (AllBinaryRendererBase3__sinit != 0) then return 0
     AllBinaryRendererBase3__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AllBinaryRendererBase3__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryRendererBase3__initFields = (this_v) ->
     AllBinaryRendererBase3__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryRendererBase3__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryRendererBase3__initFields(this_v)
     0
 AllBinaryRendererBase3__new_0 = ->
     AllBinaryRendererBase3__clinit()
     this_v = jnew(jcid_AllBinaryRendererBase3, jsize_AllBinaryRendererBase3)
     AllBinaryRendererBase3__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryRendererBase3__m_update_1__pO = (this_v, p_gl) ->
+AllBinaryRendererBase3__m_update_1__pO__xGL10 = (this_v, p_gl) ->
     l_gl = p_gl
     while ((if (jm_size_0(AllBinaryRendererBase3__uget_list(this_v)) > 0) then 1 else 0) != 0)
         l_openGLESImage = jm_removeAt_1__hI(AllBinaryRendererBase3__uget_list(this_v), 0)
-        if (jexc != 0) then break
-        if ((if (l_openGLESImage != 0) then 1 else 0) != 0)
-            jm_set_1__hO(l_openGLESImage, l_gl)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (l_openGLESImage != 0) then 1 else 0) != 0) then jm_set_1__hO__xGL10(l_openGLESImage, l_gl)
     return 0
     0
-AllBinaryRendererBase3__m_add_1__pO = (this_v, p_image) ->
+AllBinaryRendererBase3__m_add_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
-    jm_add_1__hO(AllBinaryRendererBase3__uget_list(this_v), l_image)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xImage(AllBinaryRendererBase3__uget_list(this_v), l_image)
     return 0
     0
 

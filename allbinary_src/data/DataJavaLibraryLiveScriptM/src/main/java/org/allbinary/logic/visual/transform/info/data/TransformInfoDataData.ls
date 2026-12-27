@@ -28,17 +28,20 @@ TransformInfoDataData__sset_instance = (v) ->
     return v
     0
 TransformInfoDataData__clinit = ->
+    if (TransformInfoDataData__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoDataData)
     if (TransformInfoDataData__sinit != 0) then return 0
     TransformInfoDataData__sinit := 1
-    Object__clinit()
-    TransformInfoDataData__sv_instance := TransformInfoDataData__new_0()
+    try
+        Object__clinit()
+        TransformInfoDataData__sv_instance := TransformInfoDataData__new_0()
+    catch jx_clinit
+        TransformInfoDataData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoDataData__initFields = (this_v) ->
     TransformInfoDataData__uset_UNCRYPTED_EXTENSION(this_v, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     TransformInfoDataData__uset_ENCRYPTED_EXTENSION(this_v, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoDataData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ TransformInfoDataData__s_getInstance_0 = ->
     0
 TransformInfoDataData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoDataData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ TransformInfoDataData__new_0 = ->
     TransformInfoDataData__clinit()
     this_v = jnew(jcid_TransformInfoDataData, jsize_TransformInfoDataData)
     TransformInfoDataData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

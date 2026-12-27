@@ -37,11 +37,16 @@ QuoteRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 QuoteRequestHelperFactory__clinit = ->
+    if (QuoteRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_QuoteRequestHelperFactory)
     if (QuoteRequestHelperFactory__sinit != 0) then return 0
     QuoteRequestHelperFactory__sinit := 1
-    Object__clinit()
-    QuoteRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_71c8517aa8f343ea"))
-    QuoteRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_55c8e0fa68f36542"))
+    try
+        Object__clinit()
+        QuoteRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_71c8517aa8f343ea"))
+        QuoteRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_55c8e0fa68f36542"))
+    catch jx_clinit
+        QuoteRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 QuoteRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ QuoteRequestHelperFactory__initFields = (this_v) ->
     0
 QuoteRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     QuoteRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ QuoteRequestHelperFactory__new_0 = ->
     QuoteRequestHelperFactory__clinit()
     this_v = jnew(jcid_QuoteRequestHelperFactory, jsize_QuoteRequestHelperFactory)
     QuoteRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-QuoteRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+QuoteRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(QuoteRequestHelperFactory__uget_FACTORYNAME(this_v), QuoteRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(QuoteRequestHelperFactory__uget_FACTORYNAME(this_v), QuoteRequestHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

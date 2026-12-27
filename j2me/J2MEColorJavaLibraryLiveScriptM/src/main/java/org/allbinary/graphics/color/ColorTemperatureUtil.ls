@@ -28,27 +28,29 @@ ColorTemperatureUtil__sset_instance = (v) ->
     return v
     0
 ColorTemperatureUtil__clinit = ->
+    if (ColorTemperatureUtil__sinit == 2) then return jr_clinitErroneous(jcid_ColorTemperatureUtil)
     if (ColorTemperatureUtil__sinit != 0) then return 0
     ColorTemperatureUtil__sinit := 1
-    Object__clinit()
-    ColorTemperatureUtil__sv_instance := ColorTemperatureUtil__new_0()
+    try
+        Object__clinit()
+        ColorTemperatureUtil__sv_instance := ColorTemperatureUtil__new_0()
+    catch jx_clinit
+        ColorTemperatureUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorTemperatureUtil__initFields = (this_v) ->
     ColorTemperatureUtil__uset_basicColorFactory(this_v, BasicColorFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ColorTemperatureUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ColorTemperatureUtil__initFields(this_v)
     0
 ColorTemperatureUtil__new_0 = ->
     ColorTemperatureUtil__clinit()
     this_v = jnew(jcid_ColorTemperatureUtil, jsize_ColorTemperatureUtil)
     ColorTemperatureUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorTemperatureUtil__s_getInstance_0 = ->

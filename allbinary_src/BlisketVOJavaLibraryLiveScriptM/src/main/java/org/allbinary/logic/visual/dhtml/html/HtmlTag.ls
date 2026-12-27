@@ -18,9 +18,14 @@
 # jfield HtmlTag otherAttributes
 HtmlTag__sinit = 0
 HtmlTag__clinit = ->
+    if (HtmlTag__sinit == 2) then return jr_clinitErroneous(jcid_HtmlTag)
     if (HtmlTag__sinit != 0) then return 0
     HtmlTag__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlTag__initFields = (this_v) ->
@@ -28,24 +33,20 @@ HtmlTag__initFields = (this_v) ->
     0
 HtmlTag__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlTag__initFields(this_v)
     HtmlTag__uset_otherAttributes(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlTag__new_0 = ->
     HtmlTag__clinit()
     this_v = jnew(jcid_HtmlTag, jsize_HtmlTag)
     HtmlTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlTag__m_addAttribute_2__pSS = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
     jm_put_2__hSS(HtmlTag__uget_otherAttributes(this_v), l_key, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 

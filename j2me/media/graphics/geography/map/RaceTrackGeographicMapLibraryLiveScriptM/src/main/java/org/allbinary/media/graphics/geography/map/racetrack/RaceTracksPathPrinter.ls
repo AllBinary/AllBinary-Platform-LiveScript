@@ -17,9 +17,14 @@
 # jclass RaceTracksPathPrinter extends Object
 RaceTracksPathPrinter__sinit = 0
 RaceTracksPathPrinter__clinit = ->
+    if (RaceTracksPathPrinter__sinit == 2) then return jr_clinitErroneous(jcid_RaceTracksPathPrinter)
     if (RaceTracksPathPrinter__sinit != 0) then return 0
     RaceTracksPathPrinter__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTracksPathPrinter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTracksPathPrinter__initFields = (this_v) ->
@@ -27,20 +32,17 @@ RaceTracksPathPrinter__initFields = (this_v) ->
     0
 RaceTracksPathPrinter__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RaceTracksPathPrinter__initFields(this_v)
     0
 RaceTracksPathPrinter__new_0 = ->
     RaceTracksPathPrinter__clinit()
     this_v = jnew(jcid_RaceTracksPathPrinter, jsize_RaceTracksPathPrinter)
     RaceTracksPathPrinter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RaceTracksPathPrinter__m_printPath_1__pO = (this_v, p_list) ->
+RaceTracksPathPrinter__m_printPath_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N67053 = 1
     loop
@@ -48,16 +50,12 @@ RaceTracksPathPrinter__m_printPath_1__pO = (this_v, p_list) ->
         jfirst_N67053 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_anyType = jm_get_1__hI(l_list, l_index)
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_5d05dcd03e4c3565"))), jm_toString_0(l_anyType)), jr_str(jr_lit("jls_f1e38229d4a6ebbb")))), this_v, jr_str(jr_lit("jls_8f0f04e6cb3ba745")))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        PreLogUtil__s_put_3__hSOS__xString_RaceTracksPathPrinter_String(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_5d05dcd03e4c3565"))), jm_toString_0(l_anyType)), jr_str(jr_lit("jls_f1e38229d4a6ebbb")))), this_v, jr_str(jr_lit("jls_8f0f04e6cb3ba745")))
     return 0
     0
-RaceTracksPathPrinter__m_printPaths_1__pO = (this_v, p_list) ->
+RaceTracksPathPrinter__m_printPaths_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N67383 = 1
     loop
@@ -65,10 +63,7 @@ RaceTracksPathPrinter__m_printPaths_1__pO = (this_v, p_list) ->
         jfirst_N67383 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         jr_println(jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_5284c16307c97675"))), l_index), jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))))
-        if (jexc != 0) then break
-        jm_printPath_1__hO(this_v, jm_get_1__hI(l_list, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_printPath_1__hO__xBasicArrayList(this_v, jm_get_1__hI(l_list, l_index))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

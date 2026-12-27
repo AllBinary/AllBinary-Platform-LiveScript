@@ -28,41 +28,36 @@ GraphicsStrings__sset_instance = (v) ->
     return v
     0
 GraphicsStrings__clinit = ->
+    if (GraphicsStrings__sinit == 2) then return jr_clinitErroneous(jcid_GraphicsStrings)
     if (GraphicsStrings__sinit != 0) then return 0
     GraphicsStrings__sinit := 1
-    Object__clinit()
-    GraphicsStrings__sv_instance := GraphicsStrings__new_0()
+    try
+        Object__clinit()
+        GraphicsStrings__sv_instance := GraphicsStrings__new_0()
+    catch jx_clinit
+        GraphicsStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GraphicsStrings__initFields = (this_v) ->
     GraphicsStrings__uset_ANIMATION(this_v, jr_str(jr_lit("jls_6844b8b734a24680")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_ANGLE(this_v, jr_str(jr_lit("jls_f8fa6c3b1be9e111")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_MOVEMENT_ANGLE(this_v, jr_str(jr_lit("jls_620ac867ae388828")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_ROTATION(this_v, jr_str(jr_lit("jls_b5f12e1838f34b92")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_OPACITY(this_v, jr_str(jr_lit("jls_1ef6962c592f9a87")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_HTML(this_v, jr_str(jr_lit("jls_cef66026ac6a040a")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_WIDTH(this_v, jr_str(jr_lit("jls_af00f351c15c4cfe")))
-    if (jexc != 0) then return 0
     GraphicsStrings__uset_HEIGHT(this_v, jr_str(jr_lit("jls_0fb122270860d133")))
-    if (jexc != 0) then return 0
     return 0
     0
 GraphicsStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GraphicsStrings__initFields(this_v)
     0
 GraphicsStrings__new_0 = ->
     GraphicsStrings__clinit()
     this_v = jnew(jcid_GraphicsStrings, jsize_GraphicsStrings)
     GraphicsStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GraphicsStrings__s_getInstance_0 = ->

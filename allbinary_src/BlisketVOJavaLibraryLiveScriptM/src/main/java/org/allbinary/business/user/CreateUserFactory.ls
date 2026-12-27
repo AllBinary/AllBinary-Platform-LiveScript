@@ -17,9 +17,14 @@
 # jclass CreateUserFactory extends Object
 CreateUserFactory__sinit = 0
 CreateUserFactory__clinit = ->
+    if (CreateUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_CreateUserFactory)
     if (CreateUserFactory__sinit != 0) then return 0
     CreateUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CreateUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CreateUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ CreateUserFactory__initFields = (this_v) ->
     0
 CreateUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CreateUserFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ CreateUserFactory__new_0 = ->
     CreateUserFactory__clinit()
     this_v = jnew(jcid_CreateUserFactory, jsize_CreateUserFactory)
     CreateUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CreateUserFactory__s_getInstance_1__pO = (p_hashMap) ->
@@ -43,17 +46,13 @@ CreateUserFactory__s_getInstance_1__pO = (p_hashMap) ->
     l_hashMap = p_hashMap
     if ((if (l_hashMap != 0) then 1 else 0) != 0)
         l_roleString = jm_get_1__hS(l_hashMap, jm_toString_0(UserRoleData__sget_NAME()))
-        if (jexc != 0) then return 0
         if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_roleString)) != 0)
             l_role = UserRoleB__s_getRole_1__hS(l_roleString)
-            if (jexc != 0) then return 0
-            return jm_getInstance_1__hO(jm_getUserFactory_0(l_role), l_hashMap)
+            return jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0(l_role), l_hashMap)
         else
             jthrow(Exception__new_1(jr_str(jr_lit("jls_9ddce16040bea0ad"))))
-            if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_4fade63a3607dc77"))))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

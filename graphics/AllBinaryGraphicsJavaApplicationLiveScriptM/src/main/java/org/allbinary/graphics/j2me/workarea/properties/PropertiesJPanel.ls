@@ -18,9 +18,14 @@
 # jfield PropertiesJPanel rotateJButton copyVerticalJButton leftJButton rotateJPanel angleJTextField workAreaPropertiesJPanel modifierJPanel upJButton jPanel8 downJButton jPanel7 rightJButton copyHorizontalJButton
 PropertiesJPanel__sinit = 0
 PropertiesJPanel__clinit = ->
+    if (PropertiesJPanel__sinit == 2) then return jr_clinitErroneous(jcid_PropertiesJPanel)
     if (PropertiesJPanel__sinit != 0) then return 0
     PropertiesJPanel__sinit := 1
-    JPanel__clinit()
+    try
+        JPanel__clinit()
+    catch jx_clinit
+        PropertiesJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PropertiesJPanel__initFields = (this_v) ->
@@ -28,122 +33,70 @@ PropertiesJPanel__initFields = (this_v) ->
     0
 PropertiesJPanel__init_0 = (this_v) ->
     JPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     PropertiesJPanel__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 PropertiesJPanel__new_0 = ->
     PropertiesJPanel__clinit()
     this_v = jnew(jcid_PropertiesJPanel, jsize_PropertiesJPanel)
     PropertiesJPanel__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PropertiesJPanel__m_set_1__pO = (this_v, p_panel) ->
+PropertiesJPanel__m_set_1__pO__xJPanel = (this_v, p_panel) ->
     l_panel = p_panel
-    jm_add_1__hO(PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v), l_panel)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJPanel(PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v), l_panel)
     jm_repaint_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 PropertiesJPanel__m_initComponents_0 = (this_v) ->
     PropertiesJPanel__uset_workAreaPropertiesJPanel(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_modifierJPanel(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_copyVerticalJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_copyHorizontalJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_rotateJPanel(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_rotateJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_angleJTextField(this_v, JTextField__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_jPanel7(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_upJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_downJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_jPanel8(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_leftJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     PropertiesJPanel__uset_rightJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
-    PropertiesJPanel__u_setLayout_1__hO(this_v, GridLayout__new_2(2, 1))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v), GridLayout__new_0())
-    if (jexc != 0) then return 0
-    PropertiesJPanel__u_add_1__hO(this_v, PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), GridLayout__new_2(6, 0))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_copyVerticalJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    PropertiesJPanel__u_setLayout_1__hO__xGridLayout(this_v, GridLayout__new_2(2, 1))
+    jm_setLayout_1__hO__xGridLayout(PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v), GridLayout__new_0())
+    PropertiesJPanel__u_add_1__hO__xJPanel(this_v, PropertiesJPanel__uget_workAreaPropertiesJPanel(this_v))
+    jm_setLayout_1__hO__xGridLayout(PropertiesJPanel__uget_modifierJPanel(this_v), GridLayout__new_2(6, 0))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_copyVerticalJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_copyVerticalJButton(this_v), jr_str(jr_lit("jls_e17e66ba92638d9b")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_copyVerticalJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_copyHorizontalJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_copyVerticalJButton(this_v))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_copyHorizontalJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_copyHorizontalJButton(this_v), jr_str(jr_lit("jls_5ffa51dd694f5b02")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_copyHorizontalJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(PropertiesJPanel__uget_rotateJPanel(this_v), GridLayout__new_2(1, 2))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_rotateJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_copyHorizontalJButton(this_v))
+    jm_setLayout_1__hO__xGridLayout(PropertiesJPanel__uget_rotateJPanel(this_v), GridLayout__new_2(1, 2))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_rotateJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_rotateJButton(this_v), jr_str(jr_lit("jls_56cbdf4b2554e2a1")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_rotateJPanel(this_v), PropertiesJPanel__uget_rotateJButton(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_rotateJPanel(this_v), PropertiesJPanel__uget_rotateJButton(this_v))
     jm_setText_1__hS(PropertiesJPanel__uget_angleJTextField(this_v), jr_str(jr_lit("jls_bd44cb9b95969428")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_rotateJPanel(this_v), PropertiesJPanel__uget_angleJTextField(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_rotateJPanel(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(PropertiesJPanel__uget_jPanel7(this_v), GridLayout__new_2(1, 2))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_upJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJTextField(PropertiesJPanel__uget_rotateJPanel(this_v), PropertiesJPanel__uget_angleJTextField(this_v))
+    jm_add_1__hO__xJPanel(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_rotateJPanel(this_v))
+    jm_setLayout_1__hO__xGridLayout(PropertiesJPanel__uget_jPanel7(this_v), GridLayout__new_2(1, 2))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_upJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_upJButton(this_v), jr_str(jr_lit("jls_eefc319184bd4fce")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_jPanel7(this_v), PropertiesJPanel__uget_upJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_downJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_jPanel7(this_v), PropertiesJPanel__uget_upJButton(this_v))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_downJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_downJButton(this_v), jr_str(jr_lit("jls_c675e6b15e5c5d21")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_jPanel7(this_v), PropertiesJPanel__uget_downJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_jPanel7(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(PropertiesJPanel__uget_jPanel8(this_v), GridLayout__new_2(1, 2))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_leftJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_jPanel7(this_v), PropertiesJPanel__uget_downJButton(this_v))
+    jm_add_1__hO__xJPanel(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_jPanel7(this_v))
+    jm_setLayout_1__hO__xGridLayout(PropertiesJPanel__uget_jPanel8(this_v), GridLayout__new_2(1, 2))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_leftJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_leftJButton(this_v), jr_str(jr_lit("jls_6861eefc7e645ef2")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_jPanel8(this_v), PropertiesJPanel__uget_leftJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(PropertiesJPanel__uget_rightJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_jPanel8(this_v), PropertiesJPanel__uget_leftJButton(this_v))
+    jm_setFont_1__hO__xFont(PropertiesJPanel__uget_rightJButton(this_v), Font__new_3(jr_str(jr_lit("jls_2939898c600cfe11")), 0, 10))
     jm_setText_1__hS(PropertiesJPanel__uget_rightJButton(this_v), jr_str(jr_lit("jls_f8241dd6e8e5f783")))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_jPanel8(this_v), PropertiesJPanel__uget_rightJButton(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_jPanel8(this_v))
-    if (jexc != 0) then return 0
-    PropertiesJPanel__u_add_1__hO(this_v, PropertiesJPanel__uget_modifierJPanel(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xJButton(PropertiesJPanel__uget_jPanel8(this_v), PropertiesJPanel__uget_rightJButton(this_v))
+    jm_add_1__hO__xJPanel(PropertiesJPanel__uget_modifierJPanel(this_v), PropertiesJPanel__uget_jPanel8(this_v))
+    PropertiesJPanel__u_add_1__hO__xJPanel(this_v, PropertiesJPanel__uget_modifierJPanel(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

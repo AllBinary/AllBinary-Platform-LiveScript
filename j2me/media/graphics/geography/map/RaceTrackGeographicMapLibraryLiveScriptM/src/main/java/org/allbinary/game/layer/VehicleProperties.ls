@@ -18,9 +18,14 @@
 # jfield VehicleProperties velocityProperties vehicleFrictionProperties
 VehicleProperties__sinit = 0
 VehicleProperties__clinit = ->
+    if (VehicleProperties__sinit == 2) then return jr_clinitErroneous(jcid_VehicleProperties)
     if (VehicleProperties__sinit != 0) then return 0
     VehicleProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VehicleProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VehicleProperties__initFields = (this_v) ->
@@ -30,7 +35,6 @@ VehicleProperties__init_2 = (this_v, p_velocityProperties, p_vehicleFrictionProp
     l_velocityProperties = p_velocityProperties
     l_vehicleFrictionProperties = p_vehicleFrictionProperties
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VehicleProperties__initFields(this_v)
     VehicleProperties__uset_velocityProperties(this_v, l_velocityProperties)
     VehicleProperties__uset_vehicleFrictionProperties(this_v, l_vehicleFrictionProperties)
@@ -40,14 +44,13 @@ VehicleProperties__new_2 = (p_velocityProperties, p_vehicleFrictionProperties) -
     VehicleProperties__clinit()
     this_v = jnew(jcid_VehicleProperties, jsize_VehicleProperties)
     VehicleProperties__init_2(this_v, p_velocityProperties, p_vehicleFrictionProperties)
-    if (jexc != 0) then return 0
     return this_v
     0
 VehicleProperties__m_getVehicleFrictionProperties_0 = (this_v) ->
     return VehicleProperties__uget_vehicleFrictionProperties(this_v)
     return 0
     0
-VehicleProperties__m_setVehicleFrictionProperties_1__pO = (this_v, p_vehicleFrictionProperties) ->
+VehicleProperties__m_setVehicleFrictionProperties_1__pO__xVehicleFrictionProperties = (this_v, p_vehicleFrictionProperties) ->
     l_vehicleFrictionProperties = p_vehicleFrictionProperties
     VehicleProperties__uset_vehicleFrictionProperties(this_v, l_vehicleFrictionProperties)
     return 0

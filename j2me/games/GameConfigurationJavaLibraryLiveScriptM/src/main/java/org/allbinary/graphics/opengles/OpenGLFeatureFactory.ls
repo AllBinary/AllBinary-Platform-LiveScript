@@ -28,57 +28,40 @@ OpenGLFeatureFactory__sset_instance = (v) ->
     return v
     0
 OpenGLFeatureFactory__clinit = ->
+    if (OpenGLFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLFeatureFactory)
     if (OpenGLFeatureFactory__sinit != 0) then return 0
     OpenGLFeatureFactory__sinit := 1
-    Object__clinit()
-    OpenGLFeatureFactory__sv_instance := OpenGLFeatureFactory__new_0()
+    try
+        Object__clinit()
+        OpenGLFeatureFactory__sv_instance := OpenGLFeatureFactory__new_0()
+    catch jx_clinit
+        OpenGLFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLFeatureFactory__initFields = (this_v) ->
     OpenGLFeatureFactory__uset_OPENGL_OPTIONS(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_7c49b4a1adf2a36b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_8a4f5580f69402e3"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_SURFACE_VIEW(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_ea8b964139db7fc9"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_2D(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_153ee3d849244f1b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_3D(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_57c79ce471293b90"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_2D_AND_3D(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_d55a2a7ebfa8760a"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_AUTO_SELECT(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_0691eac9eec40d8b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_MINIMUM(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_748125d20fa76d30"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_AS_GAME_THREAD(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_83caf5c23a95a48c"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_30b4898636476f98"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_IMAGE_COLOR_DEPTH_4444(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_bad7bb665a579e9b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_IMAGE_COLOR_DEPTH_8888(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_add644b61476013a"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_IMAGE_COLOR_DEPTH_565(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_1020f929d6ed51cc"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_COLOR_DEPTH_4444(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_bad7bb665a579e9b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_COLOR_DEPTH_8888(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_add644b61476013a"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_COLOR_DEPTH_565(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_1020f929d6ed51cc"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_DRAW_TEXTURE(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_a1efd5bf20ab4976"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_VERTEX_BUFFER_OBJECT(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_97eee0523e8c675e"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_SIMPLE_OBJECT3D_PROCESSOR(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_f31c94cab391f4d1"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_COMPLEX_OBJECT3D_PROCESSOR(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_b51233d8c07c4b1b"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_SIMPLE_TEXTURE_PROCESSOR(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_b91f6c0a55e1952d"))))
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__uset_OPENGL_COMPLEX_TEXTURE_PROCESSOR(this_v, OpenGLFeature__new_1(jr_str(jr_lit("jls_2ef340cc468f9ff3"))))
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLFeatureFactory__s_getInstance_0 = ->
@@ -88,7 +71,6 @@ OpenGLFeatureFactory__s_getInstance_0 = ->
     0
 OpenGLFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLFeatureFactory__initFields(this_v)
     return 0
     0
@@ -96,7 +78,6 @@ OpenGLFeatureFactory__new_0 = ->
     OpenGLFeatureFactory__clinit()
     this_v = jnew(jcid_OpenGLFeatureFactory, jsize_OpenGLFeatureFactory)
     OpenGLFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

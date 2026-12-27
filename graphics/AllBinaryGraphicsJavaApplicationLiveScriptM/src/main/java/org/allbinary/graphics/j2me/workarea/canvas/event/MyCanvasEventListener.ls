@@ -24,8 +24,14 @@
 # jabstract MyCanvasEventListener center_1
 MyCanvasEventListener__sinit = 0
 MyCanvasEventListener__clinit = ->
+    if (MyCanvasEventListener__sinit == 2) then return jr_clinitErroneous(jcid_MyCanvasEventListener)
     if (MyCanvasEventListener__sinit != 0) then return 0
     MyCanvasEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MyCanvasEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

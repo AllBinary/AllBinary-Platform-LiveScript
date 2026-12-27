@@ -18,34 +18,34 @@
 # jfield NullCompleteMotionGestureReceiver logUtil
 NullCompleteMotionGestureReceiver__sinit = 0
 NullCompleteMotionGestureReceiver__clinit = ->
+    if (NullCompleteMotionGestureReceiver__sinit == 2) then return jr_clinitErroneous(jcid_NullCompleteMotionGestureReceiver)
     if (NullCompleteMotionGestureReceiver__sinit != 0) then return 0
     NullCompleteMotionGestureReceiver__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NullCompleteMotionGestureReceiver__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullCompleteMotionGestureReceiver__initFields = (this_v) ->
     NullCompleteMotionGestureReceiver__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullCompleteMotionGestureReceiver__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullCompleteMotionGestureReceiver__initFields(this_v)
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(NullCompleteMotionGestureReceiver__uget_logUtil(this_v), jr_str(jr_lit("jls_ff0a0ac99013775c")), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_NullCompleteMotionGestureReceiver_String(NullCompleteMotionGestureReceiver__uget_logUtil(this_v), jr_str(jr_lit("jls_ff0a0ac99013775c")), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     return 0
     0
 NullCompleteMotionGestureReceiver__new_0 = ->
     NullCompleteMotionGestureReceiver__clinit()
     this_v = jnew(jcid_NullCompleteMotionGestureReceiver, jsize_NullCompleteMotionGestureReceiver)
     NullCompleteMotionGestureReceiver__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO = (this_v, p_list) ->
+NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO__xBasicArrayList = (this_v, p_list) ->
     l_list = p_list
     return 0
     0

@@ -27,10 +27,15 @@ WaypointInfoHudPaintableSingleton__sset_instance = (v) ->
     return v
     0
 WaypointInfoHudPaintableSingleton__clinit = ->
+    if (WaypointInfoHudPaintableSingleton__sinit == 2) then return jr_clinitErroneous(jcid_WaypointInfoHudPaintableSingleton)
     if (WaypointInfoHudPaintableSingleton__sinit != 0) then return 0
     WaypointInfoHudPaintableSingleton__sinit := 1
-    Object__clinit()
-    WaypointInfoHudPaintableSingleton__sv_instance := WaypointInfoHudPaintable__new_0()
+    try
+        Object__clinit()
+        WaypointInfoHudPaintableSingleton__sv_instance := WaypointInfoHudPaintable__new_0()
+    catch jx_clinit
+        WaypointInfoHudPaintableSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointInfoHudPaintableSingleton__initFields = (this_v) ->
@@ -38,14 +43,12 @@ WaypointInfoHudPaintableSingleton__initFields = (this_v) ->
     0
 WaypointInfoHudPaintableSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return WaypointInfoHudPaintableSingleton__initFields(this_v)
     0
 WaypointInfoHudPaintableSingleton__new_0 = ->
     WaypointInfoHudPaintableSingleton__clinit()
     this_v = jnew(jcid_WaypointInfoHudPaintableSingleton, jsize_WaypointInfoHudPaintableSingleton)
     WaypointInfoHudPaintableSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointInfoHudPaintableSingleton__s_getInstance_0 = ->

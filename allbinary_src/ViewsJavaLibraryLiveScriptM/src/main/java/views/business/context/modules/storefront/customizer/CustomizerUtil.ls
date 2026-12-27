@@ -28,15 +28,19 @@ CustomizerUtil__sset_instance = (v) ->
     return v
     0
 CustomizerUtil__clinit = ->
+    if (CustomizerUtil__sinit == 2) then return jr_clinitErroneous(jcid_CustomizerUtil)
     if (CustomizerUtil__sinit != 0) then return 0
     CustomizerUtil__sinit := 1
-    Object__clinit()
-    CustomizerUtil__sv_instance := CustomizerUtil__new_0()
+    try
+        Object__clinit()
+        CustomizerUtil__sv_instance := CustomizerUtil__new_0()
+    catch jx_clinit
+        CustomizerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomizerUtil__initFields = (this_v) ->
     CustomizerUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomizerUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ CustomizerUtil__s_getInstance_0 = ->
     0
 CustomizerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CustomizerUtil__initFields(this_v)
     return 0
     0
@@ -54,200 +57,127 @@ CustomizerUtil__new_0 = ->
     CustomizerUtil__clinit()
     this_v = jnew(jcid_CustomizerUtil, jsize_CustomizerUtil)
     CustomizerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = (this_v, p_customizerTransformInfoInterface, p_transformInfoInterface) ->
+CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = (this_v, p_customizerTransformInfoInterface, p_transformInfoInterface) ->
     l_customizerTransformInfoInterface = p_customizerTransformInfoInterface
     l_transformInfoInterface = p_transformInfoInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_customizerTransformInfoInterface)), this_v, jr_str(jr_lit("jls_b90be775ae4d5e62")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_customizerTransformInfoInterface)), this_v, jr_str(jr_lit("jls_b90be775ae4d5e62")))
     l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_viewName = jm_getName_0(l_transformInfoInterface)
-    if (jexc != 0) then return 0
     l_httpTransformInfoInterface = l_customizerTransformInfoInterface
-    l_customizedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-    if (jexc != 0) then return 0
+    l_customizedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
     return l_customizedTransformInfoInterface
     return 0
     0
-CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = (this_v, p_customizerTransformInfoInterface, p_transformInfoInterface) ->
+CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = (this_v, p_customizerTransformInfoInterface, p_transformInfoInterface) ->
     l_customizerTransformInfoInterface = p_customizerTransformInfoInterface
     l_transformInfoInterface = p_transformInfoInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_customizerTransformInfoInterface)), this_v, jr_str(jr_lit("jls_5ed46dfc894ac2aa")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_customizerTransformInfoInterface)), this_v, jr_str(jr_lit("jls_5ed46dfc894ac2aa")))
     l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_viewName = jm_getName_0(l_transformInfoInterface)
-    if (jexc != 0) then return 0
     l_httpTransformInfoInterface = l_customizerTransformInfoInterface
-    l_customizedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-    if (jexc != 0) then return 0
-    return jm_getTransformInfoObjectConfigComponentNodes_1__hO(this_v, l_customizedTransformInfoInterface)
+    l_customizedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewName, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
+    return jm_getTransformInfoObjectConfigComponentNodes_1__hO__xTransformInfoInterface(this_v, l_customizedTransformInfoInterface)
     return 0
     0
-CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO = (this_v, p_transformInfoInterface) ->
+CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_add02ae32723d2c5")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_add02ae32723d2c5")))
     l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0(l_transformInfoInterface)
-    if (jexc != 0) then return 0
     return jm_getTransforms_0(l_transformInfoObjectConfigInterface)
     return 0
     0
-CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO = (this_v, p_transformInfoInterface) ->
+CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_add02ae32723d2c5")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_add02ae32723d2c5")))
     l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0(l_transformInfoInterface)
-    if (jexc != 0) then return 0
     return jm_getGroupTransforms_0(l_transformInfoObjectConfigInterface)
     return 0
     0
-CustomizerUtil__m_insert_2__pOO = (this_v, p_transformInfoInterface, p_domNodeInterface) ->
+CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = (this_v, p_transformInfoInterface, p_domNodeInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     l_domNodeInterface = p_domNodeInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
     l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-    if (jexc != 0) then return 0
-    l_allViewsToBeModified = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
+    l_allViewsToBeModified = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface(this_v, l_transformInfoInterface)
     l_document = DomDocumentHelper__s_create_0()
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_document, jm_toXmlNode_1__hO(l_domNodeInterface, l_document))
-    if (jexc != 0) then return 0
-    l_documentString = XmlDocumentHelper__s_toString_1__hO(l_document)
-    if (jexc != 0) then return 0
+    jm_appendChild_1__hO__xNode(l_document, jm_toXmlNode_1__hO__xDocument(l_domNodeInterface, l_document))
+    l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a5b7642da503272a")))
-        if (jexc != 0) then return 0
         jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_allViewsToBeModified))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e8e5af139d0b672f")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_documentString)
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
     jm_setData_1__hS(l_transformInfoInterface, l_documentString)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_allViewsToBeModified)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N75553 = 1
+    jfirst_N76714 = 1
     loop
-        if (!(jfirst_N75553 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N75553 = 0
+        if (!(jfirst_N76714 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76714 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_transformInfo = jm_get_1__hI(l_allViewsToBeModified, l_index)
-        if (jexc != 0) then break
         l_viewNameOfViewToBeModified = jm_getName_0(l_transformInfo)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
             jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jm_getName_0(l_transformInfoInterface))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_eabdcdbc04dbbee8")))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
+            jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
         l_httpTransformInfoInterface = l_transformInfoInterface
-        l_specifiedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-        if (jexc != 0) then break
+        l_specifiedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
         if ((if (l_specifiedTransformInfoInterface == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jm_getName_0(l_transformInfoInterface))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2a69ad7cd8f7a46a")))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cdac6d332c92611a")))
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-                if (jexc != 0) then break
+                jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
         else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_concat(jm_getName_0(l_transformInfoInterface), jr_str(jr_lit("jls_04fccca6429d087c"))), l_viewNameOfViewToBeModified), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-                if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_concat(jm_getName_0(l_transformInfoInterface), jr_str(jr_lit("jls_04fccca6429d087c"))), l_viewNameOfViewToBeModified), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
                 jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_adba2532284fbab4")))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getDataFilePath_0(l_specifiedTransformInfoInterface)))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_352a197b45809db5")))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_stringBuffer, l_documentString)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-                if (jexc != 0) then break
-            jm_write_2__hOS(this_v, l_specifiedTransformInfoInterface, l_documentString)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+                jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            jm_write_2__hOS__xTransformInfoInterface_String(this_v, l_specifiedTransformInfoInterface, l_documentString)
     return 0
     0
-CustomizerUtil__m_write_2__pOS = (this_v, p_specifiedTransformInfoInterface, p_documentString) ->
+CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = (this_v, p_specifiedTransformInfoInterface, p_documentString) ->
     l_specifiedTransformInfoInterface = p_specifiedTransformInfoInterface
     l_documentString = p_documentString
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_specifiedTransformInfoInterface)), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_specifiedTransformInfoInterface)), this_v, jr_str(jr_lit("jls_ebd2f01f4a55a3c0")))
     l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setData_1__hS(l_specifiedTransformInfoInterface, l_documentString)
-    if (jexc != 0) then return 0
-    jm_update_1__hU(l_transformInfoEntityInterface, jm_toHashMap_0(l_specifiedTransformInfoInterface))
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xHashMap(l_transformInfoEntityInterface, jm_toHashMap_0(l_specifiedTransformInfoInterface))
     return 0
     0
-CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = (this_v, p_transformInfoInterface) ->
+CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_00cb29b78dfeecfd")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CustomizerUtil_String(CustomizerUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_00cb29b78dfeecfd")))
     l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0(l_transformInfoInterface)
-    if (jexc != 0) then return 0
     l_allViewsToBeModified = jm_getGroupTransforms_0(l_transformInfoObjectConfigInterface)
-    if (jexc != 0) then return 0
     l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_allViewsToBeModified)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N77610 = 1
+    jfirst_N78771 = 1
     loop
-        if (!(jfirst_N77610 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N77610 = 0
+        if (!(jfirst_N78771 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N78771 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextTransformInfoInterface = jm_get_1__hI(l_allViewsToBeModified, l_index)
-        if (jexc != 0) then break
         l_viewNameOfViewToBeModified = jm_getName_0(l_nextTransformInfoInterface)
-        if (jexc != 0) then break
         l_httpTransformInfoInterface = l_transformInfoInterface
-        l_specifiedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-        if (jexc != 0) then break
+        l_specifiedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
         return jm_getDataDocument_0(l_specifiedTransformInfoInterface)
-    if (jexc != 0) then return 0
     jthrow(Exception__new_1(jr_str(jr_lit("jls_36d840e6bf815d2e"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

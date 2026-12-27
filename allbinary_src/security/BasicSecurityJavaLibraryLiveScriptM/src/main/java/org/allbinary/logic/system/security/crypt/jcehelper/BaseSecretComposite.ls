@@ -27,10 +27,15 @@ BaseSecretComposite__sset_NULL_SECRET_COMPOSITE = (v) ->
     return v
     0
 BaseSecretComposite__clinit = ->
+    if (BaseSecretComposite__sinit == 2) then return jr_clinitErroneous(jcid_BaseSecretComposite)
     if (BaseSecretComposite__sinit != 0) then return 0
     BaseSecretComposite__sinit := 1
-    Object__clinit()
-    BaseSecretComposite__sv_NULL_SECRET_COMPOSITE := BaseSecretComposite__new_0()
+    try
+        Object__clinit()
+        BaseSecretComposite__sv_NULL_SECRET_COMPOSITE := BaseSecretComposite__new_0()
+    catch jx_clinit
+        BaseSecretComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseSecretComposite__initFields = (this_v) ->
@@ -38,22 +43,20 @@ BaseSecretComposite__initFields = (this_v) ->
     0
 BaseSecretComposite__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseSecretComposite__initFields(this_v)
     0
 BaseSecretComposite__new_0 = ->
     BaseSecretComposite__clinit()
     this_v = jnew(jcid_BaseSecretComposite, jsize_BaseSecretComposite)
     BaseSecretComposite__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BaseSecretComposite__m_encrypt_1__pA = (this_v, p_array) ->
+BaseSecretComposite__m_encrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
     return 0
     0
-BaseSecretComposite__m_decrypt_1__pA = (this_v, p_array) ->
+BaseSecretComposite__m_decrypt_1__pA__xbyteA = (this_v, p_array) ->
     l_array = p_array
     return jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())
     return 0

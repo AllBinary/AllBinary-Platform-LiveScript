@@ -18,24 +18,25 @@
 # jfield AdvancedRTSGameLayer shakeListener vibration duration parentLayer waypointBehaviorBase
 AdvancedRTSGameLayer__sinit = 0
 AdvancedRTSGameLayer__clinit = ->
+    if (AdvancedRTSGameLayer__sinit == 2) then return jr_clinitErroneous(jcid_AdvancedRTSGameLayer)
     if (AdvancedRTSGameLayer__sinit != 0) then return 0
     AdvancedRTSGameLayer__sinit := 1
-    RTSLayer__clinit()
+    try
+        RTSLayer__clinit()
+    catch jx_clinit
+        AdvancedRTSGameLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvancedRTSGameLayer__initFields = (this_v) ->
     AdvancedRTSGameLayer__uset_parentLayer(this_v, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
-    if (jexc != 0) then return 0
     AdvancedRTSGameLayer__uset_waypointBehaviorBase(this_v, NullTickable__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AdvancedRTSGameLayer__s_createSimulated_0 = ->
     AdvancedRTSGameLayer__clinit()
     l_nullAnimationInterfaceFactoryInterface = NullAnimationFactory__s_getFactoryInstance_0()
-    if (jexc != 0) then return 0
     l_nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory__s_getFactoryInstance_0()
-    if (jexc != 0) then return 0
     return AdvancedRTSGameLayer__new_18(RemoteInfo__sget_REMOTE_INFO(), NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER(), AdvancedRTSProperties__s_createPropertiesSimulated_0(), jgetf_NULL_GROUP_ARRAY(GroupFactory__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Health__sget_NULL_HEALTH(), NullRTSFormInputFactory__s_getInstance_0(), l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory__s_getFactoryInstance_0(), RectangleFactory__sget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition__new_0())
     return 0
     0
@@ -59,75 +60,58 @@ AdvancedRTSGameLayer__init_18 = (this_v, p_remoteInfo, p_parentLayer, p_advanced
     l_y = p_y
     l_viewPosition = p_viewPosition
     RTSLayer__init_16(this_v, l_remoteInfo, l_groupInterface, l_rootName, l_name, l_healthInterface, l_rtsFormInput, l_animationInterfaceFactoryInterface, l_emptyAnimationInterfaceFactoryInterface, l_baseAnimationInterfaceFactoryInterface, l_buildAnimationInterfaceFactoryInterface, l_verticleBuildAnimationInterfaceFactoryInterface, l_proceduralAnimationInterfaceFactoryInterface, l_rectangle, l_x, l_y, l_viewPosition)
-    if (jexc != 0) then return 0
     AdvancedRTSGameLayer__initFields(this_v)
     jm_setVisible_1__hZ(this_v, 0)
-    if (jexc != 0) then return 0
-    jm_setWaypointBehavior_1__hO(this_v, WaypointBehaviorBase__new_0())
-    if (jexc != 0) then return 0
+    jm_setWaypointBehavior_1__hO__xWaypointBehaviorBase(this_v, WaypointBehaviorBase__new_0())
     AdvancedRTSGameLayer__uset_shakeListener(this_v, jgetf_shakeListener(l_advancedRTSProperties))
     AdvancedRTSGameLayer__uset_vibration(this_v, jgetf_vibration(l_advancedRTSProperties))
     AdvancedRTSGameLayer__uset_duration(this_v, jgetf_duration(l_advancedRTSProperties))
-    jm_setParentLayer_1__hO(this_v, l_parentLayer)
-    if (jexc != 0) then return 0
+    jm_setParentLayer_1__hO__xPathFindingLayerInterface(this_v, l_parentLayer)
     return 0
     0
 AdvancedRTSGameLayer__new_18 = (p_remoteInfo, p_parentLayer, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y, p_viewPosition) ->
     AdvancedRTSGameLayer__clinit()
     this_v = jnew(jcid_AdvancedRTSGameLayer, jsize_AdvancedRTSGameLayer)
     AdvancedRTSGameLayer__init_18(this_v, p_remoteInfo, p_parentLayer, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y, p_viewPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
-AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO = (this_v, p_geographicMapInterface) ->
+AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
-    RTSLayer__m_updateWaypointBehavior_1__hO(this_v, l_geographicMapInterface)
-    if (jexc != 0) then return 0
-    jm_setAllBinaryGameLayerManager_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)), AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP(this_v))
-    if (jexc != 0) then return 0
+    RTSLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap(this_v, l_geographicMapInterface)
+    jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)), AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP(this_v))
     return 0
     0
-AdvancedRTSGameLayer__m_initVisibility_1__pO = (this_v, p_rtsPlayerLayerInterface) ->
+AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = (this_v, p_rtsPlayerLayerInterface) ->
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_advancedRTSPlayerLayerInterface = l_rtsPlayerLayerInterface
     if ((if ((jm_isLocalPlayer_0(l_advancedRTSPlayerLayerInterface) != 0) || ((if (jm_getGameType_0(l_advancedRTSPlayerLayerInterface) == jgetf_BOT(GameTypeFactory__s_getInstance_0())) then 1 else 0) != 0)) then 1 else 0) != 0)
         jm_setVisible_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     else
         jm_setVisible_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     return 0
     0
-AdvancedRTSGameLayer__m_construct_1__pO = (this_v, p_rtsPlayerLayerInterface) ->
+AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface = (this_v, p_rtsPlayerLayerInterface) ->
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
-    RTSLayer__m_construct_1__hO(this_v, l_rtsPlayerLayerInterface)
-    if (jexc != 0) then return 0
-    jm_initVisibility_1__hO(this_v, l_rtsPlayerLayerInterface)
-    if (jexc != 0) then return 0
-    jm_addListenerInterface_1__hU(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)))
-    if (jexc != 0) then return 0
+    RTSLayer__m_construct_1__hO__xRTSPlayerLayerInterface(this_v, l_rtsPlayerLayerInterface)
+    jm_initVisibility_1__hO__xRTSPlayerLayerInterface(this_v, l_rtsPlayerLayerInterface)
+    jm_addListenerInterface_1__hO__xWaypointBase(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)))
     return 0
     0
 AdvancedRTSGameLayer__m_setDestroyed_1__pZ = (this_v, p_destroyed) ->
     l_destroyed = p_destroyed
     RTSLayer__m_setDestroyed_1__hZ(this_v, l_destroyed)
-    if (jexc != 0) then return 0
     if (jm_isDestroyed_0(this_v) != 0)
-        jm_removeListener_1__hU(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)))
-        if (jexc != 0) then return 0
-        jm_removeListener_1__hO(BuildingEventHandler__s_getInstance_0(), this_v)
-        if (jexc != 0) then return 0
-        jm_addListener_1__hO(DestroyedEventHandler__s_getInstance_0(), this_v)
-        if (jexc != 0) then return 0
-        jm_destroyAndClear_1__hU(RTSLayerUtil__s_getInstance_0(), jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(this_v)))
-        if (jexc != 0) then return 0
+        jm_removeListener_1__hO__xWaypointBase(BuildingEventHandler__s_getInstance_0(), jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v)))
+        jm_removeListener_1__hO__xAdvancedRTSGameLayer(BuildingEventHandler__s_getInstance_0(), this_v)
+        jm_addListener_1__hO__xAdvancedRTSGameLayer(DestroyedEventHandler__s_getInstance_0(), this_v)
+        jm_destroyAndClear_1__hO__xBasicArrayList(RTSLayerUtil__s_getInstance_0(), jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(this_v)))
     return 0
     0
 AdvancedRTSGameLayer__m_getParentLayer_0 = (this_v) ->
     return AdvancedRTSGameLayer__uget_parentLayer(this_v)
     return 0
     0
-AdvancedRTSGameLayer__m_setParentLayer_1__pO = (this_v, p_parentLayer) ->
+AdvancedRTSGameLayer__m_setParentLayer_1__pO__xPathFindingLayerInterface = (this_v, p_parentLayer) ->
     l_parentLayer = p_parentLayer
     AdvancedRTSGameLayer__uset_parentLayer(this_v, l_parentLayer)
     return 0
@@ -136,7 +120,7 @@ AdvancedRTSGameLayer__m_getWaypointBehavior_0 = (this_v) ->
     return AdvancedRTSGameLayer__uget_waypointBehaviorBase(this_v)
     return 0
     0
-AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO = (this_v, p_unitWaypointHelper) ->
+AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO__xWaypointBehaviorBase = (this_v, p_unitWaypointHelper) ->
     l_unitWaypointHelper = p_unitWaypointHelper
     AdvancedRTSGameLayer__uset_waypointBehaviorBase(this_v, l_unitWaypointHelper)
     return 0
@@ -165,78 +149,53 @@ AdvancedRTSGameLayer__m_isWaypointListEmptyOrOnlyTargets_0 = (this_v) ->
     return 0
     return 0
     0
-AdvancedRTSGameLayer__m_buildingChase_2__pOO = (this_v, p_allbinaryLayer, p_cellPosition) ->
+AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = (this_v, p_allbinaryLayer, p_cellPosition) ->
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
     l_geographicMapCellPosition = jm_getCurrentGeographicMapCellPosition_0(this_v)
-    if (jexc != 0) then return 0
-    l_buildingDirection = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO(GeographicMapDirectionUtil__s_getInstance_0(), l_geographicMapCellPosition, l_cellPosition)
-    if (jexc != 0) then return 0
+    l_buildingDirection = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(GeographicMapDirectionUtil__s_getInstance_0(), l_geographicMapCellPosition, l_cellPosition)
     l_angleInfo = jm_getAngleInfoP_0(jm_getRotationAnimationInterface_0(this_v))
-    if (jexc != 0) then return 0
     l_angle = jm_adjustAngleToFrameAngle_1__hI(FrameUtil__s_getInstance_0(), ji((jm_getAngle_0(l_angleInfo) + 90)))
-    if (jexc != 0) then return 0
     l_gameKeyEventFactory = GameKeyEventFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_buildingDirection == jgetf_UP(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0)
-        jm_buildingAbove_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v)
-        if (jexc != 0) then return 0
+        jm_buildingAbove_1__hO__xAdvancedRTSGameLayer(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v)
         if ((if (((if (l_angle > 180) then 1 else 0) != 0) && ((if (l_angle < 360) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseLeft_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
             if ((if (l_angle <= 190) then 1 else 0) != 0) then return 1
         else
-            jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseRight_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
             if ((if (l_angle >= 170) then 1 else 0) != 0) then return 1
     else if ((if (l_buildingDirection == jgetf_DOWN(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0)
-        jm_buildingDown_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v)
-        if (jexc != 0) then return 0
+        jm_buildingDown_1__hO__xAdvancedRTSGameLayer(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v)
         if ((if (((if (l_angle > 180) then 1 else 0) != 0) && ((if (l_angle < 360) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseLeft_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
             if ((if (l_angle > 315) then 1 else 0) != 0) then return 1
         else
-            jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseRight_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
             if ((if (l_angle < 45) then 1 else 0) != 0) then return 1
     else if ((if (l_buildingDirection == jgetf_LEFT(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0)
         jm_buildingLeft_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v))
-        if (jexc != 0) then return 0
         if ((if (((if (l_angle > 90) then 1 else 0) != 0) && ((if (l_angle < 270) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseDown_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
             if ((if (l_angle < 135) then 1 else 0) != 0) then return 1
         else
-            jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseUp_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
             if ((if (l_angle > 45) then 1 else 0) != 0) then return 1
     else if ((if (l_buildingDirection == jgetf_RIGHT(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0)
         jm_buildingRight_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v))
-        if (jexc != 0) then return 0
         if ((if (((if (l_angle > 90) then 1 else 0) != 0) && ((if (l_angle < 270) then 1 else 0) != 0)) then 1 else 0) != 0)
-            jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseDown_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_RIGHT()))
             if ((if (l_angle > 225) then 1 else 0) != 0) then return 1
         else
-            jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
-            if (jexc != 0) then return 0
-            jm_add_1__hU(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOU(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
-            if (jexc != 0) then return 0
+            jm_buildingChaseUp_2__hOI__xAdvancedRTSGameLayer_int(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper(this_v), this_v, l_angle)
+            jm_add_1__hO__xGameKeyEvent(jm_getGameKeyEventList_0(this_v), jm_getInstanceForKey_2__hOI__xAdvancedRTSGameLayer_int(l_gameKeyEventFactory, this_v, Canvas__sget_LEFT()))
             if ((if (((if (l_angle < 315) then 1 else 0) != 0) && ((if (l_angle > 180) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
     else
         return 1
@@ -246,52 +205,41 @@ AdvancedRTSGameLayer__m_buildingChase_2__pOO = (this_v, p_allbinaryLayer, p_cell
 AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0 = (this_v) ->
     l_geographicMapCompositeInterface = AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP(this_v)
     l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
-    if (jexc != 0) then return 0
-    jm_update_1__hO(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this_v), l_geographicMapInterface)
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xBasicGeographicMap(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this_v), l_geographicMapInterface)
     return jm_getSurroundingGeographicMapCellPositionList_0(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase(this_v))
     return 0
     0
 AdvancedRTSGameLayer__m_setSelected_1__pZ = (this_v, p_selected) ->
     l_selected = p_selected
     RTSLayer__m_setSelected_1__hZ(this_v, l_selected)
-    if (jexc != 0) then return 0
     if (AdvancedRTSGameLayer__uget_debug(this_v) != 0)
         if (l_selected != 0)
             AdvancedRTSGameLayer__uset_waypointLogHelperP(this_v, WaypointSelectedLogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
             AdvancedRTSGameLayer__uset_waypoint2LogHelperP(this_v, Waypoint2SelectedLogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
             AdvancedRTSGameLayer__uset_waypointRunnableLogHelperP(this_v, WaypointRunnableSelectedLogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
         else
             AdvancedRTSGameLayer__uset_waypointLogHelperP(this_v, WaypointLogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
             AdvancedRTSGameLayer__uset_waypoint2LogHelperP(this_v, Waypoint2LogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
             AdvancedRTSGameLayer__uset_waypointRunnableLogHelperP(this_v, WaypointRunnableLogHelper__s_getInstance_0())
-            if (jexc != 0) then return 0
     return 0
     0
-AdvancedRTSGameLayer__m_onDestroyed_1__pO = (this_v, p_destroyedEvent) ->
+AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent = (this_v, p_destroyedEvent) ->
     l_destroyedEvent = p_destroyedEvent
-    loop
-        l_layerInterface = jm_getLayerInterface_0(l_destroyedEvent)
-        if (jexc != 0) then break
-        if ((if (l_layerInterface == this_v) then 1 else 0) != 0)
-            jm_removeListener_1__hO(DestroyedEventHandler__s_getInstance_0(), this_v)
-            if (jexc != 0) then break
-            l_waypoint = jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v))
-            if (jexc != 0) then break
-            jm_reset_0(l_waypoint)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_layerInterface = jm_getLayerInterface_0(l_destroyedEvent)
+            if ((if (l_layerInterface == this_v) then 1 else 0) != 0)
+                jm_removeListener_1__hO__xAdvancedRTSGameLayer(DestroyedEventHandler__s_getInstance_0(), this_v)
+                l_waypoint = jm_getWaypoint_0(jm_getWaypointBehavior_0(this_v))
+                jm_reset_0(l_waypoint)
+            break
+    catch jx_N98641
+        jr_caught(jx_N98641)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AdvancedRTSGameLayer__uget_logUtil(this_v), jgetf_EXCEPTION(AdvancedRTSGameLayer__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e1e86321b99cd76e")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AdvancedRTSGameLayer_String_Exception(AdvancedRTSGameLayer__uget_logUtil(this_v), jgetf_EXCEPTION(AdvancedRTSGameLayer__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_e1e86321b99cd76e")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

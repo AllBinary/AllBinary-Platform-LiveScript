@@ -28,27 +28,29 @@ MediaPlayerUtil__sset_instance = (v) ->
     return v
     0
 MediaPlayerUtil__clinit = ->
+    if (MediaPlayerUtil__sinit == 2) then return jr_clinitErroneous(jcid_MediaPlayerUtil)
     if (MediaPlayerUtil__sinit != 0) then return 0
     MediaPlayerUtil__sinit := 1
-    Object__clinit()
-    MediaPlayerUtil__sv_instance := MediaPlayerUtil__new_0()
+    try
+        Object__clinit()
+        MediaPlayerUtil__sv_instance := MediaPlayerUtil__new_0()
+    catch jx_clinit
+        MediaPlayerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MediaPlayerUtil__initFields = (this_v) ->
     MediaPlayerUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MediaPlayerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MediaPlayerUtil__initFields(this_v)
     0
 MediaPlayerUtil__new_0 = ->
     MediaPlayerUtil__clinit()
     this_v = jnew(jcid_MediaPlayerUtil, jsize_MediaPlayerUtil)
     MediaPlayerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MediaPlayerUtil__s_getInstance_0 = ->
@@ -56,18 +58,15 @@ MediaPlayerUtil__s_getInstance_0 = ->
     return MediaPlayerUtil__sget_instance()
     return 0
     0
-MediaPlayerUtil__m_waitForMediaPlayer_1__pO = (this_v, p_mediaPlayer) ->
+MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer = (this_v, p_mediaPlayer) ->
     l_mediaPlayer = p_mediaPlayer
     l_MESSAGE = jr_str(jr_lit("jls_d340786e39727fd2"))
     l_METHOD_NAME = jr_str(jr_lit("jls_489d9a42ff4d9e11"))
     l_index = 0
     while ((if ((jm_isPlaying_0(l_mediaPlayer) != 0) && ((if (l_index < 50) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(this_v), l_MESSAGE, this_v, l_METHOD_NAME)
-        if (jexc != 0) then break
+        jm_putF_3__hSOS__xString_MediaPlayerUtil_String(MediaPlayerUtil__uget_logUtil(this_v), l_MESSAGE, this_v, l_METHOD_NAME)
         Thread__s_sleep_1__hI(100)
-        if (jexc != 0) then break
         l_index = ji((l_index + 1))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,9 +18,14 @@
 # jfield MainGameDemoStatePaintable ownershipPaintableInterface menuPaintableInterface
 MainGameDemoStatePaintable__sinit = 0
 MainGameDemoStatePaintable__clinit = ->
+    if (MainGameDemoStatePaintable__sinit == 2) then return jr_clinitErroneous(jcid_MainGameDemoStatePaintable)
     if (MainGameDemoStatePaintable__sinit != 0) then return 0
     MainGameDemoStatePaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        MainGameDemoStatePaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MainGameDemoStatePaintable__initFields = (this_v) ->
@@ -30,7 +35,6 @@ MainGameDemoStatePaintable__init_2 = (this_v, p_ownershipPaintableInterface, p_m
     l_ownershipPaintableInterface = p_ownershipPaintableInterface
     l_menuPaintableInterface = p_menuPaintableInterface
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     MainGameDemoStatePaintable__initFields(this_v)
     MainGameDemoStatePaintable__uset_ownershipPaintableInterface(this_v, l_ownershipPaintableInterface)
     MainGameDemoStatePaintable__uset_menuPaintableInterface(this_v, l_menuPaintableInterface)
@@ -40,15 +44,12 @@ MainGameDemoStatePaintable__new_2 = (p_ownershipPaintableInterface, p_menuPainta
     MainGameDemoStatePaintable__clinit()
     this_v = jnew(jcid_MainGameDemoStatePaintable, jsize_MainGameDemoStatePaintable)
     MainGameDemoStatePaintable__init_2(this_v, p_ownershipPaintableInterface, p_menuPaintableInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-MainGameDemoStatePaintable__m_paint_1__pO = (this_v, p_graphics) ->
+MainGameDemoStatePaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(MainGameDemoStatePaintable__uget_menuPaintableInterface(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(MainGameDemoStatePaintable__uget_ownershipPaintableInterface(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(MainGameDemoStatePaintable__uget_menuPaintableInterface(this_v), l_graphics)
+    jm_paint_1__hO__xGraphics(MainGameDemoStatePaintable__uget_ownershipPaintableInterface(this_v), l_graphics)
     return 0
     0
 MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0 = (this_v) ->

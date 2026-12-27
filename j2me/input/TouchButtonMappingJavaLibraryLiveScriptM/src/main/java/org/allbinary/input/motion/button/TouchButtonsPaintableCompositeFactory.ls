@@ -17,9 +17,14 @@
 # jclass TouchButtonsPaintableCompositeFactory extends Object
 TouchButtonsPaintableCompositeFactory__sinit = 0
 TouchButtonsPaintableCompositeFactory__clinit = ->
+    if (TouchButtonsPaintableCompositeFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonsPaintableCompositeFactory)
     if (TouchButtonsPaintableCompositeFactory__sinit != 0) then return 0
     TouchButtonsPaintableCompositeFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TouchButtonsPaintableCompositeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonsPaintableCompositeFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ TouchButtonsPaintableCompositeFactory__initFields = (this_v) ->
     0
 TouchButtonsPaintableCompositeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TouchButtonsPaintableCompositeFactory__initFields(this_v)
     0
 TouchButtonsPaintableCompositeFactory__new_0 = ->
     TouchButtonsPaintableCompositeFactory__clinit()
     this_v = jnew(jcid_TouchButtonsPaintableCompositeFactory, jsize_TouchButtonsPaintableCompositeFactory)
     TouchButtonsPaintableCompositeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchButtonsPaintableCompositeFactory__s_getInstance_2__pOO = (p_inputMappingInterface, p_basicColor) ->

@@ -17,9 +17,14 @@
 # jclass ItemPaintable extends Object
 ItemPaintable__sinit = 0
 ItemPaintable__clinit = ->
+    if (ItemPaintable__sinit == 2) then return jr_clinitErroneous(jcid_ItemPaintable)
     if (ItemPaintable__sinit != 0) then return 0
     ItemPaintable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ItemPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemPaintable__initFields = (this_v) ->
@@ -27,17 +32,15 @@ ItemPaintable__initFields = (this_v) ->
     0
 ItemPaintable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ItemPaintable__initFields(this_v)
     0
 ItemPaintable__new_0 = ->
     ItemPaintable__clinit()
     this_v = jnew(jcid_ItemPaintable, jsize_ItemPaintable)
     ItemPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ItemPaintable__m_paint_4__pOIII = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
+ItemPaintable__m_paint_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
     l_graphics = p_graphics
     l_currentIndex = p_currentIndex
     l_x = p_x

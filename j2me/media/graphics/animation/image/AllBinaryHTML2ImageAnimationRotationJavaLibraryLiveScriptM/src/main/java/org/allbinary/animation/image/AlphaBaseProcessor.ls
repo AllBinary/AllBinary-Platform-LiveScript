@@ -27,10 +27,15 @@ AlphaBaseProcessor__sset_instance = (v) ->
     return v
     0
 AlphaBaseProcessor__clinit = ->
+    if (AlphaBaseProcessor__sinit == 2) then return jr_clinitErroneous(jcid_AlphaBaseProcessor)
     if (AlphaBaseProcessor__sinit != 0) then return 0
     AlphaBaseProcessor__sinit := 1
-    Object__clinit()
-    AlphaBaseProcessor__sv_instance := AlphaBaseProcessor__new_0()
+    try
+        Object__clinit()
+        AlphaBaseProcessor__sv_instance := AlphaBaseProcessor__new_0()
+    catch jx_clinit
+        AlphaBaseProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlphaBaseProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AlphaBaseProcessor__initFields = (this_v) ->
     0
 AlphaBaseProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AlphaBaseProcessor__initFields(this_v)
     0
 AlphaBaseProcessor__new_0 = ->
     AlphaBaseProcessor__clinit()
     this_v = jnew(jcid_AlphaBaseProcessor, jsize_AlphaBaseProcessor)
     AlphaBaseProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlphaBaseProcessor__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ AlphaBaseProcessor__s_getInstance_0 = ->
     return AlphaBaseProcessor__sget_instance()
     return 0
     0
-AlphaBaseProcessor__m_setAlpha_4__pOOOI = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_alpha) ->
+AlphaBaseProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_alpha) ->
     l_imageModifierUtil = p_imageModifierUtil
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow

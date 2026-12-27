@@ -28,19 +28,21 @@ GameSkill__sset_hashMap = (v) ->
     return v
     0
 GameSkill__clinit = ->
+    if (GameSkill__sinit == 2) then return jr_clinitErroneous(jcid_GameSkill)
     if (GameSkill__sinit != 0) then return 0
     GameSkill__sinit := 1
-    Object__clinit()
-    GameSkill__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameSkill__sv_hashMap := jm_createHashMap_0(StdUtil__s_getInstance_0())
+    catch jx_clinit
+        GameSkill__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameSkill__initFields = (this_v) ->
     GameSkill__uset_GAME_SKILL_LABEL(this_v, jr_str(jr_lit("jls_704b2522124c2e97")))
-    if (jexc != 0) then return 0
     GameSkill__uset_EXTRA_LABEL(this_v, jr_str(jr_lit("jls_598af55a7d763295")))
-    if (jexc != 0) then return 0
     GameSkill__uset_TIME_LABEL(this_v, jr_str(jr_lit("jls_0d3672fe75b3c105")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameSkill__init_3 = (this_v, p_gameSkillType, p_extra, p_time) ->
@@ -48,32 +50,25 @@ GameSkill__init_3 = (this_v, p_gameSkillType, p_extra, p_time) ->
     l_extra = p_extra
     l_time = p_time
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameSkill__initFields(this_v)
-    jm_setGameSkillType_1__hO(this_v, l_gameSkillType)
-    if (jexc != 0) then return 0
+    jm_setGameSkillType_1__hO__xGameSkillType(this_v, l_gameSkillType)
     jm_setExtra_1__hS(this_v, l_extra)
-    if (jexc != 0) then return 0
     jm_setTime_1__hI(this_v, l_time)
-    if (jexc != 0) then return 0
     GameSkill__uset_vector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jm_getGameSkillType_0(this_v))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)), this_v)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_GameSkill(GameSkill__sget_hashMap(), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(jm_getGameSkillType_0(this_v))), jgetf_SPACE(CommonSeps__s_getInstance_0())), l_extra)), this_v)
     return 0
     0
 GameSkill__new_3 = (p_gameSkillType, p_extra, p_time) ->
     GameSkill__clinit()
     this_v = jnew(jcid_GameSkill, jsize_GameSkill)
     GameSkill__init_3(this_v, p_gameSkillType, p_extra, p_time)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameSkill__m_getGameSkillType_0 = (this_v) ->
     return GameSkill__uget_gameSkillType(this_v)
     return 0
     0
-GameSkill__m_setGameSkillType_1__pO = (this_v, p_gameSkillType) ->
+GameSkill__m_setGameSkillType_1__pO__xGameSkillType = (this_v, p_gameSkillType) ->
     l_gameSkillType = p_gameSkillType
     GameSkill__uset_gameSkillType(this_v, l_gameSkillType)
     return 0
@@ -96,10 +91,9 @@ GameSkill__m_setTime_1__pI = (this_v, p_time) ->
     GameSkill__uset_time(this_v, l_time)
     return 0
     0
-GameSkill__m_addProperty_1__pO = (this_v, p_gameSkillPropertyInterface) ->
+GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface = (this_v, p_gameSkillPropertyInterface) ->
     l_gameSkillPropertyInterface = p_gameSkillPropertyInterface
-    jm_add_1__hO(GameSkill__uget_vector(this_v), l_gameSkillPropertyInterface)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xGameSkillPropertyInterface(GameSkill__uget_vector(this_v), l_gameSkillPropertyInterface)
     return 0
     0
 GameSkill__m_getProperties_0 = (this_v) ->
@@ -115,25 +109,15 @@ GameSkill__s_getInstance_2__pOS = (p_gameSkillType, p_extra) ->
     0
 GameSkill__m_toString_0 = (this_v) ->
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameSkill__uget_GAME_SKILL_LABEL(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameSkillType_0(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameSkill__uget_EXTRA_LABEL(this_v))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getExtra_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getExtra_0(this_v))
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, GameSkill__uget_TIME_LABEL(this_v))
-    if (jexc != 0) then return 0
     jm_appendlong_1__hI(l_stringBuffer, jm_getTime_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -17,9 +17,14 @@
 # jclass ConstructorUtil extends Object
 ConstructorUtil__sinit = 0
 ConstructorUtil__clinit = ->
+    if (ConstructorUtil__sinit == 2) then return jr_clinitErroneous(jcid_ConstructorUtil)
     if (ConstructorUtil__sinit != 0) then return 0
     ConstructorUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ConstructorUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ConstructorUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ConstructorUtil__initFields = (this_v) ->
     0
 ConstructorUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ConstructorUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ConstructorUtil__new_0 = ->
     ConstructorUtil__clinit()
     this_v = jnew(jcid_ConstructorUtil, jsize_ConstructorUtil)
     ConstructorUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ConstructorUtil__s_viewAll_2__pOS = (p_myClass, p_lineBreak) ->
@@ -43,22 +46,16 @@ ConstructorUtil__s_viewAll_2__pOS = (p_myClass, p_lineBreak) ->
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_constructor = jm_getConstructors_0(l_myClass)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bb987be1f4e57ff4")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_lineBreak)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N66843 = 1
     loop
         if (!(jfirst_N66843 != 0)) then l_index = ji((l_index + 1))
         jfirst_N66843 = 0
         if (!((if (l_index < jr_alen(l_constructor)) then 1 else 0) != 0)) then break
-        jm_append_1__hU(l_stringBuffer, ConstructorUtil__s_view_2__hOS(jr_aget(l_constructor, l_index), l_lineBreak))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS__xConstructor_String(jr_aget(l_constructor, l_index), l_lineBreak))
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -68,13 +65,9 @@ ConstructorUtil__s_view_2__pOS = (p_constructor, p_lineBreak) ->
     l_lineBreak = p_lineBreak
     if ((if (l_constructor != 0) then 1 else 0) != 0)
         l_commonSeps = CommonSeps__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_getName_0(l_constructor))
-        if (jexc != 0) then return 0
         l_classes = jm_getParameterTypes_0(l_constructor)
-        if (jexc != 0) then return 0
         l_index = 0
         jfirst_N67322 = 1
         loop
@@ -82,16 +75,10 @@ ConstructorUtil__s_view_2__pOS = (p_constructor, p_lineBreak) ->
             jfirst_N67322 = 0
             if (!((if (l_index < jr_alen(l_classes)) then 1 else 0) != 0)) then break
             jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_classes, l_index)))
-            if (jexc != 0) then break
             jm_append_1__hS(l_stringBuffer, jgetf_COLON(l_commonSeps))
-            if (jexc != 0) then break
             jm_appendint_1__hI(l_stringBuffer, l_index)
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_lineBreak)
-        if (jexc != 0) then return 0
         return jm_toString_0(l_stringBuffer)
     else
         return jr_str(jr_lit("jls_9b76a3b613ed951f"))

@@ -18,86 +18,84 @@
 # jfield TouchJ2ME logUtil DEVICE_ID motionRecognizer
 TouchJ2ME__sinit = 0
 TouchJ2ME__clinit = ->
+    if (TouchJ2ME__sinit == 2) then return jr_clinitErroneous(jcid_TouchJ2ME)
     if (TouchJ2ME__sinit != 0) then return 0
     TouchJ2ME__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TouchJ2ME__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchJ2ME__initFields = (this_v) ->
     TouchJ2ME__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     TouchJ2ME__uset_DEVICE_ID(this_v, 0)
-    if (jexc != 0) then return 0
     TouchJ2ME__uset_motionRecognizer(this_v, AllMotionRecognizer__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TouchJ2ME__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchJ2ME__initFields(this_v)
     l_motionGesturesHandler = jm_getMotionGesturesHandler_0(jm_getMotionGestureRecognizer_0(TouchJ2ME__uget_motionRecognizer(this_v)))
-    if (jexc != 0) then return 0
-    jm_addListenerInterface_1__hO(l_motionGesturesHandler, GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xGameMotionGestureListener(l_motionGesturesHandler, GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0()))
     return 0
     0
 TouchJ2ME__new_0 = ->
     TouchJ2ME__clinit()
     this_v = jnew(jcid_TouchJ2ME, jsize_TouchJ2ME)
     TouchJ2ME__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchJ2ME__m_pointerDragged_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
-    loop
-        jm_processDraggedMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_processDraggedMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
+            break
+    catch jx_N68668
+        jr_caught(jx_N68668)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_c87a6066f513920f")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_TouchJ2ME_String_Exception(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_c87a6066f513920f")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TouchJ2ME__m_pointerPressed_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
-    loop
-        jm_processStartMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_processStartMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
+            break
+    catch jx_N68925
+        jr_caught(jx_N68925)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_31feb94df0d929ed")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_TouchJ2ME_String_Exception(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_31feb94df0d929ed")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 TouchJ2ME__m_pointerReleased_2__pII = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
-    loop
-        jm_processEndMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_processEndMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer(this_v), l_x, l_y, TouchJ2ME__uget_DEVICE_ID(this_v), 0)
+            break
+    catch jx_N69182
+        jr_caught(jx_N69182)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_1314ea8e07326562")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_TouchJ2ME_String_Exception(TouchJ2ME__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_1314ea8e07326562")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

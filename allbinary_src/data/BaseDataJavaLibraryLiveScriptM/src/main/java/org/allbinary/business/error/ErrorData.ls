@@ -28,17 +28,20 @@ ErrorData__sset_instance = (v) ->
     return v
     0
 ErrorData__clinit = ->
+    if (ErrorData__sinit == 2) then return jr_clinitErroneous(jcid_ErrorData)
     if (ErrorData__sinit != 0) then return 0
     ErrorData__sinit := 1
-    Object__clinit()
-    ErrorData__sv_instance := ErrorData__new_0()
+    try
+        Object__clinit()
+        ErrorData__sv_instance := ErrorData__new_0()
+    catch jx_clinit
+        ErrorData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ErrorData__initFields = (this_v) ->
     ErrorData__uset_NAME(this_v, jr_str(jr_lit("jls_b02b7684712783f3")))
-    if (jexc != 0) then return 0
     ErrorData__uset_TEXT(this_v, jr_str(jr_lit("jls_572f929fcce789ce")))
-    if (jexc != 0) then return 0
     return 0
     0
 ErrorData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ ErrorData__s_getInstance_0 = ->
     0
 ErrorData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ErrorData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ ErrorData__new_0 = ->
     ErrorData__clinit()
     this_v = jnew(jcid_ErrorData, jsize_ErrorData)
     ErrorData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

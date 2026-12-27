@@ -28,21 +28,22 @@ ExplosionResources__sset_instance = (v) ->
     return v
     0
 ExplosionResources__clinit = ->
+    if (ExplosionResources__sinit == 2) then return jr_clinitErroneous(jcid_ExplosionResources)
     if (ExplosionResources__sinit != 0) then return 0
     ExplosionResources__sinit := 1
-    Object__clinit()
-    ExplosionResources__sv_instance := ExplosionResources__new_0()
+    try
+        Object__clinit()
+        ExplosionResources__sv_instance := ExplosionResources__new_0()
+    catch jx_clinit
+        ExplosionResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExplosionResources__initFields = (this_v) ->
     ExplosionResources__uset_EXPLOSION_90_RESOURCE(this_v, jr_str(jr_lit("jls_92dfcf9cbb139740")))
-    if (jexc != 0) then return 0
     ExplosionResources__uset_EXPLOSION_60_RESOURCE(this_v, jr_str(jr_lit("jls_bb10589f2573af0f")))
-    if (jexc != 0) then return 0
     ExplosionResources__uset_HALF_EXPLOSION_RESOURCE(this_v, jr_str(jr_lit("jls_4bf90771c0887344")))
-    if (jexc != 0) then return 0
     ExplosionResources__uset_THIRD_EXPLOSION_RESOURCE(this_v, jr_str(jr_lit("jls_d9909d3a13335360")))
-    if (jexc != 0) then return 0
     return 0
     0
 ExplosionResources__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ ExplosionResources__s_getInstance_0 = ->
     0
 ExplosionResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ExplosionResources__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ ExplosionResources__new_0 = ->
     ExplosionResources__clinit()
     this_v = jnew(jcid_ExplosionResources, jsize_ExplosionResources)
     ExplosionResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

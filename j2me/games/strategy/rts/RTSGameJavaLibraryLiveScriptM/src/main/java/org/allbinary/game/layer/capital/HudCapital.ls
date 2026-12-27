@@ -18,9 +18,14 @@
 # jfield HudCapital capitalGraphic
 HudCapital__sinit = 0
 HudCapital__clinit = ->
+    if (HudCapital__sinit == 2) then return jr_clinitErroneous(jcid_HudCapital)
     if (HudCapital__sinit != 0) then return 0
     HudCapital__sinit := 1
-    Capital__clinit()
+    try
+        Capital__clinit()
+    catch jx_clinit
+        HudCapital__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HudCapital__initFields = (this_v) ->
@@ -29,7 +34,6 @@ HudCapital__initFields = (this_v) ->
 HudCapital__init_1 = (this_v, p_moneyGraphic) ->
     l_moneyGraphic = p_moneyGraphic
     Capital__init_0(this_v)
-    if (jexc != 0) then return 0
     HudCapital__initFields(this_v)
     HudCapital__uset_capitalGraphic(this_v, l_moneyGraphic)
     return 0
@@ -38,15 +42,12 @@ HudCapital__new_1 = (p_moneyGraphic) ->
     HudCapital__clinit()
     this_v = jnew(jcid_HudCapital, jsize_HudCapital)
     HudCapital__init_1(this_v, p_moneyGraphic)
-    if (jexc != 0) then return 0
     return this_v
     0
 HudCapital__m_removeMoney_1__pI = (this_v, p_points) ->
     l_points = p_points
     Capital__m_removeMoney_1__hI(this_v, l_points)
-    if (jexc != 0) then return 0
     jm_reduce_1__hI(HudCapital__uget_capitalGraphic(this_v), l_points)
-    if (jexc != 0) then return 0
     return 0
     0
 HudCapital__m_getTotalMoney_0 = (this_v) ->
@@ -56,9 +57,7 @@ HudCapital__m_getTotalMoney_0 = (this_v) ->
 HudCapital__m_addMoney_1__pI = (this_v, p_points) ->
     l_points = p_points
     Capital__m_addMoney_1__hI(this_v, l_points)
-    if (jexc != 0) then return 0
     jm_add_1__hI(HudCapital__uget_capitalGraphic(this_v), l_points)
-    if (jexc != 0) then return 0
     return 0
     0
 

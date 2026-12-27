@@ -18,8 +18,14 @@
 # jabstract OSGIServiceVisitorInterface visit_1
 OSGIServiceVisitorInterface__sinit = 0
 OSGIServiceVisitorInterface__clinit = ->
+    if (OSGIServiceVisitorInterface__sinit == 2) then return jr_clinitErroneous(jcid_OSGIServiceVisitorInterface)
     if (OSGIServiceVisitorInterface__sinit != 0) then return 0
     OSGIServiceVisitorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OSGIServiceVisitorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

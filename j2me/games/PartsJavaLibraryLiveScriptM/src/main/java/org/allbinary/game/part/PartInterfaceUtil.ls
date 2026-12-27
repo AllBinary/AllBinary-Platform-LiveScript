@@ -27,10 +27,15 @@ PartInterfaceUtil__sset_SINGLETON = (v) ->
     return v
     0
 PartInterfaceUtil__clinit = ->
+    if (PartInterfaceUtil__sinit == 2) then return jr_clinitErroneous(jcid_PartInterfaceUtil)
     if (PartInterfaceUtil__sinit != 0) then return 0
     PartInterfaceUtil__sinit := 1
-    Object__clinit()
-    PartInterfaceUtil__sv_SINGLETON := jr_newArray(0)
+    try
+        Object__clinit()
+        PartInterfaceUtil__sv_SINGLETON := jr_newArray(0)
+    catch jx_clinit
+        PartInterfaceUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PartInterfaceUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ PartInterfaceUtil__initFields = (this_v) ->
     0
 PartInterfaceUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PartInterfaceUtil__initFields(this_v)
     0
 PartInterfaceUtil__new_0 = ->
     PartInterfaceUtil__clinit()
     this_v = jnew(jcid_PartInterfaceUtil, jsize_PartInterfaceUtil)
     PartInterfaceUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PartInterfaceUtil__s_getZeroArray_0 = ->

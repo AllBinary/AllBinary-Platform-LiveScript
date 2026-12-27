@@ -27,10 +27,15 @@ OpenGLImageCacheFactory__sset_IMAGE_CACHE = (v) ->
     return v
     0
 OpenGLImageCacheFactory__clinit = ->
+    if (OpenGLImageCacheFactory__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageCacheFactory)
     if (OpenGLImageCacheFactory__sinit != 0) then return 0
     OpenGLImageCacheFactory__sinit := 1
-    Object__clinit()
-    OpenGLImageCacheFactory__sv_IMAGE_CACHE := OpenGLImageCache__new_0()
+    try
+        Object__clinit()
+        OpenGLImageCacheFactory__sv_IMAGE_CACHE := OpenGLImageCache__new_0()
+    catch jx_clinit
+        OpenGLImageCacheFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageCacheFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ OpenGLImageCacheFactory__initFields = (this_v) ->
     0
 OpenGLImageCacheFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageCacheFactory__initFields(this_v)
     0
 OpenGLImageCacheFactory__new_0 = ->
     OpenGLImageCacheFactory__clinit()
     this_v = jnew(jcid_OpenGLImageCacheFactory, jsize_OpenGLImageCacheFactory)
     OpenGLImageCacheFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLImageCacheFactory__s_getInstance_0 = ->

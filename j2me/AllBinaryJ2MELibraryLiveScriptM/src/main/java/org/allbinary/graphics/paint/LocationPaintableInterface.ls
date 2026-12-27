@@ -18,8 +18,14 @@
 # jabstract LocationPaintableInterface paintXY_3
 LocationPaintableInterface__sinit = 0
 LocationPaintableInterface__clinit = ->
+    if (LocationPaintableInterface__sinit == 2) then return jr_clinitErroneous(jcid_LocationPaintableInterface)
     if (LocationPaintableInterface__sinit != 0) then return 0
     LocationPaintableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LocationPaintableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

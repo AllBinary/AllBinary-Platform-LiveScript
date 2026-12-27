@@ -18,19 +18,22 @@
 # jfield AbResponseHandler logUtil
 AbResponseHandler__sinit = 0
 AbResponseHandler__clinit = ->
+    if (AbResponseHandler__sinit == 2) then return jr_clinitErroneous(jcid_AbResponseHandler)
     if (AbResponseHandler__sinit != 0) then return 0
     AbResponseHandler__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbResponseHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbResponseHandler__initFields = (this_v) ->
     AbResponseHandler__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbResponseHandler__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbResponseHandler__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ AbResponseHandler__new_0 = ->
     AbResponseHandler__clinit()
     this_v = jnew(jcid_AbResponseHandler, jsize_AbResponseHandler)
     AbResponseHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbResponseHandler__s_sendJspTagRedirect_2__pOO = (p_pageContext, p_e) ->
@@ -46,23 +48,19 @@ AbResponseHandler__s_sendJspTagRedirect_2__pOO = (p_pageContext, p_e) ->
     l_pageContext = p_pageContext
     l_e = p_e
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_d1daafc81f64aec7")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_586204600855deed")), l_e)
-            if (jexc != 0) then break
-        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_d1daafc81f64aec7")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_586204600855deed")), l_e)
+            AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            break
+    catch jx_N68171
+        jr_caught(jx_N68171)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e2 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_afa76682603272aa")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_afa76682603272aa")), l_e)
         jthrow(JspTagException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbResponseHandler__s_sendServletRedirect_2__pOO = (p_pageContext, p_e) ->
@@ -70,23 +68,19 @@ AbResponseHandler__s_sendServletRedirect_2__pOO = (p_pageContext, p_e) ->
     l_pageContext = p_pageContext
     l_e = p_e
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_d1daafc81f64aec7")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_586204600855deed")), l_e)
-            if (jexc != 0) then break
-        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_d1daafc81f64aec7")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_586204600855deed")), l_e)
+            AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String(l_pageContext, jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            break
+    catch jx_N68635
+        jr_caught(jx_N68635)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e2 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_afa76682603272aa")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_afa76682603272aa")), l_e)
         jthrow(ServletException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO = (p_pageContext, p_e) ->
@@ -94,23 +88,19 @@ AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO = (p_pageContext, p_e) -
     l_pageContext = p_pageContext
     l_e = p_e
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_edf6ba5fa8acf30a")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_d5f3ee3e444594bb")), l_e)
-            if (jexc != 0) then break
-        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_edf6ba5fa8acf30a")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_d5f3ee3e444594bb")), l_e)
+            AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            break
+    catch jx_N69099
+        jr_caught(jx_N69099)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e2 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_03b0d9cfc37550f9")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_03b0d9cfc37550f9")), l_e)
         jthrow(JspTagException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbResponseHandler__s_sendServletLicensingRedirect_2__pOO = (p_pageContext, p_e) ->
@@ -118,23 +108,19 @@ AbResponseHandler__s_sendServletLicensingRedirect_2__pOO = (p_pageContext, p_e) 
     l_pageContext = p_pageContext
     l_e = p_e
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_edf6ba5fa8acf30a")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_467019ce0f0f46dc")), l_e)
-            if (jexc != 0) then break
-        AbResponseHandler__s_sendRedirect_2__hOS(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_edf6ba5fa8acf30a")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_467019ce0f0f46dc")), l_e)
+            AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String(l_pageContext, jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+            break
+    catch jx_N69563
+        jr_caught(jx_N69563)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e2 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSSSO(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_3ac8818ff6243687")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jr_str(jr_lit("jls_066ea23153212a0e")), jr_str(jr_lit("jls_d85bf434255d6138")), jr_str(jr_lit("jls_3ac8818ff6243687")), l_e)
         jthrow(ServletException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbResponseHandler__s_sendRedirect_2__pOS = (p_pageContext, p_page) ->
@@ -142,25 +128,22 @@ AbResponseHandler__s_sendRedirect_2__pOS = (p_pageContext, p_page) ->
     l_pageContext = p_pageContext
     l_page = p_page
     l_request = jm_getRequest_0(l_pageContext)
-    if (jexc != 0) then return 0
     l_response = jm_getResponse_0(l_pageContext)
-    if (jexc != 0) then return 0
     l_requestDispatcher = jm_getRequestDispatcher_1__hS(l_request, l_page)
-    if (jexc != 0) then return 0
     if (jm_isCommitted_0(l_response) != 0)
         jm_sendRedirect_1__hS(l_response, l_page)
-        if (jexc != 0) then return 0
     else
-        loop
-            jm_forward_2__hOO(l_requestDispatcher, l_request, l_response)
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                jm_forward_2__hOO__xHttpServletRequest_HttpServletResponse(l_requestDispatcher, l_request, l_response)
+                break
+        catch jx_N70186
+            jr_caught(jx_N70186)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
             jm_print_1__hS(jm_getOut_0(l_pageContext), jr_concat(jr_str(jr_lit("jls_8dfdd94fc8cfef0e")), l_page))
-            if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
+        if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

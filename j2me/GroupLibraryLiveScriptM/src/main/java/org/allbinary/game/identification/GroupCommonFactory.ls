@@ -28,42 +28,38 @@ GroupCommonFactory__sset_instance = (v) ->
     return v
     0
 GroupCommonFactory__clinit = ->
+    if (GroupCommonFactory__sinit == 2) then return jr_clinitErroneous(jcid_GroupCommonFactory)
     if (GroupCommonFactory__sinit != 0) then return 0
     GroupCommonFactory__sinit := 1
-    Object__clinit()
-    GroupCommonFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GroupCommonFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GroupCommonFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GroupCommonFactory__initFields = (this_v) ->
     GroupCommonFactory__uset_ID(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 10))
-    if (jexc != 0) then return 0
     GroupCommonFactory__uset_GROUP_NAME_LABEL(this_v, jr_str(jr_lit("jls_ccbc173f27616263")))
-    if (jexc != 0) then return 0
     GroupCommonFactory__uset_ID_LABEL(this_v, jr_str(jr_lit("jls_302c2597133427b3")))
-    if (jexc != 0) then return 0
     GroupCommonFactory__uset_ADDING_LABEL(this_v, jr_str(jr_lit("jls_4532221ac64acce7")))
-    if (jexc != 0) then return 0
     GroupCommonFactory__uset_TO_LABEL(this_v, jr_str(jr_lit("jls_1103767f1c8dad6f")))
-    if (jexc != 0) then return 0
     return 0
     0
 GroupCommonFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GroupCommonFactory__initFields(this_v)
     0
 GroupCommonFactory__new_0 = ->
     GroupCommonFactory__clinit()
     this_v = jnew(jcid_GroupCommonFactory, jsize_GroupCommonFactory)
     GroupCommonFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GroupCommonFactory__s_getInstance_0 = ->
     GroupCommonFactory__clinit()
-    if ((if (GroupCommonFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GroupCommonFactory__sset_instance(GroupCommonFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GroupCommonFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GroupCommonFactory__sset_instance(GroupCommonFactory__new_0())
     return GroupCommonFactory__sget_instance()
     return 0
     0

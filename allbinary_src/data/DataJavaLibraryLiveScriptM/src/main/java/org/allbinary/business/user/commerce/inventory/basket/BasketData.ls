@@ -127,20 +127,25 @@ BasketData__sset_ADJUST = (v) ->
     return v
     0
 BasketData__clinit = ->
+    if (BasketData__sinit == 2) then return jr_clinitErroneous(jcid_BasketData)
     if (BasketData__sinit != 0) then return 0
     BasketData__sinit := 1
-    Object__clinit()
-    BasketData__sv_BASKET := jr_str(jr_lit("jls_13cee7c285971c65"))
-    BasketData__sv_NAME := jr_str(jr_lit("jls_935d7d391118d1e1"))
-    BasketData__sv_BASKETREVIEW := jr_str(jr_lit("jls_cb51b9b7cfb44be1"))
-    BasketData__sv_TOTALWEIGHT := jr_str(jr_lit("jls_3509e74b3d4552a8"))
-    BasketData__sv_ITEMTOTAL := jr_str(jr_lit("jls_b976e59a746caa30"))
-    BasketData__sv_ITEMTOTALINBASKET := jr_str(jr_lit("jls_0af4f1e968c1d84e"))
-    BasketData__sv_SUBTOTAL := jr_str(jr_lit("jls_d70b380a90011a89"))
-    BasketData__sv_ISEMPTY := jr_str(jr_lit("jls_288fcf7b22b64989"))
-    BasketData__sv_INSERT := jr_str(jr_lit("jls_8c622eedaf1c4e5b"))
-    BasketData__sv_DELETE := jr_str(jr_lit("jls_c3bdd7053228f374"))
-    BasketData__sv_ADJUST := jr_str(jr_lit("jls_1502a84e1a3b8ee3"))
+    try
+        Object__clinit()
+        BasketData__sv_BASKET := jr_str(jr_lit("jls_13cee7c285971c65"))
+        BasketData__sv_NAME := jr_str(jr_lit("jls_935d7d391118d1e1"))
+        BasketData__sv_BASKETREVIEW := jr_str(jr_lit("jls_cb51b9b7cfb44be1"))
+        BasketData__sv_TOTALWEIGHT := jr_str(jr_lit("jls_3509e74b3d4552a8"))
+        BasketData__sv_ITEMTOTAL := jr_str(jr_lit("jls_b976e59a746caa30"))
+        BasketData__sv_ITEMTOTALINBASKET := jr_str(jr_lit("jls_0af4f1e968c1d84e"))
+        BasketData__sv_SUBTOTAL := jr_str(jr_lit("jls_d70b380a90011a89"))
+        BasketData__sv_ISEMPTY := jr_str(jr_lit("jls_288fcf7b22b64989"))
+        BasketData__sv_INSERT := jr_str(jr_lit("jls_8c622eedaf1c4e5b"))
+        BasketData__sv_DELETE := jr_str(jr_lit("jls_c3bdd7053228f374"))
+        BasketData__sv_ADJUST := jr_str(jr_lit("jls_1502a84e1a3b8ee3"))
+    catch jx_clinit
+        BasketData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasketData__initFields = (this_v) ->
@@ -148,7 +153,6 @@ BasketData__initFields = (this_v) ->
     0
 BasketData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasketData__initFields(this_v)
     return 0
     0
@@ -156,7 +160,6 @@ BasketData__new_0 = ->
     BasketData__clinit()
     this_v = jnew(jcid_BasketData, jsize_BasketData)
     BasketData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

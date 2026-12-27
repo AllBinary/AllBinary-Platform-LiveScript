@@ -27,10 +27,15 @@ CustomizerTransformInfoData__sset_NAME = (v) ->
     return v
     0
 CustomizerTransformInfoData__clinit = ->
+    if (CustomizerTransformInfoData__sinit == 2) then return jr_clinitErroneous(jcid_CustomizerTransformInfoData)
     if (CustomizerTransformInfoData__sinit != 0) then return 0
     CustomizerTransformInfoData__sinit := 1
-    Object__clinit()
-    CustomizerTransformInfoData__sv_NAME := jr_str(jr_lit("jls_44b1dff768ef17c1"))
+    try
+        Object__clinit()
+        CustomizerTransformInfoData__sv_NAME := jr_str(jr_lit("jls_44b1dff768ef17c1"))
+    catch jx_clinit
+        CustomizerTransformInfoData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomizerTransformInfoData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ CustomizerTransformInfoData__initFields = (this_v) ->
     0
 CustomizerTransformInfoData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CustomizerTransformInfoData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ CustomizerTransformInfoData__new_0 = ->
     CustomizerTransformInfoData__clinit()
     this_v = jnew(jcid_CustomizerTransformInfoData, jsize_CustomizerTransformInfoData)
     CustomizerTransformInfoData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

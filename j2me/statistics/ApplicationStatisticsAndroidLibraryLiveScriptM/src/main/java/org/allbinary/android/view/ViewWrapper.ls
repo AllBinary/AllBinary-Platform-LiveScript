@@ -18,9 +18,14 @@
 # jfield ViewWrapper view
 ViewWrapper__sinit = 0
 ViewWrapper__clinit = ->
+    if (ViewWrapper__sinit == 2) then return jr_clinitErroneous(jcid_ViewWrapper)
     if (ViewWrapper__sinit != 0) then return 0
     ViewWrapper__sinit := 1
-    BaseViewWrapper__clinit()
+    try
+        BaseViewWrapper__clinit()
+    catch jx_clinit
+        ViewWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewWrapper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ViewWrapper__initFields = (this_v) ->
 ViewWrapper__init_1 = (this_v, p_view) ->
     l_view = p_view
     BaseViewWrapper__init_0(this_v)
-    if (jexc != 0) then return 0
     ViewWrapper__initFields(this_v)
     ViewWrapper__uset_view(this_v, l_view)
     return 0
@@ -38,17 +42,14 @@ ViewWrapper__new_1 = (p_view) ->
     ViewWrapper__clinit()
     this_v = jnew(jcid_ViewWrapper, jsize_ViewWrapper)
     ViewWrapper__init_1(this_v, p_view)
-    if (jexc != 0) then return 0
     return this_v
     0
 ViewWrapper__m_invalidate_0 = (this_v) ->
     jm_invalidate_0(ViewWrapper__uget_view(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 ViewWrapper__m_postInvalidate_0 = (this_v) ->
     jm_postInvalidate_0(ViewWrapper__uget_view(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

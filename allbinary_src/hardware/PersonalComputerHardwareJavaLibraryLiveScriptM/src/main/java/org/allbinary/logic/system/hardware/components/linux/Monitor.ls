@@ -18,9 +18,14 @@
 # jfield Monitor data
 Monitor__sinit = 0
 Monitor__clinit = ->
+    if (Monitor__sinit == 2) then return jr_clinitErroneous(jcid_Monitor)
     if (Monitor__sinit != 0) then return 0
     Monitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Monitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Monitor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ Monitor__initFields = (this_v) ->
 Monitor__init_1 = (this_v, p_data) ->
     l_data = p_data
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Monitor__initFields(this_v)
     Monitor__uset_data(this_v, l_data)
     return 0
@@ -38,10 +42,9 @@ Monitor__new_1 = (p_data) ->
     Monitor__clinit()
     this_v = jnew(jcid_Monitor, jsize_Monitor)
     Monitor__init_1(this_v, p_data)
-    if (jexc != 0) then return 0
     return this_v
     0
-Monitor__m_compareTo_1__pO = (this_v, p_componentInterface) ->
+Monitor__m_compareTo_1__pO__xHardwareComponentInterface = (this_v, p_componentInterface) ->
     l_componentInterface = p_componentInterface
     return 1
     return 0

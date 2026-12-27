@@ -17,9 +17,14 @@
 # jclass MotionGestureReceiveInterfaceFactory extends Object
 MotionGestureReceiveInterfaceFactory__sinit = 0
 MotionGestureReceiveInterfaceFactory__clinit = ->
+    if (MotionGestureReceiveInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_MotionGestureReceiveInterfaceFactory)
     if (MotionGestureReceiveInterfaceFactory__sinit != 0) then return 0
     MotionGestureReceiveInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionGestureReceiveInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionGestureReceiveInterfaceFactory__initFields = (this_v) ->
@@ -27,20 +32,17 @@ MotionGestureReceiveInterfaceFactory__initFields = (this_v) ->
     0
 MotionGestureReceiveInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MotionGestureReceiveInterfaceFactory__initFields(this_v)
     0
 MotionGestureReceiveInterfaceFactory__new_0 = ->
     MotionGestureReceiveInterfaceFactory__clinit()
     this_v = jnew(jcid_MotionGestureReceiveInterfaceFactory, jsize_MotionGestureReceiveInterfaceFactory)
     MotionGestureReceiveInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionGestureReceiveInterfaceFactory__s_getInstance_0 = ->
     MotionGestureReceiveInterfaceFactory__clinit()
     l_configuration = MotionGestureConfigurationFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jnot(jm_isExecutingActionsAllowed_0(l_configuration)) != 0)
         return NullCompleteMotionGestureReceiver__new_0()
     else

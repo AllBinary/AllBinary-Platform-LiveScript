@@ -28,15 +28,19 @@ ImageThreadPool__sset_instance = (v) ->
     return v
     0
 ImageThreadPool__clinit = ->
+    if (ImageThreadPool__sinit == 2) then return jr_clinitErroneous(jcid_ImageThreadPool)
     if (ImageThreadPool__sinit != 0) then return 0
     ImageThreadPool__sinit := 1
-    ThreadPool__clinit()
-    ImageThreadPool__sv_instance := ImageThreadPool__new_3(jr_str(jr_lit("jls_58dba1839d4a8f0f")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    try
+        ThreadPool__clinit()
+        ImageThreadPool__sv_instance := ImageThreadPool__new_3(jr_str(jr_lit("jls_58dba1839d4a8f0f")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    catch jx_clinit
+        ImageThreadPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageThreadPool__initFields = (this_v) ->
     ImageThreadPool__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageThreadPool__s_getInstance_0 = ->
@@ -49,7 +53,6 @@ ImageThreadPool__init_3 = (this_v, p_poolName, p_numThreads, p_priority) ->
     l_numThreads = p_numThreads
     l_priority = p_priority
     ThreadPool__init_3(this_v, l_poolName, l_numThreads, l_priority)
-    if (jexc != 0) then return 0
     ImageThreadPool__initFields(this_v)
     return 0
     0
@@ -57,20 +60,18 @@ ImageThreadPool__new_3 = (p_poolName, p_numThreads, p_priority) ->
     ImageThreadPool__clinit()
     this_v = jnew(jcid_ImageThreadPool, jsize_ImageThreadPool)
     ImageThreadPool__init_3(this_v, p_poolName, p_numThreads, p_priority)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageThreadPool__m_runTask_1__pO = (this_v, p_task) ->
+ImageThreadPool__m_runTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
-    ThreadPool__m_runTask_1__hO(this_v, l_task)
-    if (jexc != 0) then return 0
+    ThreadPool__m_runTask_1__hO__xRunnable(this_v, l_task)
     return 0
     0
-ImageThreadPool__m_startTask_1__pO = (this_v, p_task) ->
+ImageThreadPool__m_startTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
     return 0
     0
-ImageThreadPool__m_completedTask_1__pO = (this_v, p_task) ->
+ImageThreadPool__m_completedTask_1__pO__xRunnable = (this_v, p_task) ->
     l_task = p_task
     return 0
     0

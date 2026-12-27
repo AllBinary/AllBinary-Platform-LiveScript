@@ -17,9 +17,14 @@
 # jclass J2MEGameKey extends Input
 J2MEGameKey__sinit = 0
 J2MEGameKey__clinit = ->
+    if (J2MEGameKey__sinit == 2) then return jr_clinitErroneous(jcid_J2MEGameKey)
     if (J2MEGameKey__sinit != 0) then return 0
     J2MEGameKey__sinit := 1
-    Input__clinit()
+    try
+        Input__clinit()
+    catch jx_clinit
+        J2MEGameKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 J2MEGameKey__initFields = (this_v) ->
@@ -29,22 +34,17 @@ J2MEGameKey__init_2 = (this_v, p_key, p_keyName) ->
     l_key = p_key
     l_keyName = p_keyName
     Input__init_2(this_v, l_key, l_keyName)
-    if (jexc != 0) then return 0
     J2MEGameKey__initFields(this_v)
     l_id = jm_getId_0(this_v)
-    if (jexc != 0) then return 0
     if ((if (l_id >= 0) then 1 else 0) != 0)
         l_inputFactory = InputFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_add_2__hIO(l_inputFactory, l_id, this_v)
-        if (jexc != 0) then return 0
+        jm_add_2__hIO__xint_J2MEGameKey(l_inputFactory, l_id, this_v)
     return 0
     0
 J2MEGameKey__new_2 = (p_key, p_keyName) ->
     J2MEGameKey__clinit()
     this_v = jnew(jcid_J2MEGameKey, jsize_J2MEGameKey)
     J2MEGameKey__init_2(this_v, p_key, p_keyName)
-    if (jexc != 0) then return 0
     return this_v
     0
 J2MEGameKey__m_toString_0 = (this_v) ->
@@ -55,7 +55,6 @@ J2MEGameKey__s_getString_1__pI = (p_keyCode) ->
     J2MEGameKey__clinit()
     l_keyCode = p_keyCode
     l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
-    if (jexc != 0) then return 0
     if ((if (l_input != 0) then 1 else 0) != 0)
         return jm_getName_0(l_input)
     else

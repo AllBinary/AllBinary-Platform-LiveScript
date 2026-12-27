@@ -28,19 +28,21 @@ StoreRoleFactory__sset_instance = (v) ->
     return v
     0
 StoreRoleFactory__clinit = ->
+    if (StoreRoleFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreRoleFactory)
     if (StoreRoleFactory__sinit != 0) then return 0
     StoreRoleFactory__sinit := 1
-    Object__clinit()
-    StoreRoleFactory__sv_instance := StoreRoleFactory__new_0()
+    try
+        Object__clinit()
+        StoreRoleFactory__sv_instance := StoreRoleFactory__new_0()
+    catch jx_clinit
+        StoreRoleFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreRoleFactory__initFields = (this_v) ->
     StoreRoleFactory__uset_roles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     StoreRoleFactory__uset_subscriberRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     StoreRoleFactory__uset_wholesaleRoles(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreRoleFactory__s_getInstance_0 = ->
@@ -50,27 +52,19 @@ StoreRoleFactory__s_getInstance_0 = ->
     0
 StoreRoleFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreRoleFactory__initFields(this_v)
     l_basicUserRoleFactory = BasicUserRoleFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_add_1__hU(StoreRoleFactory__uget_roles(this_v), jgetf_CUSTOMER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(StoreRoleFactory__uget_roles(this_v), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(StoreRoleFactory__uget_roles(this_v), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(StoreRoleFactory__uget_subscriberRoles(this_v), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
-    jm_add_1__hU(StoreRoleFactory__uget_wholesaleRoles(this_v), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xBasicUserRole(StoreRoleFactory__uget_roles(this_v), jgetf_CUSTOMER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(StoreRoleFactory__uget_roles(this_v), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(StoreRoleFactory__uget_roles(this_v), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(StoreRoleFactory__uget_subscriberRoles(this_v), jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory))
+    jm_add_1__hO__xBasicUserRole(StoreRoleFactory__uget_wholesaleRoles(this_v), jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory))
     return 0
     0
 StoreRoleFactory__new_0 = ->
     StoreRoleFactory__clinit()
     this_v = jnew(jcid_StoreRoleFactory, jsize_StoreRoleFactory)
     StoreRoleFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreRoleFactory__m_getRoles_0 = (this_v) ->

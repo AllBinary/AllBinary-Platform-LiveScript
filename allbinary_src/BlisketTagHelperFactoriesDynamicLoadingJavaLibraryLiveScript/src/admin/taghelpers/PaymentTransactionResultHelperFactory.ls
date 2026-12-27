@@ -37,11 +37,16 @@ PaymentTransactionResultHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 PaymentTransactionResultHelperFactory__clinit = ->
+    if (PaymentTransactionResultHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionResultHelperFactory)
     if (PaymentTransactionResultHelperFactory__sinit != 0) then return 0
     PaymentTransactionResultHelperFactory__sinit := 1
-    Object__clinit()
-    PaymentTransactionResultHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_96d703adb3f93858"))
-    PaymentTransactionResultHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_c21932c921c5d329"))
+    try
+        Object__clinit()
+        PaymentTransactionResultHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_96d703adb3f93858"))
+        PaymentTransactionResultHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_c21932c921c5d329"))
+    catch jx_clinit
+        PaymentTransactionResultHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentTransactionResultHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ PaymentTransactionResultHelperFactory__initFields = (this_v) ->
     0
 PaymentTransactionResultHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentTransactionResultHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ PaymentTransactionResultHelperFactory__new_0 = ->
     PaymentTransactionResultHelperFactory__clinit()
     this_v = jnew(jcid_PaymentTransactionResultHelperFactory, jsize_PaymentTransactionResultHelperFactory)
     PaymentTransactionResultHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentTransactionResultHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+PaymentTransactionResultHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(PaymentTransactionResultHelperFactory__uget_FACTORYNAME(this_v), PaymentTransactionResultHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(PaymentTransactionResultHelperFactory__uget_FACTORYNAME(this_v), PaymentTransactionResultHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass OpenGLImageUtilBase extends Object
 OpenGLImageUtilBase__sinit = 0
 OpenGLImageUtilBase__clinit = ->
+    if (OpenGLImageUtilBase__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLImageUtilBase)
     if (OpenGLImageUtilBase__sinit != 0) then return 0
     OpenGLImageUtilBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OpenGLImageUtilBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLImageUtilBase__initFields = (this_v) ->
@@ -27,43 +32,37 @@ OpenGLImageUtilBase__initFields = (this_v) ->
     0
 OpenGLImageUtilBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLImageUtilBase__initFields(this_v)
     0
 OpenGLImageUtilBase__new_0 = ->
     OpenGLImageUtilBase__clinit()
     this_v = jnew(jcid_OpenGLImageUtilBase, jsize_OpenGLImageUtilBase)
     OpenGLImageUtilBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLImageUtilBase__m_paint_3__pOOI = (this_v, p_alphaBitmap, p_originalBitmap, p_index) ->
+OpenGLImageUtilBase__m_paint_3__pOOI__xOpenGLBitmap_OpenGLBitmap_int = (this_v, p_alphaBitmap, p_originalBitmap, p_index) ->
     l_alphaBitmap = p_alphaBitmap
     l_originalBitmap = p_originalBitmap
     l_index = p_index
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLImageUtilBase__m_paint_4__pOOIO = (this_v, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) ->
+OpenGLImageUtilBase__m_paint_4__pOOIO__xOpenGLBitmap_OpenGLBitmap_int_BasicColor = (this_v, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) ->
     l_colorBitmap = p_colorBitmap
     l_originalBitmap = p_originalBitmap
     l_alpha = p_alpha
     l_basicColor = p_basicColor
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLImageUtilBase__m_createImage_1__pS = (this_v, p_name) ->
     l_name = p_name
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = (this_v, p_inputStream) ->
+OpenGLImageUtilBase__m_createImageFromInputStream_1__pO__xInputStream = (this_v, p_inputStream) ->
     l_inputStream = p_inputStream
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

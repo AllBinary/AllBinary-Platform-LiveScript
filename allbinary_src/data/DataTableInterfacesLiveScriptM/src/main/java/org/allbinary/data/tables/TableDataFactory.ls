@@ -28,29 +28,30 @@ TableDataFactory__sset_instance = (v) ->
     return v
     0
 TableDataFactory__clinit = ->
+    if (TableDataFactory__sinit == 2) then return jr_clinitErroneous(jcid_TableDataFactory)
     if (TableDataFactory__sinit != 0) then return 0
     TableDataFactory__sinit := 1
-    Object__clinit()
-    TableDataFactory__sv_instance := TableDataFactory__new_0()
+    try
+        Object__clinit()
+        TableDataFactory__sv_instance := TableDataFactory__new_0()
+    catch jx_clinit
+        TableDataFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TableDataFactory__initFields = (this_v) ->
     TableDataFactory__uset_INTEGER_MAX_VALUE_STRING(this_v, jr_strOfLong(Integer__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
     TableDataFactory__uset_ZERO_STRING(this_v, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TableDataFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TableDataFactory__initFields(this_v)
     0
 TableDataFactory__new_0 = ->
     TableDataFactory__clinit()
     this_v = jnew(jcid_TableDataFactory, jsize_TableDataFactory)
     TableDataFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TableDataFactory__s_getInstance_0 = ->

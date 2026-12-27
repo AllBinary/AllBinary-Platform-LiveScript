@@ -18,9 +18,14 @@
 # jfield TenderType name
 TenderType__sinit = 0
 TenderType__clinit = ->
+    if (TenderType__sinit == 2) then return jr_clinitErroneous(jcid_TenderType)
     if (TenderType__sinit != 0) then return 0
     TenderType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TenderType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TenderType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ TenderType__initFields = (this_v) ->
 TenderType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TenderType__initFields(this_v)
     TenderType__uset_name(this_v, l_name)
     return 0
@@ -38,10 +42,9 @@ TenderType__new_1 = (p_name) ->
     TenderType__clinit()
     this_v = jnew(jcid_TenderType, jsize_TenderType)
     TenderType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
-TenderType__m_isEqual_1__pO = (this_v, p_tenderType) ->
+TenderType__m_isEqual_1__pO__xTenderType = (this_v, p_tenderType) ->
     l_tenderType = p_tenderType
     if ((if (jm_compareTo_1__hS(jm_toString_0(this_v), jm_toString_0(l_tenderType)) == 0) then 1 else 0) != 0)
         return 1

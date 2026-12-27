@@ -18,24 +18,25 @@
 # jfield HelperTag logUtil tagHelperFactoryInterface anyType
 HelperTag__sinit = 0
 HelperTag__clinit = ->
+    if (HelperTag__sinit == 2) then return jr_clinitErroneous(jcid_HelperTag)
     if (HelperTag__sinit != 0) then return 0
     HelperTag__sinit := 1
-    PropertiesTag__clinit()
+    try
+        PropertiesTag__clinit()
+    catch jx_clinit
+        HelperTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HelperTag__initFields = (this_v) ->
     HelperTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HelperTag__init_1 = (this_v, p_tagHelperFactoryInterface) ->
     l_tagHelperFactoryInterface = p_tagHelperFactoryInterface
     PropertiesTag__init_0(this_v)
-    if (jexc != 0) then return 0
     HelperTag__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(HelperTag__uget_logUtil(this_v), jgetf_START(HelperTag__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(HelperTag__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HelperTag_String(HelperTag__uget_logUtil(this_v), jgetf_START(HelperTag__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(HelperTag__uget_commonStrings(this_v)))
     HelperTag__uset_tagHelperFactoryInterface(this_v, l_tagHelperFactoryInterface)
     return 0
     0
@@ -43,16 +44,12 @@ HelperTag__new_1 = (p_tagHelperFactoryInterface) ->
     HelperTag__clinit()
     this_v = jnew(jcid_HelperTag, jsize_HelperTag)
     HelperTag__init_1(this_v, p_tagHelperFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 HelperTag__m_setHelper_0 = (this_v) ->
     if ((if (HelperTag__uget_anyType(this_v) == 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(HelperTag__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_773530032004e1b8")), jm_toString_0(jm_getPropertiesHashMap_0(this_v))), this_v, jr_str(jr_lit("jls_045987f9acbdbe58")))
-            if (jexc != 0) then return 0
-        HelperTag__uset_anyType(this_v, jm_getInstance_2__hUU(HelperTag__uget_tagHelperFactoryInterface(this_v), jm_getPropertiesHashMap_0(this_v), HelperTag__uget_pageContext(this_v)))
-        if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HelperTag_String(HelperTag__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_773530032004e1b8")), jm_toString_0(jm_getPropertiesHashMap_0(this_v))), this_v, jr_str(jr_lit("jls_045987f9acbdbe58")))
+        HelperTag__uset_anyType(this_v, jm_getInstance_2__hOU(HelperTag__uget_tagHelperFactoryInterface(this_v), jm_getPropertiesHashMap_0(this_v), HelperTag__uget_pageContext(this_v)))
     return 0
     0
 HelperTag__m_getHelper_0 = (this_v) ->
@@ -60,9 +57,7 @@ HelperTag__m_getHelper_0 = (this_v) ->
     return 0
     0
 HelperTag__m_doEndTag_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(HelperTag__uget_logUtil(this_v), jr_str(jr_lit("jls_61e541a89152665c")), this_v, jr_str(jr_lit("jls_e1cd7938c942b134")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_HelperTag_String(HelperTag__uget_logUtil(this_v), jr_str(jr_lit("jls_61e541a89152665c")), this_v, jr_str(jr_lit("jls_e1cd7938c942b134")))
     HelperTag__uset_anyType(this_v, 0)
     return PropertiesTag__m_doEndTag_0(this_v)
     return 0

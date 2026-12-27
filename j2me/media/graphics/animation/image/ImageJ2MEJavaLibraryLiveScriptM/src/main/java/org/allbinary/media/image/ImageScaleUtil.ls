@@ -27,10 +27,15 @@ ImageScaleUtil__sset_instance = (v) ->
     return v
     0
 ImageScaleUtil__clinit = ->
+    if (ImageScaleUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageScaleUtil)
     if (ImageScaleUtil__sinit != 0) then return 0
     ImageScaleUtil__sinit := 1
-    Object__clinit()
-    ImageScaleUtil__sv_instance := ImageScaleUtil__new_0()
+    try
+        Object__clinit()
+        ImageScaleUtil__sv_instance := ImageScaleUtil__new_0()
+    catch jx_clinit
+        ImageScaleUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageScaleUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ImageScaleUtil__s_getInstance_0 = ->
     0
 ImageScaleUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageScaleUtil__initFields(this_v)
     return 0
     0
@@ -51,10 +55,9 @@ ImageScaleUtil__new_0 = ->
     ImageScaleUtil__clinit()
     this_v = jnew(jcid_ImageScaleUtil, jsize_ImageScaleUtil)
     ImageScaleUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageScaleUtil__m_createImage2_7__pOODDDDZ = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) ->
+ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached) ->
     l_imageCache = p_imageCache
     l_originalImage = p_originalImage
     l_scaleNominatorX = p_scaleNominatorX
@@ -62,10 +65,10 @@ ImageScaleUtil__m_createImage2_7__pOODDDDZ = (this_v, p_imageCache, p_originalIm
     l_scaleNominatorY = p_scaleNominatorY
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
-    return jm_createImage3_8__hOODDDDZZ(this_v, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+    return jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean(this_v, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
     return 0
     0
-ImageScaleUtil__m_createImage3_8__pOODDDDZZ = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) ->
+ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = (this_v, p_imageCache, p_originalImage, p_scaleNominatorX, p_scaleDenominatorX, p_scaleNominatorY, p_scaleDenominatorY, p_cached, p_mutable) ->
     l_imageCache = p_imageCache
     l_originalImage = p_originalImage
     l_scaleNominatorX = p_scaleNominatorX

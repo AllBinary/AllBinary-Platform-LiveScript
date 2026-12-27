@@ -28,38 +28,36 @@ RaceGameStateFactory__sset_instance = (v) ->
     return v
     0
 RaceGameStateFactory__clinit = ->
+    if (RaceGameStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_RaceGameStateFactory)
     if (RaceGameStateFactory__sinit != 0) then return 0
     RaceGameStateFactory__sinit := 1
-    Object__clinit()
-    RaceGameStateFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        RaceGameStateFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        RaceGameStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceGameStateFactory__initFields = (this_v) ->
     RaceGameStateFactory__uset_START_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_548712d903565425"))))
-    if (jexc != 0) then return 0
     RaceGameStateFactory__uset_YELLOW_LIGHT_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_d152dd062f15a047"))))
-    if (jexc != 0) then return 0
     RaceGameStateFactory__uset_RED_LIGHT_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_9f2e280371f57694"))))
-    if (jexc != 0) then return 0
     return 0
     0
 RaceGameStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RaceGameStateFactory__initFields(this_v)
     0
 RaceGameStateFactory__new_0 = ->
     RaceGameStateFactory__clinit()
     this_v = jnew(jcid_RaceGameStateFactory, jsize_RaceGameStateFactory)
     RaceGameStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceGameStateFactory__s_getInstance_0 = ->
     RaceGameStateFactory__clinit()
-    if ((if (RaceGameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (RaceGameStateFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0())
     return RaceGameStateFactory__sget_instance()
     return 0
     0

@@ -28,27 +28,29 @@ NullTickable__sset_SINGLETON = (v) ->
     return v
     0
 NullTickable__clinit = ->
+    if (NullTickable__sinit == 2) then return jr_clinitErroneous(jcid_NullTickable)
     if (NullTickable__sinit != 0) then return 0
     NullTickable__sinit := 1
-    Object__clinit()
-    NullTickable__sv_SINGLETON := NullTickable__new_0()
+    try
+        Object__clinit()
+        NullTickable__sv_SINGLETON := NullTickable__new_0()
+    catch jx_clinit
+        NullTickable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullTickable__initFields = (this_v) ->
     NullTickable__uset_NAME(this_v, jr_str(jr_lit("jls_0ad697765fb27b15")))
-    if (jexc != 0) then return 0
     return 0
     0
 NullTickable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullTickable__initFields(this_v)
     0
 NullTickable__new_0 = ->
     NullTickable__clinit()
     this_v = jnew(jcid_NullTickable, jsize_NullTickable)
     NullTickable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullTickable__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ NullTickable__s_getInstance_0 = ->
     return NullTickable__sget_SINGLETON()
     return 0
     0
-NullTickable__m_processTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+NullTickable__m_processTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     return 0
     0

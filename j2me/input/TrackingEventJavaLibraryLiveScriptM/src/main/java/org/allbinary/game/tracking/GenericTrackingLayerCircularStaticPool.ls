@@ -27,10 +27,15 @@ GenericTrackingLayerCircularStaticPool__sset_SINGLETON = (v) ->
     return v
     0
 GenericTrackingLayerCircularStaticPool__clinit = ->
+    if (GenericTrackingLayerCircularStaticPool__sinit == 2) then return jr_clinitErroneous(jcid_GenericTrackingLayerCircularStaticPool)
     if (GenericTrackingLayerCircularStaticPool__sinit != 0) then return 0
     GenericTrackingLayerCircularStaticPool__sinit := 1
-    AllBinaryLayerCircularPool__clinit()
-    GenericTrackingLayerCircularStaticPool__sv_SINGLETON := GenericTrackingLayerCircularStaticPool__new_0()
+    try
+        AllBinaryLayerCircularPool__clinit()
+        GenericTrackingLayerCircularStaticPool__sv_SINGLETON := GenericTrackingLayerCircularStaticPool__new_0()
+    catch jx_clinit
+        GenericTrackingLayerCircularStaticPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericTrackingLayerCircularStaticPool__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GenericTrackingLayerCircularStaticPool__initFields = (this_v) ->
     0
 GenericTrackingLayerCircularStaticPool__init_0 = (this_v) ->
     AllBinaryLayerCircularPool__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericTrackingLayerCircularStaticPool__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GenericTrackingLayerCircularStaticPool__new_0 = ->
     GenericTrackingLayerCircularStaticPool__clinit()
     this_v = jnew(jcid_GenericTrackingLayerCircularStaticPool, jsize_GenericTrackingLayerCircularStaticPool)
     GenericTrackingLayerCircularStaticPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GenericTrackingLayerCircularStaticPool__s_getInstance_0 = ->

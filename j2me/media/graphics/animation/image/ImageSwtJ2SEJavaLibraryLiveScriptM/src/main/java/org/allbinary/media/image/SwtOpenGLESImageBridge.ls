@@ -3,9 +3,14 @@
 # jclass SwtOpenGLESImageBridge extends Object
 SwtOpenGLESImageBridge__sinit = 0
 SwtOpenGLESImageBridge__clinit = ->
+    if (SwtOpenGLESImageBridge__sinit == 2) then return jr_clinitErroneous(jcid_SwtOpenGLESImageBridge)
     if (SwtOpenGLESImageBridge__sinit != 0) then return 0
     SwtOpenGLESImageBridge__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SwtOpenGLESImageBridge__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SwtOpenGLESImageBridge__initFields = (this_v) ->
@@ -13,7 +18,6 @@ SwtOpenGLESImageBridge__initFields = (this_v) ->
     0
 SwtOpenGLESImageBridge__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SwtOpenGLESImageBridge__initFields(this_v)
     return 0
     0
@@ -21,21 +25,20 @@ SwtOpenGLESImageBridge__new_0 = ->
     SwtOpenGLESImageBridge__clinit()
     this_v = jnew(jcid_SwtOpenGLESImageBridge, jsize_SwtOpenGLESImageBridge)
     SwtOpenGLESImageBridge__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SwtOpenGLESImageBridge__s_addImage_2__pOO = (p_util, p_image) ->
     SwtOpenGLESImageBridge__clinit()
     l_util = p_util
     l_image = p_image
-    return jm_addImage_1__hO(l_util, l_image)
+    return jm_addImage_1__hO__xImage(l_util, l_image)
     return 0
     0
 SwtOpenGLESImageBridge__s_isCustomScaling_2__pOO = (p_util, p_image) ->
     SwtOpenGLESImageBridge__clinit()
     l_util = p_util
     l_image = p_image
-    return jm_isCustomScaling_1__hO(l_util, l_image)
+    return jm_isCustomScaling_1__hO__xImage(l_util, l_image)
     return 0
     0
 SwtOpenGLESImageBridge__s_getOpenGLESImage_1__pO = (p_image) ->

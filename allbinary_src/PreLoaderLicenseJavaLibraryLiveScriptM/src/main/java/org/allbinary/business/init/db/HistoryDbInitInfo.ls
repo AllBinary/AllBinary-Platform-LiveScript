@@ -27,10 +27,15 @@ HistoryDbInitInfo__sset_INITFILE = (v) ->
     return v
     0
 HistoryDbInitInfo__clinit = ->
+    if (HistoryDbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_HistoryDbInitInfo)
     if (HistoryDbInitInfo__sinit != 0) then return 0
     HistoryDbInitInfo__sinit := 1
-    DbInitInfo__clinit()
-    HistoryDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_38168d987da6dcc5"))
+    try
+        DbInitInfo__clinit()
+        HistoryDbInitInfo__sv_INITFILE := jr_str(jr_lit("jls_38168d987da6dcc5"))
+    catch jx_clinit
+        HistoryDbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HistoryDbInitInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ HistoryDbInitInfo__initFields = (this_v) ->
     0
 HistoryDbInitInfo__init_0 = (this_v) ->
     DbInitInfo__init_2(this_v, HistoryDbInitInfo__uget_INITFILE(this_v), 1)
-    if (jexc != 0) then return 0
     HistoryDbInitInfo__initFields(this_v)
     return 0
     0
@@ -46,13 +50,11 @@ HistoryDbInitInfo__new_0 = ->
     HistoryDbInitInfo__clinit()
     this_v = jnew(jcid_HistoryDbInitInfo, jsize_HistoryDbInitInfo)
     HistoryDbInitInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HistoryDbInitInfo__init_1 = (this_v, p_read) ->
     l_read = p_read
     DbInitInfo__init_2(this_v, HistoryDbInitInfo__uget_INITFILE(this_v), l_read)
-    if (jexc != 0) then return 0
     HistoryDbInitInfo__initFields(this_v)
     return 0
     0
@@ -60,7 +62,6 @@ HistoryDbInitInfo__new_1 = (p_read) ->
     HistoryDbInitInfo__clinit()
     this_v = jnew(jcid_HistoryDbInitInfo, jsize_HistoryDbInitInfo)
     HistoryDbInitInfo__init_1(this_v, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

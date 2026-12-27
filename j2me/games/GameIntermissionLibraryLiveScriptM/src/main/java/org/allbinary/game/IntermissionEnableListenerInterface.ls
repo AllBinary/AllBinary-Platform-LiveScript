@@ -18,8 +18,14 @@
 # jabstract IntermissionEnableListenerInterface notifyIntermission_1
 IntermissionEnableListenerInterface__sinit = 0
 IntermissionEnableListenerInterface__clinit = ->
+    if (IntermissionEnableListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_IntermissionEnableListenerInterface)
     if (IntermissionEnableListenerInterface__sinit != 0) then return 0
     IntermissionEnableListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        IntermissionEnableListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

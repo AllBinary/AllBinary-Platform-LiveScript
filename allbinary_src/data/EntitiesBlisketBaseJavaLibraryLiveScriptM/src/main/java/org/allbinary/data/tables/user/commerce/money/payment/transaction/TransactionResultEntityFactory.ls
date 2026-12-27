@@ -28,15 +28,19 @@ TransactionResultEntityFactory__sset_instance = (v) ->
     return v
     0
 TransactionResultEntityFactory__clinit = ->
+    if (TransactionResultEntityFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransactionResultEntityFactory)
     if (TransactionResultEntityFactory__sinit != 0) then return 0
     TransactionResultEntityFactory__sinit := 1
-    Object__clinit()
-    TransactionResultEntityFactory__sv_instance := TransactionResultEntityFactory__new_0()
+    try
+        Object__clinit()
+        TransactionResultEntityFactory__sv_instance := TransactionResultEntityFactory__new_0()
+    catch jx_clinit
+        TransactionResultEntityFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransactionResultEntityFactory__initFields = (this_v) ->
     TransactionResultEntityFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransactionResultEntityFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ TransactionResultEntityFactory__s_getInstance_0 = ->
     0
 TransactionResultEntityFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransactionResultEntityFactory__initFields(this_v)
     return 0
     0
@@ -54,23 +57,22 @@ TransactionResultEntityFactory__new_0 = ->
     TransactionResultEntityFactory__clinit()
     this_v = jnew(jcid_TransactionResultEntityFactory, jsize_TransactionResultEntityFactory)
     TransactionResultEntityFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransactionResultEntityFactory__m_getTransactionResultEntityInstance_0 = (this_v) ->
-    loop
-        return TransactionResultEntity__new_0()
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return TransactionResultEntity__new_0()
+            break
+    catch jx_N72462
+        jr_caught(jx_N72462)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransactionResultEntityFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransactionResultEntityFactory_String_Exception(TransactionResultEntityFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

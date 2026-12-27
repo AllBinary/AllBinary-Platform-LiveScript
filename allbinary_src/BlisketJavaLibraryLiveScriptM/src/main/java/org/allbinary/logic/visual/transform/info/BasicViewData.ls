@@ -28,97 +28,60 @@ BasicViewData__sset_instance = (v) ->
     return v
     0
 BasicViewData__clinit = ->
+    if (BasicViewData__sinit == 2) then return jr_clinitErroneous(jcid_BasicViewData)
     if (BasicViewData__sinit != 0) then return 0
     BasicViewData__sinit := 1
-    Object__clinit()
-    BasicViewData__sv_instance := BasicViewData__new_0()
+    try
+        Object__clinit()
+        BasicViewData__sv_instance := BasicViewData__new_0()
+    catch jx_clinit
+        BasicViewData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicViewData__initFields = (this_v) ->
     BasicViewData__uset_GENERICDIR(this_v, jr_str(jr_lit("jls_d8299eed2c4b0c2e")))
-    if (jexc != 0) then return 0
     BasicViewData__uset_USERDIR(this_v, jr_concat(BasicViewData__uget_GENERICDIR(this_v), jr_str(jr_lit("jls_2e76223435734b8c"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ADDRESSDIR(this_v, jr_concat(BasicViewData__uget_USERDIR(this_v), jr_str(jr_lit("jls_236267bf8585a751"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BILLINGADDRESSDIR(this_v, jr_concat(BasicViewData__uget_ADDRESSDIR(this_v), jr_str(jr_lit("jls_c37d2d270b8089aa"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGADDRESSDIR(this_v, jr_concat(BasicViewData__uget_ADDRESSDIR(this_v), jr_str(jr_lit("jls_3497359eb17955c5"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_COMMERCEDIR(this_v, jr_concat(BasicViewData__uget_USERDIR(this_v), jr_str(jr_lit("jls_78514b101fd944a3"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_INVENTORYDIR(this_v, jr_concat(BasicViewData__uget_COMMERCEDIR(this_v), jr_str(jr_lit("jls_180ba815598fed9b"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BASKETDIR(this_v, jr_concat(BasicViewData__uget_INVENTORYDIR(this_v), jr_str(jr_lit("jls_ef58990b29fae975"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ITEMDIR(this_v, jr_concat(BasicViewData__uget_INVENTORYDIR(this_v), jr_str(jr_lit("jls_2e6048a6f4bf3b05"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_MONEYDIR(this_v, jr_concat(BasicViewData__uget_COMMERCEDIR(this_v), jr_str(jr_lit("jls_6f8a08037a0918d6"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGDIR(this_v, jr_concat(BasicViewData__uget_COMMERCEDIR(this_v), jr_str(jr_lit("jls_3497359eb17955c5"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERDIR(this_v, jr_concat(BasicViewData__uget_INVENTORYDIR(this_v), jr_str(jr_lit("jls_003a239467124e52"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDEREMAILDIR(this_v, jr_concat(BasicViewData__uget_ORDERDIR(this_v), jr_str(jr_lit("jls_fe3ac75ca15ae428"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERHISTORYDIR(this_v, jr_concat(BasicViewData__uget_ORDERDIR(this_v), jr_str(jr_lit("jls_1913c3460bc02df6"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERREVIEWDIR(this_v, jr_concat(BasicViewData__uget_ORDERDIR(this_v), jr_str(jr_lit("jls_6f381fd9c70e4ccd"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_PAYMENTDIR(this_v, jr_concat(BasicViewData__uget_MONEYDIR(this_v), jr_str(jr_lit("jls_0d9002e394ca0b08"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_GENERATIONDIR(this_v, jr_concat(BasicViewData__uget_GENERICDIR(this_v), jr_str(jr_lit("jls_89d5392a376258fc"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_PRODUCTSDIR(this_v, jr_concat(BasicViewData__uget_GENERICDIR(this_v), jr_str(jr_lit("jls_1577e3f25c2282d1"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_IGNOREXMLXSL(this_v, jr_concat(BasicViewData__uget_GENERICDIR(this_v), jr_str(jr_lit("jls_77ad6d92eba8c8c2"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_REVIEWORDERVIEWXSL(this_v, jr_concat(BasicViewData__uget_ORDERREVIEWDIR(this_v), jr_str(jr_lit("jls_9df59d0385c34a9e"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERVIEWXSL(this_v, BasicViewData__uget_REVIEWORDERVIEWXSL(this_v))
-    if (jexc != 0) then return 0
     BasicViewData__uset_INVENTORYXSL(this_v, jr_concat(BasicViewData__uget_INVENTORYDIR(this_v), jr_str(jr_lit("jls_39bb5dd3cfa52a88"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BASKETXSL(this_v, jr_concat(BasicViewData__uget_BASKETDIR(this_v), jr_str(jr_lit("jls_e18e547862da283f"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_CHECKOUTBASKETXSL(this_v, jr_concat(BasicViewData__uget_BASKETDIR(this_v), jr_str(jr_lit("jls_6ce2e0daf332c2c1"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_MINIBASKETXSL(this_v, jr_concat(BasicViewData__uget_BASKETDIR(this_v), jr_str(jr_lit("jls_8895cd301f16673b"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BILLINGADDRESSCHANGEFORMXSL(this_v, jr_concat(BasicViewData__uget_BILLINGADDRESSDIR(this_v), jr_str(jr_lit("jls_4d8782d836aaabf9"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BILLINGADDRESSINPUTFORMXSL(this_v, jr_concat(BasicViewData__uget_BILLINGADDRESSDIR(this_v), jr_str(jr_lit("jls_40166c15f8cfb7e0"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_BILLINGADDRESSVIEWXSL(this_v, jr_concat(BasicViewData__uget_BILLINGADDRESSDIR(this_v), jr_str(jr_lit("jls_b394691d4a5afacd"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGADDRESSCHANGEFORMXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGADDRESSDIR(this_v), jr_str(jr_lit("jls_475340917964d1d4"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGADDRESSINPUTFORMXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGADDRESSDIR(this_v), jr_str(jr_lit("jls_fb8a92fdf18b8d11"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGADDRESSVIEWXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGADDRESSDIR(this_v), jr_str(jr_lit("jls_292ffc8f5af66215"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_NEWTAXADDRESSXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGADDRESSDIR(this_v), jr_str(jr_lit("jls_5da0efd61060e400"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_EDITTAXADDRESSXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGADDRESSDIR(this_v), jr_str(jr_lit("jls_e0a4cdcf827f0827"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SHIPPINGMETHODSXSL(this_v, jr_concat(BasicViewData__uget_SHIPPINGDIR(this_v), jr_str(jr_lit("jls_7469274f34785d7a"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERCUSTOMEREMAILVIEWXSL(this_v, jr_concat(BasicViewData__uget_ORDEREMAILDIR(this_v), jr_str(jr_lit("jls_9e922c2715bdc091"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERMANAGEREMAILVIEWXSL(this_v, jr_concat(BasicViewData__uget_ORDEREMAILDIR(this_v), jr_str(jr_lit("jls_9c644af71c59ce18"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_EDITCUSTOMERXSL(this_v, jr_concat(BasicViewData__uget_USERDIR(this_v), jr_str(jr_lit("jls_4c5423dd7050fb70"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_ORDERHISTORYXSL(this_v, jr_concat(BasicViewData__uget_ORDERHISTORYDIR(this_v), jr_str(jr_lit("jls_3d5b37c4418c986b"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_PAYMENTVIEWXSL(this_v, jr_concat(BasicViewData__uget_PAYMENTDIR(this_v), jr_str(jr_lit("jls_a8d48fd1ae7e26c1"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_SUMMARYXSL(this_v, jr_concat(BasicViewData__uget_ITEMDIR(this_v), jr_str(jr_lit("jls_effdc6e247c28cd9"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_PAYMENTGATEWAYOPTIONSXSL(this_v, jr_concat(BasicViewData__uget_PAYMENTDIR(this_v), jr_str(jr_lit("jls_4871cbfaf94772ee"))))
-    if (jexc != 0) then return 0
     BasicViewData__uset_MAKEPAYMENTVIEWXSL(this_v, jr_concat(jr_concat(BasicViewData__uget_PAYMENTDIR(this_v), jr_str(jr_lit("jls_187a799bd0b75795"))), jr_str(jr_lit("jls_1a8a35304ce1b3e4"))))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicViewData__s_getInstance_0 = ->
@@ -128,7 +91,6 @@ BasicViewData__s_getInstance_0 = ->
     0
 BasicViewData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicViewData__initFields(this_v)
     return 0
     0
@@ -136,7 +98,6 @@ BasicViewData__new_0 = ->
     BasicViewData__clinit()
     this_v = jnew(jcid_BasicViewData, jsize_BasicViewData)
     BasicViewData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

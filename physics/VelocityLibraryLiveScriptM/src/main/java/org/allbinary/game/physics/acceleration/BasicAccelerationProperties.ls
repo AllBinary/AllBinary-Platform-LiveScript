@@ -18,9 +18,14 @@
 # jfield BasicAccelerationProperties forward reverse
 BasicAccelerationProperties__sinit = 0
 BasicAccelerationProperties__clinit = ->
+    if (BasicAccelerationProperties__sinit == 2) then return jr_clinitErroneous(jcid_BasicAccelerationProperties)
     if (BasicAccelerationProperties__sinit != 0) then return 0
     BasicAccelerationProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicAccelerationProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicAccelerationProperties__initFields = (this_v) ->
@@ -30,19 +35,15 @@ BasicAccelerationProperties__init_2 = (this_v, p_forward, p_reverse) ->
     l_forward = p_forward
     l_reverse = p_reverse
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicAccelerationProperties__initFields(this_v)
     jm_setForward_1__hI(this_v, l_forward)
-    if (jexc != 0) then return 0
     jm_setReverse_1__hI(this_v, l_reverse)
-    if (jexc != 0) then return 0
     return 0
     0
 BasicAccelerationProperties__new_2 = (p_forward, p_reverse) ->
     BasicAccelerationProperties__clinit()
     this_v = jnew(jcid_BasicAccelerationProperties, jsize_BasicAccelerationProperties)
     BasicAccelerationProperties__init_2(this_v, p_forward, p_reverse)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicAccelerationProperties__m_setReverse_1__pI = (this_v, p_reverse) ->

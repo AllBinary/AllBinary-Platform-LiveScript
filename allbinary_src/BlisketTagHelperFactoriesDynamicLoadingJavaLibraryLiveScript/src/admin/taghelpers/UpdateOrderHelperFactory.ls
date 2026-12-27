@@ -37,11 +37,16 @@ UpdateOrderHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 UpdateOrderHelperFactory__clinit = ->
+    if (UpdateOrderHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_UpdateOrderHelperFactory)
     if (UpdateOrderHelperFactory__sinit != 0) then return 0
     UpdateOrderHelperFactory__sinit := 1
-    Object__clinit()
-    UpdateOrderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_17dfb209a78a6a42"))
-    UpdateOrderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_6b85d812165238c1"))
+    try
+        Object__clinit()
+        UpdateOrderHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_17dfb209a78a6a42"))
+        UpdateOrderHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_6b85d812165238c1"))
+    catch jx_clinit
+        UpdateOrderHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateOrderHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ UpdateOrderHelperFactory__initFields = (this_v) ->
     0
 UpdateOrderHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UpdateOrderHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ UpdateOrderHelperFactory__new_0 = ->
     UpdateOrderHelperFactory__clinit()
     this_v = jnew(jcid_UpdateOrderHelperFactory, jsize_UpdateOrderHelperFactory)
     UpdateOrderHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UpdateOrderHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+UpdateOrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(UpdateOrderHelperFactory__uget_FACTORYNAME(this_v), UpdateOrderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(UpdateOrderHelperFactory__uget_FACTORYNAME(this_v), UpdateOrderHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

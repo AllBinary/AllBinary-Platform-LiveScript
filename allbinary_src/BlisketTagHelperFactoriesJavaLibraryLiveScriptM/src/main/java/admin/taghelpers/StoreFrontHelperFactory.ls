@@ -18,19 +18,22 @@
 # jfield StoreFrontHelperFactory logUtil
 StoreFrontHelperFactory__sinit = 0
 StoreFrontHelperFactory__clinit = ->
+    if (StoreFrontHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontHelperFactory)
     if (StoreFrontHelperFactory__sinit != 0) then return 0
     StoreFrontHelperFactory__sinit := 1
-    TagHelperFactory__clinit()
+    try
+        TagHelperFactory__clinit()
+    catch jx_clinit
+        StoreFrontHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontHelperFactory__initFields = (this_v) ->
     StoreFrontHelperFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontHelperFactory__init_0 = (this_v) ->
     TagHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontHelperFactory__initFields(this_v)
     return 0
     0
@@ -38,23 +41,23 @@ StoreFrontHelperFactory__new_0 = ->
     StoreFrontHelperFactory__clinit()
     this_v = jnew(jcid_StoreFrontHelperFactory, jsize_StoreFrontHelperFactory)
     StoreFrontHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreFrontHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+StoreFrontHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    loop
-        return StoreFrontHelper__new_2(l_hashMap, l_pageContext)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return StoreFrontHelper__new_2(l_hashMap, l_pageContext)
+            break
+    catch jx_N69010
+        jr_caught(jx_N69010)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFrontHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(StoreFrontHelperFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFrontHelperFactory_String_Exception(StoreFrontHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(StoreFrontHelperFactory__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

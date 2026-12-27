@@ -18,19 +18,22 @@
 # jfield GLHolder isCreated
 GLHolder__sinit = 0
 GLHolder__clinit = ->
+    if (GLHolder__sinit == 2) then return jr_clinitErroneous(jcid_GLHolder)
     if (GLHolder__sinit != 0) then return 0
     GLHolder__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GLHolder__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GLHolder__initFields = (this_v) ->
     GLHolder__uset_isCreated(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 GLHolder__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GLHolder__initFields(this_v)
     return 0
     0
@@ -38,20 +41,19 @@ GLHolder__new_0 = ->
     GLHolder__clinit()
     this_v = jnew(jcid_GLHolder, jsize_GLHolder)
     GLHolder__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GLHolder__m_runOnSurfaceCreated_1__pO = (this_v, p_renderer) ->
+GLHolder__m_runOnSurfaceCreated_1__pO__xAny = (this_v, p_renderer) ->
     l_renderer = p_renderer
     return 0
     0
-GLHolder__m_runOnSurfaceChanged_3__pOII = (this_v, p_renderer, p_width, p_height) ->
+GLHolder__m_runOnSurfaceChanged_3__pOII__xAny_int_int = (this_v, p_renderer, p_width, p_height) ->
     l_renderer = p_renderer
     l_width = p_width
     l_height = p_height
     return 0
     0
-GLHolder__m_run_1__pO = (this_v, p_renderer) ->
+GLHolder__m_run_1__pO__xAny = (this_v, p_renderer) ->
     l_renderer = p_renderer
     return 0
     0

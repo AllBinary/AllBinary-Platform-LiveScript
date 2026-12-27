@@ -28,27 +28,29 @@ LicenseStrings__sset_instance = (v) ->
     return v
     0
 LicenseStrings__clinit = ->
+    if (LicenseStrings__sinit == 2) then return jr_clinitErroneous(jcid_LicenseStrings)
     if (LicenseStrings__sinit != 0) then return 0
     LicenseStrings__sinit := 1
-    Object__clinit()
-    LicenseStrings__sv_instance := LicenseStrings__new_0()
+    try
+        Object__clinit()
+        LicenseStrings__sv_instance := LicenseStrings__new_0()
+    catch jx_clinit
+        LicenseStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseStrings__initFields = (this_v) ->
     LicenseStrings__uset_LOCKED(this_v, jr_str(jr_lit("jls_ca9e9a3dde6eb1de")))
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseStrings__initFields(this_v)
     0
 LicenseStrings__new_0 = ->
     LicenseStrings__clinit()
     this_v = jnew(jcid_LicenseStrings, jsize_LicenseStrings)
     LicenseStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseStrings__s_getInstance_0 = ->

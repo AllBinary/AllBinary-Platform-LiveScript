@@ -14,29 +14,30 @@ GameAdStateFactory__sset_instance = (v) ->
     return v
     0
 GameAdStateFactory__clinit = ->
+    if (GameAdStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameAdStateFactory)
     if (GameAdStateFactory__sinit != 0) then return 0
     GameAdStateFactory__sinit := 1
-    Object__clinit()
-    GameAdStateFactory__sv_instance := GameAdStateFactory__new_0()
+    try
+        Object__clinit()
+        GameAdStateFactory__sv_instance := GameAdStateFactory__new_0()
+    catch jx_clinit
+        GameAdStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameAdStateFactory__initFields = (this_v) ->
     GameAdStateFactory__uset_gameAdStateArray(this_v, jr_arrayOfL([GameAdState__new_1(AppNameLicensingAdConfiguration__new_0())]))
-    if (jexc != 0) then return 0
     GameAdStateFactory__uset_gameAdState(this_v, jr_aget(GameAdStateFactory__uget_gameAdStateArray(this_v), 0))
-    if (jexc != 0) then return 0
     return 0
     0
 GameAdStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameAdStateFactory__initFields(this_v)
     0
 GameAdStateFactory__new_0 = ->
     GameAdStateFactory__clinit()
     this_v = jnew(jcid_GameAdStateFactory, jsize_GameAdStateFactory)
     GameAdStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameAdStateFactory__s_getInstance_0 = ->
@@ -48,10 +49,9 @@ GameAdStateFactory__m_getCurrentInstance_0 = (this_v) ->
     return GameAdStateFactory__uget_gameAdState(this_v)
     return 0
     0
-GameAdStateFactory__m_getInstanceForApp_1__pO = (this_v, p_softwareInformation) ->
+GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation = (this_v, p_softwareInformation) ->
     l_softwareInformation = p_softwareInformation
     GameAdStateFactory__uset_gameAdState(this_v, jr_aget(GameAdStateFactory__uget_gameAdStateArray(this_v), 0))
-    if (jexc != 0) then return 0
     return jr_aget(GameAdStateFactory__uget_gameAdStateArray(this_v), 0)
     return 0
     0

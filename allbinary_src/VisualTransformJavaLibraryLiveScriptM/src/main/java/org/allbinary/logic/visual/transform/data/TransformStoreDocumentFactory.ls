@@ -17,9 +17,14 @@
 # jclass TransformStoreDocumentFactory extends Object
 TransformStoreDocumentFactory__sinit = 0
 TransformStoreDocumentFactory__clinit = ->
+    if (TransformStoreDocumentFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformStoreDocumentFactory)
     if (TransformStoreDocumentFactory__sinit != 0) then return 0
     TransformStoreDocumentFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformStoreDocumentFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformStoreDocumentFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TransformStoreDocumentFactory__initFields = (this_v) ->
     0
 TransformStoreDocumentFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformStoreDocumentFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TransformStoreDocumentFactory__new_0 = ->
     TransformStoreDocumentFactory__clinit()
     this_v = jnew(jcid_TransformStoreDocumentFactory, jsize_TransformStoreDocumentFactory)
     TransformStoreDocumentFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformStoreDocumentFactory__s_getInstance_2__pOO = (p_pageContext, p_weblisketSession) ->

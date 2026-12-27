@@ -18,9 +18,14 @@
 # jfield SensorAction name
 SensorAction__sinit = 0
 SensorAction__clinit = ->
+    if (SensorAction__sinit == 2) then return jr_clinitErroneous(jcid_SensorAction)
     if (SensorAction__sinit != 0) then return 0
     SensorAction__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SensorAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SensorAction__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SensorAction__initFields = (this_v) ->
 SensorAction__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SensorAction__initFields(this_v)
     SensorAction__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ SensorAction__new_1 = (p_name) ->
     SensorAction__clinit()
     this_v = jnew(jcid_SensorAction, jsize_SensorAction)
     SensorAction__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

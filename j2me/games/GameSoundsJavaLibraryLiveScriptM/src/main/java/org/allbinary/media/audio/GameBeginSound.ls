@@ -27,10 +27,15 @@ GameBeginSound__sset_soundInterface = (v) ->
     return v
     0
 GameBeginSound__clinit = ->
+    if (GameBeginSound__sinit == 2) then return jr_clinitErroneous(jcid_GameBeginSound)
     if (GameBeginSound__sinit != 0) then return 0
     GameBeginSound__sinit := 1
-    CompositeSound__clinit()
-    GameBeginSound__sv_soundInterface := GameBeginSound__new_0()
+    try
+        CompositeSound__clinit()
+        GameBeginSound__sv_soundInterface := GameBeginSound__new_0()
+    catch jx_clinit
+        GameBeginSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameBeginSound__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GameBeginSound__initFields = (this_v) ->
     0
 GameBeginSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_98661dbe91e09830")))
-    if (jexc != 0) then return 0
     GameBeginSound__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GameBeginSound__new_0 = ->
     GameBeginSound__clinit()
     this_v = jnew(jcid_GameBeginSound, jsize_GameBeginSound)
     GameBeginSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameBeginSound__s_getInstance_0 = ->

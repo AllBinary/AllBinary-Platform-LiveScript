@@ -18,9 +18,14 @@
 # jfield ImageColorRangeResults colorRangeInterface matchingPixelsChecked totalPixelsChecked
 ImageColorRangeResults__sinit = 0
 ImageColorRangeResults__clinit = ->
+    if (ImageColorRangeResults__sinit == 2) then return jr_clinitErroneous(jcid_ImageColorRangeResults)
     if (ImageColorRangeResults__sinit != 0) then return 0
     ImageColorRangeResults__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageColorRangeResults__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageColorRangeResults__initFields = (this_v) ->
@@ -28,24 +33,21 @@ ImageColorRangeResults__initFields = (this_v) ->
     0
 ImageColorRangeResults__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageColorRangeResults__initFields(this_v)
-    jm_setColorRangeInterface_1__hO(this_v, ColorRange__new_0())
-    if (jexc != 0) then return 0
+    jm_setColorRangeInterface_1__hO__xColorRangeInterface(this_v, ColorRange__new_0())
     return 0
     0
 ImageColorRangeResults__new_0 = ->
     ImageColorRangeResults__clinit()
     this_v = jnew(jcid_ImageColorRangeResults, jsize_ImageColorRangeResults)
     ImageColorRangeResults__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageColorRangeResults__m_getColorRangeInterface_0 = (this_v) ->
     return ImageColorRangeResults__uget_colorRangeInterface(this_v)
     return 0
     0
-ImageColorRangeResults__m_setColorRangeInterface_1__pO = (this_v, p_colorRangeInterface) ->
+ImageColorRangeResults__m_setColorRangeInterface_1__pO__xColorRangeInterface = (this_v, p_colorRangeInterface) ->
     l_colorRangeInterface = p_colorRangeInterface
     ImageColorRangeResults__uset_colorRangeInterface(this_v, l_colorRangeInterface)
     return 0
@@ -77,7 +79,7 @@ ImageColorRangeResults__m_setTotalPixelsChecked_1__pL = (this_v, p_totalPixelsCh
     return 0
     0
 ImageColorRangeResults__m_getPercent_0 = (this_v) ->
-    return (jr_f32((jr_f32(jm_getMatchingPixelsChecked_0(this_v)) / jr_f32(jm_getTotalPixelsChecked_0(this_v)))))
+    return (jr_f32((jr_f32(jm_getMatchingPixelsChecked_0(this_v)) / jl2d(jr_f32(jm_getTotalPixelsChecked_0(this_v))))))
     return 0
     0
 

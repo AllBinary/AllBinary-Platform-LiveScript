@@ -76,8 +76,14 @@
 # jabstract ItemInterface getTotal_0
 ItemInterface__sinit = 0
 ItemInterface__clinit = ->
+    if (ItemInterface__sinit == 2) then return jr_clinitErroneous(jcid_ItemInterface)
     if (ItemInterface__sinit != 0) then return 0
     ItemInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ItemInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

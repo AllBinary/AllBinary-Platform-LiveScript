@@ -18,9 +18,14 @@
 # jfield ProgressPaintable progressCanvas
 ProgressPaintable__sinit = 0
 ProgressPaintable__clinit = ->
+    if (ProgressPaintable__sinit == 2) then return jr_clinitErroneous(jcid_ProgressPaintable)
     if (ProgressPaintable__sinit != 0) then return 0
     ProgressPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        ProgressPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProgressPaintable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ProgressPaintable__initFields = (this_v) ->
 ProgressPaintable__init_1 = (this_v, p_progressCanvas) ->
     l_progressCanvas = p_progressCanvas
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     ProgressPaintable__initFields(this_v)
     ProgressPaintable__uset_progressCanvas(this_v, l_progressCanvas)
     return 0
@@ -38,13 +42,11 @@ ProgressPaintable__new_1 = (p_progressCanvas) ->
     ProgressPaintable__clinit()
     this_v = jnew(jcid_ProgressPaintable, jsize_ProgressPaintable)
     ProgressPaintable__init_1(this_v, p_progressCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
-ProgressPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+ProgressPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint2_1__hO(ProgressPaintable__uget_progressCanvas(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint2_1__hO__xGraphics(ProgressPaintable__uget_progressCanvas(this_v), l_graphics)
     return 0
     0
 

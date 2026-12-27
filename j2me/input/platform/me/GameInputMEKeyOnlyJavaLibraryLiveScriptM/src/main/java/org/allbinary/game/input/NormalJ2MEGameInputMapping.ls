@@ -17,9 +17,14 @@
 # jclass NormalJ2MEGameInputMapping extends J2MEGameInputMapping
 NormalJ2MEGameInputMapping__sinit = 0
 NormalJ2MEGameInputMapping__clinit = ->
+    if (NormalJ2MEGameInputMapping__sinit == 2) then return jr_clinitErroneous(jcid_NormalJ2MEGameInputMapping)
     if (NormalJ2MEGameInputMapping__sinit != 0) then return 0
     NormalJ2MEGameInputMapping__sinit := 1
-    J2MEGameInputMapping__clinit()
+    try
+        J2MEGameInputMapping__clinit()
+    catch jx_clinit
+        NormalJ2MEGameInputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NormalJ2MEGameInputMapping__initFields = (this_v) ->
@@ -27,14 +32,12 @@ NormalJ2MEGameInputMapping__initFields = (this_v) ->
     0
 NormalJ2MEGameInputMapping__init_0 = (this_v) ->
     J2MEGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return NormalJ2MEGameInputMapping__initFields(this_v)
     0
 NormalJ2MEGameInputMapping__new_0 = ->
     NormalJ2MEGameInputMapping__clinit()
     this_v = jnew(jcid_NormalJ2MEGameInputMapping, jsize_NormalJ2MEGameInputMapping)
     NormalJ2MEGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NormalJ2MEGameInputMapping__m_getDefault_0 = (this_v) ->

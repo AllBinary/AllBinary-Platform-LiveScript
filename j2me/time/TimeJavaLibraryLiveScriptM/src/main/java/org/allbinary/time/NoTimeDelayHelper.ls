@@ -27,10 +27,15 @@ NoTimeDelayHelper__sset_SINGLETON = (v) ->
     return v
     0
 NoTimeDelayHelper__clinit = ->
+    if (NoTimeDelayHelper__sinit == 2) then return jr_clinitErroneous(jcid_NoTimeDelayHelper)
     if (NoTimeDelayHelper__sinit != 0) then return 0
     NoTimeDelayHelper__sinit := 1
-    TimeDelayHelper__clinit()
-    NoTimeDelayHelper__sv_SINGLETON := NoTimeDelayHelper__new_0()
+    try
+        TimeDelayHelper__clinit()
+        NoTimeDelayHelper__sv_SINGLETON := NoTimeDelayHelper__new_0()
+    catch jx_clinit
+        NoTimeDelayHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoTimeDelayHelper__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NoTimeDelayHelper__initFields = (this_v) ->
     0
 NoTimeDelayHelper__init_0 = (this_v) ->
     TimeDelayHelper__init_1(this_v, 0)
-    if (jexc != 0) then return 0
     NoTimeDelayHelper__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ NoTimeDelayHelper__new_0 = ->
     NoTimeDelayHelper__clinit()
     this_v = jnew(jcid_NoTimeDelayHelper, jsize_NoTimeDelayHelper)
     NoTimeDelayHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoTimeDelayHelper__m_isTimeTNT_0 = (this_v) ->

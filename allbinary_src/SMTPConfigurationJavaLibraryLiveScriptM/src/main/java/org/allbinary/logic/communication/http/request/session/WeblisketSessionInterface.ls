@@ -41,8 +41,14 @@
 # jabstract WeblisketSessionInterface setUserName_1
 WeblisketSessionInterface__sinit = 0
 WeblisketSessionInterface__clinit = ->
+    if (WeblisketSessionInterface__sinit == 2) then return jr_clinitErroneous(jcid_WeblisketSessionInterface)
     if (WeblisketSessionInterface__sinit != 0) then return 0
     WeblisketSessionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        WeblisketSessionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

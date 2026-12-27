@@ -18,20 +18,23 @@
 # jfield CustomizersValidationView logUtil
 CustomizersValidationView__sinit = 0
 CustomizersValidationView__clinit = ->
+    if (CustomizersValidationView__sinit == 2) then return jr_clinitErroneous(jcid_CustomizersValidationView)
     if (CustomizersValidationView__sinit != 0) then return 0
     CustomizersValidationView__sinit := 1
-    CustomizersView__clinit()
+    try
+        CustomizersView__clinit()
+    catch jx_clinit
+        CustomizersValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomizersValidationView__initFields = (this_v) ->
     CustomizersValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CustomizersValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     CustomizersView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     CustomizersValidationView__initFields(this_v)
     return 0
     0
@@ -39,45 +42,46 @@ CustomizersValidationView__new_1 = (p_transformInfoInterface) ->
     CustomizersValidationView__clinit()
     this_v = jnew(jcid_CustomizersValidationView, jsize_CustomizersValidationView)
     CustomizersValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 CustomizersValidationView__m_isValid_0 = (this_v) ->
-    loop
-        if ((if (jm_size_0(CustomizersValidationView__uget_customizersVector(this_v)) > 0) then 1 else 0) != 0)
-            return 1
-        else
-            return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (jm_size_0(CustomizersValidationView__uget_customizersVector(this_v)) > 0) then 1 else 0) != 0)
+                return 1
+            else
+                return 0
+            break
+    catch jx_N71222
+        jr_caught(jx_N71222)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CustomizersValidationView_String_Exception(CustomizersValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CustomizersValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        return jr_str(jr_lit("jls_cde3046d56f651cc"))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jr_str(jr_lit("jls_cde3046d56f651cc"))
+            break
+    catch jx_N71515
+        jr_caught(jx_N71515)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CustomizersValidationView_String_Exception(CustomizersValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CustomizersValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-CustomizersValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+CustomizersValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

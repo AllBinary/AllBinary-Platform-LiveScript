@@ -18,8 +18,14 @@
 # jabstract GameNotificationListenerInterface onGameNotificationEvent_1
 GameNotificationListenerInterface__sinit = 0
 GameNotificationListenerInterface__clinit = ->
+    if (GameNotificationListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameNotificationListenerInterface)
     if (GameNotificationListenerInterface__sinit != 0) then return 0
     GameNotificationListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameNotificationListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

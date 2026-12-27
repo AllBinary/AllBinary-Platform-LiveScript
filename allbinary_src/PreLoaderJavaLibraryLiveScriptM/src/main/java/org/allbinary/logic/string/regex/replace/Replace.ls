@@ -18,66 +18,57 @@
 # jfield Replace logUtil j2seUtil REPLACERS_ ALL FOUND_KEY hashMap
 Replace__sinit = 0
 Replace__clinit = ->
+    if (Replace__sinit == 2) then return jr_clinitErroneous(jcid_Replace)
     if (Replace__sinit != 0) then return 0
     Replace__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Replace__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Replace__initFields = (this_v) ->
     Replace__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     Replace__uset_j2seUtil(this_v, J2SEUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     Replace__uset_REPLACERS_(this_v, jr_str(jr_lit("jls_8d18efccf0de2e08")))
-    if (jexc != 0) then return 0
     Replace__uset_ALL(this_v, jr_str(jr_lit("jls_24c45144f6dc05b8")))
-    if (jexc != 0) then return 0
     Replace__uset_FOUND_KEY(this_v, jr_str(jr_lit("jls_40c7986f5af7e004")))
-    if (jexc != 0) then return 0
     return 0
     0
 Replace__init_2 = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Replace__initFields(this_v)
     Replace__uset_hashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(Replace__uget_hashMap(this_v), jr_arrayOfL([l_key]), jr_arrayOfL([l_value]))
-    if (jexc != 0) then return 0
+    jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap(this_v), jr_arrayOfL([l_key]), jr_arrayOfL([l_value]))
     return 0
     0
 Replace__new_2 = (p_key, p_value) ->
     Replace__clinit()
     this_v = jnew(jcid_Replace, jsize_Replace)
     Replace__init_2(this_v, p_key, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
 Replace__init_b_2 = (this_v, p_keys, p_values) ->
     l_keys = p_keys
     l_values = p_values
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Replace__initFields(this_v)
     Replace__uset_hashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_put_2__hAA(Replace__uget_hashMap(this_v), l_keys, l_values)
-    if (jexc != 0) then return 0
+    jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap(this_v), l_keys, l_values)
     return 0
     0
 Replace__new_b_2 = (p_keys, p_values) ->
     Replace__clinit()
     this_v = jnew(jcid_Replace, jsize_Replace)
     Replace__init_b_2(this_v, p_keys, p_values)
-    if (jexc != 0) then return 0
     return this_v
     0
 Replace__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Replace__initFields(this_v)
     Replace__uset_hashMap(this_v, l_hashMap)
     return 0
@@ -86,7 +77,6 @@ Replace__new_1 = (p_hashMap) ->
     Replace__clinit()
     this_v = jnew(jcid_Replace, jsize_Replace)
     Replace__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 Replace__m_all_1__pS = (this_v, p_replace) ->
@@ -98,23 +88,19 @@ Replace__m_upTo_2__pSI = (this_v, p_replace, p_total) ->
     l_replace = p_replace
     l_total = p_total
     l_newStringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_totalNumberOfReplaces = 0
     l_keys = 0
     l_values = 0
-    l_keyArray = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this_v), Replace__uget_hashMap(this_v))
-    if (jexc != 0) then return 0
+    l_keyArray = jm_getHashMapAsArray_1__hO__xHashMap(Replace__uget_j2seUtil(this_v), Replace__uget_hashMap(this_v))
     l_size = jr_alen(l_keyArray)
     l_index2 = 0
-    jfirst_N70836 = 1
+    jfirst_N71139 = 1
     loop
-        if (!(jfirst_N70836 != 0)) then l_index2 = ji((l_index2 + 1))
-        jfirst_N70836 = 0
+        if (!(jfirst_N71139 != 0)) then l_index2 = ji((l_index2 + 1))
+        jfirst_N71139 = 0
         if (!((if (l_index2 < l_size) then 1 else 0) != 0)) then break
         l_keys = jr_aget(l_keyArray, l_index2)
-        if (jexc != 0) then break
-        l_values = jm_get_1__hA(Replace__uget_hashMap(this_v), l_keys)
-        if (jexc != 0) then break
+        l_values = jm_get_1__hA__xStringA(Replace__uget_hashMap(this_v), l_keys)
         l_foundTotal = 0
         l_index = 0
         l_nextKey = 0
@@ -123,144 +109,96 @@ Replace__m_upTo_2__pSI = (this_v, p_replace, p_total) ->
         l_begin2 = 0
         while ((if (l_index < jm_length_0(l_replace)) then 1 else 0) != 0)
             l_begin = jm_indexOf_2__hSI(l_replace, jr_aget(l_keys, 0), l_index)
-            if (jexc != 0) then break
-            if ((if (l_begin != ((0 - 1))) then 1 else 0) != 0)
+            if ((if (l_begin != (0 - 1)) then 1 else 0) != 0)
                 l_foundTotal = jladd(l_foundTotal, 1)
-                if ((if (jlrem(l_foundTotal, 100) == 0) then 1 else 0) != 0)
-                    jr_println(jr_concat(Replace__uget_FOUND_KEY(this_v), jr_strOfLong(l_foundTotal)))
-                    if (jexc != 0) then break
+                if ((if (jlrem(l_foundTotal, 100) == 0) then 1 else 0) != 0) then jr_println(jr_concat(Replace__uget_FOUND_KEY(this_v), jr_strOfLong(l_foundTotal)))
                 l_nextKey = jr_aget(l_keys, 0)
-                if (jexc != 0) then break
                 l_end = ji((l_begin + jm_length_0(l_nextKey)))
-                if (jexc != 0) then break
                 jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin))
-                if (jexc != 0) then break
                 jm_append_1__hS(l_newStringBuffer, jr_aget(l_values, 0))
-                if (jexc != 0) then break
                 l_index = jm_length_0(l_newStringBuffer)
-                if (jexc != 0) then break
                 jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end, jm_length_0(l_replace)))
-                if (jexc != 0) then break
                 l_replace = jm_toString_0(l_newStringBuffer)
-                if (jexc != 0) then break
                 if ((if (jr_alen(l_keys) > 1) then 1 else 0) != 0)
                     l_nextSecondKey = jr_aget(l_keys, 1)
-                    if (jexc != 0) then break
                     l_begin2 = jm_indexOf_2__hSI(l_replace, l_nextSecondKey, l_index)
-                    if (jexc != 0) then break
-                    if ((if (l_begin2 != ((0 - 1))) then 1 else 0) != 0)
+                    if ((if (l_begin2 != (0 - 1)) then 1 else 0) != 0)
                         l_end2 = ji((l_begin2 + jm_length_0(l_nextSecondKey)))
-                        if (jexc != 0) then break
                         jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer))
-                        if (jexc != 0) then break
                         jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin2))
-                        if (jexc != 0) then break
                         jm_append_1__hS(l_newStringBuffer, jr_aget(l_values, 1))
-                        if (jexc != 0) then break
                         l_index = jm_length_0(l_newStringBuffer)
-                        if (jexc != 0) then break
                         jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end2, jm_length_0(l_replace)))
-                        if (jexc != 0) then break
                         l_replace = jm_toString_0(l_newStringBuffer)
-                        if (jexc != 0) then break
                 l_totalNumberOfReplaces = ji((l_totalNumberOfReplaces + 1))
                 if ((if (((if (l_total != Integer__sget_MIN_VALUE()) then 1 else 0) != 0) && ((if (l_totalNumberOfReplaces >= l_total) then 1 else 0) != 0)) then 1 else 0) != 0) then break
             else
                 break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     if ((if (l_totalNumberOfReplaces > 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_19e3779fc58e8bdd")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_Replace_String(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_19e3779fc58e8bdd")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v))
     return l_replace
     return 0
     0
 Replace__m_line_1__pS = (this_v, p_replace) ->
     l_replace = p_replace
     l_newStringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_totalNumberOfReplaces = 0
     l_key = 0
     l_value = 0
-    l_keyArray = jm_getHashMapAsArray_1__hO(Replace__uget_j2seUtil(this_v), Replace__uget_hashMap(this_v))
-    if (jexc != 0) then return 0
+    l_keyArray = jm_getHashMapAsArray_1__hO__xHashMap(Replace__uget_j2seUtil(this_v), Replace__uget_hashMap(this_v))
     l_size = jr_alen(l_keyArray)
     l_index2 = 0
-    jfirst_N72844 = 1
+    jfirst_N73147 = 1
     loop
-        if (!(jfirst_N72844 != 0)) then l_index2 = ji((l_index2 + 1))
-        jfirst_N72844 = 0
+        if (!(jfirst_N73147 != 0)) then l_index2 = ji((l_index2 + 1))
+        jfirst_N73147 = 0
         if (!((if (l_index2 < l_size) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_keyArray, l_index2)
-        if (jexc != 0) then break
         l_value = jm_get_1__hS(Replace__uget_hashMap(this_v), l_key)
-        if (jexc != 0) then break
         l_index = 0
         while ((if (l_index < jm_length_0(l_replace)) then 1 else 0) != 0)
             jm_delete_2__hII(l_newStringBuffer, 0, jm_length_0(l_newStringBuffer))
-            if (jexc != 0) then break
             l_begin = jm_indexOf_2__hSI(l_replace, l_key, l_index)
-            if (jexc != 0) then break
-            if ((if (l_begin != ((0 - 1))) then 1 else 0) != 0)
+            if ((if (l_begin != (0 - 1)) then 1 else 0) != 0)
                 jr_println(Replace__uget_FOUND_KEY(this_v))
-                if (jexc != 0) then break
                 l_end = ji((String__m_indexOfChar_2(l_replace, 10, ji((l_begin + jm_length_0(l_key)))) + 1))
-                if (jexc != 0) then break
                 if ((if (l_end >= 0) then 1 else 0) != 0)
                     jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, 0, l_begin))
-                    if (jexc != 0) then break
                     l_index = jm_length_0(l_newStringBuffer)
-                    if (jexc != 0) then break
                     jm_append_1__hS(l_newStringBuffer, jm_substring_2__hII(l_replace, l_end, jm_length_0(l_replace)))
-                    if (jexc != 0) then break
                     l_replace = jm_toString_0(l_newStringBuffer)
-                    if (jexc != 0) then break
                     l_totalNumberOfReplaces = ji((l_totalNumberOfReplaces + 1))
             else
                 break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_19e3779fc58e8bdd")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_Replace_String(Replace__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_19e3779fc58e8bdd")), jr_strOfLong(l_totalNumberOfReplaces)), this_v, Replace__uget_ALL(this_v))
     return l_replace
     return 0
     0
 Replace__s_main_1__pA = (p_args) ->
     Replace__clinit()
     l_args = p_args
-    loop
-        l_stringUtil = StringUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_appUrlGlobals = AppUrlGlobals__new_0()
-        if (jexc != 0) then break
-        jm_setWebappPath_1__hS(l_appUrlGlobals, jr_str(jr_lit("jls_c1bd4814d956160a")))
-        if (jexc != 0) then break
-        URLGLOBALS__s_init_1__hO(l_appUrlGlobals)
-        if (jexc != 0) then break
-        l_testString = jr_str(jr_lit("jls_0687d40150acb5ec"))
-        l_replace = Replace__new_2(jr_str(jr_lit("jls_5b6f36a1e5fefd63")), jr_str(jr_lit("jls_1efdd68609f4f14b")))
-        if (jexc != 0) then break
-        jr_println(jr_concat(jr_str(jr_lit("jls_fc2bffc934b2423d")), l_testString))
-        if (jexc != 0) then break
-        l_testString = jm_all_1__hS(l_replace, l_testString)
-        if (jexc != 0) then break
-        jr_println(jr_concat(jr_str(jr_lit("jls_9164199dac7e02d6")), l_testString))
-        if (jexc != 0) then break
-        l_replaceCat = Replace__new_2(jr_str(jr_lit("jls_1efdd68609f4f14b")), jgetf_EMPTY_STRING(l_stringUtil))
-        if (jexc != 0) then break
-        l_testString = jm_all_1__hS(l_replaceCat, l_testString)
-        if (jexc != 0) then break
-        jr_println(jr_concat(jr_str(jr_lit("jls_9164199dac7e02d6")), l_testString))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringUtil = StringUtil__s_getInstance_0()
+            l_appUrlGlobals = AppUrlGlobals__new_0()
+            jm_setWebappPath_1__hS(l_appUrlGlobals, jr_str(jr_lit("jls_c1bd4814d956160a")))
+            URLGLOBALS__s_init_1__hO__xAppUrlGlobals(l_appUrlGlobals)
+            l_testString = jr_str(jr_lit("jls_0687d40150acb5ec"))
+            l_replace = Replace__new_2(jr_str(jr_lit("jls_5b6f36a1e5fefd63")), jr_str(jr_lit("jls_1efdd68609f4f14b")))
+            jr_println(jr_concat(jr_str(jr_lit("jls_fc2bffc934b2423d")), l_testString))
+            l_testString = jm_all_1__hS(l_replace, l_testString)
+            jr_println(jr_concat(jr_str(jr_lit("jls_9164199dac7e02d6")), l_testString))
+            l_replaceCat = Replace__new_2(jr_str(jr_lit("jls_1efdd68609f4f14b")), jgetf_EMPTY_STRING(l_stringUtil))
+            l_testString = jm_all_1__hS(l_replaceCat, l_testString)
+            jr_println(jr_concat(jr_str(jr_lit("jls_9164199dac7e02d6")), l_testString))
+            break
+    catch jx_N74104
+        jr_caught(jx_N74104)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

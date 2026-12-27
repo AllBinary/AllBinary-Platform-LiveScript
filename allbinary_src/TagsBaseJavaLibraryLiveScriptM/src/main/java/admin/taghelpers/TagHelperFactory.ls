@@ -18,33 +18,34 @@
 # jfield TagHelperFactory commonStrings
 TagHelperFactory__sinit = 0
 TagHelperFactory__clinit = ->
+    if (TagHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_TagHelperFactory)
     if (TagHelperFactory__sinit != 0) then return 0
     TagHelperFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TagHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TagHelperFactory__initFields = (this_v) ->
     TagHelperFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TagHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TagHelperFactory__initFields(this_v)
     0
 TagHelperFactory__new_0 = ->
     TagHelperFactory__clinit()
     this_v = jnew(jcid_TagHelperFactory, jsize_TagHelperFactory)
     TagHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TagHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+TagHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

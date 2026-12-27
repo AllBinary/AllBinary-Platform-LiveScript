@@ -10,9 +10,14 @@
 # jfield TouchButtonResource RESOURCE HINT
 TouchButtonResource__sinit = 0
 TouchButtonResource__clinit = ->
+    if (TouchButtonResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonResource)
     if (TouchButtonResource__sinit != 0) then return 0
     TouchButtonResource__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TouchButtonResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonResource__initFields = (this_v) ->
@@ -22,7 +27,6 @@ TouchButtonResource__init_2 = (this_v, p_resource, p_hint) ->
     l_resource = p_resource
     l_hint = p_hint
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchButtonResource__initFields(this_v)
     TouchButtonResource__uset_RESOURCE(this_v, l_resource)
     TouchButtonResource__uset_HINT(this_v, l_hint)
@@ -32,7 +36,6 @@ TouchButtonResource__new_2 = (p_resource, p_hint) ->
     TouchButtonResource__clinit()
     this_v = jnew(jcid_TouchButtonResource, jsize_TouchButtonResource)
     TouchButtonResource__init_2(this_v, p_resource, p_hint)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -21,8 +21,14 @@
 # jabstract ProfileActionScriptInputInterface setTime_1
 ProfileActionScriptInputInterface__sinit = 0
 ProfileActionScriptInputInterface__clinit = ->
+    if (ProfileActionScriptInputInterface__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptInputInterface)
     if (ProfileActionScriptInputInterface__sinit != 0) then return 0
     ProfileActionScriptInputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ProfileActionScriptInputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,31 +28,31 @@ InventorySearchProductUtil__sset_instance = (v) ->
     return v
     0
 InventorySearchProductUtil__clinit = ->
+    if (InventorySearchProductUtil__sinit == 2) then return jr_clinitErroneous(jcid_InventorySearchProductUtil)
     if (InventorySearchProductUtil__sinit != 0) then return 0
     InventorySearchProductUtil__sinit := 1
-    Object__clinit()
-    InventorySearchProductUtil__sv_instance := InventorySearchProductUtil__new_0()
+    try
+        Object__clinit()
+        InventorySearchProductUtil__sv_instance := InventorySearchProductUtil__new_0()
+    catch jx_clinit
+        InventorySearchProductUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventorySearchProductUtil__initFields = (this_v) ->
     InventorySearchProductUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InventorySearchProductUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     InventorySearchProductUtil__uset_ITEM_NOT_FOUND(this_v, jr_str(jr_lit("jls_bda43f06cd28ec01")))
-    if (jexc != 0) then return 0
     return 0
     0
 InventorySearchProductUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InventorySearchProductUtil__initFields(this_v)
     0
 InventorySearchProductUtil__new_0 = ->
     InventorySearchProductUtil__clinit()
     this_v = jnew(jcid_InventorySearchProductUtil, jsize_InventorySearchProductUtil)
     InventorySearchProductUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventorySearchProductUtil__s_getInstance_0 = ->
@@ -60,37 +60,31 @@ InventorySearchProductUtil__s_getInstance_0 = ->
     return InventorySearchProductUtil__sget_instance()
     return 0
     0
-InventorySearchProductUtil__m_getProduct_3__pOOS = (this_v, p_abeClientInformation, p_searchRequest, p_product) ->
+InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String = (this_v, p_abeClientInformation, p_searchRequest, p_product) ->
     l_abeClientInformation = p_abeClientInformation
     l_searchRequest = p_searchRequest
     l_product = p_product
-    loop
-        l_inventoryEntityInterface = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
-        if (jexc != 0) then break
-        l_itemInterface = jm_getItem_1__hS(l_inventoryEntityInterface, l_product)
-        if (jexc != 0) then break
-        if ((if (l_itemInterface != 0) then 1 else 0) != 0)
-            l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO(l_searchRequest)
-            if (jexc != 0) then break
-            jm_appendChild_1__hU(jm_getBaseNode_0(l_viewDocumentInterface), jm_toXmlNode_1__hU(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)))
-            if (jexc != 0) then break
-            l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(l_viewDocumentInterface))
-            if (jexc != 0) then break
-            l_outputStr = jm_translate_1__hS(StoreTransformer__new_2(l_abeClientInformation, TransformInfoHttpSearch__new_1(l_searchRequest)), l_success)
-            if (jexc != 0) then break
-            return l_outputStr
-        else
-            return InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_inventoryEntityInterface = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+            l_itemInterface = jm_getItem_1__hS(l_inventoryEntityInterface, l_product)
+            if ((if (l_itemInterface != 0) then 1 else 0) != 0)
+                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest(l_searchRequest)
+                jm_appendChild_1__hO__xNode(jm_getBaseNode_0(l_viewDocumentInterface), jm_toXmlNode_1__hO__xDocument(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), jm_getDoc_0(l_viewDocumentInterface)))
+                l_success = XmlDocumentHelper__s_toString_1__hO__xDocument(jm_getDoc_0(l_viewDocumentInterface))
+                l_outputStr = jm_translate_1__hS(StoreTransformer__new_2(l_abeClientInformation, TransformInfoHttpSearch__new_1(l_searchRequest)), l_success)
+                return l_outputStr
+            else
+                return InventorySearchProductUtil__uget_ITEM_NOT_FOUND(this_v)
+            break
+    catch jx_N77006
+        jr_caught(jx_N77006)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil(this_v), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_9e6ed33f3a67eb81")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InventorySearchProductUtil_String_Exception(InventorySearchProductUtil__uget_logUtil(this_v), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_9e6ed33f3a67eb81")), l_e)
         jthrow(Exception__new_1(jr_str(jr_lit("jls_e601684089de8ba7"))))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

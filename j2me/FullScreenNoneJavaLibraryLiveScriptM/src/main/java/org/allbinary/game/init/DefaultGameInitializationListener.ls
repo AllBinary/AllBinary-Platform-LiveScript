@@ -18,73 +18,64 @@
 # jfield DefaultGameInitializationListener logUtil swtJOGLProcessor firstTime
 DefaultGameInitializationListener__sinit = 0
 DefaultGameInitializationListener__clinit = ->
+    if (DefaultGameInitializationListener__sinit == 2) then return jr_clinitErroneous(jcid_DefaultGameInitializationListener)
     if (DefaultGameInitializationListener__sinit != 0) then return 0
     DefaultGameInitializationListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DefaultGameInitializationListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DefaultGameInitializationListener__initFields = (this_v) ->
     DefaultGameInitializationListener__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     DefaultGameInitializationListener__uset_swtJOGLProcessor(this_v, SWTJOGLProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     DefaultGameInitializationListener__uset_firstTime(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 DefaultGameInitializationListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DefaultGameInitializationListener__initFields(this_v)
     l_gameInitializedEventHandler = GameInitializedEventHandler__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_removeAllListeners_0(l_gameInitializedEventHandler)
-    if (jexc != 0) then return 0
-    jm_addListenerInterface_1__hO(l_gameInitializedEventHandler, this_v)
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xGameInitializedListenerInterface(l_gameInitializedEventHandler, this_v)
     return 0
     0
 DefaultGameInitializationListener__new_0 = ->
     DefaultGameInitializationListener__clinit()
     this_v = jnew(jcid_DefaultGameInitializationListener, jsize_DefaultGameInitializationListener)
     DefaultGameInitializationListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DefaultGameInitializationListener__m_onEvent_1__pO = (this_v, p_eventObject) ->
+DefaultGameInitializationListener__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_DefaultGameInitializationListener(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-DefaultGameInitializationListener__m_onGameInitialized_1__pO = (this_v, p_gameInitializedEvent) ->
+DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent = (this_v, p_gameInitializedEvent) ->
     l_gameInitializedEvent = p_gameInitializedEvent
     l_ON_GAME_INITIALIZED = jr_str(jr_lit("jls_b86d241cc8034a80"))
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        jm_putF_3__hSOS(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, l_ON_GAME_INITIALIZED)
-        if (jexc != 0) then break
-        while (jnot(jm_isHolderCreated_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this_v))) != 0)
-            jm_putF_3__hSOS(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_UPDATE(l_commonStrings), this_v, l_ON_GAME_INITIALIZED)
-            if (jexc != 0) then break
-            Thread__s_sleep_1__hI(20)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_init_1__hI(FeatureResourceInitializationUtil__s_getInstance_0(), jm_getLevel_0(l_gameInitializedEvent))
-        if (jexc != 0) then break
-        if (DefaultGameInitializationListener__uget_firstTime(this_v) != 0)
-            DefaultGameInitializationListener__uset_firstTime(this_v, 0)
-        else
-            jm_onSurfaceChanged_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_DefaultGameInitializationListener_String(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, l_ON_GAME_INITIALIZED)
+            while (jnot(jm_isHolderCreated_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this_v))) != 0)
+                jm_putF_3__hSOS__xString_DefaultGameInitializationListener_String(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_UPDATE(l_commonStrings), this_v, l_ON_GAME_INITIALIZED)
+                Thread__s_sleep_1__hI(20)
+            jm_init_1__hI(FeatureResourceInitializationUtil__s_getInstance_0(), jm_getLevel_0(l_gameInitializedEvent))
+            if (DefaultGameInitializationListener__uget_firstTime(this_v) != 0)
+                DefaultGameInitializationListener__uset_firstTime(this_v, 0)
+            else
+                jm_onSurfaceChanged_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this_v))
+            break
+    catch jx_N77467
+        jr_caught(jx_N77467)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, l_ON_GAME_INITIALIZED, l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_DefaultGameInitializationListener_String_Exception(DefaultGameInitializationListener__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, l_ON_GAME_INITIALIZED, l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

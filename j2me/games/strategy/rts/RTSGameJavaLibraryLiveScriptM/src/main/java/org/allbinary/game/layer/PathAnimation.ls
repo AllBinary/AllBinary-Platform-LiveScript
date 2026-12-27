@@ -18,29 +18,28 @@
 # jfield PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
 PathAnimation__sinit = 0
 PathAnimation__clinit = ->
+    if (PathAnimation__sinit == 2) then return jr_clinitErroneous(jcid_PathAnimation)
     if (PathAnimation__sinit != 0) then return 0
     PathAnimation__sinit := 1
-    Animation__clinit()
+    try
+        Animation__clinit()
+    catch jx_clinit
+        PathAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathAnimation__initFields = (this_v) ->
     PathAnimation__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PathAnimation__uset_allBinaryGameLayerManagerP(this_v, AllBinaryGameLayerManager__s_getNullInstance_0())
-    if (jexc != 0) then return 0
     PathAnimation__uset_startColor(this_v, jgetf_RED(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     PathAnimation__uset_middleColor(this_v, jgetf_BLUE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     PathAnimation__uset_endColor(this_v, jgetf_GREEN(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 PathAnimation__init_2 = (this_v, p_pathFindingLayer, p_linePathAnimation) ->
     l_pathFindingLayer = p_pathFindingLayer
     l_linePathAnimation = p_linePathAnimation
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     PathAnimation__initFields(this_v)
     PathAnimation__uset_pathFindingLayer(this_v, l_pathFindingLayer)
     PathAnimation__uset_linePathAnimation(this_v, l_linePathAnimation)
@@ -50,10 +49,9 @@ PathAnimation__new_2 = (p_pathFindingLayer, p_linePathAnimation) ->
     PathAnimation__clinit()
     this_v = jnew(jcid_PathAnimation, jsize_PathAnimation)
     PathAnimation__init_2(this_v, p_pathFindingLayer, p_linePathAnimation)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathAnimation__m_setAllBinaryGameLayerManager_1__pO = (this_v, p_allBinaryGameLayerManager) ->
+PathAnimation__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = (this_v, p_allBinaryGameLayerManager) ->
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     PathAnimation__uset_allBinaryGameLayerManagerP(this_v, l_allBinaryGameLayerManager)
     return 0
@@ -61,69 +59,53 @@ PathAnimation__m_setAllBinaryGameLayerManager_1__pO = (this_v, p_allBinaryGameLa
 PathAnimation__m_nextFrame_0 = (this_v) ->
     return 0
     0
-PathAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+PathAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    loop
-        l_waypointBehaviorBase = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this_v))
-        if (jexc != 0) then break
-        if ((if (l_waypointBehaviorBase != 0) then 1 else 0) != 0)
-            l_geographicMapCellHistory = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase)
-            if (jexc != 0) then break
-            l_list = jm_getTracked_0(l_geographicMapCellHistory)
-            if (jexc != 0) then break
-            l_size = jm_size_0(l_list)
-            if (jexc != 0) then break
-            if ((if (l_size > 0) then 1 else 0) != 0)
-                l_geographicMapCompositeInterface = PathAnimation__uget_allBinaryGameLayerManagerP(this_v)
-                l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
-                if (jexc != 0) then break
-                l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
-                if (jexc != 0) then break
-                l_geographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
-                l_nextPoint = 0
-                l_point = 0
-                l_start = ji((l_size - 2))
-                l_index = 0
-                jfirst_N76923 = 1
-                loop
-                    if (!(jfirst_N76923 != 0)) then l_index = ji((l_index + 1))
-                    jfirst_N76923 = 0
-                    if (!((if (l_index < ji((l_size - 1))) then 1 else 0) != 0)) then break
-                    if ((if (l_index == l_start) then 1 else 0) != 0)
-                        jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_startColor(this_v))
-                        if (jexc != 0) then break
-                        jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-                        if (jexc != 0) then break
-                    else if (jm_isVisited_1__hO(l_geographicMapCellHistory, l_geographicMapCellPosition) != 0)
-                        jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_endColor(this_v))
-                        if (jexc != 0) then break
-                        jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-                        if (jexc != 0) then break
-                    else
-                        jm_setBasicColorP_1__hO(this_v, PathAnimation__uget_middleColor(this_v))
-                        if (jexc != 0) then break
-                        jm_setBasicColorP3_3__hOUI(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-                        if (jexc != 0) then break
-                    l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index)
-                    if (jexc != 0) then break
-                    l_point = jm_getMidPoint_0(l_geographicMapCellPosition)
-                    if (jexc != 0) then break
-                    l_geographicMapCellPosition = jm_get_1__hI(l_list, ji((l_index + 1)))
-                    if (jexc != 0) then break
-                    l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition)
-                    if (jexc != 0) then break
-                    jm_paint_4__hOOOO(PathAnimation__uget_linePathAnimation(this_v), l_graphics, l_point, l_nextPoint, l_tiledLayer)
-                    if (jexc != 0) then break
-                if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_waypointBehaviorBase = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this_v))
+            if ((if (l_waypointBehaviorBase != 0) then 1 else 0) != 0)
+                l_geographicMapCellHistory = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase)
+                l_list = jm_getTracked_0(l_geographicMapCellHistory)
+                l_size = jm_size_0(l_list)
+                if ((if (l_size > 0) then 1 else 0) != 0)
+                    l_geographicMapCompositeInterface = PathAnimation__uget_allBinaryGameLayerManagerP(this_v)
+                    l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+                    l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+                    l_geographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+                    l_nextPoint = 0
+                    l_point = 0
+                    l_start = ji((l_size - 2))
+                    l_index = 0
+                    jfirst_N76955 = 1
+                    loop
+                        if (!(jfirst_N76955 != 0)) then l_index = ji((l_index + 1))
+                        jfirst_N76955 = 0
+                        if (!((if (l_index < ji((l_size - 1))) then 1 else 0) != 0)) then break
+                        if ((if (l_index == l_start) then 1 else 0) != 0)
+                            jm_setBasicColorP_1__hO__xBasicColor(this_v, PathAnimation__uget_startColor(this_v))
+                            jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
+                        else if (jm_isVisited_1__hO__xGeographicMapCellPosition(l_geographicMapCellHistory, l_geographicMapCellPosition) != 0)
+                            jm_setBasicColorP_1__hO__xBasicColor(this_v, PathAnimation__uget_endColor(this_v))
+                            jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
+                        else
+                            jm_setBasicColorP_1__hO__xBasicColor(this_v, PathAnimation__uget_middleColor(this_v))
+                            jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(PathAnimation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index)
+                        l_point = jm_getMidPoint_0(l_geographicMapCellPosition)
+                        l_geographicMapCellPosition = jm_get_1__hI(l_list, ji((l_index + 1)))
+                        l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition)
+                        jm_paint_4__hOOOO__xGraphics_GPoint_GPoint_AllBinaryTiledLayer(PathAnimation__uget_linePathAnimation(this_v), l_graphics, l_point, l_nextPoint, l_tiledLayer)
+            break
+    catch jx_N76385
+        jr_caught(jx_N76385)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_putF_3__hSOS(PathAnimation__uget_logUtil(this_v), jr_str(jr_lit("jls_65ac08f5f878e644")), this_v, jgetf_PAINT(CanvasStrings__s_getInstance_0()))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_PathAnimation_String(PathAnimation__uget_logUtil(this_v), jr_str(jr_lit("jls_65ac08f5f878e644")), this_v, jgetf_PAINT(CanvasStrings__s_getInstance_0()))
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

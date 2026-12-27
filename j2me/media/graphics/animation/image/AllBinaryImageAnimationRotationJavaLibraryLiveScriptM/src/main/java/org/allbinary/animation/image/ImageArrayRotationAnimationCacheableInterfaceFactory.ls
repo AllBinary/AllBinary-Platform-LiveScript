@@ -17,9 +17,14 @@
 # jclass ImageArrayRotationAnimationCacheableInterfaceFactory extends Object implements CacheableInterfaceFactoryInterface
 ImageArrayRotationAnimationCacheableInterfaceFactory__sinit = 0
 ImageArrayRotationAnimationCacheableInterfaceFactory__clinit = ->
+    if (ImageArrayRotationAnimationCacheableInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_ImageArrayRotationAnimationCacheableInterfaceFactory)
     if (ImageArrayRotationAnimationCacheableInterfaceFactory__sinit != 0) then return 0
     ImageArrayRotationAnimationCacheableInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageArrayRotationAnimationCacheableInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArrayRotationAnimationCacheableInterfaceFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ ImageArrayRotationAnimationCacheableInterfaceFactory__initFields = (this_v) ->
     0
 ImageArrayRotationAnimationCacheableInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageArrayRotationAnimationCacheableInterfaceFactory__initFields(this_v)
     0
 ImageArrayRotationAnimationCacheableInterfaceFactory__new_0 = ->
     ImageArrayRotationAnimationCacheableInterfaceFactory__clinit()
     this_v = jnew(jcid_ImageArrayRotationAnimationCacheableInterfaceFactory, jsize_ImageArrayRotationAnimationCacheableInterfaceFactory)
     ImageArrayRotationAnimationCacheableInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO = (this_v, p_key) ->
+ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     return ImageArrayRotationAnimationCacheable__new_2(l_key, AnimationBehavior__s_getInstance_0())
     return 0

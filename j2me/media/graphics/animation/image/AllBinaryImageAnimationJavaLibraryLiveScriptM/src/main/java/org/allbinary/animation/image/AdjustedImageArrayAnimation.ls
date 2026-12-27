@@ -18,9 +18,14 @@
 # jfield AdjustedImageArrayAnimation dx dy
 AdjustedImageArrayAnimation__sinit = 0
 AdjustedImageArrayAnimation__clinit = ->
+    if (AdjustedImageArrayAnimation__sinit == 2) then return jr_clinitErroneous(jcid_AdjustedImageArrayAnimation)
     if (AdjustedImageArrayAnimation__sinit != 0) then return 0
     AdjustedImageArrayAnimation__sinit := 1
-    ImageArrayAnimation__clinit()
+    try
+        ImageArrayAnimation__clinit()
+    catch jx_clinit
+        AdjustedImageArrayAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdjustedImageArrayAnimation__initFields = (this_v) ->
@@ -32,34 +37,28 @@ AdjustedImageArrayAnimation__init_4 = (this_v, p_imageArray, p_dx, p_dy, p_anima
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
     ImageArrayAnimation__init_2(this_v, l_imageArray, l_animationBehavior)
-    if (jexc != 0) then return 0
     AdjustedImageArrayAnimation__initFields(this_v)
     jm_init_2__hII(this_v, l_dx, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
 AdjustedImageArrayAnimation__new_4 = (p_imageArray, p_dx, p_dy, p_animationBehavior) ->
     AdjustedImageArrayAnimation__clinit()
     this_v = jnew(jcid_AdjustedImageArrayAnimation, jsize_AdjustedImageArrayAnimation)
     AdjustedImageArrayAnimation__init_4(this_v, p_imageArray, p_dx, p_dy, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdjustedImageArrayAnimation__m_init_2__pII = (this_v, p_dx, p_dy) ->
     l_dx = p_dx
     l_dy = p_dy
     jm_setDx_1__hI(this_v, l_dx)
-    if (jexc != 0) then return 0
     jm_setDy_1__hI(this_v, l_dy)
-    if (jexc != 0) then return 0
     return 0
     0
-AdjustedImageArrayAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+AdjustedImageArrayAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ImageArrayAnimation__m_paintXY_3__hOII(this_v, l_graphics, ji((l_x + AdjustedImageArrayAnimation__uget_dx(this_v))), ji((l_y + AdjustedImageArrayAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    ImageArrayAnimation__m_paintXY_3__hOII__xGraphics_int_int(this_v, l_graphics, ji((l_x + AdjustedImageArrayAnimation__uget_dx(this_v))), ji((l_y + AdjustedImageArrayAnimation__uget_dy(this_v))))
     return 0
     0
 AdjustedImageArrayAnimation__m_setDx_1__pI = (this_v, p_dx) ->

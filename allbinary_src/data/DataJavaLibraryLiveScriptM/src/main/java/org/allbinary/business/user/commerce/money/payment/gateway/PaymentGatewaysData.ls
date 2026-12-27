@@ -27,10 +27,15 @@ PaymentGatewaysData__sset_NAME = (v) ->
     return v
     0
 PaymentGatewaysData__clinit = ->
+    if (PaymentGatewaysData__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewaysData)
     if (PaymentGatewaysData__sinit != 0) then return 0
     PaymentGatewaysData__sinit := 1
-    Object__clinit()
-    PaymentGatewaysData__sv_NAME := jr_str(jr_lit("jls_81a25a176154d395"))
+    try
+        Object__clinit()
+        PaymentGatewaysData__sv_NAME := jr_str(jr_lit("jls_81a25a176154d395"))
+    catch jx_clinit
+        PaymentGatewaysData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentGatewaysData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ PaymentGatewaysData__initFields = (this_v) ->
     0
 PaymentGatewaysData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentGatewaysData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ PaymentGatewaysData__new_0 = ->
     PaymentGatewaysData__clinit()
     this_v = jnew(jcid_PaymentGatewaysData, jsize_PaymentGatewaysData)
     PaymentGatewaysData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

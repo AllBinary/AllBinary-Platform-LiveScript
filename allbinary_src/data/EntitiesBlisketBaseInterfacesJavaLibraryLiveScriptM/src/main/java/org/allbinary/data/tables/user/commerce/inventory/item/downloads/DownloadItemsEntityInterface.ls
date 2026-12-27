@@ -20,8 +20,14 @@
 # jabstract DownloadItemsEntityInterface update_1
 DownloadItemsEntityInterface__sinit = 0
 DownloadItemsEntityInterface__clinit = ->
+    if (DownloadItemsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_DownloadItemsEntityInterface)
     if (DownloadItemsEntityInterface__sinit != 0) then return 0
     DownloadItemsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DownloadItemsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

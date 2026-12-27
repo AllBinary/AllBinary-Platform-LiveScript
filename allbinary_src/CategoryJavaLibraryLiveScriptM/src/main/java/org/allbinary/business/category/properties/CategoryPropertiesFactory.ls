@@ -18,78 +18,73 @@
 # jfield CategoryPropertiesFactory logUtil categoryPropertiesInterface
 CategoryPropertiesFactory__sinit = 0
 CategoryPropertiesFactory__clinit = ->
+    if (CategoryPropertiesFactory__sinit == 2) then return jr_clinitErroneous(jcid_CategoryPropertiesFactory)
     if (CategoryPropertiesFactory__sinit != 0) then return 0
     CategoryPropertiesFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CategoryPropertiesFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryPropertiesFactory__initFields = (this_v) ->
     CategoryPropertiesFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryPropertiesFactory__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryPropertiesFactory__initFields(this_v)
     CategoryPropertiesFactory__uset_categoryPropertiesInterface(this_v, CategoryProperties__new_1(l_name))
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryPropertiesFactory__new_1 = (p_name) ->
     CategoryPropertiesFactory__clinit()
     this_v = jnew(jcid_CategoryPropertiesFactory, jsize_CategoryPropertiesFactory)
     CategoryPropertiesFactory__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryPropertiesFactory__init_b_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryPropertiesFactory__initFields(this_v)
-    CategoryPropertiesFactory__uset_categoryPropertiesInterface(this_v, CategoryProperties__new_1(l_node))
-    if (jexc != 0) then return 0
+    CategoryPropertiesFactory__uset_categoryPropertiesInterface(this_v, CategoryProperties__new_b_1(l_node))
     return 0
     0
 CategoryPropertiesFactory__new_b_1 = (p_node) ->
     CategoryPropertiesFactory__clinit()
     this_v = jnew(jcid_CategoryPropertiesFactory, jsize_CategoryPropertiesFactory)
     CategoryPropertiesFactory__init_b_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryPropertiesFactory__init_c_1 = (this_v, p_categoryPropertiesHashMap) ->
     l_categoryPropertiesHashMap = p_categoryPropertiesHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryPropertiesFactory__initFields(this_v)
-    CategoryPropertiesFactory__uset_categoryPropertiesInterface(this_v, CategoryProperties__new_1(l_categoryPropertiesHashMap))
-    if (jexc != 0) then return 0
+    CategoryPropertiesFactory__uset_categoryPropertiesInterface(this_v, CategoryProperties__new_c_1(l_categoryPropertiesHashMap))
     return 0
     0
 CategoryPropertiesFactory__new_c_1 = (p_categoryPropertiesHashMap) ->
     CategoryPropertiesFactory__clinit()
     this_v = jnew(jcid_CategoryPropertiesFactory, jsize_CategoryPropertiesFactory)
     CategoryPropertiesFactory__init_c_1(this_v, p_categoryPropertiesHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 CategoryPropertiesFactory__m_getInstance_0 = (this_v) ->
-    loop
-        return CategoryPropertiesFactory__uget_categoryPropertiesInterface(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return CategoryPropertiesFactory__uget_categoryPropertiesInterface(this_v)
+            break
+    catch jx_N70862
+        jr_caught(jx_N70862)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(CategoryPropertiesFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_CategoryPropertiesFactory_String_Exception(CategoryPropertiesFactory__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass MultitouchReleaseHelper extends ReleaseHelper
 MultitouchReleaseHelper__sinit = 0
 MultitouchReleaseHelper__clinit = ->
+    if (MultitouchReleaseHelper__sinit == 2) then return jr_clinitErroneous(jcid_MultitouchReleaseHelper)
     if (MultitouchReleaseHelper__sinit != 0) then return 0
     MultitouchReleaseHelper__sinit := 1
-    ReleaseHelper__clinit()
+    try
+        ReleaseHelper__clinit()
+    catch jx_clinit
+        MultitouchReleaseHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultitouchReleaseHelper__initFields = (this_v) ->
@@ -28,7 +33,6 @@ MultitouchReleaseHelper__initFields = (this_v) ->
 MultitouchReleaseHelper__init_1 = (this_v, p_touchButtonRecognizer) ->
     l_touchButtonRecognizer = p_touchButtonRecognizer
     ReleaseHelper__init_1(this_v, l_touchButtonRecognizer)
-    if (jexc != 0) then return 0
     MultitouchReleaseHelper__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ MultitouchReleaseHelper__new_1 = (p_touchButtonRecognizer) ->
     MultitouchReleaseHelper__clinit()
     this_v = jnew(jcid_MultitouchReleaseHelper, jsize_MultitouchReleaseHelper)
     MultitouchReleaseHelper__init_1(this_v, p_touchButtonRecognizer)
-    if (jexc != 0) then return 0
     return this_v
     0
-MultitouchReleaseHelper__m_release_2__pOI = (this_v, p_touchButtonInput, p_deviceId) ->
+MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int = (this_v, p_touchButtonInput, p_deviceId) ->
     l_touchButtonInput = p_touchButtonInput
     l_deviceId = p_deviceId
-    l_cancelTouchButtonInput = jm_getCancel_1__hO(CancelTouchButtonInputFactory__s_getInstance_0(), l_touchButtonInput)
-    if (jexc != 0) then return 0
+    l_cancelTouchButtonInput = jm_getCancel_1__hO__xTouchButtonInput(CancelTouchButtonInputFactory__s_getInstance_0(), l_touchButtonInput)
     l_nextTouchButtonInput = 0
     l_gameKeyEvent = 0
     l_index = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v))) - 1))
@@ -53,17 +55,11 @@ MultitouchReleaseHelper__m_release_2__pOI = (this_v, p_touchButtonInput, p_devic
         jfirst_N67291 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index)
-        if (jexc != 0) then break
         if ((if (l_cancelTouchButtonInput == l_nextTouchButtonInput) then 1 else 0) != 0)
             l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput)
-            if (jexc != 0) then break
-            jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_gameKeyEvent)
-            if (jexc != 0) then break
-            jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_deviceId), l_gameKeyEvent)
-            if (jexc != 0) then break
+            jm_fireEvent_1__hO__xGameKeyEvent(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_gameKeyEvent)
+            jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_deviceId), l_gameKeyEvent)
             jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this_v)), l_index)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 

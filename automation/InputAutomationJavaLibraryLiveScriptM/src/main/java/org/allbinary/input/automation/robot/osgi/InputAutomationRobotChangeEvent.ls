@@ -18,9 +18,14 @@
 # jfield InputAutomationRobotChangeEvent inputAutomationRobotInterfaceWrapper
 InputAutomationRobotChangeEvent__sinit = 0
 InputAutomationRobotChangeEvent__clinit = ->
+    if (InputAutomationRobotChangeEvent__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotChangeEvent)
     if (InputAutomationRobotChangeEvent__sinit != 0) then return 0
     InputAutomationRobotChangeEvent__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationRobotChangeEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationRobotChangeEvent__initFields = (this_v) ->
@@ -29,24 +34,21 @@ InputAutomationRobotChangeEvent__initFields = (this_v) ->
 InputAutomationRobotChangeEvent__init_1 = (this_v, p_inputAutomationRobotInterfaceWrapper) ->
     l_inputAutomationRobotInterfaceWrapper = p_inputAutomationRobotInterfaceWrapper
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationRobotChangeEvent__initFields(this_v)
-    jm_setInputAutomationRobotInterfaceWrapper_1__hO(this_v, l_inputAutomationRobotInterfaceWrapper)
-    if (jexc != 0) then return 0
+    jm_setInputAutomationRobotInterfaceWrapper_1__hO__xInputAutomationRobotInterfaceWrapper(this_v, l_inputAutomationRobotInterfaceWrapper)
     return 0
     0
 InputAutomationRobotChangeEvent__new_1 = (p_inputAutomationRobotInterfaceWrapper) ->
     InputAutomationRobotChangeEvent__clinit()
     this_v = jnew(jcid_InputAutomationRobotChangeEvent, jsize_InputAutomationRobotChangeEvent)
     InputAutomationRobotChangeEvent__init_1(this_v, p_inputAutomationRobotInterfaceWrapper)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationRobotChangeEvent__m_getInputAutomationRobotInterfaceWrapper_0 = (this_v) ->
     return InputAutomationRobotChangeEvent__uget_inputAutomationRobotInterfaceWrapper(this_v)
     return 0
     0
-InputAutomationRobotChangeEvent__m_setInputAutomationRobotInterfaceWrapper_1__pO = (this_v, p_inputAutomationRobotInterfaceWrapper) ->
+InputAutomationRobotChangeEvent__m_setInputAutomationRobotInterfaceWrapper_1__pO__xInputAutomationRobotInterfaceWrapper = (this_v, p_inputAutomationRobotInterfaceWrapper) ->
     l_inputAutomationRobotInterfaceWrapper = p_inputAutomationRobotInterfaceWrapper
     InputAutomationRobotChangeEvent__uset_inputAutomationRobotInterfaceWrapper(this_v, l_inputAutomationRobotInterfaceWrapper)
     return 0

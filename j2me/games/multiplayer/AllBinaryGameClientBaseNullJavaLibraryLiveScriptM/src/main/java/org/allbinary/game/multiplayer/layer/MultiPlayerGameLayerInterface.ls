@@ -18,8 +18,14 @@
 # jabstract MultiPlayerGameLayerInterface getMultiplayerBehavior_0
 MultiPlayerGameLayerInterface__sinit = 0
 MultiPlayerGameLayerInterface__clinit = ->
+    if (MultiPlayerGameLayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_MultiPlayerGameLayerInterface)
     if (MultiPlayerGameLayerInterface__sinit != 0) then return 0
     MultiPlayerGameLayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MultiPlayerGameLayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

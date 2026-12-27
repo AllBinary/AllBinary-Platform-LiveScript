@@ -27,10 +27,15 @@ ABSystemWrapper__sset_instance = (v) ->
     return v
     0
 ABSystemWrapper__clinit = ->
+    if (ABSystemWrapper__sinit == 2) then return jr_clinitErroneous(jcid_ABSystemWrapper)
     if (ABSystemWrapper__sinit != 0) then return 0
     ABSystemWrapper__sinit := 1
-    Object__clinit()
-    ABSystemWrapper__sv_instance := ABSystemWrapper__new_0()
+    try
+        Object__clinit()
+        ABSystemWrapper__sv_instance := ABSystemWrapper__new_0()
+    catch jx_clinit
+        ABSystemWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABSystemWrapper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ABSystemWrapper__initFields = (this_v) ->
     0
 ABSystemWrapper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABSystemWrapper__initFields(this_v)
     0
 ABSystemWrapper__new_0 = ->
     ABSystemWrapper__clinit()
     this_v = jnew(jcid_ABSystemWrapper, jsize_ABSystemWrapper)
     ABSystemWrapper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ABSystemWrapper__s_getInstance_0 = ->
@@ -53,14 +56,13 @@ ABSystemWrapper__s_getInstance_0 = ->
     return ABSystemWrapper__sget_instance()
     return 0
     0
-ABSystemWrapper__m_arraycopy_5__pOIOII = (this_v, p_src, p_srcPos, p_dest, p_destPos, p_length) ->
+ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int = (this_v, p_src, p_srcPos, p_dest, p_destPos, p_length) ->
     l_src = p_src
     l_srcPos = p_srcPos
     l_dest = p_dest
     l_destPos = p_destPos
     l_length = p_length
     jr_arraycopy(l_src, l_srcPos, l_dest, l_destPos, l_length)
-    if (jexc != 0) then return 0
     return 0
     0
 ABSystemWrapper__m_currentTimeMillis_0 = (this_v) ->

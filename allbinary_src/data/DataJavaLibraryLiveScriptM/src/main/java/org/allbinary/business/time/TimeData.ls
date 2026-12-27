@@ -28,19 +28,21 @@ TimeData__sset_instance = (v) ->
     return v
     0
 TimeData__clinit = ->
+    if (TimeData__sinit == 2) then return jr_clinitErroneous(jcid_TimeData)
     if (TimeData__sinit != 0) then return 0
     TimeData__sinit := 1
-    Object__clinit()
-    TimeData__sv_instance := TimeData__new_0()
+    try
+        Object__clinit()
+        TimeData__sv_instance := TimeData__new_0()
+    catch jx_clinit
+        TimeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeData__initFields = (this_v) ->
     TimeData__uset_NAME(this_v, jr_str(jr_lit("jls_ecaa1ce4686e0441")))
-    if (jexc != 0) then return 0
     TimeData__uset_START(this_v, jr_str(jr_lit("jls_4f5e39311cc484fc")))
-    if (jexc != 0) then return 0
     TimeData__uset_END(this_v, jr_str(jr_lit("jls_5af1c3192f18b633")))
-    if (jexc != 0) then return 0
     return 0
     0
 TimeData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ TimeData__s_getInstance_0 = ->
     0
 TimeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TimeData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ TimeData__new_0 = ->
     TimeData__clinit()
     this_v = jnew(jcid_TimeData, jsize_TimeData)
     TimeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

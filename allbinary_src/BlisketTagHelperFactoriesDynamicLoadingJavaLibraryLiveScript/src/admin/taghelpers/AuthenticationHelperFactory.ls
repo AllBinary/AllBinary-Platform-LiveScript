@@ -37,11 +37,16 @@ AuthenticationHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 AuthenticationHelperFactory__clinit = ->
+    if (AuthenticationHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_AuthenticationHelperFactory)
     if (AuthenticationHelperFactory__sinit != 0) then return 0
     AuthenticationHelperFactory__sinit := 1
-    Object__clinit()
-    AuthenticationHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9fe87422bf3f8f20"))
-    AuthenticationHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d527f2c9ceadad0e"))
+    try
+        Object__clinit()
+        AuthenticationHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9fe87422bf3f8f20"))
+        AuthenticationHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_d527f2c9ceadad0e"))
+    catch jx_clinit
+        AuthenticationHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthenticationHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AuthenticationHelperFactory__initFields = (this_v) ->
     0
 AuthenticationHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthenticationHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,19 +61,18 @@ AuthenticationHelperFactory__new_0 = ->
     AuthenticationHelperFactory__clinit()
     this_v = jnew(jcid_AuthenticationHelperFactory, jsize_AuthenticationHelperFactory)
     AuthenticationHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AuthenticationHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+AuthenticationHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(AuthenticationHelperFactory__uget_FACTORYNAME(this_v), AuthenticationHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AuthenticationHelperFactory__uget_FACTORYNAME(this_v), AuthenticationHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
-AuthenticationHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_httpServletRequest) ->
+AuthenticationHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = (this_v, p_hashMap, p_httpServletRequest) ->
     l_hashMap = p_hashMap
     l_httpServletRequest = p_httpServletRequest
-    return HelperFactory__s_getInstance_4__hSSOO(AuthenticationHelperFactory__uget_FACTORYNAME(this_v), AuthenticationHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_httpServletRequest)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_HttpServletRequest(AuthenticationHelperFactory__uget_FACTORYNAME(this_v), AuthenticationHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_httpServletRequest)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

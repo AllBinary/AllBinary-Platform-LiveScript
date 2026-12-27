@@ -28,37 +28,34 @@ BooleanFactory__sset_instance = (v) ->
     return v
     0
 BooleanFactory__clinit = ->
+    if (BooleanFactory__sinit == 2) then return jr_clinitErroneous(jcid_BooleanFactory)
     if (BooleanFactory__sinit != 0) then return 0
     BooleanFactory__sinit := 1
-    Object__clinit()
-    BooleanFactory__sv_instance := BooleanFactory__new_0()
+    try
+        Object__clinit()
+        BooleanFactory__sv_instance := BooleanFactory__new_0()
+    catch jx_clinit
+        BooleanFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BooleanFactory__initFields = (this_v) ->
     BooleanFactory__uset_TRUE(this_v, Boolean__new_1(1))
-    if (jexc != 0) then return 0
     BooleanFactory__uset_FALSE(this_v, Boolean__new_1(0))
-    if (jexc != 0) then return 0
     BooleanFactory__uset_TRUE_STRING(this_v, jm_toString_0(BooleanFactory__uget_TRUE(this_v)))
-    if (jexc != 0) then return 0
     BooleanFactory__uset_FALSE_STRING(this_v, jm_toString_0(BooleanFactory__uget_FALSE(this_v)))
-    if (jexc != 0) then return 0
     BooleanFactory__uset_YES(this_v, jr_str(jr_lit("jls_228ba5e0f938357f")))
-    if (jexc != 0) then return 0
     BooleanFactory__uset_NO(this_v, jr_str(jr_lit("jls_10ccd291d5314de9")))
-    if (jexc != 0) then return 0
     return 0
     0
 BooleanFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BooleanFactory__initFields(this_v)
     0
 BooleanFactory__new_0 = ->
     BooleanFactory__clinit()
     this_v = jnew(jcid_BooleanFactory, jsize_BooleanFactory)
     BooleanFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BooleanFactory__s_getInstance_0 = ->

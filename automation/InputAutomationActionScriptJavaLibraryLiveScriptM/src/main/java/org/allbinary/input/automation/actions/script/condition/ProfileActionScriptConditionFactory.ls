@@ -17,9 +17,14 @@
 # jclass ProfileActionScriptConditionFactory extends Object
 ProfileActionScriptConditionFactory__sinit = 0
 ProfileActionScriptConditionFactory__clinit = ->
+    if (ProfileActionScriptConditionFactory__sinit == 2) then return jr_clinitErroneous(jcid_ProfileActionScriptConditionFactory)
     if (ProfileActionScriptConditionFactory__sinit != 0) then return 0
     ProfileActionScriptConditionFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ProfileActionScriptConditionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProfileActionScriptConditionFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ProfileActionScriptConditionFactory__initFields = (this_v) ->
     0
 ProfileActionScriptConditionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ProfileActionScriptConditionFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ ProfileActionScriptConditionFactory__new_0 = ->
     ProfileActionScriptConditionFactory__clinit()
     this_v = jnew(jcid_ProfileActionScriptConditionFactory, jsize_ProfileActionScriptConditionFactory)
     ProfileActionScriptConditionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProfileActionScriptConditionFactory__s_getInstance_1__pO = (p_node) ->
@@ -44,13 +47,10 @@ ProfileActionScriptConditionFactory__s_getInstance_1__pO = (p_node) ->
     l_profileActionScriptConditionInterface = 0
     if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(ColorAtActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptConditionInterface = ColorAtActionScriptCondition__new_1(l_node)
-        if (jexc != 0) then return 0
     else if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(TimeIntervalActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptConditionInterface = TimeIntervalActionScriptCondition__new_1(l_node)
-        if (jexc != 0) then return 0
     else if ((if (DomSearchHelper__s_getNodeNoThrow_2__hSU(AlwaysActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node)) != 0) then 1 else 0) != 0)
         l_profileActionScriptConditionInterface = AlwaysActionScriptCondition__new_1(l_node)
-        if (jexc != 0) then return 0
     return l_profileActionScriptConditionInterface
     return 0
     0

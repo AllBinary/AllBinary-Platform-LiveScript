@@ -18,88 +18,80 @@
 # jfield ImageComparatorConstraints logUtil avoidVector maxNonMatchingPixelDeltas doImageComparisonEveryNthFrame
 ImageComparatorConstraints__sinit = 0
 ImageComparatorConstraints__clinit = ->
+    if (ImageComparatorConstraints__sinit == 2) then return jr_clinitErroneous(jcid_ImageComparatorConstraints)
     if (ImageComparatorConstraints__sinit != 0) then return 0
     ImageComparatorConstraints__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageComparatorConstraints__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageComparatorConstraints__initFields = (this_v) ->
     ImageComparatorConstraints__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageComparatorConstraints__init_1 = (this_v, p_doImageComparisonEveryNthFrame) ->
     l_doImageComparisonEveryNthFrame = p_doImageComparisonEveryNthFrame
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageComparatorConstraints__initFields(this_v)
     ImageComparatorConstraints__uset_doImageComparisonEveryNthFrame(this_v, l_doImageComparisonEveryNthFrame)
-    jm_setAvoidVector_1__hO(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
+    jm_setAvoidVector_1__hO__xBasicArrayListD(this_v, BasicArrayListD__new_0())
     return 0
     0
 ImageComparatorConstraints__new_1 = (p_doImageComparisonEveryNthFrame) ->
     ImageComparatorConstraints__clinit()
     this_v = jnew(jcid_ImageComparatorConstraints, jsize_ImageComparatorConstraints)
     ImageComparatorConstraints__init_1(this_v, p_doImageComparisonEveryNthFrame)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageComparatorConstraints__m_getAvoidVector_0 = (this_v) ->
     return ImageComparatorConstraints__uget_avoidVector(this_v)
     return 0
     0
-ImageComparatorConstraints__m_isColorAllowed_3__pIOO = (this_v, p_frame, p_point, p_color) ->
+ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = (this_v, p_frame, p_point, p_color) ->
     l_frame = p_frame
     l_point = p_point
     l_color = p_color
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = (this_v, p_rectangle) ->
+ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     l_isCollsionWithAvoidRectangles = 0
     l_avoidVector = jm_getAvoidVector_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_avoidVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69179 = 1
+    jfirst_N69449 = 1
     loop
-        if (!(jfirst_N69179 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69179 = 0
+        if (!(jfirst_N69449 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69449 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index)
-        if (jexc != 0) then break
-        if (RectangleCollisionUtil__s_isCollision_2__hOO(l_avoidRectangle, l_rectangle) != 0) then l_isCollsionWithAvoidRectangles = 1
-    if (jexc != 0) then return 0
+        if (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle(l_avoidRectangle, l_rectangle) != 0) then l_isCollsionWithAvoidRectangles = 1
     return l_isCollsionWithAvoidRectangles
     return 0
     0
-ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = (this_v, p_point) ->
+ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = (this_v, p_point) ->
     l_point = p_point
     l_isCollsionWithAvoidRectangles = 0
     l_avoidVector = jm_getAvoidVector_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_avoidVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69566 = 1
+    jfirst_N69836 = 1
     loop
-        if (!(jfirst_N69566 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69566 = 0
+        if (!(jfirst_N69836 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N69836 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index)
-        if (jexc != 0) then break
-        if (RectangleCollisionUtil__s_isCollision_2__hOO(l_avoidRectangle, l_point) != 0)
+        if (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint(l_avoidRectangle, l_point) != 0)
             l_isCollsionWithAvoidRectangles = 1
             break
-    if (jexc != 0) then return 0
     return l_isCollsionWithAvoidRectangles
     return 0
     0
-ImageComparatorConstraints__m_setAvoidVector_1__pO = (this_v, p_avoidVector) ->
+ImageComparatorConstraints__m_setAvoidVector_1__pO__xBasicArrayList = (this_v, p_avoidVector) ->
     l_avoidVector = p_avoidVector
     ImageComparatorConstraints__uset_avoidVector(this_v, l_avoidVector)
     return 0
@@ -116,36 +108,29 @@ ImageComparatorConstraints__m_setMaxNonMatchingPixelDeltas_1__pI = (this_v, p_ma
 ImageComparatorConstraints__m_isFrameAllowed_1__pI = (this_v, p_frame) ->
     l_frame = p_frame
     l_remainder = (jirem((ji((l_frame + 1))), ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this_v)))
-    jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fba78a80810c6ddb")), jr_strOfLong(l_frame)), jr_str(jr_lit("jls_e73cdfbcc8c0a0a2"))), jr_strOfLong(l_remainder)), jr_str(jr_lit("jls_bf879fb0f039e451"))), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this_v))), this_v, jr_str(jr_lit("jls_09d37914b2caa47b")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ImageComparatorConstraints_String(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fba78a80810c6ddb")), jr_strOfLong(l_frame)), jr_str(jr_lit("jls_e73cdfbcc8c0a0a2"))), jr_strOfLong(l_remainder)), jr_str(jr_lit("jls_bf879fb0f039e451"))), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame(this_v))), this_v, jr_str(jr_lit("jls_09d37914b2caa47b")))
     if ((if (l_remainder == 0) then 1 else 0) != 0)
         return 1
     else
         return 0
     return 0
     0
-ImageComparatorConstraints__m_isImageValid_1__pO = (this_v, p_bufferedImage) ->
+ImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = (this_v, p_bufferedImage) ->
     l_bufferedImage = p_bufferedImage
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageComparatorConstraints__m_log_0 = (this_v) ->
     l_avoidVector = jm_getAvoidVector_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_avoidVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70439 = 1
+    jfirst_N70709 = 1
     loop
-        if (!(jfirst_N70439 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70439 = 0
+        if (!(jfirst_N70709 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70709 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_avoidRectangle = jm_get_1__hI(l_avoidVector, l_index)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_25473e23847dd7fa")), jr_strOf(l_avoidRectangle)), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_ImageComparatorConstraints_String(ImageComparatorConstraints__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_25473e23847dd7fa")), jr_strOf(l_avoidRectangle)), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

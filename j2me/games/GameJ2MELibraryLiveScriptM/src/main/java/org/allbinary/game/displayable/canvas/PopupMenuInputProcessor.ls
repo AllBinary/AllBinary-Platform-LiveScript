@@ -18,18 +18,20 @@
 # jfield PopupMenuInputProcessor rectangleCollisionUtil CLICK_DELAY clickTimeHelper rectangle
 PopupMenuInputProcessor__sinit = 0
 PopupMenuInputProcessor__clinit = ->
+    if (PopupMenuInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_PopupMenuInputProcessor)
     if (PopupMenuInputProcessor__sinit != 0) then return 0
     PopupMenuInputProcessor__sinit := 1
-    BasicMenuInputProcessor__clinit()
+    try
+        BasicMenuInputProcessor__clinit()
+    catch jx_clinit
+        PopupMenuInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PopupMenuInputProcessor__initFields = (this_v) ->
     PopupMenuInputProcessor__uset_rectangleCollisionUtil(this_v, RectangleCollisionUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PopupMenuInputProcessor__uset_CLICK_DELAY(this_v, 120)
-    if (jexc != 0) then return 0
     PopupMenuInputProcessor__uset_clickTimeHelper(this_v, TimeDelayHelper__new_1(PopupMenuInputProcessor__uget_CLICK_DELAY(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 PopupMenuInputProcessor__init_4 = (this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle) ->
@@ -38,7 +40,6 @@ PopupMenuInputProcessor__init_4 = (this_v, p_gameKeyEventList, p_playerInputId, 
     l_gameCanvas = p_gameCanvas
     l_rectangle = p_rectangle
     BasicMenuInputProcessor__init_3(this_v, l_gameKeyEventList, l_playerInputId, l_gameCanvas)
-    if (jexc != 0) then return 0
     PopupMenuInputProcessor__initFields(this_v)
     PopupMenuInputProcessor__uset_rectangle(this_v, l_rectangle)
     return 0
@@ -47,10 +48,9 @@ PopupMenuInputProcessor__new_4 = (p_gameKeyEventList, p_playerInputId, p_gameCan
     PopupMenuInputProcessor__clinit()
     this_v = jnew(jcid_PopupMenuInputProcessor, jsize_PopupMenuInputProcessor)
     PopupMenuInputProcessor__init_4(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle)
-    if (jexc != 0) then return 0
     return this_v
     0
-PopupMenuInputProcessor__m_init_1__pO = (this_v, p_rectangle) ->
+PopupMenuInputProcessor__m_init_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     PopupMenuInputProcessor__uset_rectangle(this_v, l_rectangle)
     return 0
@@ -59,86 +59,68 @@ PopupMenuInputProcessor__m_processInput_1__pI = (this_v, p_key) ->
     l_key = p_key
     if ((if (l_key == Canvas__sget_KEY_STAR()) then 1 else 0) != 0)
         l_gameCanvas = jm_getCanvas_0(this_v)
-        if (jexc != 0) then return 0
         jm_toggleMenu_0(l_gameCanvas)
-        if (jexc != 0) then return 0
         return 1
     return 0
     return 0
     0
 PopupMenuInputProcessor__m_processInputList_0 = (this_v) ->
-    loop
-        l_motionInputsIndex = jm_processMotionInputs_0(this_v)
-        if (jexc != 0) then break
-        l_list = jm_getGameKeyEventList_0(this_v)
-        if (jexc != 0) then break
-        l_size = jm_size_0(l_list)
-        if (jexc != 0) then break
-        l_key = 0
-        l_gameKeyEvent = 0
-        l_index = 0
-        jfirst_N82819 = 1
+    try
         loop
-            if (!(jfirst_N82819 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N82819 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index)
-            if (jexc != 0) then break
-            if ((if (l_gameKeyEvent != 0) then 1 else 0) != 0)
-                l_key = jm_getKey_0(l_gameKeyEvent)
-                if (jexc != 0) then break
-                if ((if (jm_processInput_1__hI(this_v, l_key) == 1) then 1 else 0) != 0) then break
-        if (jexc != 0) then break
-        jm_clear_0(this_v)
-        if (jexc != 0) then break
-        if ((if (((if (l_size > 0) then 1 else 0) != 0) || ((if (l_motionInputsIndex >= 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            return 1
-        else
-            return ((0 - 1))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_motionInputsIndex = jm_processMotionInputs_0(this_v)
+            l_list = jm_getGameKeyEventList_0(this_v)
+            l_size = jm_size_0(l_list)
+            l_key = 0
+            l_gameKeyEvent = 0
+            l_index = 0
+            jfirst_N82959 = 1
+            loop
+                if (!(jfirst_N82959 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N82959 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index)
+                if ((if (l_gameKeyEvent != 0) then 1 else 0) != 0)
+                    l_key = jm_getKey_0(l_gameKeyEvent)
+                    if ((if (jm_processInput_1__hI(this_v, l_key) == 1) then 1 else 0) != 0) then break
+            jm_clear_0(this_v)
+            if ((if (((if (l_size > 0) then 1 else 0) != 0) || ((if (l_motionInputsIndex >= 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                return 1
+            else
+                return (0 - 1)
+            break
+    catch jx_N82765
+        jr_caught(jx_N82765)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PopupMenuInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(PopupMenuInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()), l_e)
-        if (jexc != 0) then return 0
-        return ((0 - 1))
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PopupMenuInputProcessor_String_Exception(PopupMenuInputProcessor__uget_logUtil(this_v), jgetf_EXCEPTION(PopupMenuInputProcessor__uget_commonStrings(this_v)), this_v, jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()), l_e)
+        return (0 - 1)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PopupMenuInputProcessor__m_processMotionInputs_0 = (this_v) ->
     l_lastIndex = ji((jm_size_0(PopupMenuInputProcessor__uget_motionGestureEventList(this_v)) - 1))
-    if (jexc != 0) then return 0
     if ((if (l_lastIndex >= 0) then 1 else 0) != 0)
         l_motionGestureEvent = jr_aget(jgetf_objectArray(PopupMenuInputProcessor__uget_motionGestureEventList(this_v)), l_lastIndex)
-        if (jexc != 0) then return 0
-        jm_processMotionInput_1__hO(this_v, l_motionGestureEvent)
-        if (jexc != 0) then return 0
+        jm_processMotionInput_1__hO__xMotionGestureEvent(this_v, l_motionGestureEvent)
     jm_clear_0(PopupMenuInputProcessor__uget_motionGestureEventList(this_v))
-    if (jexc != 0) then return 0
     return l_lastIndex
     return 0
     0
-PopupMenuInputProcessor__m_processMotionInput_1__pO = (this_v, p_motionGestureEvent) ->
+PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = (this_v, p_motionGestureEvent) ->
     l_motionGestureEvent = p_motionGestureEvent
     if ((if (l_motionGestureEvent == 0) then 1 else 0) != 0)
-        jm_putF_3__hSOS(PopupMenuInputProcessor__uget_logUtil(this_v), jr_str(jr_lit("jls_a55b4b391ed5edec")), this_v, jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_PopupMenuInputProcessor_String(PopupMenuInputProcessor__uget_logUtil(this_v), jr_str(jr_lit("jls_a55b4b391ed5edec")), this_v, jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(this_v)))
         return 0
     l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_motionGestureInput = jm_getMotionGesture_0(l_motionGestureEvent)
-    if (jexc != 0) then return 0
     if ((if (l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory)) then 1 else 0) != 0)
         l_point = jm_getCurrentPoint_0(l_motionGestureEvent)
-        if (jexc != 0) then return 0
         l_rectPoint = jm_getPoint_0(PopupMenuInputProcessor__uget_rectangle(this_v))
-        if (jexc != 0) then return 0
         if (jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil(this_v), jm_getX_0(l_rectPoint), jm_getY_0(l_rectPoint), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this_v)) + 20)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this_v)), jm_getX_0(l_point), jm_getY_0(l_point)) != 0)
             if (jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this_v)) != 0)
                 l_gameCanvas = jm_getCanvas_0(this_v)
-                if (jexc != 0) then return 0
                 jm_toggleMenu_0(l_gameCanvas)
-                if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

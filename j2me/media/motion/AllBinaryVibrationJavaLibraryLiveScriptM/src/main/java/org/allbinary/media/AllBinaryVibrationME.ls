@@ -17,9 +17,14 @@
 # jclass AllBinaryVibrationME extends Object
 AllBinaryVibrationME__sinit = 0
 AllBinaryVibrationME__clinit = ->
+    if (AllBinaryVibrationME__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryVibrationME)
     if (AllBinaryVibrationME__sinit != 0) then return 0
     AllBinaryVibrationME__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AllBinaryVibrationME__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryVibrationME__initFields = (this_v) ->
@@ -27,14 +32,12 @@ AllBinaryVibrationME__initFields = (this_v) ->
     0
 AllBinaryVibrationME__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryVibrationME__initFields(this_v)
     0
 AllBinaryVibrationME__new_0 = ->
     AllBinaryVibrationME__clinit()
     this_v = jnew(jcid_AllBinaryVibrationME, jsize_AllBinaryVibrationME)
     AllBinaryVibrationME__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryVibrationME__m_vibrate_3__pIII = (this_v, p_duration, p_type, p_volume) ->

@@ -28,29 +28,30 @@ ColorFromEventUtil__sset_instance = (v) ->
     return v
     0
 ColorFromEventUtil__clinit = ->
+    if (ColorFromEventUtil__sinit == 2) then return jr_clinitErroneous(jcid_ColorFromEventUtil)
     if (ColorFromEventUtil__sinit != 0) then return 0
     ColorFromEventUtil__sinit := 1
-    Object__clinit()
-    ColorFromEventUtil__sv_instance := ColorFromEventUtil__new_0()
+    try
+        Object__clinit()
+        ColorFromEventUtil__sv_instance := ColorFromEventUtil__new_0()
+    catch jx_clinit
+        ColorFromEventUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorFromEventUtil__initFields = (this_v) ->
     ColorFromEventUtil__uset_YELLOW(this_v, jgetf_YELLOW(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     ColorFromEventUtil__uset_COLOR_INT(this_v, jm_intValue_0(ColorFromEventUtil__uget_YELLOW(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorFromEventUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ColorFromEventUtil__initFields(this_v)
     0
 ColorFromEventUtil__new_0 = ->
     ColorFromEventUtil__clinit()
     this_v = jnew(jcid_ColorFromEventUtil, jsize_ColorFromEventUtil)
     ColorFromEventUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorFromEventUtil__s_getInstance_0 = ->
@@ -58,16 +59,13 @@ ColorFromEventUtil__s_getInstance_0 = ->
     return ColorFromEventUtil__sget_instance()
     return 0
     0
-ColorFromEventUtil__m_getForegroundColor_1__pO = (this_v, p_gameCanvasInterface) ->
+ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = (this_v, p_gameCanvasInterface) ->
     l_gameCanvasInterface = p_gameCanvasInterface
     l_color = ColorFromEventUtil__uget_YELLOW(this_v)
     l_geographicMapCompositeInterface = jm_getLayerManager_0(l_gameCanvasInterface)
-    if (jexc != 0) then return 0
     l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
-    if (jexc != 0) then return 0
     if ((if (l_geographicMapInterface != 0) then 1 else 0) != 0)
         l_foregroundBasicColor = jm_getForegroundBasicColor_0(l_geographicMapInterface)
-        if (jexc != 0) then return 0
         l_color = l_foregroundBasicColor
     return l_color
     return 0

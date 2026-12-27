@@ -24,8 +24,14 @@
 # jabstract LifeInterface isAlive_0
 LifeInterface__sinit = 0
 LifeInterface__clinit = ->
+    if (LifeInterface__sinit == 2) then return jr_clinitErroneous(jcid_LifeInterface)
     if (LifeInterface__sinit != 0) then return 0
     LifeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LifeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

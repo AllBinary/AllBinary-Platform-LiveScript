@@ -28,22 +28,24 @@ RaceTrackAdjacentDropLayerFactory__sset_DROP_LAYER_FACTORY = (v) ->
     return v
     0
 RaceTrackAdjacentDropLayerFactory__clinit = ->
+    if (RaceTrackAdjacentDropLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackAdjacentDropLayerFactory)
     if (RaceTrackAdjacentDropLayerFactory__sinit != 0) then return 0
     RaceTrackAdjacentDropLayerFactory__sinit := 1
-    Object__clinit()
-    RaceTrackAdjacentDropLayerFactory__sv_DROP_LAYER_FACTORY := RaceTrackAdjacentDropLayerFactory__new_0()
+    try
+        Object__clinit()
+        RaceTrackAdjacentDropLayerFactory__sv_DROP_LAYER_FACTORY := RaceTrackAdjacentDropLayerFactory__new_0()
+    catch jx_clinit
+        RaceTrackAdjacentDropLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackAdjacentDropLayerFactory__initFields = (this_v) ->
     RaceTrackAdjacentDropLayerFactory__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     RaceTrackAdjacentDropLayerFactory__uset_basicArrayListUtil(this_v, BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RaceTrackAdjacentDropLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RaceTrackAdjacentDropLayerFactory__initFields(this_v)
     return 0
     0
@@ -51,12 +53,10 @@ RaceTrackAdjacentDropLayerFactory__new_0 = ->
     RaceTrackAdjacentDropLayerFactory__clinit()
     this_v = jnew(jcid_RaceTrackAdjacentDropLayerFactory, jsize_RaceTrackAdjacentDropLayerFactory)
     RaceTrackAdjacentDropLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackAdjacentDropLayerFactory__m_clear_0 = (this_v) ->
     jm_clear_0(RaceTrackAdjacentDropLayerFactory__uget_list(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RaceTrackAdjacentDropLayerFactory__s_getInstance_0 = ->
@@ -69,13 +69,12 @@ RaceTrackAdjacentDropLayerFactory__m_getSize_0 = (this_v) ->
     return 0
     0
 RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0 = (this_v) ->
-    return jm_getRandom_1__hO(RaceTrackAdjacentDropLayerFactory__uget_basicArrayListUtil(this_v), RaceTrackAdjacentDropLayerFactory__uget_list(this_v))
+    return jm_getRandom_1__hO__xBasicArrayList(RaceTrackAdjacentDropLayerFactory__uget_basicArrayListUtil(this_v), RaceTrackAdjacentDropLayerFactory__uget_list(this_v))
     return 0
     0
-RaceTrackAdjacentDropLayerFactory__m_add_1__pO = (this_v, p_layerInterfaceFactoryInterface) ->
+RaceTrackAdjacentDropLayerFactory__m_add_1__pO__xLayerInterfaceFactoryInterface = (this_v, p_layerInterfaceFactoryInterface) ->
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-    jm_add_1__hO(RaceTrackAdjacentDropLayerFactory__uget_list(this_v), l_layerInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xLayerInterfaceFactoryInterface(RaceTrackAdjacentDropLayerFactory__uget_list(this_v), l_layerInterfaceFactoryInterface)
     return 0
     0
 

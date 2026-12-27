@@ -17,9 +17,14 @@
 # jclass DebugFactory extends Object
 DebugFactory__sinit = 0
 DebugFactory__clinit = ->
+    if (DebugFactory__sinit == 2) then return jr_clinitErroneous(jcid_DebugFactory)
     if (DebugFactory__sinit != 0) then return 0
     DebugFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DebugFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DebugFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ DebugFactory__initFields = (this_v) ->
     0
 DebugFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DebugFactory__initFields(this_v)
     0
 DebugFactory__new_0 = ->
     DebugFactory__clinit()
     this_v = jnew(jcid_DebugFactory, jsize_DebugFactory)
     DebugFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DebugFactory__s_getInstance_0 = ->

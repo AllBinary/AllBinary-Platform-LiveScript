@@ -27,10 +27,15 @@ SimpleShaderInitializer__sset_instanceC = (v) ->
     return v
     0
 SimpleShaderInitializer__clinit = ->
+    if (SimpleShaderInitializer__sinit == 2) then return jr_clinitErroneous(jcid_SimpleShaderInitializer)
     if (SimpleShaderInitializer__sinit != 0) then return 0
     SimpleShaderInitializer__sinit := 1
-    ShaderInitializer__clinit()
-    SimpleShaderInitializer__sv_instanceC := SimpleShaderInitializer__new_0()
+    try
+        ShaderInitializer__clinit()
+        SimpleShaderInitializer__sv_instanceC := SimpleShaderInitializer__new_0()
+    catch jx_clinit
+        SimpleShaderInitializer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleShaderInitializer__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SimpleShaderInitializer__initFields = (this_v) ->
     0
 SimpleShaderInitializer__init_0 = (this_v) ->
     ShaderInitializer__init_0(this_v)
-    if (jexc != 0) then return 0
     return SimpleShaderInitializer__initFields(this_v)
     0
 SimpleShaderInitializer__new_0 = ->
     SimpleShaderInitializer__clinit()
     this_v = jnew(jcid_SimpleShaderInitializer, jsize_SimpleShaderInitializer)
     SimpleShaderInitializer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SimpleShaderInitializer__s_getInstance_0 = ->

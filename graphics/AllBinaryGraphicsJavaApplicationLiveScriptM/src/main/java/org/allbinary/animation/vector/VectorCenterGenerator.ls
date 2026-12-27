@@ -18,33 +18,29 @@
 # jfield VectorCenterGenerator logUtil commonStrings minX minY maxX maxY dx dy width height
 VectorCenterGenerator__sinit = 0
 VectorCenterGenerator__clinit = ->
+    if (VectorCenterGenerator__sinit == 2) then return jr_clinitErroneous(jcid_VectorCenterGenerator)
     if (VectorCenterGenerator__sinit != 0) then return 0
     VectorCenterGenerator__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VectorCenterGenerator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorCenterGenerator__initFields = (this_v) ->
     VectorCenterGenerator__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_minX(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_minY(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_maxX(this_v, Integer__sget_MIN_VALUE())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_maxY(this_v, Integer__sget_MIN_VALUE())
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_dx(this_v, 0)
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_dy(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 VectorCenterGenerator__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     VectorCenterGenerator__initFields(this_v)
     return 0
     0
@@ -52,115 +48,79 @@ VectorCenterGenerator__new_0 = ->
     VectorCenterGenerator__clinit()
     this_v = jnew(jcid_VectorCenterGenerator, jsize_VectorCenterGenerator)
     VectorCenterGenerator__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-VectorCenterGenerator__m_calculate_1__pO = (this_v, p_hashMap) ->
+VectorCenterGenerator__m_calculate_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     l_graphicItemArray = jm_toArray_0(jm_keySet_0(l_hashMap))
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_graphicItemArray)
     l_index = 0
-    jfirst_N69946 = 1
+    jfirst_N70318 = 1
     loop
-        if (!(jfirst_N69946 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69946 = 0
+        if (!(jfirst_N70318 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70318 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_item = jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index))
-        if (jexc != 0) then break
-        if ((if (jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0()) then 1 else 0) != 0)
-            jm_getInstance_1__hU(this_v, jm_getPoints_0(jm_getPointsInterface_0(l_item)))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_abbe47b05ae333b0")), jr_strOfLong(VectorCenterGenerator__uget_minX(this_v))), jr_str(jr_lit("jls_fbe87815e5a8adb6"))), jr_strOfLong(VectorCenterGenerator__uget_minY(this_v))), jr_str(jr_lit("jls_9a7126826d0bbc87"))), jr_strOfLong(VectorCenterGenerator__uget_maxX(this_v))), jr_str(jr_lit("jls_d7ae5590014b73d5"))), jr_strOfLong(VectorCenterGenerator__uget_maxY(this_v))), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+        l_item = jm_get_1__hO__xAny(l_hashMap, jr_aget(l_graphicItemArray, l_index))
+        if ((if (jm_getName_0(l_item) == LinesGraphicItem__s_getStaticName_0()) then 1 else 0) != 0) then jm_getInstance_1__hO__xBasicArrayList(this_v, jm_getPoints_0(jm_getPointsInterface_0(l_item)))
+    jm_putF_3__hSOS__xString_VectorCenterGenerator_String(VectorCenterGenerator__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_abbe47b05ae333b0")), jr_strOfLong(VectorCenterGenerator__uget_minX(this_v))), jr_str(jr_lit("jls_fbe87815e5a8adb6"))), jr_strOfLong(VectorCenterGenerator__uget_minY(this_v))), jr_str(jr_lit("jls_9a7126826d0bbc87"))), jr_strOfLong(VectorCenterGenerator__uget_maxX(this_v))), jr_str(jr_lit("jls_d7ae5590014b73d5"))), jr_strOfLong(VectorCenterGenerator__uget_maxY(this_v))), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
     jm_setWidth_1__hI(this_v, ji((VectorCenterGenerator__uget_maxX(this_v) - VectorCenterGenerator__uget_minX(this_v))))
-    if (jexc != 0) then return 0
     jm_setHeight_1__hI(this_v, ji((VectorCenterGenerator__uget_maxY(this_v) - VectorCenterGenerator__uget_minY(this_v))))
-    if (jexc != 0) then return 0
     l_max = jm_getWidth_0(this_v)
-    if (jexc != 0) then return 0
-    if ((if (VectorCenterGenerator__u_getHeight_0(this_v) > l_max) then 1 else 0) != 0)
-        l_max = jm_getHeight_0(this_v)
-        if (jexc != 0) then return 0
+    if ((if (VectorCenterGenerator__u_getHeight_0(this_v) > l_max) then 1 else 0) != 0) then l_max = jm_getHeight_0(this_v)
     l_middle = jidiv(l_max, 2)
     l_commonLabels = CommonLabels__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_s = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_WIDTH_LABEL(l_commonLabels)), VectorCenterGenerator__u_getWidth_0(this_v)), jgetf_HEIGHT_LABEL(l_commonLabels)), VectorCenterGenerator__u_getHeight_0(this_v)), jr_str(jr_lit("jls_0bdccf6298f7116b"))), l_max), jr_str(jr_lit("jls_9c79580441916e81"))), l_middle))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this_v), l_s, this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_VectorCenterGenerator_String(VectorCenterGenerator__uget_logUtil(this_v), l_s, this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
     l_currentMiddleX = ji((VectorCenterGenerator__uget_minX(this_v) + jidiv(jm_getWidth_0(this_v), 2)))
-    if (jexc != 0) then return 0
     l_currentMiddleY = ji((VectorCenterGenerator__uget_minY(this_v) + jidiv(jm_getHeight_0(this_v), 2)))
-    if (jexc != 0) then return 0
     VectorCenterGenerator__uset_dx(this_v, ji((l_middle - l_currentMiddleX)))
     VectorCenterGenerator__uset_dy(this_v, ji((l_middle - l_currentMiddleY)))
     return 0
     0
-VectorCenterGenerator__m_transform_1__pO = (this_v, p_hashMap) ->
+VectorCenterGenerator__m_transform_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
-    jm_calculate_1__hO(this_v, l_hashMap)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_b1ceb91f4bd138a4"))), VectorCenterGenerator__uget_dx(this_v)), jr_str(jr_lit("jls_5aa435bbf6c903f6"))), VectorCenterGenerator__uget_dy(this_v))), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    jm_calculate_1__hO__xHashMap(this_v, l_hashMap)
+    jm_putF_3__hSOS__xString_VectorCenterGenerator_String(VectorCenterGenerator__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_b1ceb91f4bd138a4"))), VectorCenterGenerator__uget_dx(this_v)), jr_str(jr_lit("jls_5aa435bbf6c903f6"))), VectorCenterGenerator__uget_dy(this_v))), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)))
     l_graphicItemArray = jm_toArray_0(jm_keySet_0(l_hashMap))
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_graphicItemArray)
     l_index = 0
-    jfirst_N71412 = 1
+    jfirst_N71784 = 1
     loop
-        if (!(jfirst_N71412 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71412 = 0
+        if (!(jfirst_N71784 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71784 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_item = jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index))
-        if (jexc != 0) then break
-        l_list = VectorCenterGenerator__s_translate_3__hUII(jm_getPoints_0(jm_getPointsInterface_0(l_item)), VectorCenterGenerator__uget_dx(this_v), VectorCenterGenerator__uget_dy(this_v))
-        if (jexc != 0) then break
+        l_item = jm_get_1__hO__xAny(l_hashMap, jr_aget(l_graphicItemArray, l_index))
+        l_list = VectorCenterGenerator__s_translate_3__hOII__xBasicArrayList_int_int(jm_getPoints_0(jm_getPointsInterface_0(l_item)), VectorCenterGenerator__uget_dx(this_v), VectorCenterGenerator__uget_dy(this_v))
         l_newPoints = Points__new_0()
-        if (jexc != 0) then break
-        jm_addPoints_1__hO(l_newPoints, l_list)
-        if (jexc != 0) then break
-        jm_setPointsInterface_1__hO(l_item, l_newPoints)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_addPoints_1__hO__xBasicArrayList(l_newPoints, l_list)
+        jm_setPointsInterface_1__hO__xPoints(l_item, l_newPoints)
     return 0
     0
-VectorCenterGenerator__m_getInstance_1__pO = (this_v, p_pointVector) ->
+VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList = (this_v, p_pointVector) ->
     l_pointVector = p_pointVector
-    loop
-        l_size = jm_size_0(l_pointVector)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N71861 = 1
+    try
         loop
-            if (!(jfirst_N71861 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N71861 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_point = jm_get_1__hI(l_pointVector, l_index)
-            if (jexc != 0) then break
-            if ((if (jm_getX_0(l_point) < VectorCenterGenerator__uget_minX(this_v)) then 1 else 0) != 0)
-                VectorCenterGenerator__uset_minX(this_v, jm_getX_0(l_point))
-                if (jexc != 0) then break
-            if ((if (jm_getX_0(l_point) > VectorCenterGenerator__uget_maxX(this_v)) then 1 else 0) != 0)
-                VectorCenterGenerator__uset_maxX(this_v, jm_getX_0(l_point))
-                if (jexc != 0) then break
-            if ((if (jm_getY_0(l_point) < VectorCenterGenerator__uget_minY(this_v)) then 1 else 0) != 0)
-                VectorCenterGenerator__uset_minY(this_v, jm_getY_0(l_point))
-                if (jexc != 0) then break
-            if ((if (jm_getY_0(l_point) > VectorCenterGenerator__uget_maxY(this_v)) then 1 else 0) != 0)
-                VectorCenterGenerator__uset_maxY(this_v, jm_getY_0(l_point))
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_size = jm_size_0(l_pointVector)
+            l_index = 0
+            jfirst_N72233 = 1
+            loop
+                if (!(jfirst_N72233 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N72233 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_point = jm_get_1__hI(l_pointVector, l_index)
+                if ((if (jm_getX_0(l_point) < VectorCenterGenerator__uget_minX(this_v)) then 1 else 0) != 0) then VectorCenterGenerator__uset_minX(this_v, jm_getX_0(l_point))
+                if ((if (jm_getX_0(l_point) > VectorCenterGenerator__uget_maxX(this_v)) then 1 else 0) != 0) then VectorCenterGenerator__uset_maxX(this_v, jm_getX_0(l_point))
+                if ((if (jm_getY_0(l_point) < VectorCenterGenerator__uget_minY(this_v)) then 1 else 0) != 0) then VectorCenterGenerator__uset_minY(this_v, jm_getY_0(l_point))
+                if ((if (jm_getY_0(l_point) > VectorCenterGenerator__uget_maxY(this_v)) then 1 else 0) != 0) then VectorCenterGenerator__uset_maxY(this_v, jm_getY_0(l_point))
+            break
+    catch jx_N72179
+        jr_caught(jx_N72179)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(VectorCenterGenerator__uget_logUtil(this_v), jgetf_EXCEPTION(VectorCenterGenerator__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_VectorCenterGenerator_String_Exception(VectorCenterGenerator__uget_logUtil(this_v), jgetf_EXCEPTION(VectorCenterGenerator__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 VectorCenterGenerator__s_translate_3__pOII = (p_list, p_x, p_y) ->
@@ -169,11 +129,8 @@ VectorCenterGenerator__s_translate_3__pOII = (p_list, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     l_graphicsPipe = BasicGraphicsPipeline__new_1(l_list)
-    if (jexc != 0) then return 0
     jm_createMatrix_0(l_graphicsPipe)
-    if (jexc != 0) then return 0
     jm_translate_2__hII(l_graphicsPipe, l_x, l_y)
-    if (jexc != 0) then return 0
     return jm_getMatrix_0(l_graphicsPipe)
     return 0
     0

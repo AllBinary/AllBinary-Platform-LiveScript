@@ -18,8 +18,14 @@
 # jabstract GameKeyEventSourceInterface getSourceId_0
 GameKeyEventSourceInterface__sinit = 0
 GameKeyEventSourceInterface__clinit = ->
+    if (GameKeyEventSourceInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyEventSourceInterface)
     if (GameKeyEventSourceInterface__sinit != 0) then return 0
     GameKeyEventSourceInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameKeyEventSourceInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

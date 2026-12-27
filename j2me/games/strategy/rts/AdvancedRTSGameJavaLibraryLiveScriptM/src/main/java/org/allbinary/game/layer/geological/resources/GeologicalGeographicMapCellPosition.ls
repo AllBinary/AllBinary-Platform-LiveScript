@@ -18,9 +18,14 @@
 # jfield GeologicalGeographicMapCellPosition geologicalResource
 GeologicalGeographicMapCellPosition__sinit = 0
 GeologicalGeographicMapCellPosition__clinit = ->
+    if (GeologicalGeographicMapCellPosition__sinit == 2) then return jr_clinitErroneous(jcid_GeologicalGeographicMapCellPosition)
     if (GeologicalGeographicMapCellPosition__sinit != 0) then return 0
     GeologicalGeographicMapCellPosition__sinit := 1
-    GeographicMapCellPosition__clinit()
+    try
+        GeographicMapCellPosition__clinit()
+    catch jx_clinit
+        GeologicalGeographicMapCellPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeologicalGeographicMapCellPosition__initFields = (this_v) ->
@@ -35,7 +40,6 @@ GeologicalGeographicMapCellPosition__init_7 = (this_v, p_column, p_row, p_column
     l_height = p_height
     l_geologicalResource = p_geologicalResource
     GeographicMapCellPosition__init_6(this_v, l_column, l_row, l_columns, l_rows, l_width, l_height)
-    if (jexc != 0) then return 0
     GeologicalGeographicMapCellPosition__initFields(this_v)
     GeologicalGeographicMapCellPosition__uset_geologicalResource(this_v, l_geologicalResource)
     return 0
@@ -44,7 +48,6 @@ GeologicalGeographicMapCellPosition__new_7 = (p_column, p_row, p_columns, p_rows
     GeologicalGeographicMapCellPosition__clinit()
     this_v = jnew(jcid_GeologicalGeographicMapCellPosition, jsize_GeologicalGeographicMapCellPosition)
     GeologicalGeographicMapCellPosition__init_7(this_v, p_column, p_row, p_columns, p_rows, p_width, p_height, p_geologicalResource)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeologicalGeographicMapCellPosition__m_getGeologicalResource_0 = (this_v) ->

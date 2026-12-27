@@ -20,8 +20,14 @@
 # jabstract SpecialItemsEntityInterface update_1
 SpecialItemsEntityInterface__sinit = 0
 SpecialItemsEntityInterface__clinit = ->
+    if (SpecialItemsEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_SpecialItemsEntityInterface)
     if (SpecialItemsEntityInterface__sinit != 0) then return 0
     SpecialItemsEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        SpecialItemsEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

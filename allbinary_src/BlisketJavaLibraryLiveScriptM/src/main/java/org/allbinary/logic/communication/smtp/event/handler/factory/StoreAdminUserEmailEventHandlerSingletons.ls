@@ -28,19 +28,21 @@ StoreAdminUserEmailEventHandlerSingletons__sset_instance = (v) ->
     return v
     0
 StoreAdminUserEmailEventHandlerSingletons__clinit = ->
+    if (StoreAdminUserEmailEventHandlerSingletons__sinit == 2) then return jr_clinitErroneous(jcid_StoreAdminUserEmailEventHandlerSingletons)
     if (StoreAdminUserEmailEventHandlerSingletons__sinit != 0) then return 0
     StoreAdminUserEmailEventHandlerSingletons__sinit := 1
-    Object__clinit()
-    StoreAdminUserEmailEventHandlerSingletons__sv_instance := StoreAdminUserEmailEventHandlerSingletons__new_0()
+    try
+        Object__clinit()
+        StoreAdminUserEmailEventHandlerSingletons__sv_instance := StoreAdminUserEmailEventHandlerSingletons__new_0()
+    catch jx_clinit
+        StoreAdminUserEmailEventHandlerSingletons__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreAdminUserEmailEventHandlerSingletons__initFields = (this_v) ->
     StoreAdminUserEmailEventHandlerSingletons__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreAdminUserEmailEventHandlerSingletons__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     StoreAdminUserEmailEventHandlerSingletons__uset_userEmailEventHandlerHashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0 = ->
@@ -50,44 +52,30 @@ StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0 = ->
     0
 StoreAdminUserEmailEventHandlerSingletons__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreAdminUserEmailEventHandlerSingletons__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreAdminUserEmailEventHandlerSingletons_String(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
     return 0
     0
 StoreAdminUserEmailEventHandlerSingletons__new_0 = ->
     StoreAdminUserEmailEventHandlerSingletons__clinit()
     this_v = jnew(jcid_StoreAdminUserEmailEventHandlerSingletons, jsize_StoreAdminUserEmailEventHandlerSingletons)
     StoreAdminUserEmailEventHandlerSingletons__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = (this_v, p_userEmailEventNameData, p_abeClientInformation, p_storeFrontInterface) ->
+StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = (this_v, p_userEmailEventNameData, p_abeClientInformation, p_storeFrontInterface) ->
     l_userEmailEventNameData = p_userEmailEventNameData
     l_abeClientInformation = p_abeClientInformation
     l_storeFrontInterface = p_storeFrontInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    l_userEmailEventHandler = jm_get_1__hO(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData)
-    if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreAdminUserEmailEventHandlerSingletons_String(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jgetf_START(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
+    l_userEmailEventHandler = jm_get_1__hO__xUserEmailEventNameData(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData)
     if ((if (l_userEmailEventHandler == 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_2c03f6839445555b")), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
-        l_userVector = jm_getStoreManagers_1__hO(UserEntityFactory__s_getInstance_0(), l_storeFrontInterface)
-        if (jexc != 0) then return 0
-        l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO(EmailEventHandlerUtil__s_getInstance_0(), l_abeClientInformation, l_userEmailEventNameData, l_userVector)
-        if (jexc != 0) then return 0
-        jm_put_2__hOO(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData, l_newUserEmailEventHandler)
-        if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreAdminUserEmailEventHandlerSingletons_String(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_2c03f6839445555b")), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
+        l_userVector = jm_getStoreManagers_1__hO__xStoreFrontInterface(UserEntityFactory__s_getInstance_0(), l_storeFrontInterface)
+        l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList(EmailEventHandlerUtil__s_getInstance_0(), l_abeClientInformation, l_userEmailEventNameData, l_userVector)
+        jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this_v), l_userEmailEventNameData, l_newUserEmailEventHandler)
         return l_newUserEmailEventHandler
     else
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_fa89a453aade56d1")), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_StoreAdminUserEmailEventHandlerSingletons_String(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil(this_v), jr_str(jr_lit("jls_fa89a453aade56d1")), this_v, jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings(this_v)))
         return l_userEmailEventHandler
     return 0
     0

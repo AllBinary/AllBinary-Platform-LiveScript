@@ -17,9 +17,14 @@
 # jclass PrimitiveIntUtil extends Object
 PrimitiveIntUtil__sinit = 0
 PrimitiveIntUtil__clinit = ->
+    if (PrimitiveIntUtil__sinit == 2) then return jr_clinitErroneous(jcid_PrimitiveIntUtil)
     if (PrimitiveIntUtil__sinit != 0) then return 0
     PrimitiveIntUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PrimitiveIntUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimitiveIntUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ PrimitiveIntUtil__initFields = (this_v) ->
     0
 PrimitiveIntUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PrimitiveIntUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ PrimitiveIntUtil__new_0 = ->
     PrimitiveIntUtil__clinit()
     this_v = jnew(jcid_PrimitiveIntUtil, jsize_PrimitiveIntUtil)
     PrimitiveIntUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimitiveIntUtil__s_getArrayInstance_0 = ->

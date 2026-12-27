@@ -18,36 +18,33 @@
 # jfield InsertThemeValidationView logUtil requestHashMap
 InsertThemeValidationView__sinit = 0
 InsertThemeValidationView__clinit = ->
+    if (InsertThemeValidationView__sinit == 2) then return jr_clinitErroneous(jcid_InsertThemeValidationView)
     if (InsertThemeValidationView__sinit != 0) then return 0
     InsertThemeValidationView__sinit := 1
-    ThemeCustomizerView__clinit()
+    try
+        ThemeCustomizerView__clinit()
+    catch jx_clinit
+        InsertThemeValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InsertThemeValidationView__initFields = (this_v) ->
     InsertThemeValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InsertThemeValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     ThemeCustomizerView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     InsertThemeValidationView__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil(this_v), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_da6fa9e0b37116db")))
-        if (jexc != 0) then return 0
-    InsertThemeValidationView__uset_requestHashMap(this_v, jm_toHashMap_0(NameSpaceRequestParams__new_1(jm_getPageContext_0(this_v))))
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil(this_v), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f23b386093548ed7")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InsertThemeValidationView_String(InsertThemeValidationView__uget_logUtil(this_v), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_da6fa9e0b37116db")))
+    InsertThemeValidationView__uset_requestHashMap(this_v, jm_toHashMap_0(NameSpaceRequestParams__new_b_1(jm_getPageContext_0(this_v))))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InsertThemeValidationView_String(InsertThemeValidationView__uget_logUtil(this_v), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f23b386093548ed7")))
     return 0
     0
 InsertThemeValidationView__new_1 = (p_transformInfoInterface) ->
     InsertThemeValidationView__clinit()
     this_v = jnew(jcid_InsertThemeValidationView, jsize_InsertThemeValidationView)
     InsertThemeValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 InsertThemeValidationView__m_toXmlDoc_0 = (this_v) ->
@@ -55,71 +52,65 @@ InsertThemeValidationView__m_toXmlDoc_0 = (this_v) ->
     return 0
     0
 InsertThemeValidationView__m_isValid_0 = (this_v) ->
-    loop
-        l_isValid = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_62414c80922aa012")), this_v, jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        l_themeValidation = ThemeValidation__new_2(jm_getTransformInfoInterface_0(this_v), InsertThemeValidationView__uget_requestHashMap(this_v))
-        if (jexc != 0) then break
-        if ((if (jm_isValid_0(l_themeValidation) == 0) then 1 else 0) != 0) then l_isValid = 0
-        InsertThemeValidationView__uset_validationInterface(this_v, jm_getCssStyleValidation_0(l_themeValidation))
-        if (jexc != 0) then break
-        l_isValid = jm_isValid_0(InsertThemeValidationView__uget_validationInterface(this_v))
-        if (jexc != 0) then break
-        if ((if (l_isValid == 1) then 1 else 0) != 0)
-            jm_insert_2(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v), jr_strOf(InsertThemeValidationView__uget_validationInterface(this_v)))
-            if (jexc != 0) then break
-        return l_isValid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_isValid = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InsertThemeValidationView_String(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_62414c80922aa012")), this_v, jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings(this_v)))
+            l_themeValidation = ThemeValidation__new_2(jm_getTransformInfoInterface_0(this_v), InsertThemeValidationView__uget_requestHashMap(this_v))
+            if ((if (jm_isValid_0(l_themeValidation) == 0) then 1 else 0) != 0) then l_isValid = 0
+            InsertThemeValidationView__uset_validationInterface(this_v, jm_getCssStyleValidation_0(l_themeValidation))
+            l_isValid = jm_isValid_0(InsertThemeValidationView__uget_validationInterface(this_v))
+            if ((if (l_isValid == 1) then 1 else 0) != 0) then jm_insert_2(CustomizerUtil__s_getInstance_0(), jm_getTransformInfoInterface_0(this_v), jr_strOf(InsertThemeValidationView__uget_validationInterface(this_v)))
+            return l_isValid
+            break
+    catch jx_N72655
+        jr_caught(jx_N72655)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InsertThemeValidationView_String_Exception(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InsertThemeValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N73364
+        jr_caught(jx_N73364)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InsertThemeValidationView_String_Exception(InsertThemeValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_cecfced3ac391c3b"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InsertThemeValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-InsertThemeValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+InsertThemeValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 InsertThemeValidationView__m_view_0 = (this_v) ->
-    loop
-        return jm_generate_2__hUO(StoreCustomizerComponentUtil__s_getInstance_0(), InsertThemeValidationView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_generate_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(StoreCustomizerComponentUtil__s_getInstance_0(), InsertThemeValidationView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v))
+            break
+    catch jx_N73708
+        jr_caught(jx_N73708)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil(this_v), jgetf_EXCEPTION(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InsertThemeValidationView_String_Exception(InsertThemeValidationView__uget_logUtil(this_v), jgetf_EXCEPTION(InsertThemeValidationView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InsertThemeValidationView__m_getTransformInfoInterface_0 = (this_v) ->

@@ -18,9 +18,14 @@
 # jfield InputAutomationRobotService inputRobotInterfaceArray
 InputAutomationRobotService__sinit = 0
 InputAutomationRobotService__clinit = ->
+    if (InputAutomationRobotService__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotService)
     if (InputAutomationRobotService__sinit != 0) then return 0
     InputAutomationRobotService__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationRobotService__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationRobotService__initFields = (this_v) ->
@@ -29,24 +34,21 @@ InputAutomationRobotService__initFields = (this_v) ->
 InputAutomationRobotService__init_1 = (this_v, p_inputRobotInterfaceArray) ->
     l_inputRobotInterfaceArray = p_inputRobotInterfaceArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationRobotService__initFields(this_v)
-    jm_setInputRobotInterfaceArray_1__hA(this_v, l_inputRobotInterfaceArray)
-    if (jexc != 0) then return 0
+    jm_setInputRobotInterfaceArray_1__hA__xInputRobotInterfaceA(this_v, l_inputRobotInterfaceArray)
     return 0
     0
 InputAutomationRobotService__new_1 = (p_inputRobotInterfaceArray) ->
     InputAutomationRobotService__clinit()
     this_v = jnew(jcid_InputAutomationRobotService, jsize_InputAutomationRobotService)
     InputAutomationRobotService__init_1(this_v, p_inputRobotInterfaceArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationRobotService__m_getInputRobotInterfaceArray_0 = (this_v) ->
     return InputAutomationRobotService__uget_inputRobotInterfaceArray(this_v)
     return 0
     0
-InputAutomationRobotService__m_setInputRobotInterfaceArray_1__pA = (this_v, p_inputRobotInterfaceArray) ->
+InputAutomationRobotService__m_setInputRobotInterfaceArray_1__pA__xInputRobotInterfaceA = (this_v, p_inputRobotInterfaceArray) ->
     l_inputRobotInterfaceArray = p_inputRobotInterfaceArray
     InputAutomationRobotService__uset_inputRobotInterfaceArray(this_v, l_inputRobotInterfaceArray)
     return 0

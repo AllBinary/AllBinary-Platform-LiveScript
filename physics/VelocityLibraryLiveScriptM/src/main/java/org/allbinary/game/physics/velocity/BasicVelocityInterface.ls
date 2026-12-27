@@ -29,8 +29,14 @@
 # jabstract BasicVelocityInterface addVelocityi_3
 BasicVelocityInterface__sinit = 0
 BasicVelocityInterface__clinit = ->
+    if (BasicVelocityInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicVelocityInterface)
     if (BasicVelocityInterface__sinit != 0) then return 0
     BasicVelocityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicVelocityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -37,11 +37,16 @@ PaymentHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 PaymentHelperFactory__clinit = ->
+    if (PaymentHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentHelperFactory)
     if (PaymentHelperFactory__sinit != 0) then return 0
     PaymentHelperFactory__sinit := 1
-    Object__clinit()
-    PaymentHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_2566ff5bbe036173"))
-    PaymentHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_c315df7c8b5d7e46"))
+    try
+        Object__clinit()
+        PaymentHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_2566ff5bbe036173"))
+        PaymentHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_c315df7c8b5d7e46"))
+    catch jx_clinit
+        PaymentHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ PaymentHelperFactory__initFields = (this_v) ->
     0
 PaymentHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ PaymentHelperFactory__new_0 = ->
     PaymentHelperFactory__clinit()
     this_v = jnew(jcid_PaymentHelperFactory, jsize_PaymentHelperFactory)
     PaymentHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+PaymentHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(PaymentHelperFactory__uget_FACTORYNAME(this_v), PaymentHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(PaymentHelperFactory__uget_FACTORYNAME(this_v), PaymentHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

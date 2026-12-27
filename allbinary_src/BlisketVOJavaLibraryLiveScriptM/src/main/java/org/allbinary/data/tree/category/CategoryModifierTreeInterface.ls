@@ -19,8 +19,14 @@
 # jabstract CategoryModifierTreeInterface delete_2
 CategoryModifierTreeInterface__sinit = 0
 CategoryModifierTreeInterface__clinit = ->
+    if (CategoryModifierTreeInterface__sinit == 2) then return jr_clinitErroneous(jcid_CategoryModifierTreeInterface)
     if (CategoryModifierTreeInterface__sinit != 0) then return 0
     CategoryModifierTreeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CategoryModifierTreeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

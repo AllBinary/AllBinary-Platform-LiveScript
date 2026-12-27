@@ -17,9 +17,14 @@
 # jclass DbInitInfo extends DbConnectionInfo
 DbInitInfo__sinit = 0
 DbInitInfo__clinit = ->
+    if (DbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_DbInitInfo)
     if (DbInitInfo__sinit != 0) then return 0
     DbInitInfo__sinit := 1
-    DbConnectionInfo__clinit()
+    try
+        DbConnectionInfo__clinit()
+    catch jx_clinit
+        DbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DbInitInfo__initFields = (this_v) ->
@@ -29,7 +34,6 @@ DbInitInfo__init_2 = (this_v, p_initFileName, p_read) ->
     l_initFileName = p_initFileName
     l_read = p_read
     DbConnectionInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     DbInitInfo__initFields(this_v)
     return 0
     0
@@ -37,14 +41,11 @@ DbInitInfo__new_2 = (p_initFileName, p_read) ->
     DbInitInfo__clinit()
     this_v = jnew(jcid_DbInitInfo, jsize_DbInitInfo)
     DbInitInfo__init_2(this_v, p_initFileName, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 DbInitInfo__m_getUrl_0 = (this_v) ->
     l_url = DbConnectionInfo__m_getUrl_0(this_v)
-    if (jexc != 0) then return 0
-    PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_9b7bf1f1acb33b8a")), l_url), this_v, jr_str(jr_lit("jls_394837f868976292")))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_DbInitInfo_String(jr_concat(jr_str(jr_lit("jls_9b7bf1f1acb33b8a")), l_url), this_v, jr_str(jr_lit("jls_394837f868976292")))
     return l_url
     return 0
     0

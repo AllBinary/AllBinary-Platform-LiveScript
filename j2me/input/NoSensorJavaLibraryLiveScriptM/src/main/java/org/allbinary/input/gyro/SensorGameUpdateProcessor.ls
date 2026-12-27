@@ -18,29 +18,31 @@
 # jfield SensorGameUpdateProcessor inputSensor
 SensorGameUpdateProcessor__sinit = 0
 SensorGameUpdateProcessor__clinit = ->
+    if (SensorGameUpdateProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SensorGameUpdateProcessor)
     if (SensorGameUpdateProcessor__sinit != 0) then return 0
     SensorGameUpdateProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SensorGameUpdateProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SensorGameUpdateProcessor__initFields = (this_v) ->
     SensorGameUpdateProcessor__uset_inputSensor(this_v, NoAllBinarySensor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SensorGameUpdateProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SensorGameUpdateProcessor__initFields(this_v)
     0
 SensorGameUpdateProcessor__new_0 = ->
     SensorGameUpdateProcessor__clinit()
     this_v = jnew(jcid_SensorGameUpdateProcessor, jsize_SensorGameUpdateProcessor)
     SensorGameUpdateProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SensorGameUpdateProcessor__m_setInputSensor_1__pO = (this_v, p_inputSensor) ->
+SensorGameUpdateProcessor__m_setInputSensor_1__pO__xAllBinarySensor = (this_v, p_inputSensor) ->
     l_inputSensor = p_inputSensor
     SensorGameUpdateProcessor__uset_inputSensor(this_v, l_inputSensor)
     return 0
@@ -49,11 +51,11 @@ SensorGameUpdateProcessor__m_getInputSensor_0 = (this_v) ->
     return SensorGameUpdateProcessor__uget_inputSensor(this_v)
     return 0
     0
-SensorGameUpdateProcessor__m_process_1__pO = (this_v, p_anyType) ->
+SensorGameUpdateProcessor__m_process_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
-SensorGameUpdateProcessor__m_sendNotifications_1__pO = (this_v, p_anyType) ->
+SensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
@@ -65,8 +67,7 @@ SensorGameUpdateProcessor__m_isAnySensor_0 = (this_v) ->
     return 0
     0
 SensorGameUpdateProcessor__m_setNoSensors_0 = (this_v) ->
-    jm_setInputSensor_1__hU(this_v, NoAllBinarySensor__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_setInputSensor_1__hO__xNoAllBinarySensor(this_v, NoAllBinarySensor__s_getInstance_0())
     return 0
     0
 

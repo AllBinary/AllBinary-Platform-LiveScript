@@ -21,8 +21,14 @@
 # jabstract TransformInterface view_0
 TransformInterface__sinit = 0
 TransformInterface__clinit = ->
+    if (TransformInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInterface)
     if (TransformInterface__sinit != 0) then return 0
     TransformInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

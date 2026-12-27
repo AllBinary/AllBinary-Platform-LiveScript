@@ -18,9 +18,14 @@
 # jfield PaymentTransactionKeys key
 PaymentTransactionKeys__sinit = 0
 PaymentTransactionKeys__clinit = ->
+    if (PaymentTransactionKeys__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionKeys)
     if (PaymentTransactionKeys__sinit != 0) then return 0
     PaymentTransactionKeys__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PaymentTransactionKeys__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentTransactionKeys__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PaymentTransactionKeys__initFields = (this_v) ->
 PaymentTransactionKeys__init_1 = (this_v, p_value) ->
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentTransactionKeys__initFields(this_v)
     PaymentTransactionKeys__uset_key(this_v, l_value)
     return 0
@@ -38,7 +42,6 @@ PaymentTransactionKeys__new_1 = (p_value) ->
     PaymentTransactionKeys__clinit()
     this_v = jnew(jcid_PaymentTransactionKeys, jsize_PaymentTransactionKeys)
     PaymentTransactionKeys__init_1(this_v, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentTransactionKeys__m_toString_0 = (this_v) ->

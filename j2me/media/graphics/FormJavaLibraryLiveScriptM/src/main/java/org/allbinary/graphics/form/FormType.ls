@@ -18,9 +18,14 @@
 # jfield FormType name
 FormType__sinit = 0
 FormType__clinit = ->
+    if (FormType__sinit == 2) then return jr_clinitErroneous(jcid_FormType)
     if (FormType__sinit != 0) then return 0
     FormType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        FormType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FormType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ FormType__initFields = (this_v) ->
 FormType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FormType__initFields(this_v)
     FormType__uset_name(this_v, l_name)
     return 0
@@ -38,7 +42,6 @@ FormType__new_1 = (p_name) ->
     FormType__clinit()
     this_v = jnew(jcid_FormType, jsize_FormType)
     FormType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 FormType__m_toString_0 = (this_v) ->

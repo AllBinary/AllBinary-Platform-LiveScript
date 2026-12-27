@@ -27,10 +27,15 @@ AllBinaryThreedTiledLayerFactory__sset_instance = (v) ->
     return v
     0
 AllBinaryThreedTiledLayerFactory__clinit = ->
+    if (AllBinaryThreedTiledLayerFactory__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryThreedTiledLayerFactory)
     if (AllBinaryThreedTiledLayerFactory__sinit != 0) then return 0
     AllBinaryThreedTiledLayerFactory__sinit := 1
-    Object__clinit()
-    AllBinaryThreedTiledLayerFactory__sv_instance := AllBinaryThreedTiledLayerFactory__new_0()
+    try
+        Object__clinit()
+        AllBinaryThreedTiledLayerFactory__sv_instance := AllBinaryThreedTiledLayerFactory__new_0()
+    catch jx_clinit
+        AllBinaryThreedTiledLayerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryThreedTiledLayerFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AllBinaryThreedTiledLayerFactory__initFields = (this_v) ->
     0
 AllBinaryThreedTiledLayerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryThreedTiledLayerFactory__initFields(this_v)
     0
 AllBinaryThreedTiledLayerFactory__new_0 = ->
     AllBinaryThreedTiledLayerFactory__clinit()
     this_v = jnew(jcid_AllBinaryThreedTiledLayerFactory, jsize_AllBinaryThreedTiledLayerFactory)
     AllBinaryThreedTiledLayerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryThreedTiledLayerFactory__s_getInstance_0 = ->
@@ -53,11 +56,10 @@ AllBinaryThreedTiledLayerFactory__s_getInstance_0 = ->
     return AllBinaryThreedTiledLayerFactory__sget_instance()
     return 0
     0
-AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = (this_v, p_raceTrackInfo, p_raceTrackData) ->
+AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData = (this_v, p_raceTrackInfo, p_raceTrackData) ->
     l_raceTrackInfo = p_raceTrackInfo
     l_raceTrackData = p_raceTrackData
     jthrow(Exception__new_1(jr_str(jr_lit("jls_f5557e83150e26c9"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

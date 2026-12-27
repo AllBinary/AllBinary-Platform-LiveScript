@@ -17,9 +17,14 @@
 # jclass HtmlCheckBoxInput extends Object
 HtmlCheckBoxInput__sinit = 0
 HtmlCheckBoxInput__clinit = ->
+    if (HtmlCheckBoxInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlCheckBoxInput)
     if (HtmlCheckBoxInput__sinit != 0) then return 0
     HtmlCheckBoxInput__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlCheckBoxInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlCheckBoxInput__initFields = (this_v) ->
@@ -27,7 +32,6 @@ HtmlCheckBoxInput__initFields = (this_v) ->
     0
 HtmlCheckBoxInput__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlCheckBoxInput__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ HtmlCheckBoxInput__new_0 = ->
     HtmlCheckBoxInput__clinit()
     this_v = jnew(jcid_HtmlCheckBoxInput, jsize_HtmlCheckBoxInput)
     HtmlCheckBoxInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

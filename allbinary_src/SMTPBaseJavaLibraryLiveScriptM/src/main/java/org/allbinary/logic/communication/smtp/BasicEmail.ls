@@ -18,9 +18,14 @@
 # jfield BasicEmail email
 BasicEmail__sinit = 0
 BasicEmail__clinit = ->
+    if (BasicEmail__sinit == 2) then return jr_clinitErroneous(jcid_BasicEmail)
     if (BasicEmail__sinit != 0) then return 0
     BasicEmail__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicEmail__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicEmail__initFields = (this_v) ->
@@ -30,19 +35,15 @@ BasicEmail__init_2 = (this_v, p_emailInfo, p_to) ->
     l_emailInfo = p_emailInfo
     l_to = p_to
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicEmail__initFields(this_v)
     l_basicEmailInfo = jm_getBasicEmailInfo_0(l_emailInfo)
-    if (jexc != 0) then return 0
     BasicEmail__uset_email(this_v, AbEmail__new_7(jm_getSmtpServer_0(jm_getEmailServerConfigurationInterface_0(l_basicEmailInfo)), jm_getAccountName_0(jm_getEmailServerConfigurationInterface_0(l_basicEmailInfo)), l_to, jm_getSubject_0(l_basicEmailInfo), jm_getTextBody_0(l_basicEmailInfo), jm_getHtmlAttachment_0(l_emailInfo), jm_getContentBase_0(l_emailInfo)))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicEmail__new_2 = (p_emailInfo, p_to) ->
     BasicEmail__clinit()
     this_v = jnew(jcid_BasicEmail, jsize_BasicEmail)
     BasicEmail__init_2(this_v, p_emailInfo, p_to)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicEmail__m_getEmail_0 = (this_v) ->
@@ -65,9 +66,9 @@ BasicEmail__m_toHashMap_0 = (this_v) ->
     return jm_toHashMap_0(BasicEmail__uget_email(this_v))
     return 0
     0
-BasicEmail__m_toXmlNode_1__pO = (this_v, p_document) ->
+BasicEmail__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    return jm_toXmlNode_1__hO(BasicEmail__uget_email(this_v), l_document)
+    return jm_toXmlNode_1__hO__xDocument(BasicEmail__uget_email(this_v), l_document)
     return 0
     0
 BasicEmail__m_toXmlDoc_0 = (this_v) ->

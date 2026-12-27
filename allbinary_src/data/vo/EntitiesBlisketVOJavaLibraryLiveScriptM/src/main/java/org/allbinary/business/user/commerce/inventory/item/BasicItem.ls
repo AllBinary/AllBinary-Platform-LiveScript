@@ -18,108 +18,71 @@
 # jfield BasicItem logUtil commonStrings basicItemData itemId number inBaskets weight enabled newOrUsed summary distributor idUsedByDistributor producedBy productionDate startProductionDate description keywords category type smallImage mediumImage largeImage price comment customs downloads groups options permissions specials downloadable timeEntered lastModified
 BasicItem__sinit = 0
 BasicItem__clinit = ->
+    if (BasicItem__sinit == 2) then return jr_clinitErroneous(jcid_BasicItem)
     if (BasicItem__sinit != 0) then return 0
     BasicItem__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicItem__initFields = (this_v) ->
     BasicItem__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicItem__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicItem__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicItem__init_1 = (this_v, p_itemHashMap) ->
     l_itemHashMap = p_itemHashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicItem__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_74178ac7034ba3f7")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BasicItem_String(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_74178ac7034ba3f7")))
     BasicItem__uset_itemId(this_v, jm_get_1__hS(l_itemHashMap, jgetf_ID(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_number(this_v, jm_get_1__hS(l_itemHashMap, jgetf_NUMBER(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_inBaskets(this_v, jm_get_1__hS(l_itemHashMap, jgetf_INBASKETS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_weight(this_v, jm_get_1__hS(l_itemHashMap, jgetf_WEIGHT(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_enabled(this_v, jm_get_1__hS(l_itemHashMap, jgetf_ENABLE(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicItem__uset_newOrUsed(this_v, jm_get_1__hS(l_itemHashMap, jgetf_NEWORUSED(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_summary(this_v, jm_get_1__hS(l_itemHashMap, jgetf_SUMMARY(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_distributor(this_v, jm_get_1__hS(l_itemHashMap, jgetf_DISTRIBUTOR(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_idUsedByDistributor(this_v, jm_get_1__hS(l_itemHashMap, jgetf_IDUSEDBYDISTRIBUTOR(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_producedBy(this_v, jm_get_1__hS(l_itemHashMap, jgetf_PRODUCEDBY(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_productionDate(this_v, jm_get_1__hS(l_itemHashMap, jgetf_PRODUCTIONDATE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_startProductionDate(this_v, jm_get_1__hS(l_itemHashMap, jgetf_STARTPRODUCTIONDATE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_description(this_v, jm_get_1__hS(l_itemHashMap, jgetf_DESCRIPTION(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_keywords(this_v, jm_get_1__hS(l_itemHashMap, jgetf_KEYWORDS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
-    BasicItem__uset_category(this_v, jm_get_1__hU(l_itemHashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
+    BasicItem__uset_category(this_v, jm_get_1__hS(l_itemHashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this_v))))
     BasicItem__uset_type(this_v, jm_get_1__hS(l_itemHashMap, jgetf_TYPE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_smallImage(this_v, jm_get_1__hS(l_itemHashMap, jgetf_SMALLIMAGE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_mediumImage(this_v, jm_get_1__hS(l_itemHashMap, jgetf_MEDIUMIMAGE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_largeImage(this_v, jm_get_1__hS(l_itemHashMap, jgetf_LARGEIMAGE(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_timeEntered(this_v, jm_get_1__hS(l_itemHashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     BasicItem__uset_lastModified(this_v, jm_get_1__hS(l_itemHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
-    if (jexc != 0) then return 0
-    BasicItem__uset_price(this_v, Money__new_1(jm_get_1__hS(l_itemHashMap, jgetf_PRICE(BasicItem__uget_basicItemData(this_v)))))
-    if (jexc != 0) then return 0
+    BasicItem__uset_price(this_v, Money__new_b_1(jm_get_1__hS(l_itemHashMap, jgetf_PRICE(BasicItem__uget_basicItemData(this_v)))))
     BasicItem__uset_comment(this_v, jm_get_1__hS(l_itemHashMap, jgetf_COMMENT(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_customs(this_v, jm_get_1__hS(l_itemHashMap, jgetf_CUSTOMS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
-    jm_setDownloads_1__hO(this_v, jm_get_1__hS(l_itemHashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
+    jm_setDownloads_1__hS(this_v, jm_get_1__hS(l_itemHashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this_v))))
     BasicItem__uset_groups(this_v, jm_get_1__hS(l_itemHashMap, jgetf_GROUPS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_options(this_v, jm_get_1__hS(l_itemHashMap, jgetf_OPTIONS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_permissions(this_v, jm_get_1__hS(l_itemHashMap, jgetf_PERMISSIONS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     BasicItem__uset_specials(this_v, jm_get_1__hS(l_itemHashMap, jgetf_SPECIALS(BasicItem__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicItem__new_1 = (p_itemHashMap) ->
     BasicItem__clinit()
     this_v = jnew(jcid_BasicItem, jsize_BasicItem)
     BasicItem__init_1(this_v, p_itemHashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicItem__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicItem__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(BasicItem__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BasicItem_String(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(BasicItem__uget_commonStrings(this_v)))
     l_EMPTY = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasicItem__uset_itemId(this_v, jm_getNext_0(ProductIdGenerator__new_0()))
-    if (jexc != 0) then return 0
     BasicItem__uset_number(this_v, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     BasicItem__uset_inBaskets(this_v, l_EMPTY)
     BasicItem__uset_weight(this_v, l_EMPTY)
     BasicItem__uset_enabled(this_v, l_EMPTY)
@@ -140,11 +103,9 @@ BasicItem__init_0 = (this_v) ->
     BasicItem__uset_timeEntered(this_v, l_EMPTY)
     BasicItem__uset_lastModified(this_v, l_EMPTY)
     BasicItem__uset_price(this_v, Money__new_0())
-    if (jexc != 0) then return 0
     BasicItem__uset_comment(this_v, l_EMPTY)
     BasicItem__uset_customs(this_v, l_EMPTY)
     jm_setDownloads_1__hS(this_v, l_EMPTY)
-    if (jexc != 0) then return 0
     BasicItem__uset_groups(this_v, l_EMPTY)
     BasicItem__uset_options(this_v, l_EMPTY)
     BasicItem__uset_permissions(this_v, l_EMPTY)
@@ -155,7 +116,6 @@ BasicItem__new_0 = ->
     BasicItem__clinit()
     this_v = jnew(jcid_BasicItem, jsize_BasicItem)
     BasicItem__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicItem__m_setId_1__pS = (this_v, p_itemId) ->
@@ -258,7 +218,7 @@ BasicItem__m_setLastModified_1__pS = (this_v, p_value) ->
     BasicItem__uset_lastModified(this_v, l_value)
     return 0
     0
-BasicItem__m_setPrice_1__pO = (this_v, p_value) ->
+BasicItem__m_setPrice_1__pO__xMoney = (this_v, p_value) ->
     l_value = p_value
     BasicItem__uset_price(this_v, l_value)
     return 0
@@ -278,10 +238,7 @@ BasicItem__m_setDownloads_1__pS = (this_v, p_value) ->
     BasicItem__uset_downloads(this_v, l_value)
     if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), BasicItem__uget_downloads(this_v))) != 0)
         l_downloadInteger = Integer__s_valueOfString_1(BasicItem__uget_downloads(this_v))
-        if (jexc != 0) then return 0
-        if ((if (jm_intValue_0(l_downloadInteger) != 0) then 1 else 0) != 0)
-            jm_setDownloadable_1__hZ(this_v, 1)
-            if (jexc != 0) then return 0
+        if ((if (jm_intValue_0(l_downloadInteger) != 0) then 1 else 0) != 0) then jm_setDownloadable_1__hZ(this_v, 1)
     return 0
     0
 BasicItem__m_setGroups_1__pS = (this_v, p_value) ->
@@ -436,149 +393,80 @@ BasicItem__m_getEnabled_0 = (this_v) ->
     0
 BasicItem__m_getTotal_0 = (this_v) ->
     l_itemTotal = Money__new_1(BasicItem__uget_price(this_v))
-    if (jexc != 0) then return 0
     jm_multiply_1__hI(l_itemTotal, jm_intValue_0(Integer__new_1(BasicItem__uget_number(this_v))))
-    if (jexc != 0) then return 0
     return l_itemTotal
     return 0
     0
 BasicItem__m_toHashMap_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_510e21a280cb92c4")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BasicItem_String(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_510e21a280cb92c4")))
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_ID(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_itemId(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NUMBER(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_number(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_INBASKETS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_inBaskets(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_WEIGHT(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_weight(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_ENABLE(EntryData__s_getInstance_0()), BasicItem__uget_enabled(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NEWORUSED(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_newOrUsed(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SUMMARY(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_summary(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_DISTRIBUTOR(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_distributor(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_IDUSEDBYDISTRIBUTOR(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_idUsedByDistributor(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PRODUCEDBY(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_producedBy(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PRODUCTIONDATE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_productionDate(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_STARTPRODUCTIONDATE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_startProductionDate(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_DESCRIPTION(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_description(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_KEYWORDS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_keywords(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hUS(l_hashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_category(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_hashMap, jgetf_CATEGORY(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_category(this_v))
     jm_put_2__hSS(l_hashMap, jgetf_TYPE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_type(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SMALLIMAGE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_smallImage(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_MEDIUMIMAGE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_mediumImage(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_LARGEIMAGE(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_largeImage(this_v))
-    if (jexc != 0) then return 0
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PRICE(BasicItem__uget_basicItemData(this_v)), jm_toString_0(BasicItem__uget_price(this_v)))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_COMMENT(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_comment(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_CUSTOMS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_customs(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_hashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this_v)), jm_getDownloads_0(this_v))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_hashMap, jgetf_DOWNLOADS(BasicItem__uget_basicItemData(this_v)), jm_getDownloads_0(this_v))
     jm_put_2__hSS(l_hashMap, jgetf_GROUPS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_groups(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_OPTIONS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_options(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_PERMISSIONS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_permissions(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_SPECIALS(BasicItem__uget_basicItemData(this_v)), BasicItem__uget_specials(this_v))
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
 BasicItem__m_toVector_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1961768a6124a510")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BasicItem_String(BasicItem__uget_logUtil(this_v), jgetf_START(BasicItem__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1961768a6124a510")))
     l_values = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_itemId(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_number(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_inBaskets(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_weight(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_enabled(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_newOrUsed(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_summary(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_distributor(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_idUsedByDistributor(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_producedBy(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_productionDate(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_startProductionDate(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_description(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_keywords(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_category(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_type(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getSmallImage_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getMediumImage_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getLargeImage_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_values, jm_getSmallImage_0(this_v))
+    jm_add_1__hS(l_values, jm_getMediumImage_0(this_v))
+    jm_add_1__hS(l_values, jm_getLargeImage_0(this_v))
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, jm_toString_0(BasicItem__uget_price(this_v)))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_comment(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_customs(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_values, jm_getDownloads_0(this_v))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_values, jm_getDownloads_0(this_v))
     jm_add_1__hS(l_values, BasicItem__uget_groups(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_options(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_permissions(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_values, BasicItem__uget_specials(this_v))
-    if (jexc != 0) then return 0
     return l_values
     return 0
     0

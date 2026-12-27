@@ -28,10 +28,15 @@ TouchMotionGestureFactory__sset_instance = (v) ->
     return v
     0
 TouchMotionGestureFactory__clinit = ->
+    if (TouchMotionGestureFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchMotionGestureFactory)
     if (TouchMotionGestureFactory__sinit != 0) then return 0
     TouchMotionGestureFactory__sinit := 1
-    Object__clinit()
-    TouchMotionGestureFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        TouchMotionGestureFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        TouchMotionGestureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchMotionGestureFactory__initFields = (this_v) ->
@@ -39,53 +44,34 @@ TouchMotionGestureFactory__initFields = (this_v) ->
     0
 TouchMotionGestureFactory__s_getInstance_0 = ->
     TouchMotionGestureFactory__clinit()
-    if ((if (TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (TouchMotionGestureFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0())
     return TouchMotionGestureFactory__sget_instance()
     return 0
     0
 TouchMotionGestureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__initFields(this_v)
     l_MAX = jgetf_MAX(InputFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_LEFT(this_v, MotionGestureInput__new_2(ji((l_MAX - 3)), jr_str(jr_lit("jls_50af4c7828ae354e"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_RIGHT(this_v, MotionGestureInput__new_2(ji((l_MAX - 4)), jr_str(jr_lit("jls_2a407ec9bab1f8be"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_UP(this_v, MotionGestureInput__new_2(ji((l_MAX - 5)), jr_str(jr_lit("jls_3cda45ceb4791dc4"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_DOWN(this_v, MotionGestureInput__new_2(ji((l_MAX - 6)), jr_str(jr_lit("jls_7a66d078994c0a3a"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_PRESSED(this_v, MotionGestureInput__new_2(ji((l_MAX - 7)), jr_str(jr_lit("jls_daba074c584da795"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_RELEASED(this_v, MotionGestureInput__new_2(ji((l_MAX - 8)), jr_str(jr_lit("jls_bca88a10e3099eba"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_DIAGONAL_DOWN_RIGHT(this_v, MotionGestureInput__new_2(ji((l_MAX - 9)), jr_str(jr_lit("jls_2124f5c046363867"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_DIAGONAL_DOWN_LEFT(this_v, MotionGestureInput__new_2(ji((l_MAX - 10)), jr_str(jr_lit("jls_d4bf3d165505ce04"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_DIAGONAL_UP_RIGHT(this_v, MotionGestureInput__new_2(ji((l_MAX - 11)), jr_str(jr_lit("jls_520f1c18612c2cdd"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_DIAGONAL_UP_LEFT(this_v, MotionGestureInput__new_2(ji((l_MAX - 12)), jr_str(jr_lit("jls_4ae844c085d8da08"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_SCROLL_UP(this_v, MotionGestureInput__new_2(ji((l_MAX - 13)), jr_str(jr_lit("jls_8a987429dee1d318"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_SCROLL_DOWN(this_v, MotionGestureInput__new_2(ji((l_MAX - 14)), jr_str(jr_lit("jls_8c88c0543865f06a"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_NO_MOTION(this_v, MotionGestureInput__new_2(ji((l_MAX - 2)), jr_str(jr_lit("jls_7dd23b6e2bd6fbf5"))))
-    if (jexc != 0) then return 0
     TouchMotionGestureFactory__uset_LAST_MOTION(this_v, MotionGestureInput__new_2(ji((l_MAX - 19)), jr_str(jr_lit("jls_e05fa37cd8502d9e"))))
-    if (jexc != 0) then return 0
     return 0
     0
 TouchMotionGestureFactory__new_0 = ->
     TouchMotionGestureFactory__clinit()
     this_v = jnew(jcid_TouchMotionGestureFactory, jsize_TouchMotionGestureFactory)
     TouchMotionGestureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

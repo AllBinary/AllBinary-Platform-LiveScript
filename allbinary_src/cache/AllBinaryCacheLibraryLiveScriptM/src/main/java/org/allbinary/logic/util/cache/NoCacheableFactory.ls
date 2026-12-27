@@ -17,9 +17,14 @@
 # jclass NoCacheableFactory extends Object implements CacheableInterfaceFactoryInterface
 NoCacheableFactory__sinit = 0
 NoCacheableFactory__clinit = ->
+    if (NoCacheableFactory__sinit == 2) then return jr_clinitErroneous(jcid_NoCacheableFactory)
     if (NoCacheableFactory__sinit != 0) then return 0
     NoCacheableFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        NoCacheableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoCacheableFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ NoCacheableFactory__initFields = (this_v) ->
     0
 NoCacheableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NoCacheableFactory__initFields(this_v)
     return 0
     0
@@ -35,13 +39,11 @@ NoCacheableFactory__new_0 = ->
     NoCacheableFactory__clinit()
     this_v = jnew(jcid_NoCacheableFactory, jsize_NoCacheableFactory)
     NoCacheableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoCacheableFactory__m_getInstance_1__pO = (this_v, p_key) ->
+NoCacheableFactory__m_getInstance_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     jthrow(Exception__new_1(jr_str(jr_lit("jls_f9f5b0c7570a42cd"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

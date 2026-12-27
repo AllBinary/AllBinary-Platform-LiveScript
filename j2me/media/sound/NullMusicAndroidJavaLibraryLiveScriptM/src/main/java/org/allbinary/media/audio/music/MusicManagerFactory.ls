@@ -17,9 +17,14 @@
 # jclass MusicManagerFactory extends Object
 MusicManagerFactory__sinit = 0
 MusicManagerFactory__clinit = ->
+    if (MusicManagerFactory__sinit == 2) then return jr_clinitErroneous(jcid_MusicManagerFactory)
     if (MusicManagerFactory__sinit != 0) then return 0
     MusicManagerFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MusicManagerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MusicManagerFactory__initFields = (this_v) ->
@@ -27,20 +32,18 @@ MusicManagerFactory__initFields = (this_v) ->
     0
 MusicManagerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MusicManagerFactory__initFields(this_v)
     0
 MusicManagerFactory__new_0 = ->
     MusicManagerFactory__clinit()
     this_v = jnew(jcid_MusicManagerFactory, jsize_MusicManagerFactory)
     MusicManagerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MusicManagerFactory__s_createMusicManager_1__pO = (p_soundList) ->
     MusicManagerFactory__clinit()
     l_soundList = p_soundList
-    return MusicManager__new_2(jr_str(jr_lit("jls_db12636f80c53785")), l_soundList)
+    return MusicManager__new_2(jr_classLiteral(jr_lit("jls_db12636f80c53785")), l_soundList)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

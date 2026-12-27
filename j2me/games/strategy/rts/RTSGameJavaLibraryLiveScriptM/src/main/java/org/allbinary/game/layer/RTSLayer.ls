@@ -48,64 +48,47 @@ RTSLayer__sset_SECONDARY_INDEX = (v) ->
     return v
     0
 RTSLayer__clinit = ->
+    if (RTSLayer__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayer)
     if (RTSLayer__sinit != 0) then return 0
     RTSLayer__sinit := 1
-    MultiPlayerGameLayer__clinit()
-    RTSLayer__sv_id := 0
-    RTSLayer__sv_MAIN_INDEX := 0
-    RTSLayer__sv_SECONDARY_INDEX := 1
+    try
+        MultiPlayerGameLayer__clinit()
+        RTSLayer__sv_id := 0
+        RTSLayer__sv_MAIN_INDEX := 0
+        RTSLayer__sv_SECONDARY_INDEX := 1
+    catch jx_clinit
+        RTSLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSLayer__initFields = (this_v) ->
     RTSLayer__uset_debug(this_v, 1)
-    if (jexc != 0) then return 0
     RTSLayer__uset_showMoreCaptionStates(this_v, RTSLayer__uget_debug(this_v))
-    if (jexc != 0) then return 0
     RTSLayer__uset_inputProcessorArray(this_v, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     RTSLayer__uset_rtsLayer2LogHelper(this_v, RTSLayer2LogHelper__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayer__uset_waypointLogHelperP(this_v, WaypointLogHelper__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayer__uset_waypoint2LogHelperP(this_v, Waypoint2LogHelper__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayer__uset_waypointRunnableLogHelperP(this_v, WaypointRunnableLogHelper__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayer__uset_buildFrameTimeHelper(this_v, TimeDelayHelper__new_1(50))
-    if (jexc != 0) then return 0
     RTSLayer__uset_fireTimeHelper(this_v, TimeDelayHelper__new_1(700))
-    if (jexc != 0) then return 0
     RTSLayer__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     RTSLayer__uset_BUILD_VALUE(this_v, 63)
-    if (jexc != 0) then return 0
     RTSLayer__uset_healthInterface(this_v, Health__sget_NULL_HEALTH())
-    if (jexc != 0) then return 0
     RTSLayer__uset_level(this_v, 1)
-    if (jexc != 0) then return 0
     RTSLayer__uset_maxLevel(this_v, 1)
-    if (jexc != 0) then return 0
     RTSLayer__uset_hackVerticleBuild(this_v, RTSLayer__uget_BUILD_VALUE(this_v))
-    if (jexc != 0) then return 0
     RTSLayer__uset_slightAngle(this_v, 0)
-    if (jexc != 0) then return 0
     RTSLayer__uset_destroyed(this_v, 0)
-    if (jexc != 0) then return 0
     RTSLayer__uset_selected(this_v, 0)
-    if (jexc != 0) then return 0
     RTSLayer__uset_rtsLayerUtil(this_v, RTSLayerUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayer__uset_layerDistanceUtil(this_v, LayerDistanceUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__s_createSimulatedInstance_1__pO = (p_remoteInfo) ->
     RTSLayer__clinit()
     l_remoteInfo = p_remoteInfo
     l_nullAnimationInterfaceFactoryInterface = NullAnimationFactory__s_getFactoryInstance_0()
-    if (jexc != 0) then return 0
     l_nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory__s_getFactoryInstance_0()
-    if (jexc != 0) then return 0
     return RTSLayer__new_16(RemoteInfo__sget_REMOTE_INFO(), jgetf_NULL_GROUP_ARRAY(GroupFactory__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Health__sget_NULL_HEALTH(), NullRTSFormInputFactory__s_getInstance_0(), l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory__s_getFactoryInstance_0(), RectangleFactory__sget_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition__new_0())
     return 0
     0
@@ -127,73 +110,53 @@ RTSLayer__init_16 = (this_v, p_remoteInfo, p_groupInterface, p_rootName, p_name,
     l_y = p_y
     l_viewPosition = p_viewPosition
     MultiPlayerGameLayer__init_5(this_v, l_remoteInfo, l_groupInterface, l_name, l_rectangle, l_viewPosition)
-    if (jexc != 0) then return 0
     RTSLayer__initFields(this_v)
     jm_initInputProcessors_0(this_v)
-    if (jexc != 0) then return 0
     RTSLayer__uset_rootName(this_v, l_rootName)
     RTSLayer__uset_healthInterface(this_v, l_healthInterface)
     RTSLayer__uset_rtsFormInput(this_v, l_rtsFormInput)
-    jm_setPosition_3__hIIU(this_v, l_x, l_y, RTSLayer__uget_z(this_v))
-    if (jexc != 0) then return 0
+    jm_setPosition_3__hIII(this_v, l_x, l_y, RTSLayer__uget_z(this_v))
     RTSLayer__uset_verticleBuildAnimationInterface(this_v, jm_getInstance_1__hI(l_verticleBuildAnimationInterfaceFactoryInterface, 0))
-    if (jexc != 0) then return 0
     RTSLayer__uset_buildAnimationInterface(this_v, jm_getInstance_1__hI(l_buildAnimationInterfaceFactoryInterface, 0))
-    if (jexc != 0) then return 0
     RTSLayer__uset_baseAnimationInterface(this_v, jm_getInstance_1__hI(l_baseAnimationInterfaceFactoryInterface, 0))
-    if (jexc != 0) then return 0
     RTSLayer__uset_emptyAnimationInterface(this_v, jm_getInstance_1__hI(l_emptyAnimationInterfaceFactoryInterface, 0))
-    if (jexc != 0) then return 0
     RTSLayer__uset_indexedButShouldBeRotationAnimationInterface(this_v, jm_getInstance_1__hI(l_animationInterfaceFactoryInterface, 0))
-    if (jexc != 0) then return 0
     RTSLayer__uset_initAnimationInterface(this_v, RTSLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v))
-    RTSLayer__uset_destroyAnimationInterface(this_v, jm_getInstanceAnimation_1__hO(l_proceduralAnimationInterfaceFactoryInterface, RTSLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v)))
-    if (jexc != 0) then return 0
+    RTSLayer__uset_destroyAnimationInterface(this_v, jm_getInstanceAnimation_1__hO__xIndexedAnimation(l_proceduralAnimationInterfaceFactoryInterface, RTSLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v)))
     l_animation = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)
-    if (jexc != 0) then return 0
     RTSLayer__uset_rangeAnimation(this_v, l_animation)
     RTSLayer__uset_initRangeAnimation(this_v, l_animation)
     RTSLayer__uset_sensorRangeAnimation(this_v, l_animation)
     RTSLayer__uset_initSensorRangeAnimation(this_v, l_animation)
     RTSLayer__uset_animationInterface(this_v, RTSLayer__uget_initAnimationInterface(this_v))
     RTSLayer__uset_geographicMapCellPositionAreaBase(this_v, GeographicMapCellPositionArea__new_1(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__new_16 = (p_remoteInfo, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y, p_viewPosition) ->
     RTSLayer__clinit()
     this_v = jnew(jcid_RTSLayer, jsize_RTSLayer)
     RTSLayer__init_16(this_v, p_remoteInfo, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y, p_viewPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
-RTSLayer__m_setAllBinaryGameLayerManager_1__pO = (this_v, p_allBinaryGameLayerManager) ->
+RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = (this_v, p_allBinaryGameLayerManager) ->
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-    MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO(this_v, l_allBinaryGameLayerManager)
-    if (jexc != 0) then return 0
+    MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(this_v, l_allBinaryGameLayerManager)
     l_geographicMapCompositeInterface = RTSLayer__uget_allBinaryGameLayerManagerP(this_v)
     l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
-    if (jexc != 0) then return 0
     l_tiledLayer = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
-    if (jexc != 0) then return 0
     l_viewPosition2 = jm_getViewPosition_0(this_v)
-    if (jexc != 0) then return 0
-    jm_setTiledLayer_1__hO(l_viewPosition2, l_tiledLayer)
-    if (jexc != 0) then return 0
-    jm_updateWaypointBehavior_1__hO(this_v, l_geographicMapInterface)
-    if (jexc != 0) then return 0
+    jm_setTiledLayer_1__hO__xAllBinaryTiledLayer(l_viewPosition2, l_tiledLayer)
+    jm_updateWaypointBehavior_1__hO__xBasicGeographicMap(this_v, l_geographicMapInterface)
     return 0
     0
-RTSLayer__m_updateWaypointBehavior_1__pO = (this_v, p_geographicMapInterface) ->
+RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
-    jm_update_1__hO(RTSLayer__uget_geographicMapCellPositionAreaBase(this_v), l_geographicMapInterface)
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xBasicGeographicMap(RTSLayer__uget_geographicMapCellPositionAreaBase(this_v), l_geographicMapInterface)
     return 0
     0
-RTSLayer__m_construct_1__pO = (this_v, p_rtsPlayerLayerInterface) ->
+RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface = (this_v, p_rtsPlayerLayerInterface) ->
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
-    jm_addListener_1__hO(ViewPositionEventHandler__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_addListener_1__hO__xAllBinaryLayer(ViewPositionEventHandler__s_getInstance_0(), this_v)
     RTSLayer__uset_animationInterface(this_v, RTSLayer__uget_buildAnimationInterface(this_v))
     RTSLayer__uset_hackVerticleBuild(this_v, 0)
     return 0
@@ -202,16 +165,13 @@ RTSLayer__m_select_0 = (this_v) ->
     RTSLayer__uset_rangeAnimation(this_v, RTSLayer__uget_initRangeAnimation(this_v))
     RTSLayer__uset_sensorRangeAnimation(this_v, RTSLayer__uget_initSensorRangeAnimation(this_v))
     jm_setSelected_1__hZ(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_deselect_0 = (this_v) ->
     l_animation = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)
-    if (jexc != 0) then return 0
     RTSLayer__uset_rangeAnimation(this_v, l_animation)
     RTSLayer__uset_sensorRangeAnimation(this_v, l_animation)
     jm_setSelected_1__hZ(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_setSelected_1__pZ = (this_v, p_selected) ->
@@ -232,60 +192,54 @@ RTSLayer__m_getScrollSelectionForm_0 = (this_v) ->
     return 0
     0
 RTSLayer__m_initInputProcessors_0 = (this_v) ->
-    GameInputProcessorUtil__s_init_1__hA(RTSLayer__uget_inputProcessorArray(this_v))
-    if (jexc != 0) then return 0
+    GameInputProcessorUtil__s_init_1__hA__xGameInputProcessorA(RTSLayer__uget_inputProcessorArray(this_v))
     return 0
     0
-RTSLayer__m_processBuiltTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     RTSLayer__uset_animationInterface(this_v, RTSLayer__uget_indexedButShouldBeRotationAnimationInterface(this_v))
     return 0
     0
-RTSLayer__m_processTick_1__pO = (this_v, p_allBinaryLayerManager) ->
+RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    loop
-        if (jm_isCompleted_0(this_v) != 0)
-            jm_processBuiltTick_1__hO(this_v, l_allBinaryLayerManager)
-            if (jexc != 0) then break
-        else
-            jm_build_0(this_v)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_isCompleted_0(this_v) != 0)
+                jm_processBuiltTick_1__hO__xAllBinaryLayerManager(this_v, l_allBinaryLayerManager)
+            else
+                jm_build_0(this_v)
+            break
+    catch jx_N90620
+        jr_caught(jx_N90620)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(RTSLayer__uget_logUtil(this_v), jgetf_EXCEPTION(RTSLayer__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7aa250d1cde0b946")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_RTSLayer_String_Exception(RTSLayer__uget_logUtil(this_v), jgetf_EXCEPTION(RTSLayer__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7aa250d1cde0b946")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-RTSLayer__m_processInput_1__pO = (this_v, p_layerManager) ->
+RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager = (this_v, p_layerManager) ->
     l_layerManager = p_layerManager
     return 0
     0
 RTSLayer__m_reload_0 = (this_v) ->
     return 0
     0
-RTSLayer__m_onMovement_1__pO = (this_v, p_trackingEvent) ->
+RTSLayer__m_onMovement_1__pO__xTrackingEvent = (this_v, p_trackingEvent) ->
     l_trackingEvent = p_trackingEvent
     return 0
     0
-RTSLayer__m_onMovementFound_1__pO = (this_v, p_trackingEvent) ->
+RTSLayer__m_onMovementFound_1__pO__xTrackingEvent = (this_v, p_trackingEvent) ->
     l_trackingEvent = p_trackingEvent
     return 0
     0
-RTSLayer__m_paint_1__pO = (this_v, p_graphics) ->
+RTSLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    MultiPlayerGameLayer__m_paintFirst_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    MultiPlayerGameLayer__m_paintFirst_1__hO__xGraphics(this_v, l_graphics)
     l_viewPosition = jm_getViewPosition_0(this_v)
-    if (jexc != 0) then return 0
     l_viewX = jm_getX_0(l_viewPosition)
-    if (jexc != 0) then return 0
     l_viewY = jm_getY_0(l_viewPosition)
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(jm_getAnimationInterface_0(this_v), l_graphics, l_viewX, l_viewY)
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0(this_v), l_graphics, l_viewX, l_viewY)
     return 0
     0
 RTSLayer__m_damage_2__pII = (this_v, p_damage, p_damageType) ->
@@ -298,13 +252,11 @@ RTSLayer__m_getSourceId_0 = (this_v) ->
     return 0
     0
 RTSLayer__m_downgrade_0 = (this_v) ->
-    jm_downgrade_1__hO(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_downgrade_1__hO__xRTSLayer(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
     return 0
     0
 RTSLayer__m_upgrade_0 = (this_v) ->
-    jm_upgrade_1__hO(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
-    if (jexc != 0) then return 0
+    jm_upgrade_1__hO__xRTSLayer(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
     return 0
     0
 RTSLayer__m_isCompleted_0 = (this_v) ->
@@ -318,11 +270,9 @@ RTSLayer__m_build_0 = (this_v) ->
     if (jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper(this_v)) != 0)
         RTSLayer__uset_animationInterface(this_v, RTSLayer__uget_buildAnimationInterface(this_v))
         jm_nextFrame_0(RTSLayer__uget_verticleBuildAnimationInterface(this_v))
-        if (jexc != 0) then return 0
         RTSLayer__uset_hackVerticleBuild(this_v, ji((RTSLayer__uget_hackVerticleBuild(this_v) + 1)))
     RTSLayer__uset_percentCompleteP(this_v, jidiv(ji(jr_imul(100, RTSLayer__uget_hackVerticleBuild(this_v))), RTSLayer__uget_BUILD_VALUE(this_v)))
     jm_updateInfo_0(jm_getHudPaintable_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_isSelfUpgradeable_0 = (this_v) ->
@@ -330,15 +280,15 @@ RTSLayer__m_isSelfUpgradeable_0 = (this_v) ->
     return 0
     0
 RTSLayer__m_getCost_0 = (this_v) ->
-    return jm_getCost_1__hO(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
+    return jm_getCost_1__hO__xRTSLayer(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
     return 0
     0
 RTSLayer__m_getDowngradeCost_0 = (this_v) ->
-    return jm_getDowngradeCost_1__hO(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
+    return jm_getDowngradeCost_1__hO__xRTSLayer(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
     return 0
     0
 RTSLayer__m_getUpgradeCost_0 = (this_v) ->
-    return jm_getUpgradeCost_1__hO(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
+    return jm_getUpgradeCost_1__hO__xRTSLayer(RTSLayer__uget_rtsLayerUtil(this_v), this_v)
     return 0
     0
 RTSLayer__m_isUpgradeable_0 = (this_v) ->
@@ -372,29 +322,24 @@ RTSLayer__m_getAnimationInterface_0 = (this_v) ->
     return RTSLayer__uget_animationInterface(this_v)
     return 0
     0
-RTSLayer__m_setAnimationInterface_1__pO = (this_v, p_animationInterface) ->
+RTSLayer__m_setAnimationInterface_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     RTSLayer__uset_animationInterface(this_v, l_animationInterface)
     return 0
     0
-RTSLayer__m_setTarget_1__pO = (this_v, p_targetGameLayer) ->
+RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface = (this_v, p_targetGameLayer) ->
     l_targetGameLayer = p_targetGameLayer
-    l_anotherTargetDistance = jm_getDistance_2__hOO(RTSLayer__uget_layerDistanceUtil(this_v), this_v, l_targetGameLayer)
-    if (jexc != 0) then return 0
+    l_anotherTargetDistance = jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer(RTSLayer__uget_layerDistanceUtil(this_v), this_v, l_targetGameLayer)
     l_waypointBehaviorBase = jm_getWaypointBehavior_0(this_v)
-    if (jexc != 0) then return 0
-    jm_setTargetWithDistance_2__hOI(l_waypointBehaviorBase, l_targetGameLayer, l_anotherTargetDistance)
-    if (jexc != 0) then return 0
+    jm_setTargetWithDistance_2__hOI__xPathFindingLayerInterface_int(l_waypointBehaviorBase, l_targetGameLayer, l_anotherTargetDistance)
     return 0
     0
 RTSLayer__m_createHudPaintable_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_getHudPaintable_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_getMaxLevel_0 = (this_v) ->
@@ -410,7 +355,7 @@ RTSLayer__m_getHealthInterface_0 = (this_v) ->
     return RTSLayer__uget_healthInterface(this_v)
     return 0
     0
-RTSLayer__m_setHealthInterface_1__pO = (this_v, p_healthInterface) ->
+RTSLayer__m_setHealthInterface_1__pO__xHealth = (this_v, p_healthInterface) ->
     l_healthInterface = p_healthInterface
     RTSLayer__uset_healthInterface(this_v, l_healthInterface)
     return 0
@@ -427,10 +372,8 @@ RTSLayer__m_setDestroyed_1__pZ = (this_v, p_destroyed) ->
     l_destroyed = p_destroyed
     RTSLayer__uset_destroyed(this_v, l_destroyed)
     if (jm_isDestroyed_0(this_v) != 0)
-        jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0(), this_v)
-        if (jexc != 0) then return 0
-        jm_removeListener_1__hO(ViewPositionEventHandler__s_getInstance_0(), this_v)
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xRTSLayer(DestroyedLayerProcessor__s_getInstance_0(), this_v)
+        jm_removeListener_1__hO__xRTSLayer(ViewPositionEventHandler__s_getInstance_0(), this_v)
     return 0
     0
 RTSLayer__m_getEndGeographicMapCellPositionList_0 = (this_v) ->
@@ -445,18 +388,16 @@ RTSLayer__m_shouldHandleStartSameAsEnd_0 = (this_v) ->
     return 1
     return 0
     0
-RTSLayer__m_handleCost_1__pO = (this_v, p_ownerLayer) ->
+RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface = (this_v, p_ownerLayer) ->
     l_ownerLayer = p_ownerLayer
     return 0
     0
 RTSLayer__m_getWaypointBehavior_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_getParentLayer_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_getRTSLayer2LogHelper_0 = (this_v) ->
@@ -481,39 +422,35 @@ RTSLayer__m_shouldAddWaypointFromBuilding_0 = (this_v) ->
     0
 RTSLayer__m_getCaptionAnimationHelper_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_isShowMoreCaptionStates_0 = (this_v) ->
     return RTSLayer__uget_showMoreCaptionStates(this_v)
     return 0
     0
-RTSLayer__m_init_2__pOO = (this_v, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) ->
+RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = (this_v, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) ->
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_geographicMapCellPositionBasicArrayList = p_geographicMapCellPositionBasicArrayList
     return 0
     0
 RTSLayer__m_getCurrentGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_getTopLeftGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO = (this_v, p_geographicMapCellPosition) ->
+RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-RTSLayer__m_setClosestGeographicMapCellHistory_1__pO = (this_v, p_pathsList) ->
+RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = (this_v, p_pathsList) ->
     l_pathsList = p_pathsList
     return 0
     0
-RTSLayer__m_teleportTo_1__pO = (this_v, p_geographicMapCellPosition) ->
+RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = (this_v, p_geographicMapCellPosition) ->
     l_geographicMapCellPosition = p_geographicMapCellPosition
     return 0
     0
@@ -523,7 +460,6 @@ RTSLayer__m_setLoad_1__pI = (this_v, p_resource) ->
     0
 RTSLayer__m_getSurroundingGeographicMapCellPositionList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayer__m_trackTo_1__pS = (this_v, p_reason) ->
@@ -541,10 +477,9 @@ RTSLayer__m_isWaypointListEmptyOrOnlyTargets_0 = (this_v) ->
     0
 RTSLayer__m_getTrackingEvent_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-RTSLayer__m_buildingChase_2__pOO = (this_v, p_allbinaryLayer, p_cellPosition) ->
+RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = (this_v, p_allbinaryLayer, p_cellPosition) ->
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
     return 0
@@ -589,10 +524,9 @@ RTSLayer__m_getRotationAnimationInterface_0 = (this_v) ->
 RTSLayer__m_setFrame_1__pI = (this_v, p_index) ->
     l_index = p_index
     jm_setFrame_1__hI(jm_getRotationAnimationInterface_0(this_v), l_index)
-    if (jexc != 0) then return 0
     return 0
     0
-RTSLayer__m_setRotationAnimationInterface_1__pO = (this_v, p_rotationAnimationInterface) ->
+RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation = (this_v, p_rotationAnimationInterface) ->
     l_rotationAnimationInterface = p_rotationAnimationInterface
     RTSLayer__uset_indexedButShouldBeRotationAnimationInterface(this_v, l_rotationAnimationInterface)
     return 0

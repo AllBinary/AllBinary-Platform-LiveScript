@@ -18,9 +18,14 @@
 # jfield CaptionAnimation animationInterface overlayAnimationInterface captionDx captionDy dx dy
 CaptionAnimation__sinit = 0
 CaptionAnimation__clinit = ->
+    if (CaptionAnimation__sinit == 2) then return jr_clinitErroneous(jcid_CaptionAnimation)
     if (CaptionAnimation__sinit != 0) then return 0
     CaptionAnimation__sinit := 1
-    Animation__clinit()
+    try
+        Animation__clinit()
+    catch jx_clinit
+        CaptionAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CaptionAnimation__initFields = (this_v) ->
@@ -34,7 +39,6 @@ CaptionAnimation__init_6 = (this_v, p_animationInterface, p_overlayAnimationInte
     l_dx = p_dx
     l_dy = p_dy
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     CaptionAnimation__initFields(this_v)
     CaptionAnimation__uset_animationInterface(this_v, l_animationInterface)
     CaptionAnimation__uset_overlayAnimationInterface(this_v, l_overlayAnimationInterface)
@@ -48,31 +52,26 @@ CaptionAnimation__new_6 = (p_animationInterface, p_overlayAnimationInterface, p_
     CaptionAnimation__clinit()
     this_v = jnew(jcid_CaptionAnimation, jsize_CaptionAnimation)
     CaptionAnimation__init_6(this_v, p_animationInterface, p_overlayAnimationInterface, p_captionDx, p_captionDy, p_dx, p_dy)
-    if (jexc != 0) then return 0
     return this_v
     0
 CaptionAnimation__m_nextFrame_0 = (this_v) ->
     return 0
     0
-CaptionAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+CaptionAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_paintXY_3__hOII(CaptionAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionAnimation__uget_captionDx(this_v))), ji((l_y + CaptionAnimation__uget_captionDy(this_v))))
-    if (jexc != 0) then return 0
-    jm_paintXY_3__hOII(CaptionAnimation__uget_overlayAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionAnimation__uget_captionDx(this_v))) + CaptionAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionAnimation__uget_captionDy(this_v))) + CaptionAnimation__uget_dy(this_v))))
-    if (jexc != 0) then return 0
+    jm_paintXY_3__hOII__xGraphics_int_int(CaptionAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionAnimation__uget_captionDx(this_v))), ji((l_y + CaptionAnimation__uget_captionDy(this_v))))
+    jm_paintXY_3__hOII__xGraphics_int_int(CaptionAnimation__uget_overlayAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionAnimation__uget_captionDx(this_v))) + CaptionAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionAnimation__uget_captionDy(this_v))) + CaptionAnimation__uget_dy(this_v))))
     return 0
     0
-CaptionAnimation__m_paintThreedXYZ_4__pOIII = (this_v, p_graphics, p_x, p_y, p_z) ->
+CaptionAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_x, p_y, p_z) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jm_paintThreedXYZ_4__hOIII(CaptionAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionAnimation__uget_captionDx(this_v))), ji((l_y + CaptionAnimation__uget_captionDy(this_v))), l_z)
-    if (jexc != 0) then return 0
-    jm_paintThreedXYZ_4__hOIII(CaptionAnimation__uget_overlayAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionAnimation__uget_captionDx(this_v))) + CaptionAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionAnimation__uget_captionDy(this_v))) + CaptionAnimation__uget_dy(this_v))), l_z)
-    if (jexc != 0) then return 0
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionAnimation__uget_animationInterface(this_v), l_graphics, ji((l_x + CaptionAnimation__uget_captionDx(this_v))), ji((l_y + CaptionAnimation__uget_captionDy(this_v))), l_z)
+    jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionAnimation__uget_overlayAnimationInterface(this_v), l_graphics, ji((ji((l_x + CaptionAnimation__uget_captionDx(this_v))) + CaptionAnimation__uget_dx(this_v))), ji((ji((l_y + CaptionAnimation__uget_captionDy(this_v))) + CaptionAnimation__uget_dy(this_v))), l_z)
     return 0
     0
 

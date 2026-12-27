@@ -18,9 +18,14 @@
 # jfield AdConfiguration INNERACTIVE LEADBOLT ADMOB
 AdConfiguration__sinit = 0
 AdConfiguration__clinit = ->
+    if (AdConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_AdConfiguration)
     if (AdConfiguration__sinit != 0) then return 0
     AdConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdConfiguration__initFields = (this_v) ->
@@ -29,28 +34,23 @@ AdConfiguration__initFields = (this_v) ->
 AdConfiguration__init_1 = (this_v, p_advertIdArray) ->
     l_advertIdArray = p_advertIdArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdConfiguration__initFields(this_v)
     AdConfiguration__uset_INNERACTIVE(this_v, jr_aget(l_advertIdArray, 0))
-    if (jexc != 0) then return 0
     AdConfiguration__uset_ADMOB(this_v, jr_aget(l_advertIdArray, 1))
-    if (jexc != 0) then return 0
     AdConfiguration__uset_LEADBOLT(this_v, jr_aget(l_advertIdArray, 2))
-    if (jexc != 0) then return 0
     return 0
     0
 AdConfiguration__new_1 = (p_advertIdArray) ->
     AdConfiguration__clinit()
     this_v = jnew(jcid_AdConfiguration, jsize_AdConfiguration)
     AdConfiguration__init_1(this_v, p_advertIdArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdConfiguration__m_getValidAdSpots_0 = (this_v) ->
     return jr_newArray(0)
     return 0
     0
-AdConfiguration__m_process_1__pO = (this_v, p_gameState) ->
+AdConfiguration__m_process_1__pO__xGameState = (this_v, p_gameState) ->
     l_gameState = p_gameState
     return 0
     0

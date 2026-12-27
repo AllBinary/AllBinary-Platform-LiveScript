@@ -18,9 +18,14 @@
 # jfield GameFeatureEvent whatChanged
 GameFeatureEvent__sinit = 0
 GameFeatureEvent__clinit = ->
+    if (GameFeatureEvent__sinit == 2) then return jr_clinitErroneous(jcid_GameFeatureEvent)
     if (GameFeatureEvent__sinit != 0) then return 0
     GameFeatureEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        GameFeatureEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeatureEvent__initFields = (this_v) ->
@@ -30,7 +35,6 @@ GameFeatureEvent__init_2 = (this_v, p_anyType, p_whatChanged) ->
     l_anyType = p_anyType
     l_whatChanged = p_whatChanged
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     GameFeatureEvent__initFields(this_v)
     GameFeatureEvent__uset_whatChanged(this_v, l_whatChanged)
     return 0
@@ -39,7 +43,6 @@ GameFeatureEvent__new_2 = (p_anyType, p_whatChanged) ->
     GameFeatureEvent__clinit()
     this_v = jnew(jcid_GameFeatureEvent, jsize_GameFeatureEvent)
     GameFeatureEvent__init_2(this_v, p_anyType, p_whatChanged)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameFeatureEvent__m_getWhatChanged_0 = (this_v) ->

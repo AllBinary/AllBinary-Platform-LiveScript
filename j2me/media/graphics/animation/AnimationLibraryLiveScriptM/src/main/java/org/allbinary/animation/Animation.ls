@@ -18,23 +18,24 @@
 # jfield Animation basicSetColorUtil basicColor colorP changeBasicColorP changeColorP alphaP
 Animation__sinit = 0
 Animation__clinit = ->
+    if (Animation__sinit == 2) then return jr_clinitErroneous(jcid_Animation)
     if (Animation__sinit != 0) then return 0
     Animation__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Animation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Animation__initFields = (this_v) ->
     Animation__uset_basicSetColorUtil(this_v, BasicColorSetUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     Animation__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     Animation__uset_changeBasicColorP(this_v, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 Animation__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Animation__initFields(this_v)
     return 0
     0
@@ -42,7 +43,6 @@ Animation__new_0 = ->
     Animation__clinit()
     this_v = jnew(jcid_Animation, jsize_Animation)
     Animation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Animation__m_setAlpha_1__pI = (this_v, p_alpha) ->
@@ -53,15 +53,14 @@ Animation__m_setAlpha_1__pI = (this_v, p_alpha) ->
 Animation__m_nextFrame_0 = (this_v) ->
     return 0
     0
-Animation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+Animation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_setBasicColorP3_3__hOOI(Animation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicColorP3_3__hOOI__xGraphics_BasicColor_int(Animation__uget_basicSetColorUtil(this_v), l_graphics, jm_getBasicColorP_0(this_v), jm_getColor_0(this_v))
     return 0
     0
-Animation__m_paintThreedXYZ_4__pOIII = (this_v, p_graphics, p_x, p_y, p_z) ->
+Animation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_x, p_y, p_z) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -76,14 +75,13 @@ Animation__m_getBasicColorP_0 = (this_v) ->
     return Animation__uget_basicColor(this_v)
     return 0
     0
-Animation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+Animation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     Animation__uset_basicColor(this_v, l_basicColor)
     Animation__uset_colorP(this_v, jm_intValue_0(Animation__uget_basicColor(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
-Animation__m_setBackgroundBasicColorP_1__pO = (this_v, p_basicColor) ->
+Animation__m_setBackgroundBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     return 0
     0
@@ -91,11 +89,10 @@ Animation__m_getChangeBasicColor_0 = (this_v) ->
     return Animation__uget_changeBasicColorP(this_v)
     return 0
     0
-Animation__m_changeBasicColor_1__pO = (this_v, p_basicColor) ->
+Animation__m_changeBasicColor_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     Animation__uset_changeBasicColorP(this_v, l_basicColor)
     Animation__uset_changeColorP(this_v, jm_intValue_0(Animation__uget_changeBasicColorP(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 Animation__m_getChangeColor_0 = (this_v) ->
@@ -116,7 +113,7 @@ Animation__m_setMaxScale_2__pDD = (this_v, p_maxScaleX, p_maxScaleY) ->
     l_maxScaleY = p_maxScaleY
     return 0
     0
-Animation__m_set_1__pO = (this_v, p_gl) ->
+Animation__m_set_1__pO__xGL = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0

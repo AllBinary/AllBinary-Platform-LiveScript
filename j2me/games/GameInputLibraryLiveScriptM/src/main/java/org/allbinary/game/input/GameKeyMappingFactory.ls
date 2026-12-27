@@ -28,86 +28,61 @@ GameKeyMappingFactory__sset_instance = (v) ->
     return v
     0
 GameKeyMappingFactory__clinit = ->
+    if (GameKeyMappingFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyMappingFactory)
     if (GameKeyMappingFactory__sinit != 0) then return 0
     GameKeyMappingFactory__sinit := 1
-    Object__clinit()
-    GameKeyMappingFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        GameKeyMappingFactory__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        GameKeyMappingFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameKeyMappingFactory__initFields = (this_v) ->
     GameKeyMappingFactory__uset_intKeyToGameKey(this_v, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 GameKeyMappingFactory__s_getInstance_0 = ->
     GameKeyMappingFactory__clinit()
-    if ((if (GameKeyMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0())
-        if (jexc != 0) then return 0
+    if ((if (GameKeyMappingFactory__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0())
     return GameKeyMappingFactory__sget_instance()
     return 0
     0
 GameKeyMappingFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameKeyMappingFactory__initFields(this_v)
     l_gameKeyFactory = GameKeyFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_NONE(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_UP(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_DOWN(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_LEFT(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_RIGHT(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_POUND(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_STAR(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM0(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM1(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM2(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM3(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM4(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM5(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM6(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM7(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM8(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_KEY_NUM9(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_GAME_A(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_GAME_B(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_GAME_C(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_GAME_D(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_FIRE(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_LEVEL_DOWN(l_gameKeyFactory))
-    if (jexc != 0) then return 0
-    jm_setGameKey_1__hU(this_v, jgetf_LEVEL_UP(l_gameKeyFactory))
-    if (jexc != 0) then return 0
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_NONE(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_UP(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_DOWN(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_LEFT(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_RIGHT(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_POUND(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_STAR(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM0(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM1(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM2(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM3(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM4(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM5(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM6(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM7(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM8(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_KEY_NUM9(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_GAME_A(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_GAME_B(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_GAME_C(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_GAME_D(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_FIRE(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_LEVEL_DOWN(l_gameKeyFactory))
+    jm_setGameKey_1__hO__xGameKey(this_v, jgetf_LEVEL_UP(l_gameKeyFactory))
     return 0
     0
 GameKeyMappingFactory__new_0 = ->
     GameKeyMappingFactory__clinit()
     this_v = jnew(jcid_GameKeyMappingFactory, jsize_GameKeyMappingFactory)
     GameKeyMappingFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameKeyMappingFactory__m_getGameKey_1__pI = (this_v, p_key) ->
@@ -115,10 +90,9 @@ GameKeyMappingFactory__m_getGameKey_1__pI = (this_v, p_key) ->
     return jr_aget(GameKeyMappingFactory__uget_intKeyToGameKey(this_v), l_key)
     return 0
     0
-GameKeyMappingFactory__m_setGameKey_1__pO = (this_v, p_gameKey) ->
+GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey = (this_v, p_gameKey) ->
     l_gameKey = p_gameKey
     jr_aset(GameKeyMappingFactory__uget_intKeyToGameKey(this_v), jm_getId_0(l_gameKey), l_gameKey)
-    if (jexc != 0) then return 0
     return 0
     0
 

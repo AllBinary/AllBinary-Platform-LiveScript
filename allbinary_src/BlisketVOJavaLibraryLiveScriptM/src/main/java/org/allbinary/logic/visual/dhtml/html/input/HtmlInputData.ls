@@ -28,43 +28,37 @@ HtmlInputData__sset_instance = (v) ->
     return v
     0
 HtmlInputData__clinit = ->
+    if (HtmlInputData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlInputData)
     if (HtmlInputData__sinit != 0) then return 0
     HtmlInputData__sinit := 1
-    Object__clinit()
-    HtmlInputData__sv_instance := HtmlInputData__new_0()
+    try
+        Object__clinit()
+        HtmlInputData__sv_instance := HtmlInputData__new_0()
+    catch jx_clinit
+        HtmlInputData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlInputData__initFields = (this_v) ->
     HtmlInputData__uset_TEXT(this_v, jr_str(jr_lit("jls_a238cf967b73e6be")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_RADIO(this_v, jr_str(jr_lit("jls_c46fd8b5e8abb63a")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_CHECKBOX(this_v, jr_str(jr_lit("jls_4620d725842dd31d")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_HIDDEN(this_v, jr_str(jr_lit("jls_ae1547b2a7141956")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_IMAGE(this_v, jr_str(jr_lit("jls_c18d1f72f9794007")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_PASSWORD(this_v, jr_str(jr_lit("jls_2bf3023f1259b0c2")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_RESET(this_v, jr_str(jr_lit("jls_dca5ae607f070854")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_SUBMIT(this_v, jr_str(jr_lit("jls_429827e1fcd70400")))
-    if (jexc != 0) then return 0
     HtmlInputData__uset_TYPES(this_v, jr_arrayOfL([HtmlInputData__uget_TEXT(this_v), HtmlInputData__uget_RADIO(this_v), HtmlInputData__uget_CHECKBOX(this_v), HtmlInputData__uget_HIDDEN(this_v), HtmlInputData__uget_IMAGE(this_v), HtmlInputData__uget_PASSWORD(this_v), HtmlInputData__uget_RADIO(this_v), HtmlInputData__uget_RESET(this_v), HtmlInputData__uget_SUBMIT(this_v)]))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlInputData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HtmlInputData__initFields(this_v)
     0
 HtmlInputData__new_0 = ->
     HtmlInputData__clinit()
     this_v = jnew(jcid_HtmlInputData, jsize_HtmlInputData)
     HtmlInputData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlInputData__s_getInstance_0 = ->

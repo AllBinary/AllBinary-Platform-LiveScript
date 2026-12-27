@@ -37,13 +37,17 @@ LogConfigTypes__sset_LOGGING = (v) ->
     return v
     0
 LogConfigTypes__clinit = ->
+    if (LogConfigTypes__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigTypes)
     if (LogConfigTypes__sinit != 0) then return 0
     LogConfigTypes__sinit := 1
-    Object__clinit()
-    LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION := jr_str(jr_lit("jls_4634ff530a7be6d3"))
-    LogConfigTypes__sv_LOGGING := BasicArrayListD__new_0()
-    LogConfigTypes__s_init_0()
-    if (jexc != 0) then return 0
+    try
+        Object__clinit()
+        LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION := jr_str(jr_lit("jls_4634ff530a7be6d3"))
+        LogConfigTypes__sv_LOGGING := BasicArrayListD__new_0()
+        LogConfigTypes__s_init_0()
+    catch jx_clinit
+        LogConfigTypes__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigTypes__initFields = (this_v) ->
@@ -51,7 +55,6 @@ LogConfigTypes__initFields = (this_v) ->
     0
 LogConfigTypes__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigTypes__initFields(this_v)
     return 0
     0
@@ -59,65 +62,49 @@ LogConfigTypes__new_0 = ->
     LogConfigTypes__clinit()
     this_v = jnew(jcid_LogConfigTypes, jsize_LogConfigTypes)
     LogConfigTypes__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogConfigTypes__s_init_0 = ->
     LogConfigTypes__clinit()
-    loop
-        PreLogUtil__s_put_3__hSSS(jr_str(jr_lit("jls_4273a20fd478b4ad")), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
-        if (jexc != 0) then break
-        LogConfigTypeFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_loggingInitInfo = LoggingInitInfo__new_0()
-        if (jexc != 0) then break
-        l_logConfigTypeVector = jm_getTypeList_0(l_loggingInitInfo)
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("jls_b51d7ff5466bc3c2")), jr_strOfLong(jm_getNumberOfLogConfigs_0(l_loggingInitInfo))), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("jls_b7160deec1639d30")), jr_strOfLong(jm_size_0(l_logConfigTypeVector))), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
-        if (jexc != 0) then break
-        jm_addAllList_1__hO(LogConfigTypes__sget_LOGGING(), l_logConfigTypeVector)
-        if (jexc != 0) then break
-        jm_add_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_NETBEANS_MODULE(LogConfigTypeFactory__s_getInstance_0()))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            PreLogUtil__s_put_3__hSSS(jr_str(jr_lit("jls_4273a20fd478b4ad")), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
+            LogConfigTypeFactory__s_getInstance_0()
+            l_loggingInitInfo = LoggingInitInfo__new_0()
+            l_logConfigTypeVector = jm_getTypeList_0(l_loggingInitInfo)
+            PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("jls_b51d7ff5466bc3c2")), jr_strOfLong(jm_getNumberOfLogConfigs_0(l_loggingInitInfo))), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
+            PreLogUtil__s_put_3__hSSS(jr_concat(jr_str(jr_lit("jls_b7160deec1639d30")), jr_strOfLong(jm_size_0(l_logConfigTypeVector))), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")))
+            jm_addAllList_1__hO__xBasicArrayList(LogConfigTypes__sget_LOGGING(), l_logConfigTypeVector)
+            jm_add_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_NETBEANS_MODULE(LogConfigTypeFactory__s_getInstance_0()))
+            break
+    catch jx_N69456
+        jr_caught(jx_N69456)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putSE_4__hSSSU(jr_str(jr_lit("jls_28200b04d07855da")), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putSE_4__hSSSO__xString_String_String_Exception(jr_str(jr_lit("jls_28200b04d07855da")), jr_str(jr_lit("jls_b4e9cd4d76463151")), jr_str(jr_lit("jls_a089df1990628c84")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LogConfigTypes__s_getInstance_1__pO = (p_node) ->
     LogConfigTypes__clinit()
     l_node = p_node
     l_nameValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(LogConfigTypeData__s_getInstance_0()), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    l_name = DomNodeHelper__s_getTextNodeValue_1__hO(l_nameValueNode)
-    if (jexc != 0) then return 0
+    l_name = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_nameValueNode)
     l_descriptionValueNode = DomSearchHelper__s_getNodeNoThrow_2__hSU(jgetf_DESCRIPTION(LogConfigTypeData__s_getInstance_0()), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
-    if ((if (l_descriptionValueNode != 0) then 1 else 0) != 0)
-        l_description = DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode)
-        if (jexc != 0) then return 0
+    if ((if (l_descriptionValueNode != 0) then 1 else 0) != 0) then l_description = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_descriptionValueNode)
     l_availableLogConfigTypes = LogConfigType__sget_availableLogConfigTypes()
     l_size = jm_size_0(l_availableLogConfigTypes)
-    if (jexc != 0) then return 0
     l_logConfigType = 0
     l_index = 0
-    jfirst_N69269 = 1
+    jfirst_N70397 = 1
     loop
-        if (!(jfirst_N69269 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69269 = 0
+        if (!(jfirst_N70397 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70397 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_logConfigType = jm_get_1__hI(l_availableLogConfigTypes, l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(jm_getName_0(l_logConfigType), l_name) == 0) then 1 else 0) != 0) then return l_logConfigType
-    if (jexc != 0) then return 0
     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_7e502f68b8869c02")), l_name)))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

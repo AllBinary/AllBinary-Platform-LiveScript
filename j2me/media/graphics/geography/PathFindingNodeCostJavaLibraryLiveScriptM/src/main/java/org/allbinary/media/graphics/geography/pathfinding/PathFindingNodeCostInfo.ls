@@ -18,33 +18,34 @@
 # jfield PathFindingNodeCostInfo pathFindingNodeCostInfoData costFromStartP costToEndP totalCostP
 PathFindingNodeCostInfo__sinit = 0
 PathFindingNodeCostInfo__clinit = ->
+    if (PathFindingNodeCostInfo__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingNodeCostInfo)
     if (PathFindingNodeCostInfo__sinit != 0) then return 0
     PathFindingNodeCostInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PathFindingNodeCostInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingNodeCostInfo__initFields = (this_v) ->
     PathFindingNodeCostInfo__uset_pathFindingNodeCostInfoData(this_v, PathFindingNodeCostInfoData__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PathFindingNodeCostInfo__init_2 = (this_v, p_costFromStart, p_costToGoal) ->
     l_costFromStart = p_costFromStart
     l_costToGoal = p_costToGoal
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PathFindingNodeCostInfo__initFields(this_v)
     PathFindingNodeCostInfo__uset_costFromStartP(this_v, l_costFromStart)
     PathFindingNodeCostInfo__uset_costToEndP(this_v, l_costToGoal)
     jm_setCalculatedTotalCost_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 PathFindingNodeCostInfo__new_2 = (p_costFromStart, p_costToGoal) ->
     PathFindingNodeCostInfo__clinit()
     this_v = jnew(jcid_PathFindingNodeCostInfo, jsize_PathFindingNodeCostInfo)
     PathFindingNodeCostInfo__init_2(this_v, p_costFromStart, p_costToGoal)
-    if (jexc != 0) then return 0
     return this_v
     0
 PathFindingNodeCostInfo__m_setCostToEnd_1__pL = (this_v, p_costToEnd) ->
@@ -59,9 +60,7 @@ PathFindingNodeCostInfo__m_setTotalCost_1__pL = (this_v, p_totalCost) ->
     0
 PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = (this_v) ->
     PathFindingNodeCostInfo__uset_totalCostP(this_v, jladd(PathFindingNodeCostInfo__uget_costFromStartP(this_v), PathFindingNodeCostInfo__uget_costToEndP(this_v)))
-    if ((if (PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this_v))) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_ae12f6406ccfaff6"))))
-        if (jexc != 0) then return 0
+    if ((if (PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData(this_v))) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_ae12f6406ccfaff6"))))
     return 0
     0
 PathFindingNodeCostInfo__m_setCostFromStart_1__pL = (this_v, p_cost) ->
@@ -74,10 +73,10 @@ PathFindingNodeCostInfo__m_addCostFromStart_1__pL = (this_v, p_cost) ->
     PathFindingNodeCostInfo__uset_costFromStartP(this_v, jladd(PathFindingNodeCostInfo__uget_costFromStartP(this_v), l_cost))
     return 0
     0
-PathFindingNodeCostInfo__m_compareTo_1__pO = (this_v, p_pathFindingNodeCostInfo) ->
+PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = (this_v, p_pathFindingNodeCostInfo) ->
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
     if ((if (PathFindingNodeCostInfo__uget_totalCostP(this_v) < jgetf_totalCostP(l_pathFindingNodeCostInfo)) then 1 else 0) != 0)
-        return ((0 - 1))
+        return (0 - 1)
     else if ((if (PathFindingNodeCostInfo__uget_totalCostP(this_v) > jgetf_totalCostP(l_pathFindingNodeCostInfo)) then 1 else 0) != 0)
         return 1
     return 0
@@ -85,23 +84,14 @@ PathFindingNodeCostInfo__m_compareTo_1__pO = (this_v, p_pathFindingNodeCostInfo)
     0
 PathFindingNodeCostInfo__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cac407351416dd71")))
-    if (jexc != 0) then return 0
     jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_costFromStartP(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_919da564014c9be7")))
-    if (jexc != 0) then return 0
     jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_costToEndP(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4e51c22de6c4097d")))
-    if (jexc != 0) then return 0
     jm_appendlong_1__hL(l_stringBuffer, PathFindingNodeCostInfo__uget_totalCostP(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

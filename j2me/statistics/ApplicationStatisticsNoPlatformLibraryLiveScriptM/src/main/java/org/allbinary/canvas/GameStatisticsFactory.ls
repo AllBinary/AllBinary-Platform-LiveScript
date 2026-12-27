@@ -27,10 +27,15 @@ GameStatisticsFactory__sset_instance = (v) ->
     return v
     0
 GameStatisticsFactory__clinit = ->
+    if (GameStatisticsFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameStatisticsFactory)
     if (GameStatisticsFactory__sinit != 0) then return 0
     GameStatisticsFactory__sinit := 1
-    BaseGameStatistics__clinit()
-    GameStatisticsFactory__sv_instance := GameStatisticsFactory__new_0()
+    try
+        BaseGameStatistics__clinit()
+        GameStatisticsFactory__sv_instance := GameStatisticsFactory__new_0()
+    catch jx_clinit
+        GameStatisticsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameStatisticsFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ GameStatisticsFactory__initFields = (this_v) ->
     0
 GameStatisticsFactory__init_0 = (this_v) ->
     BaseGameStatistics__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameStatisticsFactory__initFields(this_v)
     0
 GameStatisticsFactory__new_0 = ->
     GameStatisticsFactory__clinit()
     this_v = jnew(jcid_GameStatisticsFactory, jsize_GameStatisticsFactory)
     GameStatisticsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameStatisticsFactory__s_getInstance_0 = ->
@@ -59,7 +62,6 @@ GameStatisticsFactory__m_add_1__pS = (this_v, p_string) ->
     0
 GameStatisticsFactory__m_toString_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

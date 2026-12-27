@@ -18,8 +18,14 @@
 # jabstract CloseJDialogListenerInterface onClose_0
 CloseJDialogListenerInterface__sinit = 0
 CloseJDialogListenerInterface__clinit = ->
+    if (CloseJDialogListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_CloseJDialogListenerInterface)
     if (CloseJDialogListenerInterface__sinit != 0) then return 0
     CloseJDialogListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CloseJDialogListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

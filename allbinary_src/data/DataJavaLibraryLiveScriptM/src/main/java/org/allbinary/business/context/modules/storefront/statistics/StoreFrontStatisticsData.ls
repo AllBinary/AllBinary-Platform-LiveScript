@@ -28,15 +28,19 @@ StoreFrontStatisticsData__sset_instance = (v) ->
     return v
     0
 StoreFrontStatisticsData__clinit = ->
+    if (StoreFrontStatisticsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontStatisticsData)
     if (StoreFrontStatisticsData__sinit != 0) then return 0
     StoreFrontStatisticsData__sinit := 1
-    Object__clinit()
-    StoreFrontStatisticsData__sv_instance := StoreFrontStatisticsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontStatisticsData__sv_instance := StoreFrontStatisticsData__new_0()
+    catch jx_clinit
+        StoreFrontStatisticsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontStatisticsData__initFields = (this_v) ->
     StoreFrontStatisticsData__uset_NAME(this_v, jr_str(jr_lit("jls_afb64e05e1948853")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontStatisticsData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ StoreFrontStatisticsData__s_getInstance_0 = ->
     0
 StoreFrontStatisticsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontStatisticsData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ StoreFrontStatisticsData__new_0 = ->
     StoreFrontStatisticsData__clinit()
     this_v = jnew(jcid_StoreFrontStatisticsData, jsize_StoreFrontStatisticsData)
     StoreFrontStatisticsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,48 +18,35 @@
 # jfield HtmlTable END START ENDTAG CLASS DIRECTION ID LANG UNITS BORDER CELLPADDING CELLSPACING COLS FLOAT FRAME RULES STYLE BORDERCOLLAPSE numberOfColumns before border cellpadding cellspacing style name after htmlRowsVector
 HtmlTable__sinit = 0
 HtmlTable__clinit = ->
+    if (HtmlTable__sinit == 2) then return jr_clinitErroneous(jcid_HtmlTable)
     if (HtmlTable__sinit != 0) then return 0
     HtmlTable__sinit := 1
-    HtmlTag__clinit()
+    try
+        HtmlTag__clinit()
+    catch jx_clinit
+        HtmlTable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlTable__initFields = (this_v) ->
     HtmlTable__uset_END(this_v, jr_str(jr_lit("jls_60f0933a262c16b7")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_START(this_v, jr_str(jr_lit("jls_d17836620f6be70a")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_ENDTAG(this_v, jr_str(jr_lit("jls_54b4b8372d5fe5d1")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_CLASS(this_v, jr_str(jr_lit("jls_9d84fef265e1f845")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_DIRECTION(this_v, jr_str(jr_lit("jls_e0a8bf5a3e5721e5")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_ID(this_v, jr_str(jr_lit("jls_4b68129f6621c419")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_LANG(this_v, jr_str(jr_lit("jls_246fc9f14a9fc686")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_UNITS(this_v, jr_str(jr_lit("jls_fbdceef64f62b955")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_BORDER(this_v, jr_str(jr_lit("jls_aa0e1953b8105ac3")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_CELLPADDING(this_v, jr_str(jr_lit("jls_3d71f35e101ea34e")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_CELLSPACING(this_v, jr_str(jr_lit("jls_4c49b644f64298bd")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_COLS(this_v, jr_str(jr_lit("jls_7130150078165bc9")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_FLOAT(this_v, jr_str(jr_lit("jls_c13b8e8e4236469b")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_FRAME(this_v, jr_str(jr_lit("jls_b308a6bf88851b16")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_RULES(this_v, jr_str(jr_lit("jls_15e630cb3beebfa6")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_STYLE(this_v, jr_str(jr_lit("jls_2460b91bb9dc3781")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_BORDERCOLLAPSE(this_v, jr_str(jr_lit("jls_a322e27eb25925e4")))
-    if (jexc != 0) then return 0
     HtmlTable__uset_numberOfColumns(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlTable__init_4 = (this_v, p_before, p_cellpadding, p_cellspacing, p_after) ->
@@ -68,78 +55,60 @@ HtmlTable__init_4 = (this_v, p_before, p_cellpadding, p_cellspacing, p_after) ->
     l_cellspacing = p_cellspacing
     l_after = p_after
     HtmlTag__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlTable__initFields(this_v)
     HtmlTable__uset_before(this_v, l_before)
     HtmlTable__uset_cellpadding(this_v, l_cellpadding)
     HtmlTable__uset_cellspacing(this_v, l_cellspacing)
     HtmlTable__uset_after(this_v, l_after)
     HtmlTable__uset_htmlRowsVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     HtmlTable__u_addAttribute_2__hSS(this_v, HtmlTable__uget_BORDER(this_v), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     HtmlTable__u_addAttribute_2__hSS(this_v, HtmlTable__uget_CELLPADDING(this_v), HtmlTable__uget_cellpadding(this_v))
-    if (jexc != 0) then return 0
     HtmlTable__u_addAttribute_2__hSS(this_v, HtmlTable__uget_CELLSPACING(this_v), HtmlTable__uget_cellspacing(this_v))
-    if (jexc != 0) then return 0
     HtmlTable__u_addAttribute_2__hSS(this_v, HtmlTable__uget_STYLE(this_v), HtmlTable__uget_BORDERCOLLAPSE(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlTable__new_4 = (p_before, p_cellpadding, p_cellspacing, p_after) ->
     HtmlTable__clinit()
     this_v = jnew(jcid_HtmlTable, jsize_HtmlTable)
     HtmlTable__init_4(this_v, p_before, p_cellpadding, p_cellspacing, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
-HtmlTable__m_addRow_1__pO = (this_v, p_htmlRow) ->
+HtmlTable__m_addRow_1__pO__xHtmlRow = (this_v, p_htmlRow) ->
     l_htmlRow = p_htmlRow
-    if ((if (HtmlTable__uget_numberOfColumns(this_v) < jm_getNumberOfColumns_0(l_htmlRow)) then 1 else 0) != 0)
-        HtmlTable__uset_numberOfColumns(this_v, jm_getNumberOfColumns_0(l_htmlRow))
-        if (jexc != 0) then return 0
-    jm_add_1__hO(HtmlTable__uget_htmlRowsVector(this_v), l_htmlRow)
-    if (jexc != 0) then return 0
+    if ((if (HtmlTable__uget_numberOfColumns(this_v) < jm_getNumberOfColumns_0(l_htmlRow)) then 1 else 0) != 0) then HtmlTable__uset_numberOfColumns(this_v, jm_getNumberOfColumns_0(l_htmlRow))
+    jm_add_1__hO__xHtmlRow(HtmlTable__uget_htmlRowsVector(this_v), l_htmlRow)
     return 0
     0
 HtmlTable__m_toString_0 = (this_v) ->
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_result = jgetf_EMPTY_STRING(l_stringUtil)
     l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes(this_v)))
-    if (jexc != 0) then return 0
     l_result = HtmlTable__uget_before(this_v)
     l_result = jr_concat(l_result, HtmlTable__uget_START(this_v))
     l_result = jr_concat(l_result, jr_str(jr_lit("jls_9286618fe0b2c104")))
     l_i = 0
-    jfirst_N69551 = 1
+    jfirst_N69740 = 1
     loop
-        if (!(jfirst_N69551 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N69551 = 0
+        if (!(jfirst_N69740 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N69740 = 0
         if (!((if (l_i < jr_alen(l_attributeKeys)) then 1 else 0) != 0)) then break
         l_key = jr_aget(l_attributeKeys, l_i)
-        if (jexc != 0) then break
         l_value = jm_get_1__hS(HtmlTable__uget_otherAttributes(this_v), l_key)
-        if (jexc != 0) then break
         if ((if (((if (l_value != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
             l_result = jr_concat(l_result, l_key)
             l_result = jr_concat(l_result, jr_str(jr_lit("jls_0477fc9d21efa2ec")))
             l_result = jr_concat(l_result, l_value)
             l_result = jr_concat(l_result, jr_str(jr_lit("jls_e40cccceb7367cbb")))
-    if (jexc != 0) then return 0
     l_result = jr_concat(l_result, HtmlTable__uget_END(this_v))
     l_size = jm_size_0(HtmlTable__uget_htmlRowsVector(this_v))
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N70003 = 1
+    jfirst_N70192 = 1
     loop
-        if (!(jfirst_N70003 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N70003 = 0
+        if (!(jfirst_N70192 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N70192 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_result = jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector(this_v), l_i)))
-        if (jexc != 0) then break
         l_result = jr_concat(l_result, jr_str(jr_lit("jls_9286618fe0b2c104")))
-    if (jexc != 0) then return 0
     l_result = jr_concat(l_result, HtmlTable__uget_ENDTAG(this_v))
     l_result = jr_concat(l_result, HtmlTable__uget_after(this_v))
     return l_result

@@ -28,25 +28,24 @@ AudioContentTypeDataFactory__sset_instance = (v) ->
     return v
     0
 AudioContentTypeDataFactory__clinit = ->
+    if (AudioContentTypeDataFactory__sinit == 2) then return jr_clinitErroneous(jcid_AudioContentTypeDataFactory)
     if (AudioContentTypeDataFactory__sinit != 0) then return 0
     AudioContentTypeDataFactory__sinit := 1
-    Object__clinit()
-    AudioContentTypeDataFactory__sv_instance := AudioContentTypeDataFactory__new_0()
+    try
+        Object__clinit()
+        AudioContentTypeDataFactory__sv_instance := AudioContentTypeDataFactory__new_0()
+    catch jx_clinit
+        AudioContentTypeDataFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AudioContentTypeDataFactory__initFields = (this_v) ->
     AudioContentTypeDataFactory__uset_MIME_AUDIO_TONE(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_81d6684e57fde1df"))))
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_080f7c3296008992"))))
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR_WB(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_03eb4328d4a05172"))))
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__uset_MIME_AUDIO_WAV(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_a9640dec2a1ea9d1"))))
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__uset_MIME_AUDIO_MIDI(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_91a61722285e022c"))))
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__uset_MIME_AUDIO_SP_MIDI(this_v, AudioContentTypeData__new_1(jr_str(jr_lit("jls_5a29134a7b6bbdf8"))))
-    if (jexc != 0) then return 0
     return 0
     0
 AudioContentTypeDataFactory__s_getInstance_0 = ->
@@ -56,7 +55,6 @@ AudioContentTypeDataFactory__s_getInstance_0 = ->
     0
 AudioContentTypeDataFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AudioContentTypeDataFactory__initFields(this_v)
     return 0
     0
@@ -64,7 +62,6 @@ AudioContentTypeDataFactory__new_0 = ->
     AudioContentTypeDataFactory__clinit()
     this_v = jnew(jcid_AudioContentTypeDataFactory, jsize_AudioContentTypeDataFactory)
     AudioContentTypeDataFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

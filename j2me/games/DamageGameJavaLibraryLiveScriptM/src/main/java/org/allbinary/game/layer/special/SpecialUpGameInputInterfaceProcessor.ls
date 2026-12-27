@@ -17,9 +17,14 @@
 # jclass SpecialUpGameInputInterfaceProcessor extends SpecialGameInputInterfaceProcessor
 SpecialUpGameInputInterfaceProcessor__sinit = 0
 SpecialUpGameInputInterfaceProcessor__clinit = ->
+    if (SpecialUpGameInputInterfaceProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialUpGameInputInterfaceProcessor)
     if (SpecialUpGameInputInterfaceProcessor__sinit != 0) then return 0
     SpecialUpGameInputInterfaceProcessor__sinit := 1
-    SpecialGameInputInterfaceProcessor__clinit()
+    try
+        SpecialGameInputInterfaceProcessor__clinit()
+    catch jx_clinit
+        SpecialUpGameInputInterfaceProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialUpGameInputInterfaceProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialUpGameInputInterfaceProcessor__initFields = (this_v) ->
 SpecialUpGameInputInterfaceProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputInterfaceProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialUpGameInputInterfaceProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SpecialUpGameInputInterfaceProcessor__new_1 = (p_collidableDestroyableDamageable
     SpecialUpGameInputInterfaceProcessor__clinit()
     this_v = jnew(jcid_SpecialUpGameInputInterfaceProcessor, jsize_SpecialUpGameInputInterfaceProcessor)
     SpecialUpGameInputInterfaceProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialUpGameInputInterfaceProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SpecialUpGameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_up_0(SpecialUpGameInputInterfaceProcessor__uget_specialGameInputInterface(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

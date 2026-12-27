@@ -18,8 +18,14 @@
 # jabstract GraphicsItemInterfaceFactoryInterface getInstance_1
 GraphicsItemInterfaceFactoryInterface__sinit = 0
 GraphicsItemInterfaceFactoryInterface__clinit = ->
+    if (GraphicsItemInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_GraphicsItemInterfaceFactoryInterface)
     if (GraphicsItemInterfaceFactoryInterface__sinit != 0) then return 0
     GraphicsItemInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GraphicsItemInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,20 +18,23 @@
 # jfield ValidationView logUtil
 ValidationView__sinit = 0
 ValidationView__clinit = ->
+    if (ValidationView__sinit == 2) then return jr_clinitErroneous(jcid_ValidationView)
     if (ValidationView__sinit != 0) then return 0
     ValidationView__sinit := 1
-    OrderView__clinit()
+    try
+        OrderView__clinit()
+    catch jx_clinit
+        ValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidationView__initFields = (this_v) ->
     ValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     OrderView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     ValidationView__initFields(this_v)
     return 0
     0
@@ -39,87 +42,71 @@ ValidationView__new_1 = (p_transformInfoInterface) ->
     ValidationView__clinit()
     this_v = jnew(jcid_ValidationView, jsize_ValidationView)
     ValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ValidationView__m_isValid_0 = (this_v) ->
-    loop
-        l_valid = 1
-        if ((if (jm_isIdValid_0(ValidationView__uget_order(this_v)) == 0) then 1 else 0) != 0)
-            return 0
-        else
-            ValidationView__uset_orderHistory(this_v, OrderHistoryFactory__s_getInstance_1__hS(jm_getId_0(ValidationView__uget_order(this_v))))
-            if (jexc != 0) then break
-            if ((if (((if (ValidationView__uget_orderHistory(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_orderHistory(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 0
-            l_orderItems = OrderItemsEntity__new_0()
-            if (jexc != 0) then break
-            ValidationView__uset_basketReview(this_v, jm_getBasketReview_1__hS(l_orderItems, jm_getId_0(ValidationView__uget_order(this_v))))
-            if (jexc != 0) then break
-            if ((if (((if (ValidationView__uget_basketReview(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_basketReview(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 0
-        return l_valid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_valid = 1
+            if ((if (jm_isIdValid_0(ValidationView__uget_order(this_v)) == 0) then 1 else 0) != 0)
+                return 0
+            else
+                ValidationView__uset_orderHistory(this_v, OrderHistoryFactory__s_getInstance_1__hS(jm_getId_0(ValidationView__uget_order(this_v))))
+                if ((if (((if (ValidationView__uget_orderHistory(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_orderHistory(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 0
+                l_orderItems = OrderItemsEntity__new_0()
+                ValidationView__uset_basketReview(this_v, jm_getBasketReview_1__hS(l_orderItems, jm_getId_0(ValidationView__uget_order(this_v))))
+                if ((if (((if (ValidationView__uget_basketReview(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_basketReview(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0) then return 0
+            return l_valid
+            break
+    catch jx_N75321
+        jr_caught(jx_N75321)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(ValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ValidationView_String_Exception(ValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_c123a8d84bcd477d")), this_v, jgetf_IS_VALID(ValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        if ((if (jm_isIdValid_0(ValidationView__uget_order(this_v)) == 0) then 1 else 0) != 0)
-            jm_append_1__hS(l_stringBuffer, jm_getIdValidationInfo_0(ValidationView__uget_order(this_v)))
-            if (jexc != 0) then break
-        else
-            ValidationView__uset_orderHistory(this_v, OrderHistoryFactory__s_getInstance_1__hS(jm_getId_0(ValidationView__uget_order(this_v))))
-            if (jexc != 0) then break
-            if ((if (((if (ValidationView__uget_orderHistory(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_orderHistory(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e9c72192855f5fb0")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
-                if (jexc != 0) then break
-            l_orderItems = OrderItemsEntity__new_0()
-            if (jexc != 0) then break
-            ValidationView__uset_basketReview(this_v, jm_getBasketReview_1__hS(l_orderItems, jm_getId_0(ValidationView__uget_order(this_v))))
-            if (jexc != 0) then break
-            if ((if (ValidationView__uget_basketReview(this_v) == 0) then 1 else 0) != 0)
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_33c7057b5aad3339")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
-                if (jexc != 0) then break
-            else if ((if (jm_isValid_0(ValidationView__uget_basketReview(this_v)) == 0) then 1 else 0) != 0)
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_da6cd2cb88b31a21")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
-                if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            if ((if (jm_isIdValid_0(ValidationView__uget_order(this_v)) == 0) then 1 else 0) != 0)
+                jm_append_1__hS(l_stringBuffer, jm_getIdValidationInfo_0(ValidationView__uget_order(this_v)))
+            else
+                ValidationView__uset_orderHistory(this_v, OrderHistoryFactory__s_getInstance_1__hS(jm_getId_0(ValidationView__uget_order(this_v))))
+                if ((if (((if (ValidationView__uget_orderHistory(this_v) == 0) then 1 else 0) != 0) || ((if (jm_isValid_0(ValidationView__uget_orderHistory(this_v)) == 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e9c72192855f5fb0")))
+                    jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
+                l_orderItems = OrderItemsEntity__new_0()
+                ValidationView__uset_basketReview(this_v, jm_getBasketReview_1__hS(l_orderItems, jm_getId_0(ValidationView__uget_order(this_v))))
+                if ((if (ValidationView__uget_basketReview(this_v) == 0) then 1 else 0) != 0)
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_33c7057b5aad3339")))
+                    jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
+                else if ((if (jm_isValid_0(ValidationView__uget_basketReview(this_v)) == 0) then 1 else 0) != 0)
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_da6cd2cb88b31a21")))
+                    jm_append_1__hS(l_stringBuffer, jm_getId_0(ValidationView__uget_order(this_v)))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2fba14d112dde5de")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N76013
+        jr_caught(jx_N76013)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ValidationView_String_Exception(ValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_131cb1af1cee80be"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-ValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+ValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

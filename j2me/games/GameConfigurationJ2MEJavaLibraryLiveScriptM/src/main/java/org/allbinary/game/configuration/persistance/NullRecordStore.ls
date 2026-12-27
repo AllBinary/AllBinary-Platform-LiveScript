@@ -27,10 +27,15 @@ NullRecordStore__sset_NULL_RECORD_STORE = (v) ->
     return v
     0
 NullRecordStore__clinit = ->
+    if (NullRecordStore__sinit == 2) then return jr_clinitErroneous(jcid_NullRecordStore)
     if (NullRecordStore__sinit != 0) then return 0
     NullRecordStore__sinit := 1
-    RecordStore__clinit()
-    NullRecordStore__sv_NULL_RECORD_STORE := NullRecordStore__new_0()
+    try
+        RecordStore__clinit()
+        NullRecordStore__sv_NULL_RECORD_STORE := NullRecordStore__new_0()
+    catch jx_clinit
+        NullRecordStore__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullRecordStore__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullRecordStore__initFields = (this_v) ->
     0
 NullRecordStore__init_0 = (this_v) ->
     RecordStore__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullRecordStore__initFields(this_v)
     0
 NullRecordStore__new_0 = ->
     NullRecordStore__clinit()
     this_v = jnew(jcid_NullRecordStore, jsize_NullRecordStore)
     NullRecordStore__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

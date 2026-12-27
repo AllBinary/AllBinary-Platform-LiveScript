@@ -28,39 +28,35 @@ StoreFrontsData__sset_instance = (v) ->
     return v
     0
 StoreFrontsData__clinit = ->
+    if (StoreFrontsData__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontsData)
     if (StoreFrontsData__sinit != 0) then return 0
     StoreFrontsData__sinit := 1
-    Object__clinit()
-    StoreFrontsData__sv_instance := StoreFrontsData__new_0()
+    try
+        Object__clinit()
+        StoreFrontsData__sv_instance := StoreFrontsData__new_0()
+    catch jx_clinit
+        StoreFrontsData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontsData__initFields = (this_v) ->
     StoreFrontsData__uset_TYPE(this_v, jr_str(jr_lit("jls_83f8d598fc821be7")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_RETAIL(this_v, jr_str(jr_lit("jls_fb45a0774c56ee80")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_SUBSCRIPTION(this_v, jr_str(jr_lit("jls_1b0e2ca588ba6216")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_AUCTION(this_v, jr_str(jr_lit("jls_b1f3f5054dbcbb74")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_NEWS(this_v, jr_str(jr_lit("jls_8ebae529a1e089ae")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_BLOG(this_v, jr_str(jr_lit("jls_06a10516f5f671b5")))
-    if (jexc != 0) then return 0
     StoreFrontsData__uset_FORUM(this_v, jr_str(jr_lit("jls_255089e1e1c5ebf3")))
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontsData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return StoreFrontsData__initFields(this_v)
     0
 StoreFrontsData__new_0 = ->
     StoreFrontsData__clinit()
     this_v = jnew(jcid_StoreFrontsData, jsize_StoreFrontsData)
     StoreFrontsData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontsData__s_getInstance_0 = ->

@@ -28,59 +28,45 @@ CommonPhoneStrings__sset_instance = (v) ->
     return v
     0
 CommonPhoneStrings__clinit = ->
+    if (CommonPhoneStrings__sinit == 2) then return jr_clinitErroneous(jcid_CommonPhoneStrings)
     if (CommonPhoneStrings__sinit != 0) then return 0
     CommonPhoneStrings__sinit := 1
-    Object__clinit()
-    CommonPhoneStrings__sv_instance := CommonPhoneStrings__new_0()
+    try
+        Object__clinit()
+        CommonPhoneStrings__sv_instance := CommonPhoneStrings__new_0()
+    catch jx_clinit
+        CommonPhoneStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonPhoneStrings__initFields = (this_v) ->
     CommonPhoneStrings__uset_UP(this_v, jr_str(jr_lit("jls_339a1f053c36d33a")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_DOWN(this_v, jr_str(jr_lit("jls_2a963ee00f6a2e29")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_LEFT(this_v, jr_str(jr_lit("jls_91729f522cbe9fb8")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_RIGHT(this_v, jr_str(jr_lit("jls_9b00fb072f30a6de")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_ZERO(this_v, jr_str(jr_lit("jls_393de2b027e1f15c")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_ONE(this_v, jr_str(jr_lit("jls_e4390eb627e0ef7a")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_TWO(this_v, jr_str(jr_lit("jls_84403ec809982f9e")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_THREE(this_v, jr_str(jr_lit("jls_804493761b3765e6")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_FOUR(this_v, jr_str(jr_lit("jls_ce6637e4ca585cc6")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_FIVE(this_v, jr_str(jr_lit("jls_f8ff4b249bcb11a1")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_SIX(this_v, jr_str(jr_lit("jls_f9eb2b4bb4943e88")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_SEVEN(this_v, jr_str(jr_lit("jls_c387141371e151f1")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_EIGHT(this_v, jr_str(jr_lit("jls_ccedcfc8c643e26d")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_NINE(this_v, jr_str(jr_lit("jls_1ddb063b54ffcd13")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_POUND(this_v, jr_str(jr_lit("jls_319ef1e811eff76c")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_STAR(this_v, jr_str(jr_lit("jls_198059bc3f390a85")))
-    if (jexc != 0) then return 0
     CommonPhoneStrings__uset_FIRE(this_v, jr_str(jr_lit("jls_16c2dad3ea4de0ee")))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonPhoneStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommonPhoneStrings__initFields(this_v)
     0
 CommonPhoneStrings__new_0 = ->
     CommonPhoneStrings__clinit()
     this_v = jnew(jcid_CommonPhoneStrings, jsize_CommonPhoneStrings)
     CommonPhoneStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommonPhoneStrings__s_getInstance_0 = ->

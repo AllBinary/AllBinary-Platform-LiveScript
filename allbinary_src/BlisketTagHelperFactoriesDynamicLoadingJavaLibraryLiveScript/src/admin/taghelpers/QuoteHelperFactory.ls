@@ -37,11 +37,16 @@ QuoteHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 QuoteHelperFactory__clinit = ->
+    if (QuoteHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_QuoteHelperFactory)
     if (QuoteHelperFactory__sinit != 0) then return 0
     QuoteHelperFactory__sinit := 1
-    Object__clinit()
-    QuoteHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_62c3b51971247739"))
-    QuoteHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_74eb5a11d588e947"))
+    try
+        Object__clinit()
+        QuoteHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_62c3b51971247739"))
+        QuoteHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_74eb5a11d588e947"))
+    catch jx_clinit
+        QuoteHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 QuoteHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ QuoteHelperFactory__initFields = (this_v) ->
     0
 QuoteHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     QuoteHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ QuoteHelperFactory__new_0 = ->
     QuoteHelperFactory__clinit()
     this_v = jnew(jcid_QuoteHelperFactory, jsize_QuoteHelperFactory)
     QuoteHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-QuoteHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+QuoteHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(QuoteHelperFactory__uget_FACTORYNAME(this_v), QuoteHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(QuoteHelperFactory__uget_FACTORYNAME(this_v), QuoteHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

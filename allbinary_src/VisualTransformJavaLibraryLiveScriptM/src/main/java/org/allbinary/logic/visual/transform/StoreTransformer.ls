@@ -17,9 +17,14 @@
 # jclass StoreTransformer extends BasicTransformer
 StoreTransformer__sinit = 0
 StoreTransformer__clinit = ->
+    if (StoreTransformer__sinit == 2) then return jr_clinitErroneous(jcid_StoreTransformer)
     if (StoreTransformer__sinit != 0) then return 0
     StoreTransformer__sinit := 1
-    BasicTransformer__clinit()
+    try
+        BasicTransformer__clinit()
+    catch jx_clinit
+        StoreTransformer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreTransformer__initFields = (this_v) ->
@@ -29,17 +34,14 @@ StoreTransformer__init_2 = (this_v, p_abeClientInformation, p_transformInfoInter
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     BasicTransformer__init_2(this_v, l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     StoreTransformer__initFields(this_v)
-    jm_setURIResolver_1__hO(this_v, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this_v), jm_getURIResolver_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setURIResolver_1__hO__xURIResolver(this_v, StoreUriResolver__new_2(jm_getTransformInfoInterface_0(this_v), jm_getURIResolver_0(this_v)))
     return 0
     0
 StoreTransformer__new_2 = (p_abeClientInformation, p_transformInfoInterface) ->
     StoreTransformer__clinit()
     this_v = jnew(jcid_StoreTransformer, jsize_StoreTransformer)
     StoreTransformer__init_2(this_v, p_abeClientInformation, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -27,10 +27,15 @@ SoundThreadPool__sset_instance = (v) ->
     return v
     0
 SoundThreadPool__clinit = ->
+    if (SoundThreadPool__sinit == 2) then return jr_clinitErroneous(jcid_SoundThreadPool)
     if (SoundThreadPool__sinit != 0) then return 0
     SoundThreadPool__sinit := 1
-    Object__clinit()
-    SoundThreadPool__sv_instance := ThreadPool__new_3(jr_str(jr_lit("jls_34ae315a1e5c44ce")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    try
+        Object__clinit()
+        SoundThreadPool__sv_instance := ThreadPool__new_3(jr_str(jr_lit("jls_34ae315a1e5c44ce")), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    catch jx_clinit
+        SoundThreadPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SoundThreadPool__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SoundThreadPool__initFields = (this_v) ->
     0
 SoundThreadPool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SoundThreadPool__initFields(this_v)
     0
 SoundThreadPool__new_0 = ->
     SoundThreadPool__clinit()
     this_v = jnew(jcid_SoundThreadPool, jsize_SoundThreadPool)
     SoundThreadPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SoundThreadPool__s_getInstance_0 = ->

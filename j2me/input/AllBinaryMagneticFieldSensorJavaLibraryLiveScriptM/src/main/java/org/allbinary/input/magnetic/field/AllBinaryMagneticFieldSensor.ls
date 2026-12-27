@@ -17,9 +17,14 @@
 # jclass AllBinaryMagneticFieldSensor extends AllBinarySensor
 AllBinaryMagneticFieldSensor__sinit = 0
 AllBinaryMagneticFieldSensor__clinit = ->
+    if (AllBinaryMagneticFieldSensor__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryMagneticFieldSensor)
     if (AllBinaryMagneticFieldSensor__sinit != 0) then return 0
     AllBinaryMagneticFieldSensor__sinit := 1
-    AllBinarySensor__clinit()
+    try
+        AllBinarySensor__clinit()
+    catch jx_clinit
+        AllBinaryMagneticFieldSensor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryMagneticFieldSensor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AllBinaryMagneticFieldSensor__initFields = (this_v) ->
     0
 AllBinaryMagneticFieldSensor__init_0 = (this_v) ->
     AllBinarySensor__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryMagneticFieldSensor__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ AllBinaryMagneticFieldSensor__new_0 = ->
     AllBinaryMagneticFieldSensor__clinit()
     this_v = jnew(jcid_AllBinaryMagneticFieldSensor, jsize_AllBinaryMagneticFieldSensor)
     AllBinaryMagneticFieldSensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

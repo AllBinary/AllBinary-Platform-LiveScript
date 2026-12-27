@@ -18,27 +18,26 @@
 # jfield TransformInfo logUtil commonStrings abeClientInformation isChild name storeName objectFileName anyType objectConfigFileName objectConfigInterface template templateFileName dataFileName data
 TransformInfo__sinit = 0
 TransformInfo__clinit = ->
+    if (TransformInfo__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfo)
     if (TransformInfo__sinit != 0) then return 0
     TransformInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfo__initFields = (this_v) ->
     TransformInfo__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     TransformInfo__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     TransformInfo__uset_abeClientInformation(this_v, ServiceClientInformationInterfaceFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     TransformInfo__uset_isChild(this_v, 0)
-    if (jexc != 0) then return 0
     TransformInfo__uset_data(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfo__initFields(this_v)
     return 0
     0
@@ -46,23 +45,19 @@ TransformInfo__new_0 = ->
     TransformInfo__clinit()
     this_v = jnew(jcid_TransformInfo, jsize_TransformInfo)
     TransformInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfo__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfo__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfo__new_1 = (p_name) ->
     TransformInfo__clinit()
     this_v = jnew(jcid_TransformInfo, jsize_TransformInfo)
     TransformInfo__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfo__init_5 = (this_v, p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName) ->
@@ -72,197 +67,112 @@ TransformInfo__init_5 = (this_v, p_name, p_objectFileName, p_objectConfigFileNam
     l_templateFileName = p_templateFileName
     l_dataFileName = p_dataFileName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfo__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     jm_setObjectFile_1__hS(this_v, l_objectFileName)
-    if (jexc != 0) then return 0
     jm_setObjectConfigFile_1__hS(this_v, l_objectConfigFileName)
-    if (jexc != 0) then return 0
     jm_setTemplateFile_1__hS(this_v, l_templateFileName)
-    if (jexc != 0) then return 0
     jm_setDataFile_1__hS(this_v, l_dataFileName)
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfo__new_5 = (p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName) ->
     TransformInfo__clinit()
     this_v = jnew(jcid_TransformInfo, jsize_TransformInfo)
     TransformInfo__init_5(this_v, p_name, p_objectFileName, p_objectConfigFileName, p_templateFileName, p_dataFileName)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformInfo__m_override_1__pO = (this_v, p_hashMap) ->
+TransformInfo__m_override_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     l_transformInfoData = TransformInfoData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_aName = jm_get_1__hS(l_hashMap, jgetf_NAME(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aName)) != 0) then TransformInfo__uset_name(this_v, l_aName)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_8abf155d21e3872d")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_getName_0(this_v))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0c135515dc2c6e22")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_hashMap))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
     l_aStoreName = jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aStoreName)) != 0) then TransformInfo__uset_storeName(this_v, l_aStoreName)
     l_aObjectFileName = jm_get_1__hS(l_hashMap, jgetf_OBJECTFILENAME(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObjectFileName)) != 0) then TransformInfo__uset_objectFileName(this_v, l_aObjectFileName)
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_fileAbPath = AbPath__new_2(jm_toString_0(l_stringBuffer), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_aObject = jm_get_1__hS(l_hashMap, jgetf_OBJECT(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aObject)) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6e49b961d2cba66f")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-            if (jexc != 0) then return 0
-        l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aObject))
-        if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6e49b961d2cba66f")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
+        l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aObject))
         if ((if (l_fileDataString != 0) then 1 else 0) != 0) then TransformInfo__uset_anyType(this_v, l_fileDataString)
-    if (jnot(jm_isEmpty_1__hO(l_stringValidationUtil, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_96ba694f038c572f")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-            if (jexc != 0) then return 0
-        jm_setObjectConfig_1__hO(this_v, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))
-        if (jexc != 0) then return 0
+    if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_96ba694f038c572f")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
+        jm_setObjectConfig_1__hS(this_v, jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData)))
     l_objectConfigFileName = jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_objectConfigFileName)) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5cacf41272be4132")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5cacf41272be4132")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
         jm_setObjectConfigFile_1__hS(this_v, l_objectConfigFileName)
-        if (jexc != 0) then return 0
     l_type = jm_get_1__hS(l_hashMap, jgetf_NAME(OutputTypeData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_type)) != 0)
-        if ((if (jm_getObjectConfigInterface_0(this_v) == 0) then 1 else 0) != 0)
-            jm_setObjectConfigInterface_1__hO(this_v, TransformInfoObjectConfig__new_1(this_v))
-            if (jexc != 0) then return 0
+        if ((if (jm_getObjectConfigInterface_0(this_v) == 0) then 1 else 0) != 0) then jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfig(this_v, TransformInfoObjectConfig__new_1(this_v))
         jm_setOutputTypeName_1__hS(jm_getObjectConfigInterface_0(this_v), l_type)
-        if (jexc != 0) then return 0
     l_aTemplateFileName = jm_get_1__hS(l_hashMap, jgetf_TEMPLATEFILENAME(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplateFileName)) != 0) then TransformInfo__uset_templateFileName(this_v, l_aTemplateFileName)
     l_aTemplate = jm_get_1__hS(l_hashMap, jgetf_TEMPLATE(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aTemplate)) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_d156b2168ba9e126")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-            if (jexc != 0) then return 0
-        l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aTemplate))
-        if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_d156b2168ba9e126")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
+        l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aTemplate))
         if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString)) != 0) then TransformInfo__uset_template(this_v, l_fileDataString)
     l_aDataFileName = jm_get_1__hS(l_hashMap, jgetf_DATAFILENAME(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aDataFileName)) != 0) then TransformInfo__uset_dataFileName(this_v, l_aDataFileName)
     l_aData = jm_get_1__hS(l_hashMap, jgetf_DATA(l_transformInfoData))
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aData)) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9152c62754151f25")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
-            if (jexc != 0) then return 0
-        l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aData))
-        if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9152c62754151f25")), jm_getName_0(this_v)), this_v, jr_str(jr_lit("jls_19dd715dd277af4a")))
+        l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), AbPath__new_2(jm_toString_0(l_fileAbPath), l_aData))
         if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileDataString)) != 0) then TransformInfo__uset_data(this_v, l_fileDataString)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5e76f9640107b2bb")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_aName)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6cc55d5780065f17")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_aObject)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2c58883885dd2bc0")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getObjectConfigFilePath_0(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_de6c71422f7a192e")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_aTemplate)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bc813be2632002d8")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_aData)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_47c5a83d3a4e86cf")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, l_aStoreName)
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_4e6cdeb1ad14ba08")))
-        if (jexc != 0) then return 0
-        jm_append_1(l_stringBuffer, jr_strOf(jm_getObjectFile_0(this_v)))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this_v))
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_66f5ac5d23734af2")))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_f9c879d1c3024856")))
-        if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hOOS(TransformInfo__uget_logUtil(this_v), jm_log_0(this_v), this_v, jr_str(jr_lit("jls_5543cf82fbb23396")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_f9c879d1c3024856")))
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jm_log_0(this_v), this_v, jr_str(jr_lit("jls_5543cf82fbb23396")))
     return 0
     0
 TransformInfo__m_log_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5e76f9640107b2bb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_09496fa43acccbcf")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_objectFileName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_778d7e98dee2b28d")))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getObjectConfigFile_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getObjectConfigFile_0(this_v))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fe462b724f287c15")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_templateFileName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7f6ae7c4df2a2a06")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_dataFileName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_47c5a83d3a4e86cf")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, TransformInfo__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getObjectFile_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(this_v))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_66f5ac5d23734af2")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f9c879d1c3024856")))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -280,7 +190,7 @@ TransformInfo__m_getStoreName_0 = (this_v) ->
     return TransformInfo__uget_storeName(this_v)
     return 0
     0
-TransformInfo__m_setObject_1__pO = (this_v, p_anyType) ->
+TransformInfo__m_setObject_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     TransformInfo__uset_anyType(this_v, l_anyType)
     return 0
@@ -308,16 +218,13 @@ TransformInfo__m_setObjectConfigFileName_1__pS = (this_v, p_value) ->
 TransformInfo__m_setObjectConfigFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     TransformInfo__uset_objectConfigFileName(this_v, l_value)
-    jm_setObjectConfigInterface_1__hU(this_v, jm_getInstance_3__hOOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfo__uget_abeClientInformation(this_v), this_v, jm_getObjectConfigFilePath_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfigInterface(this_v, jm_getInstance_3__hOOO__xAbeClientInformationInterface_TransformInfo_AbPath(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfo__uget_abeClientInformation(this_v), this_v, jm_getObjectConfigFilePath_0(this_v)))
     return 0
     0
 TransformInfo__m_setObjectConfig_1__pS = (this_v, p_value) ->
     l_value = p_value
     l_document = DomDocumentHelper__s_create_1__hS(l_value)
-    if (jexc != 0) then return 0
-    jm_setObjectConfigInterface_1__hU(this_v, jm_getInstance_3__hOOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfo__uget_abeClientInformation(this_v), this_v, l_document))
-    if (jexc != 0) then return 0
+    jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfigInterface(this_v, jm_getInstance_3__hOOO__xAbeClientInformationInterface_TransformInfo_Document(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0(), TransformInfo__uget_abeClientInformation(this_v), this_v, l_document))
     return 0
     0
 TransformInfo__m_setDataFile_1__pS = (this_v, p_value) ->
@@ -368,74 +275,55 @@ TransformInfo__m_getObjectConfigFile_0 = (this_v) ->
     0
 TransformInfo__m_getData_0 = (this_v) ->
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_dataFileString = jm_getDataFile_0(this_v)
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_dataFileString)) != 0)
-        loop
-            l_fileData = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), jm_getDataFilePath_0(this_v))
-            if (jexc != 0) then break
-            if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this_v))) != 0)
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_11108ad49dea6285")), jr_strOf(jm_getDataFilePath_0(this_v))), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
-                    if (jexc != 0) then break
-            TransformInfo__uset_data(this_v, l_fileData)
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        try
+            loop
+                l_fileData = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0())), jm_getDataFilePath_0(this_v))
+                if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this_v))) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_11108ad49dea6285")), jr_strOf(jm_getDataFilePath_0(this_v))), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
+                TransformInfo__uset_data(this_v, l_fileData)
+                break
+        catch jx_N83143
+            jr_caught(jx_N83143)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e = jexc
             jexc := 0
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_put_4__hSOSU(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7e0e62b49a874707")), jr_strOf(jm_getDataFile_0(this_v))), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")), l_e)
-                if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
-    loop
-        if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this_v))) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99b3bafb2b2537fb")), XmlDocumentHelper__s_toString_1__hU(DomDocumentHelper__s_create_1__hS(TransformInfo__uget_data(this_v)))), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
-                if (jexc != 0) then break
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5e76f9640107b2bb")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, TransformInfo__uget_name(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ed89bc2fbdffac86")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_dataFileString)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a865748f246bce46")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(jm_getDataFilePath_0(this_v)))
-                if (jexc != 0) then break
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
-                    if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfo_String_Exception(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7e0e62b49a874707")), jm_getDataFile_0(this_v)), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")), l_e)
+        if (jexc != 0) then jr_rethrow()
+    try
+        loop
+            if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, TransformInfo__uget_data(this_v))) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_99b3bafb2b2537fb")), XmlDocumentHelper__s_toString_1__hO__xDocument(DomDocumentHelper__s_create_1__hS(TransformInfo__uget_data(this_v)))), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5e76f9640107b2bb")))
+                    jm_append_1__hS(l_stringBuffer, TransformInfo__uget_name(this_v))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_ed89bc2fbdffac86")))
+                    jm_append_1__hS(l_stringBuffer, l_dataFileString)
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a865748f246bce46")))
+                    jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(jm_getDataFilePath_0(this_v)))
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")))
+            break
+    catch jx_N83612
+        jr_caught(jx_N83612)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab610ddd07980fd6")), TransformInfo__uget_data(this_v)), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformInfo_String_Exception(TransformInfo__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_ab610ddd07980fd6")), TransformInfo__uget_data(this_v)), this_v, jr_str(jr_lit("jls_b1bc752b5c3e5e09")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return TransformInfo__uget_data(this_v)
     return 0
     0
 TransformInfo__m_getDataDocument_0 = (this_v) ->
     l_localData = jm_getData_0(this_v)
-    if (jexc != 0) then return 0
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jm_isEmpty_1__hS(l_stringValidationUtil, l_localData) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(TransformInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_5db6bd5443947cc3")), this_v, jr_str(jr_lit("jls_6ac2b550d6ad1248")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfo_String(TransformInfo__uget_logUtil(this_v), jr_str(jr_lit("jls_5db6bd5443947cc3")), this_v, jr_str(jr_lit("jls_6ac2b550d6ad1248")))
         return DomDocumentHelper__s_create_0()
     else
         l_document = DomDocumentHelper__s_create_1__hS(l_localData)
-        if (jexc != 0) then return 0
         return l_document
     return 0
     0
@@ -445,69 +333,39 @@ TransformInfo__m_getDataFile_0 = (this_v) ->
     0
 TransformInfo__m_toHashMap_0 = (this_v) ->
     l_transformInfoData = TransformInfoData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NAME(l_transformInfoData), TransformInfo__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), TransformInfo__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_OBJECTFILENAME(l_transformInfoData), TransformInfo__uget_objectFileName(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_hashMap, jgetf_OBJECT(l_transformInfoData), TransformInfo__uget_anyType(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData), jm_getObjectConfigFile_0(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData), Encoder__s_encode_1__hU(jm_getBytes_0(jm_toString_0(jm_getObjectConfigInterface_0(this_v)))))
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_Any(l_hashMap, jgetf_OBJECT(l_transformInfoData), TransformInfo__uget_anyType(this_v))
+    jm_put_2__hSS(l_hashMap, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData), jm_getObjectConfigFile_0(this_v))
+    jm_put_2__hSS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData), Encoder__s_encode_1__hA__xbyteA(jm_getBytes_0(jm_toString_0(jm_getObjectConfigInterface_0(this_v)))))
     jm_put_2__hSS(l_hashMap, jgetf_TEMPLATEFILENAME(l_transformInfoData), TransformInfo__uget_templateFileName(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_TEMPLATE(l_transformInfoData), TransformInfo__uget_template(this_v))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_DATAFILENAME(l_transformInfoData), TransformInfo__uget_dataFileName(this_v))
-    if (jexc != 0) then return 0
-    jm_put_2__hSS(l_hashMap, jgetf_DATA(l_transformInfoData), Encoder__s_encode_1__hU(jm_getBytes_0(TransformInfo__uget_data(this_v))))
-    if (jexc != 0) then return 0
+    jm_put_2__hSS(l_hashMap, jgetf_DATA(l_transformInfoData), Encoder__s_encode_1__hA__xbyteA(jm_getBytes_0(TransformInfo__uget_data(this_v))))
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
-    if (jexc != 0) then return 0
     return l_hashMap
     return 0
     0
 TransformInfo__m_toVector_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, TransformInfo__uget_name(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, TransformInfo__uget_storeName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, TransformInfo__uget_objectFileName(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_vector, TransformInfo__uget_anyType(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hO(l_vector, jm_getObjectConfigFile_0(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hS(l_vector, Encoder__s_encode_1__hU(jm_getBytes_0(jm_toString_0(jm_getObjectConfigInterface_0(this_v)))))
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xAny(l_vector, TransformInfo__uget_anyType(this_v))
+    jm_add_1__hS(l_vector, jm_getObjectConfigFile_0(this_v))
+    jm_add_1__hS(l_vector, Encoder__s_encode_1__hA__xbyteA(jm_getBytes_0(jm_toString_0(jm_getObjectConfigInterface_0(this_v)))))
     jm_add_1__hS(l_vector, TransformInfo__uget_templateFileName(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, TransformInfo__uget_template(this_v))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, TransformInfo__uget_dataFileName(this_v))
-    if (jexc != 0) then return 0
-    jm_add_1__hS(l_vector, Encoder__s_encode_1__hU(jm_getBytes_0(TransformInfo__uget_data(this_v))))
-    if (jexc != 0) then return 0
+    jm_add_1__hS(l_vector, Encoder__s_encode_1__hA__xbyteA(jm_getBytes_0(TransformInfo__uget_data(this_v))))
     l_calendar = Calendar__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, l_time)
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, l_time)
-    if (jexc != 0) then return 0
     return l_vector
     return 0
     0
@@ -527,7 +385,7 @@ TransformInfo__m_getObjectConfigInterface_0 = (this_v) ->
     return TransformInfo__uget_objectConfigInterface(this_v)
     return 0
     0
-TransformInfo__m_setObjectConfigInterface_1__pO = (this_v, p_objectConfigInterface) ->
+TransformInfo__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface = (this_v, p_objectConfigInterface) ->
     l_objectConfigInterface = p_objectConfigInterface
     TransformInfo__uset_objectConfigInterface(this_v, l_objectConfigInterface)
     return 0

@@ -18,8 +18,14 @@
 # jabstract DestroyedEventListenerInterface onDestroyed_1
 DestroyedEventListenerInterface__sinit = 0
 DestroyedEventListenerInterface__clinit = ->
+    if (DestroyedEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_DestroyedEventListenerInterface)
     if (DestroyedEventListenerInterface__sinit != 0) then return 0
     DestroyedEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DestroyedEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

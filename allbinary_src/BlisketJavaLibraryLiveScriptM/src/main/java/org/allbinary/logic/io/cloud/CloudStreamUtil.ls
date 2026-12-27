@@ -28,27 +28,29 @@ CloudStreamUtil__sset_instance = (v) ->
     return v
     0
 CloudStreamUtil__clinit = ->
+    if (CloudStreamUtil__sinit == 2) then return jr_clinitErroneous(jcid_CloudStreamUtil)
     if (CloudStreamUtil__sinit != 0) then return 0
     CloudStreamUtil__sinit := 1
-    Object__clinit()
-    CloudStreamUtil__sv_instance := CloudStreamUtil__new_0()
+    try
+        Object__clinit()
+        CloudStreamUtil__sv_instance := CloudStreamUtil__new_0()
+    catch jx_clinit
+        CloudStreamUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CloudStreamUtil__initFields = (this_v) ->
     CloudStreamUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CloudStreamUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CloudStreamUtil__initFields(this_v)
     0
 CloudStreamUtil__new_0 = ->
     CloudStreamUtil__clinit()
     this_v = jnew(jcid_CloudStreamUtil, jsize_CloudStreamUtil)
     CloudStreamUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CloudStreamUtil__s_getInstance_0 = ->
@@ -56,51 +58,35 @@ CloudStreamUtil__s_getInstance_0 = ->
     return CloudStreamUtil__sget_instance()
     return 0
     0
-CloudStreamUtil__m_getFile_1__pO = (this_v, p_file) ->
+CloudStreamUtil__m_getFile_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
-    l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
-    if (jexc != 0) then return 0
+    l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
     l_available = jm_available_0(l_inputStream)
-    if (jexc != 0) then return 0
     if ((if (l_available > 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CloudStreamUtil_String(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
     return l_inputStream
     return 0
     0
-CloudStreamUtil__m_getFileAnyWhere_1__pO = (this_v, p_file) ->
+CloudStreamUtil__m_getFileAnyWhere_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
     l_inputStream = AbFileLocalInputStream__new_1(l_file)
-    if (jexc != 0) then return 0
     l_available = jm_available_0(l_inputStream)
-    if (jexc != 0) then return 0
     if ((if (l_available > 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CloudStreamUtil_String(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
     else
-        l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
-        if (jexc != 0) then return 0
+        l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
         l_available = jm_available_0(l_inputStream)
-        if (jexc != 0) then return 0
         if ((if (l_available > 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
-                if (jexc != 0) then return 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CloudStreamUtil_String(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_49d46e07f69e2972")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
     return l_inputStream
     return 0
     0
-CloudStreamUtil__m_getFileLocal_1__pO = (this_v, p_file) ->
+CloudStreamUtil__m_getFileLocal_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
     l_inputStream = AbFileLocalInputStream__new_1(l_file)
-    if (jexc != 0) then return 0
     l_available = jm_available_0(l_inputStream)
-    if (jexc != 0) then return 0
     if ((if (l_available > 0) then 1 else 0) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CloudStreamUtil_String(CloudStreamUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_31f5bf04f3110efc")), jr_strOfLong(l_available)), this_v, jr_str(jr_lit("jls_d391f95661861f72")))
     return l_inputStream
     return 0
     0

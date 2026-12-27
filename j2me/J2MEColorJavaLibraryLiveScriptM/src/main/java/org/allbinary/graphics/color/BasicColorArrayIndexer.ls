@@ -18,9 +18,14 @@
 # jfield BasicColorArrayIndexer basicColorArray circularIndexUtil
 BasicColorArrayIndexer__sinit = 0
 BasicColorArrayIndexer__clinit = ->
+    if (BasicColorArrayIndexer__sinit == 2) then return jr_clinitErroneous(jcid_BasicColorArrayIndexer)
     if (BasicColorArrayIndexer__sinit != 0) then return 0
     BasicColorArrayIndexer__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicColorArrayIndexer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicColorArrayIndexer__initFields = (this_v) ->
@@ -29,23 +34,19 @@ BasicColorArrayIndexer__initFields = (this_v) ->
 BasicColorArrayIndexer__init_1 = (this_v, p_basicColorArray) ->
     l_basicColorArray = p_basicColorArray
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicColorArrayIndexer__initFields(this_v)
     BasicColorArrayIndexer__uset_basicColorArray(this_v, l_basicColorArray)
     BasicColorArrayIndexer__uset_circularIndexUtil(this_v, CircularIndexUtil__s_createInstance_1__hI(jr_alen(BasicColorArrayIndexer__uget_basicColorArray(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicColorArrayIndexer__new_1 = (p_basicColorArray) ->
     BasicColorArrayIndexer__clinit()
     this_v = jnew(jcid_BasicColorArrayIndexer, jsize_BasicColorArrayIndexer)
     BasicColorArrayIndexer__init_1(this_v, p_basicColorArray)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicColorArrayIndexer__m_next_0 = (this_v) ->
     jm_next_0(BasicColorArrayIndexer__uget_circularIndexUtil(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicColorArrayIndexer__m_get_0 = (this_v) ->

@@ -17,9 +17,14 @@
 # jclass GameFeature extends Feature
 GameFeature__sinit = 0
 GameFeature__clinit = ->
+    if (GameFeature__sinit == 2) then return jr_clinitErroneous(jcid_GameFeature)
     if (GameFeature__sinit != 0) then return 0
     GameFeature__sinit := 1
-    Feature__clinit()
+    try
+        Feature__clinit()
+    catch jx_clinit
+        GameFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameFeature__initFields = (this_v) ->
@@ -28,7 +33,6 @@ GameFeature__initFields = (this_v) ->
 GameFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     Feature__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     GameFeature__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ GameFeature__new_1 = (p_name) ->
     GameFeature__clinit()
     this_v = jnew(jcid_GameFeature, jsize_GameFeature)
     GameFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 

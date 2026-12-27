@@ -17,9 +17,14 @@
 # jclass OptimizedGameInputLayerManager extends LayerManager
 OptimizedGameInputLayerManager__sinit = 0
 OptimizedGameInputLayerManager__clinit = ->
+    if (OptimizedGameInputLayerManager__sinit == 2) then return jr_clinitErroneous(jcid_OptimizedGameInputLayerManager)
     if (OptimizedGameInputLayerManager__sinit != 0) then return 0
     OptimizedGameInputLayerManager__sinit := 1
-    LayerManager__clinit()
+    try
+        LayerManager__clinit()
+    catch jx_clinit
+        OptimizedGameInputLayerManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OptimizedGameInputLayerManager__initFields = (this_v) ->
@@ -27,7 +32,6 @@ OptimizedGameInputLayerManager__initFields = (this_v) ->
     0
 OptimizedGameInputLayerManager__init_0 = (this_v) ->
     LayerManager__init_1(this_v, LayerManagerNoDebug__s_getInstance_0())
-    if (jexc != 0) then return 0
     OptimizedGameInputLayerManager__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ OptimizedGameInputLayerManager__new_0 = ->
     OptimizedGameInputLayerManager__clinit()
     this_v = jnew(jcid_OptimizedGameInputLayerManager, jsize_OptimizedGameInputLayerManager)
     OptimizedGameInputLayerManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

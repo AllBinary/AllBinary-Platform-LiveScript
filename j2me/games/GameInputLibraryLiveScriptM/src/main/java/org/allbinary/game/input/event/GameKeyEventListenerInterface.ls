@@ -17,8 +17,14 @@
 # jinterface GameKeyEventListenerInterface extends DownGameKeyEventListenerInterface UpGameKeyEventListenerInterface PressGameKeyEventListenerInterface
 GameKeyEventListenerInterface__sinit = 0
 GameKeyEventListenerInterface__clinit = ->
+    if (GameKeyEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_GameKeyEventListenerInterface)
     if (GameKeyEventListenerInterface__sinit != 0) then return 0
     GameKeyEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GameKeyEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

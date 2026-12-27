@@ -18,8 +18,14 @@
 # jabstract CapturedImageWorkerResultsListener onCaptureEvent_1
 CapturedImageWorkerResultsListener__sinit = 0
 CapturedImageWorkerResultsListener__clinit = ->
+    if (CapturedImageWorkerResultsListener__sinit == 2) then return jr_clinitErroneous(jcid_CapturedImageWorkerResultsListener)
     if (CapturedImageWorkerResultsListener__sinit != 0) then return 0
     CapturedImageWorkerResultsListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CapturedImageWorkerResultsListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

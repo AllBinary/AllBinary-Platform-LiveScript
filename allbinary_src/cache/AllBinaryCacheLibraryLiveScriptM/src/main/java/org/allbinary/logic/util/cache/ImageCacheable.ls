@@ -18,21 +18,24 @@
 # jfield ImageCacheable name
 ImageCacheable__sinit = 0
 ImageCacheable__clinit = ->
+    if (ImageCacheable__sinit == 2) then return jr_clinitErroneous(jcid_ImageCacheable)
     if (ImageCacheable__sinit != 0) then return 0
     ImageCacheable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCacheable__initFields = (this_v) ->
     ImageCacheable__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 ImageCacheable__init_2 = (this_v, p_name, p_anyType) ->
     l_name = p_name
     l_anyType = p_anyType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageCacheable__initFields(this_v)
     return 0
     0
@@ -40,7 +43,6 @@ ImageCacheable__new_2 = (p_name, p_anyType) ->
     ImageCacheable__clinit()
     this_v = jnew(jcid_ImageCacheable, jsize_ImageCacheable)
     ImageCacheable__init_2(this_v, p_name, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageCacheable__m_getKey_0 = (this_v) ->

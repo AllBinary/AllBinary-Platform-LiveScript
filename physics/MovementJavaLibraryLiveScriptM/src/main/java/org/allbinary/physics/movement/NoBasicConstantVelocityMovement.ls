@@ -17,9 +17,14 @@
 # jclass NoBasicConstantVelocityMovement extends BasicConstantVelocityMovement
 NoBasicConstantVelocityMovement__sinit = 0
 NoBasicConstantVelocityMovement__clinit = ->
+    if (NoBasicConstantVelocityMovement__sinit == 2) then return jr_clinitErroneous(jcid_NoBasicConstantVelocityMovement)
     if (NoBasicConstantVelocityMovement__sinit != 0) then return 0
     NoBasicConstantVelocityMovement__sinit := 1
-    BasicConstantVelocityMovement__clinit()
+    try
+        BasicConstantVelocityMovement__clinit()
+    catch jx_clinit
+        NoBasicConstantVelocityMovement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoBasicConstantVelocityMovement__initFields = (this_v) ->
@@ -27,7 +32,6 @@ NoBasicConstantVelocityMovement__initFields = (this_v) ->
     0
 NoBasicConstantVelocityMovement__init_0 = (this_v) ->
     BasicConstantVelocityMovement__init_2(this_v, BasicDecimal__sget_ZERO_BIGDECIMAL(), BasicVelocityProperties__new_0())
-    if (jexc != 0) then return 0
     NoBasicConstantVelocityMovement__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ NoBasicConstantVelocityMovement__new_0 = ->
     NoBasicConstantVelocityMovement__clinit()
     this_v = jnew(jcid_NoBasicConstantVelocityMovement, jsize_NoBasicConstantVelocityMovement)
     NoBasicConstantVelocityMovement__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoBasicConstantVelocityMovement__m_process_1__pO = (this_v, p_layer) ->
+NoBasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = (this_v, p_layer) ->
     l_layer = p_layer
     return 0
     0

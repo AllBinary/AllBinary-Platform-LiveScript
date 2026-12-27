@@ -14,29 +14,30 @@ OpenGLStrings__sset_instance = (v) ->
     return v
     0
 OpenGLStrings__clinit = ->
+    if (OpenGLStrings__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLStrings)
     if (OpenGLStrings__sinit != 0) then return 0
     OpenGLStrings__sinit := 1
-    Object__clinit()
-    OpenGLStrings__sv_instance := OpenGLStrings__new_0()
+    try
+        Object__clinit()
+        OpenGLStrings__sv_instance := OpenGLStrings__new_0()
+    catch jx_clinit
+        OpenGLStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLStrings__initFields = (this_v) ->
     OpenGLStrings__uset_GL_ERROR_LABEL(this_v, jr_str(jr_lit("jls_aab6d72ba521b246")))
-    if (jexc != 0) then return 0
     OpenGLStrings__uset_SET(this_v, jr_str(jr_lit("jls_a27f4a865b222ad0")))
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLStrings__initFields(this_v)
     0
 OpenGLStrings__new_0 = ->
     OpenGLStrings__clinit()
     this_v = jnew(jcid_OpenGLStrings, jsize_OpenGLStrings)
     OpenGLStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLStrings__s_getInstance_0 = ->

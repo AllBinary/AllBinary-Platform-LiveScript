@@ -28,19 +28,21 @@ InputRobotFactory__sset_inputRobotFactory = (v) ->
     return v
     0
 InputRobotFactory__clinit = ->
+    if (InputRobotFactory__sinit == 2) then return jr_clinitErroneous(jcid_InputRobotFactory)
     if (InputRobotFactory__sinit != 0) then return 0
     InputRobotFactory__sinit := 1
-    Object__clinit()
-    InputRobotFactory__sv_inputRobotFactory := InputRobotFactory__new_0()
+    try
+        Object__clinit()
+        InputRobotFactory__sv_inputRobotFactory := InputRobotFactory__new_0()
+    catch jx_clinit
+        InputRobotFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputRobotFactory__initFields = (this_v) ->
     InputRobotFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputRobotFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputRobotFactory__uset_hashtable(this_v, jm_createHashtable_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobotFactory__s_getInstance_0 = ->
@@ -50,146 +52,111 @@ InputRobotFactory__s_getInstance_0 = ->
     0
 InputRobotFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputRobotFactory__initFields(this_v)
-    loop
-        l_graphenv = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
-        if (jexc != 0) then break
-        l_screens = jm_getScreenDevices_0(l_graphenv)
-        if (jexc != 0) then break
-        l_inputRobotInterface = 0
-        l_i = 0
-        jfirst_N70404 = 1
+    try
         loop
-            if (!(jfirst_N70404 != 0)) then l_i = ji((l_i + 1))
-            jfirst_N70404 = 0
-            if (!((if (l_i < jr_alen(l_screens)) then 1 else 0) != 0)) then break
-            l_inputRobotInterface = InputRobot__new_1(jr_aget(l_screens, l_i))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7eb82ff04dcfbca")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
-            if (jexc != 0) then break
-            jm_put_2__hSO(jm_get_0(this_v), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_dd7c2b2d87216464")), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this_v)))), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_graphenv = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
+            l_screens = jm_getScreenDevices_0(l_graphenv)
+            l_inputRobotInterface = 0
+            l_i = 0
+            jfirst_N70640 = 1
+            loop
+                if (!(jfirst_N70640 != 0)) then l_i = ji((l_i + 1))
+                jfirst_N70640 = 0
+                if (!((if (l_i < jr_alen(l_screens)) then 1 else 0) != 0)) then break
+                l_inputRobotInterface = InputRobot__new_1(jr_aget(l_screens, l_i))
+                jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7eb82ff04dcfbca")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
+                jm_put_2__hSO__xString_InputRobotInterface(jm_get_0(this_v), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
+            jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_dd7c2b2d87216464")), jr_strOfLong(jm_size_0(InputRobotFactory__uget_hashtable(this_v)))), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
+            break
+    catch jx_N70500
+        jr_caught(jx_N70500)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jgetf_EXCEPTION(InputRobotFactory__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(InputRobotFactory__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jgetf_EXCEPTION(InputRobotFactory__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(InputRobotFactory__uget_commonStrings(this_v)))
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InputRobotFactory__new_0 = ->
     InputRobotFactory__clinit()
     this_v = jnew(jcid_InputRobotFactory, jsize_InputRobotFactory)
     InputRobotFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-InputRobotFactory__m_addListener_1__pO = (this_v, p_helpSetListenerInterface) ->
+InputRobotFactory__m_addListener_1__pO__xHelpSetListener = (this_v, p_helpSetListenerInterface) ->
     l_helpSetListenerInterface = p_helpSetListenerInterface
     InputRobotFactory__uset_helpSetListenerInterface(this_v, l_helpSetListenerInterface)
     return 0
     0
-InputRobotFactory__m_add_1__pO = (this_v, p_inputRobotInterface) ->
+InputRobotFactory__m_add_1__pO__xInputRobotInterface = (this_v, p_inputRobotInterface) ->
     l_inputRobotInterface = p_inputRobotInterface
-    jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_57e5c6703650b21a")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
-    if (jexc != 0) then return 0
-    jm_put_2__hSO(jm_get_0(this_v), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_57e5c6703650b21a")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
+    jm_put_2__hSO__xString_InputRobotInterface(jm_get_0(this_v), jm_getName_0(l_inputRobotInterface), l_inputRobotInterface)
     l_helpSet = jm_getHelpSet_0(l_inputRobotInterface)
-    if (jexc != 0) then return 0
     if ((if (InputRobotFactory__uget_helpSetListenerInterface(this_v) != 0) then 1 else 0) != 0)
         if ((if (l_helpSet != 0) then 1 else 0) != 0)
-            if (jnot(JavaHelpSetNotifier__s_isNotified_1__hO(l_helpSet)) != 0)
+            if (jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet(l_helpSet)) != 0)
                 l_helpSetEvent = HelpSetEvent__new_3(this_v, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED())
-                if (jexc != 0) then return 0
-                jm_helpSetAdded_1__hO(InputRobotFactory__uget_helpSetListenerInterface(this_v), l_helpSetEvent)
-                if (jexc != 0) then return 0
+                jm_helpSetAdded_1__hO__xHelpSetEvent(InputRobotFactory__uget_helpSetListenerInterface(this_v), l_helpSetEvent)
         else
-            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a4ab911126334788")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a4ab911126334788")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
     else
-        jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_49491689a92baefd")), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_49491689a92baefd")), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
     return 0
     0
 InputRobotFactory__m_loadLibraries_0 = (this_v) ->
     l_set = jm_keySet_0(jm_get_0(this_v))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_ef188ebf6aa9cba9")), this_v, jr_str(jr_lit("jls_c40d29a7f15537eb")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_ef188ebf6aa9cba9")), this_v, jr_str(jr_lit("jls_c40d29a7f15537eb")))
     l_nameArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_nameArray)
     l_index = 0
-    jfirst_N71653 = 1
+    jfirst_N71889 = 1
     loop
-        if (!(jfirst_N71653 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71653 = 0
+        if (!(jfirst_N71889 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N71889 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_inputRobotInterface = jm_get_1__hO(InputRobotFactory__s_getInstance_0(), jr_aget(l_nameArray, l_index))
-        if (jexc != 0) then break
-        InputRobotFactory__s_loadLibrary_1__hO(l_inputRobotInterface)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_inputRobotInterface = jm_get_1__hS(InputRobotFactory__s_getInstance_0(), jr_aget(l_nameArray, l_index))
+        InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(l_inputRobotInterface)
     return 0
     0
 InputRobotFactory__s_loadLibraries_1__pO = (p_collection) ->
     InputRobotFactory__clinit()
     l_collection = p_collection
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jr_str(jr_lit("jls_ef188ebf6aa9cba9")), jr_str(jr_lit("jls_073b959a0fec9e08")), jr_str(jr_lit("jls_c40d29a7f15537eb")))
-    if (jexc != 0) then return 0
     l_iterator = jm_iterator_0(l_collection)
-    if (jexc != 0) then return 0
     while (jm_hasNext_0(l_iterator) != 0)
-        InputRobotFactory__s_loadLibrary_1__hO(jm_next_0(l_iterator))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(jm_next_0(l_iterator))
     return 0
     0
 InputRobotFactory__s_loadLibrary_1__pO = (p_inputRobotInterface) ->
     InputRobotFactory__clinit()
     l_inputRobotInterface = p_inputRobotInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (InterfaceUtil__s_isImplemented_2__hUO(jr_str(jr_lit("jls_b0af598e180f6a69")), l_inputRobotInterface) != 0)
+    if (InterfaceUtil__s_isImplemented_2__hOO__xClass_InputRobotInterface(jr_classLiteral(jr_lit("jls_b0af598e180f6a69")), l_inputRobotInterface) != 0)
         jm_putF_3__hSSS(l_logUtil, jr_concat(jr_str(jr_lit("jls_c614412c19b2e328")), jm_getName_0(l_inputRobotInterface)), jr_str(jr_lit("jls_073b959a0fec9e08")), jr_str(jr_lit("jls_c40d29a7f15537eb")))
-        if (jexc != 0) then return 0
         l_securedNativeLibraryInterface = l_inputRobotInterface
         jm_load_0(l_securedNativeLibraryInterface)
-        if (jexc != 0) then return 0
     return 0
     0
 InputRobotFactory__m_unloadLibraries_0 = (this_v) ->
-    jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_0cea98bed9b1839c")), this_v, jr_str(jr_lit("jls_d00f5936ab556326")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_0cea98bed9b1839c")), this_v, jr_str(jr_lit("jls_d00f5936ab556326")))
     l_set = jm_keySet_0(jm_get_0(this_v))
-    if (jexc != 0) then return 0
     l_inputRobotInterface = 0
     l_inputRobotArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_inputRobotArray)
     l_index = 0
-    jfirst_N72668 = 1
+    jfirst_N72904 = 1
     loop
-        if (!(jfirst_N72668 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N72668 = 0
+        if (!(jfirst_N72904 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72904 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_inputRobotInterface = jm_get_1__hO(this_v, jr_aget(l_inputRobotArray, l_index))
-        if (jexc != 0) then break
-        if (InterfaceUtil__s_isImplemented_2__hUO(jr_str(jr_lit("jls_b0af598e180f6a69")), l_inputRobotInterface) != 0)
-            jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a60ab6c0c4c17d97")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_d00f5936ab556326")))
-            if (jexc != 0) then break
+        l_inputRobotInterface = jm_get_1__hS(this_v, jr_aget(l_inputRobotArray, l_index))
+        if (InterfaceUtil__s_isImplemented_2__hOO__xClass_InputRobotInterface(jr_classLiteral(jr_lit("jls_b0af598e180f6a69")), l_inputRobotInterface) != 0)
+            jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a60ab6c0c4c17d97")), jm_getName_0(l_inputRobotInterface)), this_v, jr_str(jr_lit("jls_d00f5936ab556326")))
             l_securedNativeLibraryInterface = l_inputRobotInterface
             jm_unload_0(l_securedNativeLibraryInterface)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 InputRobotFactory__m_get_0 = (this_v) ->
@@ -198,8 +165,7 @@ InputRobotFactory__m_get_0 = (this_v) ->
     0
 InputRobotFactory__m_get_1__pS = (this_v, p_name) ->
     l_name = p_name
-    jm_putF_3__hSOS(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_d66e8009d62843b7")), l_name), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputRobotFactory_String(InputRobotFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_d66e8009d62843b7")), l_name), this_v, jr_str(jr_lit("jls_7d4eb3f2218bf654")))
     return jm_get_1__hS(InputRobotFactory__uget_hashtable(this_v), l_name)
     return 0
     0

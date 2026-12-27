@@ -18,44 +18,39 @@
 # jfield AllBinaryVisualDebugVibration displayInfoSingleton timeDelayHelper VIBRATING myFontProcessor anchor width
 AllBinaryVisualDebugVibration__sinit = 0
 AllBinaryVisualDebugVibration__clinit = ->
+    if (AllBinaryVisualDebugVibration__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryVisualDebugVibration)
     if (AllBinaryVisualDebugVibration__sinit != 0) then return 0
     AllBinaryVisualDebugVibration__sinit := 1
-    AllBinaryVibrationME__clinit()
+    try
+        AllBinaryVibrationME__clinit()
+    catch jx_clinit
+        AllBinaryVisualDebugVibration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryVisualDebugVibration__initFields = (this_v) ->
     AllBinaryVisualDebugVibration__uset_displayInfoSingleton(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(Integer__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_VIBRATING(this_v, jr_str(jr_lit("jls_d0687f463add5741")))
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryVisualDebugVibration__init_0 = (this_v) ->
     AllBinaryVibrationME__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryVisualDebugVibration__initFields(this_v)
     0
 AllBinaryVisualDebugVibration__new_0 = ->
     AllBinaryVisualDebugVibration__clinit()
     this_v = jnew(jcid_AllBinaryVisualDebugVibration, jsize_AllBinaryVisualDebugVibration)
     AllBinaryVisualDebugVibration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_width(this_v, jm_stringWidth_1__hS(l_font, AllBinaryVisualDebugVibration__uget_VIBRATING(this_v)))
-    if (jexc != 0) then return 0
     AllBinaryVisualDebugVibration__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryVisualDebugVibration__m_vibrate_3__pIII = (this_v, p_duration, p_type, p_volume) ->
@@ -65,14 +60,12 @@ AllBinaryVisualDebugVibration__m_vibrate_3__pIII = (this_v, p_duration, p_type, 
     jsetf_delay(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this_v), l_duration)
     return 0
     0
-AllBinaryVisualDebugVibration__m_paint_1__pO = (this_v, p_graphics) ->
+AllBinaryVisualDebugVibration__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     if (jm_isTimeTNT_0(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this_v)) != 0)
         jsetf_delay(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this_v), Integer__sget_MAX_VALUE())
-        jm_process_1__hO(AllBinaryVisualDebugVibration__uget_myFontProcessor(this_v), l_graphics)
-        if (jexc != 0) then return 0
+        jm_process_1__hO__xGraphics(AllBinaryVisualDebugVibration__uget_myFontProcessor(this_v), l_graphics)
         jm_drawString_4__hSIII(l_graphics, AllBinaryVisualDebugVibration__uget_VIBRATING(this_v), ji((jm_getLastHalfWidth_0(AllBinaryVisualDebugVibration__uget_displayInfoSingleton(this_v)) - (jishr(AllBinaryVisualDebugVibration__uget_width(this_v), 1)))), 0, AllBinaryVisualDebugVibration__uget_anchor(this_v))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

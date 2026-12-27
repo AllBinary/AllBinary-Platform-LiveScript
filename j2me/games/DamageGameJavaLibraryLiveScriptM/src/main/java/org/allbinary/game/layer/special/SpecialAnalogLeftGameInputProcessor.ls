@@ -17,9 +17,14 @@
 # jclass SpecialAnalogLeftGameInputProcessor extends SpecialGameInputProcessor
 SpecialAnalogLeftGameInputProcessor__sinit = 0
 SpecialAnalogLeftGameInputProcessor__clinit = ->
+    if (SpecialAnalogLeftGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialAnalogLeftGameInputProcessor)
     if (SpecialAnalogLeftGameInputProcessor__sinit != 0) then return 0
     SpecialAnalogLeftGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialAnalogLeftGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialAnalogLeftGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialAnalogLeftGameInputProcessor__initFields = (this_v) ->
 SpecialAnalogLeftGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialAnalogLeftGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,15 +40,13 @@ SpecialAnalogLeftGameInputProcessor__new_1 = (p_collidableDestroyableDamageableL
     SpecialAnalogLeftGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialAnalogLeftGameInputProcessor, jsize_SpecialAnalogLeftGameInputProcessor)
     SpecialAnalogLeftGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialAnalogLeftGameInputProcessor__m_processAnalog_3__pOOI = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_xAnalogValue) ->
+SpecialAnalogLeftGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_xAnalogValue) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_xAnalogValue = p_xAnalogValue
     jm_leftAnalog_1__hI(SpecialAnalogLeftGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_xAnalogValue)
-    if (jexc != 0) then return 0
     return 0
     0
 

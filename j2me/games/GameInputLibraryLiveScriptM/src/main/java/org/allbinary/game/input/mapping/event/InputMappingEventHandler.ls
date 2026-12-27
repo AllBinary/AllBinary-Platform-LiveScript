@@ -27,10 +27,15 @@ InputMappingEventHandler__sset_gameKeyEventHandler = (v) ->
     return v
     0
 InputMappingEventHandler__clinit = ->
+    if (InputMappingEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_InputMappingEventHandler)
     if (InputMappingEventHandler__sinit != 0) then return 0
     InputMappingEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    InputMappingEventHandler__sv_gameKeyEventHandler := InputMappingEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        InputMappingEventHandler__sv_gameKeyEventHandler := InputMappingEventHandler__new_0()
+    catch jx_clinit
+        InputMappingEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputMappingEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ InputMappingEventHandler__initFields = (this_v) ->
     0
 InputMappingEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     InputMappingEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ InputMappingEventHandler__new_0 = ->
     InputMappingEventHandler__clinit()
     this_v = jnew(jcid_InputMappingEventHandler, jsize_InputMappingEventHandler)
     InputMappingEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputMappingEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ InputMappingEventHandler__s_getInstance_0 = ->
     return InputMappingEventHandler__sget_gameKeyEventHandler()
     return 0
     0
-InputMappingEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_inputMappingEventListenerInterface = l_eventListenerInterface
-    jm_onInputMappingEvent_1__hO(l_inputMappingEventListenerInterface, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onInputMappingEvent_1__hO__xInputMappingEvent(l_inputMappingEventListenerInterface, l_eventObject)
     return 0
     0
 

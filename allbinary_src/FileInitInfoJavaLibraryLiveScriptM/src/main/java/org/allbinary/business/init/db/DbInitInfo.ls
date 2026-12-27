@@ -18,180 +18,141 @@
 # jfield DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
 DbInitInfo__sinit = 0
 DbInitInfo__clinit = ->
+    if (DbInitInfo__sinit == 2) then return jr_clinitErroneous(jcid_DbInitInfo)
     if (DbInitInfo__sinit != 0) then return 0
     DbInitInfo__sinit := 1
-    DbConnectionInfo__clinit()
+    try
+        DbConnectionInfo__clinit()
+    catch jx_clinit
+        DbInitInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DbInitInfo__initFields = (this_v) ->
     DbInitInfo__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     DbInitInfo__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     DbInitInfo__uset_httpData(this_v, HttpData__s_getInstance_0())
-    if (jexc != 0) then return 0
     DbInitInfo__uset_GET_URL(this_v, jr_str(jr_lit("jls_394837f868976292")))
-    if (jexc != 0) then return 0
     DbInitInfo__uset_PACKAGE(this_v, jgetf_DBINITPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     DbInitInfo__uset_hasRead(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 DbInitInfo__init_2 = (this_v, p_initFileName, p_read) ->
     l_initFileName = p_initFileName
     l_read = p_read
     DbConnectionInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     DbInitInfo__initFields(this_v)
     DbInitInfo__uset_initFileName(this_v, l_initFileName)
     if (l_read != 0)
         jm_updateIfNeeded_0(this_v)
-        if (jexc != 0) then return 0
     else
         jm_setHasRead_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     return 0
     0
 DbInitInfo__new_2 = (p_initFileName, p_read) ->
     DbInitInfo__clinit()
     this_v = jnew(jcid_DbInitInfo, jsize_DbInitInfo)
     DbInitInfo__init_2(this_v, p_initFileName, p_read)
-    if (jexc != 0) then return 0
     return this_v
     0
 DbInitInfo__m_getUrl_0 = (this_v) ->
     l_url = DbConnectionInfo__m_getUrl_0(this_v)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData(this_v)), l_url), this_v, DbInitInfo__uget_GET_URL(this_v))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_put_3__hSOS__xString_DbInitInfo_String(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData(this_v)), l_url), this_v, DbInitInfo__uget_GET_URL(this_v))
     return l_url
     return 0
     0
 DbInitInfo__m_write_0 = (this_v) ->
     l_PATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this_v)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_create_1__hO(DbInitInfo__uget_directory(this_v), l_PATH)
-    if (jexc != 0) then return 0
+    jm_create_1__hO__xAbPath(DbInitInfo__uget_directory(this_v), l_PATH)
     l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this_v)), DbInitInfo__uget_initFileName(this_v))
-    if (jexc != 0) then return 0
-    loop
-        l_newFile = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
-        if (jexc != 0) then break
-        jm_createNewFile_0(l_newFile)
-        if (jexc != 0) then break
-        l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
-        if (jexc != 0) then break
+    try
         loop
-            l_cryptedJdbcDriver = jm_getBytes_0(jm_encrypt_1__hU(WeakCrypt__new_1(1), jm_getJdbcDriver_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedName = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getName_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(3), jm_getUserName_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(4), jm_getPassword_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedSchema = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(5), jm_getSchema_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedServer = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(6), jm_getServer_0(this_v)))
-            if (jexc != 0) then break
-            l_cryptedPort = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(7), jm_getPort_0(this_v)))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedJdbcDriver))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedName))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedUserName))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPassword))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedSchema))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedServer))
-            if (jexc != 0) then break
-            jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPort))
-            if (jexc != 0) then break
-            DbInitInfo__uset_hasRead(this_v, 0)
+            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            jm_createNewFile_0(l_newFile)
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+            try
+                try
+                    loop
+                        l_cryptedJdbcDriver = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getJdbcDriver_0(this_v)))
+                        l_cryptedName = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(2), jm_getName_0(this_v)))
+                        l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getUserName_0(this_v)))
+                        l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(4), jm_getPassword_0(this_v)))
+                        l_cryptedSchema = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(5), jm_getSchema_0(this_v)))
+                        l_cryptedServer = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(6), jm_getServer_0(this_v)))
+                        l_cryptedPort = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(7), jm_getPort_0(this_v)))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedJdbcDriver))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedName))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedUserName))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedPassword))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedSchema))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedServer))
+                        jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA__xbyteA(l_cryptedPort))
+                        DbInitInfo__uset_hasRead(this_v, 0)
+                        break
+                catch jx_N73715
+                    jr_caught(jx_N73715)
+            finally
+                jsave_N73715 = jexc
+                jexc := 0
+                jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+                if (jexc == 0) then jexc := jsave_N73715
+            if (jexc != 0) then jr_rethrow()
             break
-        jsave_N73701 = jexc
-        jexc := 0
-        jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
-        if (jexc != 0) then break
-        if (jexc == 0) then jexc := jsave_N73701
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    catch jx_N73553
+        jr_caught(jx_N73553)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("jls_964d30853f30929a")), jm_toString_0(l_FILEABPATH)), this_v, jr_str(jr_lit("jls_80d0afcb851477df")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_putOE_4__hSOSO__xString_DbInitInfo_String_Exception(jr_concat(jr_str(jr_lit("jls_964d30853f30929a")), jm_toString_0(l_FILEABPATH)), this_v, jr_str(jr_lit("jls_80d0afcb851477df")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DbInitInfo__m_load_0 = (this_v) ->
     l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), DbInitInfo__uget_PACKAGE(this_v)), DbInitInfo__uget_initFileName(this_v))
-    if (jexc != 0) then return 0
-    loop
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
-        if (jexc != 0) then break
-        if (jm_isFile_0(l_file) != 0)
-            l_iFile = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
-            if (jexc != 0) then break
-            l_iData = AbDataInputStream__new_1(l_iFile)
-            if (jexc != 0) then break
-            loop
-                l_decryptedJdbcDriver = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedSchema = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedServer = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                l_decryptedPort = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
-                if (jexc != 0) then break
-                jm_setJdbcDriver_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedJdbcDriver))
-                if (jexc != 0) then break
-                jm_setName_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedName))
-                if (jexc != 0) then break
-                jm_setUserName_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_decryptedUserName))
-                if (jexc != 0) then break
-                jm_setPassword_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(4), l_decryptedPassword))
-                if (jexc != 0) then break
-                jm_setSchema_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(5), l_decryptedSchema))
-                if (jexc != 0) then break
-                jm_setServer_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(6), l_decryptedServer))
-                if (jexc != 0) then break
-                jm_setPort_1__hU(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(7), l_decryptedPort))
-                if (jexc != 0) then break
-                l_stringUtil = StringUtil__s_getInstance_0()
-                if (jexc != 0) then break
-                break
-            jsave_N75381 = jexc
-            jexc := 0
-            jm_close_1__hO(StreamUtil__s_getInstance_0(), l_iData)
-            if (jexc != 0) then break
-            if (jexc == 0) then jexc := jsave_N75381
-            if (jexc != 0) then break
-        else
-            DbInitInfo__uset_hasRead(this_v, 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_9a5737b524e62429")), jm_toString_0(l_FILEABPATH)), this_v, jgetf_LOAD(DbInitInfo__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_FILEABPATH)
+            if (jm_isFile_0(l_file) != 0)
+                l_iFile = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile(l_file)
+                l_iData = AbDataInputStream__new_1(l_iFile)
+                try
+                    try
+                        loop
+                            l_decryptedJdbcDriver = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedSchema = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedServer = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            l_decryptedPort = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+                            jm_setJdbcDriver_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedJdbcDriver))
+                            jm_setName_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedName))
+                            jm_setUserName_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_decryptedUserName))
+                            jm_setPassword_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(4), l_decryptedPassword))
+                            jm_setSchema_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(5), l_decryptedSchema))
+                            jm_setServer_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(6), l_decryptedServer))
+                            jm_setPort_1__hS(this_v, jm_decrypt_1__hS(WeakCrypt__new_1(7), l_decryptedPort))
+                            l_stringUtil = StringUtil__s_getInstance_0()
+                            break
+                    catch jx_N75395
+                        jr_caught(jx_N75395)
+                finally
+                    jsave_N75395 = jexc
+                    jexc := 0
+                    jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0(), l_iData)
+                    if (jexc == 0) then jexc := jsave_N75395
+                if (jexc != 0) then jr_rethrow()
+            else
+                DbInitInfo__uset_hasRead(this_v, 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_put_3__hSOS__xString_DbInitInfo_String(jr_concat(jr_str(jr_lit("jls_9a5737b524e62429")), jm_toString_0(l_FILEABPATH)), this_v, jgetf_LOAD(DbInitInfo__uget_commonStrings(this_v)))
+            break
+    catch jx_N75021
+        jr_caught(jx_N75021)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str(jr_lit("jls_e121ab220ea8d5de")), jm_toString_0(l_FILEABPATH)), this_v, jgetf_LOAD(DbInitInfo__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_putOE_4__hSOSO__xString_DbInitInfo_String_Exception(jr_concat(jr_str(jr_lit("jls_e121ab220ea8d5de")), jm_toString_0(l_FILEABPATH)), this_v, jgetf_LOAD(DbInitInfo__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DbInitInfo__m_setHasRead_1__pZ = (this_v, p_value) ->
@@ -200,60 +161,50 @@ DbInitInfo__m_setHasRead_1__pZ = (this_v, p_value) ->
     return 0
     0
 DbInitInfo__m_updateIfNeeded_0 = (this_v) ->
-    loop
-        if (jnot(DbInitInfo__uget_hasRead(this_v)) != 0)
-            DbInitInfo__uset_hasRead(this_v, 1)
-            jm_load_0(this_v)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jnot(DbInitInfo__uget_hasRead(this_v)) != 0)
+                DbInitInfo__uset_hasRead(this_v, 1)
+                jm_load_0(this_v)
+            break
+    catch jx_N76764
+        jr_caught(jx_N76764)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7baea45d7bb81817")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_putOE_4__hSOSO__xString_DbInitInfo_String_Exception(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7baea45d7bb81817")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 DbInitInfo__m_getName_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), DbConnectionInfo__m_getName_0(this_v)), this_v, jr_str(jr_lit("jls_1c4cb3ad35faf026")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_put_3__hSOS__xString_DbInitInfo_String(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), DbConnectionInfo__m_getName_0(this_v)), this_v, jr_str(jr_lit("jls_1c4cb3ad35faf026")))
     return DbConnectionInfo__m_getName_0(this_v)
     return 0
     0
 DbInitInfo__m_getUserName_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        PreLogUtil__s_put_3__hSOS(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), jr_strOf(DbConnectionInfo__m_getUserName_0(this_v))), this_v, jr_str(jr_lit("jls_cc5ca0dde1d66cd5")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0())) != 0) then PreLogUtil__s_put_3__hSOS__xString_DbInitInfo_String(jr_concat(jr_str(jr_lit("jls_5e76f9640107b2bb")), DbConnectionInfo__m_getUserName_0(this_v)), this_v, jr_str(jr_lit("jls_cc5ca0dde1d66cd5")))
     return DbConnectionInfo__m_getUserName_0(this_v)
     return 0
     0
 DbInitInfo__m_getPassword_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return DbConnectionInfo__m_getPassword_0(this_v)
     return 0
     0
 DbInitInfo__m_getSchema_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return DbConnectionInfo__m_getSchema_0(this_v)
     return 0
     0
 DbInitInfo__m_getServer_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return DbConnectionInfo__m_getServer_0(this_v)
     return 0
     0
 DbInitInfo__m_getPort_0 = (this_v) ->
     jm_updateIfNeeded_0(this_v)
-    if (jexc != 0) then return 0
     return DbConnectionInfo__m_getPort_0(this_v)
     return 0
     0

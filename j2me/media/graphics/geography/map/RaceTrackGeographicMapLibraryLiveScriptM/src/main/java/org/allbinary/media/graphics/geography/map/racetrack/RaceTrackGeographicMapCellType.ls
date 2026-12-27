@@ -18,9 +18,14 @@
 # jfield RaceTrackGeographicMapCellType name travelCost
 RaceTrackGeographicMapCellType__sinit = 0
 RaceTrackGeographicMapCellType__clinit = ->
+    if (RaceTrackGeographicMapCellType__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackGeographicMapCellType)
     if (RaceTrackGeographicMapCellType__sinit != 0) then return 0
     RaceTrackGeographicMapCellType__sinit := 1
-    GeographicMapCellType__clinit()
+    try
+        GeographicMapCellType__clinit()
+    catch jx_clinit
+        RaceTrackGeographicMapCellType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackGeographicMapCellType__initFields = (this_v) ->
@@ -32,7 +37,6 @@ RaceTrackGeographicMapCellType__init_4 = (this_v, p_name, p_type, p_travelCost, 
     l_travelCost = p_travelCost
     l_reset = p_reset
     GeographicMapCellType__init_2(this_v, l_type, l_reset)
-    if (jexc != 0) then return 0
     RaceTrackGeographicMapCellType__initFields(this_v)
     RaceTrackGeographicMapCellType__uset_name(this_v, l_name)
     RaceTrackGeographicMapCellType__uset_travelCost(this_v, l_travelCost)
@@ -42,7 +46,6 @@ RaceTrackGeographicMapCellType__new_4 = (p_name, p_type, p_travelCost, p_reset) 
     RaceTrackGeographicMapCellType__clinit()
     this_v = jnew(jcid_RaceTrackGeographicMapCellType, jsize_RaceTrackGeographicMapCellType)
     RaceTrackGeographicMapCellType__init_4(this_v, p_name, p_type, p_travelCost, p_reset)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackGeographicMapCellType__m_getTravelCost_0 = (this_v) ->

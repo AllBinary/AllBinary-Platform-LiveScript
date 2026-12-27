@@ -27,10 +27,15 @@ WebappClassLoaderInfo__sset_classLoader = (v) ->
     return v
     0
 WebappClassLoaderInfo__clinit = ->
+    if (WebappClassLoaderInfo__sinit == 2) then return jr_clinitErroneous(jcid_WebappClassLoaderInfo)
     if (WebappClassLoaderInfo__sinit != 0) then return 0
     WebappClassLoaderInfo__sinit := 1
-    Object__clinit()
-    WebappClassLoaderInfo__sv_classLoader := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        WebappClassLoaderInfo__sv_classLoader := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        WebappClassLoaderInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WebappClassLoaderInfo__initFields = (this_v) ->
@@ -38,7 +43,6 @@ WebappClassLoaderInfo__initFields = (this_v) ->
     0
 WebappClassLoaderInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     WebappClassLoaderInfo__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ WebappClassLoaderInfo__new_0 = ->
     WebappClassLoaderInfo__clinit()
     this_v = jnew(jcid_WebappClassLoaderInfo, jsize_WebappClassLoaderInfo)
     WebappClassLoaderInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WebappClassLoaderInfo__s_setLoader_1__pO = (p_classLoader) ->

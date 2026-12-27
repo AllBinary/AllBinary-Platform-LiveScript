@@ -19,8 +19,14 @@
 # jabstract AnimationInterface paintThreedXYZ_4
 AnimationInterface__sinit = 0
 AnimationInterface__clinit = ->
+    if (AnimationInterface__sinit == 2) then return jr_clinitErroneous(jcid_AnimationInterface)
     if (AnimationInterface__sinit != 0) then return 0
     AnimationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AnimationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

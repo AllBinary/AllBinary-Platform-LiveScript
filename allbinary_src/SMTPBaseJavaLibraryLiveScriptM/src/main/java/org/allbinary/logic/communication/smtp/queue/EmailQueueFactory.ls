@@ -27,10 +27,15 @@ EmailQueueFactory__sset_emailQueueInterface = (v) ->
     return v
     0
 EmailQueueFactory__clinit = ->
+    if (EmailQueueFactory__sinit == 2) then return jr_clinitErroneous(jcid_EmailQueueFactory)
     if (EmailQueueFactory__sinit != 0) then return 0
     EmailQueueFactory__sinit := 1
-    Object__clinit()
-    EmailQueueFactory__sv_emailQueueInterface := BasicEmailQueue__s_getInstance_0()
+    try
+        Object__clinit()
+        EmailQueueFactory__sv_emailQueueInterface := BasicEmailQueue__s_getInstance_0()
+    catch jx_clinit
+        EmailQueueFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailQueueFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ EmailQueueFactory__initFields = (this_v) ->
     0
 EmailQueueFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailQueueFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ EmailQueueFactory__new_0 = ->
     EmailQueueFactory__clinit()
     this_v = jnew(jcid_EmailQueueFactory, jsize_EmailQueueFactory)
     EmailQueueFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailQueueFactory__s_getInstance_0 = ->

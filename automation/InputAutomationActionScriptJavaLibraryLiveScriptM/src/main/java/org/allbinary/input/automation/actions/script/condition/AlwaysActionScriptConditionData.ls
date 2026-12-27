@@ -37,11 +37,16 @@ AlwaysActionScriptConditionData__sset_IS_ON = (v) ->
     return v
     0
 AlwaysActionScriptConditionData__clinit = ->
+    if (AlwaysActionScriptConditionData__sinit == 2) then return jr_clinitErroneous(jcid_AlwaysActionScriptConditionData)
     if (AlwaysActionScriptConditionData__sinit != 0) then return 0
     AlwaysActionScriptConditionData__sinit := 1
-    Object__clinit()
-    AlwaysActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_eb366f9bc28f3372"))
-    AlwaysActionScriptConditionData__sv_IS_ON := jr_str(jr_lit("jls_a4c15c228a0d8738"))
+    try
+        Object__clinit()
+        AlwaysActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_eb366f9bc28f3372"))
+        AlwaysActionScriptConditionData__sv_IS_ON := jr_str(jr_lit("jls_a4c15c228a0d8738"))
+    catch jx_clinit
+        AlwaysActionScriptConditionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlwaysActionScriptConditionData__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AlwaysActionScriptConditionData__initFields = (this_v) ->
     0
 AlwaysActionScriptConditionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AlwaysActionScriptConditionData__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ AlwaysActionScriptConditionData__new_0 = ->
     AlwaysActionScriptConditionData__clinit()
     this_v = jnew(jcid_AlwaysActionScriptConditionData, jsize_AlwaysActionScriptConditionData)
     AlwaysActionScriptConditionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

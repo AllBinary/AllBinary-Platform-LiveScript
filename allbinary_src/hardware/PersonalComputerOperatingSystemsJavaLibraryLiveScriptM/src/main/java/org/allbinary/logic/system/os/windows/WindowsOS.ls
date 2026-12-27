@@ -17,9 +17,14 @@
 # jclass WindowsOS extends GenericOperatingSystem
 WindowsOS__sinit = 0
 WindowsOS__clinit = ->
+    if (WindowsOS__sinit == 2) then return jr_clinitErroneous(jcid_WindowsOS)
     if (WindowsOS__sinit != 0) then return 0
     WindowsOS__sinit := 1
-    GenericOperatingSystem__clinit()
+    try
+        GenericOperatingSystem__clinit()
+    catch jx_clinit
+        WindowsOS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WindowsOS__initFields = (this_v) ->
@@ -27,7 +32,6 @@ WindowsOS__initFields = (this_v) ->
     0
 WindowsOS__init_0 = (this_v) ->
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     WindowsOS__initFields(this_v)
     WindowsOS__uset_scalable(this_v, 1)
     return 0
@@ -36,7 +40,6 @@ WindowsOS__new_0 = ->
     WindowsOS__clinit()
     this_v = jnew(jcid_WindowsOS, jsize_WindowsOS)
     WindowsOS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WindowsOS__m_isAutoHide_0 = (this_v) ->

@@ -18,23 +18,24 @@
 # jfield SaveCapturedImageWorker logUtil commonStrings running capturedImageWorkerResultsEventVector
 SaveCapturedImageWorker__sinit = 0
 SaveCapturedImageWorker__clinit = ->
+    if (SaveCapturedImageWorker__sinit == 2) then return jr_clinitErroneous(jcid_SaveCapturedImageWorker)
     if (SaveCapturedImageWorker__sinit != 0) then return 0
     SaveCapturedImageWorker__sinit := 1
-    BasicEventHandler__clinit()
+    try
+        BasicEventHandler__clinit()
+    catch jx_clinit
+        SaveCapturedImageWorker__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SaveCapturedImageWorker__initFields = (this_v) ->
     SaveCapturedImageWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     SaveCapturedImageWorker__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     SaveCapturedImageWorker__uset_capturedImageWorkerResultsEventVector(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SaveCapturedImageWorker__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     SaveCapturedImageWorker__initFields(this_v)
     return 0
     0
@@ -42,7 +43,6 @@ SaveCapturedImageWorker__new_0 = ->
     SaveCapturedImageWorker__clinit()
     this_v = jnew(jcid_SaveCapturedImageWorker, jsize_SaveCapturedImageWorker)
     SaveCapturedImageWorker__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SaveCapturedImageWorker__m_isRunning_0 = (this_v) ->
@@ -54,51 +54,39 @@ SaveCapturedImageWorker__m_setRunning_1__pZ = (this_v, p_running) ->
     SaveCapturedImageWorker__uset_running(this_v, l_running)
     return 0
     0
-SaveCapturedImageWorker__m_onCaptureEvent_1__pO = (this_v, p_capturedImageEvent) ->
+SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = (this_v, p_capturedImageEvent) ->
     l_capturedImageEvent = p_capturedImageEvent
-    jm_add_1__hO(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), l_capturedImageEvent)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xCapturedImageWorkerResultsEvent(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), l_capturedImageEvent)
     jm_run_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-SaveCapturedImageWorker__m_onEvent_1__pO = (this_v, p_allBinaryEventObject) ->
+SaveCapturedImageWorker__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_allBinaryEventObject) ->
     l_allBinaryEventObject = p_allBinaryEventObject
-    jm_onCaptureEvent_1__hO(this_v, l_allBinaryEventObject)
-    if (jexc != 0) then return 0
+    jm_onCaptureEvent_1__hO__xCapturedImageWorkerResultsEvent(this_v, l_allBinaryEventObject)
     return 0
     0
 SaveCapturedImageWorker__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_START(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_setRunning_1__hZ(this_v, 1)
-        if (jexc != 0) then break
-        l_timeHelper = TimeDelayHelper__new_1(1000)
-        if (jexc != 0) then break
-        jm_setStartTimeTNT_0(l_timeHelper)
-        if (jexc != 0) then break
-        l_capturedImageWorkerResultsEvent = (jm_get_1__hI(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), 0))
-        if (jexc != 0) then break
-        l_screenBufferedImage = jm_getBufferedImage_0(l_capturedImageWorkerResultsEvent)
-        if (jexc != 0) then break
-        jm_save_2__hOU(CapturedImageInputOutput__new_0(), l_screenBufferedImage, jm_getFrame_0(l_capturedImageWorkerResultsEvent))
-        if (jexc != 0) then break
-        jm_remove_1__hO(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), l_capturedImageWorkerResultsEvent)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_setRunning_1__hZ(this_v, 0)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_END(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_SaveCapturedImageWorker_String(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_START(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
+            jm_setRunning_1__hZ(this_v, 1)
+            l_timeHelper = TimeDelayHelper__new_1(1000)
+            jm_setStartTimeTNT_0(l_timeHelper)
+            l_capturedImageWorkerResultsEvent = (jm_get_1__hI(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), 0))
+            l_screenBufferedImage = jm_getBufferedImage_0(l_capturedImageWorkerResultsEvent)
+            jm_save_2__hOO__xBufferedImage_Long(CapturedImageInputOutput__new_0(), l_screenBufferedImage, jm_getFrame_0(l_capturedImageWorkerResultsEvent))
+            jm_remove_1__hO__xCapturedImageWorkerResultsEvent(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector(this_v), l_capturedImageWorkerResultsEvent)
+            jm_putF_3__hSOS__xString_SaveCapturedImageWorker_String(SaveCapturedImageWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
+            jm_setRunning_1__hZ(this_v, 0)
+            jm_putF_3__hSOS__xString_SaveCapturedImageWorker_String(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_END(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)))
+            break
+    catch jx_N70136
+        jr_caught(jx_N70136)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_EXCEPTION(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_SaveCapturedImageWorker_String_Exception(SaveCapturedImageWorker__uget_logUtil(this_v), jgetf_EXCEPTION(SaveCapturedImageWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(SaveCapturedImageWorker__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

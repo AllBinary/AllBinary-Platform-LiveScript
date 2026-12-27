@@ -21,8 +21,14 @@
 # jabstract AdvertisementProductInterface getTwoDimensionalConstraint_0
 AdvertisementProductInterface__sinit = 0
 AdvertisementProductInterface__clinit = ->
+    if (AdvertisementProductInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementProductInterface)
     if (AdvertisementProductInterface__sinit != 0) then return 0
     AdvertisementProductInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementProductInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

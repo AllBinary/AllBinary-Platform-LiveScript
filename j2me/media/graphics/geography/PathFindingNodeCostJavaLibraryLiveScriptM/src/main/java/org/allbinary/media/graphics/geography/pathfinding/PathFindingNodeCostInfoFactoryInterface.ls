@@ -20,8 +20,14 @@
 # jabstract PathFindingNodeCostInfoFactoryInterface getTotalCost_2
 PathFindingNodeCostInfoFactoryInterface__sinit = 0
 PathFindingNodeCostInfoFactoryInterface__clinit = ->
+    if (PathFindingNodeCostInfoFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingNodeCostInfoFactoryInterface)
     if (PathFindingNodeCostInfoFactoryInterface__sinit != 0) then return 0
     PathFindingNodeCostInfoFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PathFindingNodeCostInfoFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield ScreenRepaintProcessor displayable
 ScreenRepaintProcessor__sinit = 0
 ScreenRepaintProcessor__clinit = ->
+    if (ScreenRepaintProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ScreenRepaintProcessor)
     if (ScreenRepaintProcessor__sinit != 0) then return 0
     ScreenRepaintProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        ScreenRepaintProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenRepaintProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ScreenRepaintProcessor__initFields = (this_v) ->
 ScreenRepaintProcessor__init_1 = (this_v, p_displayable) ->
     l_displayable = p_displayable
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     ScreenRepaintProcessor__initFields(this_v)
     ScreenRepaintProcessor__uset_displayable(this_v, l_displayable)
     return 0
@@ -38,12 +42,10 @@ ScreenRepaintProcessor__new_1 = (p_displayable) ->
     ScreenRepaintProcessor__clinit()
     this_v = jnew(jcid_ScreenRepaintProcessor, jsize_ScreenRepaintProcessor)
     ScreenRepaintProcessor__init_1(this_v, p_displayable)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenRepaintProcessor__m_process_0 = (this_v) ->
-    ScreenRepaintUtil__s_repaint_1__hO(ScreenRepaintProcessor__uget_displayable(this_v))
-    if (jexc != 0) then return 0
+    ScreenRepaintUtil__s_repaint_1__hO__xDisplayable(ScreenRepaintProcessor__uget_displayable(this_v))
     return 0
     0
 

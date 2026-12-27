@@ -17,9 +17,14 @@
 # jclass AutomaticCacheInterfaceFactory extends Object
 AutomaticCacheInterfaceFactory__sinit = 0
 AutomaticCacheInterfaceFactory__clinit = ->
+    if (AutomaticCacheInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_AutomaticCacheInterfaceFactory)
     if (AutomaticCacheInterfaceFactory__sinit != 0) then return 0
     AutomaticCacheInterfaceFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AutomaticCacheInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AutomaticCacheInterfaceFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AutomaticCacheInterfaceFactory__initFields = (this_v) ->
     0
 AutomaticCacheInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AutomaticCacheInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ AutomaticCacheInterfaceFactory__new_0 = ->
     AutomaticCacheInterfaceFactory__clinit()
     this_v = jnew(jcid_AutomaticCacheInterfaceFactory, jsize_AutomaticCacheInterfaceFactory)
     AutomaticCacheInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO = (p_cacheableInterfaceFactoryInterface, p_cacheType, p_cachePolicy) ->
@@ -44,7 +47,6 @@ AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO = (p_cacheableInterfaceFac
     l_cacheType = p_cacheType
     l_cachePolicy = p_cachePolicy
     jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_e6bc6fd8a34a16ae")), jm_toString_0(l_cacheType))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

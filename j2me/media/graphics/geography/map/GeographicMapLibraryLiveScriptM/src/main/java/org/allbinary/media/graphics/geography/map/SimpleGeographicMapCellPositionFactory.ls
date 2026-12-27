@@ -27,10 +27,15 @@ SimpleGeographicMapCellPositionFactory__sset_NULL_GEOGRAPHIC_MAP_CELL_POSITION =
     return v
     0
 SimpleGeographicMapCellPositionFactory__clinit = ->
+    if (SimpleGeographicMapCellPositionFactory__sinit == 2) then return jr_clinitErroneous(jcid_SimpleGeographicMapCellPositionFactory)
     if (SimpleGeographicMapCellPositionFactory__sinit != 0) then return 0
     SimpleGeographicMapCellPositionFactory__sinit := 1
-    Object__clinit()
-    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION := GeographicMapCellPosition__new_6(((0 - 1)), ((0 - 1)), ((0 - 1)), ((0 - 1)), ((0 - 1)), ((0 - 1)))
+    try
+        Object__clinit()
+        SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION := GeographicMapCellPosition__new_6((0 - 1), (0 - 1), (0 - 1), (0 - 1), (0 - 1), (0 - 1))
+    catch jx_clinit
+        SimpleGeographicMapCellPositionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleGeographicMapCellPositionFactory__initFields = (this_v) ->
@@ -38,17 +43,15 @@ SimpleGeographicMapCellPositionFactory__initFields = (this_v) ->
     0
 SimpleGeographicMapCellPositionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SimpleGeographicMapCellPositionFactory__initFields(this_v)
     0
 SimpleGeographicMapCellPositionFactory__new_0 = ->
     SimpleGeographicMapCellPositionFactory__clinit()
     this_v = jnew(jcid_SimpleGeographicMapCellPositionFactory, jsize_SimpleGeographicMapCellPositionFactory)
     SimpleGeographicMapCellPositionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = (this_v, p_geographicMapInterface, p_i_column, p_i_row, p_columns, p_rows, p_width, p_height) ->
+SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = (this_v, p_geographicMapInterface, p_i_column, p_i_row, p_columns, p_rows, p_width, p_height) ->
     l_geographicMapInterface = p_geographicMapInterface
     l_i_column = p_i_column
     l_i_row = p_i_row

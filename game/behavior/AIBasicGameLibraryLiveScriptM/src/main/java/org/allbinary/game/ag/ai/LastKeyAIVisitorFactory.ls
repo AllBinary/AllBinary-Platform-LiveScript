@@ -27,10 +27,15 @@ LastKeyAIVisitorFactory__sset_instance = (v) ->
     return v
     0
 LastKeyAIVisitorFactory__clinit = ->
+    if (LastKeyAIVisitorFactory__sinit == 2) then return jr_clinitErroneous(jcid_LastKeyAIVisitorFactory)
     if (LastKeyAIVisitorFactory__sinit != 0) then return 0
     LastKeyAIVisitorFactory__sinit := 1
-    Object__clinit()
-    LastKeyAIVisitorFactory__sv_instance := LastKeyAIVisitor__new_0()
+    try
+        Object__clinit()
+        LastKeyAIVisitorFactory__sv_instance := LastKeyAIVisitor__new_0()
+    catch jx_clinit
+        LastKeyAIVisitorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LastKeyAIVisitorFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LastKeyAIVisitorFactory__initFields = (this_v) ->
     0
 LastKeyAIVisitorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LastKeyAIVisitorFactory__initFields(this_v)
     0
 LastKeyAIVisitorFactory__new_0 = ->
     LastKeyAIVisitorFactory__clinit()
     this_v = jnew(jcid_LastKeyAIVisitorFactory, jsize_LastKeyAIVisitorFactory)
     LastKeyAIVisitorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LastKeyAIVisitorFactory__s_getInstance_0 = ->

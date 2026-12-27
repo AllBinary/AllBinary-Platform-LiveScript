@@ -18,9 +18,14 @@
 # jfield VerticalItemIndexDx scrollCurrentSelectionForm
 VerticalItemIndexDx__sinit = 0
 VerticalItemIndexDx__clinit = ->
+    if (VerticalItemIndexDx__sinit == 2) then return jr_clinitErroneous(jcid_VerticalItemIndexDx)
     if (VerticalItemIndexDx__sinit != 0) then return 0
     VerticalItemIndexDx__sinit := 1
-    ItemIndexDx__clinit()
+    try
+        ItemIndexDx__clinit()
+    catch jx_clinit
+        VerticalItemIndexDx__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VerticalItemIndexDx__initFields = (this_v) ->
@@ -29,7 +34,6 @@ VerticalItemIndexDx__initFields = (this_v) ->
 VerticalItemIndexDx__init_1 = (this_v, p_scrollCurrentSelectionForm) ->
     l_scrollCurrentSelectionForm = p_scrollCurrentSelectionForm
     ItemIndexDx__init_0(this_v)
-    if (jexc != 0) then return 0
     VerticalItemIndexDx__initFields(this_v)
     VerticalItemIndexDx__uset_scrollCurrentSelectionForm(this_v, l_scrollCurrentSelectionForm)
     return 0
@@ -38,15 +42,14 @@ VerticalItemIndexDx__new_1 = (p_scrollCurrentSelectionForm) ->
     VerticalItemIndexDx__clinit()
     this_v = jnew(jcid_VerticalItemIndexDx, jsize_VerticalItemIndexDx)
     VerticalItemIndexDx__init_1(this_v, p_scrollCurrentSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-VerticalItemIndexDx__m_getDx_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+VerticalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_getXVerticalForm_4__hIOII(VerticalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
+    return jm_getXVerticalForm_4__hIOII__xint_ABCustomItem_int_int(VerticalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
     return 0
     0
 

@@ -17,9 +17,14 @@
 # jclass GameEventHandlerUtil extends Object
 GameEventHandlerUtil__sinit = 0
 GameEventHandlerUtil__clinit = ->
+    if (GameEventHandlerUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameEventHandlerUtil)
     if (GameEventHandlerUtil__sinit != 0) then return 0
     GameEventHandlerUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameEventHandlerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameEventHandlerUtil__initFields = (this_v) ->
@@ -27,22 +32,18 @@ GameEventHandlerUtil__initFields = (this_v) ->
     0
 GameEventHandlerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameEventHandlerUtil__initFields(this_v)
     0
 GameEventHandlerUtil__new_0 = ->
     GameEventHandlerUtil__clinit()
     this_v = jnew(jcid_GameEventHandlerUtil, jsize_GameEventHandlerUtil)
     GameEventHandlerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameEventHandlerUtil__s_removeAllListeners_0 = ->
     GameEventHandlerUtil__clinit()
     jm_removeAllListeners_0(UpGameKeyEventHandler__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_removeAllListeners_0(DownGameKeyEventHandler__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

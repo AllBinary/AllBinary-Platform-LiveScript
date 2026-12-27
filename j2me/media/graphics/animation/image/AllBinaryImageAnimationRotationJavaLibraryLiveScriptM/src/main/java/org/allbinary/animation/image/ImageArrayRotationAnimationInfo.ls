@@ -18,9 +18,14 @@
 # jfield ImageArrayRotationAnimationInfo imageArray angleIncrement totalAngle dx dy
 ImageArrayRotationAnimationInfo__sinit = 0
 ImageArrayRotationAnimationInfo__clinit = ->
+    if (ImageArrayRotationAnimationInfo__sinit == 2) then return jr_clinitErroneous(jcid_ImageArrayRotationAnimationInfo)
     if (ImageArrayRotationAnimationInfo__sinit != 0) then return 0
     ImageArrayRotationAnimationInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageArrayRotationAnimationInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageArrayRotationAnimationInfo__initFields = (this_v) ->
@@ -33,7 +38,6 @@ ImageArrayRotationAnimationInfo__init_5 = (this_v, p_imageArray, p_angleIncremen
     l_dx = p_dx
     l_dy = p_dy
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageArrayRotationAnimationInfo__initFields(this_v)
     ImageArrayRotationAnimationInfo__uset_imageArray(this_v, l_imageArray)
     ImageArrayRotationAnimationInfo__uset_angleIncrement(this_v, l_angleIncrement)
@@ -46,10 +50,9 @@ ImageArrayRotationAnimationInfo__new_5 = (p_imageArray, p_angleIncrement, p_tota
     ImageArrayRotationAnimationInfo__clinit()
     this_v = jnew(jcid_ImageArrayRotationAnimationInfo, jsize_ImageArrayRotationAnimationInfo)
     ImageArrayRotationAnimationInfo__init_5(this_v, p_imageArray, p_angleIncrement, p_totalAngle, p_dx, p_dy)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageArrayRotationAnimationInfo__m_setImageArray_1__pA = (this_v, p_imageArray) ->
+ImageArrayRotationAnimationInfo__m_setImageArray_1__pA__xImageA = (this_v, p_imageArray) ->
     l_imageArray = p_imageArray
     ImageArrayRotationAnimationInfo__uset_imageArray(this_v, l_imageArray)
     return 0

@@ -27,10 +27,15 @@ BaseViewWrapper__sset_NULL_VIEW_WRAPPER = (v) ->
     return v
     0
 BaseViewWrapper__clinit = ->
+    if (BaseViewWrapper__sinit == 2) then return jr_clinitErroneous(jcid_BaseViewWrapper)
     if (BaseViewWrapper__sinit != 0) then return 0
     BaseViewWrapper__sinit := 1
-    Object__clinit()
-    BaseViewWrapper__sv_NULL_VIEW_WRAPPER := BaseViewWrapper__new_0()
+    try
+        Object__clinit()
+        BaseViewWrapper__sv_NULL_VIEW_WRAPPER := BaseViewWrapper__new_0()
+    catch jx_clinit
+        BaseViewWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseViewWrapper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ BaseViewWrapper__initFields = (this_v) ->
     0
 BaseViewWrapper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseViewWrapper__initFields(this_v)
     0
 BaseViewWrapper__new_0 = ->
     BaseViewWrapper__clinit()
     this_v = jnew(jcid_BaseViewWrapper, jsize_BaseViewWrapper)
     BaseViewWrapper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseViewWrapper__m_invalidate_0 = (this_v) ->

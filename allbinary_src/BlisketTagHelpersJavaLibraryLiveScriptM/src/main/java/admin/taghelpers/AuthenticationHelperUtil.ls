@@ -28,27 +28,29 @@ AuthenticationHelperUtil__sset_instance = (v) ->
     return v
     0
 AuthenticationHelperUtil__clinit = ->
+    if (AuthenticationHelperUtil__sinit == 2) then return jr_clinitErroneous(jcid_AuthenticationHelperUtil)
     if (AuthenticationHelperUtil__sinit != 0) then return 0
     AuthenticationHelperUtil__sinit := 1
-    Object__clinit()
-    AuthenticationHelperUtil__sv_instance := AuthenticationHelperUtil__new_0()
+    try
+        Object__clinit()
+        AuthenticationHelperUtil__sv_instance := AuthenticationHelperUtil__new_0()
+    catch jx_clinit
+        AuthenticationHelperUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthenticationHelperUtil__initFields = (this_v) ->
     AuthenticationHelperUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AuthenticationHelperUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AuthenticationHelperUtil__initFields(this_v)
     0
 AuthenticationHelperUtil__new_0 = ->
     AuthenticationHelperUtil__clinit()
     this_v = jnew(jcid_AuthenticationHelperUtil, jsize_AuthenticationHelperUtil)
     AuthenticationHelperUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AuthenticationHelperUtil__s_getInstance_0 = ->
@@ -56,33 +58,21 @@ AuthenticationHelperUtil__s_getInstance_0 = ->
     return AuthenticationHelperUtil__sget_instance()
     return 0
     0
-AuthenticationHelperUtil__m_isAuthorized_2__pOS = (this_v, p_authenticationHelper, p_filePath) ->
+AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = (this_v, p_authenticationHelper, p_filePath) ->
     l_authenticationHelper = p_authenticationHelper
     l_filePath = p_filePath
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationHelperUtil_String(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
     l_endIndex = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath)
-    if (jexc != 0) then return 0
     l_fullPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0(), jm_substring_2__hII(l_filePath, 0, l_endIndex)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     l_downloadFilePermissions = HttpFilePermissions__new_1(l_fullPath)
-    if (jexc != 0) then return 0
     l_userRoles = jm_getUserRoles_0(l_downloadFilePermissions)
-    if (jexc != 0) then return 0
     l_userRole = jm_getRole_0(l_authenticationHelper)
-    if (jexc != 0) then return 0
     l_basicUserRole = jm_getBasicUserRole_0(l_userRole)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hO(l_userRoles, l_basicUserRole) != 0)
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_48d5fde43c1cc3b2")), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
-            if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xBasicUserRole(l_userRoles, l_basicUserRole) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationHelperUtil_String(AuthenticationHelperUtil__uget_logUtil(this_v), jr_str(jr_lit("jls_48d5fde43c1cc3b2")), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
         return 1
     else
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4fdccc68a35a32d5")), jm_toString_0(l_basicUserRole)), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_AuthenticationHelperUtil_String(AuthenticationHelperUtil__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4fdccc68a35a32d5")), jm_toString_0(l_basicUserRole)), this_v, jr_str(jr_lit("jls_5070f452bda2eb3c")))
         return 0
     return 0
     0

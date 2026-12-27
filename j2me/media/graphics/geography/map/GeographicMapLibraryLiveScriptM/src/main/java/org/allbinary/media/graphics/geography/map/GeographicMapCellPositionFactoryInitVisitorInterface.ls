@@ -18,8 +18,14 @@
 # jabstract GeographicMapCellPositionFactoryInitVisitorInterface visit_2
 GeographicMapCellPositionFactoryInitVisitorInterface__sinit = 0
 GeographicMapCellPositionFactoryInitVisitorInterface__clinit = ->
+    if (GeographicMapCellPositionFactoryInitVisitorInterface__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionFactoryInitVisitorInterface)
     if (GeographicMapCellPositionFactoryInitVisitorInterface__sinit != 0) then return 0
     GeographicMapCellPositionFactoryInitVisitorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GeographicMapCellPositionFactoryInitVisitorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

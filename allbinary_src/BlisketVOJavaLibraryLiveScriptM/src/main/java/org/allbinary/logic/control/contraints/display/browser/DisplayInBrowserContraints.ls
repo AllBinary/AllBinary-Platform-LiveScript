@@ -18,9 +18,14 @@
 # jfield DisplayInBrowserContraints frameable mountable quickFrameable mountedLink
 DisplayInBrowserContraints__sinit = 0
 DisplayInBrowserContraints__clinit = ->
+    if (DisplayInBrowserContraints__sinit == 2) then return jr_clinitErroneous(jcid_DisplayInBrowserContraints)
     if (DisplayInBrowserContraints__sinit != 0) then return 0
     DisplayInBrowserContraints__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DisplayInBrowserContraints__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DisplayInBrowserContraints__initFields = (this_v) ->
@@ -29,7 +34,6 @@ DisplayInBrowserContraints__initFields = (this_v) ->
 DisplayInBrowserContraints__init_1 = (this_v, p_node) ->
     l_node = p_node
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DisplayInBrowserContraints__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ DisplayInBrowserContraints__new_1 = (p_node) ->
     DisplayInBrowserContraints__clinit()
     this_v = jnew(jcid_DisplayInBrowserContraints, jsize_DisplayInBrowserContraints)
     DisplayInBrowserContraints__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 DisplayInBrowserContraints__m_isMountable_0 = (this_v) ->

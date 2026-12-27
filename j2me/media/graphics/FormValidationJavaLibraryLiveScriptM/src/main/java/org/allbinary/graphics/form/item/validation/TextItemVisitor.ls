@@ -17,9 +17,14 @@
 # jclass TextItemVisitor extends Visitor
 TextItemVisitor__sinit = 0
 TextItemVisitor__clinit = ->
+    if (TextItemVisitor__sinit == 2) then return jr_clinitErroneous(jcid_TextItemVisitor)
     if (TextItemVisitor__sinit != 0) then return 0
     TextItemVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        TextItemVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextItemVisitor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TextItemVisitor__initFields = (this_v) ->
     0
 TextItemVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     TextItemVisitor__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ TextItemVisitor__new_0 = ->
     TextItemVisitor__clinit()
     this_v = jnew(jcid_TextItemVisitor, jsize_TextItemVisitor)
     TextItemVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TextItemVisitor__m_visit_1__pO = (this_v, p_anyType) ->
+TextItemVisitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     l_value = l_anyType
     if ((if (jm_length_0(l_value) < 2) then 1 else 0) != 0)

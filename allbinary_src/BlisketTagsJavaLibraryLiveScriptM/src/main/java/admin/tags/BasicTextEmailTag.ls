@@ -18,19 +18,22 @@
 # jfield BasicTextEmailTag logUtil subject body
 BasicTextEmailTag__sinit = 0
 BasicTextEmailTag__clinit = ->
+    if (BasicTextEmailTag__sinit == 2) then return jr_clinitErroneous(jcid_BasicTextEmailTag)
     if (BasicTextEmailTag__sinit != 0) then return 0
     BasicTextEmailTag__sinit := 1
-    CustomTagSupport__clinit()
+    try
+        CustomTagSupport__clinit()
+    catch jx_clinit
+        BasicTextEmailTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTextEmailTag__initFields = (this_v) ->
     BasicTextEmailTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTextEmailTag__init_0 = (this_v) ->
     CustomTagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicTextEmailTag__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ BasicTextEmailTag__new_0 = ->
     BasicTextEmailTag__clinit()
     this_v = jnew(jcid_BasicTextEmailTag, jsize_BasicTextEmailTag)
     BasicTextEmailTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTextEmailTag__m_setSubject_1__pS = (this_v, p_value) ->
@@ -52,45 +54,41 @@ BasicTextEmailTag__m_setBody_1__pS = (this_v, p_value) ->
     return 0
     0
 BasicTextEmailTag__m_send_0 = (this_v) ->
-    loop
-        l_propertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_propertiesHashMap, jr_str(jr_lit("jls_4de6d3773bdf6403")), BasicTextEmailTag__uget_subject(this_v))
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_propertiesHashMap, jr_str(jr_lit("jls_480d753369c210de")), BasicTextEmailTag__uget_body(this_v))
-        if (jexc != 0) then break
-        l_anyType = jm_getInstance_2__hOU(BasicTextEmailHelperFactory__new_0(), l_propertiesHashMap, BasicTextEmailTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_a735617fc33db8dd")), 0)
-        if (jexc != 0) then break
-        jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return jr_str(jr_lit("jls_6f0a26172313c87d"))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_propertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_propertiesHashMap, jr_str(jr_lit("jls_4de6d3773bdf6403")), BasicTextEmailTag__uget_subject(this_v))
+            jm_put_2__hSS(l_propertiesHashMap, jr_str(jr_lit("jls_480d753369c210de")), BasicTextEmailTag__uget_body(this_v))
+            l_anyType = jm_getInstance_2__hOU(BasicTextEmailHelperFactory__new_0(), l_propertiesHashMap, BasicTextEmailTag__uget_pageContext(this_v))
+            l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_a735617fc33db8dd")), 0)
+            jm_invoke_2__hON(l_method, l_anyType, 0)
+            return jr_str(jr_lit("jls_6f0a26172313c87d"))
+            break
+    catch jx_N70418
+        jr_caught(jx_N70418)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_cfc249561f698a20"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BasicTextEmailTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_88c14458169ee8ff")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BasicTextEmailTag_String_Exception(BasicTextEmailTag__uget_logUtil(this_v), jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_88c14458169ee8ff")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BasicTextEmailTag__m_doStartTag_0 = (this_v) ->
-    loop
-        jm_print_1(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this_v)), jr_strOf(jm_send_0(this_v)))
-        if (jexc != 0) then break
-        return BasicTextEmailTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_print_1__hS(jm_getOut_0(BasicTextEmailTag__uget_pageContext(this_v)), jm_send_0(this_v))
+            return BasicTextEmailTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N70954
+        jr_caught(jx_N70954)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(BasicTextEmailTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(BasicTextEmailTag__uget_pageContext(this_v), l_e)
         return BasicTextEmailTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

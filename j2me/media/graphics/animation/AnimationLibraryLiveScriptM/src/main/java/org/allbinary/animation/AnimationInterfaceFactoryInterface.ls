@@ -19,8 +19,14 @@
 # jabstract AnimationInterfaceFactoryInterface setInitialScale_1
 AnimationInterfaceFactoryInterface__sinit = 0
 AnimationInterfaceFactoryInterface__clinit = ->
+    if (AnimationInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_AnimationInterfaceFactoryInterface)
     if (AnimationInterfaceFactoryInterface__sinit != 0) then return 0
     AnimationInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AnimationInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

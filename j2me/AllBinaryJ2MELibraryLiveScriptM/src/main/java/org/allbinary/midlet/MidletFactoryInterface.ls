@@ -17,9 +17,14 @@
 # jclass MidletFactoryInterface extends Object
 MidletFactoryInterface__sinit = 0
 MidletFactoryInterface__clinit = ->
+    if (MidletFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_MidletFactoryInterface)
     if (MidletFactoryInterface__sinit != 0) then return 0
     MidletFactoryInterface__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MidletFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MidletFactoryInterface__initFields = (this_v) ->
@@ -27,14 +32,12 @@ MidletFactoryInterface__initFields = (this_v) ->
     0
 MidletFactoryInterface__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MidletFactoryInterface__initFields(this_v)
     0
 MidletFactoryInterface__new_0 = ->
     MidletFactoryInterface__clinit()
     this_v = jnew(jcid_MidletFactoryInterface, jsize_MidletFactoryInterface)
     MidletFactoryInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MidletFactoryInterface__m_getInstance_0 = (this_v) ->

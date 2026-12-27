@@ -28,17 +28,20 @@ HardwareFactory__sset_instance = (v) ->
     return v
     0
 HardwareFactory__clinit = ->
+    if (HardwareFactory__sinit == 2) then return jr_clinitErroneous(jcid_HardwareFactory)
     if (HardwareFactory__sinit != 0) then return 0
     HardwareFactory__sinit := 1
-    Object__clinit()
-    HardwareFactory__sv_instance := HardwareFactory__new_0()
+    try
+        Object__clinit()
+        HardwareFactory__sv_instance := HardwareFactory__new_0()
+    catch jx_clinit
+        HardwareFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HardwareFactory__initFields = (this_v) ->
     HardwareFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     HardwareFactory__uset_tsUtil(this_v, TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 HardwareFactory__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ HardwareFactory__s_getInstance_0 = ->
     0
 HardwareFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HardwareFactory__initFields(this_v)
     return 0
     0
@@ -56,30 +58,28 @@ HardwareFactory__new_0 = ->
     HardwareFactory__clinit()
     this_v = jnew(jcid_HardwareFactory, jsize_HardwareFactory)
     HardwareFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HardwareFactory__m_getInstance_1__pO = (this_v, p_os) ->
+HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = (this_v, p_os) ->
     l_os = p_os
-    loop
-        l_operatingSystems = OperatingSystems__s_getInstance_0()
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this_v), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0) then 1 else 0) != 0)
-            return AndroidHardware__new_0()
-        else if ((if (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this_v), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0) then 1 else 0) != 0)
-            return AndroidHardware__new_0()
-        jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_operatingSystems = OperatingSystems__s_getInstance_0()
+            if ((if (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this_v), jm_getName_0(l_os), jgetf_ANDROID(l_operatingSystems)) == 0) then 1 else 0) != 0)
+                return AndroidHardware__new_0()
+            else if ((if (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil(this_v), jm_getName_0(l_os), jgetf_HARMONY(l_operatingSystems)) == 0) then 1 else 0) != 0)
+                return AndroidHardware__new_0()
+            jthrow(Exception__new_1(jr_concat(jr_str(jr_lit("jls_fb05a5cd33138504")), jm_getName_0(l_os))))
+            break
+    catch jx_N68774
+        jr_caught(jx_N68774)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(HardwareFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_794d3c4209ea3ba1")), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_HardwareFactory_String_Exception(HardwareFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_794d3c4209ea3ba1")), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return NoHardware__new_0()
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

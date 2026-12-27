@@ -17,9 +17,14 @@
 # jclass NoImageComparatorConstraints extends ImageComparatorConstraints
 NoImageComparatorConstraints__sinit = 0
 NoImageComparatorConstraints__clinit = ->
+    if (NoImageComparatorConstraints__sinit == 2) then return jr_clinitErroneous(jcid_NoImageComparatorConstraints)
     if (NoImageComparatorConstraints__sinit != 0) then return 0
     NoImageComparatorConstraints__sinit := 1
-    ImageComparatorConstraints__clinit()
+    try
+        ImageComparatorConstraints__clinit()
+    catch jx_clinit
+        NoImageComparatorConstraints__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoImageComparatorConstraints__initFields = (this_v) ->
@@ -27,27 +32,24 @@ NoImageComparatorConstraints__initFields = (this_v) ->
     0
 NoImageComparatorConstraints__init_0 = (this_v) ->
     ImageComparatorConstraints__init_1(this_v, 1)
-    if (jexc != 0) then return 0
     NoImageComparatorConstraints__initFields(this_v)
     jm_setMaxNonMatchingPixelDeltas_1__hI(this_v, Integer__sget_MAX_VALUE())
-    if (jexc != 0) then return 0
     return 0
     0
 NoImageComparatorConstraints__new_0 = ->
     NoImageComparatorConstraints__clinit()
     this_v = jnew(jcid_NoImageComparatorConstraints, jsize_NoImageComparatorConstraints)
     NoImageComparatorConstraints__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = (this_v, p_frame, p_point, p_color) ->
+NoImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = (this_v, p_frame, p_point, p_color) ->
     l_frame = p_frame
     l_point = p_point
     l_color = p_color
     return 1
     return 0
     0
-NoImageComparatorConstraints__m_isImageValid_1__pO = (this_v, p_bufferedImage) ->
+NoImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = (this_v, p_bufferedImage) ->
     l_bufferedImage = p_bufferedImage
     return 1
     return 0

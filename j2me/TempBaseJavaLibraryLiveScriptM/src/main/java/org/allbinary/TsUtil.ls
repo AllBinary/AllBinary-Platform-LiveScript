@@ -27,10 +27,15 @@ TsUtil__sset_instance = (v) ->
     return v
     0
 TsUtil__clinit = ->
+    if (TsUtil__sinit == 2) then return jr_clinitErroneous(jcid_TsUtil)
     if (TsUtil__sinit != 0) then return 0
     TsUtil__sinit := 1
-    Object__clinit()
-    TsUtil__sv_instance := TsUtil__new_0()
+    try
+        Object__clinit()
+        TsUtil__sv_instance := TsUtil__new_0()
+    catch jx_clinit
+        TsUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TsUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ TsUtil__initFields = (this_v) ->
     0
 TsUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TsUtil__initFields(this_v)
     0
 TsUtil__new_0 = ->
     TsUtil__clinit()
     this_v = jnew(jcid_TsUtil, jsize_TsUtil)
     TsUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TsUtil__s_getInstance_0 = ->
@@ -63,17 +66,16 @@ TsUtil__m_intBitsToFloat_1__pI = (this_v, p_bits) ->
     return Float__s_intBitsToFloat_1__hI(l_bits)
     return 0
     0
-TsUtil__m_hashCode_1__pO = (this_v, p_anyType) ->
+TsUtil__m_hashCode_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return jm_hashCode_0(l_anyType)
     return 0
     0
-TsUtil__m_waitFor_2__pOL = (this_v, p_any, p_timeoutMillis) ->
+TsUtil__m_waitFor_2__pOL__xAny_long = (this_v, p_any, p_timeoutMillis) ->
     l_any = p_any
     l_timeoutMillis = p_timeoutMillis
     l_anyType = l_any
     jm_wait_1__hL(l_anyType, l_timeoutMillis)
-    if (jexc != 0) then return 0
     return 0
     0
 TsUtil__m_compareTo_2__pSS = (this_v, p_a, p_b) ->

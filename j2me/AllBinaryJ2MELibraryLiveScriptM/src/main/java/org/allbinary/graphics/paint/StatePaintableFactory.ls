@@ -27,10 +27,15 @@ StatePaintableFactory__sset_instance = (v) ->
     return v
     0
 StatePaintableFactory__clinit = ->
+    if (StatePaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_StatePaintableFactory)
     if (StatePaintableFactory__sinit != 0) then return 0
     StatePaintableFactory__sinit := 1
-    Object__clinit()
-    StatePaintableFactory__sv_instance := StatePaintable__new_0()
+    try
+        Object__clinit()
+        StatePaintableFactory__sv_instance := StatePaintable__new_0()
+    catch jx_clinit
+        StatePaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StatePaintableFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ StatePaintableFactory__initFields = (this_v) ->
     0
 StatePaintableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return StatePaintableFactory__initFields(this_v)
     0
 StatePaintableFactory__new_0 = ->
     StatePaintableFactory__clinit()
     this_v = jnew(jcid_StatePaintableFactory, jsize_StatePaintableFactory)
     StatePaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StatePaintableFactory__s_getInstance_0 = ->

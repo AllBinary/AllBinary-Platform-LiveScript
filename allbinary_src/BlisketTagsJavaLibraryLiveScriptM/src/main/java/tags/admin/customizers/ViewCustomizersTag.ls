@@ -17,9 +17,14 @@
 # jclass ViewCustomizersTag extends StoreValidationTransformTag
 ViewCustomizersTag__sinit = 0
 ViewCustomizersTag__clinit = ->
+    if (ViewCustomizersTag__sinit == 2) then return jr_clinitErroneous(jcid_ViewCustomizersTag)
     if (ViewCustomizersTag__sinit != 0) then return 0
     ViewCustomizersTag__sinit := 1
-    StoreValidationTransformTag__clinit()
+    try
+        StoreValidationTransformTag__clinit()
+    catch jx_clinit
+        ViewCustomizersTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ViewCustomizersTag__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ViewCustomizersTag__initFields = (this_v) ->
     0
 ViewCustomizersTag__init_0 = (this_v) ->
     StoreValidationTransformTag__init_0(this_v)
-    if (jexc != 0) then return 0
     ViewCustomizersTag__initFields(this_v)
     return 0
     0
@@ -35,24 +39,23 @@ ViewCustomizersTag__new_0 = ->
     ViewCustomizersTag__clinit()
     this_v = jnew(jcid_ViewCustomizersTag, jsize_ViewCustomizersTag)
     ViewCustomizersTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ViewCustomizersTag__m_doStartTag_0 = (this_v) ->
-    loop
-        jm_setName_1__hS(this_v, jr_str(jr_lit("jls_b74841054a432619")))
-        if (jexc != 0) then break
-        jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_a0c9e41f13e632b1")))
-        if (jexc != 0) then break
-        return StoreValidationTransformTag__m_doStartTag_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_setName_1__hS(this_v, jr_str(jr_lit("jls_b74841054a432619")))
+            jm_setObjectFile_1__hS(this_v, jr_str(jr_lit("jls_a0c9e41f13e632b1")))
+            return StoreValidationTransformTag__m_doStartTag_0(this_v)
+            break
+    catch jx_N67019
+        jr_caught(jx_N67019)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(ViewCustomizersTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(ViewCustomizersTag__uget_pageContext(this_v), l_e)
         return ViewCustomizersTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

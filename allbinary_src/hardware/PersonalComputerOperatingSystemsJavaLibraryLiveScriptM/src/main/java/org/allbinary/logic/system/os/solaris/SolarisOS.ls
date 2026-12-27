@@ -17,9 +17,14 @@
 # jclass SolarisOS extends GenericOperatingSystem
 SolarisOS__sinit = 0
 SolarisOS__clinit = ->
+    if (SolarisOS__sinit == 2) then return jr_clinitErroneous(jcid_SolarisOS)
     if (SolarisOS__sinit != 0) then return 0
     SolarisOS__sinit := 1
-    GenericOperatingSystem__clinit()
+    try
+        GenericOperatingSystem__clinit()
+    catch jx_clinit
+        SolarisOS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SolarisOS__initFields = (this_v) ->
@@ -27,7 +32,6 @@ SolarisOS__initFields = (this_v) ->
     0
 SolarisOS__init_0 = (this_v) ->
     GenericOperatingSystem__init_0(this_v)
-    if (jexc != 0) then return 0
     SolarisOS__initFields(this_v)
     SolarisOS__uset_scalable(this_v, 1)
     return 0
@@ -36,7 +40,6 @@ SolarisOS__new_0 = ->
     SolarisOS__clinit()
     this_v = jnew(jcid_SolarisOS, jsize_SolarisOS)
     SolarisOS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SolarisOS__m_isAutoHide_0 = (this_v) ->

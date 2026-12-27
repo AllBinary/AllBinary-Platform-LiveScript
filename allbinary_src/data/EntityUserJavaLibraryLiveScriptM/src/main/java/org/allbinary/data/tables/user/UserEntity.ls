@@ -18,166 +18,126 @@
 # jfield UserEntity logUtil tableName COMMAND_SUCCESS_FOR_USER PASSWORD_LABEL EQUALS COMMAND_SUCCESS_BUT_LOGIN_FAILED INVALID_PASSWORD_LABEL NOT_EQUAL END_QUOTES
 UserEntity__sinit = 0
 UserEntity__clinit = ->
+    if (UserEntity__sinit == 2) then return jr_clinitErroneous(jcid_UserEntity)
     if (UserEntity__sinit != 0) then return 0
     UserEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        UserEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEntity__initFields = (this_v) ->
     UserEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     UserEntity__uset_tableName(this_v, jr_str(jr_lit("jls_267b6c5bb4183b61")))
-    if (jexc != 0) then return 0
     UserEntity__uset_COMMAND_SUCCESS_FOR_USER(this_v, jr_str(jr_lit("jls_135f0d21aa92857e")))
-    if (jexc != 0) then return 0
     UserEntity__uset_PASSWORD_LABEL(this_v, jr_str(jr_lit("jls_49f988d2ee930dbf")))
-    if (jexc != 0) then return 0
     UserEntity__uset_EQUALS(this_v, jr_str(jr_lit("jls_f259a272b40b6126")))
-    if (jexc != 0) then return 0
     UserEntity__uset_COMMAND_SUCCESS_BUT_LOGIN_FAILED(this_v, jr_str(jr_lit("jls_6a585dd81aaf40e4")))
-    if (jexc != 0) then return 0
     UserEntity__uset_INVALID_PASSWORD_LABEL(this_v, jr_str(jr_lit("jls_51bef5daa37c5a55")))
-    if (jexc != 0) then return 0
     UserEntity__uset_NOT_EQUAL(this_v, jr_str(jr_lit("jls_1b4c39fbdeecc92e")))
-    if (jexc != 0) then return 0
     UserEntity__uset_END_QUOTES(this_v, jgetf_QUOTE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 UserEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     UserEntity__initFields(this_v)
     jm_setTableName_1__hS(this_v, UserEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 UserEntity__new_0 = ->
     UserEntity__clinit()
     this_v = jnew(jcid_UserEntity, jsize_UserEntity)
     UserEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UserEntity__m_insert_1__pO = (this_v, p_values) ->
+UserEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    loop
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOU(UserEntity__uget_logUtil(this_v), jgetf_SUCCESS(UserEntity__uget_commonStrings(this_v)), this_v, UserEntity__uget_INSERT(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEntity_String(UserEntity__uget_logUtil(this_v), jgetf_SUCCESS(UserEntity__uget_commonStrings(this_v)), this_v, UserEntity__uget_INSERT(this_v))
+            break
+    catch jx_N78829
+        jr_caught(jx_N78829)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOUU(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, UserEntity__uget_INSERT(this_v), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UserEntity_String_Exception(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, UserEntity__uget_INSERT(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UserEntity__m_getAdministrators_0 = (this_v) ->
-    return jm_getUsersWithRole_1__hU(this_v, jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0()))
+    return jm_getUsersWithRole_1__hO__xUserRole(this_v, jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0()))
     return 0
     0
-UserEntity__m_getStoreManagers_1__pO = (this_v, p_storeFrontInterface) ->
+UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_usersVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jm_toString_0(UserRoleData__sget_NAME()), jm_toString_0(jgetf_STOREMANAGER(UserRoleFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, UserData__sget_PERMISSIONS(), jm_getName_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
-    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_usersHashMapVector)
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N79182 = 1
+    jfirst_N79581 = 1
     loop
-        if (!(jfirst_N79182 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N79182 = 0
+        if (!(jfirst_N79581 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N79581 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_userHashMap = jm_get_1__hI(l_usersHashMapVector, l_i)
-        if (jexc != 0) then break
-        if ((if (l_userHashMap != 0) then 1 else 0) != 0)
-            jm_add_1__hO(l_usersVector, User__new_1(l_userHashMap))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (l_userHashMap != 0) then 1 else 0) != 0) then jm_add_1__hO__xUser(l_usersVector, User__new_b_1(l_userHashMap))
     return l_usersVector
     return 0
     0
 UserEntity__m_getCustomers_0 = (this_v) ->
-    return jm_getUsersWithRole_1__hU(this_v, jgetf_CUSTOMER(UserRoleFactory__s_getInstance_0()))
+    return jm_getUsersWithRole_1__hO__xUserRole(this_v, jgetf_CUSTOMER(UserRoleFactory__s_getInstance_0()))
     return 0
     0
-UserEntity__m_getUsersWithRole_1__pO = (this_v, p_userRole) ->
+UserEntity__m_getUsersWithRole_1__pO__xUserRole = (this_v, p_userRole) ->
     l_userRole = p_userRole
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_usersVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jm_toString_0(UserRoleData__sget_NAME()), jm_toString_0(l_userRole))
-    if (jexc != 0) then return 0
-    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_usersHashMapVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N79792 = 1
+    jfirst_N80191 = 1
     loop
-        if (!(jfirst_N79792 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N79792 = 0
+        if (!(jfirst_N80191 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N80191 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_userHashMap = jm_get_1__hI(l_usersHashMapVector, l_index)
-        if (jexc != 0) then break
-        if ((if (l_userHashMap != 0) then 1 else 0) != 0)
-            jm_add_1__hO(l_usersVector, User__new_1(l_userHashMap))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (l_userHashMap != 0) then 1 else 0) != 0) then jm_add_1__hO__xUser(l_usersVector, User__new_b_1(l_userHashMap))
     return l_usersVector
     return 0
     0
-UserEntity__m_getUsers_1__pO = (this_v, p_storeFrontInterface) ->
+UserEntity__m_getUsers_1__pO__xStoreFrontInterface = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_usersVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jgetf_NAME(StoreFrontData__s_getInstance_0()), jm_getName_0(l_storeFrontInterface))
-    if (jexc != 0) then return 0
-    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_usersHashMapVector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N80319 = 1
+    jfirst_N80718 = 1
     loop
-        if (!(jfirst_N80319 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N80319 = 0
+        if (!(jfirst_N80718 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N80718 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_userHashMap = jm_get_1__hI(l_usersHashMapVector, l_index)
-        if (jexc != 0) then break
-        if ((if (l_userHashMap != 0) then 1 else 0) != 0)
-            jm_add_1__hO(l_usersVector, User__new_1(l_userHashMap))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (l_userHashMap != 0) then 1 else 0) != 0) then jm_add_1__hO__xUser(l_usersVector, User__new_b_1(l_userHashMap))
     return l_usersVector
     return 0
     0
 UserEntity__m_getUser_1__pS = (this_v, p_userName) ->
     l_userName = p_userName
     l_row = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_row, UserData__sget_USERNAME(), l_userName)
-    if (jexc != 0) then return 0
-    l_userHashMap = AbSqlBean__m_getRow_1__hO(this_v, l_row)
-    if (jexc != 0) then return 0
+    l_userHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_row)
     if ((if (l_userHashMap != 0) then 1 else 0) != 0)
-        return CreateUserFactory__s_getInstance_1__hO(l_userHashMap)
+        return CreateUserFactory__s_getInstance_1__hO__xHashMap(l_userHashMap)
     else
         return 0
     return 0
@@ -185,95 +145,71 @@ UserEntity__m_getUser_1__pS = (this_v, p_userName) ->
 UserEntity__m_deleteWhere_2__pSS = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
-    loop
-        AbSqlBean__m_deleteWhere_2__hSS(this_v, l_key, l_value)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(UserEntity__uget_logUtil(this_v), jgetf_SUCCESS(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f9b11ef48107ad4b")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_deleteWhere_2__hSS(this_v, l_key, l_value)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEntity_String(UserEntity__uget_logUtil(this_v), jgetf_SUCCESS(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f9b11ef48107ad4b")))
+            break
+    catch jx_N81277
+        jr_caught(jx_N81277)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f9b11ef48107ad4b")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UserEntity_String_Exception(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f9b11ef48107ad4b")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 UserEntity__m_login_2__pSS = (this_v, p_userName, p_password) ->
     l_userName = p_userName
     l_password = p_password
-    loop
-        l_isUserNameAndPasswordCorrect = 0
-        l_result = AbSqlBean__m_getField_3__hSSS(this_v, UserData__sget_USERNAME(), l_userName, UserData__sget_PASSWORD())
-        if (jexc != 0) then break
-        l_encryption = AbSqlBean__m_getField_3__hSSS(this_v, UserData__sget_USERNAME(), l_userName, jgetf_ENCRYPTION(EntryData__s_getInstance_0()))
-        if (jexc != 0) then break
-        if ((if (((if (l_encryption != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_encryption, jgetf_EMPTY_STRING(UserEntity__uget_stringUtil(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            l_isUserNameAndPasswordCorrect = jm_compareTo_1__hU(l_result, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
-            if (jexc != 0) then break
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(UserEntity__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_6a585dd81aaf40e4")), l_userName), jr_str(jr_lit("jls_e966facd014386d2"))), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
-                if (jexc != 0) then break
-            return GLOBALS2__sget_LOGINFAILED()
-        if ((if (l_isUserNameAndPasswordCorrect == 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_COMMAND_SUCCESS_FOR_USER(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_userName)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_PASSWORD_LABEL(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_password)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_EQUALS(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_result)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(UserEntity__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
-                if (jexc != 0) then break
-            return GLOBALS2__sget_LOGINSUCCESS()
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_COMMAND_SUCCESS_BUT_LOGIN_FAILED(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_userName)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_INVALID_PASSWORD_LABEL(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hU(l_stringBuffer, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_NOT_EQUAL(this_v))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_result)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, UserEntity__uget_END_QUOTES(this_v))
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(UserEntity__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
-                if (jexc != 0) then break
-            return GLOBALS2__sget_LOGINFAILED()
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_isUserNameAndPasswordCorrect = 0
+            l_result = AbSqlBean__m_getField_3__hSSS(this_v, UserData__sget_USERNAME(), l_userName, UserData__sget_PASSWORD())
+            l_encryption = AbSqlBean__m_getField_3__hSSS(this_v, UserData__sget_USERNAME(), l_userName, jgetf_ENCRYPTION(EntryData__s_getInstance_0()))
+            if ((if (((if (l_encryption != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(l_encryption, jgetf_EMPTY_STRING(UserEntity__uget_stringUtil(this_v))) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                l_isUserNameAndPasswordCorrect = jm_compareTo_1__hS(l_result, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_UserEntity_String(UserEntity__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_6a585dd81aaf40e4")), l_userName), jr_str(jr_lit("jls_e966facd014386d2"))), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
+                return GLOBALS2__sget_LOGINFAILED()
+            if ((if (l_isUserNameAndPasswordCorrect == 0) then 1 else 0) != 0)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_COMMAND_SUCCESS_FOR_USER(this_v))
+                    jm_append_1__hS(l_stringBuffer, l_userName)
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_PASSWORD_LABEL(this_v))
+                    jm_append_1__hS(l_stringBuffer, l_password)
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_EQUALS(this_v))
+                    jm_append_1__hS(l_stringBuffer, l_result)
+                    jm_putF_3__hSOS__xString_UserEntity_String(UserEntity__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
+                return GLOBALS2__sget_LOGINSUCCESS()
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_COMMAND_SUCCESS_BUT_LOGIN_FAILED(this_v))
+                    jm_append_1__hS(l_stringBuffer, l_userName)
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_INVALID_PASSWORD_LABEL(this_v))
+                    jm_append_1__hS(l_stringBuffer, jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(l_encryption))), l_password))
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_NOT_EQUAL(this_v))
+                    jm_append_1__hS(l_stringBuffer, l_result)
+                    jm_append_1__hS(l_stringBuffer, UserEntity__uget_END_QUOTES(this_v))
+                    jm_putF_3__hSOS__xString_UserEntity_String(UserEntity__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")))
+                return GLOBALS2__sget_LOGINFAILED()
+            break
+    catch jx_N81651
+        jr_caught(jx_N81651)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_UserEntity_String_Exception(UserEntity__uget_logUtil(this_v), jgetf_FAILURE(UserEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_cc8b24c002d6b980")), l_e)
         return jr_str(jr_lit("jls_af57223e36cdc7bf"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-UserEntity__m_update_2__pSO = (this_v, p_userName, p_updatedValues) ->
+UserEntity__m_update_2__pSO__xString_HashMap = (this_v, p_userName, p_updatedValues) ->
     l_userName = p_userName
     l_updatedValues = p_updatedValues
-    AbSqlBean__m_updateWhere_3__hSSO(this_v, UserData__sget_USERNAME(), l_userName, l_updatedValues)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this_v, UserData__sget_USERNAME(), l_userName, l_updatedValues)
     return 0
     0
 UserEntity__m_dropTables_0 = (this_v) ->
@@ -282,16 +218,13 @@ UserEntity__m_dropTables_0 = (this_v) ->
     0
 UserEntity__m_createTableStatement_0 = (this_v) ->
     l_entryData = EntryData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(UserEntity__uget_sqlStrings(this_v))), UserEntity__uget_tableName(this_v)), jgetf_START(UserEntity__uget_sqlStrings(this_v))), UserData__sget_USERNAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_PREFIXNAME()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_FIRSTNAME()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_LASTNAME()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_MIDDLENAME()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_SUFFIXNAME()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_COMPANY()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_POSITIONATCOMPANY()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_MAINEMAIL()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_SECONDARYEMAIL()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_HOMEPHONE()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_CELLPHONE()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_WORKPHONE()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_OTHERCONTACT()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_ELECTRONICDEVICE()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_FAX()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), jm_toString_0(UserRoleData__sget_NAME())), jgetf_MAX_CHAR_COLUMN_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_CONFIGURATION()), jgetf_BLOB_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_PERMISSIONS()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), jgetf_ENCRYPTION(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_SECRET()), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), UserData__sget_PASSWORD()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), jgetf_ENABLE(l_entryData)), jgetf_MAX_CHAR_COLUMN(UserEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), jgetf_LASTMODIFIED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(UserEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(UserEntity__uget_sqlStrings(this_v))), UserData__sget_USERNAME()), jgetf_END(UserEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 UserEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
 UserEntity__m_dropTable_0 = (this_v) ->

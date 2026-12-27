@@ -17,9 +17,14 @@
 # jclass ShakeAnimationListener extends Object
 ShakeAnimationListener__sinit = 0
 ShakeAnimationListener__clinit = ->
+    if (ShakeAnimationListener__sinit == 2) then return jr_clinitErroneous(jcid_ShakeAnimationListener)
     if (ShakeAnimationListener__sinit != 0) then return 0
     ShakeAnimationListener__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ShakeAnimationListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShakeAnimationListener__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ShakeAnimationListener__initFields = (this_v) ->
     0
 ShakeAnimationListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ShakeAnimationListener__initFields(this_v)
     0
 ShakeAnimationListener__new_0 = ->
     ShakeAnimationListener__clinit()
     this_v = jnew(jcid_ShakeAnimationListener, jsize_ShakeAnimationListener)
     ShakeAnimationListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShakeAnimationListener__m_onSmallShakeEvent_0 = (this_v) ->
@@ -46,7 +49,7 @@ ShakeAnimationListener__m_onMediumShakeEvent_0 = (this_v) ->
 ShakeAnimationListener__m_onLargeShakeEvent_0 = (this_v) ->
     return 0
     0
-ShakeAnimationListener__m_onShakeEvent_1__pO = (this_v, p_shakeEvent) ->
+ShakeAnimationListener__m_onShakeEvent_1__pO__xShakeEvent = (this_v, p_shakeEvent) ->
     l_shakeEvent = p_shakeEvent
     return 0
     0

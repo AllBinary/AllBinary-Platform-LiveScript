@@ -27,10 +27,15 @@ PreLogUtil__sset_LABEL = (v) ->
     return v
     0
 PreLogUtil__clinit = ->
+    if (PreLogUtil__sinit == 2) then return jr_clinitErroneous(jcid_PreLogUtil)
     if (PreLogUtil__sinit != 0) then return 0
     PreLogUtil__sinit := 1
-    Object__clinit()
-    PreLogUtil__sv_LABEL := jr_str(jr_lit("jls_a03ae6c1b80af8c7"))
+    try
+        Object__clinit()
+        PreLogUtil__sv_LABEL := jr_str(jr_lit("jls_a03ae6c1b80af8c7"))
+    catch jx_clinit
+        PreLogUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreLogUtil__initFields = (this_v) ->
@@ -38,7 +43,6 @@ PreLogUtil__initFields = (this_v) ->
     0
 PreLogUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PreLogUtil__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ PreLogUtil__new_0 = ->
     PreLogUtil__clinit()
     this_v = jnew(jcid_PreLogUtil, jsize_PreLogUtil)
     PreLogUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PreLogUtil__s_put_3__pSOS = (p_specialMessage, p_anyType, p_functionName) ->
@@ -54,8 +57,7 @@ PreLogUtil__s_put_3__pSOS = (p_specialMessage, p_anyType, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    PreLogUtil__s_putOE_4__hSOSU(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_putOE_4__hSOSO__xString_Any_String_Any(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     return 0
     0
 PreLogUtil__s_putOE_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_exception) ->
@@ -66,12 +68,9 @@ PreLogUtil__s_putOE_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_e
     l_exception = p_exception
     l_className = PreLogUtil__sget_LABEL()
     l_actualClassName = jr_classNameOf(l_anyType)
-    if (jexc != 0) then return 0
     if ((if (l_actualClassName != 0) then 1 else 0) != 0) then l_className = l_actualClassName
-    l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
-    if (jexc != 0) then return 0
-    jm_i_2__hSS(jgetf_Log(android__sget_util()), PreLogUtil__sget_LABEL(), l_message)
-    if (jexc != 0) then return 0
+    l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
+    Log__s_i_2__hSS(PreLogUtil__sget_LABEL(), l_message)
     return 0
     0
 PreLogUtil__s_putS_3__pSSS = (p_specialMessage, p_className, p_functionName) ->
@@ -79,8 +78,7 @@ PreLogUtil__s_putS_3__pSSS = (p_specialMessage, p_className, p_functionName) ->
     l_specialMessage = p_specialMessage
     l_className = p_className
     l_functionName = p_functionName
-    PreLogUtil__s_putSE_4__hSSSU(l_specialMessage, l_className, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_putSE_4__hSSSO__xString_String_String_Any(l_specialMessage, l_className, l_functionName, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
     return 0
     0
 PreLogUtil__s_putSE_4__pSSSO = (p_specialMessage, p_className, p_functionName, p_exception) ->
@@ -89,10 +87,8 @@ PreLogUtil__s_putSE_4__pSSSO = (p_specialMessage, p_className, p_functionName, p
     l_className = p_className
     l_functionName = p_functionName
     l_exception = p_exception
-    l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
-    if (jexc != 0) then return 0
-    jm_i_2__hSS(jgetf_Log(android__sget_util()), l_className, l_message)
-    if (jexc != 0) then return 0
+    l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0(), l_className, l_functionName, l_specialMessage, l_exception)
+    Log__s_i_2__hSS(l_className, l_message)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

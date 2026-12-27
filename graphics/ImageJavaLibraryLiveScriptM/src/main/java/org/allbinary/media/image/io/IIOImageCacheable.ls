@@ -18,9 +18,14 @@
 # jfield IIOImageCacheable key iioImage
 IIOImageCacheable__sinit = 0
 IIOImageCacheable__clinit = ->
+    if (IIOImageCacheable__sinit == 2) then return jr_clinitErroneous(jcid_IIOImageCacheable)
     if (IIOImageCacheable__sinit != 0) then return 0
     IIOImageCacheable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        IIOImageCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IIOImageCacheable__initFields = (this_v) ->
@@ -29,7 +34,6 @@ IIOImageCacheable__initFields = (this_v) ->
 IIOImageCacheable__init_1 = (this_v, p_key) ->
     l_key = p_key
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     IIOImageCacheable__initFields(this_v)
     IIOImageCacheable__uset_key(this_v, l_key)
     return 0
@@ -38,35 +42,30 @@ IIOImageCacheable__new_1 = (p_key) ->
     IIOImageCacheable__clinit()
     this_v = jnew(jcid_IIOImageCacheable, jsize_IIOImageCacheable)
     IIOImageCacheable__init_1(this_v, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
 IIOImageCacheable__m_getKey_0 = (this_v) ->
     return IIOImageCacheable__uget_key(this_v)
     return 0
     0
-IIOImageCacheable__m_setBufferedImage_1__pO = (this_v, p_bufferedImage) ->
+IIOImageCacheable__m_setBufferedImage_1__pO__xBufferedImage = (this_v, p_bufferedImage) ->
     l_bufferedImage = p_bufferedImage
-    jm_setIioImage_1__hO(this_v, IIOImage__new_3(l_bufferedImage, 0, 0))
-    if (jexc != 0) then return 0
+    jm_setIioImage_1__hO__xIIOImage(this_v, IIOImage__new_3(l_bufferedImage, 0, 0))
     return 0
     0
 IIOImageCacheable__m_getIioImage_0 = (this_v) ->
     return IIOImageCacheable__uget_iioImage(this_v)
     return 0
     0
-IIOImageCacheable__m_setIioImage_1__pO = (this_v, p_iioImage) ->
+IIOImageCacheable__m_setIioImage_1__pO__xIIOImage = (this_v, p_iioImage) ->
     l_iioImage = p_iioImage
     IIOImageCacheable__uset_iioImage(this_v, l_iioImage)
     return 0
     0
 IIOImageCacheable__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_3fc1db3d9b546086")))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -18,16 +18,19 @@
 # jfield BasicMenuInputProcessor motionGestureEventList canvas
 BasicMenuInputProcessor__sinit = 0
 BasicMenuInputProcessor__clinit = ->
+    if (BasicMenuInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BasicMenuInputProcessor)
     if (BasicMenuInputProcessor__sinit != 0) then return 0
     BasicMenuInputProcessor__sinit := 1
-    PlayerGameInput__clinit()
+    try
+        PlayerGameInput__clinit()
+    catch jx_clinit
+        BasicMenuInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicMenuInputProcessor__initFields = (this_v) ->
     BasicMenuInputProcessor__uset_motionGestureEventList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     BasicMenuInputProcessor__uset_canvas(this_v, NullCanvas__sget_NULL_CANVAS())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicMenuInputProcessor__init_3 = (this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas) ->
@@ -35,7 +38,6 @@ BasicMenuInputProcessor__init_3 = (this_v, p_gameKeyEventList, p_playerInputId, 
     l_playerInputId = p_playerInputId
     l_gameCanvas = p_gameCanvas
     PlayerGameInput__init_3(this_v, l_gameKeyEventList, BasicArrayListD__new_0(), l_playerInputId)
-    if (jexc != 0) then return 0
     BasicMenuInputProcessor__initFields(this_v)
     BasicMenuInputProcessor__uset_canvas(this_v, l_gameCanvas)
     return 0
@@ -44,20 +46,18 @@ BasicMenuInputProcessor__new_3 = (p_gameKeyEventList, p_playerInputId, p_gameCan
     BasicMenuInputProcessor__clinit()
     this_v = jnew(jcid_BasicMenuInputProcessor, jsize_BasicMenuInputProcessor)
     BasicMenuInputProcessor__init_3(this_v, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = (this_v, p_motionGestureEvent) ->
+BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = (this_v, p_motionGestureEvent) ->
     l_motionGestureEvent = p_motionGestureEvent
-    jm_add_1__hO(BasicMenuInputProcessor__uget_motionGestureEventList(this_v), l_motionGestureEvent)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xMotionGestureEvent(BasicMenuInputProcessor__uget_motionGestureEventList(this_v), l_motionGestureEvent)
     return 0
     0
-BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO = (this_v, p_motionGestureEvent) ->
+BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent = (this_v, p_motionGestureEvent) ->
     l_motionGestureEvent = p_motionGestureEvent
     return 0
     0
-BasicMenuInputProcessor__m_setCanvas_1__pO = (this_v, p_canvas) ->
+BasicMenuInputProcessor__m_setCanvas_1__pO__xMyCanvas = (this_v, p_canvas) ->
     l_canvas = p_canvas
     BasicMenuInputProcessor__uset_canvas(this_v, l_canvas)
     return 0
@@ -67,7 +67,7 @@ BasicMenuInputProcessor__m_getCanvas_0 = (this_v) ->
     return 0
     0
 BasicMenuInputProcessor__m_processInputList_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 

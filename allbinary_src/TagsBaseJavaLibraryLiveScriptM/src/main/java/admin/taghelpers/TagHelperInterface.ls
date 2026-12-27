@@ -17,8 +17,14 @@
 # jinterface TagHelperInterface
 TagHelperInterface__sinit = 0
 TagHelperInterface__clinit = ->
+    if (TagHelperInterface__sinit == 2) then return jr_clinitErroneous(jcid_TagHelperInterface)
     if (TagHelperInterface__sinit != 0) then return 0
     TagHelperInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TagHelperInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

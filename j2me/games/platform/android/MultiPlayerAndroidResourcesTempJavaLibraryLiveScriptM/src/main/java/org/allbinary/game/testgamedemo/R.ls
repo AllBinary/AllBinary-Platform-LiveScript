@@ -10,9 +10,14 @@
 # jclass R extends Object
 R__sinit = 0
 R__clinit = ->
+    if (R__sinit == 2) then return jr_clinitErroneous(jcid_R)
     if (R__sinit != 0) then return 0
     R__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        R__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 R__initFields = (this_v) ->
@@ -20,23 +25,26 @@ R__initFields = (this_v) ->
     0
 R__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return R__initFields(this_v)
     0
 R__new_0 = ->
     R__clinit()
     this_v = jnew(jcid_R, jsize_R)
     R__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass attr extends Object
 # jouter attr R
 attr__sinit = 0
 attr__clinit = ->
+    if (attr__sinit == 2) then return jr_clinitErroneous(jcid_attr)
     if (attr__sinit != 0) then return 0
     attr__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        attr__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 attr__initFields = (this_v) ->
@@ -44,14 +52,12 @@ attr__initFields = (this_v) ->
     0
 attr__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return attr__initFields(this_v)
     0
 attr__new_0 = ->
     attr__clinit()
     this_v = jnew(jcid_attr, jsize_attr)
     attr__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass drawable extends Object
@@ -78,11 +84,16 @@ drawable__sset_testgamedemo_wait_256_by_256 = (v) ->
     return v
     0
 drawable__clinit = ->
+    if (drawable__sinit == 2) then return jr_clinitErroneous(jcid_drawable)
     if (drawable__sinit != 0) then return 0
     drawable__sinit := 1
-    Object__clinit()
-    drawable__sv_testgamedemo_icon := 2130837504
-    drawable__sv_testgamedemo_wait_256_by_256 := 2130837505
+    try
+        Object__clinit()
+        drawable__sv_testgamedemo_icon := 2130837504
+        drawable__sv_testgamedemo_wait_256_by_256 := 2130837505
+    catch jx_clinit
+        drawable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 drawable__initFields = (this_v) ->
@@ -90,14 +101,12 @@ drawable__initFields = (this_v) ->
     0
 drawable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return drawable__initFields(this_v)
     0
 drawable__new_0 = ->
     drawable__clinit()
     this_v = jnew(jcid_drawable, jsize_drawable)
     drawable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass id extends Object
@@ -164,15 +173,20 @@ id__sset_testgamedemo_gl = (v) ->
     return v
     0
 id__clinit = ->
+    if (id__sinit == 2) then return jr_clinitErroneous(jcid_id)
     if (id__sinit != 0) then return 0
     id__sinit := 1
-    Object__clinit()
-    id__sv_ad_area_bottom := 2131099650
-    id__sv_ad_area_left := 2131099651
-    id__sv_ad_area_right := 2131099652
-    id__sv_ad_area_top := 2131099649
-    id__sv_testgamedemo := 2131099648
-    id__sv_testgamedemo_gl := 2131099653
+    try
+        Object__clinit()
+        id__sv_ad_area_bottom := 2131099650
+        id__sv_ad_area_left := 2131099651
+        id__sv_ad_area_right := 2131099652
+        id__sv_ad_area_top := 2131099649
+        id__sv_testgamedemo := 2131099648
+        id__sv_testgamedemo_gl := 2131099653
+    catch jx_clinit
+        id__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 id__initFields = (this_v) ->
@@ -180,14 +194,12 @@ id__initFields = (this_v) ->
     0
 id__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return id__initFields(this_v)
     0
 id__new_0 = ->
     id__clinit()
     this_v = jnew(jcid_id, jsize_id)
     id__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass layout extends Object
@@ -224,12 +236,17 @@ layout__sset_testgamedemo_layout = (v) ->
     return v
     0
 layout__clinit = ->
+    if (layout__sinit == 2) then return jr_clinitErroneous(jcid_layout)
     if (layout__sinit != 0) then return 0
     layout__sinit := 1
-    Object__clinit()
-    layout__sv_testgamedemo_ad_overlay_layout := 2130903040
-    layout__sv_testgamedemo_gl_layout := 2130903041
-    layout__sv_testgamedemo_layout := 2130903042
+    try
+        Object__clinit()
+        layout__sv_testgamedemo_ad_overlay_layout := 2130903040
+        layout__sv_testgamedemo_gl_layout := 2130903041
+        layout__sv_testgamedemo_layout := 2130903042
+    catch jx_clinit
+        layout__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 layout__initFields = (this_v) ->
@@ -237,14 +254,12 @@ layout__initFields = (this_v) ->
     0
 layout__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return layout__initFields(this_v)
     0
 layout__new_0 = ->
     layout__clinit()
     this_v = jnew(jcid_layout, jsize_layout)
     layout__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass raw extends Object
@@ -691,53 +706,58 @@ raw__sset_touch_button_generic_action_arrow_64_by_64 = (v) ->
     return v
     0
 raw__clinit = ->
+    if (raw__sinit == 2) then return jr_clinitErroneous(jcid_raw)
     if (raw__sinit != 0) then return 0
     raw__sinit := 1
-    Object__clinit()
-    raw__sv_error := 2130968576
-    raw__sv_licenseinitdata := 2130968577
-    raw__sv_partner := 2130968578
-    raw__sv_select := 2130968579
-    raw__sv_test := 2130968580
-    raw__sv_testgamedemo_wait_256_by_256 := 2130968581
-    raw__sv_ouya_a := 2130968594
-    raw__sv_ouya_key := 2130968595
-    raw__sv_ouya_o := 2130968596
-    raw__sv_ouya_u := 2130968597
-    raw__sv_ouya_y := 2130968598
-    raw__sv_touch_button_128_by_128 := 2130968614
-    raw__sv_touch_button_64_by_64 := 2130968615
-    raw__sv_touch_button_create_128_by_128 := 2130968616
-    raw__sv_touch_button_create_64_by_64 := 2130968617
-    raw__sv_touch_button_down_arrow_128_by_128 := 2130968618
-    raw__sv_touch_button_down_arrow_64_by_64 := 2130968619
-    raw__sv_touch_button_generic_action_128_by_128 := 2130968620
-    raw__sv_touch_button_generic_action_64_by_64 := 2130968621
-    raw__sv_touch_button_join_128_by_128 := 2130968622
-    raw__sv_touch_button_join_64_by_64 := 2130968623
-    raw__sv_touch_button_leave_128_by_128 := 2130968624
-    raw__sv_touch_button_leave_64_by_64 := 2130968625
-    raw__sv_touch_button_login_128_by_128 := 2130968626
-    raw__sv_touch_button_login_64_by_64 := 2130968627
-    raw__sv_touch_button_next_128_by_128 := 2130968628
-    raw__sv_touch_button_next_64_by_64 := 2130968629
-    raw__sv_touch_button_refresh_128_by_128 := 2130968630
-    raw__sv_touch_button_refresh_64_by_64 := 2130968631
-    raw__sv_touch_button_start_128_by_128 := 2130968632
-    raw__sv_touch_button_start_64_by_64 := 2130968633
-    raw__sv_touch_button_add_local_player_128_by_128 := 2130968632
-    raw__sv_touch_button_add_local_player_64_by_64 := 2130968633
-    raw__sv_touch_button_strafe_left_arrow_128_by_128 := 2130968634
-    raw__sv_touch_button_strafe_left_arrow_64_by_64 := 2130968635
-    raw__sv_touch_button_strafe_right_arrow_128_by_128 := 2130968636
-    raw__sv_touch_button_strafe_right_arrow_64_by_64 := 2130968637
-    raw__sv_touch_button_turn_left_arrow_128_by_128 := 2130968638
-    raw__sv_touch_button_turn_left_arrow_64_by_64 := 2130968639
-    raw__sv_touch_button_turn_right_arrow_128_by_128 := 2130968640
-    raw__sv_touch_button_turn_right_arrow_64_by_64 := 2130968641
-    raw__sv_touch_button_up_arrow_128_by_128 := 2130968642
-    raw__sv_touch_button_up_arrow_64_by_64 := 2130968643
-    raw__sv_touch_button_generic_action_arrow_64_by_64 := 2130968585
+    try
+        Object__clinit()
+        raw__sv_error := 2130968576
+        raw__sv_licenseinitdata := 2130968577
+        raw__sv_partner := 2130968578
+        raw__sv_select := 2130968579
+        raw__sv_test := 2130968580
+        raw__sv_testgamedemo_wait_256_by_256 := 2130968581
+        raw__sv_ouya_a := 2130968594
+        raw__sv_ouya_key := 2130968595
+        raw__sv_ouya_o := 2130968596
+        raw__sv_ouya_u := 2130968597
+        raw__sv_ouya_y := 2130968598
+        raw__sv_touch_button_128_by_128 := 2130968614
+        raw__sv_touch_button_64_by_64 := 2130968615
+        raw__sv_touch_button_create_128_by_128 := 2130968616
+        raw__sv_touch_button_create_64_by_64 := 2130968617
+        raw__sv_touch_button_down_arrow_128_by_128 := 2130968618
+        raw__sv_touch_button_down_arrow_64_by_64 := 2130968619
+        raw__sv_touch_button_generic_action_128_by_128 := 2130968620
+        raw__sv_touch_button_generic_action_64_by_64 := 2130968621
+        raw__sv_touch_button_join_128_by_128 := 2130968622
+        raw__sv_touch_button_join_64_by_64 := 2130968623
+        raw__sv_touch_button_leave_128_by_128 := 2130968624
+        raw__sv_touch_button_leave_64_by_64 := 2130968625
+        raw__sv_touch_button_login_128_by_128 := 2130968626
+        raw__sv_touch_button_login_64_by_64 := 2130968627
+        raw__sv_touch_button_next_128_by_128 := 2130968628
+        raw__sv_touch_button_next_64_by_64 := 2130968629
+        raw__sv_touch_button_refresh_128_by_128 := 2130968630
+        raw__sv_touch_button_refresh_64_by_64 := 2130968631
+        raw__sv_touch_button_start_128_by_128 := 2130968632
+        raw__sv_touch_button_start_64_by_64 := 2130968633
+        raw__sv_touch_button_add_local_player_128_by_128 := 2130968632
+        raw__sv_touch_button_add_local_player_64_by_64 := 2130968633
+        raw__sv_touch_button_strafe_left_arrow_128_by_128 := 2130968634
+        raw__sv_touch_button_strafe_left_arrow_64_by_64 := 2130968635
+        raw__sv_touch_button_strafe_right_arrow_128_by_128 := 2130968636
+        raw__sv_touch_button_strafe_right_arrow_64_by_64 := 2130968637
+        raw__sv_touch_button_turn_left_arrow_128_by_128 := 2130968638
+        raw__sv_touch_button_turn_left_arrow_64_by_64 := 2130968639
+        raw__sv_touch_button_turn_right_arrow_128_by_128 := 2130968640
+        raw__sv_touch_button_turn_right_arrow_64_by_64 := 2130968641
+        raw__sv_touch_button_up_arrow_128_by_128 := 2130968642
+        raw__sv_touch_button_up_arrow_64_by_64 := 2130968643
+        raw__sv_touch_button_generic_action_arrow_64_by_64 := 2130968585
+    catch jx_clinit
+        raw__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 raw__initFields = (this_v) ->
@@ -745,14 +765,12 @@ raw__initFields = (this_v) ->
     0
 raw__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return raw__initFields(this_v)
     0
 raw__new_0 = ->
     raw__clinit()
     this_v = jnew(jcid_raw, jsize_raw)
     raw__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass string extends Object
@@ -779,11 +797,16 @@ string__sset_testgamedemo_app_name = (v) ->
     return v
     0
 string__clinit = ->
+    if (string__sinit == 2) then return jr_clinitErroneous(jcid_string)
     if (string__sinit != 0) then return 0
     string__sinit := 1
-    Object__clinit()
-    string__sv_progressbar_in_title_string := 2131034113
-    string__sv_testgamedemo_app_name := 2131034112
+    try
+        Object__clinit()
+        string__sv_progressbar_in_title_string := 2131034113
+        string__sv_testgamedemo_app_name := 2131034112
+    catch jx_clinit
+        string__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 string__initFields = (this_v) ->
@@ -791,14 +814,12 @@ string__initFields = (this_v) ->
     0
 string__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return string__initFields(this_v)
     0
 string__new_0 = ->
     string__clinit()
     this_v = jnew(jcid_string, jsize_string)
     string__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

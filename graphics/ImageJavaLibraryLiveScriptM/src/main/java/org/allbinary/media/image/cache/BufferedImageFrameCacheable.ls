@@ -18,9 +18,14 @@
 # jfield BufferedImageFrameCacheable frame bufferedImage
 BufferedImageFrameCacheable__sinit = 0
 BufferedImageFrameCacheable__clinit = ->
+    if (BufferedImageFrameCacheable__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImageFrameCacheable)
     if (BufferedImageFrameCacheable__sinit != 0) then return 0
     BufferedImageFrameCacheable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BufferedImageFrameCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImageFrameCacheable__initFields = (this_v) ->
@@ -30,18 +35,15 @@ BufferedImageFrameCacheable__init_2 = (this_v, p_bufferedImage, p_frame) ->
     l_bufferedImage = p_bufferedImage
     l_frame = p_frame
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedImageFrameCacheable__initFields(this_v)
     BufferedImageFrameCacheable__uset_frame(this_v, l_frame)
-    jm_setBufferedImage_1__hO(this_v, l_bufferedImage)
-    if (jexc != 0) then return 0
+    jm_setBufferedImage_1__hO__xBufferedImage(this_v, l_bufferedImage)
     return 0
     0
 BufferedImageFrameCacheable__new_2 = (p_bufferedImage, p_frame) ->
     BufferedImageFrameCacheable__clinit()
     this_v = jnew(jcid_BufferedImageFrameCacheable, jsize_BufferedImageFrameCacheable)
     BufferedImageFrameCacheable__init_2(this_v, p_bufferedImage, p_frame)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedImageFrameCacheable__m_getKey_0 = (this_v) ->
@@ -52,7 +54,7 @@ BufferedImageFrameCacheable__m_getBufferedImage_0 = (this_v) ->
     return BufferedImageFrameCacheable__uget_bufferedImage(this_v)
     return 0
     0
-BufferedImageFrameCacheable__m_setBufferedImage_1__pO = (this_v, p_bufferedImage) ->
+BufferedImageFrameCacheable__m_setBufferedImage_1__pO__xBufferedImage = (this_v, p_bufferedImage) ->
     l_bufferedImage = p_bufferedImage
     BufferedImageFrameCacheable__uset_bufferedImage(this_v, l_bufferedImage)
     return 0
@@ -61,20 +63,16 @@ BufferedImageFrameCacheable__m_getFrame_0 = (this_v) ->
     return BufferedImageFrameCacheable__uget_frame(this_v)
     return 0
     0
-BufferedImageFrameCacheable__m_setFrame_1__pO = (this_v, p_frame) ->
+BufferedImageFrameCacheable__m_setFrame_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
     BufferedImageFrameCacheable__uset_frame(this_v, l_frame)
     return 0
     0
 BufferedImageFrameCacheable__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fba78a80810c6ddb")))
-    if (jexc != 0) then return 0
-    jm_appendlong_1__hO(l_stringBuffer, jm_getFrame_0(this_v))
-    if (jexc != 0) then return 0
+    jm_appendlong_1__hO__xLong(l_stringBuffer, jm_getFrame_0(this_v))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

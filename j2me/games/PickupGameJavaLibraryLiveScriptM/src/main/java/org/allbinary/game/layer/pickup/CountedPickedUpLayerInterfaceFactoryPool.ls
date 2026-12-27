@@ -28,10 +28,15 @@ CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON = (v) ->
     return v
     0
 CountedPickedUpLayerInterfaceFactoryPool__clinit = ->
+    if (CountedPickedUpLayerInterfaceFactoryPool__sinit == 2) then return jr_clinitErroneous(jcid_CountedPickedUpLayerInterfaceFactoryPool)
     if (CountedPickedUpLayerInterfaceFactoryPool__sinit != 0) then return 0
     CountedPickedUpLayerInterfaceFactoryPool__sinit := 1
-    Object__clinit()
-    CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON := CountedPickedUpLayerInterfaceFactoryPool__new_0()
+    try
+        Object__clinit()
+        CountedPickedUpLayerInterfaceFactoryPool__sv_SINGLETON := CountedPickedUpLayerInterfaceFactoryPool__new_0()
+    catch jx_clinit
+        CountedPickedUpLayerInterfaceFactoryPool__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CountedPickedUpLayerInterfaceFactoryPool__initFields = (this_v) ->
@@ -39,17 +44,14 @@ CountedPickedUpLayerInterfaceFactoryPool__initFields = (this_v) ->
     0
 CountedPickedUpLayerInterfaceFactoryPool__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CountedPickedUpLayerInterfaceFactoryPool__initFields(this_v)
     CountedPickedUpLayerInterfaceFactoryPool__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CountedPickedUpLayerInterfaceFactoryPool__new_0 = ->
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
     this_v = jnew(jcid_CountedPickedUpLayerInterfaceFactoryPool, jsize_CountedPickedUpLayerInterfaceFactoryPool)
     CountedPickedUpLayerInterfaceFactoryPool__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CountedPickedUpLayerInterfaceFactoryPool__m_getList_0 = (this_v) ->
@@ -64,7 +66,6 @@ CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0 = ->
 CountedPickedUpLayerInterfaceFactoryPool__s_init_0 = ->
     CountedPickedUpLayerInterfaceFactoryPool__clinit()
     CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

@@ -27,10 +27,15 @@ ScreenCaptureFactory__sset_instance = (v) ->
     return v
     0
 ScreenCaptureFactory__clinit = ->
+    if (ScreenCaptureFactory__sinit == 2) then return jr_clinitErroneous(jcid_ScreenCaptureFactory)
     if (ScreenCaptureFactory__sinit != 0) then return 0
     ScreenCaptureFactory__sinit := 1
-    Object__clinit()
-    ScreenCaptureFactory__sv_instance := ScreenCaptureNoneFactory__s_getInstance_0()
+    try
+        Object__clinit()
+        ScreenCaptureFactory__sv_instance := ScreenCaptureNoneFactory__s_getInstance_0()
+    catch jx_clinit
+        ScreenCaptureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenCaptureFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ScreenCaptureFactory__initFields = (this_v) ->
     0
 ScreenCaptureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ScreenCaptureFactory__initFields(this_v)
     0
 ScreenCaptureFactory__new_0 = ->
     ScreenCaptureFactory__clinit()
     this_v = jnew(jcid_ScreenCaptureFactory, jsize_ScreenCaptureFactory)
     ScreenCaptureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenCaptureFactory__s_getInstance_0 = ->

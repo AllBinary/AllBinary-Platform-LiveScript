@@ -17,9 +17,14 @@
 # jclass PrimitiveFloatUtil extends Object
 PrimitiveFloatUtil__sinit = 0
 PrimitiveFloatUtil__clinit = ->
+    if (PrimitiveFloatUtil__sinit == 2) then return jr_clinitErroneous(jcid_PrimitiveFloatUtil)
     if (PrimitiveFloatUtil__sinit != 0) then return 0
     PrimitiveFloatUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PrimitiveFloatUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimitiveFloatUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ PrimitiveFloatUtil__initFields = (this_v) ->
     0
 PrimitiveFloatUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PrimitiveFloatUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ PrimitiveFloatUtil__new_0 = ->
     PrimitiveFloatUtil__clinit()
     this_v = jnew(jcid_PrimitiveFloatUtil, jsize_PrimitiveFloatUtil)
     PrimitiveFloatUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimitiveFloatUtil__s_getArrayInstance_0 = ->

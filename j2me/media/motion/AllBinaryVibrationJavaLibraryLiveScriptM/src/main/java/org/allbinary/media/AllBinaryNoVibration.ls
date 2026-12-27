@@ -27,10 +27,15 @@ AllBinaryNoVibration__sset_NO_VIBRATION = (v) ->
     return v
     0
 AllBinaryNoVibration__clinit = ->
+    if (AllBinaryNoVibration__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryNoVibration)
     if (AllBinaryNoVibration__sinit != 0) then return 0
     AllBinaryNoVibration__sinit := 1
-    AllBinaryVibrationME__clinit()
-    AllBinaryNoVibration__sv_NO_VIBRATION := AllBinaryNoVibration__new_0()
+    try
+        AllBinaryVibrationME__clinit()
+        AllBinaryNoVibration__sv_NO_VIBRATION := AllBinaryNoVibration__new_0()
+    catch jx_clinit
+        AllBinaryNoVibration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryNoVibration__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AllBinaryNoVibration__initFields = (this_v) ->
     0
 AllBinaryNoVibration__init_0 = (this_v) ->
     AllBinaryVibrationME__init_0(this_v)
-    if (jexc != 0) then return 0
     return AllBinaryNoVibration__initFields(this_v)
     0
 AllBinaryNoVibration__new_0 = ->
     AllBinaryNoVibration__clinit()
     this_v = jnew(jcid_AllBinaryNoVibration, jsize_AllBinaryNoVibration)
     AllBinaryNoVibration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryNoVibration__m_vibrate_3__pIII = (this_v, p_duration, p_type, p_volume) ->

@@ -27,10 +27,15 @@ NullOpenGLTextureProcessor__sset_instance = (v) ->
     return v
     0
 NullOpenGLTextureProcessor__clinit = ->
+    if (NullOpenGLTextureProcessor__sinit == 2) then return jr_clinitErroneous(jcid_NullOpenGLTextureProcessor)
     if (NullOpenGLTextureProcessor__sinit != 0) then return 0
     NullOpenGLTextureProcessor__sinit := 1
-    Object__clinit()
-    NullOpenGLTextureProcessor__sv_instance := OpenGLObject3dProcessor__new_0()
+    try
+        Object__clinit()
+        NullOpenGLTextureProcessor__sv_instance := OpenGLObject3dProcessor__new_0()
+    catch jx_clinit
+        NullOpenGLTextureProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullOpenGLTextureProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullOpenGLTextureProcessor__initFields = (this_v) ->
     0
 NullOpenGLTextureProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullOpenGLTextureProcessor__initFields(this_v)
     0
 NullOpenGLTextureProcessor__new_0 = ->
     NullOpenGLTextureProcessor__clinit()
     this_v = jnew(jcid_NullOpenGLTextureProcessor, jsize_NullOpenGLTextureProcessor)
     NullOpenGLTextureProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullOpenGLTextureProcessor__s_getInstance_0 = ->

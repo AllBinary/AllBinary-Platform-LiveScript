@@ -28,20 +28,23 @@ HtmlMetasData__sset_instance = (v) ->
     return v
     0
 HtmlMetasData__clinit = ->
+    if (HtmlMetasData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlMetasData)
     if (HtmlMetasData__sinit != 0) then return 0
     HtmlMetasData__sinit := 1
-    Object__clinit()
-    HtmlMetasData__sv_instance := HtmlMetasData__new_0()
+    try
+        Object__clinit()
+        HtmlMetasData__sv_instance := HtmlMetasData__new_0()
+    catch jx_clinit
+        HtmlMetasData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlMetasData__initFields = (this_v) ->
     HtmlMetasData__uset_NAME(this_v, jr_str(jr_lit("jls_16c6c5c66c6ee06d")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlMetasData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlMetasData__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ HtmlMetasData__new_0 = ->
     HtmlMetasData__clinit()
     this_v = jnew(jcid_HtmlMetasData, jsize_HtmlMetasData)
     HtmlMetasData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlMetasData__s_getInstance_0 = ->

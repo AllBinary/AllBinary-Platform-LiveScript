@@ -28,74 +28,61 @@ GameInitializationUtil__sset_instance = (v) ->
     return v
     0
 GameInitializationUtil__clinit = ->
+    if (GameInitializationUtil__sinit == 2) then return jr_clinitErroneous(jcid_GameInitializationUtil)
     if (GameInitializationUtil__sinit != 0) then return 0
     GameInitializationUtil__sinit := 1
-    Object__clinit()
-    GameInitializationUtil__sv_instance := GameInitializationUtil__new_0()
+    try
+        Object__clinit()
+        GameInitializationUtil__sv_instance := GameInitializationUtil__new_0()
+    catch jx_clinit
+        GameInitializationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInitializationUtil__initFields = (this_v) ->
     GameInitializationUtil__uset_EVENT(this_v, GameInitializedEvent__new_1(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInitializationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameInitializationUtil__initFields(this_v)
     0
 GameInitializationUtil__new_0 = ->
     GameInitializationUtil__clinit()
     this_v = jnew(jcid_GameInitializationUtil, jsize_GameInitializationUtil)
     GameInitializationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameInitializationUtil__m_initDemo_3__pOOO = (this_v, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) ->
+GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory = (this_v, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_canvas = p_canvas
     l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface
     l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory)) != 0)
+    if (jm_isChangedFeature_1__hO__xFeature(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(l_mainFeatureFactory)) != 0)
         l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
-        if (jexc != 0) then return 0
         l_features = Features__s_getInstance_0()
-        if (jexc != 0) then return 0
-        if (jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) != 0)
-            jm_initGame_3__hOOO(this_v, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
-            if (jexc != 0) then return 0
-        else if (jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) != 0)
+            jm_initGame_3__hOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this_v, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
+        else if (jm_isFeature_1__hO__xFeature(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) != 0)
             l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)))
-            if (jexc != 0) then return 0
-            jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this_v), jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory))
-            if (jexc != 0) then return 0
+            jm_init_3__hOOI__xAbeClientInformationInterface_CommandListener_int(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)))
+            jm_setResourceLoadingLevel_1__hO__xResourceLoadingLevel(GameInitializationUtil__uget_EVENT(this_v), jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory))
         else
             jthrow(Exception__new_1(jr_str(jr_lit("jls_e9b241ff52511f48"))))
-            if (jexc != 0) then return 0
-        jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this_v))
-        if (jexc != 0) then return 0
+        jm_fireEvent_1__hO__xGameInitializedEvent(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this_v))
     return 0
     0
-GameInitializationUtil__m_initGame_3__pOOO = (this_v, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) ->
+GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory = (this_v, p_abeClientInformation, p_canvas, p_gameInitializationInterfaceFactoryInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_canvas = p_canvas
     l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface
-    if (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isChangedFeature_1__hO__xFeature(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0)
         l_gameInitializationInterface = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
-        if (jexc != 0) then return 0
         l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_init_3__hOUI(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))
-        if (jexc != 0) then return 0
-        jm_setResourceLoadingLevel_1__hU(GameInitializationUtil__uget_EVENT(this_v), jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))
-        if (jexc != 0) then return 0
-        jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this_v))
-        if (jexc != 0) then return 0
-        jm_remove_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))
-        if (jexc != 0) then return 0
+        jm_init_3__hOOI__xAbeClientInformationInterface_CommandListener_int(l_gameInitializationInterface, l_abeClientInformation, jm_getCustomCommandListener_0(l_canvas), jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)))
+        jm_setResourceLoadingLevel_1__hO__xResourceLoadingLevel(GameInitializationUtil__uget_EVENT(this_v), jgetf_LOAD_ALL(l_resourceLoadingLevelFactory))
+        jm_fireEvent_1__hO__xGameInitializedEvent(GameInitializedEventHandler__s_getInstance_0(), GameInitializationUtil__uget_EVENT(this_v))
+        jm_remove_1__hO__xFeature(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0()))
     return 0
     0
 GameInitializationUtil__s_getInstance_0 = ->

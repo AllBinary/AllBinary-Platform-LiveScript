@@ -17,9 +17,14 @@
 # jclass MotionJ2MEGameInputMapping extends J2MEGameInputMapping
 MotionJ2MEGameInputMapping__sinit = 0
 MotionJ2MEGameInputMapping__clinit = ->
+    if (MotionJ2MEGameInputMapping__sinit == 2) then return jr_clinitErroneous(jcid_MotionJ2MEGameInputMapping)
     if (MotionJ2MEGameInputMapping__sinit != 0) then return 0
     MotionJ2MEGameInputMapping__sinit := 1
-    J2MEGameInputMapping__clinit()
+    try
+        J2MEGameInputMapping__clinit()
+    catch jx_clinit
+        MotionJ2MEGameInputMapping__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionJ2MEGameInputMapping__initFields = (this_v) ->
@@ -27,14 +32,12 @@ MotionJ2MEGameInputMapping__initFields = (this_v) ->
     0
 MotionJ2MEGameInputMapping__init_0 = (this_v) ->
     J2MEGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return MotionJ2MEGameInputMapping__initFields(this_v)
     0
 MotionJ2MEGameInputMapping__new_0 = ->
     MotionJ2MEGameInputMapping__clinit()
     this_v = jnew(jcid_MotionJ2MEGameInputMapping, jsize_MotionJ2MEGameInputMapping)
     MotionJ2MEGameInputMapping__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionJ2MEGameInputMapping__m_getDefault_0 = (this_v) ->

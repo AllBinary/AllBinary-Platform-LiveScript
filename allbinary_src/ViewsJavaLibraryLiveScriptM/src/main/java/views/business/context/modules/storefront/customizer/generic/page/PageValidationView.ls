@@ -18,199 +18,144 @@
 # jfield PageValidationView logUtil
 PageValidationView__sinit = 0
 PageValidationView__clinit = ->
+    if (PageValidationView__sinit == 2) then return jr_clinitErroneous(jcid_PageValidationView)
     if (PageValidationView__sinit != 0) then return 0
     PageValidationView__sinit := 1
-    PageView__clinit()
+    try
+        PageView__clinit()
+    catch jx_clinit
+        PageValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PageValidationView__initFields = (this_v) ->
     PageValidationView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PageValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     PageView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     PageValidationView__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_955a61c8a0b96b33")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jr_str(jr_lit("jls_955a61c8a0b96b33")))
     return 0
     0
 PageValidationView__new_1 = (p_transformInfoInterface) ->
     PageValidationView__clinit()
     this_v = jnew(jcid_PageValidationView, jsize_PageValidationView)
     PageValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 PageValidationView__m_isValid_0 = (this_v) ->
-    loop
-        l_isValid = 1
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jgetf_START(PageValidationView__uget_commonStrings(this_v)), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-        if (jexc != 0) then break
-        l_pageObjectConfigInterface = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))
-        if (jexc != 0) then break
-        l_allViewsToBeModifiedVector = jm_getGroupTransforms_0(l_pageObjectConfigInterface)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3f484ddc34e0e22c")), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector))), this_v, jr_str(jr_lit("jls_430cc90411766328")))
-            if (jexc != 0) then break
-        l_size = jm_size_0(l_allViewsToBeModifiedVector)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N75764 = 1
+    try
         loop
-            if (!(jfirst_N75764 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N75764 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_transformInfoInterface = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
-            if (jexc != 0) then break
-            l_viewNameOfViewToBeModified = jm_getName_0(l_transformInfoInterface)
-            if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getTransformInfoInterface_0(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_eabdcdbc04dbbee8")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-                if (jexc != 0) then break
-            l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this_v)
-            if (jexc != 0) then break
-            l_specifiedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-            if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                l_stringBuffer = StringMaker__new_0()
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getTransformInfoInterface_0(this_v)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_04fccca6429d087c")))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-                if (jexc != 0) then break
-                jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-                if (jexc != 0) then break
-            l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-            if (jexc != 0) then break
-            l_title = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))))
-            if (jexc != 0) then break
-            if ((if (jm_compareTo_1__hS(l_title, jr_str(jr_lit("jls_e1bdda4185f0b95e"))) == 0) then 1 else 0) != 0)
-                jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_17b3497f721f0bcb"))))
-                if (jexc != 0) then break
-            else
-                jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_e3d43bb3b4f454d8"))), l_title))
-                if (jexc != 0) then break
-            l_pageValidation = PageValidation__new_1(l_hashMap)
-            if (jexc != 0) then break
-            if ((if (jm_isValid_0(l_pageValidation) == 0) then 1 else 0) != 0) then l_isValid = 0
-            if ((if (l_isValid == 1) then 1 else 0) != 0)
-                l_document = DomDocumentHelper__s_create_0()
-                if (jexc != 0) then break
-                jm_appendChild_1__hU(l_document, jm_toXmlNode_1__hO(l_pageValidation, l_document))
-                if (jexc != 0) then break
-                l_documentString = XmlDocumentHelper__s_toString_1__hO(l_document)
-                if (jexc != 0) then break
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+            l_isValid = 1
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jgetf_START(PageValidationView__uget_commonStrings(this_v)), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)))
+            l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
+            l_pageObjectConfigInterface = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))
+            l_allViewsToBeModifiedVector = jm_getGroupTransforms_0(l_pageObjectConfigInterface)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3f484ddc34e0e22c")), jr_strOfLong(jm_size_0(l_allViewsToBeModifiedVector))), this_v, jr_str(jr_lit("jls_430cc90411766328")))
+            l_size = jm_size_0(l_allViewsToBeModifiedVector)
+            l_index = 0
+            jfirst_N77270 = 1
+            loop
+                if (!(jfirst_N77270 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N77270 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_transformInfoInterface = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
+                l_viewNameOfViewToBeModified = jm_getName_0(l_transformInfoInterface)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
                     l_stringBuffer = StringMaker__new_0()
-                    if (jexc != 0) then break
+                    jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getTransformInfoInterface_0(this_v)))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_eabdcdbc04dbbee8")))
                     jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_adba2532284fbab4")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getDataFilePath_0(l_specifiedTransformInfoInterface)))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_352a197b45809db5")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, l_documentString)
-                    if (jexc != 0) then break
-                    jm_putF_3__hSOS(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)))
-                    if (jexc != 0) then break
-                jm_write_2__hOS(CustomizerUtil__s_getInstance_0(), l_specifiedTransformInfoInterface, l_documentString)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_isValid
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+                    jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+                l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this_v)
+                l_specifiedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                    l_stringBuffer = StringMaker__new_0()
+                    jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getTransformInfoInterface_0(this_v)))
+                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_04fccca6429d087c")))
+                    jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
+                    jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+                l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+                l_title = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))))
+                if ((if (jm_compareTo_1__hS(l_title, jr_str(jr_lit("jls_e1bdda4185f0b95e"))) == 0) then 1 else 0) != 0)
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_17b3497f721f0bcb"))))
+                else
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_e3d43bb3b4f454d8"))), l_title))
+                l_pageValidation = PageValidation__new_b_1(l_hashMap)
+                if ((if (jm_isValid_0(l_pageValidation) == 0) then 1 else 0) != 0) then l_isValid = 0
+                if ((if (l_isValid == 1) then 1 else 0) != 0)
+                    l_document = DomDocumentHelper__s_create_0()
+                    jm_appendChild_1__hO__xNode(l_document, jm_toXmlNode_1__hO__xDocument(l_pageValidation, l_document))
+                    l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument(l_document)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                        l_stringBuffer = StringMaker__new_0()
+                        jm_append_1__hS(l_stringBuffer, l_viewNameOfViewToBeModified)
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_adba2532284fbab4")))
+                        jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getDataFilePath_0(l_specifiedTransformInfoInterface)))
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_352a197b45809db5")))
+                        jm_append_1__hS(l_stringBuffer, l_documentString)
+                        jm_putF_3__hSOS__xString_PageValidationView_String(PageValidationView__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)))
+                    jm_write_2__hOS__xTransformInfoInterface_String(CustomizerUtil__s_getInstance_0(), l_specifiedTransformInfoInterface, l_documentString)
+            return l_isValid
+            break
+    catch jx_N76780
+        jr_caught(jx_N76780)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PageValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PageValidationView_String_Exception(PageValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_3d7dc30b9b4abc2a")), this_v, jgetf_IS_VALID(PageValidationView__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PageValidationView__m_validationInfo_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
-        if (jexc != 0) then break
-        l_objectConfig = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))
-        if (jexc != 0) then break
-        l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this_v)
-        if (jexc != 0) then break
-        l_allViewsToBeModifiedVector = jm_getGroupTransforms_0(l_objectConfig)
-        if (jexc != 0) then break
-        l_size = jm_size_0(l_allViewsToBeModifiedVector)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N78122 = 1
+    try
         loop
-            if (!(jfirst_N78122 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N78122 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_transformInfoInterface = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
-            if (jexc != 0) then break
-            l_viewNameOfViewToBeModified = jm_getName_0(l_transformInfoInterface)
-            if (jexc != 0) then break
-            l_specifiedTransformInfoInterface = jm_get_3__hSUU(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
-            if (jexc != 0) then break
-            l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-            if (jexc != 0) then break
-            l_title = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))))
-            if (jexc != 0) then break
-            if ((if (jm_compareTo_1__hS(l_title, jr_str(jr_lit("jls_e1bdda4185f0b95e"))) == 0) then 1 else 0) != 0)
-                jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_17b3497f721f0bcb"))))
-                if (jexc != 0) then break
-            else
-                jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_e3d43bb3b4f454d8"))), l_title))
-                if (jexc != 0) then break
-            l_pageValidation = PageValidation__new_1(l_hashMap)
-            if (jexc != 0) then break
-            if ((if (jm_isValid_0(l_pageValidation) == 0) then 1 else 0) != 0)
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_25be2e3120c2520d")), jm_getName_0(l_specifiedTransformInfoInterface)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_9a858fff79507c14")), jr_strOf(l_hashMap)))
-                if (jexc != 0) then break
-                jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_00c7e57dd90f03f7")), jr_strOf(jm_validationInfo_0(l_pageValidation))))
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_stringBuffer = StringMaker__new_0()
+            l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0()
+            l_objectConfig = jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this_v))
+            l_httpTransformInfoInterface = jm_getTransformInfoInterface_0(this_v)
+            l_allViewsToBeModifiedVector = jm_getGroupTransforms_0(l_objectConfig)
+            l_size = jm_size_0(l_allViewsToBeModifiedVector)
+            l_index = 0
+            jfirst_N79628 = 1
+            loop
+                if (!(jfirst_N79628 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N79628 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_transformInfoInterface = jm_get_1__hI(l_allViewsToBeModifiedVector, l_index)
+                l_viewNameOfViewToBeModified = jm_getName_0(l_transformInfoInterface)
+                l_specifiedTransformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntityInterface, l_viewNameOfViewToBeModified, jm_getPropertiesHashMap_0(l_httpTransformInfoInterface), jm_getPageContext_0(l_httpTransformInfoInterface))
+                l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+                l_title = jm_substring_1__hI(jm_getName_0(l_specifiedTransformInfoInterface), jm_length_0(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v))))
+                if ((if (jm_compareTo_1__hS(l_title, jr_str(jr_lit("jls_e1bdda4185f0b95e"))) == 0) then 1 else 0) != 0)
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_17b3497f721f0bcb"))))
+                else
+                    jm_put_2__hSS(l_hashMap, jgetf_TEXT(TitleData__s_getInstance_0()), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0(this_v)), jr_str(jr_lit("jls_e3d43bb3b4f454d8"))), l_title))
+                l_pageValidation = PageValidation__new_b_1(l_hashMap)
+                if ((if (jm_isValid_0(l_pageValidation) == 0) then 1 else 0) != 0)
+                    jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_25be2e3120c2520d")), jm_getName_0(l_specifiedTransformInfoInterface)))
+                    jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_9a858fff79507c14")), jr_strOf(l_hashMap)))
+                    jm_append_1__hS(l_stringBuffer, jr_concat(jr_str(jr_lit("jls_00c7e57dd90f03f7")), jm_validationInfo_0(l_pageValidation)))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N79353
+        jr_caught(jx_N79353)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PageValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PageValidationView_String_Exception(PageValidationView__uget_logUtil(this_v), jr_str(jr_lit("jls_58b2ebb80fbccc5a")), this_v, jr_str(jr_lit("jls_1b8ca7cb41b8f223")), l_e)
         return jr_str(jr_lit("jls_c46c0158e5644524"))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PageValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-PageValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+PageValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

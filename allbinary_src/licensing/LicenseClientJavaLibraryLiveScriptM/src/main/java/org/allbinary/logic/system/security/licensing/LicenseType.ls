@@ -18,9 +18,14 @@
 # jfield LicenseType name
 LicenseType__sinit = 0
 LicenseType__clinit = ->
+    if (LicenseType__sinit == 2) then return jr_clinitErroneous(jcid_LicenseType)
     if (LicenseType__sinit != 0) then return 0
     LicenseType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseType__initFields = (this_v) ->
@@ -29,17 +34,14 @@ LicenseType__initFields = (this_v) ->
 LicenseType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LicenseType__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 LicenseType__new_1 = (p_name) ->
     LicenseType__clinit()
     this_v = jnew(jcid_LicenseType, jsize_LicenseType)
     LicenseType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseType__m_setName_1__pS = (this_v, p_name) ->

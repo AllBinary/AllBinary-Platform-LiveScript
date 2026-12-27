@@ -18,27 +18,27 @@
 # jfield PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
 PlayerComposite__sinit = 0
 PlayerComposite__clinit = ->
+    if (PlayerComposite__sinit == 2) then return jr_clinitErroneous(jcid_PlayerComposite)
     if (PlayerComposite__sinit != 0) then return 0
     PlayerComposite__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PlayerComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerComposite__initFields = (this_v) ->
     PlayerComposite__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PlayerComposite__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     PlayerComposite__uset_timeElapsedHelper(this_v, TimeDelayHelper__new_1(0))
-    if (jexc != 0) then return 0
     PlayerComposite__uset_gameTickTimeDelayHelper(this_v, GameTickTimeDelayHelperFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__init_2 = (this_v, p_player, p_repeatTime) ->
     l_player = p_player
     l_repeatTime = p_repeatTime
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PlayerComposite__initFields(this_v)
     PlayerComposite__uset_player(this_v, l_player)
     jsetf_delay(PlayerComposite__uget_timeElapsedHelper(this_v), l_repeatTime)
@@ -48,29 +48,24 @@ PlayerComposite__new_2 = (p_player, p_repeatTime) ->
     PlayerComposite__clinit()
     this_v = jnew(jcid_PlayerComposite, jsize_PlayerComposite)
     PlayerComposite__init_2(this_v, p_player, p_repeatTime)
-    if (jexc != 0) then return 0
     return this_v
     0
-PlayerComposite__m_addPlayerListener_1__pO = (this_v, p_playerListener) ->
+PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener = (this_v, p_playerListener) ->
     l_playerListener = p_playerListener
-    jm_addPlayerListener_1__hO(PlayerComposite__uget_player(this_v), l_playerListener)
-    if (jexc != 0) then return 0
+    jm_addPlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player(this_v), l_playerListener)
     return 0
     0
-PlayerComposite__m_removePlayerListener_1__pO = (this_v, p_playerListener) ->
+PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener = (this_v, p_playerListener) ->
     l_playerListener = p_playerListener
-    jm_removePlayerListener_1__hO(PlayerComposite__uget_player(this_v), l_playerListener)
-    if (jexc != 0) then return 0
+    jm_removePlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player(this_v), l_playerListener)
     return 0
     0
 PlayerComposite__m_close_0 = (this_v) ->
     jm_close_0(PlayerComposite__uget_player(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__m_deallocate_0 = (this_v) ->
     jm_deallocate_0(PlayerComposite__uget_player(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__m_getContentType_0 = (this_v) ->
@@ -89,36 +84,37 @@ PlayerComposite__m_getTimeBase_0 = (this_v) ->
     return jm_getTimeBase_0((PlayerComposite__uget_player(this_v)))
     return 0
     0
-PlayerComposite__m_setTimeBase_1__pO = (this_v, p_timeBase) ->
+PlayerComposite__m_setTimeBase_1__pO__xTimeBase = (this_v, p_timeBase) ->
     l_timeBase = p_timeBase
-    jm_setTimeBase_1__hO((PlayerComposite__uget_player(this_v)), l_timeBase)
-    if (jexc != 0) then return 0
+    jm_setTimeBase_1__hO__xTimeBase((PlayerComposite__uget_player(this_v)), l_timeBase)
     return 0
     0
 PlayerComposite__m_prefetch_0 = (this_v) ->
-    loop
-        jm_prefetch_0(PlayerComposite__uget_player(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_prefetch_0(PlayerComposite__uget_player(this_v))
+            break
+    catch jx_N80793
+        jr_caught(jx_N80793)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_75a73dbeccb6cb97")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PlayerComposite_String_Exception(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_75a73dbeccb6cb97")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerComposite__m_realize_0 = (this_v) ->
-    loop
-        jm_realize_0(PlayerComposite__uget_player(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_realize_0(PlayerComposite__uget_player(this_v))
+            break
+    catch jx_N80943
+        jr_caught(jx_N80943)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_27b24142d80f9e6f")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PlayerComposite_String_Exception(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_27b24142d80f9e6f")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerComposite__m_getState_0 = (this_v) ->
@@ -128,48 +124,50 @@ PlayerComposite__m_getState_0 = (this_v) ->
 PlayerComposite__m_setLoopCount_1__pI = (this_v, p_count) ->
     l_count = p_count
     jm_setLoopCount_1__hI(PlayerComposite__uget_player(this_v), l_count)
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__m_setMediaTime_1__pL = (this_v, p_now) ->
     l_now = p_now
-    loop
-        return jm_setMediaTime_1__hL(PlayerComposite__uget_player(this_v), l_now)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_setMediaTime_1__hL(PlayerComposite__uget_player(this_v), l_now)
+            break
+    catch jx_N81217
+        jr_caught(jx_N81217)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b3087d441e8445fc")), l_e)
-        if (jexc != 0) then return 0
-        return ((0 - 1))
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PlayerComposite_String_Exception(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b3087d441e8445fc")), l_e)
+        return (0 - 1)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerComposite__m_start_0 = (this_v) ->
-    loop
-        if (jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this_v), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this_v))) != 0)
-            jm_start_0(PlayerComposite__uget_player(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper(this_v), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this_v))) != 0) then jm_start_0(PlayerComposite__uget_player(this_v))
+            break
+    catch jx_N81462
+        jr_caught(jx_N81462)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jgetf_START_METHOD_NAME(PlayerComposite__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PlayerComposite_String_Exception(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jgetf_START_METHOD_NAME(PlayerComposite__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerComposite__m_stop_0 = (this_v) ->
-    loop
-        jm_stop_0(PlayerComposite__uget_player(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_stop_0(PlayerComposite__uget_player(this_v))
+            break
+    catch jx_N81683
+        jr_caught(jx_N81683)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PlayerComposite_String_Exception(PlayerComposite__uget_logUtil(this_v), jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b907083bd5ad1fd2")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PlayerComposite__m_getControl_1__pS = (this_v, p_controlType) ->
@@ -179,7 +177,6 @@ PlayerComposite__m_getControl_1__pS = (this_v, p_controlType) ->
     0
 PlayerComposite__m_getControls_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__m_setVolume_2__pII = (this_v, p_leftVolume, p_rightVolume) ->
@@ -187,7 +184,6 @@ PlayerComposite__m_setVolume_2__pII = (this_v, p_leftVolume, p_rightVolume) ->
     l_rightVolume = p_rightVolume
     l_controllable2 = (PlayerComposite__uget_player(this_v))
     jm_setVolume_2__hII(l_controllable2, l_leftVolume, l_rightVolume)
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerComposite__m_getPlayerP_0 = (this_v) ->

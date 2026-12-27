@@ -37,11 +37,16 @@ StoreFrontHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 StoreFrontHelperFactory__clinit = ->
+    if (StoreFrontHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontHelperFactory)
     if (StoreFrontHelperFactory__sinit != 0) then return 0
     StoreFrontHelperFactory__sinit := 1
-    Object__clinit()
-    StoreFrontHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_fd906341adde15df"))
-    StoreFrontHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_4b0bd845c79addec"))
+    try
+        Object__clinit()
+        StoreFrontHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_fd906341adde15df"))
+        StoreFrontHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_4b0bd845c79addec"))
+    catch jx_clinit
+        StoreFrontHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StoreFrontHelperFactory__initFields = (this_v) ->
     0
 StoreFrontHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ StoreFrontHelperFactory__new_0 = ->
     StoreFrontHelperFactory__clinit()
     this_v = jnew(jcid_StoreFrontHelperFactory, jsize_StoreFrontHelperFactory)
     StoreFrontHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreFrontHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+StoreFrontHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(StoreFrontHelperFactory__uget_FACTORYNAME(this_v), StoreFrontHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreFrontHelperFactory__uget_FACTORYNAME(this_v), StoreFrontHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,25 +18,25 @@
 # jfield Grid grid isGridOn isGridPossible zoom isChanged
 Grid__sinit = 0
 Grid__clinit = ->
+    if (Grid__sinit == 2) then return jr_clinitErroneous(jcid_Grid)
     if (Grid__sinit != 0) then return 0
     Grid__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Grid__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Grid__initFields = (this_v) ->
     Grid__uset_isGridOn(this_v, 1)
-    if (jexc != 0) then return 0
     Grid__uset_isGridPossible(this_v, 0)
-    if (jexc != 0) then return 0
     Grid__uset_zoom(this_v, 3)
-    if (jexc != 0) then return 0
     Grid__uset_isChanged(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 Grid__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Grid__initFields(this_v)
     return 0
     0
@@ -44,27 +44,22 @@ Grid__new_0 = ->
     Grid__clinit()
     this_v = jnew(jcid_Grid, jsize_Grid)
     Grid__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Grid__init_1 = (this_v, p_grid) ->
     l_grid = p_grid
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Grid__initFields(this_v)
     Grid__uset_grid(this_v, jgetf_grid(l_grid))
-    jm_showGrid_1__hU(this_v, jgetf_isGridOn(l_grid))
-    if (jexc != 0) then return 0
+    jm_showGrid_1__hZ(this_v, jgetf_isGridOn(l_grid))
     Grid__uset_isGridPossible(this_v, jgetf_isGridPossible(l_grid))
     jm_setZoom_1__hI(this_v, jm_getZoom_0(l_grid))
-    if (jexc != 0) then return 0
     return 0
     0
 Grid__new_1 = (p_grid) ->
     Grid__clinit()
     this_v = jnew(jcid_Grid, jsize_Grid)
     Grid__init_1(this_v, p_grid)
-    if (jexc != 0) then return 0
     return this_v
     0
 Grid__m_isGridOn_0 = (this_v) ->

@@ -18,14 +18,18 @@
 # jfield LevelHudWidget level maxlevel levelString levelNumberCharArray levelNumberTotalDigits offset primitiveLongUtil
 LevelHudWidget__sinit = 0
 LevelHudWidget__clinit = ->
+    if (LevelHudWidget__sinit == 2) then return jr_clinitErroneous(jcid_LevelHudWidget)
     if (LevelHudWidget__sinit != 0) then return 0
     LevelHudWidget__sinit := 1
-    BasicHud__clinit()
+    try
+        BasicHud__clinit()
+    catch jx_clinit
+        LevelHudWidget__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LevelHudWidget__initFields = (this_v) ->
     LevelHudWidget__uset_levelNumberCharArray(this_v, jgetf_NULL_CHAR_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 LevelHudWidget__s_createHud_3__pIII = (p_maxlevel, p_location, p_direction) ->
@@ -41,17 +45,13 @@ LevelHudWidget__init_3 = (this_v, p_maxlevel, p_location, p_direction) ->
     l_location = p_location
     l_direction = p_direction
     BasicHud__init_4(this_v, l_location, l_direction, 2, jgetf_GREY(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     LevelHudWidget__initFields(this_v)
     LevelHudWidget__uset_primitiveLongUtil(this_v, PrimitiveLongUtil__s_createPowerOfTen_1__hI(1000))
-    if (jexc != 0) then return 0
     l_LEVEL = jr_str(jr_lit("jls_7d90cb299dd8103b"))
     LevelHudWidget__uset_levelString(this_v, jm_toCharArray_0(l_LEVEL))
-    if (jexc != 0) then return 0
     LevelHudWidget__uset_maxlevel(this_v, l_maxlevel)
     LevelHudWidget__uset_level(this_v, l_maxlevel)
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     LevelHudWidget__uset_updateMaxHeight(this_v, 14)
     return 0
     0
@@ -59,46 +59,36 @@ LevelHudWidget__new_3 = (p_maxlevel, p_location, p_direction) ->
     LevelHudWidget__clinit()
     this_v = jnew(jcid_LevelHudWidget, jsize_LevelHudWidget)
     LevelHudWidget__init_3(this_v, p_maxlevel, p_location, p_direction)
-    if (jexc != 0) then return 0
     return this_v
     0
-LevelHudWidget__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     LevelHudWidget__uset_updateMaxWidth(this_v, ji(jr_imul(jm_getSize_0(l_font), 4)))
-    if (jexc != 0) then return 0
-    LevelHudWidget__uset_offset(this_v, ji((jm_charsWidth_3__hAII(l_font, LevelHudWidget__uget_levelString(this_v), 0, jr_alen(LevelHudWidget__uget_levelString(this_v))) + jm_getSize_0(l_font))))
-    if (jexc != 0) then return 0
-    BasicHud__m_updateMeasurement_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+    LevelHudWidget__uset_offset(this_v, ji((jm_charsWidth_3__hAII__xcharA_int_int(l_font, LevelHudWidget__uget_levelString(this_v), 0, jr_alen(LevelHudWidget__uget_levelString(this_v))) + jm_getSize_0(l_font))))
+    BasicHud__m_updateMeasurement_1__hO__xGraphics(this_v, l_graphics)
     return 0
     0
 LevelHudWidget__m_update_0 = (this_v) ->
     LevelHudWidget__uset_levelNumberCharArray(this_v, jm_getCharArray_1__hI(LevelHudWidget__uget_primitiveLongUtil(this_v), LevelHudWidget__uget_level(this_v)))
-    if (jexc != 0) then return 0
     LevelHudWidget__uset_levelNumberTotalDigits(this_v, jm_getCurrentTotalDigits_0(LevelHudWidget__uget_primitiveLongUtil(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 LevelHudWidget__m_setLevel_1__pI = (this_v, p_level) ->
     l_level = p_level
     LevelHudWidget__uset_level(this_v, l_level)
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 LevelHudWidget__m_nextLevel_0 = (this_v) ->
     LevelHudWidget__uset_level(this_v, ji((LevelHudWidget__uget_level(this_v) + 1)))
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 LevelHudWidget__m_previousLevel_0 = (this_v) ->
     LevelHudWidget__uset_level(this_v, ji((LevelHudWidget__uget_level(this_v) - 1)))
     if ((if (LevelHudWidget__uget_level(this_v) < 0) then 1 else 0) != 0) then LevelHudWidget__uset_level(this_v, 0)
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 LevelHudWidget__m_isComplete_0 = (this_v) ->
@@ -108,13 +98,12 @@ LevelHudWidget__m_isComplete_0 = (this_v) ->
         return 1
     return 0
     0
-LevelHudWidget__m_paint_1__pO = (this_v, p_graphics) ->
+LevelHudWidget__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    BasicHud__m_paintDX_8__hOAIIAIII(this_v, l_graphics, LevelHudWidget__uget_levelString(this_v), 0, jr_alen(LevelHudWidget__uget_levelString(this_v)), LevelHudWidget__uget_levelNumberCharArray(this_v), 0, LevelHudWidget__uget_levelNumberTotalDigits(this_v), LevelHudWidget__uget_offset(this_v))
-    if (jexc != 0) then return 0
+    BasicHud__m_paintDX_8__hOAIIAIII__xGraphics_charA_int_int_charA_int_int_int(this_v, l_graphics, LevelHudWidget__uget_levelString(this_v), 0, jr_alen(LevelHudWidget__uget_levelString(this_v)), LevelHudWidget__uget_levelNumberCharArray(this_v), 0, LevelHudWidget__uget_levelNumberTotalDigits(this_v), LevelHudWidget__uget_offset(this_v))
     return 0
     0
-LevelHudWidget__m_paintThreed_1__pO = (this_v, p_graphics) ->
+LevelHudWidget__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

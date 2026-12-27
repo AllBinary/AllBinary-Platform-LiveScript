@@ -28,15 +28,19 @@ PointFactory__sset_instance = (v) ->
     return v
     0
 PointFactory__clinit = ->
+    if (PointFactory__sinit == 2) then return jr_clinitErroneous(jcid_PointFactory)
     if (PointFactory__sinit != 0) then return 0
     PointFactory__sinit := 1
-    Object__clinit()
-    PointFactory__sv_instance := PointFactory__new_0()
+    try
+        Object__clinit()
+        PointFactory__sv_instance := PointFactory__new_0()
+    catch jx_clinit
+        PointFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PointFactory__initFields = (this_v) ->
     PointFactory__uset_ZERO_ZERO(this_v, jm_createXYZ_3__hIII(this_v, 0, 0, 0))
-    if (jexc != 0) then return 0
     return 0
     0
 PointFactory__s_getInstance_0 = ->
@@ -49,7 +53,6 @@ PointFactory__m_init_0 = (this_v) ->
     0
 PointFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PointFactory__initFields(this_v)
     return 0
     0
@@ -57,7 +60,6 @@ PointFactory__new_0 = ->
     PointFactory__clinit()
     this_v = jnew(jcid_PointFactory, jsize_PointFactory)
     PointFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PointFactory__m_createXY_2__pII = (this_v, p_x, p_y) ->

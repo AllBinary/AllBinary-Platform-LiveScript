@@ -18,16 +18,19 @@
 # jfield IndependentVectorExplosionRotationAnimationFactory framePoints vectorInfo basicColor vectorAnimationFactoryInterface vectorExplosionGenerator
 IndependentVectorExplosionRotationAnimationFactory__sinit = 0
 IndependentVectorExplosionRotationAnimationFactory__clinit = ->
+    if (IndependentVectorExplosionRotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_IndependentVectorExplosionRotationAnimationFactory)
     if (IndependentVectorExplosionRotationAnimationFactory__sinit != 0) then return 0
     IndependentVectorExplosionRotationAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        IndependentVectorExplosionRotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IndependentVectorExplosionRotationAnimationFactory__initFields = (this_v) ->
     IndependentVectorExplosionRotationAnimationFactory__uset_framePoints(this_v, jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     IndependentVectorExplosionRotationAnimationFactory__uset_vectorExplosionGenerator(this_v, VectorExplosionGenerator__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 IndependentVectorExplosionRotationAnimationFactory__init_3 = (this_v, p_vectorInfo, p_basicColor, p_vectorAnimationFactoryInterface) ->
@@ -35,37 +38,31 @@ IndependentVectorExplosionRotationAnimationFactory__init_3 = (this_v, p_vectorIn
     l_basicColor = p_basicColor
     l_vectorAnimationFactoryInterface = p_vectorAnimationFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     IndependentVectorExplosionRotationAnimationFactory__initFields(this_v)
     IndependentVectorExplosionRotationAnimationFactory__uset_vectorInfo(this_v, l_vectorInfo)
     IndependentVectorExplosionRotationAnimationFactory__uset_basicColor(this_v, l_basicColor)
     IndependentVectorExplosionRotationAnimationFactory__uset_vectorAnimationFactoryInterface(this_v, l_vectorAnimationFactoryInterface)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 IndependentVectorExplosionRotationAnimationFactory__new_3 = (p_vectorInfo, p_basicColor, p_vectorAnimationFactoryInterface) ->
     IndependentVectorExplosionRotationAnimationFactory__clinit()
     this_v = jnew(jcid_IndependentVectorExplosionRotationAnimationFactory, jsize_IndependentVectorExplosionRotationAnimationFactory)
     IndependentVectorExplosionRotationAnimationFactory__init_3(this_v, p_vectorInfo, p_basicColor, p_vectorAnimationFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 IndependentVectorExplosionRotationAnimationFactory__m_init_0 = (this_v) ->
-    IndependentVectorExplosionRotationAnimationFactory__uset_framePoints(this_v, jm_getInstance_1__hO(VectorRotationGenerator__s_getInstance_0(), IndependentVectorExplosionRotationAnimationFactory__uget_vectorInfo(this_v)))
-    if (jexc != 0) then return 0
+    IndependentVectorExplosionRotationAnimationFactory__uset_framePoints(this_v, jm_getInstance_1__hO__xVectorInfo(VectorRotationGenerator__s_getInstance_0(), IndependentVectorExplosionRotationAnimationFactory__uget_vectorInfo(this_v)))
     return 0
     0
-IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO = (this_v, p_animationInterface) ->
+IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = (this_v, p_animationInterface) ->
     l_animationInterface = p_animationInterface
     l_frame = 0
     if ((if (l_animationInterface != 0) then 1 else 0) != 0)
         l_rotationAnimationInterface = l_animationInterface
         l_frame = jm_getFrame_0(l_rotationAnimationInterface)
-        if (jexc != 0) then return 0
-    l_points = jm_getInstance_3__hAIU(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this_v), jr_aget(IndependentVectorExplosionRotationAnimationFactory__uget_framePoints(this_v), l_frame), 6, jgetf_ROTATION(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this_v)))
-    if (jexc != 0) then return 0
-    return jm_getInstance_2__hAO(IndependentVectorExplosionRotationAnimationFactory__uget_vectorAnimationFactoryInterface(this_v), l_points, IndependentVectorExplosionRotationAnimationFactory__uget_basicColor(this_v))
+    l_points = jm_getInstance_3__hAIO__xintAA_int_VectorExplosionType(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this_v), jr_aget(IndependentVectorExplosionRotationAnimationFactory__uget_framePoints(this_v), l_frame), 6, jgetf_ROTATION(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this_v)))
+    return jm_getInstance_2__hAO__xintAAA_BasicColor(IndependentVectorExplosionRotationAnimationFactory__uget_vectorAnimationFactoryInterface(this_v), l_points, IndependentVectorExplosionRotationAnimationFactory__uget_basicColor(this_v))
     return 0
     0
 

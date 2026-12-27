@@ -27,10 +27,15 @@ SpecialMessageUtil__sset_SINGLETON = (v) ->
     return v
     0
 SpecialMessageUtil__clinit = ->
+    if (SpecialMessageUtil__sinit == 2) then return jr_clinitErroneous(jcid_SpecialMessageUtil)
     if (SpecialMessageUtil__sinit != 0) then return 0
     SpecialMessageUtil__sinit := 1
-    Object__clinit()
-    SpecialMessageUtil__sv_SINGLETON := SpecialMessageUtil__new_0()
+    try
+        Object__clinit()
+        SpecialMessageUtil__sv_SINGLETON := SpecialMessageUtil__new_0()
+    catch jx_clinit
+        SpecialMessageUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialMessageUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SpecialMessageUtil__initFields = (this_v) ->
     0
 SpecialMessageUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpecialMessageUtil__initFields(this_v)
     0
 SpecialMessageUtil__new_0 = ->
     SpecialMessageUtil__clinit()
     this_v = jnew(jcid_SpecialMessageUtil, jsize_SpecialMessageUtil)
     SpecialMessageUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpecialMessageUtil__s_getInstance_0 = ->
@@ -55,23 +58,15 @@ SpecialMessageUtil__s_getInstance_0 = ->
     0
 SpecialMessageUtil__m_get_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, Memory__s_getInfo_0())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(GameStatisticsFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b95f2ba81a25a6d8")))
-    if (jexc != 0) then return 0
-    if (jm_isDefault_1__hU(Features__s_getInstance_0(), jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isDefault_1__hO__xOpenGLFeature(Features__s_getInstance_0(), jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())) != 0)
         jm_append_1__hS(l_stringBuffer, jm_getName_0(jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0())))
-        if (jexc != 0) then return 0
     else
         jm_append_1__hS(l_stringBuffer, jm_getName_0(jgetf_OPENGL_MINIMUM(OpenGLFeatureFactory__s_getInstance_0())))
-        if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

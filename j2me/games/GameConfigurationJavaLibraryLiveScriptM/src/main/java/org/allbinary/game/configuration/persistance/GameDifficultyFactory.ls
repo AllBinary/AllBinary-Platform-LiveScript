@@ -28,27 +28,29 @@ GameDifficultyFactory__sset_instance = (v) ->
     return v
     0
 GameDifficultyFactory__clinit = ->
+    if (GameDifficultyFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameDifficultyFactory)
     if (GameDifficultyFactory__sinit != 0) then return 0
     GameDifficultyFactory__sinit := 1
-    Object__clinit()
-    GameDifficultyFactory__sv_instance := GameDifficultyFactory__new_0()
+    try
+        Object__clinit()
+        GameDifficultyFactory__sv_instance := GameDifficultyFactory__new_0()
+    catch jx_clinit
+        GameDifficultyFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameDifficultyFactory__initFields = (this_v) ->
     GameDifficultyFactory__uset_level(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 GameDifficultyFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameDifficultyFactory__initFields(this_v)
     0
 GameDifficultyFactory__new_0 = ->
     GameDifficultyFactory__clinit()
     this_v = jnew(jcid_GameDifficultyFactory, jsize_GameDifficultyFactory)
     GameDifficultyFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameDifficultyFactory__s_getInstance_0 = ->

@@ -18,9 +18,14 @@
 # jfield AllBinaryTiledLayer cellWidth cellHeight halfWidth halfHeight halfCellWidth halfCellHeight dataId
 AllBinaryTiledLayer__sinit = 0
 AllBinaryTiledLayer__clinit = ->
+    if (AllBinaryTiledLayer__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryTiledLayer)
     if (AllBinaryTiledLayer__sinit != 0) then return 0
     AllBinaryTiledLayer__sinit := 1
-    Layer__clinit()
+    try
+        Layer__clinit()
+    catch jx_clinit
+        AllBinaryTiledLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryTiledLayer__initFields = (this_v) ->
@@ -33,21 +38,15 @@ AllBinaryTiledLayer__init_5 = (this_v, p_dataId, p_width, p_height, p_cellWidth,
     l_cellWidth = p_cellWidth
     l_cellHeight = p_cellHeight
     Layer__init_2(this_v, 0, 0)
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__initFields(this_v)
     AllBinaryTiledLayer__uset_dataId(this_v, l_dataId)
     jm_setLayerWidth_1__hI(this_v, l_width)
-    if (jexc != 0) then return 0
     jm_setLayerHeight_1__hI(this_v, l_height)
-    if (jexc != 0) then return 0
     Layer__m_setPosition_3__hIII(this_v, 0, 0, 0)
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__uset_cellWidth(this_v, l_cellWidth)
     AllBinaryTiledLayer__uset_cellHeight(this_v, l_cellHeight)
     AllBinaryTiledLayer__uset_halfWidth(this_v, (jishr(jm_getWidth_0(this_v), 1)))
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__uset_halfHeight(this_v, (jishr(jm_getHeight_0(this_v), 1)))
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__uset_halfCellWidth(this_v, (jishr(l_cellWidth, 1)))
     AllBinaryTiledLayer__uset_halfCellHeight(this_v, (jishr(l_cellHeight, 1)))
     return 0
@@ -56,91 +55,69 @@ AllBinaryTiledLayer__new_5 = (p_dataId, p_width, p_height, p_cellWidth, p_cellHe
     AllBinaryTiledLayer__clinit()
     this_v = jnew(jcid_AllBinaryTiledLayer, jsize_AllBinaryTiledLayer)
     AllBinaryTiledLayer__init_5(this_v, p_dataId, p_width, p_height, p_cellWidth, p_cellHeight)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryTiledLayer__m_setCells_1__pA = (this_v, p_mapTwoDArray) ->
+AllBinaryTiledLayer__m_setCells_1__pA__xintAA = (this_v, p_mapTwoDArray) ->
     l_mapTwoDArray = p_mapTwoDArray
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5b955c981c91050b")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jr_alen(l_mapTwoDArray))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_444b9d6d211e852e")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jr_alen(jr_aget(l_mapTwoDArray, 0)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d4442b5167763a74")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getRows_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_76880d2783baef5c")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getColumns_0(this_v))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(AllBinaryTiledLayer__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ac3a2ae8f915a2c0")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_AllBinaryTiledLayer_String(AllBinaryTiledLayer__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_ac3a2ae8f915a2c0")))
     l_rows = jm_getRows_0(this_v)
-    if (jexc != 0) then return 0
     l_columns = jm_getColumns_0(this_v)
-    if (jexc != 0) then return 0
     l_col = 0
-    jfirst_N70274 = 1
+    jfirst_N70285 = 1
     loop
-        if (!(jfirst_N70274 != 0)) then l_col = ji((l_col + 1))
-        jfirst_N70274 = 0
+        if (!(jfirst_N70285 != 0)) then l_col = ji((l_col + 1))
+        jfirst_N70285 = 0
         if (!((if (l_col < l_columns) then 1 else 0) != 0)) then break
         l_row = 0
-        jfirst_N70282 = 1
+        jfirst_N70293 = 1
         loop
-            if (!(jfirst_N70282 != 0)) then l_row = ji((l_row + 1))
-            jfirst_N70282 = 0
+            if (!(jfirst_N70293 != 0)) then l_row = ji((l_row + 1))
+            jfirst_N70293 = 0
             if (!((if (l_row < l_rows) then 1 else 0) != 0)) then break
-            jm_setCell_3__hIIU(this_v, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            jm_setCell_3__hIII(this_v, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col))
     return 0
     0
-AllBinaryTiledLayer__m_updateCells_3__pAII = (this_v, p_mapTwoDArray, p_fromTileId, p_toTileId) ->
+AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int = (this_v, p_mapTwoDArray, p_fromTileId, p_toTileId) ->
     l_mapTwoDArray = p_mapTwoDArray
     l_fromTileId = p_fromTileId
     l_toTileId = p_toTileId
     l_rows = jm_getRows_0(this_v)
-    if (jexc != 0) then return 0
     l_columns = jm_getColumns_0(this_v)
-    if (jexc != 0) then return 0
     l_col = 0
-    jfirst_N70632 = 1
+    jfirst_N70643 = 1
     loop
-        if (!(jfirst_N70632 != 0)) then l_col = ji((l_col + 1))
-        jfirst_N70632 = 0
+        if (!(jfirst_N70643 != 0)) then l_col = ji((l_col + 1))
+        jfirst_N70643 = 0
         if (!((if (l_col < l_columns) then 1 else 0) != 0)) then break
         l_row = 0
-        jfirst_N70640 = 1
+        jfirst_N70651 = 1
         loop
-            if (!(jfirst_N70640 != 0)) then l_row = ji((l_row + 1))
-            jfirst_N70640 = 0
+            if (!(jfirst_N70651 != 0)) then l_row = ji((l_row + 1))
+            jfirst_N70651 = 0
             if (!((if (l_row < l_rows) then 1 else 0) != 0)) then break
             if ((if (l_fromTileId == jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col)) then 1 else 0) != 0)
                 jr_aset(jr_aget(l_mapTwoDArray, l_row), l_col, l_toTileId)
-                if (jexc != 0) then break
-                jm_setCell_3__hIIU(this_v, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col))
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+                jm_setCell_3__hIII(this_v, l_col, l_row, jr_aget(jr_aget(l_mapTwoDArray, l_row), l_col))
     return 0
     0
 AllBinaryTiledLayer__m_getName_0 = (this_v) ->
     return jr_classNameOf(this_v)
     return 0
     0
-AllBinaryTiledLayer__m_paint_1__pO = (this_v, p_graphics) ->
+AllBinaryTiledLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
-AllBinaryTiledLayer__m_paintThreed_1__pO = (this_v, p_graphics) ->
+AllBinaryTiledLayer__m_paintThreed_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0
@@ -167,15 +144,15 @@ AllBinaryTiledLayer__m_getCellHeight_0 = (this_v) ->
 AllBinaryTiledLayer__m_getCell_2__pII = (this_v, p_col, p_row) ->
     l_col = p_col
     l_row = p_row
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 AllBinaryTiledLayer__m_getColumns_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 AllBinaryTiledLayer__m_getRows_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 AllBinaryTiledLayer__m_setCell_3__pIII = (this_v, p_col, p_row, p_tileIndex) ->

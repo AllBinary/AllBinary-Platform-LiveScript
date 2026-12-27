@@ -28,15 +28,19 @@ TransformTemplateFactory__sset_instance = (v) ->
     return v
     0
 TransformTemplateFactory__clinit = ->
+    if (TransformTemplateFactory__sinit == 2) then return jr_clinitErroneous(jcid_TransformTemplateFactory)
     if (TransformTemplateFactory__sinit != 0) then return 0
     TransformTemplateFactory__sinit := 1
-    Object__clinit()
-    TransformTemplateFactory__sv_instance := TransformTemplateFactory__new_0()
+    try
+        Object__clinit()
+        TransformTemplateFactory__sv_instance := TransformTemplateFactory__new_0()
+    catch jx_clinit
+        TransformTemplateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformTemplateFactory__initFields = (this_v) ->
     TransformTemplateFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformTemplateFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ TransformTemplateFactory__s_getInstance_0 = ->
     0
 TransformTemplateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformTemplateFactory__initFields(this_v)
     return 0
     0
@@ -54,31 +57,28 @@ TransformTemplateFactory__new_0 = ->
     TransformTemplateFactory__clinit()
     this_v = jnew(jcid_TransformTemplateFactory, jsize_TransformTemplateFactory)
     TransformTemplateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransformTemplateFactory__m_getInstance_4__pOSOO = (this_v, p_abeClientInformation, p_templateName, p_propertiesHashMap, p_pageContext) ->
+TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext = (this_v, p_abeClientInformation, p_templateName, p_propertiesHashMap, p_pageContext) ->
     l_abeClientInformation = p_abeClientInformation
     l_templateName = p_templateName
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    loop
-        l_transformInfoEntity = TransformInfoEntityBuilder__s_getInstance_0()
-        if (jexc != 0) then break
-        l_transformInfoInterface = jm_get_3__hSOO(l_transformInfoEntity, l_templateName, l_propertiesHashMap, l_pageContext)
-        if (jexc != 0) then break
-        return jm_getInstance_2__hOO(TransformInfoObjectFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_transformInfoEntity = TransformInfoEntityBuilder__s_getInstance_0()
+            l_transformInfoInterface = jm_get_3__hSOO__xString_HashMap_PageContext(l_transformInfoEntity, l_templateName, l_propertiesHashMap, l_pageContext)
+            return jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(TransformInfoObjectFactory__s_getInstance_0(), l_abeClientInformation, l_transformInfoInterface)
+            break
+    catch jx_N74209
+        jr_caught(jx_N74209)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_bd12bf20f9f21ceb"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil(this_v), jr_concat(jr_concat(l_error, l_templateName), jr_str(jr_lit("jls_cf9e900e1816773d"))), this_v, jr_str(jr_lit("jls_e0f2c16c6a453e32")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_TransformTemplateFactory_String_Exception(TransformTemplateFactory__uget_logUtil(this_v), jr_concat(jr_concat(l_error, l_templateName), jr_str(jr_lit("jls_cf9e900e1816773d"))), this_v, jr_str(jr_lit("jls_e0f2c16c6a453e32")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

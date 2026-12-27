@@ -27,10 +27,15 @@ TitleResource__sset_RESOURCE_TITLE = (v) ->
     return v
     0
 TitleResource__clinit = ->
+    if (TitleResource__sinit == 2) then return jr_clinitErroneous(jcid_TitleResource)
     if (TitleResource__sinit != 0) then return 0
     TitleResource__sinit := 1
-    Object__clinit()
-    TitleResource__sv_RESOURCE_TITLE := jr_str(jr_lit("jls_fa0a9536e8ddb71d"))
+    try
+        Object__clinit()
+        TitleResource__sv_RESOURCE_TITLE := jr_str(jr_lit("jls_fa0a9536e8ddb71d"))
+    catch jx_clinit
+        TitleResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TitleResource__initFields = (this_v) ->
@@ -38,14 +43,12 @@ TitleResource__initFields = (this_v) ->
     0
 TitleResource__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TitleResource__initFields(this_v)
     0
 TitleResource__new_0 = ->
     TitleResource__clinit()
     this_v = jnew(jcid_TitleResource, jsize_TitleResource)
     TitleResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

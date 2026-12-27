@@ -18,19 +18,22 @@
 # jfield CaptureWorkerUtil logUtil
 CaptureWorkerUtil__sinit = 0
 CaptureWorkerUtil__clinit = ->
+    if (CaptureWorkerUtil__sinit == 2) then return jr_clinitErroneous(jcid_CaptureWorkerUtil)
     if (CaptureWorkerUtil__sinit != 0) then return 0
     CaptureWorkerUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CaptureWorkerUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CaptureWorkerUtil__initFields = (this_v) ->
     CaptureWorkerUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CaptureWorkerUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CaptureWorkerUtil__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ CaptureWorkerUtil__new_0 = ->
     CaptureWorkerUtil__clinit()
     this_v = jnew(jcid_CaptureWorkerUtil, jsize_CaptureWorkerUtil)
     CaptureWorkerUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = (p_vector, p_frame) ->
@@ -46,27 +48,20 @@ CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = (p_vector, p_frame)
     l_vector = p_vector
     l_frame = p_frame
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), jr_str(jr_lit("jls_af1816ecce30c806")), jr_str(jr_lit("jls_809de0e7a257b65b")))
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68287 = 1
+    jfirst_N68389 = 1
     loop
-        if (!(jfirst_N68287 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68287 = 0
+        if (!(jfirst_N68389 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68389 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_profileActionConditionInterface = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        if (jm_shouldProcess_1__hO(l_profileActionConditionInterface, l_frame) != 0)
-            jm_process_1__hO(l_profileActionConditionInterface, l_frame)
-            if (jexc != 0) then break
+        if (jm_shouldProcess_1__hO__xLong(l_profileActionConditionInterface, l_frame) != 0)
+            jm_process_1__hO__xLong(l_profileActionConditionInterface, l_frame)
         else
             0
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

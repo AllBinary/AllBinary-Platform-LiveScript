@@ -27,10 +27,15 @@ NullHealthListener__sset_NULL_HEALTH_LISTENER = (v) ->
     return v
     0
 NullHealthListener__clinit = ->
+    if (NullHealthListener__sinit == 2) then return jr_clinitErroneous(jcid_NullHealthListener)
     if (NullHealthListener__sinit != 0) then return 0
     NullHealthListener__sinit := 1
-    Object__clinit()
-    NullHealthListener__sv_NULL_HEALTH_LISTENER := NullHealthListener__new_0()
+    try
+        Object__clinit()
+        NullHealthListener__sv_NULL_HEALTH_LISTENER := NullHealthListener__new_0()
+    catch jx_clinit
+        NullHealthListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullHealthListener__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullHealthListener__initFields = (this_v) ->
     0
 NullHealthListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullHealthListener__initFields(this_v)
     0
 NullHealthListener__new_0 = ->
     NullHealthListener__clinit()
     this_v = jnew(jcid_NullHealthListener, jsize_NullHealthListener)
     NullHealthListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullHealthListener__m_onHealthChange_0 = (this_v) ->

@@ -14,22 +14,24 @@ GameMidletStateFactory__sset_INSTANCE = (v) ->
     return v
     0
 GameMidletStateFactory__clinit = ->
+    if (GameMidletStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameMidletStateFactory)
     if (GameMidletStateFactory__sinit != 0) then return 0
     GameMidletStateFactory__sinit := 1
-    Object__clinit()
-    GameMidletStateFactory__sv_INSTANCE := GameMidletStateFactory__new_0()
+    try
+        Object__clinit()
+        GameMidletStateFactory__sv_INSTANCE := GameMidletStateFactory__new_0()
+    catch jx_clinit
+        GameMidletStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameMidletStateFactory__initFields = (this_v) ->
     GameMidletStateFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameMidletStateFactory__uset_currentGameState(this_v, jgetf_NO_GAME_STATE(GameStateFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameMidletStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameMidletStateFactory__initFields(this_v)
     return 0
     0
@@ -37,7 +39,6 @@ GameMidletStateFactory__new_0 = ->
     GameMidletStateFactory__clinit()
     this_v = jnew(jcid_GameMidletStateFactory, jsize_GameMidletStateFactory)
     GameMidletStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameMidletStateFactory__s_getInstance_0 = ->
@@ -49,10 +50,9 @@ GameMidletStateFactory__m_getCurrentGameState_0 = (this_v) ->
     return GameMidletStateFactory__uget_currentGameState(this_v)
     return 0
     0
-GameMidletStateFactory__m_setCurrentGameState_1__pO = (this_v, p_currentGameState) ->
+GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState = (this_v, p_currentGameState) ->
     l_currentGameState = p_currentGameState
-    jm_putF_3__hSOS(GameMidletStateFactory__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CURRENT(CommonLabels__s_getInstance_0())), jr_str(jr_lit("jls_66492a62e57b884a"))), jm_toString_1__hO(StringUtil__s_getInstance_0(), l_currentGameState))), this_v, jr_str(jr_lit("jls_d8b0b105055045b7")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_GameMidletStateFactory_String(GameMidletStateFactory__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CURRENT(CommonLabels__s_getInstance_0())), jr_str(jr_lit("jls_66492a62e57b884a"))), jm_toString_1__hO__xGameState(StringUtil__s_getInstance_0(), l_currentGameState))), this_v, jr_str(jr_lit("jls_d8b0b105055045b7")))
     GameMidletStateFactory__uset_currentGameState(this_v, l_currentGameState)
     return 0
     0

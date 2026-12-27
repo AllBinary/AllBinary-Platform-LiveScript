@@ -18,36 +18,33 @@
 # jfield UpdateMyFontProperties actionStringArray keymappingBeginWidthArray actionStringDeltaXArray inputDeltaXArray sepArray sepWidthArray charHeight
 UpdateMyFontProperties__sinit = 0
 UpdateMyFontProperties__clinit = ->
+    if (UpdateMyFontProperties__sinit == 2) then return jr_clinitErroneous(jcid_UpdateMyFontProperties)
     if (UpdateMyFontProperties__sinit != 0) then return 0
     UpdateMyFontProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UpdateMyFontProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateMyFontProperties__initFields = (this_v) ->
     UpdateMyFontProperties__uset_actionStringArray(this_v, jm_getArrayInstance_0(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UpdateMyFontProperties__uset_keymappingBeginWidthArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UpdateMyFontProperties__uset_actionStringDeltaXArray(this_v, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UpdateMyFontProperties__uset_inputDeltaXArray(this_v, jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UpdateMyFontProperties__uset_sepArray(this_v, jgetf_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     UpdateMyFontProperties__uset_sepWidthArray(this_v, jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 UpdateMyFontProperties__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return UpdateMyFontProperties__initFields(this_v)
     0
 UpdateMyFontProperties__new_0 = ->
     UpdateMyFontProperties__clinit()
     this_v = jnew(jcid_UpdateMyFontProperties, jsize_UpdateMyFontProperties)
     UpdateMyFontProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

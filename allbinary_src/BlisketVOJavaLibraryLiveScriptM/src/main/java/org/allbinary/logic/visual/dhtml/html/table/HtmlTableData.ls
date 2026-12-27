@@ -28,49 +28,40 @@ HtmlTableData__sset_instance = (v) ->
     return v
     0
 HtmlTableData__clinit = ->
+    if (HtmlTableData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlTableData)
     if (HtmlTableData__sinit != 0) then return 0
     HtmlTableData__sinit := 1
-    Object__clinit()
-    HtmlTableData__sv_instance := HtmlTableData__new_0()
+    try
+        Object__clinit()
+        HtmlTableData__sv_instance := HtmlTableData__new_0()
+    catch jx_clinit
+        HtmlTableData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlTableData__initFields = (this_v) ->
     HtmlTableData__uset_LEFT(this_v, jgetf_LEFT(CommonStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_RIGHT(this_v, jgetf_RIGHT(CommonStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_NONE(this_v, jr_str(jr_lit("jls_8d261e857a785da7")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_TOP(this_v, jr_str(jr_lit("jls_2d5d462daf0165a9")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_BOTTOM(this_v, jr_str(jr_lit("jls_64bc73d2e0cdba0f")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_TOPBOT(this_v, jr_str(jr_lit("jls_03775f7ab8c53427")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_SIDES(this_v, jr_str(jr_lit("jls_c8975862c449b186")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_ALL(this_v, jr_str(jr_lit("jls_24c45144f6dc05b8")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_BORDERED(this_v, jr_str(jr_lit("jls_aa0e1953b8105ac3")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_BASIC(this_v, jr_str(jr_lit("jls_18ba07576484aee4")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_ROWS(this_v, jr_str(jr_lit("jls_13cc281ff0b55748")))
-    if (jexc != 0) then return 0
     HtmlTableData__uset_FRAMES(this_v, jr_arrayOfL([HtmlTableData__uget_NONE(this_v), HtmlTableData__uget_TOP(this_v), HtmlTableData__uget_BOTTOM(this_v), HtmlTableData__uget_TOPBOT(this_v), HtmlTableData__uget_SIDES(this_v), HtmlTableData__uget_ALL(this_v), HtmlTableData__uget_BORDERED(this_v)]))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlTableData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HtmlTableData__initFields(this_v)
     0
 HtmlTableData__new_0 = ->
     HtmlTableData__clinit()
     this_v = jnew(jcid_HtmlTableData, jsize_HtmlTableData)
     HtmlTableData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlTableData__s_getInstance_0 = ->

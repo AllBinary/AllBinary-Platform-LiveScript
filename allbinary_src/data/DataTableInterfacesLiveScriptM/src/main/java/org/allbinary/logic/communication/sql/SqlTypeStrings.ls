@@ -14,87 +14,59 @@ SqlTypeStrings__sset_instance = (v) ->
     return v
     0
 SqlTypeStrings__clinit = ->
+    if (SqlTypeStrings__sinit == 2) then return jr_clinitErroneous(jcid_SqlTypeStrings)
     if (SqlTypeStrings__sinit != 0) then return 0
     SqlTypeStrings__sinit := 1
-    Object__clinit()
-    SqlTypeStrings__sv_instance := SqlTypeStrings__new_0()
+    try
+        Object__clinit()
+        SqlTypeStrings__sv_instance := SqlTypeStrings__new_0()
+    catch jx_clinit
+        SqlTypeStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SqlTypeStrings__initFields = (this_v) ->
     SqlTypeStrings__uset_CHAR_COLUMN(this_v, jr_str(jr_lit("jls_1d2e9422ad916afd")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_INT_COLUMN(this_v, jr_str(jr_lit("jls_1d2e9422ad916afd")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_SIZE(this_v, jr_str(jr_lit("jls_f3bddce627569d76")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_SIXTY_SIZE(this_v, jr_str(jr_lit("jls_6c17625a516d0a99")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_NOT_NULL(this_v, jr_str(jr_lit("jls_b2ed96a862154733")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_ONE_SIZE(this_v, jr_str(jr_lit("jls_5da05eb35a4de65b")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_TWO_SIZE(this_v, jr_str(jr_lit("jls_231ec060bf1ca588")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_THREE_SIZE(this_v, jr_str(jr_lit("jls_7554e0f268ca1ad0")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_SIX_SIZE(this_v, jr_str(jr_lit("jls_39017a1184524bb8")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_ELEVEN_SIZE(this_v, jr_str(jr_lit("jls_9afff983324f15a2")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_TWELVE_SIZE(this_v, jr_str(jr_lit("jls_0d0464bfceaf6c78")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_ONE_KB_CHAR_COLUMN(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), jr_str(jr_lit("jls_b14a22e0c386eeaf"))), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_CHAR_COLUMN(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_MAX_SIZE(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_CHAR_COLUMN_NOT_NULL(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_MAX_SIZE(this_v)), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_NOT_NULL(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_SIXTY_CHAR_COLUMN_NOT_NULL(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_SIXTY_SIZE(this_v)), SqlTypeStrings__uget_NOT_NULL(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_ONE_CHAR_COLUMN_NOT_NULL(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_ONE_SIZE(this_v)), SqlTypeStrings__uget_NOT_NULL(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_SIX_CHAR_COLUMN_NOT_NULL(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_SIX_SIZE(this_v)), SqlTypeStrings__uget_NOT_NULL(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_TWELVE_CHAR_COLUMN_NOT_NULL(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_SPACE(CommonSeps__s_getInstance_0())), SqlTypeStrings__uget_CHAR_COLUMN(this_v)), SqlTypeStrings__uget_TWELVE_SIZE(this_v)), SqlTypeStrings__uget_NOT_NULL(this_v)), jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()))))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_TWO_INT_NOT_NULL(this_v, jr_str(jr_lit("jls_1bfc9a00c9e5fefb")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_THREE_INT_NOT_NULL(this_v, jr_str(jr_lit("jls_24d00be9d6b5f93d")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_FOUR_INT_NOT_NULL(this_v, jr_str(jr_lit("jls_b60b5f5c8e4875e7")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_INT_NOT_NULL(this_v, jr_str(jr_lit("jls_10f7a6d0839e6b6e")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_INT_UNSIGNED(this_v, jr_str(jr_lit("jls_97873cb4c1708140")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_INT_UNSIGNED_NOT_NULL(this_v, jr_str(jr_lit("jls_35bde1bc81ddf1c2")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_BIG_INT_NOT_NULL(this_v, jr_str(jr_lit("jls_720a3b9b98c95bbb")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_BIG_INT_UNSIGNED(this_v, jr_str(jr_lit("jls_53d99c308412fed9")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_BIG_INT_UNSIGNED_NOT_NULL(this_v, jr_str(jr_lit("jls_d28368ed7a7c01f6")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(this_v, jr_str(jr_lit("jls_ec27468e6917ce13")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_LONG_BLOB(this_v, jr_str(jr_lit("jls_e2d17217d21b9e25")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_BLOB(this_v, jr_str(jr_lit("jls_a15628c6ef283b82")))
-    if (jexc != 0) then return 0
     SqlTypeStrings__uset_BLOB_NOT_NULL(this_v, jr_str(jr_lit("jls_65d73d9393d9ce24")))
-    if (jexc != 0) then return 0
     return 0
     0
 SqlTypeStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SqlTypeStrings__initFields(this_v)
     0
 SqlTypeStrings__new_0 = ->
     SqlTypeStrings__clinit()
     this_v = jnew(jcid_SqlTypeStrings, jsize_SqlTypeStrings)
     SqlTypeStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SqlTypeStrings__s_getInstance_0 = ->

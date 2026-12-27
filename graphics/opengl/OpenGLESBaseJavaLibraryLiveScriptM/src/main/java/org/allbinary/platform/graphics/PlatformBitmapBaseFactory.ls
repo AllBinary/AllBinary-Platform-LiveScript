@@ -27,10 +27,15 @@ PlatformBitmapBaseFactory__sset_NULL_PLATFORM_BITMAP_BASE_FACTORY = (v) ->
     return v
     0
 PlatformBitmapBaseFactory__clinit = ->
+    if (PlatformBitmapBaseFactory__sinit == 2) then return jr_clinitErroneous(jcid_PlatformBitmapBaseFactory)
     if (PlatformBitmapBaseFactory__sinit != 0) then return 0
     PlatformBitmapBaseFactory__sinit := 1
-    Object__clinit()
-    PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY := PlatformBitmapBaseFactory__new_0()
+    try
+        Object__clinit()
+        PlatformBitmapBaseFactory__sv_NULL_PLATFORM_BITMAP_BASE_FACTORY := PlatformBitmapBaseFactory__new_0()
+    catch jx_clinit
+        PlatformBitmapBaseFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlatformBitmapBaseFactory__initFields = (this_v) ->
@@ -38,17 +43,15 @@ PlatformBitmapBaseFactory__initFields = (this_v) ->
     0
 PlatformBitmapBaseFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlatformBitmapBaseFactory__initFields(this_v)
     0
 PlatformBitmapBaseFactory__new_0 = ->
     PlatformBitmapBaseFactory__clinit()
     this_v = jnew(jcid_PlatformBitmapBaseFactory, jsize_PlatformBitmapBaseFactory)
     PlatformBitmapBaseFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PlatformBitmapBaseFactory__m_createBitmap_1__pO = (this_v, p_image) ->
+PlatformBitmapBaseFactory__m_createBitmap_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
     return PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE()
     return 0

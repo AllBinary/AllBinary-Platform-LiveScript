@@ -27,10 +27,15 @@ PaymentTransactionData__sset_NAME = (v) ->
     return v
     0
 PaymentTransactionData__clinit = ->
+    if (PaymentTransactionData__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionData)
     if (PaymentTransactionData__sinit != 0) then return 0
     PaymentTransactionData__sinit := 1
-    Object__clinit()
-    PaymentTransactionData__sv_NAME := jr_str(jr_lit("jls_e7eddad01b00ccec"))
+    try
+        Object__clinit()
+        PaymentTransactionData__sv_NAME := jr_str(jr_lit("jls_e7eddad01b00ccec"))
+    catch jx_clinit
+        PaymentTransactionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentTransactionData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ PaymentTransactionData__initFields = (this_v) ->
     0
 PaymentTransactionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentTransactionData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ PaymentTransactionData__new_0 = ->
     PaymentTransactionData__clinit()
     this_v = jnew(jcid_PaymentTransactionData, jsize_PaymentTransactionData)
     PaymentTransactionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

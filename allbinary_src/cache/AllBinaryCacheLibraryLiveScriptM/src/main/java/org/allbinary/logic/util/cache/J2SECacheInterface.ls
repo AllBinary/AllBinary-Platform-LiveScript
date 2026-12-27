@@ -18,8 +18,14 @@
 # jabstract J2SECacheInterface keySet_0
 J2SECacheInterface__sinit = 0
 J2SECacheInterface__clinit = ->
+    if (J2SECacheInterface__sinit == 2) then return jr_clinitErroneous(jcid_J2SECacheInterface)
     if (J2SECacheInterface__sinit != 0) then return 0
     J2SECacheInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        J2SECacheInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

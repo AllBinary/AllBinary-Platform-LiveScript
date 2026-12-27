@@ -19,8 +19,14 @@
 # jabstract InputAutomationRobotChangeListener onRemove_1
 InputAutomationRobotChangeListener__sinit = 0
 InputAutomationRobotChangeListener__clinit = ->
+    if (InputAutomationRobotChangeListener__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationRobotChangeListener)
     if (InputAutomationRobotChangeListener__sinit != 0) then return 0
     InputAutomationRobotChangeListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InputAutomationRobotChangeListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

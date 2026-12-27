@@ -18,109 +18,94 @@
 # jfield IdGeneratorEntity logUtil tableName tableData NAME VALUE
 IdGeneratorEntity__sinit = 0
 IdGeneratorEntity__clinit = ->
+    if (IdGeneratorEntity__sinit == 2) then return jr_clinitErroneous(jcid_IdGeneratorEntity)
     if (IdGeneratorEntity__sinit != 0) then return 0
     IdGeneratorEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        IdGeneratorEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IdGeneratorEntity__initFields = (this_v) ->
     IdGeneratorEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     IdGeneratorEntity__uset_tableName(this_v, jr_str(jr_lit("jls_a3b61d9e99ea989d")))
-    if (jexc != 0) then return 0
     IdGeneratorEntity__uset_NAME(this_v, jr_str(jr_lit("jls_935d7d391118d1e1")))
-    if (jexc != 0) then return 0
     IdGeneratorEntity__uset_VALUE(this_v, jr_str(jr_lit("jls_6c14194e90e75e61")))
-    if (jexc != 0) then return 0
     return 0
     0
 IdGeneratorEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     IdGeneratorEntity__initFields(this_v)
     IdGeneratorEntity__uset_tableData(this_v, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jgetf_CREATE_TABLE(IdGeneratorEntity__uget_sqlStrings(this_v))), IdGeneratorEntity__uget_tableName(this_v)), jgetf_START(IdGeneratorEntity__uget_sqlStrings(this_v))), IdGeneratorEntity__uget_NAME(this_v)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(IdGeneratorEntity__uget_sqlTypeStrings(this_v))), IdGeneratorEntity__uget_VALUE(this_v)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(IdGeneratorEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(IdGeneratorEntity__uget_sqlStrings(this_v))), IdGeneratorEntity__uget_NAME(this_v)), jgetf_END(IdGeneratorEntity__uget_sqlStrings(this_v)))))
-    if (jexc != 0) then return 0
     AbSqlBean__m_setTableName_1__hS(this_v, IdGeneratorEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 IdGeneratorEntity__new_0 = ->
     IdGeneratorEntity__clinit()
     this_v = jnew(jcid_IdGeneratorEntity, jsize_IdGeneratorEntity)
     IdGeneratorEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 IdGeneratorEntity__m_get_1__pS = (this_v, p_name) ->
     l_name = p_name
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, IdGeneratorEntity__uget_NAME(this_v), l_name)
-    if (jexc != 0) then return 0
-    l_hashMap = AbSqlBean__m_getRow_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
-    if ((if (jm_compareTo_1__hS((jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this_v))), l_name) != 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_6974e471e13cba29"))))
-        if (jexc != 0) then return 0
+    l_hashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_keysAndValues)
+    if ((if (jm_compareTo_1__hS((jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this_v))), l_name) != 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_6974e471e13cba29"))))
     l_value = jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_VALUE(this_v))
-    if (jexc != 0) then return 0
     return Long__s_parseLong_1__hS(l_value)
     return 0
     0
-IdGeneratorEntity__m_insert_1__pO = (this_v, p_values) ->
+IdGeneratorEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    loop
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        jm_putF_3__hSOU(IdGeneratorEntity__uget_logUtil(this_v), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, IdGeneratorEntity__uget_INSERT(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            jm_putF_3__hSOS__xString_IdGeneratorEntity_String(IdGeneratorEntity__uget_logUtil(this_v), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, IdGeneratorEntity__uget_INSERT(this_v))
+            break
+    catch jx_N74297
+        jr_caught(jx_N74297)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOUU(IdGeneratorEntity__uget_logUtil(this_v), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, IdGeneratorEntity__uget_INSERT(this_v), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_IdGeneratorEntity_String_Exception(IdGeneratorEntity__uget_logUtil(this_v), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, IdGeneratorEntity__uget_INSERT(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 IdGeneratorEntity__m_delete_1__pS = (this_v, p_value) ->
     l_value = p_value
-    loop
-        AbSqlBean__m_deleteWhere_2__hSS(this_v, IdGeneratorEntity__uget_NAME(this_v), l_value)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(IdGeneratorEntity__uget_logUtil(this_v), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(IdGeneratorEntity__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_deleteWhere_2__hSS(this_v, IdGeneratorEntity__uget_NAME(this_v), l_value)
+            jm_putF_3__hSOS__xString_IdGeneratorEntity_String(IdGeneratorEntity__uget_logUtil(this_v), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(IdGeneratorEntity__uget_commonStrings(this_v)))
+            break
+    catch jx_N74534
+        jr_caught(jx_N74534)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil(this_v), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(IdGeneratorEntity__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_IdGeneratorEntity_String_Exception(IdGeneratorEntity__uget_logUtil(this_v), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(IdGeneratorEntity__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-IdGeneratorEntity__m_update_2__pSO = (this_v, p_name, p_value) ->
+IdGeneratorEntity__m_update_2__pSO__xString_Long = (this_v, p_name, p_value) ->
     l_name = p_name
     l_value = p_value
     l_map = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_map, IdGeneratorEntity__uget_NAME(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_map, IdGeneratorEntity__uget_VALUE(this_v), jm_toString_0(l_value))
-    if (jexc != 0) then return 0
-    jm_update_1__hO(this_v, l_map)
-    if (jexc != 0) then return 0
+    jm_update_1__hO__xHashMap(this_v, l_map)
     return 0
     0
-IdGeneratorEntity__m_update_1__pO = (this_v, p_hashMap) ->
+IdGeneratorEntity__m_update_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
-    AbSqlBean__m_updateWhere_3__hSOO(this_v, IdGeneratorEntity__uget_NAME(this_v), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this_v)), l_hashMap)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this_v, IdGeneratorEntity__uget_NAME(this_v), jm_get_1__hS(l_hashMap, IdGeneratorEntity__uget_NAME(this_v)), l_hashMap)
     return 0
     0
 IdGeneratorEntity__m_createTable_0 = (this_v) ->
     l_returnStr = AbSqlBean__m_createTable_1__hS(this_v, IdGeneratorEntity__uget_tableData(this_v))
-    if (jexc != 0) then return 0
     return l_returnStr
     return 0
     0
@@ -132,7 +117,6 @@ IdGeneratorEntity__m_deleteWhere_2__pSS = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
     AbSqlBean__m_deleteWhere_2__hSS(this_v, l_key, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -97,17 +97,22 @@ AuthorizeNetAimData__sset_X_DRIVERS_LICENSE_DOB = (v) ->
     return v
     0
 AuthorizeNetAimData__clinit = ->
+    if (AuthorizeNetAimData__sinit == 2) then return jr_clinitErroneous(jcid_AuthorizeNetAimData)
     if (AuthorizeNetAimData__sinit != 0) then return 0
     AuthorizeNetAimData__sinit := 1
-    Object__clinit()
-    AuthorizeNetAimData__sv_X_DELIM_DATA := jr_str(jr_lit("jls_3baedccc6483905c"))
-    AuthorizeNetAimData__sv_X_DELIM_CHAR := jr_str(jr_lit("jls_a21b7ac4c1ba173b"))
-    AuthorizeNetAimData__sv_X_ENCAP_CHAR := jr_str(jr_lit("jls_86180a9ef266add9"))
-    AuthorizeNetAimData__sv_X_AUTHENTICATION_INDICATOR := jr_str(jr_lit("jls_5c6372de7e6362c0"))
-    AuthorizeNetAimData__sv_X_CARDHOLDER_AUTHENTICATION_VALUE := jr_str(jr_lit("jls_754032a1d04f61db"))
-    AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_NUM := jr_str(jr_lit("jls_a2ecb011f849724f"))
-    AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_STATE := jr_str(jr_lit("jls_ecde19fd00451ae8"))
-    AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_DOB := jr_str(jr_lit("jls_3f01bed423c0ae7c"))
+    try
+        Object__clinit()
+        AuthorizeNetAimData__sv_X_DELIM_DATA := jr_str(jr_lit("jls_3baedccc6483905c"))
+        AuthorizeNetAimData__sv_X_DELIM_CHAR := jr_str(jr_lit("jls_a21b7ac4c1ba173b"))
+        AuthorizeNetAimData__sv_X_ENCAP_CHAR := jr_str(jr_lit("jls_86180a9ef266add9"))
+        AuthorizeNetAimData__sv_X_AUTHENTICATION_INDICATOR := jr_str(jr_lit("jls_5c6372de7e6362c0"))
+        AuthorizeNetAimData__sv_X_CARDHOLDER_AUTHENTICATION_VALUE := jr_str(jr_lit("jls_754032a1d04f61db"))
+        AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_NUM := jr_str(jr_lit("jls_a2ecb011f849724f"))
+        AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_STATE := jr_str(jr_lit("jls_ecde19fd00451ae8"))
+        AuthorizeNetAimData__sv_X_DRIVERS_LICENSE_DOB := jr_str(jr_lit("jls_3f01bed423c0ae7c"))
+    catch jx_clinit
+        AuthorizeNetAimData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthorizeNetAimData__initFields = (this_v) ->
@@ -115,7 +120,6 @@ AuthorizeNetAimData__initFields = (this_v) ->
     0
 AuthorizeNetAimData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthorizeNetAimData__initFields(this_v)
     return 0
     0
@@ -123,7 +127,6 @@ AuthorizeNetAimData__new_0 = ->
     AuthorizeNetAimData__clinit()
     this_v = jnew(jcid_AuthorizeNetAimData, jsize_AuthorizeNetAimData)
     AuthorizeNetAimData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

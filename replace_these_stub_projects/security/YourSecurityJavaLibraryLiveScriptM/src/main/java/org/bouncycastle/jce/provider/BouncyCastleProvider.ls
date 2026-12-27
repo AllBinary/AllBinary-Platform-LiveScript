@@ -23,11 +23,16 @@ BouncyCastleProvider__sset_PROVIDER_NAME = (v) ->
     return v
     0
 BouncyCastleProvider__clinit = ->
+    if (BouncyCastleProvider__sinit == 2) then return jr_clinitErroneous(jcid_BouncyCastleProvider)
     if (BouncyCastleProvider__sinit != 0) then return 0
     BouncyCastleProvider__sinit := 1
-    Provider__clinit()
-    BouncyCastleProvider__sv_info := jr_str(jr_lit("jls_07843aca2f2efb12"))
-    BouncyCastleProvider__sv_PROVIDER_NAME := jr_str(jr_lit("jls_5e728a810da31f59"))
+    try
+        Provider__clinit()
+        BouncyCastleProvider__sv_info := jr_str(jr_lit("jls_07843aca2f2efb12"))
+        BouncyCastleProvider__sv_PROVIDER_NAME := jr_str(jr_lit("jls_5e728a810da31f59"))
+    catch jx_clinit
+        BouncyCastleProvider__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BouncyCastleProvider__initFields = (this_v) ->
@@ -35,7 +40,6 @@ BouncyCastleProvider__initFields = (this_v) ->
     0
 BouncyCastleProvider__init_0 = (this_v) ->
     Provider__init_3(this_v, BouncyCastleProvider__sget_PROVIDER_NAME(), 1.41, BouncyCastleProvider__sget_info())
-    if (jexc != 0) then return 0
     BouncyCastleProvider__initFields(this_v)
     return 0
     0
@@ -43,10 +47,9 @@ BouncyCastleProvider__new_0 = ->
     BouncyCastleProvider__clinit()
     this_v = jnew(jcid_BouncyCastleProvider, jsize_BouncyCastleProvider)
     BouncyCastleProvider__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BouncyCastleProvider__m_setParameter_2__pSO = (this_v, p_parameterName, p_parameter) ->
+BouncyCastleProvider__m_setParameter_2__pSO__xString_Any = (this_v, p_parameterName, p_parameter) ->
     l_parameterName = p_parameterName
     l_parameter = p_parameter
     return 0

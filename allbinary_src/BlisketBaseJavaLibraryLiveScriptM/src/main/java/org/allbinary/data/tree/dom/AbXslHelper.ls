@@ -27,10 +27,15 @@ AbXslHelper__sset_instance = (v) ->
     return v
     0
 AbXslHelper__clinit = ->
+    if (AbXslHelper__sinit == 2) then return jr_clinitErroneous(jcid_AbXslHelper)
     if (AbXslHelper__sinit != 0) then return 0
     AbXslHelper__sinit := 1
-    Object__clinit()
-    AbXslHelper__sv_instance := AbXslHelper__new_0()
+    try
+        Object__clinit()
+        AbXslHelper__sv_instance := AbXslHelper__new_0()
+    catch jx_clinit
+        AbXslHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbXslHelper__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AbXslHelper__initFields = (this_v) ->
     0
 AbXslHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AbXslHelper__initFields(this_v)
     0
 AbXslHelper__new_0 = ->
     AbXslHelper__clinit()
     this_v = jnew(jcid_AbXslHelper, jsize_AbXslHelper)
     AbXslHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbXslHelper__s_getInstance_0 = ->
@@ -53,13 +56,13 @@ AbXslHelper__s_getInstance_0 = ->
     return AbXslHelper__sget_instance()
     return 0
     0
-AbXslHelper__m_translate_2__pOO = (this_v, p_xslFile, p_xmlFile) ->
+AbXslHelper__m_translate_2__pOO__xAbFile_AbFile = (this_v, p_xslFile, p_xmlFile) ->
     l_xslFile = p_xslFile
     l_xmlFile = p_xmlFile
     return jm_translate_2__hSS(this_v, jm_getAbsolutePath_0(l_xslFile), jm_getAbsolutePath_0(l_xmlFile))
     return 0
     0
-AbXslHelper__m_translate_2__pOO = (this_v, p_xslPath, p_xmlPath) ->
+AbXslHelper__m_translate_2__pOO__xAbPath_AbPath = (this_v, p_xslPath, p_xmlPath) ->
     l_xslPath = p_xslPath
     l_xmlPath = p_xmlPath
     return jm_translate_2__hSS(this_v, jm_getPath_0(l_xslPath), jm_getPath_0(l_xmlPath))
@@ -68,17 +71,18 @@ AbXslHelper__m_translate_2__pOO = (this_v, p_xslPath, p_xmlPath) ->
 AbXslHelper__m_translate_2__pSS = (this_v, p_xsltFilePath, p_xmlFilePath) ->
     l_xsltFilePath = p_xsltFilePath
     l_xmlFilePath = p_xmlFilePath
-    loop
-        l_outputStream = ByteArrayOutputStream__new_0()
-        if (jexc != 0) then break
-        return jm_toString_0(jm_translate_3__hOOO(XslHelper__s_getInstance_0(), StreamSource__new_1(l_xsltFilePath), StreamSource__new_1(l_xmlFilePath), StreamResult__new_1(l_outputStream)))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_outputStream = ByteArrayOutputStream__new_0()
+            return jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(XslHelper__s_getInstance_0(), StreamSource__new_1(l_xsltFilePath), StreamSource__new_1(l_xmlFilePath), StreamResult__new_1(l_outputStream)))
+            break
+    catch jx_N68470
+        jr_caught(jx_N68470)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

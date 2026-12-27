@@ -18,9 +18,14 @@
 # jfield JvmStatistics runtime
 JvmStatistics__sinit = 0
 JvmStatistics__clinit = ->
+    if (JvmStatistics__sinit == 2) then return jr_clinitErroneous(jcid_JvmStatistics)
     if (JvmStatistics__sinit != 0) then return 0
     JvmStatistics__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        JvmStatistics__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JvmStatistics__initFields = (this_v) ->
@@ -28,17 +33,14 @@ JvmStatistics__initFields = (this_v) ->
     0
 JvmStatistics__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     JvmStatistics__initFields(this_v)
     JvmStatistics__uset_runtime(this_v, Runtime__s_getRuntime_0())
-    if (jexc != 0) then return 0
     return 0
     0
 JvmStatistics__new_0 = ->
     JvmStatistics__clinit()
     this_v = jnew(jcid_JvmStatistics, jsize_JvmStatistics)
     JvmStatistics__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 JvmStatistics__m_getFreeMemoryBytes_0 = (this_v) ->
@@ -163,7 +165,6 @@ JvmStatistics__m_getNumberOfThreadsString_0 = (this_v) ->
     0
 JvmStatistics__m_collectGarbage_0 = (this_v) ->
     jm_gc_0(JvmStatistics__uget_runtime(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

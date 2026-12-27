@@ -27,10 +27,15 @@ VirtualKeyboard__sset_NULL_VIRTUAL_KEYBOARD = (v) ->
     return v
     0
 VirtualKeyboard__clinit = ->
+    if (VirtualKeyboard__sinit == 2) then return jr_clinitErroneous(jcid_VirtualKeyboard)
     if (VirtualKeyboard__sinit != 0) then return 0
     VirtualKeyboard__sinit := 1
-    Object__clinit()
-    VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD := VirtualKeyboard__new_0()
+    try
+        Object__clinit()
+        VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD := VirtualKeyboard__new_0()
+    catch jx_clinit
+        VirtualKeyboard__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VirtualKeyboard__initFields = (this_v) ->
@@ -38,23 +43,20 @@ VirtualKeyboard__initFields = (this_v) ->
     0
 VirtualKeyboard__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return VirtualKeyboard__initFields(this_v)
     0
 VirtualKeyboard__new_0 = ->
     VirtualKeyboard__clinit()
     this_v = jnew(jcid_VirtualKeyboard, jsize_VirtualKeyboard)
     VirtualKeyboard__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-VirtualKeyboard__m_onEvent_1__pO = (this_v, p_eventObject) ->
+VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_VirtualKeyboard(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this_v)
     return 0
     0
-VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO = (this_v, p_virtualKeyboardEvent) ->
+VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = (this_v, p_virtualKeyboardEvent) ->
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
     return 0
     0

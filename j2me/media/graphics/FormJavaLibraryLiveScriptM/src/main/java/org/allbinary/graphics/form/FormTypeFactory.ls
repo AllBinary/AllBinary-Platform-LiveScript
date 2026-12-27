@@ -28,35 +28,33 @@ FormTypeFactory__sset_instance = (v) ->
     return v
     0
 FormTypeFactory__clinit = ->
+    if (FormTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_FormTypeFactory)
     if (FormTypeFactory__sinit != 0) then return 0
     FormTypeFactory__sinit := 1
-    Object__clinit()
-    FormTypeFactory__sv_instance := FormTypeFactory__new_0()
+    try
+        Object__clinit()
+        FormTypeFactory__sv_instance := FormTypeFactory__new_0()
+    catch jx_clinit
+        FormTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FormTypeFactory__initFields = (this_v) ->
     FormTypeFactory__uset_UNK(this_v, jr_str(jr_lit("jls_133000fd51d0a916")))
-    if (jexc != 0) then return 0
     FormTypeFactory__uset_NULL_FORM_TYPE(this_v, FormType__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FormTypeFactory__uset_TEMP_HORIZONTAL_FORM(this_v, FormType__new_1(jr_str(jr_lit("jls_7b1ad1d756a1fd60"))))
-    if (jexc != 0) then return 0
     FormTypeFactory__uset_HORIZONTAL_FORM(this_v, FormType__new_1(jr_str(jr_lit("jls_eb0f285ae9e00d20"))))
-    if (jexc != 0) then return 0
     FormTypeFactory__uset_VERTICAL_CENTER_FORM(this_v, FormType__new_1(jr_str(jr_lit("jls_66115f7b2b3ef46e"))))
-    if (jexc != 0) then return 0
     return 0
     0
 FormTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FormTypeFactory__initFields(this_v)
     0
 FormTypeFactory__new_0 = ->
     FormTypeFactory__clinit()
     this_v = jnew(jcid_FormTypeFactory, jsize_FormTypeFactory)
     FormTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FormTypeFactory__s_getInstance_0 = ->
@@ -66,7 +64,6 @@ FormTypeFactory__s_getInstance_0 = ->
     0
 FormTypeFactory__m_getFormType_0 = (this_v) ->
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_formType = 0
     if (jm_isPortrait_0(l_displayInfo) != 0)
         l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM(this_v)

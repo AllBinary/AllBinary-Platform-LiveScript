@@ -19,8 +19,14 @@
 # jabstract MenuListener close_0
 MenuListener__sinit = 0
 MenuListener__clinit = ->
+    if (MenuListener__sinit == 2) then return jr_clinitErroneous(jcid_MenuListener)
     if (MenuListener__sinit != 0) then return 0
     MenuListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MenuListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

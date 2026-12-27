@@ -28,10 +28,15 @@ BottomLimiter__sset_instance = (v) ->
     return v
     0
 BottomLimiter__clinit = ->
+    if (BottomLimiter__sinit == 2) then return jr_clinitErroneous(jcid_BottomLimiter)
     if (BottomLimiter__sinit != 0) then return 0
     BottomLimiter__sinit := 1
-    Object__clinit()
-    BottomLimiter__sv_instance := BottomLimiter__new_0()
+    try
+        Object__clinit()
+        BottomLimiter__sv_instance := BottomLimiter__new_0()
+    catch jx_clinit
+        BottomLimiter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BottomLimiter__initFields = (this_v) ->
@@ -44,7 +49,6 @@ BottomLimiter__s_getInstance_0 = ->
     0
 BottomLimiter__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BottomLimiter__initFields(this_v)
     return 0
     0
@@ -52,7 +56,6 @@ BottomLimiter__new_0 = ->
     BottomLimiter__clinit()
     this_v = jnew(jcid_BottomLimiter, jsize_BottomLimiter)
     BottomLimiter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BottomLimiter__m_init_2__pII = (this_v, p_lower, p_higher) ->
@@ -64,15 +67,12 @@ BottomLimiter__m_init_2__pII = (this_v, p_lower, p_higher) ->
     0
 BottomLimiter__m_update_0 = (this_v) ->
     l_displayInfo = DisplayInfoSingleton__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_gameAdState = jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if (jm_isShowingAt_0(l_gameAdState) != 0)
         BottomLimiter__uset_deltaY(this_v, BottomLimiter__uget_higher(this_v))
     else
         BottomLimiter__uset_deltaY(this_v, BottomLimiter__uget_lower(this_v))
     BottomLimiter__uset_bottom(this_v, ji((jm_getLastHeight_0(l_displayInfo) - BottomLimiter__uget_deltaY(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 BottomLimiter__m_getDeltaY_0 = (this_v) ->

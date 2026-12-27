@@ -17,9 +17,14 @@
 # jclass NullAI extends ArtificialIntelligence
 NullAI__sinit = 0
 NullAI__clinit = ->
+    if (NullAI__sinit == 2) then return jr_clinitErroneous(jcid_NullAI)
     if (NullAI__sinit != 0) then return 0
     NullAI__sinit := 1
-    ArtificialIntelligence__clinit()
+    try
+        ArtificialIntelligence__clinit()
+    catch jx_clinit
+        NullAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullAI__initFields = (this_v) ->
@@ -27,7 +32,6 @@ NullAI__initFields = (this_v) ->
     0
 NullAI__init_0 = (this_v) ->
     ArtificialIntelligence__init_0(this_v)
-    if (jexc != 0) then return 0
     NullAI__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ NullAI__new_0 = ->
     NullAI__clinit()
     this_v = jnew(jcid_NullAI, jsize_NullAI)
     NullAI__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+NullAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     return 0
     0

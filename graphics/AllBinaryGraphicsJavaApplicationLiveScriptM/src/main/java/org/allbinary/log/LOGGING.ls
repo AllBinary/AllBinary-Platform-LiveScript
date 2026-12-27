@@ -218,29 +218,34 @@ LOGGING__sset_WINDOWEVENT = (v) ->
     return v
     0
 LOGGING__clinit = ->
+    if (LOGGING__sinit == 2) then return jr_clinitErroneous(jcid_LOGGING)
     if (LOGGING__sinit != 0) then return 0
     LOGGING__sinit := 1
-    Object__clinit()
-    LOGGING__sv_logging := BasicArrayListD__new_0()
-    LOGGING__sv_GRAPHICSPAINT := LOGGING__new_1(jr_str(jr_lit("jls_4ba80c6d2c204c70")))
-    LOGGING__sv_GRAPHICSCREATION := LOGGING__new_1(jr_str(jr_lit("jls_aff97b3089c037ec")))
-    LOGGING__sv_GRAPHICSDELETION := LOGGING__new_1(jr_str(jr_lit("jls_e891c2cb98489816")))
-    LOGGING__sv_LOADINGERROR := LOGGING__new_1(jr_str(jr_lit("jls_24567674b93b26bf")))
-    LOGGING__sv_MENUEVENT := LOGGING__new_1(jr_str(jr_lit("jls_f46de245cab3e166")))
-    LOGGING__sv_MOUSEEVENT := LOGGING__new_1(jr_str(jr_lit("jls_481486b60a285c99")))
-    LOGGING__sv_KEYEVENT := LOGGING__new_1(jr_str(jr_lit("jls_df97b5b0f97bd545")))
-    LOGGING__sv_ACTIONEVENT := LOGGING__new_1(jr_str(jr_lit("jls_5644bf1433814a50")))
-    LOGGING__sv_ADJUSTMENTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_c59fd6c00ccc93dc")))
-    LOGGING__sv_COMPONENTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6bafbccfe1d35336")))
-    LOGGING__sv_CONTAINEREVENT := LOGGING__new_1(jr_str(jr_lit("jls_654926ab01eff28b")))
-    LOGGING__sv_FOCUSEVENT := LOGGING__new_1(jr_str(jr_lit("jls_9511020c3b827cd0")))
-    LOGGING__sv_HIERARCHYEVENT := LOGGING__new_1(jr_str(jr_lit("jls_c752d22a6e92be60")))
-    LOGGING__sv_INPUTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_2527e67f849d9f70")))
-    LOGGING__sv_INVOCATIONEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6d7c51e74fd9b622")))
-    LOGGING__sv_ITEMEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6080cfc68517e122")))
-    LOGGING__sv_PAINTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_15552dbacb79171b")))
-    LOGGING__sv_TEXTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_d1349669c7e37886")))
-    LOGGING__sv_WINDOWEVENT := LOGGING__new_1(jr_str(jr_lit("jls_f488503f6d39da44")))
+    try
+        Object__clinit()
+        LOGGING__sv_logging := BasicArrayListD__new_0()
+        LOGGING__sv_GRAPHICSPAINT := LOGGING__new_1(jr_str(jr_lit("jls_4ba80c6d2c204c70")))
+        LOGGING__sv_GRAPHICSCREATION := LOGGING__new_1(jr_str(jr_lit("jls_aff97b3089c037ec")))
+        LOGGING__sv_GRAPHICSDELETION := LOGGING__new_1(jr_str(jr_lit("jls_e891c2cb98489816")))
+        LOGGING__sv_LOADINGERROR := LOGGING__new_1(jr_str(jr_lit("jls_24567674b93b26bf")))
+        LOGGING__sv_MENUEVENT := LOGGING__new_1(jr_str(jr_lit("jls_f46de245cab3e166")))
+        LOGGING__sv_MOUSEEVENT := LOGGING__new_1(jr_str(jr_lit("jls_481486b60a285c99")))
+        LOGGING__sv_KEYEVENT := LOGGING__new_1(jr_str(jr_lit("jls_df97b5b0f97bd545")))
+        LOGGING__sv_ACTIONEVENT := LOGGING__new_1(jr_str(jr_lit("jls_5644bf1433814a50")))
+        LOGGING__sv_ADJUSTMENTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_c59fd6c00ccc93dc")))
+        LOGGING__sv_COMPONENTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6bafbccfe1d35336")))
+        LOGGING__sv_CONTAINEREVENT := LOGGING__new_1(jr_str(jr_lit("jls_654926ab01eff28b")))
+        LOGGING__sv_FOCUSEVENT := LOGGING__new_1(jr_str(jr_lit("jls_9511020c3b827cd0")))
+        LOGGING__sv_HIERARCHYEVENT := LOGGING__new_1(jr_str(jr_lit("jls_c752d22a6e92be60")))
+        LOGGING__sv_INPUTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_2527e67f849d9f70")))
+        LOGGING__sv_INVOCATIONEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6d7c51e74fd9b622")))
+        LOGGING__sv_ITEMEVENT := LOGGING__new_1(jr_str(jr_lit("jls_6080cfc68517e122")))
+        LOGGING__sv_PAINTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_15552dbacb79171b")))
+        LOGGING__sv_TEXTEVENT := LOGGING__new_1(jr_str(jr_lit("jls_d1349669c7e37886")))
+        LOGGING__sv_WINDOWEVENT := LOGGING__new_1(jr_str(jr_lit("jls_f488503f6d39da44")))
+    catch jx_clinit
+        LOGGING__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LOGGING__initFields = (this_v) ->
@@ -249,18 +254,15 @@ LOGGING__initFields = (this_v) ->
 LOGGING__init_1 = (this_v, p_value) ->
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LOGGING__initFields(this_v)
     LOGGING__uset_name(this_v, l_value)
     jm_add_1__hS(LOGGING__sget_logging(), l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 LOGGING__new_1 = (p_value) ->
     LOGGING__clinit()
     this_v = jnew(jcid_LOGGING, jsize_LOGGING)
     LOGGING__init_1(this_v, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
 LOGGING__s_contains_1__pO = (p_logType) ->

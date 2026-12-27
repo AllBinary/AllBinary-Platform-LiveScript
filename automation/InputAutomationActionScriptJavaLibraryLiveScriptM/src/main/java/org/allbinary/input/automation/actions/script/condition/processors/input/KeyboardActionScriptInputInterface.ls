@@ -28,8 +28,14 @@
 # jabstract KeyboardActionScriptInputInterface log_0
 KeyboardActionScriptInputInterface__sinit = 0
 KeyboardActionScriptInputInterface__clinit = ->
+    if (KeyboardActionScriptInputInterface__sinit == 2) then return jr_clinitErroneous(jcid_KeyboardActionScriptInputInterface)
     if (KeyboardActionScriptInputInterface__sinit != 0) then return 0
     KeyboardActionScriptInputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        KeyboardActionScriptInputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -27,10 +27,15 @@ TsUtil__sset_instance = (v) ->
     return v
     0
 TsUtil__clinit = ->
+    if (TsUtil__sinit == 2) then return jr_clinitErroneous(jcid_TsUtil)
     if (TsUtil__sinit != 0) then return 0
     TsUtil__sinit := 1
-    Object__clinit()
-    TsUtil__sv_instance := TsUtil__new_0()
+    try
+        Object__clinit()
+        TsUtil__sv_instance := TsUtil__new_0()
+    catch jx_clinit
+        TsUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TsUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ TsUtil__initFields = (this_v) ->
     0
 TsUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TsUtil__initFields(this_v)
     0
 TsUtil__new_0 = ->
     TsUtil__clinit()
     this_v = jnew(jcid_TsUtil, jsize_TsUtil)
     TsUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TsUtil__s_getInstance_0 = ->
@@ -53,28 +56,25 @@ TsUtil__s_getInstance_0 = ->
     return TsUtil__sget_instance()
     return 0
     0
-TsUtil__m_hashCode_1__pO = (this_v, p_anyType) ->
+TsUtil__m_hashCode_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return jm_hashCode_0(l_anyType)
     return 0
     0
-TsUtil__m_waitFor_2__pOL = (this_v, p_any, p_timeoutMillis) ->
+TsUtil__m_waitFor_2__pOL__xAny_long = (this_v, p_any, p_timeoutMillis) ->
     l_any = p_any
     l_timeoutMillis = p_timeoutMillis
     l_anyType = l_any
     jm_wait_1__hL(l_anyType, l_timeoutMillis)
-    if (jexc != 0) then return 0
     return 0
     0
-TsUtil__m_getRecord_2__pOI = (this_v, p_anyType, p_recordId) ->
+TsUtil__m_getRecord_2__pOI__xAny_int = (this_v, p_anyType, p_recordId) ->
     l_anyType = p_anyType
     l_recordId = p_recordId
     l_recordStore = l_anyType
     l_data = 0
     l_data = jr_newArray(jm_getRecordSize_1__hI(l_recordStore, l_recordId))
-    if (jexc != 0) then return 0
-    jm_getRecord_3__hIAI(l_recordStore, l_recordId, l_data, 0)
-    if (jexc != 0) then return 0
+    jm_getRecord_3__hIAI__xint_byteA_int(l_recordStore, l_recordId, l_data, 0)
     return (if ((if (jr_alen(l_data) < 1) then 1 else 0) != 0) then jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0()) else l_data)
     return 0
     0
@@ -90,10 +90,10 @@ TsUtil__m_equalIgnoreCase_2__pSS = (this_v, p_a, p_b) ->
     return jm_equalsIgnoreCase_1__hS(l_a, l_b)
     return 0
     0
-TsUtil__m_equalsNotstring_2__pOO = (this_v, p_anyType, p_object2) ->
+TsUtil__m_equalsNotstring_2__pOO__xAny_Any = (this_v, p_anyType, p_object2) ->
     l_anyType = p_anyType
     l_object2 = p_object2
-    return jm_equals_1__hO(l_anyType, l_object2)
+    return jm_equals_1__hO__xAny(l_anyType, l_object2)
     return 0
     0
 TsUtil__m_toNumberFromChar_1__pC = (this_v, p_value) ->
@@ -111,7 +111,7 @@ TsUtil__m_getByteArray_1__pS = (this_v, p_string) ->
     return jm_getBytes_0(l_string)
     return 0
     0
-TsUtil__m_isItemListener_1__pO = (this_v, p_owner) ->
+TsUtil__m_isItemListener_1__pO__xDisplayable = (this_v, p_owner) ->
     l_owner = p_owner
     if (jisa(jclass(l_owner), jcid_Form) != 0)
         return 1
@@ -119,13 +119,12 @@ TsUtil__m_isItemListener_1__pO = (this_v, p_owner) ->
         return 0
     return 0
     0
-TsUtil__m_printAvailableMethods_1__pO = (this_v, p_anyType) ->
+TsUtil__m_printAvailableMethods_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     return 0
     0
 TsUtil__m_gc_0 = (this_v) ->
     System__s_gc_0()
-    if (jexc != 0) then return 0
     return 0
     0
 

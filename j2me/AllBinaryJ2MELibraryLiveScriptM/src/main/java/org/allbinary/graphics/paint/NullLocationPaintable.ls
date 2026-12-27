@@ -27,10 +27,15 @@ NullLocationPaintable__sset_instanceC = (v) ->
     return v
     0
 NullLocationPaintable__clinit = ->
+    if (NullLocationPaintable__sinit == 2) then return jr_clinitErroneous(jcid_NullLocationPaintable)
     if (NullLocationPaintable__sinit != 0) then return 0
     NullLocationPaintable__sinit := 1
-    LocationPaintable__clinit()
-    NullLocationPaintable__sv_instanceC := NullLocationPaintable__new_0()
+    try
+        LocationPaintable__clinit()
+        NullLocationPaintable__sv_instanceC := NullLocationPaintable__new_0()
+    catch jx_clinit
+        NullLocationPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullLocationPaintable__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullLocationPaintable__initFields = (this_v) ->
     0
 NullLocationPaintable__init_0 = (this_v) ->
     LocationPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullLocationPaintable__initFields(this_v)
     0
 NullLocationPaintable__new_0 = ->
     NullLocationPaintable__clinit()
     this_v = jnew(jcid_NullLocationPaintable, jsize_NullLocationPaintable)
     NullLocationPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullLocationPaintable__s_getInstance_0 = ->

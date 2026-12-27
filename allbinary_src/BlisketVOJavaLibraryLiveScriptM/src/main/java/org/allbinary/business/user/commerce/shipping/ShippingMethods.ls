@@ -18,35 +18,34 @@
 # jfield ShippingMethods logUtil commonStrings shippingVector defaultShippingMethodInterface
 ShippingMethods__sinit = 0
 ShippingMethods__clinit = ->
+    if (ShippingMethods__sinit == 2) then return jr_clinitErroneous(jcid_ShippingMethods)
     if (ShippingMethods__sinit != 0) then return 0
     ShippingMethods__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ShippingMethods__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingMethods__initFields = (this_v) ->
     ShippingMethods__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ShippingMethods__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ShippingMethods__init_2 = (this_v, p_abeClientInformation, p_storeFrontInterface) ->
     l_abeClientInformation = p_abeClientInformation
     l_storeFrontInterface = p_storeFrontInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ShippingMethods__initFields(this_v)
     ShippingMethods__uset_defaultShippingMethodInterface(this_v, jm_getDefaultInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)))
-    if (jexc != 0) then return 0
     ShippingMethods__uset_shippingVector(this_v, jm_getInstance_0(ShippingMethodsFactory__new_2(l_abeClientInformation, l_storeFrontInterface)))
-    if (jexc != 0) then return 0
     return 0
     0
 ShippingMethods__new_2 = (p_abeClientInformation, p_storeFrontInterface) ->
     ShippingMethods__clinit()
     this_v = jnew(jcid_ShippingMethods, jsize_ShippingMethods)
     ShippingMethods__init_2(this_v, p_abeClientInformation, p_storeFrontInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 ShippingMethods__m_get_0 = (this_v) ->
@@ -57,23 +56,17 @@ ShippingMethods__m_getShippingInterface_1__pS = (this_v, p_name) ->
     l_name = p_name
     l_shipping = 0
     l_size = jm_size_0(ShippingMethods__uget_shippingVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70384 = 1
+    jfirst_N70500 = 1
     loop
-        if (!(jfirst_N70384 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70384 = 0
+        if (!(jfirst_N70500 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70500 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_shipping = jm_get_1__hI(ShippingMethods__uget_shippingVector(this_v), l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(l_name, jm_getName_0(l_shipping)) == 0) then 1 else 0) != 0) then return l_shipping
-    if (jexc != 0) then return 0
     l_error = jr_concat(jr_str(jr_lit("jls_da558afb5a53924d")), l_name)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(ShippingMethods__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingMethods__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_704f0042342c9707")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SHIPPINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_ShippingMethods_String(ShippingMethods__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingMethods__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_704f0042342c9707")))
     jthrow(Exception__new_1(l_error))
-    if (jexc != 0) then return 0
     return 0
     0
 ShippingMethods__m_getDefault_0 = (this_v) ->

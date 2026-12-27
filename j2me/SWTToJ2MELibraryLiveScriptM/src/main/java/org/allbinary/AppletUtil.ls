@@ -27,10 +27,15 @@ AppletUtil__sset_applet = (v) ->
     return v
     0
 AppletUtil__clinit = ->
+    if (AppletUtil__sinit == 2) then return jr_clinitErroneous(jcid_AppletUtil)
     if (AppletUtil__sinit != 0) then return 0
     AppletUtil__sinit := 1
-    Object__clinit()
-    AppletUtil__sv_applet := 0
+    try
+        Object__clinit()
+        AppletUtil__sv_applet := 0
+    catch jx_clinit
+        AppletUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AppletUtil__initFields = (this_v) ->
@@ -38,7 +43,6 @@ AppletUtil__initFields = (this_v) ->
     0
 AppletUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AppletUtil__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ AppletUtil__new_0 = ->
     AppletUtil__clinit()
     this_v = jnew(jcid_AppletUtil, jsize_AppletUtil)
     AppletUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AppletUtil__s_setApplet_0 = ->

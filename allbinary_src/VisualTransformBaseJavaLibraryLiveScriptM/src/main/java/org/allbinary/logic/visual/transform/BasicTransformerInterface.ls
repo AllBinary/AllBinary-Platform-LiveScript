@@ -23,8 +23,14 @@
 # jabstract BasicTransformerInterface translate_1
 BasicTransformerInterface__sinit = 0
 BasicTransformerInterface__clinit = ->
+    if (BasicTransformerInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicTransformerInterface)
     if (BasicTransformerInterface__sinit != 0) then return 0
     BasicTransformerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicTransformerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

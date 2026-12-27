@@ -40,8 +40,14 @@
 # jabstract TransactionResultInterface getException7_0
 TransactionResultInterface__sinit = 0
 TransactionResultInterface__clinit = ->
+    if (TransactionResultInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransactionResultInterface)
     if (TransactionResultInterface__sinit != 0) then return 0
     TransactionResultInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransactionResultInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

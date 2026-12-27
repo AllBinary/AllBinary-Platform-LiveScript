@@ -18,110 +18,91 @@
 # jfield InventoryEntity logUtil basicItemData tableName
 InventoryEntity__sinit = 0
 InventoryEntity__clinit = ->
+    if (InventoryEntity__sinit == 2) then return jr_clinitErroneous(jcid_InventoryEntity)
     if (InventoryEntity__sinit != 0) then return 0
     InventoryEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        InventoryEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventoryEntity__initFields = (this_v) ->
     InventoryEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InventoryEntity__uset_basicItemData(this_v, BasicItemData__s_getInstance_0())
-    if (jexc != 0) then return 0
     InventoryEntity__uset_tableName(this_v, jr_str(jr_lit("jls_f8e42f2acc07a9d4")))
-    if (jexc != 0) then return 0
     return 0
     0
 InventoryEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, InventoryDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     InventoryEntity__initFields(this_v)
     jm_setTableName_1__hS(this_v, InventoryEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 InventoryEntity__new_0 = ->
     InventoryEntity__clinit()
     this_v = jnew(jcid_InventoryEntity, jsize_InventoryEntity)
     InventoryEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-InventoryEntity__m_insert_1__pO = (this_v, p_values) ->
+InventoryEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    loop
-        AbSqlBean__m_insert_1__hO(this_v, l_values)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOU(InventoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(InventoryEntity__uget_commonStrings(this_v)), this_v, InventoryEntity__uget_INSERT(this_v))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InventoryEntity_String(InventoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(InventoryEntity__uget_commonStrings(this_v)), this_v, InventoryEntity__uget_INSERT(this_v))
+            break
+    catch jx_N76432
+        jr_caught(jx_N76432)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOUU(InventoryEntity__uget_logUtil(this_v), jgetf_FAILURE(InventoryEntity__uget_commonStrings(this_v)), this_v, InventoryEntity__uget_INSERT(this_v), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InventoryEntity_String_Exception(InventoryEntity__uget_logUtil(this_v), jgetf_FAILURE(InventoryEntity__uget_commonStrings(this_v)), this_v, InventoryEntity__uget_INSERT(this_v), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 InventoryEntity__m_delete_1__pS = (this_v, p_value) ->
     l_value = p_value
-    loop
-        AbSqlBean__m_deleteWhere_2__hSS(this_v, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)), l_value)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(InventoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(InventoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(InventoryEntity__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            AbSqlBean__m_deleteWhere_2__hSS(this_v, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)), l_value)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InventoryEntity_String(InventoryEntity__uget_logUtil(this_v), jgetf_SUCCESS(InventoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(InventoryEntity__uget_commonStrings(this_v)))
+            break
+    catch jx_N76789
+        jr_caught(jx_N76789)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(InventoryEntity__uget_logUtil(this_v), jgetf_FAILURE(InventoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(InventoryEntity__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_InventoryEntity_String_Exception(InventoryEntity__uget_logUtil(this_v), jgetf_FAILURE(InventoryEntity__uget_commonStrings(this_v)), this_v, jgetf_delete(InventoryEntity__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-InventoryEntity__m_getItems_1__pO = (this_v, p_storeFrontInterface) ->
+InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = (this_v, p_storeFrontInterface) ->
     l_storeFrontInterface = p_storeFrontInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(InventoryEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78332abfc81e17c1")), jm_getName_0(l_storeFrontInterface)), this_v, jr_str(jr_lit("jls_17aed68704acc77d")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_InventoryEntity_String(InventoryEntity__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_78332abfc81e17c1")), jm_getName_0(l_storeFrontInterface)), this_v, jr_str(jr_lit("jls_17aed68704acc77d")))
     l_itemVector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    l_itemHashMapVector = AbSqlBean__m_getRows_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_itemHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keysAndValues)
     l_size = jm_size_0(l_itemHashMapVector)
-    if (jexc != 0) then return 0
     l_i = 0
-    jfirst_N76006 = 1
+    jfirst_N77486 = 1
     loop
-        if (!(jfirst_N76006 != 0)) then l_i = ji((l_i + 1))
-        jfirst_N76006 = 0
+        if (!(jfirst_N77486 != 0)) then l_i = ji((l_i + 1))
+        jfirst_N77486 = 0
         if (!((if (l_i < l_size) then 1 else 0) != 0)) then break
         l_itemHashMap = jm_get_1__hI(l_itemHashMapVector, l_i)
-        if (jexc != 0) then break
         if ((if (l_itemHashMap != 0) then 1 else 0) != 0)
-            l_category = jm_get_1__hU(l_itemHashMap, jgetf_CATEGORY(InventoryEntity__uget_basicItemData(this_v)))
-            if (jexc != 0) then break
-            if ((if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_category)) != 0) && (jm_startsWith_1__hS(l_category, jm_getCategoryPath_0(l_storeFrontInterface)) != 0)) then 1 else 0) != 0)
-                jm_add_1__hO(l_itemVector, BasicItem__new_1(l_itemHashMap))
-                if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            l_category = jm_get_1__hS(l_itemHashMap, jgetf_CATEGORY(InventoryEntity__uget_basicItemData(this_v)))
+            if ((if ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_category)) != 0) && (jm_startsWith_1__hS(l_category, jm_getCategoryPath_0(l_storeFrontInterface)) != 0)) then 1 else 0) != 0) then jm_add_1__hO__xBasicItem(l_itemVector, BasicItem__new_1(l_itemHashMap))
     return l_itemVector
     return 0
     0
 InventoryEntity__m_getItem_1__pS = (this_v, p_id) ->
     l_id = p_id
     l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_keysAndValues, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)), l_id)
-    if (jexc != 0) then return 0
-    l_itemHashMap = AbSqlBean__m_getRow_1__hO(this_v, l_keysAndValues)
-    if (jexc != 0) then return 0
+    l_itemHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_keysAndValues)
     if ((if (l_itemHashMap != 0) then 1 else 0) != 0)
         return BasicItem__new_1(l_itemHashMap)
     else
@@ -135,146 +116,80 @@ InventoryEntity__m_getWeight_1__pS = (this_v, p_id) ->
     0
 InventoryEntity__m_createTableStatement_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(InventoryEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, InventoryEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_START(InventoryEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NUMBER(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_INBASKETS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_WEIGHT(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5ad11a4efb038cc6")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_ENABLE(EntryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_NEWORUSED(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SUMMARY(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DISTRIBUTOR(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_IDUSEDBYDISTRIBUTOR(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PRODUCEDBY(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PRODUCTIONDATE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_STARTPRODUCTIONDATE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DESCRIPTION(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_KEYWORDS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1__hU(l_stringBuffer, jgetf_CATEGORY(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jgetf_CATEGORY(InventoryEntity__uget_basicItemData(this_v)))
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_TYPE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SMALLIMAGE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MEDIUMIMAGE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_LARGEIMAGE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_TIMECREATED(EntryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PRICE(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5ad11a4efb038cc6")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COMMENT(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_CUSTOMS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DOWNLOADS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_GROUPS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_OPTIONS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PERMISSIONS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPECIALS(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(InventoryEntity__uget_sqlTypeStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_PRIMARY_KEY(InventoryEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_END(InventoryEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 InventoryEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
-InventoryEntity__m_update_1__pO = (this_v, p_updatedValues) ->
+InventoryEntity__m_update_1__pO__xHashMap = (this_v, p_updatedValues) ->
     l_updatedValues = p_updatedValues
-    AbSqlBean__m_updateWhere_3__hSOO(this_v, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)), jm_get_1__hS(l_updatedValues, jgetf_ID(InventoryEntity__uget_basicItemData(this_v))), l_updatedValues)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap(this_v, jgetf_ID(InventoryEntity__uget_basicItemData(this_v)), jm_get_1__hS(l_updatedValues, jgetf_ID(InventoryEntity__uget_basicItemData(this_v))), l_updatedValues)
     return 0
     0
 InventoryEntity__m_dropTable_0 = (this_v) ->
@@ -285,7 +200,6 @@ InventoryEntity__m_deleteWhere_2__pSS = (this_v, p_key, p_value) ->
     l_key = p_key
     l_value = p_value
     AbSqlBean__m_deleteWhere_2__hSS(this_v, l_key, l_value)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

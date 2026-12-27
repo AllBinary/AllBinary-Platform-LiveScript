@@ -17,8 +17,14 @@
 # jinterface BasicEventListenerInterface extends EventListenerInterface
 BasicEventListenerInterface__sinit = 0
 BasicEventListenerInterface__clinit = ->
+    if (BasicEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicEventListenerInterface)
     if (BasicEventListenerInterface__sinit != 0) then return 0
     BasicEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

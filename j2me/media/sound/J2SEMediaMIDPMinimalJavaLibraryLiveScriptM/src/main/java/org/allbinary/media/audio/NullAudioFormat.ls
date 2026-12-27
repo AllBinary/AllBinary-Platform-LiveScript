@@ -27,10 +27,15 @@ NullAudioFormat__sset_NULL_AUDIO_FORMAT = (v) ->
     return v
     0
 NullAudioFormat__clinit = ->
+    if (NullAudioFormat__sinit == 2) then return jr_clinitErroneous(jcid_NullAudioFormat)
     if (NullAudioFormat__sinit != 0) then return 0
     NullAudioFormat__sinit := 1
-    Object__clinit()
-    NullAudioFormat__sv_NULL_AUDIO_FORMAT := AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), 0.0, 0, 0, 0, 0.0, 0)
+    try
+        Object__clinit()
+        NullAudioFormat__sv_NULL_AUDIO_FORMAT := AudioFormat__new_7(jgetf_PCM_UNSIGNED(AudioFormat__sget_Encoding()), 0.0, 0, 0, 0, 0.0, 0)
+    catch jx_clinit
+        NullAudioFormat__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullAudioFormat__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullAudioFormat__initFields = (this_v) ->
     0
 NullAudioFormat__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullAudioFormat__initFields(this_v)
     0
 NullAudioFormat__new_0 = ->
     NullAudioFormat__clinit()
     this_v = jnew(jcid_NullAudioFormat, jsize_NullAudioFormat)
     NullAudioFormat__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

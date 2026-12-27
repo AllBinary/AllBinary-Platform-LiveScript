@@ -28,65 +28,57 @@ AbPath__sset_NETWORK_SEP = (v) ->
     return v
     0
 AbPath__clinit = ->
+    if (AbPath__sinit == 2) then return jr_clinitErroneous(jcid_AbPath)
     if (AbPath__sinit != 0) then return 0
     AbPath__sinit := 1
-    Object__clinit()
-    AbPath__sv_NETWORK_SEP := jr_str(jr_lit("jls_8f5d0fe5f68f7ea4"))
+    try
+        Object__clinit()
+        AbPath__sv_NETWORK_SEP := jr_str(jr_lit("jls_8f5d0fe5f68f7ea4"))
+    catch jx_clinit
+        AbPath__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbPath__initFields = (this_v) ->
     AbPath__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbPath__uset_abPathData(this_v, AbPathData__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbPath__uset_abPathUtil(this_v, PathUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbPath__uset_EMPTY_STRING(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     AbPath__uset_schema(this_v, AbPath__uget_EMPTY_STRING(this_v))
-    if (jexc != 0) then return 0
     AbPath__uset_path(this_v, AbPath__uget_EMPTY_STRING(this_v))
-    if (jexc != 0) then return 0
     AbPath__uset_nameP(this_v, AbPath__uget_EMPTY_STRING(this_v))
-    if (jexc != 0) then return 0
     AbPath__uset_hasSchemaP(this_v, 0)
-    if (jexc != 0) then return 0
     AbPath__uset_numberOfSeps(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 AbPath__s_createAbPath_0 = ->
     AbPath__clinit()
-    loop
-        l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        return AbPath__new_2(l_EMPTY_STRING, l_EMPTY_STRING)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return AbPath__new_2(l_EMPTY_STRING, l_EMPTY_STRING)
+            break
+    catch jx_N67001
+        jr_caught(jx_N67001)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_ex = jexc
         jexc := 0
         jthrow(RuntimeException__new_0())
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbPath__init_2 = (this_v, p_aPath, p_name) ->
     l_aPath = p_aPath
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbPath__initFields(this_v)
     l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_aPath)) != 0)
         AbPath__uset_schema(this_v, jm_getSchema_1__hS(this_v, l_aPath))
-        if (jexc != 0) then return 0
         AbPath__uset_nameP(this_v, l_name)
-        AbPath__uset_path(this_v, jm_adjustEnd_1__hS(AbPath__uget_abPathUtil(this_v), jm_adjust_1__hO(AbPath__uget_abPathUtil(this_v), jm_getPathFromPath_1__hS(this_v, l_aPath))))
-        if (jexc != 0) then return 0
+        AbPath__uset_path(this_v, jm_adjustEnd_1__hS(AbPath__uget_abPathUtil(this_v), jm_adjust_1__hS(AbPath__uget_abPathUtil(this_v), jm_getPathFromPath_1__hS(this_v, l_aPath))))
     else
         jm_init_0(this_v)
-        if (jexc != 0) then return 0
         if (jnot(jm_isEmpty_1__hS(l_stringValidationUtil, l_name)) != 0) then AbPath__uset_nameP(this_v, l_name)
     return 0
     0
@@ -94,20 +86,17 @@ AbPath__new_2 = (p_aPath, p_name) ->
     AbPath__clinit()
     this_v = jnew(jcid_AbPath, jsize_AbPath)
     AbPath__init_2(this_v, p_aPath, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 AbPath__m_init_0 = (this_v) ->
     AbPath__uset_schema(this_v, AbPath__uget_EMPTY_STRING(this_v))
     jm_setPath_1__hS(this_v, jgetf_SEPARATOR(AbPath__uget_abPathData(this_v)))
-    if (jexc != 0) then return 0
     AbPath__uset_nameP(this_v, AbPath__uget_EMPTY_STRING(this_v))
     return 0
     0
 AbPath__m_getSchema_1__pS = (this_v, p_aPath) ->
     l_aPath = p_aPath
     l_beginIndex = jm_indexOf_1__hS(l_aPath, jgetf_COLON(AbPath__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     if ((if (l_beginIndex >= 0) then 1 else 0) != 0)
         AbPath__uset_hasSchemaP(this_v, 1)
         return jm_substring_2__hII(l_aPath, 0, l_beginIndex)
@@ -122,25 +111,18 @@ AbPath__m_hasSchema_0 = (this_v) ->
 AbPath__m_getPathFromPath_1__pS = (this_v, p_aPath) ->
     l_aPath = p_aPath
     l_filePathData = FilePathData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_tempPath = l_aPath
     if (jnot(jm_hasSchema_0(this_v)) != 0)
         l_tempPath = jm_adjustStart_1__hS(AbPath__uget_abPathUtil(this_v), l_tempPath)
-        if (jexc != 0) then return 0
     else
         l_beginIndex = jm_indexOf_1__hS(l_tempPath, jgetf_COLON(AbPath__uget_commonSeps(this_v)))
-        if (jexc != 0) then return 0
         if ((if (l_beginIndex >= 0) then 1 else 0) != 0)
             l_beginIndex = ji((l_beginIndex + 1))
             while ((if (((if (jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(AbPath__uget_abPathData(this_v))) then 1 else 0) != 0) || ((if (jm_charAt_1__hI(l_tempPath, l_beginIndex) == jgetf_SEPARATORCHAR(l_filePathData)) then 1 else 0) != 0)) then 1 else 0) != 0)
                 l_beginIndex = ji((l_beginIndex + 1))
                 AbPath__uset_numberOfSeps(this_v, ji((AbPath__uget_numberOfSeps(this_v) + 1)))
-                if ((if (AbPath__uget_numberOfSeps(this_v) > 2) then 1 else 0) != 0)
-                    jthrow(Exception__new_1(jr_str(jr_lit("jls_9e302902bf72dd4c"))))
-                    if (jexc != 0) then break
-            if (jexc != 0) then return 0
+                if ((if (AbPath__uget_numberOfSeps(this_v) > 2) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_9e302902bf72dd4c"))))
             l_tempPath = jm_substring_2__hII(l_tempPath, l_beginIndex, jm_length_0(l_tempPath))
-            if (jexc != 0) then return 0
     return l_tempPath
     return 0
     0
@@ -155,38 +137,26 @@ AbPath__m_getName_0 = (this_v) ->
     0
 AbPath__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     if (jm_hasSchema_0(this_v) != 0)
         jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this_v))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, AbPath__sget_NETWORK_SEP())
-        if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getPath_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getPath_0(this_v))
     jm_append_1__hS(l_stringBuffer, AbPath__uget_nameP(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 AbPath__m_toFileSystemString_0 = (this_v) ->
     if (jm_hasSchema_0(this_v) != 0)
         l_filePathData = FilePathData__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, AbPath__uget_schema(this_v))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jgetf_COLON(AbPath__uget_commonSeps(this_v)))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jgetf_PATH_START(l_filePathData))
-        if (jexc != 0) then return 0
-        jm_append_1__hS(l_stringBuffer, FilePathUtil__s_adjust_1__hO(jm_getPath_0(this_v)))
-        if (jexc != 0) then return 0
+        jm_append_1__hS(l_stringBuffer, FilePathUtil__s_adjust_1__hS(jm_getPath_0(this_v)))
         jm_append_1__hS(l_stringBuffer, AbPath__uget_nameP(this_v))
-        if (jexc != 0) then return 0
         return jm_toString_0(l_stringBuffer)
     else
-        return jr_concat(FilePathUtil__s_adjust_1__hO(jm_getPath_0(this_v)), AbPath__uget_nameP(this_v))
+        return jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0(this_v)), AbPath__uget_nameP(this_v))
     return 0
     0
 AbPath__m_getPath_0 = (this_v) ->

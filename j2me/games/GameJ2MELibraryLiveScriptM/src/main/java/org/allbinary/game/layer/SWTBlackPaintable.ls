@@ -18,34 +18,34 @@
 # jfield SWTBlackPaintable basicSetColorUtil BLACK
 SWTBlackPaintable__sinit = 0
 SWTBlackPaintable__clinit = ->
+    if (SWTBlackPaintable__sinit == 2) then return jr_clinitErroneous(jcid_SWTBlackPaintable)
     if (SWTBlackPaintable__sinit != 0) then return 0
     SWTBlackPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        SWTBlackPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SWTBlackPaintable__initFields = (this_v) ->
     SWTBlackPaintable__uset_basicSetColorUtil(this_v, BasicColorSetUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     SWTBlackPaintable__uset_BLACK(this_v, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 SWTBlackPaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return SWTBlackPaintable__initFields(this_v)
     0
 SWTBlackPaintable__new_0 = ->
     SWTBlackPaintable__clinit()
     this_v = jnew(jcid_SWTBlackPaintable, jsize_SWTBlackPaintable)
     SWTBlackPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SWTBlackPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+SWTBlackPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_setBasicColorP_2__hOO(SWTBlackPaintable__uget_basicSetColorUtil(this_v), l_graphics, SWTBlackPaintable__uget_BLACK(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicColorP_2__hOO__xGraphics_BasicColor(SWTBlackPaintable__uget_basicSetColorUtil(this_v), l_graphics, SWTBlackPaintable__uget_BLACK(this_v))
     return 0
     0
 

@@ -28,21 +28,22 @@ TitleData__sset_instance = (v) ->
     return v
     0
 TitleData__clinit = ->
+    if (TitleData__sinit == 2) then return jr_clinitErroneous(jcid_TitleData)
     if (TitleData__sinit != 0) then return 0
     TitleData__sinit := 1
-    Object__clinit()
-    TitleData__sv_instance := TitleData__new_0()
+    try
+        Object__clinit()
+        TitleData__sv_instance := TitleData__new_0()
+    catch jx_clinit
+        TitleData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TitleData__initFields = (this_v) ->
     TitleData__uset_NAME(this_v, jr_str(jr_lit("jls_dd878cab7c9c3643")))
-    if (jexc != 0) then return 0
     TitleData__uset_TEXT(this_v, jr_str(jr_lit("jls_aeec389681a94d24")))
-    if (jexc != 0) then return 0
     TitleData__uset_VIEWNAMEKEY(this_v, jr_str(jr_lit("jls_4279965857964a69")))
-    if (jexc != 0) then return 0
     TitleData__uset_MAXLEN(this_v, 255)
-    if (jexc != 0) then return 0
     return 0
     0
 TitleData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ TitleData__s_getInstance_0 = ->
     0
 TitleData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TitleData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ TitleData__new_0 = ->
     TitleData__clinit()
     this_v = jnew(jcid_TitleData, jsize_TitleData)
     TitleData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

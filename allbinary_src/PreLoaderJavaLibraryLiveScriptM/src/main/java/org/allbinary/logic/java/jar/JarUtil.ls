@@ -18,9 +18,14 @@
 # jfield JarUtil jarURL
 JarUtil__sinit = 0
 JarUtil__clinit = ->
+    if (JarUtil__sinit == 2) then return jr_clinitErroneous(jcid_JarUtil)
     if (JarUtil__sinit != 0) then return 0
     JarUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        JarUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JarUtil__initFields = (this_v) ->
@@ -29,7 +34,6 @@ JarUtil__initFields = (this_v) ->
 JarUtil__init_1 = (this_v, p_jarURL) ->
     l_jarURL = p_jarURL
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     JarUtil__initFields(this_v)
     JarUtil__uset_jarURL(this_v, l_jarURL)
     return 0
@@ -38,58 +42,46 @@ JarUtil__new_1 = (p_jarURL) ->
     JarUtil__clinit()
     this_v = jnew(jcid_JarUtil, jsize_JarUtil)
     JarUtil__init_1(this_v, p_jarURL)
-    if (jexc != 0) then return 0
     return this_v
     0
 JarUtil__m_show_0 = (this_v) ->
     l_cache = jr_newArray(1024)
-    if (jexc != 0) then return 0
-    loop
-        l_conn = jm_openConnection_0(JarUtil__uget_jarURL(this_v))
-        if (jexc != 0) then break
-        l_jis = JarInputStream__new_1(jm_getInputStream_0(l_conn))
-        if (jexc != 0) then break
-        while (1 != 0)
-            l_entry = jm_getNextJarEntry_0(l_jis)
-            if (jexc != 0) then break
-            if ((if (l_entry != 0) then 1 else 0) != 0)
-                if (jnot(jm_isDirectory_0(l_entry)) != 0)
-                    l_offset = 0
-                    l_i = 0
-                    while ((if (((l_i = jm_read_3__hAII(l_jis, l_cache, l_offset, ji((jr_alen(l_cache) - l_offset))))) != ((0 - 1))) then 1 else 0) != 0)
-                        l_offset = ji((l_offset + l_i))
-                        if ((if (l_offset >= jr_alen(l_cache)) then 1 else 0) != 0)
-                            l_newcache = jr_newArray(ji((jr_alen(l_cache) + 1024)))
-                            if (jexc != 0) then break
-                            jr_arraycopy(l_cache, 0, l_newcache, 0, jr_alen(l_cache))
-                            if (jexc != 0) then break
-                            l_cache = l_newcache
-                    if (jexc != 0) then break
-                    l_tmp = jr_newArray(l_offset)
-                    if (jexc != 0) then break
-                    jr_arraycopy(l_cache, 0, l_tmp, 0, l_offset)
-                    if (jexc != 0) then break
-                    jr_println(jm_getName_0(l_entry))
-                    if (jexc != 0) then break
-            else
-                break
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_IOException)) != 0))
+    try
+        loop
+            l_conn = jm_openConnection_0(JarUtil__uget_jarURL(this_v))
+            l_jis = JarInputStream__new_1(jm_getInputStream_0(l_conn))
+            while (1 != 0)
+                l_entry = jm_getNextJarEntry_0(l_jis)
+                if ((if (l_entry != 0) then 1 else 0) != 0)
+                    if (jnot(jm_isDirectory_0(l_entry)) != 0)
+                        l_offset = 0
+                        l_i = 0
+                        while ((if (((l_i = jm_read_3__hAII__xbyteA_int_int(l_jis, l_cache, l_offset, ji((jr_alen(l_cache) - l_offset))))) != (0 - 1)) then 1 else 0) != 0)
+                            l_offset = ji((l_offset + l_i))
+                            if ((if (l_offset >= jr_alen(l_cache)) then 1 else 0) != 0)
+                                l_newcache = jr_newArray(ji((jr_alen(l_cache) + 1024)))
+                                jr_arraycopy(l_cache, 0, l_newcache, 0, jr_alen(l_cache))
+                                l_cache = l_newcache
+                        l_tmp = jr_newArray(l_offset)
+                        jr_arraycopy(l_cache, 0, l_tmp, 0, l_offset)
+                        jr_println(jm_getName_0(l_entry))
+                else
+                    break
+            break
+    catch jx_N67097
+        jr_caught(jx_N67097)
+    if ((jexc != 0) && ((jr_catch(jcid_IOException) != 0)))
         l_ex = jexc
         jexc := 0
         jr_eprintln(jr_strOf(l_ex))
-        if (jexc != 0) then return 0
         jm_printStackTrace_0(l_ex)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 JarUtil__s_main_1__pA = (p_args) ->
     JarUtil__clinit()
     l_args = p_args
     jm_show_0(JarUtil__new_1(URL__new_1(jr_str(jr_lit("jls_efff09eba0a35006")))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

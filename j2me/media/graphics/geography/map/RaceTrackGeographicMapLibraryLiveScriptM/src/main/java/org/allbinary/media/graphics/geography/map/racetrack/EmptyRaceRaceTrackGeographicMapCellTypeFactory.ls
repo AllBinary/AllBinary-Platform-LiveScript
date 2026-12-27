@@ -27,10 +27,15 @@ EmptyRaceRaceTrackGeographicMapCellTypeFactory__sset_instanceC = (v) ->
     return v
     0
 EmptyRaceRaceTrackGeographicMapCellTypeFactory__clinit = ->
+    if (EmptyRaceRaceTrackGeographicMapCellTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_EmptyRaceRaceTrackGeographicMapCellTypeFactory)
     if (EmptyRaceRaceTrackGeographicMapCellTypeFactory__sinit != 0) then return 0
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__sinit := 1
-    RaceTrackGeographicMapCellTypeFactory__clinit()
-    EmptyRaceRaceTrackGeographicMapCellTypeFactory__sv_instanceC := EmptyRaceRaceTrackGeographicMapCellTypeFactory__new_0()
+    try
+        RaceTrackGeographicMapCellTypeFactory__clinit()
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory__sv_instanceC := EmptyRaceRaceTrackGeographicMapCellTypeFactory__new_0()
+    catch jx_clinit
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmptyRaceRaceTrackGeographicMapCellTypeFactory__initFields = (this_v) ->
@@ -43,14 +48,10 @@ EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = ->
     0
 EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = (this_v) ->
     RaceTrackGeographicMapCellTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__initFields(this_v)
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE(this_v, RaceTrackGeographicMapCellType__new_4(jgetf_EMPTY(l_commonStrings), 0, jgetf_MAX_NODE_COST(PathFindingNodeCostInfoData__s_getInstance_0()), 1))
-    if (jexc != 0) then return 0
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE(this_v, RaceTrackGeographicMapCellType__new_4(jr_str(jr_lit("jls_fa72c2cb6011c89f")), 19, 1, 0))
-    if (jexc != 0) then return 0
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE(this_v, EmptyRaceRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE(this_v))
     return 0
     0
@@ -58,7 +59,6 @@ EmptyRaceRaceTrackGeographicMapCellTypeFactory__new_0 = ->
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__clinit()
     this_v = jnew(jcid_EmptyRaceRaceTrackGeographicMapCellTypeFactory, jsize_EmptyRaceRaceTrackGeographicMapCellTypeFactory)
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

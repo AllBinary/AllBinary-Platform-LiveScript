@@ -41,8 +41,14 @@
 # jabstract TransformInfoInterface isChild_0
 TransformInfoInterface__sinit = 0
 TransformInfoInterface__clinit = ->
+    if (TransformInfoInterface__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoInterface)
     if (TransformInfoInterface__sinit != 0) then return 0
     TransformInfoInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TransformInfoInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,62 +18,58 @@
 # jfield GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
 GameInput__sinit = 0
 GameInput__clinit = ->
+    if (GameInput__sinit == 2) then return jr_clinitErroneous(jcid_GameInput)
     if (GameInput__sinit != 0) then return 0
     GameInput__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInput__initFields = (this_v) ->
     GameInput__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     GameInput__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GameInput__init_2 = (this_v, p_gameKeyEventList, p_removalGameKeyEventList) ->
     l_gameKeyEventList = p_gameKeyEventList
     l_removalGameKeyEventList = p_removalGameKeyEventList
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInput__initFields(this_v)
     GameInput__uset_gameKeyEventList(this_v, l_gameKeyEventList)
     GameInput__uset_removalGameKeyEventList(this_v, l_removalGameKeyEventList)
-    GameInput__uset_isRemoveDuplicateKeyPresses(this_v, jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_REMOVE_DUPLICATE_KEY_PRESSES(InputFeatureFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
+    GameInput__uset_isRemoveDuplicateKeyPresses(this_v, jm_isFeature_1__hO__xInputFeature(Features__s_getInstance_0(), jgetf_REMOVE_DUPLICATE_KEY_PRESSES(InputFeatureFactory__s_getInstance_0())))
     return 0
     0
 GameInput__new_2 = (p_gameKeyEventList, p_removalGameKeyEventList) ->
     GameInput__clinit()
     this_v = jnew(jcid_GameInput, jsize_GameInput)
     GameInput__init_2(this_v, p_gameKeyEventList, p_removalGameKeyEventList)
-    if (jexc != 0) then return 0
     return this_v
     0
-GameInput__m_add_1__pO = (this_v, p_gameKeyEvent) ->
+GameInput__m_add_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
-    if ((if ((GameInput__uget_isRemoveDuplicateKeyPresses(this_v) != 0) && (jm_contains_1__hO(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent) != 0)) then 1 else 0) != 0) then return 0
+    if ((if ((GameInput__uget_isRemoveDuplicateKeyPresses(this_v) != 0) && (jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent) != 0)) then 1 else 0) != 0) then return 0
     if ((if (l_gameKeyEvent != 0) then 1 else 0) != 0)
-        jm_add_1__hO(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent)
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList(this_v), l_gameKeyEvent)
     else
-        jm_putF_3__hSOS(GameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_ee8277e1d312862f")), this_v, jgetf_ADD(GameInput__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GameInput_String(GameInput__uget_logUtil(this_v), jr_str(jr_lit("jls_ee8277e1d312862f")), this_v, jgetf_ADD(GameInput__uget_commonStrings(this_v)))
     return 0
     0
-GameInput__m_addForRemoval_1__pO = (this_v, p_gameKeyEvent) ->
+GameInput__m_addForRemoval_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
-    jm_add_1__hO(GameInput__uget_removalGameKeyEventList(this_v), l_gameKeyEvent)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this_v), l_gameKeyEvent)
     return 0
     0
-GameInput__m_isForRemoval_1__pO = (this_v, p_gameKeyEvent) ->
+GameInput__m_isForRemoval_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
-    return jm_contains_1__hO(GameInput__uget_removalGameKeyEventList(this_v), l_gameKeyEvent)
+    return jm_contains_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList(this_v), l_gameKeyEvent)
     return 0
     0
 GameInput__m_clear_0 = (this_v) ->
     jm_clear_0(GameInput__uget_gameKeyEventList(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInput__m_removeNonAIInputGameKeyEvents_0 = (this_v) ->
@@ -85,18 +81,13 @@ GameInput__m_removeNonAIInputGameKeyEvents_0 = (this_v) ->
         jfirst_N69046 = 0
         if (!((if ((l_index = ji(l_index - 1)) >= 0) then 1 else 0) != 0)) then break
         l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index)
-        if (jexc != 0) then break
-        if ((if (jm_getSourceId_0(l_gameKeyEvent) != 1) then 1 else 0) != 0)
-            jm_removeAt_1__hI(l_list, l_index)
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if ((if (jm_getSourceId_0(l_gameKeyEvent) != 1) then 1 else 0) != 0) then jm_removeAt_1__hI(l_list, l_index)
     return 0
     0
 GameInput__m_update_0 = (this_v) ->
     l_removeList = GameInput__uget_removalGameKeyEventList(this_v)
     l_list = GameInput__uget_gameKeyEventList(this_v)
     l_size = jm_size_0(l_removeList)
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N69389 = 1
     loop
@@ -104,19 +95,13 @@ GameInput__m_update_0 = (this_v) ->
         jfirst_N69389 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_anyType = jr_aget(jgetf_objectArray(l_removeList), l_index)
-        if (jexc != 0) then break
         l_index2 = jm_size_0(l_list)
         jfirst_N69452 = 1
         loop
             jfirst_N69452 = 0
             if (!((if ((l_index2 = ji(l_index2 - 1)) >= 0) then 1 else 0) != 0)) then break
-            if ((if (jr_aget(jgetf_objectArray(l_list), l_index2) == l_anyType) then 1 else 0) != 0)
-                jm_removeAt_1__hI(l_list, l_index2)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+            if ((if (jr_aget(jgetf_objectArray(l_list), l_index2) == l_anyType) then 1 else 0) != 0) then jm_removeAt_1__hI(l_list, l_index2)
     jm_clear_0(l_removeList)
-    if (jexc != 0) then return 0
     return 0
     0
 GameInput__m_getRemovalGameKeyEventList_0 = (this_v) ->

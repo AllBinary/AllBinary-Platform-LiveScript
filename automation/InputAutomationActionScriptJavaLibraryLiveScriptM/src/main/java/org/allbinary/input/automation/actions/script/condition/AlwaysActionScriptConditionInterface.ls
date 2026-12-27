@@ -20,8 +20,14 @@
 # jabstract AlwaysActionScriptConditionInterface log_0
 AlwaysActionScriptConditionInterface__sinit = 0
 AlwaysActionScriptConditionInterface__clinit = ->
+    if (AlwaysActionScriptConditionInterface__sinit == 2) then return jr_clinitErroneous(jcid_AlwaysActionScriptConditionInterface)
     if (AlwaysActionScriptConditionInterface__sinit != 0) then return 0
     AlwaysActionScriptConditionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AlwaysActionScriptConditionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

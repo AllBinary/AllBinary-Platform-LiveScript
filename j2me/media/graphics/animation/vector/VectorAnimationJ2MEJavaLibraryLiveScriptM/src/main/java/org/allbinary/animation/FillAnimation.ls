@@ -4,9 +4,14 @@
 # jfield FillAnimation pixelBuffer width height
 FillAnimation__sinit = 0
 FillAnimation__clinit = ->
+    if (FillAnimation__sinit == 2) then return jr_clinitErroneous(jcid_FillAnimation)
     if (FillAnimation__sinit != 0) then return 0
     FillAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        FillAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FillAnimation__initFields = (this_v) ->
@@ -18,7 +23,6 @@ FillAnimation__init_4 = (this_v, p_pixelBuffer, p_width, p_height, p_animationBe
     l_height = p_height
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     FillAnimation__initFields(this_v)
     FillAnimation__uset_width(this_v, 100)
     FillAnimation__uset_height(this_v, 100)
@@ -29,29 +33,22 @@ FillAnimation__new_4 = (p_pixelBuffer, p_width, p_height, p_animationBehavior) -
     FillAnimation__clinit()
     this_v = jnew(jcid_FillAnimation, jsize_FillAnimation)
     FillAnimation__init_4(this_v, p_pixelBuffer, p_width, p_height, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
-FillAnimation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+FillAnimation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     l_changed = 0
     if ((if (((if (jm_getBasicColorP_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_intValue_0(jm_getBasicColorP_0(this_v)) != jm_intValue_0(l_basicColor)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_changed = 1
-    IndexedAnimation__m_setBasicColorP_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
-    if (l_changed != 0)
-        jm_updateModifiers_0(this_v)
-        if (jexc != 0) then return 0
+    IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor(this_v, l_basicColor)
+    if (l_changed != 0) then jm_updateModifiers_0(this_v)
     return 0
     0
-FillAnimation__m_changeBasicColor_1__pO = (this_v, p_basicColor) ->
+FillAnimation__m_changeBasicColor_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     l_changed = 0
     if ((if (((if (jm_getChangeBasicColor_0(this_v) == 0) then 1 else 0) != 0) || ((if (jm_intValue_0(jm_getChangeBasicColor_0(this_v)) != jm_intValue_0(l_basicColor)) then 1 else 0) != 0)) then 1 else 0) != 0) then l_changed = 1
-    IndexedAnimation__m_changeBasicColor_1__hO(this_v, l_basicColor)
-    if (jexc != 0) then return 0
-    if (l_changed != 0)
-        jm_updateModifiers_0(this_v)
-        if (jexc != 0) then return 0
+    IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor(this_v, l_basicColor)
+    if (l_changed != 0) then jm_updateModifiers_0(this_v)
     return 0
     0
 FillAnimation__m_setAlpha_1__pI = (this_v, p_alpha) ->
@@ -59,10 +56,7 @@ FillAnimation__m_setAlpha_1__pI = (this_v, p_alpha) ->
     l_changed = 0
     if ((if (FillAnimation__uget_alphaP(this_v) != l_alpha) then 1 else 0) != 0) then l_changed = 1
     IndexedAnimation__m_setAlpha_1__hI(this_v, l_alpha)
-    if (jexc != 0) then return 0
-    if (l_changed != 0)
-        jm_updateModifiers_0(this_v)
-        if (jexc != 0) then return 0
+    if (l_changed != 0) then jm_updateModifiers_0(this_v)
     return 0
     0
 FillAnimation__m_setScale_2__pDD = (this_v, p_scaleX, p_scaleY) ->
@@ -78,10 +72,9 @@ FillAnimation__m_setMaxScale_2__pDD = (this_v, p_maxScaleX, p_maxScaleY) ->
 FillAnimation__m_updateModifiers_0 = (this_v) ->
     return 0
     0
-FillAnimation__m_paint_1__pO = (this_v, p_g) ->
+FillAnimation__m_paint_1__pO__xGraphics = (this_v, p_g) ->
     l_g = p_g
-    jm_drawRGB_8__hAIIIIIIZ(l_g, FillAnimation__uget_pixelBuffer(this_v), 0, FillAnimation__uget_width(this_v), 0, 0, FillAnimation__uget_width(this_v), FillAnimation__uget_height(this_v), 1)
-    if (jexc != 0) then return 0
+    jm_drawRGB_8__hAIIIIIIZ__xintA_int_int_int_int_int_int_boolean(l_g, FillAnimation__uget_pixelBuffer(this_v), 0, FillAnimation__uget_width(this_v), 0, 0, FillAnimation__uget_width(this_v), FillAnimation__uget_height(this_v), 1)
     return 0
     0
 

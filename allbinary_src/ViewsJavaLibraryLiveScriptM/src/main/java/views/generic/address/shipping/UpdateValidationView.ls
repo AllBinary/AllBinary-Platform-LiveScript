@@ -17,9 +17,14 @@
 # jclass UpdateValidationView extends ShippingAddressView implements ValidationComponentInterface
 UpdateValidationView__sinit = 0
 UpdateValidationView__clinit = ->
+    if (UpdateValidationView__sinit == 2) then return jr_clinitErroneous(jcid_UpdateValidationView)
     if (UpdateValidationView__sinit != 0) then return 0
     UpdateValidationView__sinit := 1
-    ShippingAddressView__clinit()
+    try
+        ShippingAddressView__clinit()
+    catch jx_clinit
+        UpdateValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpdateValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ UpdateValidationView__initFields = (this_v) ->
 UpdateValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     ShippingAddressView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     UpdateValidationView__initFields(this_v)
     return 0
     0
@@ -36,12 +40,10 @@ UpdateValidationView__new_1 = (p_transformInfoInterface) ->
     UpdateValidationView__clinit()
     this_v = jnew(jcid_UpdateValidationView, jsize_UpdateValidationView)
     UpdateValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 UpdateValidationView__m_isValid_0 = (this_v) ->
-    UpdateValidationView__uset_streetAddress(this_v, StreetAddress__new_1(jm_getRequest_0(this_v)))
-    if (jexc != 0) then return 0
+    UpdateValidationView__uset_streetAddress(this_v, StreetAddress__new_c_1(jm_getRequest_0(this_v)))
     if ((if (jm_isValid_0(UpdateValidationView__uget_streetAddress(this_v)) == 0) then 1 else 0) != 0) then return 0
     return jm_isValid_0(UpdateValidationView__uget_streetAddress(this_v))
     return 0
@@ -54,7 +56,7 @@ UpdateValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-UpdateValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+UpdateValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

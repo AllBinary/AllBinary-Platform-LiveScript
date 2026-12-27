@@ -27,10 +27,15 @@ CaptionResources__sset_RESOURCE = (v) ->
     return v
     0
 CaptionResources__clinit = ->
+    if (CaptionResources__sinit == 2) then return jr_clinitErroneous(jcid_CaptionResources)
     if (CaptionResources__sinit != 0) then return 0
     CaptionResources__sinit := 1
-    Object__clinit()
-    CaptionResources__sv_RESOURCE := jr_str(jr_lit("jls_c17c4b6592f6c164"))
+    try
+        Object__clinit()
+        CaptionResources__sv_RESOURCE := jr_str(jr_lit("jls_c17c4b6592f6c164"))
+    catch jx_clinit
+        CaptionResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CaptionResources__initFields = (this_v) ->
@@ -38,14 +43,12 @@ CaptionResources__initFields = (this_v) ->
     0
 CaptionResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CaptionResources__initFields(this_v)
     0
 CaptionResources__new_0 = ->
     CaptionResources__clinit()
     this_v = jnew(jcid_CaptionResources, jsize_CaptionResources)
     CaptionResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

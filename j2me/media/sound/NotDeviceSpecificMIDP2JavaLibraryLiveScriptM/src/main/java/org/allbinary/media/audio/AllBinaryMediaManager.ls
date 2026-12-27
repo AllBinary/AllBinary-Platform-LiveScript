@@ -27,10 +27,15 @@ AllBinaryMediaManager__sset_THIS = (v) ->
     return v
     0
 AllBinaryMediaManager__clinit = ->
+    if (AllBinaryMediaManager__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryMediaManager)
     if (AllBinaryMediaManager__sinit != 0) then return 0
     AllBinaryMediaManager__sinit := 1
-    Object__clinit()
-    AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_d335177f3a73dfee"))
+    try
+        Object__clinit()
+        AllBinaryMediaManager__sv_THIS := jr_str(jr_lit("jls_d335177f3a73dfee"))
+    catch jx_clinit
+        AllBinaryMediaManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryMediaManager__initFields = (this_v) ->
@@ -38,7 +43,6 @@ AllBinaryMediaManager__initFields = (this_v) ->
     0
 AllBinaryMediaManager__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryMediaManager__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ AllBinaryMediaManager__new_0 = ->
     AllBinaryMediaManager__clinit()
     this_v = jnew(jcid_AllBinaryMediaManager, jsize_AllBinaryMediaManager)
     AllBinaryMediaManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryMediaManager__s_isMuted_0 = ->
@@ -68,38 +71,29 @@ AllBinaryMediaManager__s_init_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_commonString = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonString), AllBinaryMediaManager__sget_THIS(), jgetf_INIT(l_commonString))
-    if (jexc != 0) then return 0
     jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str(jr_lit("jls_3621519a98122eba")))
-    if (jexc != 0) then return 0
     jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_shutdown_1__pO = (p_soundsFactoryInterface) ->
     AllBinaryMediaManager__clinit()
     l_soundsFactoryInterface = p_soundsFactoryInterface
     jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
-    if (jexc != 0) then return 0
     jm_gc_0(TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryMediaManager__s_createPlayer_1__pS = (p_resource) ->
     AllBinaryMediaManager__clinit()
     l_resource = p_resource
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
         if ((if (jm_compareTo_2__hSS(TsUtil__s_getInstance_0(), l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) == 0) then 1 else 0) != 0)
             return Manager__s_createPlayer_1__hS(l_resource)
         else
             l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
-            if (jexc != 0) then return 0
-            return jm_createPlayerFromInputStream_2__hOS(MIDPUtil__s_getInstance_0(), l_inputStream, jm_getName_0(jgetf_MIME_AUDIO_WAV(AudioContentTypeDataFactory__s_getInstance_0())))
+            return jm_createPlayerFromInputStream_2__hOS__xInputStream_String(MIDPUtil__s_getInstance_0(), l_inputStream, jm_getName_0(jgetf_MIME_AUDIO_WAV(AudioContentTypeDataFactory__s_getInstance_0())))
     else
         return NoPlayer__sget_NO_PLAYER()
     return 0
@@ -109,9 +103,7 @@ AllBinaryMediaManager__s_playTone_3__pIII = (p_frequency, p_time, p_volume) ->
     l_frequency = p_frequency
     l_time = p_time
     l_volume = p_volume
-    if (jm_isFeature_1__hU(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0)
-        Manager__s_playTone_3__hIII(l_frequency, l_time, l_volume)
-        if (jexc != 0) then return 0
+    if (jm_isFeature_1__hO__xGameFeature(Features__s_getInstance_0(), jgetf_SOUND(GameFeatureFactory__s_getInstance_0())) != 0) then Manager__s_playTone_3__hIII(l_frequency, l_time, l_volume)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

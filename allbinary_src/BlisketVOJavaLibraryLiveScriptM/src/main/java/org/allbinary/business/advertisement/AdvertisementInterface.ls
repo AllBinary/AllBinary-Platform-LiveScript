@@ -40,8 +40,14 @@
 # jabstract AdvertisementInterface setThumbnail_1
 AdvertisementInterface__sinit = 0
 AdvertisementInterface__clinit = ->
+    if (AdvertisementInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementInterface)
     if (AdvertisementInterface__sinit != 0) then return 0
     AdvertisementInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AdvertisementInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,8 +18,14 @@
 # jabstract UserFactoryInterface getInstance_1
 UserFactoryInterface__sinit = 0
 UserFactoryInterface__clinit = ->
+    if (UserFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_UserFactoryInterface)
     if (UserFactoryInterface__sinit != 0) then return 0
     UserFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        UserFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

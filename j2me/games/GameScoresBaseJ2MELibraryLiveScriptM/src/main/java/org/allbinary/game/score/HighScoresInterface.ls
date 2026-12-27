@@ -21,8 +21,14 @@
 # jabstract HighScoresInterface isBestScore_1
 HighScoresInterface__sinit = 0
 HighScoresInterface__clinit = ->
+    if (HighScoresInterface__sinit == 2) then return jr_clinitErroneous(jcid_HighScoresInterface)
     if (HighScoresInterface__sinit != 0) then return 0
     HighScoresInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HighScoresInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

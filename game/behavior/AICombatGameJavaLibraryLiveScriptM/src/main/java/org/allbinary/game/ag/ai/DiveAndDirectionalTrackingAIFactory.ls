@@ -17,9 +17,14 @@
 # jclass DiveAndDirectionalTrackingAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 DiveAndDirectionalTrackingAIFactory__sinit = 0
 DiveAndDirectionalTrackingAIFactory__clinit = ->
+    if (DiveAndDirectionalTrackingAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_DiveAndDirectionalTrackingAIFactory)
     if (DiveAndDirectionalTrackingAIFactory__sinit != 0) then return 0
     DiveAndDirectionalTrackingAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DiveAndDirectionalTrackingAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DiveAndDirectionalTrackingAIFactory__initFields = (this_v) ->
@@ -27,31 +32,23 @@ DiveAndDirectionalTrackingAIFactory__initFields = (this_v) ->
     0
 DiveAndDirectionalTrackingAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DiveAndDirectionalTrackingAIFactory__initFields(this_v)
     0
 DiveAndDirectionalTrackingAIFactory__new_0 = ->
     DiveAndDirectionalTrackingAIFactory__clinit()
     this_v = jnew(jcid_DiveAndDirectionalTrackingAIFactory, jsize_DiveAndDirectionalTrackingAIFactory)
     DiveAndDirectionalTrackingAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_visitorCanBeNull = jm_get_1__hO(l_hashtable, BasicAI__sget_AI_VISITOR())
-    if (jexc != 0) then return 0
-    if ((if (l_visitorCanBeNull == 0) then 1 else 0) != 0)
-        l_visitorCanBeNull = ThrustAIVisitorFactory__s_getInstance_0()
-        if (jexc != 0) then return 0
+    l_visitorCanBeNull = jm_get_1__hO__xAny(l_hashtable, BasicAI__sget_AI_VISITOR())
+    if ((if (l_visitorCanBeNull == 0) then 1 else 0) != 0) then l_visitorCanBeNull = ThrustAIVisitorFactory__s_getInstance_0()
     l_hashtable2 = jm_getInstance_0(BasicProbabilityAIDataFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_put_2__hUU(l_hashtable2, BasicAI__sget_AI_VISITOR(), LastKeyAIVisitorFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
-    l_artificialIntelligenceInterface = jm_getInstance_3__hOOO(BasicRandomAIFactory__new_0(), l_hashtable2, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
+    jm_put_2__hOO__xInteger_LastKeyAIVisitor(l_hashtable2, BasicAI__sget_AI_VISITOR(), LastKeyAIVisitorFactory__s_getInstance_0())
+    l_artificialIntelligenceInterface = jm_getInstance_3__hOOO__xABHashtable_AllBinaryLayer_GameInput(BasicRandomAIFactory__new_0(), l_hashtable2, l_ownerLayerInterface, l_gameInput)
     return DiveAndDirectionalTrackingAI__new_4(l_ownerLayerInterface, l_artificialIntelligenceInterface, l_gameInput, l_visitorCanBeNull)
     return 0
     0

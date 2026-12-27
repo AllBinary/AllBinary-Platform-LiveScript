@@ -18,19 +18,22 @@
 # jfield FileAuthenticationTag logUtil attemptsInteger weblisketSession request command userName password newPassword authenticated sessionUserName role timeout roles
 FileAuthenticationTag__sinit = 0
 FileAuthenticationTag__clinit = ->
+    if (FileAuthenticationTag__sinit == 2) then return jr_clinitErroneous(jcid_FileAuthenticationTag)
     if (FileAuthenticationTag__sinit != 0) then return 0
     FileAuthenticationTag__sinit := 1
-    CustomTagSupport__clinit()
+    try
+        CustomTagSupport__clinit()
+    catch jx_clinit
+        FileAuthenticationTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileAuthenticationTag__initFields = (this_v) ->
     FileAuthenticationTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 FileAuthenticationTag__init_0 = (this_v) ->
     CustomTagSupport__init_0(this_v)
-    if (jexc != 0) then return 0
     FileAuthenticationTag__initFields(this_v)
     return 0
     0
@@ -38,7 +41,6 @@ FileAuthenticationTag__new_0 = ->
     FileAuthenticationTag__clinit()
     this_v = jnew(jcid_FileAuthenticationTag, jsize_FileAuthenticationTag)
     FileAuthenticationTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FileAuthenticationTag__m_setCommand_1__pS = (this_v, p_command) ->
@@ -61,452 +63,353 @@ FileAuthenticationTag__m_setNewPassword_1__pS = (this_v, p_value) ->
     FileAuthenticationTag__uset_newPassword(this_v, l_value)
     return 0
     0
-FileAuthenticationTag__m_setRoles_1__pO = (this_v, p_values) ->
+FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
     FileAuthenticationTag__uset_roles(this_v, l_values)
     return 0
     0
-FileAuthenticationTag__m_makeSessionValid_2__pOS = (this_v, p_storedRole, p_userName) ->
+FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = (this_v, p_storedRole, p_userName) ->
     l_storedRole = p_storedRole
     l_userName = p_userName
     jm_setAuthenticated_0(FileAuthenticationTag__uget_weblisketSession(this_v))
-    if (jexc != 0) then return 0
-    jm_setRole_1__hO(FileAuthenticationTag__uget_weblisketSession(this_v), l_storedRole)
-    if (jexc != 0) then return 0
+    jm_setRole_1__hO__xBasicUserRole(FileAuthenticationTag__uget_weblisketSession(this_v), l_storedRole)
     jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), l_userName)
-    if (jexc != 0) then return 0
     jm_removeAttribute_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
-    if (jexc != 0) then return 0
     jm_removeAttribute_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
-    if (jexc != 0) then return 0
     return 0
     0
 FileAuthenticationTag__m_getFormData_0 = (this_v) ->
     FileAuthenticationTag__uset_authenticated(this_v, jm_getAuthentication_0(FileAuthenticationTag__uget_weblisketSession(this_v)))
-    if (jexc != 0) then return 0
     FileAuthenticationTag__uset_sessionUserName(this_v, jm_getUserName_0(FileAuthenticationTag__uget_weblisketSession(this_v)))
-    if (jexc != 0) then return 0
     FileAuthenticationTag__uset_role(this_v, jm_getRole_0(FileAuthenticationTag__uget_weblisketSession(this_v)))
-    if (jexc != 0) then return 0
     FileAuthenticationTag__uset_attemptsInteger(this_v, jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession(this_v)))
-    if (jexc != 0) then return 0
     FileAuthenticationTag__uset_timeout(this_v, jm_getTimeout_0(FileAuthenticationTag__uget_weblisketSession(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 FileAuthenticationTag__m_nextAttempt_0 = (this_v) ->
     if ((if (((if (FileAuthenticationTag__uget_attemptsInteger(this_v) != 0) then 1 else 0) != 0) && ((if (jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger(this_v)) > 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger(this_v)) + 1))))
-        if (jexc != 0) then return 0
+        jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger(this_v)) + 1))))
     else
-        jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(1))
-        if (jexc != 0) then return 0
+        jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(1))
     return 0
     0
 FileAuthenticationTag__m_changePassword_0 = (this_v) ->
-    loop
-        l_userName = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
-        if (jexc != 0) then break
-        l_password = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
-        if (jexc != 0) then break
-        l_newPassword = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLENEWPASSWORD())
-        if (jexc != 0) then break
-        l_newReenteredPassword = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD())
-        if (jexc != 0) then break
-        if ((if (jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0) then 1 else 0) != 0) then return 0
-        l_installerInfo = InstallerInfo__new_0()
-        if (jexc != 0) then break
-        if (jm_isValid_2__hSS(l_installerInfo, l_userName, l_password) != 0)
-            jm_setPassword_1__hS(l_installerInfo, l_newPassword)
-            if (jexc != 0) then break
-            jm_write_0(l_installerInfo)
-            if (jexc != 0) then break
-            jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), l_userName)
-            if (jexc != 0) then break
-            jm_setPassword_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), l_newPassword)
-            if (jexc != 0) then break
-            return 1
-        return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_userName = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME())
+            l_password = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEPASSWORD())
+            l_newPassword = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLENEWPASSWORD())
+            l_newReenteredPassword = jm_getParameter_1__hS(FileAuthenticationTag__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD())
+            if ((if (jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) != 0) then 1 else 0) != 0) then return 0
+            l_installerInfo = InstallerInfo__new_0()
+            if (jm_isValid_2__hSS(l_installerInfo, l_userName, l_password) != 0)
+                jm_setPassword_1__hS(l_installerInfo, l_newPassword)
+                jm_write_0(l_installerInfo)
+                jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), l_userName)
+                jm_setPassword_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), l_newPassword)
+                return 1
+            return 0
+            break
+    catch jx_N72339
+        jr_caught(jx_N72339)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c5291c3f4c579209")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c5291c3f4c579209")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_invalidateSession_0 = (this_v) ->
-    loop
-        jm_clear_0(FileAuthenticationTag__uget_weblisketSession(this_v))
-        if (jexc != 0) then break
-        return jm_intValue_0(Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE()))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_clear_0(FileAuthenticationTag__uget_weblisketSession(this_v))
+            return jm_intValue_0(Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE()))
+            break
+    catch jx_N73131
+        jr_caught(jx_N73131)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c5291c3f4c579209")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c5291c3f4c579209")), l_e)
         return TagSupport__sget_SKIP_BODY()
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_isSessionOld_0 = (this_v) ->
-    loop
-        if ((if (FileAuthenticationTag__uget_role(this_v) != 0) then 1 else 0) != 0)
-            l_timeCreated = jm_getCreationTime_0(FileAuthenticationTag__uget_weblisketSession(this_v))
-            if (jexc != 0) then break
-            l_sessionTimout = jm_getSessionTimeout_0(FileAuthenticationTag__uget_role(this_v))
-            if (jexc != 0) then break
-            l_calendar = Calendar__s_getInstance_0()
-            if (jexc != 0) then break
-            l_timeFirst = jlsub(jm_getTimeInMillis_0(l_calendar), l_sessionTimout)
-            if (jexc != 0) then break
-            if ((if (l_timeFirst > l_timeCreated) then 1 else 0) != 0)
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    l_stringBuffer = StringMaker__new_0()
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_126f97c205991a40")))
-                    if (jexc != 0) then break
-                    jm_appendlong_1__hL(l_stringBuffer, l_sessionTimout)
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1054d17c2fa7cdd6")))
-                    if (jexc != 0) then break
-                    jm_appendlong_1__hL(l_stringBuffer, l_timeFirst)
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_81f0ba434535525d")))
-                    if (jexc != 0) then break
-                    jm_appendlong_1__hL(l_stringBuffer, l_timeCreated)
-                    if (jexc != 0) then break
-                    jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")))
-                    if (jexc != 0) then break
-                return jm_booleanValue_0(1)
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4082e7547ca78101")), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")))
-                if (jexc != 0) then break
-        return jm_booleanValue_0(jm_isRarelyUsedSession_0(this_v))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if ((if (FileAuthenticationTag__uget_role(this_v) != 0) then 1 else 0) != 0)
+                l_timeCreated = jm_getCreationTime_0(FileAuthenticationTag__uget_weblisketSession(this_v))
+                l_sessionTimout = jm_getSessionTimeout_0(FileAuthenticationTag__uget_role(this_v))
+                l_calendar = Calendar__s_getInstance_0()
+                l_timeFirst = jlsub(jm_getTimeInMillis_0(l_calendar), l_sessionTimout)
+                if ((if (l_timeFirst > l_timeCreated) then 1 else 0) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                        l_stringBuffer = StringMaker__new_0()
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_126f97c205991a40")))
+                        jm_appendlong_1__hL(l_stringBuffer, l_sessionTimout)
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1054d17c2fa7cdd6")))
+                        jm_appendlong_1__hL(l_stringBuffer, l_timeFirst)
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_81f0ba434535525d")))
+                        jm_appendlong_1__hL(l_stringBuffer, l_timeCreated)
+                        jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")))
+                    return jm_booleanValue_0(1)
+            else
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4082e7547ca78101")), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")))
+            return jm_booleanValue_0(jm_isRarelyUsedSession_0(this_v))
+            break
+    catch jx_N73407
+        jr_caught(jx_N73407)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b65ea446164ac7c8")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_isRarelyUsedSession_0 = (this_v) ->
     if ((if (FileAuthenticationTag__uget_role(this_v) != 0) then 1 else 0) != 0)
         l_timeCreated = jm_getCreationTime_0(FileAuthenticationTag__uget_weblisketSession(this_v))
-        if (jexc != 0) then return 0
         l_lastAccess = jm_getLastAccessedTime_0(FileAuthenticationTag__uget_weblisketSession(this_v))
-        if (jexc != 0) then return 0
         l_timePassed = jm_getSessionInactivityTimeout_0(FileAuthenticationTag__uget_role(this_v))
-        if (jexc != 0) then return 0
         l_calendar = Calendar__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_timeFirst = jlsub(jm_getTimeInMillis_0(l_calendar), l_lastAccess)
-        if (jexc != 0) then return 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a7baa7c05178a532")))
-            if (jexc != 0) then return 0
             jm_appendlong_1__hL(l_stringBuffer, l_lastAccess)
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1054d17c2fa7cdd6")))
-            if (jexc != 0) then return 0
             jm_appendlong_1__hL(l_stringBuffer, l_timeFirst)
-            if (jexc != 0) then return 0
             jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_81f0ba434535525d")))
-            if (jexc != 0) then return 0
             jm_appendlong_1__hL(l_stringBuffer, l_timePassed)
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_3723c588121373a4")))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_3723c588121373a4")))
     else
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4082e7547ca78101")), this_v, jr_str(jr_lit("jls_3723c588121373a4")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4082e7547ca78101")), this_v, jr_str(jr_lit("jls_3723c588121373a4")))
     return 0
     return 0
     0
 FileAuthenticationTag__m_isRoleValid_0 = (this_v) ->
-    loop
-        jm_makeSessionValid_2__hUS(this_v, jgetf_INSTALLER(BasicUserRoleFactory__s_getInstance_0()), FileAuthenticationTag__uget_userName(this_v))
-        if (jexc != 0) then break
-        return jm_booleanValue_0(1)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_makeSessionValid_2__hOS__xBasicUserRole_String(this_v, jgetf_INSTALLER(BasicUserRoleFactory__s_getInstance_0()), FileAuthenticationTag__uget_userName(this_v))
+            return jm_booleanValue_0(1)
+            break
+    catch jx_N75073
+        jr_caught(jx_N75073)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_81a3a6273b89a641")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_validRole_0 = (this_v) ->
-    loop
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a03263813b19e9d2")))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a03263813b19e9d2")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N75360
+        jr_caught(jx_N75360)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9b16aa54aa868bba"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_20c8cb7a44e2bff1")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_20c8cb7a44e2bff1")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_invalidRole_0 = (this_v) ->
-    loop
-        jm_setAuthenticated_1__hZ(FileAuthenticationTag__uget_weblisketSession(this_v), 0)
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_305be6653640fb3d")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a03263813b19e9d2")))
-        if (jexc != 0) then break
-        return jm_toString_0(l_stringBuffer)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_setAuthenticated_1__hZ(FileAuthenticationTag__uget_weblisketSession(this_v), 0)
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_305be6653640fb3d")))
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_a03263813b19e9d2")))
+            return jm_toString_0(l_stringBuffer)
+            break
+    catch jx_N75698
+        jr_caught(jx_N75698)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_44f24ea3fa725a9b"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d9ddc366a1afda89")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d9ddc366a1afda89")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_isAuthenticationSessionValid_0 = (this_v) ->
-    loop
-        if (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), FileAuthenticationTag__uget_authenticated(this_v)) != 0)
-            l_size = jm_size_0(FileAuthenticationTag__uget_roles(this_v))
-            if (jexc != 0) then break
-            l_index = 0
-            jfirst_N76196 = 1
-            loop
-                if (!(jfirst_N76196 != 0)) then l_index = ji((l_index + 1))
-                jfirst_N76196 = 0
-                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-                l_mustBeOfRole = jm_get_1__hI(FileAuthenticationTag__uget_roles(this_v), l_index)
-                if (jexc != 0) then break
-                if ((if (((if (FileAuthenticationTag__uget_sessionUserName(this_v) != 0) then 1 else 0) != 0) && (jm_equals_1__hO(FileAuthenticationTag__uget_role(this_v), l_mustBeOfRole) != 0)) then 1 else 0) != 0) then return jm_booleanValue_0(1)
-            if (jexc != 0) then break
+    try
+        loop
+            if (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), FileAuthenticationTag__uget_authenticated(this_v)) != 0)
+                l_size = jm_size_0(FileAuthenticationTag__uget_roles(this_v))
+                l_index = 0
+                jfirst_N76196 = 1
+                loop
+                    if (!(jfirst_N76196 != 0)) then l_index = ji((l_index + 1))
+                    jfirst_N76196 = 0
+                    if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                    l_mustBeOfRole = jm_get_1__hI(FileAuthenticationTag__uget_roles(this_v), l_index)
+                    if ((if (((if (FileAuthenticationTag__uget_sessionUserName(this_v) != 0) then 1 else 0) != 0) && (jm_equals_1__hO__xBasicUserRole(FileAuthenticationTag__uget_role(this_v), l_mustBeOfRole) != 0)) then 1 else 0) != 0) then return jm_booleanValue_0(1)
+                return jm_booleanValue_0(0)
             return jm_booleanValue_0(0)
-        return jm_booleanValue_0(0)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            break
+    catch jx_N76089
+        jr_caught(jx_N76089)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_fb721f0d94fc7565")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_fb721f0d94fc7565")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_processIfNewLogin_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fa776e6f575f24d9")), FileAuthenticationTag__uget_userName(this_v)), jr_str(jr_lit("jls_dc9c78db3df2a15c"))), jr_strOf(jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession(this_v)))), this_v, jr_str(jr_lit("jls_be8dd19e23bcce20")))
-            if (jexc != 0) then break
-        if ((if (((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-            l_login = 0
-            l_installerInfo = InstallerInfo__new_0()
-            if (jexc != 0) then break
-            if (jm_isValid_2__hSS(l_installerInfo, FileAuthenticationTag__uget_userName(this_v), FileAuthenticationTag__uget_password(this_v)) != 0)
-                l_login = GLOBALS2__sget_LOGINSUCCESS()
-            else
-                l_login = GLOBALS2__sget_LOGINFAILED()
-            if ((if (jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0) then 1 else 0) != 0)
-                jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(0))
-                if (jexc != 0) then break
-                return jm_booleanValue_0(1)
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_fa776e6f575f24d9")), FileAuthenticationTag__uget_userName(this_v)), jr_str(jr_lit("jls_dc9c78db3df2a15c"))), jr_strOf(jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession(this_v)))), this_v, jr_str(jr_lit("jls_be8dd19e23bcce20")))
+            if ((if (((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
+                l_login = 0
+                l_installerInfo = InstallerInfo__new_0()
+                if (jm_isValid_2__hSS(l_installerInfo, FileAuthenticationTag__uget_userName(this_v), FileAuthenticationTag__uget_password(this_v)) != 0)
+                    l_login = GLOBALS2__sget_LOGINSUCCESS()
+                else
+                    l_login = GLOBALS2__sget_LOGINFAILED()
+                if ((if (jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0) then 1 else 0) != 0)
+                    jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession(this_v), Integer__new_1(0))
+                    return jm_booleanValue_0(1)
+                jm_nextAttempt_0(this_v)
+                return jm_booleanValue_0(0)
             jm_nextAttempt_0(this_v)
-            if (jexc != 0) then break
             return jm_booleanValue_0(0)
-        jm_nextAttempt_0(this_v)
-        if (jexc != 0) then break
-        return jm_booleanValue_0(0)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            break
+    catch jx_N76696
+        jr_caught(jx_N76696)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_be8dd19e23bcce20")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_be8dd19e23bcce20")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_processInvalidation_0 = (this_v) ->
-    loop
-        if (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), FileAuthenticationTag__uget_timeout(this_v)) != 0)
-            jm_invalidateSession_0(this_v)
-            if (jexc != 0) then break
-            return jm_booleanValue_0(1)
-        jm_setTimeout_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()))
-        if (jexc != 0) then break
-        return jm_booleanValue_0(0)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), FileAuthenticationTag__uget_timeout(this_v)) != 0)
+                jm_invalidateSession_0(this_v)
+                return jm_booleanValue_0(1)
+            jm_setTimeout_1__hS(FileAuthenticationTag__uget_weblisketSession(this_v), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()))
+            return jm_booleanValue_0(0)
+            break
+    catch jx_N77640
+        jr_caught(jx_N77640)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_07b841e7503667e7")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_FileAuthenticationTag_String_Exception(FileAuthenticationTag__uget_logUtil(this_v), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_07b841e7503667e7")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 FileAuthenticationTag__m_doStartTag_0 = (this_v) ->
-    loop
-        l_stringUtil = StringUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        FileAuthenticationTag__uset_request(this_v, jm_getRequest_0(FileAuthenticationTag__uget_pageContext(this_v)))
-        if (jexc != 0) then break
-        FileAuthenticationTag__uset_weblisketSession(this_v, BasicWeblisketSession__new_1(FileAuthenticationTag__uget_pageContext(this_v)))
-        if (jexc != 0) then break
-        jm_getFormData_0(this_v)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_1eb8d5bb09e96eee")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-            if (jexc != 0) then break
-        if ((if (FileAuthenticationTag__uget_command(this_v) != 0) then 1 else 0) != 0)
-            if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_CHANGEPASSWORD()) == 0) then 1 else 0) != 0)
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_6aec485c793acae7")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                    if (jexc != 0) then break
-                if (jnot(jm_changePassword_0(this_v)) != 0)
-                    jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_1845f2d852a98e0c")))
-                    if (jexc != 0) then break
-                    return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
-                else
-                    jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_72be6f9bedf93996")))
-                    if (jexc != 0) then break
-                    return FileAuthenticationTag__uget_SKIP_BODY(this_v)
-            else if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), WeblisketSessionData__sget_INVALIDATESESSION()) == 0) then 1 else 0) != 0)
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_c1e16fe3710e0f00")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                    if (jexc != 0) then break
-                return jm_invalidateSession_0(this_v)
-            else
-                if (jm_isSessionOld_0(this_v) != 0)
-                    if (jm_processInvalidation_0(this_v) != 0)
-                        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_faab3a2ebd7143a0")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                            if (jexc != 0) then break
-                        jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_f8d41efd4d2536df")))
-                        if (jexc != 0) then break
-                        if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                            return TagSupport__sget_SKIP_BODY()
-                        else
-                            return TagSupport__sget_EVAL_BODY_INCLUDE()
+    try
+        loop
+            l_stringUtil = StringUtil__s_getInstance_0()
+            FileAuthenticationTag__uset_request(this_v, jm_getRequest_0(FileAuthenticationTag__uget_pageContext(this_v)))
+            FileAuthenticationTag__uset_weblisketSession(this_v, BasicWeblisketSession__new_1(FileAuthenticationTag__uget_pageContext(this_v)))
+            jm_getFormData_0(this_v)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_1eb8d5bb09e96eee")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+            if ((if (FileAuthenticationTag__uget_command(this_v) != 0) then 1 else 0) != 0)
+                if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_CHANGEPASSWORD()) == 0) then 1 else 0) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_6aec485c793acae7")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                    if (jnot(jm_changePassword_0(this_v)) != 0)
+                        jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_1845f2d852a98e0c")))
+                        return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
                     else
-                        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_f40dfffb4348b9c8")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                            if (jexc != 0) then break
-                        if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                            return TagSupport__sget_SKIP_BODY()
+                        jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_72be6f9bedf93996")))
+                        return FileAuthenticationTag__uget_SKIP_BODY(this_v)
+                else if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), WeblisketSessionData__sget_INVALIDATESESSION()) == 0) then 1 else 0) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_c1e16fe3710e0f00")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                    return jm_invalidateSession_0(this_v)
+                else
+                    if (jm_isSessionOld_0(this_v) != 0)
+                        if (jm_processInvalidation_0(this_v) != 0)
+                            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_faab3a2ebd7143a0")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                            jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_f8d41efd4d2536df")))
+                            if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
+                                return TagSupport__sget_SKIP_BODY()
+                            else
+                                return TagSupport__sget_EVAL_BODY_INCLUDE()
                         else
+                            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_f40dfffb4348b9c8")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                            if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
+                                return TagSupport__sget_SKIP_BODY()
+                            else
+                                return TagSupport__sget_EVAL_BODY_INCLUDE()
+                    if ((if (((if (((if ((((if (((if (FileAuthenticationTag__uget_userName(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0) then 1 else 0) != 0)) then 1 else 0)) != 0) && (((if (((if (FileAuthenticationTag__uget_password(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_roles(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && (jm_isAuthenticationSessionValid_0(this_v) != 0)) then 1 else 0) != 0)
+                        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_7b932a63e1ab8d2e")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                        if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
                             return TagSupport__sget_EVAL_BODY_INCLUDE()
-                if ((if (((if (((if ((((if (((if (FileAuthenticationTag__uget_userName(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0) then 1 else 0) != 0)) then 1 else 0)) != 0) && (((if (((if (FileAuthenticationTag__uget_password(this_v) == 0) then 1 else 0) != 0) || ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(l_stringUtil)) == 0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_roles(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && (jm_isAuthenticationSessionValid_0(this_v) != 0)) then 1 else 0) != 0)
-                    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                        jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_7b932a63e1ab8d2e")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                        if (jexc != 0) then break
+                        else
+                            return TagSupport__sget_SKIP_BODY()
+                    if ((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && (jm_processIfNewLogin_0(this_v) != 0)) then 1 else 0) != 0)
+                        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4a9cb72fd9846dfb")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                        if (jm_isRoleValid_0(this_v) != 0)
+                            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_f265bd5e962b947c")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                            jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), FileAuthenticationTag__u_validRole_0(this_v))
+                            if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
+                                return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
+                            else
+                                return FileAuthenticationTag__uget_SKIP_BODY(this_v)
+                        else
+                            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_a40fb0b430d48771")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                            jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), FileAuthenticationTag__u_invalidRole_0(this_v))
+                            if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
+                                return FileAuthenticationTag__uget_SKIP_BODY(this_v)
+                            else
+                                return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
+                    else
+                        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_40e126e6a64debda")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
+                        if ((if (((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_12ea23f4193fa6f0")))
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                        l_stringBuffer = StringMaker__new_0()
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f05267127cf5611f")))
+                        jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_userName(this_v))
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_49f988d2ee930dbf")))
+                        jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_password(this_v))
+                        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e44b7ecd3ce945c6")))
+                        jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_command(this_v))
+                        jm_putF_3__hSOS__xString_FileAuthenticationTag_String(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
                     if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                        return TagSupport__sget_EVAL_BODY_INCLUDE()
-                    else
                         return TagSupport__sget_SKIP_BODY()
-                if ((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && (jm_processIfNewLogin_0(this_v) != 0)) then 1 else 0) != 0)
-                    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                        jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_4a9cb72fd9846dfb")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                        if (jexc != 0) then break
-                    if (jm_isRoleValid_0(this_v) != 0)
-                        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_f265bd5e962b947c")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                            if (jexc != 0) then break
-                        jm_print_1(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_strOf(FileAuthenticationTag__u_validRole_0(this_v)))
-                        if (jexc != 0) then break
-                        if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                            return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
-                        else
-                            return FileAuthenticationTag__uget_SKIP_BODY(this_v)
                     else
-                        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                            jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_a40fb0b430d48771")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                            if (jexc != 0) then break
-                        jm_print_1(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_strOf(FileAuthenticationTag__u_invalidRole_0(this_v)))
-                        if (jexc != 0) then break
-                        if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                            return FileAuthenticationTag__uget_SKIP_BODY(this_v)
-                        else
-                            return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this_v)
-                else
-                    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                        jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jr_str(jr_lit("jls_40e126e6a64debda")), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                        if (jexc != 0) then break
-                    if ((if (((if (((if (((if (FileAuthenticationTag__uget_userName(this_v) != 0) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (FileAuthenticationTag__uget_password(this_v) != 0) then 1 else 0) != 0)) then 1 else 0) != 0) && ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_password(this_v), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-                        jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this_v)), jr_str(jr_lit("jls_12ea23f4193fa6f0")))
-                        if (jexc != 0) then break
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    l_stringBuffer = StringMaker__new_0()
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f05267127cf5611f")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_userName(this_v))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_49f988d2ee930dbf")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_password(this_v))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_e44b7ecd3ce945c6")))
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_command(this_v))
-                    if (jexc != 0) then break
-                    jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this_v)))
-                    if (jexc != 0) then break
-                if ((if (jm_compareTo_1__hS(FileAuthenticationTag__uget_command(this_v), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED()) == 0) then 1 else 0) != 0)
-                    return TagSupport__sget_SKIP_BODY()
-                else
-                    return TagSupport__sget_EVAL_BODY_INCLUDE()
-        return FileAuthenticationTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+                        return TagSupport__sget_EVAL_BODY_INCLUDE()
+            return FileAuthenticationTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N78030
+        jr_caught(jx_N78030)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(FileAuthenticationTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(FileAuthenticationTag__uget_pageContext(this_v), l_e)
         return FileAuthenticationTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(FileAuthenticationTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(FileAuthenticationTag__uget_pageContext(this_v), l_e)
         return FileAuthenticationTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

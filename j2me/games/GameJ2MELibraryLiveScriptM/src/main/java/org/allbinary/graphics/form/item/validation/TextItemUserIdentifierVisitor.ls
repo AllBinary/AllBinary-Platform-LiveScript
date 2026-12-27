@@ -18,19 +18,22 @@
 # jfield TextItemUserIdentifierVisitor logUtil
 TextItemUserIdentifierVisitor__sinit = 0
 TextItemUserIdentifierVisitor__clinit = ->
+    if (TextItemUserIdentifierVisitor__sinit == 2) then return jr_clinitErroneous(jcid_TextItemUserIdentifierVisitor)
     if (TextItemUserIdentifierVisitor__sinit != 0) then return 0
     TextItemUserIdentifierVisitor__sinit := 1
-    Visitor__clinit()
+    try
+        Visitor__clinit()
+    catch jx_clinit
+        TextItemUserIdentifierVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextItemUserIdentifierVisitor__initFields = (this_v) ->
     TextItemUserIdentifierVisitor__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TextItemUserIdentifierVisitor__init_0 = (this_v) ->
     Visitor__init_0(this_v)
-    if (jexc != 0) then return 0
     TextItemUserIdentifierVisitor__initFields(this_v)
     return 0
     0
@@ -38,34 +41,31 @@ TextItemUserIdentifierVisitor__new_0 = ->
     TextItemUserIdentifierVisitor__clinit()
     this_v = jnew(jcid_TextItemUserIdentifierVisitor, jsize_TextItemUserIdentifierVisitor)
     TextItemUserIdentifierVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TextItemUserIdentifierVisitor__m_visit_1__pO = (this_v, p_anyType) ->
+TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
     l_value = l_anyType
     if ((if (jm_length_0(l_value) < 2) then 1 else 0) != 0)
         l_charValue = jm_charAt_1__hI(l_value, 0)
-        if (jexc != 0) then return 0
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
         if (jm_isNumber_1__hS(l_stringValidationUtil, l_value) != 0)
             return jgetf_TRUE(BooleanFactory__s_getInstance_0())
         else if (jm_isLetter_1__hC(this_v, l_charValue) != 0)
             return jgetf_TRUE(BooleanFactory__s_getInstance_0())
         else
-            loop
-                jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str(jr_lit("jls_39892b388e8e3f6a")))
-                if (jexc != 0) then break
-                break
-            if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            try
+                loop
+                    jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str(jr_lit("jls_39892b388e8e3f6a")))
+                    break
+            catch jx_N68716
+                jr_caught(jx_N68716)
+            if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
                 l_e = jexc
                 jexc := 0
                 l_commonStrings = CommonStrings__s_getInstance_0()
-                if (jexc != 0) then return 0
-                jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_VISIT(l_commonStrings), l_e)
-                if (jexc != 0) then return 0
-            if (jexc != 0) then return 0
+                jm_put_4__hSOSO__xString_TextItemUserIdentifierVisitor_String_Exception(TextItemUserIdentifierVisitor__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_VISIT(l_commonStrings), l_e)
+            if (jexc != 0) then jr_rethrow()
             return jgetf_FALSE(BooleanFactory__s_getInstance_0())
     else
         return jgetf_FALSE(BooleanFactory__s_getInstance_0())

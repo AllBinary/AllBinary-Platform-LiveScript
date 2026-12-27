@@ -27,10 +27,15 @@ LogFactory__sset_LOG = (v) ->
     return v
     0
 LogFactory__clinit = ->
+    if (LogFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogFactory)
     if (LogFactory__sinit != 0) then return 0
     LogFactory__sinit := 1
-    Object__clinit()
-    LogFactory__sv_LOG := Log__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        LogFactory__sv_LOG := Log__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    catch jx_clinit
+        LogFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LogFactory__initFields = (this_v) ->
     0
 LogFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogFactory__initFields(this_v)
     0
 LogFactory__new_0 = ->
     LogFactory__clinit()
     this_v = jnew(jcid_LogFactory, jsize_LogFactory)
     LogFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogFactory__s_getInstance_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_exception) ->

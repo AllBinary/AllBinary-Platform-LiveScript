@@ -18,9 +18,14 @@
 # jfield RaceTrackFrictionProperties ROAD_FRICTION_NOMINATOR GROUND_FRICTION_NOMINATOR
 RaceTrackFrictionProperties__sinit = 0
 RaceTrackFrictionProperties__clinit = ->
+    if (RaceTrackFrictionProperties__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackFrictionProperties)
     if (RaceTrackFrictionProperties__sinit != 0) then return 0
     RaceTrackFrictionProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RaceTrackFrictionProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackFrictionProperties__initFields = (this_v) ->
@@ -30,19 +35,15 @@ RaceTrackFrictionProperties__init_2 = (this_v, p_roadFriction, p_groundFriction)
     l_roadFriction = p_roadFriction
     l_groundFriction = p_groundFriction
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RaceTrackFrictionProperties__initFields(this_v)
     RaceTrackFrictionProperties__uset_ROAD_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_roadFriction)))
-    if (jexc != 0) then return 0
     RaceTrackFrictionProperties__uset_GROUND_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_groundFriction)))
-    if (jexc != 0) then return 0
     return 0
     0
 RaceTrackFrictionProperties__new_2 = (p_roadFriction, p_groundFriction) ->
     RaceTrackFrictionProperties__clinit()
     this_v = jnew(jcid_RaceTrackFrictionProperties, jsize_RaceTrackFrictionProperties)
     RaceTrackFrictionProperties__init_2(this_v, p_roadFriction, p_groundFriction)
-    if (jexc != 0) then return 0
     return this_v
     0
 RaceTrackFrictionProperties__m_getRoadFrictionNominator_0 = (this_v) ->

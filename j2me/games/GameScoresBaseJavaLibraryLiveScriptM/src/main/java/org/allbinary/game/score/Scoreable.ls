@@ -28,10 +28,15 @@ Scoreable__sset_ID = (v) ->
     return v
     0
 Scoreable__clinit = ->
+    if (Scoreable__sinit == 2) then return jr_clinitErroneous(jcid_Scoreable)
     if (Scoreable__sinit != 0) then return 0
     Scoreable__sinit := 1
-    Object__clinit()
-    Scoreable__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3)
+    try
+        Object__clinit()
+        Scoreable__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3)
+    catch jx_clinit
+        Scoreable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Scoreable__initFields = (this_v) ->
@@ -40,7 +45,6 @@ Scoreable__initFields = (this_v) ->
 Scoreable__init_1 = (this_v, p_points) ->
     l_points = p_points
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Scoreable__initFields(this_v)
     Scoreable__uset_points(this_v, l_points)
     return 0
@@ -49,7 +53,6 @@ Scoreable__new_1 = (p_points) ->
     Scoreable__clinit()
     this_v = jnew(jcid_Scoreable, jsize_Scoreable)
     Scoreable__init_1(this_v, p_points)
-    if (jexc != 0) then return 0
     return this_v
     0
 Scoreable__m_addPoints_1__pI = (this_v, p_points) ->

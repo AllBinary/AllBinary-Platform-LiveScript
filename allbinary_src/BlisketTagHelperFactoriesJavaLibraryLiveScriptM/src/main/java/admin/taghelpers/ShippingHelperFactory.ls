@@ -18,19 +18,22 @@
 # jfield ShippingHelperFactory logUtil
 ShippingHelperFactory__sinit = 0
 ShippingHelperFactory__clinit = ->
+    if (ShippingHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_ShippingHelperFactory)
     if (ShippingHelperFactory__sinit != 0) then return 0
     ShippingHelperFactory__sinit := 1
-    TagHelperFactory__clinit()
+    try
+        TagHelperFactory__clinit()
+    catch jx_clinit
+        ShippingHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ShippingHelperFactory__initFields = (this_v) ->
     ShippingHelperFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ShippingHelperFactory__init_0 = (this_v) ->
     TagHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     ShippingHelperFactory__initFields(this_v)
     return 0
     0
@@ -38,23 +41,23 @@ ShippingHelperFactory__new_0 = ->
     ShippingHelperFactory__clinit()
     this_v = jnew(jcid_ShippingHelperFactory, jsize_ShippingHelperFactory)
     ShippingHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ShippingHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+ShippingHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    loop
-        return ShippingHelper__new_2(l_hashMap, l_pageContext)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return ShippingHelper__new_2(l_hashMap, l_pageContext)
+            break
+    catch jx_N69345
+        jr_caught(jx_N69345)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ShippingHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(ShippingHelperFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ShippingHelperFactory_String_Exception(ShippingHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(ShippingHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(ShippingHelperFactory__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

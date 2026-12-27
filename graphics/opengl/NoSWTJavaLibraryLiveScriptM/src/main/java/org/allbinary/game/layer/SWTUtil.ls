@@ -37,11 +37,16 @@ SWTUtil__sset_SWT = (v) ->
     return v
     0
 SWTUtil__clinit = ->
+    if (SWTUtil__sinit == 2) then return jr_clinitErroneous(jcid_SWTUtil)
     if (SWTUtil__sinit != 0) then return 0
     SWTUtil__sinit := 1
-    Object__clinit()
-    SWTUtil__sv_isSWT := 0
-    SWTUtil__sv_SWT := jr_str(jr_lit("jls_33c14863282709bb"))
+    try
+        Object__clinit()
+        SWTUtil__sv_isSWT := 0
+        SWTUtil__sv_SWT := jr_str(jr_lit("jls_33c14863282709bb"))
+    catch jx_clinit
+        SWTUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SWTUtil__initFields = (this_v) ->
@@ -49,14 +54,12 @@ SWTUtil__initFields = (this_v) ->
     0
 SWTUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SWTUtil__initFields(this_v)
     0
 SWTUtil__new_0 = ->
     SWTUtil__clinit()
     this_v = jnew(jcid_SWTUtil, jsize_SWTUtil)
     SWTUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ NoPlayer__sset_NO_PLAYER = (v) ->
     return v
     0
 NoPlayer__clinit = ->
+    if (NoPlayer__sinit == 2) then return jr_clinitErroneous(jcid_NoPlayer)
     if (NoPlayer__sinit != 0) then return 0
     NoPlayer__sinit := 1
-    BasicPlayer__clinit()
-    NoPlayer__sv_NO_PLAYER := NoPlayer__new_0()
+    try
+        BasicPlayer__clinit()
+        NoPlayer__sv_NO_PLAYER := NoPlayer__new_0()
+    catch jx_clinit
+        NoPlayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoPlayer__initFields = (this_v) ->
@@ -38,7 +43,6 @@ NoPlayer__initFields = (this_v) ->
     0
 NoPlayer__init_0 = (this_v) ->
     BasicPlayer__init_0(this_v)
-    if (jexc != 0) then return 0
     NoPlayer__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ NoPlayer__new_0 = ->
     NoPlayer__clinit()
     this_v = jnew(jcid_NoPlayer, jsize_NoPlayer)
     NoPlayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoPlayer__m_close_0 = (this_v) ->

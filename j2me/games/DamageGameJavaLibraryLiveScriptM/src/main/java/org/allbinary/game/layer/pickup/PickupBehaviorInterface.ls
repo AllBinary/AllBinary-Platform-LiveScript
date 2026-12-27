@@ -19,8 +19,14 @@
 # jabstract PickupBehaviorInterface doPickupLayer_1
 PickupBehaviorInterface__sinit = 0
 PickupBehaviorInterface__clinit = ->
+    if (PickupBehaviorInterface__sinit == 2) then return jr_clinitErroneous(jcid_PickupBehaviorInterface)
     if (PickupBehaviorInterface__sinit != 0) then return 0
     PickupBehaviorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PickupBehaviorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

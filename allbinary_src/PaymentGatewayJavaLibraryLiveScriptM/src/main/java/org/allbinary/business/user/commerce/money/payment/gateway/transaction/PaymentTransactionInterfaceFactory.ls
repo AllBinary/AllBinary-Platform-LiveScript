@@ -28,15 +28,19 @@ PaymentTransactionInterfaceFactory__sset_instance = (v) ->
     return v
     0
 PaymentTransactionInterfaceFactory__clinit = ->
+    if (PaymentTransactionInterfaceFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionInterfaceFactory)
     if (PaymentTransactionInterfaceFactory__sinit != 0) then return 0
     PaymentTransactionInterfaceFactory__sinit := 1
-    Object__clinit()
-    PaymentTransactionInterfaceFactory__sv_instance := PaymentTransactionInterfaceFactory__new_0()
+    try
+        Object__clinit()
+        PaymentTransactionInterfaceFactory__sv_instance := PaymentTransactionInterfaceFactory__new_0()
+    catch jx_clinit
+        PaymentTransactionInterfaceFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentTransactionInterfaceFactory__initFields = (this_v) ->
     PaymentTransactionInterfaceFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentTransactionInterfaceFactory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ PaymentTransactionInterfaceFactory__s_getInstance_0 = ->
     0
 PaymentTransactionInterfaceFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentTransactionInterfaceFactory__initFields(this_v)
     return 0
     0
@@ -54,36 +57,30 @@ PaymentTransactionInterfaceFactory__new_0 = ->
     PaymentTransactionInterfaceFactory__clinit()
     this_v = jnew(jcid_PaymentTransactionInterfaceFactory, jsize_PaymentTransactionInterfaceFactory)
     PaymentTransactionInterfaceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PaymentTransactionInterfaceFactory__m_getInstance_1__pO = (this_v, p_orderReview) ->
+PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory = (this_v, p_orderReview) ->
     l_orderReview = p_orderReview
-    loop
-        l_gatewayName = jm_getPaymentMethod_0(l_orderReview)
-        if (jexc != 0) then break
-        if ((if (l_gatewayName != 0) then 1 else 0) != 0)
-            l_paymentType = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName)
-            if (jexc != 0) then break
-            l_paymentTransactionInterfaceFactoryInterface = jm_getPaymentTransactionInterfaceFactoryInterface_0(l_paymentType)
-            if (jexc != 0) then break
-            l_paymentTransactionInterface = jm_getInstance_1__hO(l_paymentTransactionInterfaceFactoryInterface, l_orderReview)
-            if (jexc != 0) then break
-            return l_paymentTransactionInterface
-        jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_984d4bfad8b94149")), jr_str(jr_lit("jls_e06f78bce2dc8d12"))), l_gatewayName)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_gatewayName = jm_getPaymentMethod_0(l_orderReview)
+            if ((if (l_gatewayName != 0) then 1 else 0) != 0)
+                l_paymentType = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName)
+                l_paymentTransactionInterfaceFactoryInterface = jm_getPaymentTransactionInterfaceFactoryInterface_0(l_paymentType)
+                l_paymentTransactionInterface = jm_getInstance_1__hO__xOrderHistory(l_paymentTransactionInterfaceFactoryInterface, l_orderReview)
+                return l_paymentTransactionInterface
+            jthrow(Exception__new_1(jr_concat(jr_concat(jr_str(jr_lit("jls_984d4bfad8b94149")), jr_str(jr_lit("jls_e06f78bce2dc8d12"))), l_gatewayName)))
+            break
+    catch jx_N70740
+        jr_caught(jx_N70740)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSOSU(PaymentTransactionInterfaceFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_c118278bbcdf8908")), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_PaymentTransactionInterfaceFactory_String_Exception(PaymentTransactionInterfaceFactory__uget_logUtil(this_v), jr_str(jr_lit("jls_c118278bbcdf8908")), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

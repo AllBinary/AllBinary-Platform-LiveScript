@@ -18,231 +18,196 @@
 # jfield PaymentGatewayHelper logUtil weblisketSession httpServletRequest portion
 PaymentGatewayHelper__sinit = 0
 PaymentGatewayHelper__clinit = ->
+    if (PaymentGatewayHelper__sinit == 2) then return jr_clinitErroneous(jcid_PaymentGatewayHelper)
     if (PaymentGatewayHelper__sinit != 0) then return 0
     PaymentGatewayHelper__sinit := 1
-    BasicTable__clinit()
+    try
+        BasicTable__clinit()
+    catch jx_clinit
+        PaymentGatewayHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentGatewayHelper__initFields = (this_v) ->
     PaymentGatewayHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentGatewayHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     BasicTable__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentGatewayHelper__initFields(this_v)
-    loop
-        PaymentGatewayHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
-        if (jexc != 0) then break
-        PaymentGatewayHelper__uset_httpServletRequest(this_v, jm_getRequest_0(l_pageContext))
-        if (jexc != 0) then break
-        PaymentGatewayHelper__uset_portion(this_v, Portion__new_1(l_hashMap))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            PaymentGatewayHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
+            PaymentGatewayHelper__uset_httpServletRequest(this_v, jm_getRequest_0(l_pageContext))
+            PaymentGatewayHelper__uset_portion(this_v, Portion__new_1(l_hashMap))
+            break
+    catch jx_N71440
+        jr_caught(jx_N71440)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PaymentGatewayHelper__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jgetf_CONSTRUCTOR(PaymentGatewayHelper__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__new_2 = (p_hashMap, p_pageContext) ->
     PaymentGatewayHelper__clinit()
     this_v = jnew(jcid_PaymentGatewayHelper, jsize_PaymentGatewayHelper)
     PaymentGatewayHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentGatewayHelper__m_insert_0 = (this_v) ->
-    loop
-        l_paymentGatewayInterface = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
-        if (jexc != 0) then break
-        jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then break
-        jm_add_1__hO(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
-        if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_48524fb67c82c1f6"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
-            if (jexc != 0) then break
-        return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentGatewayInterface = jm_getInstance_1__hO__xHttpServletRequest(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
+            jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
+            jm_add_1__hO__xPaymentGatewayInterface(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
+            l_success = jr_str(jr_lit("jls_48524fb67c82c1f6"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_90f51d2511b08461")))
+            return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
+            break
+    catch jx_N71843
+        jr_caught(jx_N71843)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_11ddbb7479d92f55"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
         return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str(jr_lit("jls_54c396abea489dc9"))), jr_str(jr_lit("jls_4c99d54b452638f7"))), jr_strOf(l_e)), jr_str(jr_lit("jls_54c396abea489dc9")))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_update_0 = (this_v) ->
-    loop
-        l_paymentGatewayInterface = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
-        if (jexc != 0) then break
-        jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            l_stringBuffer = StringMaker__new_0()
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_78ba921db33f6525")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_getName_0(l_paymentGatewayInterface))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_97925f18af016eb2")))
-            if (jexc != 0) then break
-            jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_toHashMap_1__hZ(l_paymentGatewayInterface, 1)))
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        jm_update_1__hO(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
-        if (jexc != 0) then break
-        l_success = jr_str(jr_lit("jls_c2135f3bde4f9299"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentGatewayInterface = jm_getInstance_1__hO__xHttpServletRequest(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
+            jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
+                l_stringBuffer = StringMaker__new_0()
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_78ba921db33f6525")))
+                jm_append_1__hS(l_stringBuffer, jm_getName_0(l_paymentGatewayInterface))
+                jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_97925f18af016eb2")))
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_toHashMap_1__hZ(l_paymentGatewayInterface, 1)))
+                jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            jm_update_1__hO__xPaymentGatewayInterface(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
+            l_success = jr_str(jr_lit("jls_c2135f3bde4f9299"))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
+            break
+    catch jx_N72417
+        jr_caught(jx_N72417)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_db81bc6cd152ccfb"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str(jr_lit("jls_34f63e976147f4ae"))), jr_str(jr_lit("jls_4c99d54b452638f7"))), jr_strOf(l_e)), jr_str(jr_lit("jls_34f63e976147f4ae")))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_delete_0 = (this_v) ->
-    loop
-        l_paymentGatewayInterface = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
-        if (jexc != 0) then break
-        jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then break
-        l_storeName = jm_getStoreName_0(l_paymentGatewayInterface)
-        if (jexc != 0) then break
-        l_gatewayName = jm_getName_0(l_paymentGatewayInterface)
-        if (jexc != 0) then break
-        jm_remove_2__hSU(PaymentGatewayEntityFactory__s_getInstance_0(), l_storeName, jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName))
-        if (jexc != 0) then break
-        l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_be06de5c136a381b")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, l_storeName)
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6f7fdbd7c2730b18")))
-        if (jexc != 0) then break
-        jm_append_1__hS(l_stringBuffer, l_gatewayName)
-        if (jexc != 0) then break
-        l_success = jm_toString_0(l_stringBuffer)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-            if (jexc != 0) then break
-        return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentGatewayInterface = jm_getInstance_1__hO__xHttpServletRequest(PaymentGatewayInterfaceFactory__new_0(), PaymentGatewayHelper__uget_httpServletRequest(this_v))
+            jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this_v)))
+            l_storeName = jm_getStoreName_0(l_paymentGatewayInterface)
+            l_gatewayName = jm_getName_0(l_paymentGatewayInterface)
+            jm_remove_2__hSO__xString_BasicPaymentType(PaymentGatewayEntityFactory__s_getInstance_0(), l_storeName, jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName))
+            l_stringBuffer = StringMaker__new_0()
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_be06de5c136a381b")))
+            jm_append_1__hS(l_stringBuffer, l_storeName)
+            jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6f7fdbd7c2730b18")))
+            jm_append_1__hS(l_stringBuffer, l_gatewayName)
+            l_success = jm_toString_0(l_stringBuffer)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
+            return jr_concat(l_success, jr_str(jr_lit("jls_34f63e976147f4ae")))
+            break
+    catch jx_N73288
+        jr_caught(jx_N73288)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_c6a84dbc361d0533"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_995f7879d464f01a")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_995f7879d464f01a")), l_e)
         return jr_concat(jr_concat(jr_concat(jr_concat(l_error, jr_str(jr_lit("jls_34f63e976147f4ae"))), jr_str(jr_lit("jls_4c99d54b452638f7"))), jr_strOf(l_e)), jr_str(jr_lit("jls_54c396abea489dc9")))
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_drop_0 = (this_v) ->
-    loop
-        l_success = jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this_v)))
+            return l_success
+            break
+    catch jx_N74150
+        jr_caught(jx_N74150)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_0e98a23897ce6e66"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this_v)), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_create_0 = (this_v) ->
-    loop
-        l_success = jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")))
+            return l_success
+            break
+    catch jx_N74583
+        jr_caught(jx_N74583)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_f1654fdae2a7e994"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_restore_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
-        l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0(), PaymentGatewayHelper__uget_portion(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_aa32c859dda1de03")))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
+            l_result = jm_restoreTable_2__hOO__xPaymentGatewayEntity_Portion(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0(), PaymentGatewayHelper__uget_portion(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_aa32c859dda1de03")))
+            return l_result
+            break
+    catch jx_N74986
+        jr_caught(jx_N74986)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_03e4ac36192734cd"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa32c859dda1de03")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa32c859dda1de03")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentGatewayHelper__m_backup_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
-        l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0())
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_7c746476ba822f24")))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
+            l_result = jm_backupTable_1__hO__xPaymentGatewayEntity(AbSqlTableUtil__s_getInstance_0(), PaymentGatewayEntityFactory__s_getInstance_0())
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentGatewayHelper_String(PaymentGatewayHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_7c746476ba822f24")))
+            return l_result
+            break
+    catch jx_N75464
+        jr_caught(jx_N75464)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_fa89dadc7017dadf"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7c746476ba822f24")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentGatewayHelper_String_Exception(PaymentGatewayHelper__uget_logUtil(this_v), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7c746476ba822f24")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

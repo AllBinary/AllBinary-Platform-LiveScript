@@ -28,21 +28,22 @@ ThemeData__sset_instance = (v) ->
     return v
     0
 ThemeData__clinit = ->
+    if (ThemeData__sinit == 2) then return jr_clinitErroneous(jcid_ThemeData)
     if (ThemeData__sinit != 0) then return 0
     ThemeData__sinit := 1
-    Object__clinit()
-    ThemeData__sv_instance := ThemeData__new_0()
+    try
+        Object__clinit()
+        ThemeData__sv_instance := ThemeData__new_0()
+    catch jx_clinit
+        ThemeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThemeData__initFields = (this_v) ->
     ThemeData__uset_NAME(this_v, jr_str(jr_lit("jls_d3ef010bf6caacda")))
-    if (jexc != 0) then return 0
     ThemeData__uset_PATH(this_v, jr_str(jr_lit("jls_f2860f8a8e8b0e46")))
-    if (jexc != 0) then return 0
     ThemeData__uset_PREVIEW_IMAGE_NAME(this_v, jr_str(jr_lit("jls_5e91f60aaddc7d31")))
-    if (jexc != 0) then return 0
     ThemeData__uset_PREVIEW_IMAGE_PATH(this_v, jr_str(jr_lit("jls_68acd7dda8cb94bc")))
-    if (jexc != 0) then return 0
     return 0
     0
 ThemeData__s_getInstance_0 = ->
@@ -52,7 +53,6 @@ ThemeData__s_getInstance_0 = ->
     0
 ThemeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ThemeData__initFields(this_v)
     return 0
     0
@@ -60,7 +60,6 @@ ThemeData__new_0 = ->
     ThemeData__clinit()
     this_v = jnew(jcid_ThemeData, jsize_ThemeData)
     ThemeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

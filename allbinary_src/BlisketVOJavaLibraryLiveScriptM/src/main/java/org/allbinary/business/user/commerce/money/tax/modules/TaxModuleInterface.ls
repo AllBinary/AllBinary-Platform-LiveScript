@@ -19,8 +19,14 @@
 # jabstract TaxModuleInterface isValid_2
 TaxModuleInterface__sinit = 0
 TaxModuleInterface__clinit = ->
+    if (TaxModuleInterface__sinit == 2) then return jr_clinitErroneous(jcid_TaxModuleInterface)
     if (TaxModuleInterface__sinit != 0) then return 0
     TaxModuleInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TaxModuleInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,16 +18,19 @@
 # jfield ExitRunnable logUtil commonStrings midlet processor isProgress
 ExitRunnable__sinit = 0
 ExitRunnable__clinit = ->
+    if (ExitRunnable__sinit == 2) then return jr_clinitErroneous(jcid_ExitRunnable)
     if (ExitRunnable__sinit != 0) then return 0
     ExitRunnable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ExitRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ExitRunnable__initFields = (this_v) ->
     ExitRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ExitRunnable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ExitRunnable__init_3 = (this_v, p_midlet, p_processor, p_isProgress) ->
@@ -35,7 +38,6 @@ ExitRunnable__init_3 = (this_v, p_midlet, p_processor, p_isProgress) ->
     l_processor = p_processor
     l_isProgress = p_isProgress
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ExitRunnable__initFields(this_v)
     ExitRunnable__uset_midlet(this_v, l_midlet)
     ExitRunnable__uset_isProgress(this_v, l_isProgress)
@@ -46,40 +48,36 @@ ExitRunnable__new_3 = (p_midlet, p_processor, p_isProgress) ->
     ExitRunnable__clinit()
     this_v = jnew(jcid_ExitRunnable, jsize_ExitRunnable)
     ExitRunnable__init_3(this_v, p_midlet, p_processor, p_isProgress)
-    if (jexc != 0) then return 0
     return this_v
     0
 ExitRunnable__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(ExitRunnable__uget_logUtil(this_v), jgetf_START_RUNNABLE(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_destroyAppInRunnable_2__hZZ(ExitRunnable__uget_midlet(this_v), 0, ExitRunnable__uget_isProgress(this_v))
-        if (jexc != 0) then break
-        jm_setDisplay_1__hU(ExitRunnable__uget_midlet(this_v), NullCanvas__sget_NULL_CANVAS())
-        if (jexc != 0) then break
-        jm_notifyDestroyed_0(ExitRunnable__uget_midlet(this_v))
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(ExitRunnable__uget_logUtil(this_v), jgetf_END_RUNNABLE(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_process_0(ExitRunnable__uget_processor(this_v))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_ExitRunnable_String(ExitRunnable__uget_logUtil(this_v), jgetf_START_RUNNABLE(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)))
+            jm_destroyAppInRunnable_2__hZZ(ExitRunnable__uget_midlet(this_v), 0, ExitRunnable__uget_isProgress(this_v))
+            jm_setDisplay_1__hO__xNullCanvas(ExitRunnable__uget_midlet(this_v), NullCanvas__sget_NULL_CANVAS())
+            jm_notifyDestroyed_0(ExitRunnable__uget_midlet(this_v))
+            jm_putF_3__hSOS__xString_ExitRunnable_String(ExitRunnable__uget_logUtil(this_v), jgetf_END_RUNNABLE(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)))
+            jm_process_0(ExitRunnable__uget_processor(this_v))
+            break
+    catch jx_N75517
+        jr_caught(jx_N75517)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(ExitRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-        loop
-            jm_process_0(ExitRunnable__uget_processor(this_v))
-            if (jexc != 0) then break
-            break
-        if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        jm_put_4__hSOSO__xString_ExitRunnable_String_Exception(ExitRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)), l_e)
+        try
+            loop
+                jm_process_0(ExitRunnable__uget_processor(this_v))
+                break
+        catch jx_N75883
+            jr_caught(jx_N75883)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
             l_e2 = jexc
             jexc := 0
-            jm_put_4__hSOSU(ExitRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+            jm_put_4__hSOSO__xString_ExitRunnable_String_Exception(ExitRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(ExitRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(ExitRunnable__uget_commonStrings(this_v)), l_e)
+        if (jexc != 0) then jr_rethrow()
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

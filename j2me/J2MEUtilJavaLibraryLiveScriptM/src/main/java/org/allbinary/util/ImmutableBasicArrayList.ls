@@ -18,9 +18,14 @@
 # jfield ImmutableBasicArrayList name
 ImmutableBasicArrayList__sinit = 0
 ImmutableBasicArrayList__clinit = ->
+    if (ImmutableBasicArrayList__sinit == 2) then return jr_clinitErroneous(jcid_ImmutableBasicArrayList)
     if (ImmutableBasicArrayList__sinit != 0) then return 0
     ImmutableBasicArrayList__sinit := 1
-    BasicArrayListS__clinit()
+    try
+        BasicArrayListS__clinit()
+    catch jx_clinit
+        ImmutableBasicArrayList__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImmutableBasicArrayList__initFields = (this_v) ->
@@ -30,7 +35,6 @@ ImmutableBasicArrayList__init_2 = (this_v, p_name, p_size) ->
     l_name = p_name
     l_size = p_size
     BasicArrayListS__init_1(this_v, l_size)
-    if (jexc != 0) then return 0
     ImmutableBasicArrayList__initFields(this_v)
     ImmutableBasicArrayList__uset_name(this_v, l_name)
     return 0
@@ -39,21 +43,18 @@ ImmutableBasicArrayList__new_2 = (p_name, p_size) ->
     ImmutableBasicArrayList__clinit()
     this_v = jnew(jcid_ImmutableBasicArrayList, jsize_ImmutableBasicArrayList)
     ImmutableBasicArrayList__init_2(this_v, p_name, p_size)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImmutableBasicArrayList__m_add_1__pO = (this_v, p_e) ->
+ImmutableBasicArrayList__m_add_1__pO__xAny = (this_v, p_e) ->
     l_e = p_e
-    ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name(this_v), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_ImmutableBasicArrayList(ImmutableBasicArrayList__uget_name(this_v), this_v)
     return 1
     return 0
     0
-ImmutableBasicArrayList__m_addAt_2__pIO = (this_v, p_index, p_element) ->
+ImmutableBasicArrayList__m_addAt_2__pIO__xint_Any = (this_v, p_index, p_element) ->
     l_index = p_index
     l_element = p_element
-    ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name(this_v), this_v)
-    if (jexc != 0) then return 0
+    ForcedLogUtil__s_log_2__hSO__xString_ImmutableBasicArrayList(ImmutableBasicArrayList__uget_name(this_v), this_v)
     return 0
     0
 ImmutableBasicArrayList__m_toString_0 = (this_v) ->

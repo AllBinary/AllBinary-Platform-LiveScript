@@ -18,8 +18,14 @@
 # jabstract DropLayerInterface getDroppedLayer_0
 DropLayerInterface__sinit = 0
 DropLayerInterface__clinit = ->
+    if (DropLayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_DropLayerInterface)
     if (DropLayerInterface__sinit != 0) then return 0
     DropLayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DropLayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

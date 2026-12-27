@@ -28,27 +28,29 @@ AnimationFactoryImageScaleUtil__sset_instance = (v) ->
     return v
     0
 AnimationFactoryImageScaleUtil__clinit = ->
+    if (AnimationFactoryImageScaleUtil__sinit == 2) then return jr_clinitErroneous(jcid_AnimationFactoryImageScaleUtil)
     if (AnimationFactoryImageScaleUtil__sinit != 0) then return 0
     AnimationFactoryImageScaleUtil__sinit := 1
-    Object__clinit()
-    AnimationFactoryImageScaleUtil__sv_instance := AnimationFactoryImageScaleUtil__new_0()
+    try
+        Object__clinit()
+        AnimationFactoryImageScaleUtil__sv_instance := AnimationFactoryImageScaleUtil__new_0()
+    catch jx_clinit
+        AnimationFactoryImageScaleUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AnimationFactoryImageScaleUtil__initFields = (this_v) ->
     AnimationFactoryImageScaleUtil__uset_imageScaleUtil(this_v, ImageJ2MEScaleUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AnimationFactoryImageScaleUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AnimationFactoryImageScaleUtil__initFields(this_v)
     0
 AnimationFactoryImageScaleUtil__new_0 = ->
     AnimationFactoryImageScaleUtil__clinit()
     this_v = jnew(jcid_AnimationFactoryImageScaleUtil, jsize_AnimationFactoryImageScaleUtil)
     AnimationFactoryImageScaleUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AnimationFactoryImageScaleUtil__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ AnimationFactoryImageScaleUtil__s_getInstance_0 = ->
     return AnimationFactoryImageScaleUtil__sget_instance()
     return 0
     0
-AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = (this_v, p_image, p_width, p_height, p_scaleWidth, p_scaleHeight) ->
+AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = (this_v, p_image, p_width, p_height, p_scaleWidth, p_scaleHeight) ->
     l_image = p_image
     l_width = p_width
     l_height = p_height
@@ -71,20 +73,17 @@ AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = (this_v, p_image, p_wi
         else
             l_scaledWidth = jr_d2i((jr_f32((l_scaleX * jr_f32(l_width)))))
             l_scaledHeight = jr_d2i((jr_f32((l_scaleY * jr_f32(l_height)))))
-            l_scaledImage = jm_scale_3__hOII(AnimationFactoryImageScaleUtil__uget_imageScaleUtil(this_v), l_image, l_scaledWidth, l_scaledHeight)
-            if (jexc != 0) then return 0
+            l_scaledImage = jm_scale_3__hOII__xImage_int_int(AnimationFactoryImageScaleUtil__uget_imageScaleUtil(this_v), l_image, l_scaledWidth, l_scaledHeight)
     else
         l_scaledImage = l_image
     return l_scaledImage
     return 0
     0
-AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = (this_v, p_baseImageAnimationFactory) ->
+AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory = (this_v, p_baseImageAnimationFactory) ->
     l_baseImageAnimationFactory = p_baseImageAnimationFactory
     l_scaleProperties = jm_getScalePropertiesP_0(l_baseImageAnimationFactory)
-    if (jexc != 0) then return 0
     if ((if (((if (jgetf_scaleWidth(l_scaleProperties) != 0) then 1 else 0) != 0) && ((if (jgetf_scaleHeight(l_scaleProperties) != 0) then 1 else 0) != 0)) then 1 else 0) != 0)
         l_animationFactoryInitializationVisitor = jm_getAnimationFactoryInitializationVisitorP_0(l_baseImageAnimationFactory)
-        if (jexc != 0) then return 0
         l_scaleX = jr_f32(((jr_f32(jgetf_scaleWidth(l_scaleProperties))) / (jr_f32(jgetf_width(l_animationFactoryInitializationVisitor)))))
         l_scaleY = jr_f32(((jr_f32(jgetf_scaleHeight(l_scaleProperties))) / (jr_f32(jgetf_height(l_animationFactoryInitializationVisitor)))))
         if ((if ((((if (((if (l_scaleX == 1.0) then 1 else 0) != 0) && ((if (l_scaleY == 1.0) then 1 else 0) != 0)) then 1 else 0)) != 0) || (((if (((if (l_scaleX == 0.0) then 1 else 0) != 0) || ((if (l_scaleY == 0.0) then 1 else 0) != 0)) then 1 else 0)) != 0)) then 1 else 0) != 0)

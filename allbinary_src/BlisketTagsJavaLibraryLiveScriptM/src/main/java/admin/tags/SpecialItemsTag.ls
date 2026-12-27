@@ -17,9 +17,14 @@
 # jclass SpecialItemsTag extends TableTag
 SpecialItemsTag__sinit = 0
 SpecialItemsTag__clinit = ->
+    if (SpecialItemsTag__sinit == 2) then return jr_clinitErroneous(jcid_SpecialItemsTag)
     if (SpecialItemsTag__sinit != 0) then return 0
     SpecialItemsTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        SpecialItemsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialItemsTag__initFields = (this_v) ->
@@ -27,19 +32,15 @@ SpecialItemsTag__initFields = (this_v) ->
     0
 SpecialItemsTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     SpecialItemsTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, SpecialItemsHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, SpecialItemsRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xSpecialItemsHelperFactory(this_v, SpecialItemsHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xSpecialItemsRequestHelperFactory(this_v, SpecialItemsRequestHelperFactory__new_0())
     return 0
     0
 SpecialItemsTag__new_0 = ->
     SpecialItemsTag__clinit()
     this_v = jnew(jcid_SpecialItemsTag, jsize_SpecialItemsTag)
     SpecialItemsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

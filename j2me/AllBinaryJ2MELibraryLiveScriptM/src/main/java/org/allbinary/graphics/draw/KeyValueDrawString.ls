@@ -18,23 +18,25 @@
 # jfield KeyValueDrawString myFontProcessor LABEL labelX valueX value
 KeyValueDrawString__sinit = 0
 KeyValueDrawString__clinit = ->
+    if (KeyValueDrawString__sinit == 2) then return jr_clinitErroneous(jcid_KeyValueDrawString)
     if (KeyValueDrawString__sinit != 0) then return 0
     KeyValueDrawString__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        KeyValueDrawString__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyValueDrawString__initFields = (this_v) ->
     KeyValueDrawString__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     KeyValueDrawString__uset_value(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 KeyValueDrawString__init_2 = (this_v, p_label, p_x) ->
     l_label = p_label
     l_x = p_x
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     KeyValueDrawString__initFields(this_v)
     KeyValueDrawString__uset_LABEL(this_v, l_label)
     KeyValueDrawString__uset_labelX(this_v, l_x)
@@ -44,27 +46,21 @@ KeyValueDrawString__new_2 = (p_label, p_x) ->
     KeyValueDrawString__clinit()
     this_v = jnew(jcid_KeyValueDrawString, jsize_KeyValueDrawString)
     KeyValueDrawString__init_2(this_v, p_label, p_x)
-    if (jexc != 0) then return 0
     return this_v
     0
-KeyValueDrawString__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+KeyValueDrawString__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0(l_graphics), KeyValueDrawString__uget_LABEL(this_v)) - jm_length_0(KeyValueDrawString__uget_LABEL(this_v))))
-    if (jexc != 0) then return 0
     KeyValueDrawString__uset_valueX(this_v, ji((l_labelWidth + KeyValueDrawString__uget_labelX(this_v))))
     KeyValueDrawString__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-KeyValueDrawString__m_paint_2__pOI = (this_v, p_graphics, p_y) ->
+KeyValueDrawString__m_paint_2__pOI__xGraphics_int = (this_v, p_graphics, p_y) ->
     l_graphics = p_graphics
     l_y = p_y
-    jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(KeyValueDrawString__uget_myFontProcessor(this_v), l_graphics)
     jm_drawString_4__hSIII(l_graphics, KeyValueDrawString__uget_LABEL(this_v), KeyValueDrawString__uget_labelX(this_v), l_y, 0)
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, KeyValueDrawString__uget_value(this_v), KeyValueDrawString__uget_valueX(this_v), l_y, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 KeyValueDrawString__m_update_1__pS = (this_v, p_value) ->

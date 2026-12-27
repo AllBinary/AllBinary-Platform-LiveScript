@@ -27,10 +27,15 @@ NullLayer__sset_instance = (v) ->
     return v
     0
 NullLayer__clinit = ->
+    if (NullLayer__sinit == 2) then return jr_clinitErroneous(jcid_NullLayer)
     if (NullLayer__sinit != 0) then return 0
     NullLayer__sinit := 1
-    Layer__clinit()
-    NullLayer__sv_instance := NullLayer__new_0()
+    try
+        Layer__clinit()
+        NullLayer__sv_instance := NullLayer__new_0()
+    catch jx_clinit
+        NullLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullLayer__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NullLayer__s_getInstance_0 = ->
     0
 NullLayer__init_0 = (this_v) ->
     Layer__init_2(this_v, 0, 0)
-    if (jexc != 0) then return 0
     NullLayer__initFields(this_v)
     return 0
     0
@@ -51,10 +55,9 @@ NullLayer__new_0 = ->
     NullLayer__clinit()
     this_v = jnew(jcid_NullLayer, jsize_NullLayer)
     NullLayer__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullLayer__m_paint_1__pO = (this_v, p_graphics) ->
+NullLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     return 0
     0

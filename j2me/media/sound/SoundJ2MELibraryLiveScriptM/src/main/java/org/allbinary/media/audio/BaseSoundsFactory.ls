@@ -18,9 +18,14 @@
 # jfield BaseSoundsFactory initialized
 BaseSoundsFactory__sinit = 0
 BaseSoundsFactory__clinit = ->
+    if (BaseSoundsFactory__sinit == 2) then return jr_clinitErroneous(jcid_BaseSoundsFactory)
     if (BaseSoundsFactory__sinit != 0) then return 0
     BaseSoundsFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BaseSoundsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseSoundsFactory__initFields = (this_v) ->
@@ -28,14 +33,12 @@ BaseSoundsFactory__initFields = (this_v) ->
     0
 BaseSoundsFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BaseSoundsFactory__initFields(this_v)
     0
 BaseSoundsFactory__new_0 = ->
     BaseSoundsFactory__clinit()
     this_v = jnew(jcid_BaseSoundsFactory, jsize_BaseSoundsFactory)
     BaseSoundsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BaseSoundsFactory__m_init_0 = (this_v) ->

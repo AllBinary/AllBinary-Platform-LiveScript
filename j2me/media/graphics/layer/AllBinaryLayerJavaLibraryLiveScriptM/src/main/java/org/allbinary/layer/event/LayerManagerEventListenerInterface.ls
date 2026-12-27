@@ -19,8 +19,14 @@
 # jabstract LayerManagerEventListenerInterface onDeleteLayerManagerEvent_1
 LayerManagerEventListenerInterface__sinit = 0
 LayerManagerEventListenerInterface__clinit = ->
+    if (LayerManagerEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerManagerEventListenerInterface)
     if (LayerManagerEventListenerInterface__sinit != 0) then return 0
     LayerManagerEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerManagerEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

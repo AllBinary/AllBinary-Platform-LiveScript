@@ -18,109 +18,83 @@
 # jfield RotateJDialog logUtil hashMap angleIncrementJTextField jButton1 jLabel1 jLabel2 jPanel1 totalRotationJTextField
 RotateJDialog__sinit = 0
 RotateJDialog__clinit = ->
+    if (RotateJDialog__sinit == 2) then return jr_clinitErroneous(jcid_RotateJDialog)
     if (RotateJDialog__sinit != 0) then return 0
     RotateJDialog__sinit := 1
-    JDialog__clinit()
+    try
+        JDialog__clinit()
+    catch jx_clinit
+        RotateJDialog__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RotateJDialog__initFields = (this_v) ->
     RotateJDialog__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_hashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 RotateJDialog__init_2 = (this_v, p_parent, p_modal) ->
     l_parent = p_parent
     l_modal = p_modal
     JDialog__init_2(this_v, l_parent, l_modal)
-    if (jexc != 0) then return 0
     RotateJDialog__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 RotateJDialog__new_2 = (p_parent, p_modal) ->
     RotateJDialog__clinit()
     this_v = jnew(jcid_RotateJDialog, jsize_RotateJDialog)
     RotateJDialog__init_2(this_v, p_parent, p_modal)
-    if (jexc != 0) then return 0
     return this_v
     0
 RotateJDialog__m_initComponents_0 = (this_v) ->
     RotateJDialog__uset_angleIncrementJTextField(this_v, JTextField__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_jLabel1(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_totalRotationJTextField(this_v, JTextField__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_jLabel2(this_v, JLabel__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_jPanel1(this_v, JPanel__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__uset_jButton1(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
     RotateJDialog__u_setDefaultCloseOperation_1__hU(this_v, WindowConstants__sget_DISPOSE_ON_CLOSE())
-    if (jexc != 0) then return 0
     jm_setText_1__hS(RotateJDialog__uget_angleIncrementJTextField(this_v), jr_str(jr_lit("jls_3c3afbac54e30e56")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(RotateJDialog__uget_jLabel1(this_v), jr_str(jr_lit("jls_a6008bdef0ec0116")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(RotateJDialog__uget_totalRotationJTextField(this_v), jr_str(jr_lit("jls_439837ba871e5cf1")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(RotateJDialog__uget_jLabel2(this_v), jr_str(jr_lit("jls_4d2406718e287009")))
-    if (jexc != 0) then return 0
     jm_setText_1__hS(RotateJDialog__uget_jButton1(this_v), jr_str(jr_lit("jls_96a8ad6328eb7070")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(RotateJDialog__uget_jButton1(this_v), RotateJDialog_1__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(RotateJDialog__uget_jButton1(this_v), RotateJDialog_1__new_1(this_v))
     l_jPanel1Layout = GroupLayout__new_1(RotateJDialog__uget_jPanel1(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(RotateJDialog__uget_jPanel1(this_v), l_jPanel1Layout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_jPanel1Layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_jPanel1Layout), 62, 62, 62), RotateJDialog__uget_jButton1(this_v)), 62, Short__sget_MAX_VALUE())))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_jPanel1Layout, jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), RotateJDialog__uget_jButton1(this_v)))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(RotateJDialog__uget_jPanel1(this_v), l_jPanel1Layout)
+    jm_setHorizontalGroup_1__hU(l_jPanel1Layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_createSequentialGroup_0(l_jPanel1Layout), 62, 62, 62), RotateJDialog__uget_jButton1(this_v)), 62, Short__sget_MAX_VALUE())))
+    jm_setVerticalGroup_1__hU(l_jPanel1Layout, jm_addComponent_1__hO__xJButton(jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())), RotateJDialog__uget_jButton1(this_v)))
     l_layout = GroupLayout__new_1(RotateJDialog__u_getContentPane_0(this_v))
-    if (jexc != 0) then return 0
-    jm_setLayout_1__hO(RotateJDialog__u_getContentPane_0(this_v), l_layout)
-    if (jexc != 0) then return 0
-    jm_setHorizontalGroup_1__hU(l_layout, jm_addComponent_5__hOUUUI(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU(l_layout, jgetf_TRAILING(GroupLayout__sget_Alignment())), RotateJDialog__uget_jLabel1(this_v)), RotateJDialog__uget_jLabel2(this_v))), jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_5__hOUUIU(jm_addComponent_5__hOUUII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), RotateJDialog__uget_totalRotationJTextField(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_DEFAULT_SIZE(), 31, Short__sget_MAX_VALUE()), RotateJDialog__uget_angleIncrementJTextField(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_PREFERRED_SIZE(), 31, GroupLayout__sget_PREFERRED_SIZE())))), RotateJDialog__uget_jPanel1(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()))
-    if (jexc != 0) then return 0
-    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), RotateJDialog__uget_angleIncrementJTextField(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), RotateJDialog__uget_jLabel1(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), RotateJDialog__uget_totalRotationJTextField(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), RotateJDialog__uget_jLabel2(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), 16, Short__sget_MAX_VALUE()), RotateJDialog__uget_jPanel1(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))))
-    if (jexc != 0) then return 0
+    jm_setLayout_1__hO__xGroupLayout(RotateJDialog__u_getContentPane_0(this_v), l_layout)
+    jm_setHorizontalGroup_1__hU(l_layout, jm_addComponent_5__hOUUUI(jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU(l_layout, jgetf_TRAILING(GroupLayout__sget_Alignment())), RotateJDialog__uget_jLabel1(this_v)), RotateJDialog__uget_jLabel2(this_v))), jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_5__hOUUIU(jm_addComponent_5__hOUUII(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), RotateJDialog__uget_totalRotationJTextField(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_DEFAULT_SIZE(), 31, Short__sget_MAX_VALUE()), RotateJDialog__uget_angleIncrementJTextField(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_PREFERRED_SIZE(), 31, GroupLayout__sget_PREFERRED_SIZE())))), RotateJDialog__uget_jPanel1(this_v), jgetf_TRAILING(GroupLayout__sget_Alignment()), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), Short__sget_MAX_VALUE()))
+    jm_setVerticalGroup_1__hU(l_layout, jm_addGroup_1__hU(jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())), jm_addContainerGap_0(jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)), jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), RotateJDialog__uget_angleIncrementJTextField(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), RotateJDialog__uget_jLabel1(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement())), jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())), RotateJDialog__uget_totalRotationJTextField(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()), RotateJDialog__uget_jLabel2(this_v))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()), 16, Short__sget_MAX_VALUE()), RotateJDialog__uget_jPanel1(this_v), GroupLayout__sget_PREFERRED_SIZE(), GroupLayout__sget_DEFAULT_SIZE(), GroupLayout__sget_PREFERRED_SIZE()))))
     RotateJDialog__u_pack_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-RotateJDialog__m_jButton1ActionPerformed_1__pO = (this_v, p_evt) ->
+RotateJDialog__m_jButton1ActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    loop
-        jm_put_2__hUU(RotateJDialog__uget_hashMap(this_v), Integer__s_valueOf_1__hI(0), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_angleIncrementJTextField(this_v))))
-        if (jexc != 0) then break
-        jm_put_2__hUU(RotateJDialog__uget_hashMap(this_v), Integer__s_valueOf_1__hI(1), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_totalRotationJTextField(this_v))))
-        if (jexc != 0) then break
-        jm_onHashMap_1__hO((jm_getParent_0(this_v)), RotateJDialog__uget_hashMap(this_v))
-        if (jexc != 0) then break
-        jm_setVisible_1__hZ(this_v, 0)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_put_2__hOO__xInteger_Integer(RotateJDialog__uget_hashMap(this_v), Integer__s_valueOf_1__hI(0), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_angleIncrementJTextField(this_v))))
+            jm_put_2__hOO__xInteger_Integer(RotateJDialog__uget_hashMap(this_v), Integer__s_valueOf_1__hI(1), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_totalRotationJTextField(this_v))))
+            jm_onHashMap_1__hO__xHashMap((jm_getParent_0(this_v)), RotateJDialog__uget_hashMap(this_v))
+            jm_setVisible_1__hZ(this_v, 0)
+            break
+    catch jx_N76306
+        jr_caught(jx_N76306)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(RotateJDialog__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_5756fbc3285c114c")))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_RotateJDialog_String(RotateJDialog__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jr_str(jr_lit("jls_5756fbc3285c114c")))
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 RotateJDialog__s_main_1__pA = (p_args) ->
     RotateJDialog__clinit()
     l_args = p_args
-    EventQueue__s_invokeLater_1__hO(RotateJDialog_2__new_1(0))
-    if (jexc != 0) then return 0
+    EventQueue__s_invokeLater_1__hO__xARunnable(RotateJDialog_2__new_1(0))
     return 0
     0
 # jclass RotateJDialog_1 extends ActionListener
@@ -136,15 +110,12 @@ RotateJDialog_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_RotateJDialog_1, jsize_RotateJDialog_1)
     RotateJDialog_1__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     RotateJDialog_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RotateJDialog_1__m_actionPerformed_1__pO = (this_v, p_evt) ->
+RotateJDialog_1__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    RotateJDialog_1__u_jButton1ActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    RotateJDialog_1__u_jButton1ActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # jclass RotateJDialog_2 extends ARunnable
@@ -160,18 +131,13 @@ RotateJDialog_2__new_1 = (p_jouter) ->
     this_v = jnew(jcid_RotateJDialog_2, jsize_RotateJDialog_2)
     RotateJDialog_2__uset_jouter(this_v, p_jouter)
     ARunnable__init_0(this_v)
-    if (jexc != 0) then return 0
     RotateJDialog_2__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RotateJDialog_2__m_run_0 = (this_v) ->
     l_dialog = RotateJDialog__new_2(JFrame__new_0(), 1)
-    if (jexc != 0) then return 0
-    jm_addWindowListener_1__hO(l_dialog, RotateJDialog_3__new_1(this_v))
-    if (jexc != 0) then return 0
+    jm_addWindowListener_1__hO__xWindowAdapter(l_dialog, RotateJDialog_3__new_1(this_v))
     jm_setVisible_1__hZ(l_dialog, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 # jclass RotateJDialog_3 extends WindowAdapter
@@ -187,15 +153,12 @@ RotateJDialog_3__new_1 = (p_jouter) ->
     this_v = jnew(jcid_RotateJDialog_3, jsize_RotateJDialog_3)
     RotateJDialog_3__uset_jouter(this_v, p_jouter)
     WindowAdapter__init_0(this_v)
-    if (jexc != 0) then return 0
     RotateJDialog_3__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RotateJDialog_3__m_windowClosing_1__pO = (this_v, p_e) ->
+RotateJDialog_3__m_windowClosing_1__pO__xAwtWindowEvent = (this_v, p_e) ->
     l_e = p_e
     System__s_exit_1__hI(0)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

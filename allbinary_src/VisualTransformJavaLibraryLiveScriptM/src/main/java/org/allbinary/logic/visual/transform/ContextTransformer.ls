@@ -17,9 +17,14 @@
 # jclass ContextTransformer extends BasicTransformer
 ContextTransformer__sinit = 0
 ContextTransformer__clinit = ->
+    if (ContextTransformer__sinit == 2) then return jr_clinitErroneous(jcid_ContextTransformer)
     if (ContextTransformer__sinit != 0) then return 0
     ContextTransformer__sinit := 1
-    BasicTransformer__clinit()
+    try
+        BasicTransformer__clinit()
+    catch jx_clinit
+        ContextTransformer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ContextTransformer__initFields = (this_v) ->
@@ -29,17 +34,14 @@ ContextTransformer__init_2 = (this_v, p_abeClientInformation, p_transformInfoInt
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     BasicTransformer__init_2(this_v, l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     ContextTransformer__initFields(this_v)
-    jm_setURIResolver_1__hO(this_v, ContextUriResolver__new_1(jm_getURIResolver_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setURIResolver_1__hO__xURIResolver(this_v, ContextUriResolver__new_1(jm_getURIResolver_0(this_v)))
     return 0
     0
 ContextTransformer__new_2 = (p_abeClientInformation, p_transformInfoInterface) ->
     ContextTransformer__clinit()
     this_v = jnew(jcid_ContextTransformer, jsize_ContextTransformer)
     ContextTransformer__init_2(this_v, p_abeClientInformation, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 

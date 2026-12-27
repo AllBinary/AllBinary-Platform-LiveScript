@@ -18,9 +18,14 @@
 # jfield Media data
 Media__sinit = 0
 Media__clinit = ->
+    if (Media__sinit == 2) then return jr_clinitErroneous(jcid_Media)
     if (Media__sinit != 0) then return 0
     Media__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Media__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Media__initFields = (this_v) ->
@@ -29,7 +34,6 @@ Media__initFields = (this_v) ->
 Media__init_1 = (this_v, p_data) ->
     l_data = p_data
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Media__initFields(this_v)
     Media__uset_data(this_v, l_data)
     return 0
@@ -38,10 +42,9 @@ Media__new_1 = (p_data) ->
     Media__clinit()
     this_v = jnew(jcid_Media, jsize_Media)
     Media__init_1(this_v, p_data)
-    if (jexc != 0) then return 0
     return this_v
     0
-Media__m_compareTo_1__pO = (this_v, p_componentInterface) ->
+Media__m_compareTo_1__pO__xHardwareComponentInterface = (this_v, p_componentInterface) ->
     l_componentInterface = p_componentInterface
     return 1
     return 0

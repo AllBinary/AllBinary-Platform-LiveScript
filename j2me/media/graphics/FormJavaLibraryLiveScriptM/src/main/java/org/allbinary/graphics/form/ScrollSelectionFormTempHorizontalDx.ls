@@ -18,9 +18,14 @@
 # jfield ScrollSelectionFormTempHorizontalDx scrollSelectionForm
 ScrollSelectionFormTempHorizontalDx__sinit = 0
 ScrollSelectionFormTempHorizontalDx__clinit = ->
+    if (ScrollSelectionFormTempHorizontalDx__sinit == 2) then return jr_clinitErroneous(jcid_ScrollSelectionFormTempHorizontalDx)
     if (ScrollSelectionFormTempHorizontalDx__sinit != 0) then return 0
     ScrollSelectionFormTempHorizontalDx__sinit := 1
-    ItemIndexDx__clinit()
+    try
+        ItemIndexDx__clinit()
+    catch jx_clinit
+        ScrollSelectionFormTempHorizontalDx__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollSelectionFormTempHorizontalDx__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ScrollSelectionFormTempHorizontalDx__initFields = (this_v) ->
 ScrollSelectionFormTempHorizontalDx__init_1 = (this_v, p_scrollSelectionForm) ->
     l_scrollSelectionForm = p_scrollSelectionForm
     ItemIndexDx__init_0(this_v)
-    if (jexc != 0) then return 0
     ScrollSelectionFormTempHorizontalDx__initFields(this_v)
     ScrollSelectionFormTempHorizontalDx__uset_scrollSelectionForm(this_v, l_scrollSelectionForm)
     return 0
@@ -38,15 +42,14 @@ ScrollSelectionFormTempHorizontalDx__new_1 = (p_scrollSelectionForm) ->
     ScrollSelectionFormTempHorizontalDx__clinit()
     this_v = jnew(jcid_ScrollSelectionFormTempHorizontalDx, jsize_ScrollSelectionFormTempHorizontalDx)
     ScrollSelectionFormTempHorizontalDx__init_1(this_v, p_scrollSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_getSelectedIndexForPointTempHorizontalDx_4__hIOII(ScrollSelectionFormTempHorizontalDx__uget_scrollSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
+    return jm_getSelectedIndexForPointTempHorizontalDx_4__hIOII__xint_ABCustomItem_int_int(ScrollSelectionFormTempHorizontalDx__uget_scrollSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
     return 0
     0
 

@@ -27,10 +27,15 @@ AllMotionRectangles__sset_NAME = (v) ->
     return v
     0
 AllMotionRectangles__clinit = ->
+    if (AllMotionRectangles__sinit == 2) then return jr_clinitErroneous(jcid_AllMotionRectangles)
     if (AllMotionRectangles__sinit != 0) then return 0
     AllMotionRectangles__sinit := 1
-    MotionRectangles__clinit()
-    AllMotionRectangles__sv_NAME := jr_str(jr_lit("jls_1312dabf8d8ce2dc"))
+    try
+        MotionRectangles__clinit()
+        AllMotionRectangles__sv_NAME := jr_str(jr_lit("jls_1312dabf8d8ce2dc"))
+    catch jx_clinit
+        AllMotionRectangles__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllMotionRectangles__initFields = (this_v) ->
@@ -39,106 +44,77 @@ AllMotionRectangles__initFields = (this_v) ->
 AllMotionRectangles__init_1 = (this_v, p_imageComparisonResult) ->
     l_imageComparisonResult = p_imageComparisonResult
     MotionRectangles__init_2(this_v, AllMotionRectangles__uget_NAME(this_v), l_imageComparisonResult)
-    if (jexc != 0) then return 0
     AllMotionRectangles__initFields(this_v)
-    jm_createMotionRectangles_1__hO(this_v, l_imageComparisonResult)
-    if (jexc != 0) then return 0
+    jm_createMotionRectangles_1__hO__xImageComparisonResult(this_v, l_imageComparisonResult)
     return 0
     0
 AllMotionRectangles__new_1 = (p_imageComparisonResult) ->
     AllMotionRectangles__clinit()
     this_v = jnew(jcid_AllMotionRectangles, jsize_AllMotionRectangles)
     AllMotionRectangles__init_1(this_v, p_imageComparisonResult)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllMotionRectangles__m_createMotionRectangles_1__pO = (this_v, p_imageComparisonInfo) ->
+AllMotionRectangles__m_createMotionRectangles_1__pO__xImageComparisonResult = (this_v, p_imageComparisonInfo) ->
     l_imageComparisonInfo = p_imageComparisonInfo
     l_vector = jm_getNonMatchingPixelVector_0(l_imageComparisonInfo)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N67928 = 1
+    jfirst_N67955 = 1
     loop
-        if (!(jfirst_N67928 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N67928 = 0
+        if (!(jfirst_N67955 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N67955 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_pixelDelta = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        jm_addPixelDeltaToAMotionRectangle_1__hO(this_v, l_pixelDelta)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_addPixelDeltaToAMotionRectangle_1__hO__xPixelDelta(this_v, l_pixelDelta)
     return 0
     0
-AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO = (this_v, p_pixelDelta) ->
+AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xPixelDelta = (this_v, p_pixelDelta) ->
     l_pixelDelta = p_pixelDelta
     l_vector = jm_getVector_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_vector)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68245 = 1
+    jfirst_N68272 = 1
     loop
-        if (!(jfirst_N68245 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68245 = 0
+        if (!(jfirst_N68272 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68272 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_motionRectangle = jm_get_1__hI(l_vector, l_index)
-        if (jexc != 0) then break
-        if (AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO(this_v, l_motionRectangle, l_pixelDelta) != 0)
+        if (AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this_v, l_motionRectangle, l_pixelDelta) != 0)
             l_newWidth = ji((jm_getX_0(jm_getPoint_0(l_pixelDelta)) - jgetf_x(jm_getRectangle_0(l_motionRectangle))))
-            if (jexc != 0) then break
             l_newHeight = ji((jm_getY_0(jm_getPoint_0(l_pixelDelta)) - jgetf_y(jm_getRectangle_0(l_motionRectangle))))
-            if (jexc != 0) then break
-            if ((if (l_newWidth < jgetf_width(jm_getRectangle_0(l_motionRectangle))) then 1 else 0) != 0)
-                l_newWidth = jgetf_width(jm_getRectangle_0(l_motionRectangle))
-                if (jexc != 0) then break
-            if ((if (l_newHeight < jgetf_height(jm_getRectangle_0(l_motionRectangle))) then 1 else 0) != 0)
-                l_newHeight = jgetf_height(jm_getRectangle_0(l_motionRectangle))
-                if (jexc != 0) then break
+            if ((if (l_newWidth < jgetf_width(jm_getRectangle_0(l_motionRectangle))) then 1 else 0) != 0) then l_newWidth = jgetf_width(jm_getRectangle_0(l_motionRectangle))
+            if ((if (l_newHeight < jgetf_height(jm_getRectangle_0(l_motionRectangle))) then 1 else 0) != 0) then l_newHeight = jgetf_height(jm_getRectangle_0(l_motionRectangle))
             jm_setSize_2__hII(jm_getRectangle_0(l_motionRectangle), l_newWidth, l_newHeight)
-            if (jexc != 0) then break
             return 1
-    if (jexc != 0) then return 0
     return 0
     return 0
     0
-AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO = (this_v, p_pixelDelta) ->
+AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta = (this_v, p_pixelDelta) ->
     l_pixelDelta = p_pixelDelta
-    if (jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO(this_v, l_pixelDelta)) != 0)
+    if (jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta(this_v, l_pixelDelta)) != 0)
         l_newRectangle = Rectangle__new_4(jm_getX_0(jm_getPoint_0(l_pixelDelta)), jm_getY_0(jm_getPoint_0(l_pixelDelta)), 1, 1)
-        if (jexc != 0) then return 0
         l_motionRectangle = MotionRectangle__new_1(l_newRectangle)
-        if (jexc != 0) then return 0
-        jm_add_1__hO(jm_getPixelDeltaVector_0(l_motionRectangle), l_pixelDelta)
-        if (jexc != 0) then return 0
-        jm_add_1__hO(jm_getVector_0(this_v), l_motionRectangle)
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xPixelDelta(jm_getPixelDeltaVector_0(l_motionRectangle), l_pixelDelta)
+        jm_add_1__hO__xMotionRectangle(jm_getVector_0(this_v), l_motionRectangle)
     return 0
     0
-AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO = (this_v, p_motionRectangle, p_pixelDelta) ->
+AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = (this_v, p_motionRectangle, p_pixelDelta) ->
     l_motionRectangle = p_motionRectangle
     l_pixelDelta = p_pixelDelta
     l_isPixelLeftOfTheRectangle = 0
-    if ((if (jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta))) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_4a4a10b8bffd8e35"))))
-        if (jexc != 0) then return 0
+    if ((if (jgetf_y(jm_getRectangle_0(l_motionRectangle)) > jm_getY_0(jm_getPoint_0(l_pixelDelta))) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_4a4a10b8bffd8e35"))))
     if ((if (jgetf_x(jm_getRectangle_0(l_motionRectangle)) > jm_getX_0(jm_getPoint_0(l_pixelDelta))) then 1 else 0) != 0) then l_isPixelLeftOfTheRectangle = 1
-    if (jnot(l_isPixelLeftOfTheRectangle) != 0) then return jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO(this_v, l_motionRectangle, l_pixelDelta)
+    if (jnot(l_isPixelLeftOfTheRectangle) != 0) then return jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta(this_v, l_motionRectangle, l_pixelDelta)
     return 0
     return 0
     0
-AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO = (this_v, p_motionRectangle, p_pixelDelta) ->
+AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = (this_v, p_motionRectangle, p_pixelDelta) ->
     l_motionRectangle = p_motionRectangle
     l_pixelDelta = p_pixelDelta
     l_maxX = ji((jgetf_x(jm_getRectangle_0(l_motionRectangle)) + jgetf_width(jm_getRectangle_0(l_motionRectangle))))
-    if (jexc != 0) then return 0
     l_maxY = ji((jgetf_y(jm_getRectangle_0(l_motionRectangle)) + jgetf_height(jm_getRectangle_0(l_motionRectangle))))
-    if (jexc != 0) then return 0
     l_horizontalDistance = ji((jm_getX_0(jm_getPoint_0(l_pixelDelta)) - l_maxX))
-    if (jexc != 0) then return 0
     l_verticalDistance = ji((jm_getY_0(jm_getPoint_0(l_pixelDelta)) - l_maxY))
-    if (jexc != 0) then return 0
     if ((if (((if (l_horizontalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this_v)) then 1 else 0) != 0) && ((if (l_verticalDistance < AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
     return 0
     return 0

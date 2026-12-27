@@ -17,9 +17,14 @@
 # jclass AdvertisementProcessorInterface extends Object
 AdvertisementProcessorInterface__sinit = 0
 AdvertisementProcessorInterface__clinit = ->
+    if (AdvertisementProcessorInterface__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementProcessorInterface)
     if (AdvertisementProcessorInterface__sinit != 0) then return 0
     AdvertisementProcessorInterface__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvertisementProcessorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementProcessorInterface__initFields = (this_v) ->
@@ -27,14 +32,12 @@ AdvertisementProcessorInterface__initFields = (this_v) ->
     0
 AdvertisementProcessorInterface__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AdvertisementProcessorInterface__initFields(this_v)
     0
 AdvertisementProcessorInterface__new_0 = ->
     AdvertisementProcessorInterface__clinit()
     this_v = jnew(jcid_AdvertisementProcessorInterface, jsize_AdvertisementProcessorInterface)
     AdvertisementProcessorInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementProcessorInterface__m_process_0 = (this_v) ->

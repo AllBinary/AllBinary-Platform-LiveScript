@@ -37,11 +37,16 @@ VirtualKeyboardAPI1__sset_MAX_API = (v) ->
     return v
     0
 VirtualKeyboardAPI1__clinit = ->
+    if (VirtualKeyboardAPI1__sinit == 2) then return jr_clinitErroneous(jcid_VirtualKeyboardAPI1)
     if (VirtualKeyboardAPI1__sinit != 0) then return 0
     VirtualKeyboardAPI1__sinit := 1
-    VirtualKeyboard__clinit()
-    VirtualKeyboardAPI1__sv_MIN_API := 1
-    VirtualKeyboardAPI1__sv_MAX_API := 2
+    try
+        VirtualKeyboard__clinit()
+        VirtualKeyboardAPI1__sv_MIN_API := 1
+        VirtualKeyboardAPI1__sv_MAX_API := 2
+    catch jx_clinit
+        VirtualKeyboardAPI1__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VirtualKeyboardAPI1__initFields = (this_v) ->
@@ -50,7 +55,6 @@ VirtualKeyboardAPI1__initFields = (this_v) ->
 VirtualKeyboardAPI1__init_1 = (this_v, p_activity) ->
     l_activity = p_activity
     VirtualKeyboard__init_0(this_v)
-    if (jexc != 0) then return 0
     VirtualKeyboardAPI1__initFields(this_v)
     return 0
     0
@@ -58,19 +62,16 @@ VirtualKeyboardAPI1__new_1 = (p_activity) ->
     VirtualKeyboardAPI1__clinit()
     this_v = jnew(jcid_VirtualKeyboardAPI1, jsize_VirtualKeyboardAPI1)
     VirtualKeyboardAPI1__init_1(this_v, p_activity)
-    if (jexc != 0) then return 0
     return this_v
     0
-VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO = (this_v, p_virtualKeyboardEvent) ->
+VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = (this_v, p_virtualKeyboardEvent) ->
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
-    VirtualKeyboard__m_onVirtualKeyboardEvent_1__hO(this_v, l_virtualKeyboardEvent)
-    if (jexc != 0) then return 0
+    VirtualKeyboard__m_onVirtualKeyboardEvent_1__hO__xVirtualKeyboardEvent(this_v, l_virtualKeyboardEvent)
     return 0
     0
-VirtualKeyboardAPI1__m_onEvent_1__pO = (this_v, p_eventObject) ->
+VirtualKeyboardAPI1__m_onEvent_1__pO__xAllBinaryEventObject = (this_v, p_eventObject) ->
     l_eventObject = p_eventObject
-    VirtualKeyboard__m_onEvent_1__hO(this_v, l_eventObject)
-    if (jexc != 0) then return 0
+    VirtualKeyboard__m_onEvent_1__hO__xAllBinaryEventObject(this_v, l_eventObject)
     return 0
     0
 

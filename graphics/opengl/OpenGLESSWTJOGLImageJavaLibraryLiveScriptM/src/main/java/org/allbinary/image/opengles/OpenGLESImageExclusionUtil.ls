@@ -28,17 +28,20 @@ OpenGLESImageExclusionUtil__sset_instance = (v) ->
     return v
     0
 OpenGLESImageExclusionUtil__clinit = ->
+    if (OpenGLESImageExclusionUtil__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImageExclusionUtil)
     if (OpenGLESImageExclusionUtil__sinit != 0) then return 0
     OpenGLESImageExclusionUtil__sinit := 1
-    Object__clinit()
-    OpenGLESImageExclusionUtil__sv_instance := OpenGLESImageExclusionUtil__new_0()
+    try
+        Object__clinit()
+        OpenGLESImageExclusionUtil__sv_instance := OpenGLESImageExclusionUtil__new_0()
+    catch jx_clinit
+        OpenGLESImageExclusionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImageExclusionUtil__initFields = (this_v) ->
     OpenGLESImageExclusionUtil__uset_EXCLUSION(this_v, jr_str(jr_lit("jls_19ce599c5e520e4a")))
-    if (jexc != 0) then return 0
     OpenGLESImageExclusionUtil__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESImageExclusionUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ OpenGLESImageExclusionUtil__s_getInstance_0 = ->
     0
 OpenGLESImageExclusionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLESImageExclusionUtil__initFields(this_v)
     return 0
     0
@@ -56,31 +58,25 @@ OpenGLESImageExclusionUtil__new_0 = ->
     OpenGLESImageExclusionUtil__clinit()
     this_v = jnew(jcid_OpenGLESImageExclusionUtil, jsize_OpenGLESImageExclusionUtil)
     OpenGLESImageExclusionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = (this_v, p_image) ->
+OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = (this_v, p_image) ->
     l_image = p_image
     l_imageName = jm_getName_0(l_image)
-    if (jexc != 0) then return 0
     l_isNormalScaling = (if (((if (jm_size_0(OpenGLESImageExclusionUtil__uget_list(this_v)) == 0) then 1 else 0) != 0) || (jm_startsWith_1__hS(l_imageName, OpenGLESImageExclusionUtil__uget_EXCLUSION(this_v)) != 0)) then 1 else 0)
-    if (jexc != 0) then return 0
     if (l_isNormalScaling != 0)
         return 0
     else
         l_size = jm_size_0(OpenGLESImageExclusionUtil__uget_list(this_v))
-        if (jexc != 0) then return 0
         l_name = 0
         l_index = 0
-        jfirst_N70735 = 1
+        jfirst_N70803 = 1
         loop
-            if (!(jfirst_N70735 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N70735 = 0
+            if (!(jfirst_N70803 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N70803 = 0
             if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
             l_name = jm_get_1__hI(OpenGLESImageExclusionUtil__uget_list(this_v), l_index)
-            if (jexc != 0) then break
             if (jm_startsWith_1__hS(l_imageName, l_name) != 0) then l_isNormalScaling = 1
-        if (jexc != 0) then return 0
     if (l_isNormalScaling != 0)
         return 0
     else

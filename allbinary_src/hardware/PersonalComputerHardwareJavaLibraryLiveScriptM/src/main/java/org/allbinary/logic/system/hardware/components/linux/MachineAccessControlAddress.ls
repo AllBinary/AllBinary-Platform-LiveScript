@@ -17,9 +17,14 @@
 # jclass MachineAccessControlAddress extends Object implements HardwareComponentInterface MachineAccessControlAddressInterface
 MachineAccessControlAddress__sinit = 0
 MachineAccessControlAddress__clinit = ->
+    if (MachineAccessControlAddress__sinit == 2) then return jr_clinitErroneous(jcid_MachineAccessControlAddress)
     if (MachineAccessControlAddress__sinit != 0) then return 0
     MachineAccessControlAddress__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MachineAccessControlAddress__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MachineAccessControlAddress__initFields = (this_v) ->
@@ -27,7 +32,6 @@ MachineAccessControlAddress__initFields = (this_v) ->
     0
 MachineAccessControlAddress__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MachineAccessControlAddress__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ MachineAccessControlAddress__new_0 = ->
     MachineAccessControlAddress__clinit()
     this_v = jnew(jcid_MachineAccessControlAddress, jsize_MachineAccessControlAddress)
     MachineAccessControlAddress__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-MachineAccessControlAddress__m_compareTo_1__pO = (this_v, p_componentInterface) ->
+MachineAccessControlAddress__m_compareTo_1__pO__xHardwareComponentInterface = (this_v, p_componentInterface) ->
     l_componentInterface = p_componentInterface
     return 1
     return 0

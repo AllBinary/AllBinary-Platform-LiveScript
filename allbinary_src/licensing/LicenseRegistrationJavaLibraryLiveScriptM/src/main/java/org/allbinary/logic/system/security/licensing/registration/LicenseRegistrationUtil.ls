@@ -17,9 +17,14 @@
 # jclass LicenseRegistrationUtil extends Object
 LicenseRegistrationUtil__sinit = 0
 LicenseRegistrationUtil__clinit = ->
+    if (LicenseRegistrationUtil__sinit == 2) then return jr_clinitErroneous(jcid_LicenseRegistrationUtil)
     if (LicenseRegistrationUtil__sinit != 0) then return 0
     LicenseRegistrationUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LicenseRegistrationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseRegistrationUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ LicenseRegistrationUtil__initFields = (this_v) ->
     0
 LicenseRegistrationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LicenseRegistrationUtil__initFields(this_v)
     return 0
     0
@@ -35,39 +39,31 @@ LicenseRegistrationUtil__new_0 = ->
     LicenseRegistrationUtil__clinit()
     this_v = jnew(jcid_LicenseRegistrationUtil, jsize_LicenseRegistrationUtil)
     LicenseRegistrationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseRegistrationUtil__s_process_2__pOS = (p_abeClientInformation, p_registrationId) ->
     LicenseRegistrationUtil__clinit()
     l_abeClientInformation = p_abeClientInformation
     l_registrationId = p_registrationId
-    loop
-        l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then break
-        PreLogUtil__s_put_3__hSSS(jr_concat(jgetf_START_LABEL(CommonLabels__s_getInstance_0()), jr_str(jr_lit("jls_4c8900de71094a83"))), jr_str(jr_lit("jls_31922b87a251634e")), jgetf_PROCESS(l_commonStrings))
-        if (jexc != 0) then break
-        l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0()
-        if (jexc != 0) then break
-        jm_setRegistrationCode_1__hS(l_registrationConfiguration, l_registrationId)
-        if (jexc != 0) then break
-        jm_write_0(l_registrationConfiguration)
-        if (jexc != 0) then break
-        l_hashtable = jm_toHashtable_0(l_abeClientInformation)
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_hashtable, jgetf_NAME(RegistrationConfiguration__s_getInstance_0()), l_registrationId)
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_hashtable, jr_str(jr_lit("jls_0cf14db6992833a6")), jm_get_0(SpecialMessageUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_get_1__hO(XmlRpcRemoteLicenseRegistrationClient__new_1(l_abeClientInformation), l_hashtable)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_commonStrings = CommonStrings__s_getInstance_0()
+            PreLogUtil__s_put_3__hSSS(jr_concat(jgetf_START_LABEL(CommonLabels__s_getInstance_0()), jr_str(jr_lit("jls_4c8900de71094a83"))), jr_str(jr_lit("jls_31922b87a251634e")), jgetf_PROCESS(l_commonStrings))
+            l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0()
+            jm_setRegistrationCode_1__hS(l_registrationConfiguration, l_registrationId)
+            jm_write_0(l_registrationConfiguration)
+            l_hashtable = jm_toHashtable_0(l_abeClientInformation)
+            jm_put_2__hSS(l_hashtable, jgetf_NAME(RegistrationConfiguration__s_getInstance_0()), l_registrationId)
+            jm_put_2__hSS(l_hashtable, jr_str(jr_lit("jls_0cf14db6992833a6")), jm_get_0(SpecialMessageUtil__s_getInstance_0()))
+            jm_get_1__hO__xABHashtable(XmlRpcRemoteLicenseRegistrationClient__new_1(l_abeClientInformation), l_hashtable)
+            break
+    catch jx_N68373
+        jr_caught(jx_N68373)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        PreLogUtil__s_putOE_4__hSSSU(jr_str(jr_lit("jls_ecf4c86f44215bef")), jr_str(jr_lit("jls_31922b87a251634e")), jr_str(jr_lit("jls_4c8900de71094a83")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        PreLogUtil__s_putOE_4__hSSSO__xString_String_String_Exception(jr_str(jr_lit("jls_ecf4c86f44215bef")), jr_str(jr_lit("jls_31922b87a251634e")), jr_str(jr_lit("jls_4c8900de71094a83")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -28,19 +28,21 @@ AdvertisementCampaignData__sset_instance = (v) ->
     return v
     0
 AdvertisementCampaignData__clinit = ->
+    if (AdvertisementCampaignData__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementCampaignData)
     if (AdvertisementCampaignData__sinit != 0) then return 0
     AdvertisementCampaignData__sinit := 1
-    Object__clinit()
-    AdvertisementCampaignData__sv_instance := AdvertisementCampaignData__new_0()
+    try
+        Object__clinit()
+        AdvertisementCampaignData__sv_instance := AdvertisementCampaignData__new_0()
+    catch jx_clinit
+        AdvertisementCampaignData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementCampaignData__initFields = (this_v) ->
     AdvertisementCampaignData__uset_NAME(this_v, jr_str(jr_lit("jls_ead7b2459f103878")))
-    if (jexc != 0) then return 0
     AdvertisementCampaignData__uset_DESCRIPTION(this_v, jr_str(jr_lit("jls_e77736de00330120")))
-    if (jexc != 0) then return 0
     AdvertisementCampaignData__uset_CONFIG(this_v, jr_str(jr_lit("jls_192d0797027f12f6")))
-    if (jexc != 0) then return 0
     return 0
     0
 AdvertisementCampaignData__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ AdvertisementCampaignData__s_getInstance_0 = ->
     0
 AdvertisementCampaignData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementCampaignData__initFields(this_v)
     return 0
     0
@@ -58,7 +59,6 @@ AdvertisementCampaignData__new_0 = ->
     AdvertisementCampaignData__clinit()
     this_v = jnew(jcid_AdvertisementCampaignData, jsize_AdvertisementCampaignData)
     AdvertisementCampaignData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

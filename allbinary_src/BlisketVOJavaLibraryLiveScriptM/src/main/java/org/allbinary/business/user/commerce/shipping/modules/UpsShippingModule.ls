@@ -18,21 +18,23 @@
 # jfield UpsShippingModule name description
 UpsShippingModule__sinit = 0
 UpsShippingModule__clinit = ->
+    if (UpsShippingModule__sinit == 2) then return jr_clinitErroneous(jcid_UpsShippingModule)
     if (UpsShippingModule__sinit != 0) then return 0
     UpsShippingModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        UpsShippingModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UpsShippingModule__initFields = (this_v) ->
     UpsShippingModule__uset_name(this_v, jr_str(jr_lit("jls_ff04526edd10d7a3")))
-    if (jexc != 0) then return 0
     UpsShippingModule__uset_description(this_v, jr_str(jr_lit("jls_ec8a2221509306c7")))
-    if (jexc != 0) then return 0
     return 0
     0
 UpsShippingModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UpsShippingModule__initFields(this_v)
     return 0
     0
@@ -40,10 +42,9 @@ UpsShippingModule__new_0 = ->
     UpsShippingModule__clinit()
     this_v = jnew(jcid_UpsShippingModule, jsize_UpsShippingModule)
     UpsShippingModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-UpsShippingModule__m_getCost_1__pO = (this_v, p_order) ->
+UpsShippingModule__m_getCost_1__pO__xOrderInterface = (this_v, p_order) ->
     l_order = p_order
     return Money__new_0()
     return 0

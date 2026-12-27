@@ -27,10 +27,15 @@ NullReader__sset_NULL_READER = (v) ->
     return v
     0
 NullReader__clinit = ->
+    if (NullReader__sinit == 2) then return jr_clinitErroneous(jcid_NullReader)
     if (NullReader__sinit != 0) then return 0
     NullReader__sinit := 1
-    Reader__clinit()
-    NullReader__sv_NULL_READER := NullReader__new_0()
+    try
+        Reader__clinit()
+        NullReader__sv_NULL_READER := NullReader__new_0()
+    catch jx_clinit
+        NullReader__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullReader__initFields = (this_v) ->
@@ -38,25 +43,23 @@ NullReader__initFields = (this_v) ->
     0
 NullReader__init_0 = (this_v) ->
     Reader__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullReader__initFields(this_v)
     0
 NullReader__new_0 = ->
     NullReader__clinit()
     this_v = jnew(jcid_NullReader, jsize_NullReader)
     NullReader__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullReader__m_read_0 = (this_v) ->
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
-NullReader__m_read_3__pAII = (this_v, p_cbuf, p_off, p_len) ->
+NullReader__m_read_3__pAII__xcharA_int_int = (this_v, p_cbuf, p_off, p_len) ->
     l_cbuf = p_cbuf
     l_off = p_off
     l_len = p_len
-    return ((0 - 1))
+    return (0 - 1)
     return 0
     0
 NullReader__m_ready_0 = (this_v) ->

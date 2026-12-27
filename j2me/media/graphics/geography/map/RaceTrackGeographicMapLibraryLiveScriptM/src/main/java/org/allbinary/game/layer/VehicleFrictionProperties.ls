@@ -18,9 +18,14 @@
 # jfield VehicleFrictionProperties TIRE_FRICTION_NOMINATOR BRAKE_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR CRASH_FRICTION_NOMINATOR
 VehicleFrictionProperties__sinit = 0
 VehicleFrictionProperties__clinit = ->
+    if (VehicleFrictionProperties__sinit == 2) then return jr_clinitErroneous(jcid_VehicleFrictionProperties)
     if (VehicleFrictionProperties__sinit != 0) then return 0
     VehicleFrictionProperties__sinit := 1
-    FrictionProperties__clinit()
+    try
+        FrictionProperties__clinit()
+    catch jx_clinit
+        VehicleFrictionProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VehicleFrictionProperties__initFields = (this_v) ->
@@ -32,23 +37,17 @@ VehicleFrictionProperties__init_4 = (this_v, p_tireFriction, p_brakeFriction, p_
     l_airFriction = p_airFriction
     l_crashFriction = p_crashFriction
     FrictionProperties__init_0(this_v)
-    if (jexc != 0) then return 0
     VehicleFrictionProperties__initFields(this_v)
     VehicleFrictionProperties__uset_TIRE_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_tireFriction)))
-    if (jexc != 0) then return 0
     VehicleFrictionProperties__uset_BRAKE_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_brakeFriction)))
-    if (jexc != 0) then return 0
     VehicleFrictionProperties__uset_AIR_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_airFriction)))
-    if (jexc != 0) then return 0
     VehicleFrictionProperties__uset_CRASH_FRICTION_NOMINATOR(this_v, ji((FrictionData__s_getFrictionDenominator_0() - l_crashFriction)))
-    if (jexc != 0) then return 0
     return 0
     0
 VehicleFrictionProperties__new_4 = (p_tireFriction, p_brakeFriction, p_airFriction, p_crashFriction) ->
     VehicleFrictionProperties__clinit()
     this_v = jnew(jcid_VehicleFrictionProperties, jsize_VehicleFrictionProperties)
     VehicleFrictionProperties__init_4(this_v, p_tireFriction, p_brakeFriction, p_airFriction, p_crashFriction)
-    if (jexc != 0) then return 0
     return this_v
     0
 VehicleFrictionProperties__m_getTireFrictionNominator_0 = (this_v) ->

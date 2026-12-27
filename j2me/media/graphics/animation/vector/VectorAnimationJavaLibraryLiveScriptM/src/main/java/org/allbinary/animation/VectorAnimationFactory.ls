@@ -17,9 +17,14 @@
 # jclass VectorAnimationFactory extends Object implements VectorAnimationFactoryInterface
 VectorAnimationFactory__sinit = 0
 VectorAnimationFactory__clinit = ->
+    if (VectorAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_VectorAnimationFactory)
     if (VectorAnimationFactory__sinit != 0) then return 0
     VectorAnimationFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        VectorAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VectorAnimationFactory__initFields = (this_v) ->
@@ -27,17 +32,15 @@ VectorAnimationFactory__initFields = (this_v) ->
     0
 VectorAnimationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return VectorAnimationFactory__initFields(this_v)
     0
 VectorAnimationFactory__new_0 = ->
     VectorAnimationFactory__clinit()
     this_v = jnew(jcid_VectorAnimationFactory, jsize_VectorAnimationFactory)
     VectorAnimationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-VectorAnimationFactory__m_getInstance_2__pAO = (this_v, p_points, p_basicColor) ->
+VectorAnimationFactory__m_getInstance_2__pAO__xintAAA_BasicColor = (this_v, p_points, p_basicColor) ->
     l_points = p_points
     l_basicColor = p_basicColor
     return VectorAnimation__new_3(l_points, l_basicColor, AnimationBehavior__s_getInstance_0())

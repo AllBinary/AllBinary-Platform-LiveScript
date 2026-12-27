@@ -28,27 +28,29 @@ InitInfo2__sset_instance = (v) ->
     return v
     0
 InitInfo2__clinit = ->
+    if (InitInfo2__sinit == 2) then return jr_clinitErroneous(jcid_InitInfo2)
     if (InitInfo2__sinit != 0) then return 0
     InitInfo2__sinit := 1
-    Object__clinit()
-    InitInfo2__sv_instance := InitInfo2__new_0()
+    try
+        Object__clinit()
+        InitInfo2__sv_instance := InitInfo2__new_0()
+    catch jx_clinit
+        InitInfo2__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InitInfo2__initFields = (this_v) ->
     InitInfo2__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InitInfo2__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InitInfo2__initFields(this_v)
     0
 InitInfo2__new_0 = ->
     InitInfo2__clinit()
     this_v = jnew(jcid_InitInfo2, jsize_InitInfo2)
     InitInfo2__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InitInfo2__s_getInstance_0 = ->
@@ -56,14 +58,14 @@ InitInfo2__s_getInstance_0 = ->
     return InitInfo2__sget_instance()
     return 0
     0
-InitInfo2__m_isTestHtmlPathValid_1__pO = (this_v, p_value) ->
+InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath = (this_v, p_value) ->
     l_value = p_value
-    return jm_create_1__hO(InitInfo2__uget_directory(this_v), l_value)
+    return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this_v), l_value)
     return 0
     0
-InitInfo2__m_isMainPathValid_1__pO = (this_v, p_value) ->
+InitInfo2__m_isMainPathValid_1__pO__xAbPath = (this_v, p_value) ->
     l_value = p_value
-    return jm_create_1__hO(InitInfo2__uget_directory(this_v), l_value)
+    return jm_create_1__hO__xAbPath(InitInfo2__uget_directory(this_v), l_value)
     return 0
     0
 

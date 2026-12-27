@@ -18,9 +18,14 @@
 # jfield ImageUnifierCell width height
 ImageUnifierCell__sinit = 0
 ImageUnifierCell__clinit = ->
+    if (ImageUnifierCell__sinit == 2) then return jr_clinitErroneous(jcid_ImageUnifierCell)
     if (ImageUnifierCell__sinit != 0) then return 0
     ImageUnifierCell__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageUnifierCell__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageUnifierCell__initFields = (this_v) ->
@@ -30,26 +35,22 @@ ImageUnifierCell__init_2 = (this_v, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageUnifierCell__initFields(this_v)
-    jm_setWidth_1__hO(this_v, l_width)
-    if (jexc != 0) then return 0
-    jm_setHeight_1__hO(this_v, l_height)
-    if (jexc != 0) then return 0
+    jm_setWidth_1__hO__xInteger(this_v, l_width)
+    jm_setHeight_1__hO__xInteger(this_v, l_height)
     return 0
     0
 ImageUnifierCell__new_2 = (p_width, p_height) ->
     ImageUnifierCell__clinit()
     this_v = jnew(jcid_ImageUnifierCell, jsize_ImageUnifierCell)
     ImageUnifierCell__init_2(this_v, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageUnifierCell__m_getWidth_0 = (this_v) ->
     return ImageUnifierCell__uget_width(this_v)
     return 0
     0
-ImageUnifierCell__m_setWidth_1__pO = (this_v, p_width) ->
+ImageUnifierCell__m_setWidth_1__pO__xInteger = (this_v, p_width) ->
     l_width = p_width
     ImageUnifierCell__uset_width(this_v, l_width)
     return 0
@@ -58,7 +59,7 @@ ImageUnifierCell__m_getHeight_0 = (this_v) ->
     return ImageUnifierCell__uget_height(this_v)
     return 0
     0
-ImageUnifierCell__m_setHeight_1__pO = (this_v, p_height) ->
+ImageUnifierCell__m_setHeight_1__pO__xInteger = (this_v, p_height) ->
     l_height = p_height
     ImageUnifierCell__uset_height(this_v, l_height)
     return 0

@@ -14,169 +14,135 @@ ApplicationConfiguration__sset_instance = (v) ->
     return v
     0
 ApplicationConfiguration__clinit = ->
+    if (ApplicationConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_ApplicationConfiguration)
     if (ApplicationConfiguration__sinit != 0) then return 0
     ApplicationConfiguration__sinit := 1
-    Object__clinit()
-    ApplicationConfiguration__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        ApplicationConfiguration__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        ApplicationConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ApplicationConfiguration__initFields = (this_v) ->
     ApplicationConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ApplicationConfiguration__uset_fullscreen(this_v, 1)
-    if (jexc != 0) then return 0
     ApplicationConfiguration__uset_showTitleBar(this_v, 0)
-    if (jexc != 0) then return 0
     ApplicationConfiguration__uset_progressBarView(this_v, 0)
-    if (jexc != 0) then return 0
     ApplicationConfiguration__uset_FILE(this_v, jr_str(jr_lit("jls_ba23365359c9ebf3")))
-    if (jexc != 0) then return 0
     return 0
     0
 ApplicationConfiguration__s_getInstance_0 = ->
     ApplicationConfiguration__clinit()
-    if ((if (ApplicationConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0())
-        if (jexc != 0) then return 0
+    if ((if (ApplicationConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0())
     return ApplicationConfiguration__sget_instance()
     return 0
     0
 ApplicationConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ApplicationConfiguration__initFields(this_v)
-    loop
-        if (jm_isFile_1__hS(FileFactory__s_getInstance_0(), ApplicationConfiguration__uget_FILE(this_v)) != 0)
-            jm_read_0(this_v)
-            if (jexc != 0) then break
-        else
-            jm_write_0(this_v)
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_isFile_1__hS(FileFactory__s_getInstance_0(), ApplicationConfiguration__uget_FILE(this_v)) != 0)
+                jm_read_0(this_v)
+            else
+                jm_write_0(this_v)
+            break
+    catch jx_N72089
+        jr_caught(jx_N72089)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(ApplicationConfiguration__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ApplicationConfiguration_String_Exception(ApplicationConfiguration__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ApplicationConfiguration__new_0 = ->
     ApplicationConfiguration__clinit()
     this_v = jnew(jcid_ApplicationConfiguration, jsize_ApplicationConfiguration)
     ApplicationConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ApplicationConfiguration__m_read_0 = (this_v) ->
     l_fileInputStreamFactory = FileStreamFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_fileInputStream = jm_getFileInputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ApplicationConfiguration__uget_FILE(this_v))
-    if (jexc != 0) then return 0
     l_dataInputStream = AbDataInputStream__new_1(l_fileInputStream)
-    if (jexc != 0) then return 0
     l_fullScreen = jm_readInt_0(l_dataInputStream)
-    if (jexc != 0) then return 0
     if ((if (l_fullScreen == 0) then 1 else 0) != 0)
         jm_setFullscreen_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     else if ((if (l_fullScreen == 1) then 1 else 0) != 0)
         jm_setFullscreen_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_49acbae38248bdee"))))
-        if (jexc != 0) then return 0
     l_progressBarView = jm_readInt_0(l_dataInputStream)
-    if (jexc != 0) then return 0
     if ((if (l_progressBarView == 0) then 1 else 0) != 0)
         jm_setProgressBarView_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     else if ((if (l_progressBarView == 1) then 1 else 0) != 0)
         jm_setProgressBarView_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_c669c13fba05ad85"))))
-        if (jexc != 0) then return 0
     l_showTitleBar = jm_readInt_0(l_dataInputStream)
-    if (jexc != 0) then return 0
     if ((if (l_showTitleBar == 0) then 1 else 0) != 0)
         jm_setShowTitleBar_1__hZ(this_v, 0)
-        if (jexc != 0) then return 0
     else if ((if (l_showTitleBar == 1) then 1 else 0) != 0)
         jm_setShowTitleBar_1__hZ(this_v, 1)
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_65257279cfbba412"))))
-        if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ApplicationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a2327e2f172ca7df")), jm_toString_0(this_v)), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_ApplicationConfiguration_String(ApplicationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a2327e2f172ca7df")), jm_toString_0(this_v)), this_v, jr_str(jr_lit("jls_81f14637ab2ad676")))
     return 0
     0
 ApplicationConfiguration__m_write_0 = (this_v) ->
     l_closeable = NullCloseable__sget_NULL_CLOSEABLE()
-    loop
-        jm_putF_3__hSOS(ApplicationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6bcb755cd2c2cbdb")), jm_toString_0(this_v)), this_v, jr_str(jr_lit("jls_80d0afcb851477df")))
-        if (jexc != 0) then break
-        l_fileInputStreamFactory = FileStreamFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ApplicationConfiguration__uget_FILE(this_v))
-        if (jexc != 0) then break
-        l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream)
-        if (jexc != 0) then break
-        l_closeable = l_dataOutputStream
-        if (jm_isFullscreen_0(this_v) != 0)
-            jm_writeInt_1__hI(l_dataOutputStream, 1)
-            if (jexc != 0) then break
-        else
-            jm_writeInt_1__hI(l_dataOutputStream, 0)
-            if (jexc != 0) then break
-        if (jm_isProgressBarView_0(this_v) != 0)
-            jm_writeInt_1__hI(l_dataOutputStream, 1)
-            if (jexc != 0) then break
-        else
-            jm_writeInt_1__hI(l_dataOutputStream, 0)
-            if (jexc != 0) then break
-        if (jm_isShowTitleBar_0(this_v) != 0)
-            jm_writeInt_1__hI(l_dataOutputStream, 1)
-            if (jexc != 0) then break
-        else
-            jm_writeInt_1__hI(l_dataOutputStream, 0)
-            if (jexc != 0) then break
-        jm_flush_0(l_dataOutputStream)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
+    try
+        try
+            loop
+                jm_putF_3__hSOS__xString_ApplicationConfiguration_String(ApplicationConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_6bcb755cd2c2cbdb")), jm_toString_0(this_v)), this_v, jr_str(jr_lit("jls_80d0afcb851477df")))
+                l_fileInputStreamFactory = FileStreamFactory__s_getInstance_0()
+                l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ApplicationConfiguration__uget_FILE(this_v))
+                l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream)
+                l_closeable = l_dataOutputStream
+                if (jm_isFullscreen_0(this_v) != 0)
+                    jm_writeInt_1__hI(l_dataOutputStream, 1)
+                else
+                    jm_writeInt_1__hI(l_dataOutputStream, 0)
+                if (jm_isProgressBarView_0(this_v) != 0)
+                    jm_writeInt_1__hI(l_dataOutputStream, 1)
+                else
+                    jm_writeInt_1__hI(l_dataOutputStream, 0)
+                if (jm_isShowTitleBar_0(this_v) != 0)
+                    jm_writeInt_1__hI(l_dataOutputStream, 1)
+                else
+                    jm_writeInt_1__hI(l_dataOutputStream, 0)
+                jm_flush_0(l_dataOutputStream)
+                break
+        catch jx_N73210
+            jr_caught(jx_N73210)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            jthrow(l_e)
+    finally
+        jsave_N73210 = jexc
         jexc := 0
-        jthrow(l_e)
-        if (jexc != 0) then return 0
-    jsave_N73076 = jexc
-    jexc := 0
-    jm_close_1__hO(StreamUtil__s_getInstance_0(), l_closeable)
-    if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N73076
-    if (jexc != 0) then return 0
+        jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0(), l_closeable)
+        if (jexc == 0) then jexc := jsave_N73210
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-ApplicationConfiguration__m_update_1__pO = (this_v, p_gameFeature) ->
+ApplicationConfiguration__m_update_1__pO__xFeature = (this_v, p_gameFeature) ->
     l_gameFeature = p_gameFeature
     if ((if (l_gameFeature == jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0())) then 1 else 0) != 0)
         l_features = Features__s_getInstance_0()
-        if (jexc != 0) then return 0
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0)
             if (jnot(jm_isFullscreen_0(this_v)) != 0)
                 jm_setFullscreen_1__hZ(this_v, 1)
-                if (jexc != 0) then return 0
                 jm_write_0(this_v)
-                if (jexc != 0) then return 0
         else
             if (jm_isFullscreen_0(this_v) != 0)
                 jm_setFullscreen_1__hZ(this_v, 0)
-                if (jexc != 0) then return 0
                 jm_write_0(this_v)
-                if (jexc != 0) then return 0
     return 0
     0
 ApplicationConfiguration__m_setFullscreen_1__pZ = (this_v, p_fullscreen) ->
@@ -208,19 +174,12 @@ ApplicationConfiguration__m_isProgressBarView_0 = (this_v) ->
     0
 ApplicationConfiguration__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_926145a9edf7c1d9")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isFullscreen_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_df70c123775a392e")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isProgressBarView_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_14cd6337662a39f7")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isShowTitleBar_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

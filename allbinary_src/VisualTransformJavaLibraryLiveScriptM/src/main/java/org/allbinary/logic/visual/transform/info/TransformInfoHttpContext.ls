@@ -18,14 +18,18 @@
 # jfield TransformInfoHttpContext logUtil
 TransformInfoHttpContext__sinit = 0
 TransformInfoHttpContext__clinit = ->
+    if (TransformInfoHttpContext__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpContext)
     if (TransformInfoHttpContext__sinit != 0) then return 0
     TransformInfoHttpContext__sinit := 1
-    TransformInfoHttp__clinit()
+    try
+        TransformInfoHttp__clinit()
+    catch jx_clinit
+        TransformInfoHttpContext__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoHttpContext__initFields = (this_v) ->
     TransformInfoHttpContext__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoHttpContext__init_3 = (this_v, p_databaseHashMap, p_propertiesHashMap, p_pageContext) ->
@@ -33,65 +37,45 @@ TransformInfoHttpContext__init_3 = (this_v, p_databaseHashMap, p_propertiesHashM
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     TransformInfoHttp__init_3(this_v, l_databaseHashMap, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     TransformInfoHttpContext__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_stringBuffer = StringMaker__new_0()
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fffbaf93be064e77")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_databaseHashMap))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_25f671d4d4a9d195")))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jm_toString_0(l_propertiesHashMap))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(TransformInfoHttpContext__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_TransformInfoHttpContext_String(TransformInfoHttpContext__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings(this_v)))
     jm_setStoreName_1__hS(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoHttpContext__new_3 = (p_databaseHashMap, p_propertiesHashMap, p_pageContext) ->
     TransformInfoHttpContext__clinit()
     this_v = jnew(jcid_TransformInfoHttpContext, jsize_TransformInfoHttpContext)
     TransformInfoHttpContext__init_3(this_v, p_databaseHashMap, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoHttpContext__init_2 = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     TransformInfoHttp__init_2(this_v, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     TransformInfoHttpContext__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(TransformInfoHttpContext__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5bf511272ab0f252")), jm_toString_0(l_propertiesHashMap)), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_TransformInfoHttpContext_String(TransformInfoHttpContext__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_5bf511272ab0f252")), jm_toString_0(l_propertiesHashMap)), this_v, jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings(this_v)))
     jm_setStoreName_1__hS(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 TransformInfoHttpContext__new_2 = (p_propertiesHashMap, p_pageContext) ->
     TransformInfoHttpContext__clinit()
     this_v = jnew(jcid_TransformInfoHttpContext, jsize_TransformInfoHttpContext)
     TransformInfoHttpContext__init_2(this_v, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoHttpContext__m_getPath_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_append_1__hU(l_stringBuffer, jm_getStoreName_0(this_v))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(this_v))
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -28,27 +28,29 @@ CommandUriAction__sset_instance = (v) ->
     return v
     0
 CommandUriAction__clinit = ->
+    if (CommandUriAction__sinit == 2) then return jr_clinitErroneous(jcid_CommandUriAction)
     if (CommandUriAction__sinit != 0) then return 0
     CommandUriAction__sinit := 1
-    Object__clinit()
-    CommandUriAction__sv_instance := CommandUriAction__new_0()
+    try
+        Object__clinit()
+        CommandUriAction__sv_instance := CommandUriAction__new_0()
+    catch jx_clinit
+        CommandUriAction__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommandUriAction__initFields = (this_v) ->
     CommandUriAction__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CommandUriAction__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommandUriAction__initFields(this_v)
     0
 CommandUriAction__new_0 = ->
     CommandUriAction__clinit()
     this_v = jnew(jcid_CommandUriAction, jsize_CommandUriAction)
     CommandUriAction__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommandUriAction__s_getInstance_0 = ->
@@ -56,12 +58,12 @@ CommandUriAction__s_getInstance_0 = ->
     return CommandUriAction__sget_instance()
     return 0
     0
-CommandUriAction__m_add_2__pOS = (this_v, p_command, p_url) ->
+CommandUriAction__m_add_2__pOS__xCommand_String = (this_v, p_command, p_url) ->
     l_command = p_command
     l_url = p_url
     return 0
     0
-CommandUriAction__m_process_1__pO = (this_v, p_command) ->
+CommandUriAction__m_process_1__pO__xCommand = (this_v, p_command) ->
     l_command = p_command
     return 0
     0

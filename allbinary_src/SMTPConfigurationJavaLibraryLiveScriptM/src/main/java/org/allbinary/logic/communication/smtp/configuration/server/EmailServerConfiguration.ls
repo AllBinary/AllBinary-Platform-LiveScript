@@ -18,61 +18,52 @@
 # jfield EmailServerConfiguration logUtil accountName password smtpServer
 EmailServerConfiguration__sinit = 0
 EmailServerConfiguration__clinit = ->
+    if (EmailServerConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_EmailServerConfiguration)
     if (EmailServerConfiguration__sinit != 0) then return 0
     EmailServerConfiguration__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        EmailServerConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EmailServerConfiguration__initFields = (this_v) ->
     EmailServerConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 EmailServerConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfiguration__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_EmailServerConfiguration_String(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jgetf_CONSTRUCTOR(l_commonStrings))
     jm_setSmtpServer_1__hS(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 EmailServerConfiguration__new_0 = ->
     EmailServerConfiguration__clinit()
     this_v = jnew(jcid_EmailServerConfiguration, jsize_EmailServerConfiguration)
     EmailServerConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailServerConfiguration__init_1 = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfiguration__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_a6c731f7b7f9fad4")))
-        if (jexc != 0) then return 0
-    jm_setAccountName_1__hO(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT()))
-    if (jexc != 0) then return 0
-    jm_setPassword_1__hO(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD()))
-    if (jexc != 0) then return 0
-    jm_setSmtpServer_1__hO(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_SERVER()))
-    if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_EmailServerConfiguration_String(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_a6c731f7b7f9fad4")))
+    jm_setAccountName_1__hS(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_ACCOUNT()))
+    jm_setPassword_1__hS(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_PASSWORD()))
+    jm_setSmtpServer_1__hS(this_v, jm_get_1__hS(l_hashMap, EmailServerConfigurationData__sget_SERVER()))
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 EmailServerConfiguration__new_1 = (p_hashMap) ->
     EmailServerConfiguration__clinit()
     this_v = jnew(jcid_EmailServerConfiguration, jsize_EmailServerConfiguration)
     EmailServerConfiguration__init_1(this_v, p_hashMap)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailServerConfiguration__init_3 = (this_v, p_account, p_password, p_server) ->
@@ -80,28 +71,20 @@ EmailServerConfiguration__init_3 = (this_v, p_account, p_password, p_server) ->
     l_password = p_password
     l_server = p_server
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     EmailServerConfiguration__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_a6c731f7b7f9fad4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_EmailServerConfiguration_String(EmailServerConfiguration__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_a6c731f7b7f9fad4")))
     jm_setAccountName_1__hS(this_v, l_account)
-    if (jexc != 0) then return 0
     jm_setPassword_1__hS(this_v, l_password)
-    if (jexc != 0) then return 0
     jm_setSmtpServer_1__hS(this_v, l_server)
-    if (jexc != 0) then return 0
     jm_log_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 EmailServerConfiguration__new_3 = (p_account, p_password, p_server) ->
     EmailServerConfiguration__clinit()
     this_v = jnew(jcid_EmailServerConfiguration, jsize_EmailServerConfiguration)
     EmailServerConfiguration__init_3(this_v, p_account, p_password, p_server)
-    if (jexc != 0) then return 0
     return this_v
     0
 EmailServerConfiguration__m_setSmtpServer_1__pS = (this_v, p_value) ->
@@ -132,13 +115,11 @@ EmailServerConfiguration__m_setPassword_1__pS = (this_v, p_password) ->
     return 0
     0
 EmailServerConfiguration__m_log_0 = (this_v) ->
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil(this_v), jm_toString_0(this_v), this_v, jr_str(jr_lit("jls_4c663edd686ed1ed")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_EmailServerConfiguration_String(EmailServerConfiguration__uget_logUtil(this_v), jm_toString_0(this_v), this_v, jr_str(jr_lit("jls_4c663edd686ed1ed")))
     return 0
     0
 EmailServerConfiguration__m_toString_0 = (this_v) ->
-    return jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_54f48f310fa7e0fe")), jr_str(jr_lit("jls_a71ea5a4c7062598"))), jr_strOf(jm_getSmtpServer_0(this_v))), jr_str(jr_lit("jls_c4ca56dd7d92982d"))), jr_strOf(jm_getAccountName_0(this_v))), jr_str(jr_lit("jls_fd9180510b04ac04"))), jr_strOf(jm_getPassword_0(this_v)))
+    return jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_54f48f310fa7e0fe")), jr_str(jr_lit("jls_a71ea5a4c7062598"))), jm_getSmtpServer_0(this_v)), jr_str(jr_lit("jls_c4ca56dd7d92982d"))), jm_getAccountName_0(this_v)), jr_str(jr_lit("jls_fd9180510b04ac04"))), jm_getPassword_0(this_v))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

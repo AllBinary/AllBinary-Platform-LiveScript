@@ -18,9 +18,14 @@
 # jfield TempHorizontalItemIndexDx scrollCurrentSelectionForm
 TempHorizontalItemIndexDx__sinit = 0
 TempHorizontalItemIndexDx__clinit = ->
+    if (TempHorizontalItemIndexDx__sinit == 2) then return jr_clinitErroneous(jcid_TempHorizontalItemIndexDx)
     if (TempHorizontalItemIndexDx__sinit != 0) then return 0
     TempHorizontalItemIndexDx__sinit := 1
-    ItemIndexDx__clinit()
+    try
+        ItemIndexDx__clinit()
+    catch jx_clinit
+        TempHorizontalItemIndexDx__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TempHorizontalItemIndexDx__initFields = (this_v) ->
@@ -29,7 +34,6 @@ TempHorizontalItemIndexDx__initFields = (this_v) ->
 TempHorizontalItemIndexDx__init_1 = (this_v, p_scrollCurrentSelectionForm) ->
     l_scrollCurrentSelectionForm = p_scrollCurrentSelectionForm
     ItemIndexDx__init_0(this_v)
-    if (jexc != 0) then return 0
     TempHorizontalItemIndexDx__initFields(this_v)
     TempHorizontalItemIndexDx__uset_scrollCurrentSelectionForm(this_v, l_scrollCurrentSelectionForm)
     return 0
@@ -38,15 +42,14 @@ TempHorizontalItemIndexDx__new_1 = (p_scrollCurrentSelectionForm) ->
     TempHorizontalItemIndexDx__clinit()
     this_v = jnew(jcid_TempHorizontalItemIndexDx, jsize_TempHorizontalItemIndexDx)
     TempHorizontalItemIndexDx__init_1(this_v, p_scrollCurrentSelectionForm)
-    if (jexc != 0) then return 0
     return this_v
     0
-TempHorizontalItemIndexDx__m_getDx_4__pIOII = (this_v, p_index, p_item, p_dx, p_dy) ->
+TempHorizontalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = (this_v, p_index, p_item, p_dx, p_dy) ->
     l_index = p_index
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    return jm_getXTempHorizontalForm_4__hIOII(TempHorizontalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
+    return jm_getXTempHorizontalForm_4__hIOII__xint_ABCustomItem_int_int(TempHorizontalItemIndexDx__uget_scrollCurrentSelectionForm(this_v), l_index, l_item, l_dx, l_dy)
     return 0
     0
 

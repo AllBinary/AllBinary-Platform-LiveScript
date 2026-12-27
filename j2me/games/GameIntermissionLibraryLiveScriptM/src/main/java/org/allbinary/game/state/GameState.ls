@@ -18,9 +18,14 @@
 # jfield GameState name
 GameState__sinit = 0
 GameState__clinit = ->
+    if (GameState__sinit == 2) then return jr_clinitErroneous(jcid_GameState)
     if (GameState__sinit != 0) then return 0
     GameState__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameState__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameState__initFields = (this_v) ->
@@ -30,7 +35,6 @@ GameState__init_2 = (this_v, p_name, p_state) ->
     l_name = p_name
     l_state = p_state
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameState__initFields(this_v)
     GameState__uset_name(this_v, l_name)
     return 0
@@ -39,7 +43,6 @@ GameState__new_2 = (p_name, p_state) ->
     GameState__clinit()
     this_v = jnew(jcid_GameState, jsize_GameState)
     GameState__init_2(this_v, p_name, p_state)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameState__m_toString_0 = (this_v) ->

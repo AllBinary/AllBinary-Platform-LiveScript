@@ -18,21 +18,24 @@
 # jfield LogoImageFileUtil directory fileName imageFileAbPath
 LogoImageFileUtil__sinit = 0
 LogoImageFileUtil__clinit = ->
+    if (LogoImageFileUtil__sinit == 2) then return jr_clinitErroneous(jcid_LogoImageFileUtil)
     if (LogoImageFileUtil__sinit != 0) then return 0
     LogoImageFileUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogoImageFileUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogoImageFileUtil__initFields = (this_v) ->
     LogoImageFileUtil__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LogoImageFileUtil__init_2 = (this_v, p_imageAbPath, p_imageFile) ->
     l_imageAbPath = p_imageAbPath
     l_imageFile = p_imageFile
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogoImageFileUtil__initFields(this_v)
     LogoImageFileUtil__uset_fileName(this_v, l_imageFile)
     LogoImageFileUtil__uset_imageFileAbPath(this_v, l_imageAbPath)
@@ -42,23 +45,15 @@ LogoImageFileUtil__new_2 = (p_imageAbPath, p_imageFile) ->
     LogoImageFileUtil__clinit()
     this_v = jnew(jcid_LogoImageFileUtil, jsize_LogoImageFileUtil)
     LogoImageFileUtil__init_2(this_v, p_imageAbPath, p_imageFile)
-    if (jexc != 0) then return 0
     return this_v
     0
-LogoImageFileUtil__m_saveFiles_1__pO = (this_v, p_fileItem) ->
+LogoImageFileUtil__m_saveFiles_1__pO__xFileItem = (this_v, p_fileItem) ->
     l_fileItem = p_fileItem
-    if ((if (LogoImageFileUtil__uget_fileName(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_0ff2c2928b05618e"))))
-        if (jexc != 0) then return 0
-    if (jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory(this_v), LogoImageFileUtil__uget_imageFileAbPath(this_v))) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_d0259dc23d1b881f"))))
-        if (jexc != 0) then return 0
+    if ((if (LogoImageFileUtil__uget_fileName(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_0ff2c2928b05618e"))))
+    if (jnot(jm_create_1__hO__xAbPath(LogoImageFileUtil__uget_directory(this_v), LogoImageFileUtil__uget_imageFileAbPath(this_v))) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_d0259dc23d1b881f"))))
     l_originalImageFile = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath(this_v)), LogoImageFileUtil__uget_fileName(this_v)))
-    if (jexc != 0) then return 0
     jm_createNewFile_0(l_originalImageFile)
-    if (jexc != 0) then return 0
-    jm_write_2__hOO(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(jm_get_0(l_fileItem)), l_originalImageFile)
-    if (jexc != 0) then return 0
+    jm_write_2__hOO__xByteArrayInputStream_AbFile(FileUtil__s_getInstance_0(), ByteArrayInputStream__new_1(jm_get_0(l_fileItem)), l_originalImageFile)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,21 +18,24 @@
 # jfield PlayerType id name
 PlayerType__sinit = 0
 PlayerType__clinit = ->
+    if (PlayerType__sinit == 2) then return jr_clinitErroneous(jcid_PlayerType)
     if (PlayerType__sinit != 0) then return 0
     PlayerType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PlayerType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerType__initFields = (this_v) ->
     PlayerType__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerType__init_2 = (this_v, p_name, p_value) ->
     l_name = p_name
     l_value = p_value
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PlayerType__initFields(this_v)
     PlayerType__uset_name(this_v, l_name)
     PlayerType__uset_id(this_v, l_value)
@@ -42,7 +45,6 @@ PlayerType__new_2 = (p_name, p_value) ->
     PlayerType__clinit()
     this_v = jnew(jcid_PlayerType, jsize_PlayerType)
     PlayerType__init_2(this_v, p_name, p_value)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlayerType__m_getId_0 = (this_v) ->

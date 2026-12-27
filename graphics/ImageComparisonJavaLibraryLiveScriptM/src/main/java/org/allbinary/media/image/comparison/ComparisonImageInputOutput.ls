@@ -28,20 +28,23 @@ ComparisonImageInputOutput__sset_ROOT_NAME = (v) ->
     return v
     0
 ComparisonImageInputOutput__clinit = ->
+    if (ComparisonImageInputOutput__sinit == 2) then return jr_clinitErroneous(jcid_ComparisonImageInputOutput)
     if (ComparisonImageInputOutput__sinit != 0) then return 0
     ComparisonImageInputOutput__sinit := 1
-    Object__clinit()
-    ComparisonImageInputOutput__sv_ROOT_NAME := jr_str(jr_lit("jls_7174b3a5dd4abb22"))
+    try
+        Object__clinit()
+        ComparisonImageInputOutput__sv_ROOT_NAME := jr_str(jr_lit("jls_7174b3a5dd4abb22"))
+    catch jx_clinit
+        ComparisonImageInputOutput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ComparisonImageInputOutput__initFields = (this_v) ->
     ComparisonImageInputOutput__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ComparisonImageInputOutput__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ComparisonImageInputOutput__initFields(this_v)
     return 0
     0
@@ -49,80 +52,49 @@ ComparisonImageInputOutput__new_0 = ->
     ComparisonImageInputOutput__clinit()
     this_v = jnew(jcid_ComparisonImageInputOutput, jsize_ComparisonImageInputOutput)
     ComparisonImageInputOutput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ComparisonImageInputOutput__m_save_1__pO = (this_v, p_frame) ->
+ComparisonImageInputOutput__m_save_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_frame > 0) then 1 else 0) != 0)
-        l_imageComparisonResultFrameCacheable = jm_get_1__hO((ImageComparisonResultCacheSingleton__s_getInstance_0()), l_frame)
-        if (jexc != 0) then return 0
+        l_imageComparisonResultFrameCacheable = jm_get_1__hO__xLong((ImageComparisonResultCacheSingleton__s_getInstance_0()), l_frame)
         if ((if (l_imageComparisonResultFrameCacheable != 0) then 1 else 0) != 0)
             l_imageComparisonResult = jm_getImageComparisonResult_0(l_imageComparisonResultFrameCacheable)
-            if (jexc != 0) then return 0
-            jm_save_2__hOU(this_v, l_imageComparisonResult, jm_getFrame_0(l_imageComparisonResultFrameCacheable))
-            if (jexc != 0) then return 0
+            jm_save_2__hOO__xImageComparisonResult_Long(this_v, l_imageComparisonResult, jm_getFrame_0(l_imageComparisonResultFrameCacheable))
         else
-            jm_putF_3__hSOS(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3dba5c0205876872")), jr_strOf(l_frame)), this_v, jgetf_SAVE(l_commonStrings))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_ComparisonImageInputOutput_String(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_3dba5c0205876872")), jr_strOf(l_frame)), this_v, jgetf_SAVE(l_commonStrings))
     else
-        jm_putF_3__hSOS(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c0a45b52d6ae7733")), jr_strOf(l_frame)), this_v, jgetf_SAVE(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_ComparisonImageInputOutput_String(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c0a45b52d6ae7733")), jr_strOf(l_frame)), this_v, jgetf_SAVE(l_commonStrings))
     return 0
     0
-ComparisonImageInputOutput__m_save_2__pOO = (this_v, p_imageComparisonResult, p_frame) ->
+ComparisonImageInputOutput__m_save_2__pOO__xImageComparisonResult_Long = (this_v, p_imageComparisonResult, p_frame) ->
     l_imageComparisonResult = p_imageComparisonResult
     l_frame = p_frame
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_filePathStringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH())
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer, ComparisonImageInputOutput__sget_ROOT_NAME())
-    if (jexc != 0) then return 0
     l_filePathStringBuffer1 = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer1, jm_toString_0(l_filePathStringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer1, jr_str(jr_lit("jls_44302601f945a03b")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer1, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     l_filePath1 = jm_toString_0(l_filePathStringBuffer1)
-    if (jexc != 0) then return 0
     l_filePathStringBuffer2 = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer2, jm_toString_0(l_filePathStringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer2, jr_str(jr_lit("jls_8af89a865228bf84")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_filePathStringBuffer2, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
-    if (jexc != 0) then return 0
     l_filePath2 = jm_toString_0(l_filePathStringBuffer2)
-    if (jexc != 0) then return 0
-    l_bufferedImageCacheables = ChangedPixelsUtil__s_generateBufferedImageChacheables_1__hO(l_imageComparisonResult)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_287a6874b0c6a7d4")), l_filePath1), this_v, jgetf_SAVE(l_commonStrings))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7186147dfa0ec89d")), l_filePath2), this_v, jgetf_SAVE(l_commonStrings))
-    if (jexc != 0) then return 0
+    l_bufferedImageCacheables = ChangedPixelsUtil__s_generateBufferedImageChacheables_1__hO__xImageComparisonResult(l_imageComparisonResult)
+    jm_putF_3__hSOS__xString_ComparisonImageInputOutput_String(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_287a6874b0c6a7d4")), l_filePath1), this_v, jgetf_SAVE(l_commonStrings))
+    jm_putF_3__hSOS__xString_ComparisonImageInputOutput_String(ComparisonImageInputOutput__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_7186147dfa0ec89d")), l_filePath2), this_v, jgetf_SAVE(l_commonStrings))
     l_bufferedImageArray = jr_newArray(2)
-    if (jexc != 0) then return 0
     jr_aset(l_bufferedImageArray, 0, jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)))
-    if (jexc != 0) then return 0
     jr_aset(l_bufferedImageArray, 1, jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)))
-    if (jexc != 0) then return 0
     l_imagePersistanceUtil = ImagePersistanceUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath1, jr_aget(l_bufferedImageArray, 0))
-    if (jexc != 0) then return 0
-    jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath2, jr_aget(l_bufferedImageArray, 1))
-    if (jexc != 0) then return 0
+    jm_saveWithImageIO_2__hSO__xString_BufferedImage(l_imagePersistanceUtil, l_filePath1, jr_aget(l_bufferedImageArray, 0))
+    jm_saveWithImageIO_2__hSO__xString_BufferedImage(l_imagePersistanceUtil, l_filePath2, jr_aget(l_bufferedImageArray, 1))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

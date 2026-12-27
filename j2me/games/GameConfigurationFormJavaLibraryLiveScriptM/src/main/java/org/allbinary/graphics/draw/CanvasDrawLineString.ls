@@ -28,26 +28,27 @@ CanvasDrawLineString__sset_NULL_CANVAS_DRAW_LINE_STRING = (v) ->
     return v
     0
 CanvasDrawLineString__clinit = ->
+    if (CanvasDrawLineString__sinit == 2) then return jr_clinitErroneous(jcid_CanvasDrawLineString)
     if (CanvasDrawLineString__sinit != 0) then return 0
     CanvasDrawLineString__sinit := 1
-    Object__clinit()
-    CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING := CanvasDrawLineString__new_2(0, 0)
+    try
+        Object__clinit()
+        CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING := CanvasDrawLineString__new_2(0, 0)
+    catch jx_clinit
+        CanvasDrawLineString__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CanvasDrawLineString__initFields = (this_v) ->
     CanvasDrawLineString__uset_drawStringUtil(this_v, DrawStringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     CanvasDrawLineString__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     CanvasDrawLineString__uset_fontHeight(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 CanvasDrawLineString__init_2 = (this_v, p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CanvasDrawLineString__initFields(this_v)
     CanvasDrawLineString__uset_x(this_v, l_x)
     CanvasDrawLineString__uset_y(this_v, l_y)
@@ -57,27 +58,21 @@ CanvasDrawLineString__new_2 = (p_x, p_y) ->
     CanvasDrawLineString__clinit()
     this_v = jnew(jcid_CanvasDrawLineString, jsize_CanvasDrawLineString)
     CanvasDrawLineString__init_2(this_v, p_x, p_y)
-    if (jexc != 0) then return 0
     return this_v
     0
-CanvasDrawLineString__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+CanvasDrawLineString__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     CanvasDrawLineString__uset_fontHeight(this_v, jm_getHeight_0(l_font))
-    if (jexc != 0) then return 0
     CanvasDrawLineString__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-CanvasDrawLineString__m_paint_3__pOSI = (this_v, p_graphics, p_string, p_line) ->
+CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int = (this_v, p_graphics, p_string, p_line) ->
     l_graphics = p_graphics
     l_string = p_string
     l_line = p_line
-    jm_process_1__hO(CanvasDrawLineString__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_drawCenterString_6__hOSIIII(CanvasDrawLineString__uget_drawStringUtil(this_v), l_graphics, l_string, 0, jm_length_0(l_string), CanvasDrawLineString__uget_x(this_v), ji((CanvasDrawLineString__uget_y(this_v) + (ji(jr_imul(l_line, CanvasDrawLineString__uget_fontHeight(this_v)))))))
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(CanvasDrawLineString__uget_myFontProcessor(this_v), l_graphics)
+    jm_drawCenterString_6__hOSIIII__xGraphics_String_int_int_int_int(CanvasDrawLineString__uget_drawStringUtil(this_v), l_graphics, l_string, 0, jm_length_0(l_string), CanvasDrawLineString__uget_x(this_v), ji((CanvasDrawLineString__uget_y(this_v) + (ji(jr_imul(l_line, CanvasDrawLineString__uget_fontHeight(this_v)))))))
     return 0
     0
 

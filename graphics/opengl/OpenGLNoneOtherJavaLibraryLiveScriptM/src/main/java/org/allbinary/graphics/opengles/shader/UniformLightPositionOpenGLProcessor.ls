@@ -17,9 +17,14 @@
 # jclass UniformLightPositionOpenGLProcessor extends OpenGLObject3dProcessor
 UniformLightPositionOpenGLProcessor__sinit = 0
 UniformLightPositionOpenGLProcessor__clinit = ->
+    if (UniformLightPositionOpenGLProcessor__sinit == 2) then return jr_clinitErroneous(jcid_UniformLightPositionOpenGLProcessor)
     if (UniformLightPositionOpenGLProcessor__sinit != 0) then return 0
     UniformLightPositionOpenGLProcessor__sinit := 1
-    OpenGLObject3dProcessor__clinit()
+    try
+        OpenGLObject3dProcessor__clinit()
+    catch jx_clinit
+        UniformLightPositionOpenGLProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UniformLightPositionOpenGLProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ UniformLightPositionOpenGLProcessor__init_2 = (this_v, p_shaderComposite, p_hand
     l_shaderComposite = p_shaderComposite
     l_handleIndex = p_handleIndex
     OpenGLObject3dProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     UniformLightPositionOpenGLProcessor__initFields(this_v)
     return 0
     0
@@ -37,10 +41,9 @@ UniformLightPositionOpenGLProcessor__new_2 = (p_shaderComposite, p_handleIndex) 
     UniformLightPositionOpenGLProcessor__clinit()
     this_v = jnew(jcid_UniformLightPositionOpenGLProcessor, jsize_UniformLightPositionOpenGLProcessor)
     UniformLightPositionOpenGLProcessor__init_2(this_v, p_shaderComposite, p_handleIndex)
-    if (jexc != 0) then return 0
     return this_v
     0
-UniformLightPositionOpenGLProcessor__m_process_2__pOO = (this_v, p_gl, p_unused) ->
+UniformLightPositionOpenGLProcessor__m_process_2__pOO__xGL10_Any = (this_v, p_gl, p_unused) ->
     l_gl = p_gl
     l_unused = p_unused
     return 0

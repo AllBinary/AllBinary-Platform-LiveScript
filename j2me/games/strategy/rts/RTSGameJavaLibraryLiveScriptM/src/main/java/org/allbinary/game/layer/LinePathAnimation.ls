@@ -27,10 +27,15 @@ LinePathAnimation__sset_instance = (v) ->
     return v
     0
 LinePathAnimation__clinit = ->
+    if (LinePathAnimation__sinit == 2) then return jr_clinitErroneous(jcid_LinePathAnimation)
     if (LinePathAnimation__sinit != 0) then return 0
     LinePathAnimation__sinit := 1
-    Object__clinit()
-    LinePathAnimation__sv_instance := LinePathAnimation__new_0()
+    try
+        Object__clinit()
+        LinePathAnimation__sv_instance := LinePathAnimation__new_0()
+    catch jx_clinit
+        LinePathAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LinePathAnimation__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LinePathAnimation__initFields = (this_v) ->
     0
 LinePathAnimation__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LinePathAnimation__initFields(this_v)
     0
 LinePathAnimation__new_0 = ->
     LinePathAnimation__clinit()
     this_v = jnew(jcid_LinePathAnimation, jsize_LinePathAnimation)
     LinePathAnimation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LinePathAnimation__s_getInstance_0 = ->
@@ -53,13 +56,12 @@ LinePathAnimation__s_getInstance_0 = ->
     return LinePathAnimation__sget_instance()
     return 0
     0
-LinePathAnimation__m_paint_4__pOOOO = (this_v, p_graphics, p_point, p_nextPoint, p_tiledLayer) ->
+LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer = (this_v, p_graphics, p_point, p_nextPoint, p_tiledLayer) ->
     l_graphics = p_graphics
     l_point = p_point
     l_nextPoint = p_nextPoint
     l_tiledLayer = p_tiledLayer
     jm_drawLine_4__hIIII(l_graphics, jm_getX_0(l_nextPoint), jm_getY_0(l_nextPoint), jm_getX_0(l_point), jm_getY_0(l_point))
-    if (jexc != 0) then return 0
     return 0
     0
 

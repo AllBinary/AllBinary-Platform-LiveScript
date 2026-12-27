@@ -58,40 +58,40 @@ InputAutomationNewBundleRunnable__sset_MODULES_START_LEVEL = (v) ->
     return v
     0
 InputAutomationNewBundleRunnable__clinit = ->
+    if (InputAutomationNewBundleRunnable__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationNewBundleRunnable)
     if (InputAutomationNewBundleRunnable__sinit != 0) then return 0
     InputAutomationNewBundleRunnable__sinit := 1
-    Object__clinit()
-    InputAutomationNewBundleRunnable__sv_FILE := jr_str(jr_lit("jls_fd5810d17ea43c67"))
-    InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP := jr_str(jr_lit("jls_3751e187ca98eeed"))
-    InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH := jr_str(jr_lit("jls_be0213d9a52dc93d"))
-    InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL := 8
+    try
+        Object__clinit()
+        InputAutomationNewBundleRunnable__sv_FILE := jr_str(jr_lit("jls_fd5810d17ea43c67"))
+        InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP := jr_str(jr_lit("jls_3751e187ca98eeed"))
+        InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH := jr_str(jr_lit("jls_be0213d9a52dc93d"))
+        InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL := 8
+    catch jx_clinit
+        InputAutomationNewBundleRunnable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationNewBundleRunnable__initFields = (this_v) ->
     InputAutomationNewBundleRunnable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     InputAutomationNewBundleRunnable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationNewBundleRunnable__init_1 = (this_v, p_inputAutomationBundleActivator) ->
     l_inputAutomationBundleActivator = p_inputAutomationBundleActivator
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationNewBundleRunnable__initFields(this_v)
     InputAutomationNewBundleRunnable__uset_inputAutomationBundleActivator(this_v, l_inputAutomationBundleActivator)
     InputAutomationNewBundleRunnable__uset_fileBasicArrayList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationNewBundleRunnable__new_1 = (p_inputAutomationBundleActivator) ->
     InputAutomationNewBundleRunnable__clinit()
     this_v = jnew(jcid_InputAutomationNewBundleRunnable, jsize_InputAutomationNewBundleRunnable)
     InputAutomationNewBundleRunnable__init_1(this_v, p_inputAutomationBundleActivator)
-    if (jexc != 0) then return 0
     return this_v
     0
-InputAutomationNewBundleRunnable__m_setThread_1__pO = (this_v, p_thread) ->
+InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     return 0
     0
@@ -105,198 +105,139 @@ InputAutomationNewBundleRunnable__m_setRunning_1__pZ = (this_v, p_running) ->
     return 0
     0
 InputAutomationNewBundleRunnable__m_updateModules_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_661f118b718749ac")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_661f118b718749ac")))
     l_list = jm_findNewModules_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_bundle = 0
     l_index = 0
-    jfirst_N73647 = 1
+    jfirst_N74105 = 1
     loop
-        if (!(jfirst_N73647 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73647 = 0
+        if (!(jfirst_N74105 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N74105 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_bundle = jm_install_1__hO(this_v, jm_get_1__hI(l_list, l_index))
-        if (jexc != 0) then break
-        if ((if (l_bundle != 0) then 1 else 0) != 0)
-            jm_start_1__hI(l_bundle, InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL())
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_bundle = jm_install_1__hO__xURL(this_v, jm_get_1__hI(l_list, l_index))
+        if ((if (l_bundle != 0) then 1 else 0) != 0) then jm_start_1__hI(l_bundle, InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL())
     return 0
     0
 InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_2b426b89fdd9efe6")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_2b426b89fdd9efe6")))
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_jarFileBasicArrayList = jm_getJarModuleFileBasicArrayList_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9b28e7be70273dfa")), jr_strOf(l_jarFileBasicArrayList)), this_v, jr_str(jr_lit("jls_2b426b89fdd9efe6")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_9b28e7be70273dfa")), jr_strOf(l_jarFileBasicArrayList)), this_v, jr_str(jr_lit("jls_2b426b89fdd9efe6")))
     l_size = jm_size_0(l_jarFileBasicArrayList)
-    if (jexc != 0) then return 0
     l_file = 0
     l_index = 0
-    jfirst_N74175 = 1
+    jfirst_N74633 = 1
     loop
-        if (!(jfirst_N74175 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74175 = 0
+        if (!(jfirst_N74633 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N74633 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_file = jm_get_1__hI(l_jarFileBasicArrayList, l_index)
-        if (jexc != 0) then break
         if (jnot(jm_isDirectory_0(l_file)) != 0)
             l_fileInputStream = FileInputStream__new_1(l_file)
-            if (jexc != 0) then break
             l_jarInputStream = JarInputStream__new_1(l_fileInputStream)
-            if (jexc != 0) then break
             l_manifest = jm_getManifest_0(l_jarInputStream)
-            if (jexc != 0) then break
             if ((if (l_manifest == 0) then 1 else 0) != 0)
                 0
             else
                 l_symbolicName = jm_getValue_1__hS(jm_getMainAttributes_0(l_manifest), Constants__sget_BUNDLE_SYMBOLICNAME())
-                if (jexc != 0) then break
-                if ((if (l_symbolicName != 0) then 1 else 0) != 0)
-                    jm_put_2__hSO(l_hashMap, l_symbolicName, URL__new_1(jr_concat(InputAutomationNewBundleRunnable__sget_FILE(), jm_getAbsolutePath_0(l_file))))
-                    if (jexc != 0) then break
-    if (jexc != 0) then return 0
+                if ((if (l_symbolicName != 0) then 1 else 0) != 0) then jm_put_2__hSO__xString_URL(l_hashMap, l_symbolicName, URL__new_1(jr_concat(InputAutomationNewBundleRunnable__sget_FILE(), jm_getAbsolutePath_0(l_file))))
     return l_hashMap
     return 0
     0
 InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
     l_baseJarPath = System__s_getProperty_1__hS(InputAutomationNewBundleRunnable__uget_JAR_DIR_PROP(this_v))
-    if (jexc != 0) then return 0
-    if (jm_startsWith_1__hS(l_baseJarPath, InputAutomationNewBundleRunnable__sget_FILE()) != 0)
-        l_baseJarPath = jm_substring_1__hI(l_baseJarPath, jm_length_0(InputAutomationNewBundleRunnable__sget_FILE()))
-        if (jexc != 0) then return 0
+    if (jm_startsWith_1__hS(l_baseJarPath, InputAutomationNewBundleRunnable__sget_FILE()) != 0) then l_baseJarPath = jm_substring_1__hI(l_baseJarPath, jm_length_0(InputAutomationNewBundleRunnable__sget_FILE()))
     l_jarFileFilter = BasicFileFilterUtil__s_getInstance_1__hS(jr_str(jr_lit("jls_a0ec39d49010fc74")))
-    if (jexc != 0) then return 0
     l_path = jr_concat(l_baseJarPath, InputAutomationNewBundleRunnable__sget_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH())
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_588446c4b95498ea")), l_path), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_588446c4b95498ea")), l_path), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
     l_file = File__new_1(l_path)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_f7140518dbd0003e")), jm_getAbsolutePath_0(l_file)), jr_str(jr_lit("jls_5b5831b4592a81a4"))), jr_strOfBool(jm_isDirectory_0(l_file))), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
-    if (jexc != 0) then return 0
-    return jm_search_2__hOU(SubDirectory__s_getInstance_0(), l_jarFileFilter, FileWrapperUtil__s_wrapFile_1__hO(l_file))
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_f7140518dbd0003e")), jm_getAbsolutePath_0(l_file)), jr_str(jr_lit("jls_5b5831b4592a81a4"))), jr_strOfBool(jm_isDirectory_0(l_file))), this_v, jr_str(jr_lit("jls_f07235b26ee8e579")))
+    return jm_search_2__hOO__xFileFilter_AbFile(SubDirectory__s_getInstance_0(), l_jarFileFilter, FileWrapperUtil__s_wrapFile_1__hO__xFile(l_file))
     return 0
     0
 InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_3ac7e0361c6d7b4b")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_3ac7e0361c6d7b4b")))
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0()
-    if (jexc != 0) then return 0
     l_bundleArray = jm_getBundles_0(l_bundleContext)
-    if (jexc != 0) then return 0
     if ((if (l_bundleArray != 0) then 1 else 0) != 0)
-        jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4b4cfb262d7d3d1e")), jr_strOfLong(jr_alen(l_bundleArray))), this_v, jr_str(jr_lit("jls_44c891633011ab4a")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4b4cfb262d7d3d1e")), jr_strOfLong(jr_alen(l_bundleArray))), this_v, jr_str(jr_lit("jls_44c891633011ab4a")))
         l_index = 0
-        jfirst_N75623 = 1
+        jfirst_N76081 = 1
         loop
-            if (!(jfirst_N75623 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N75623 = 0
+            if (!(jfirst_N76081 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N76081 = 0
             if (!((if (l_index < jr_alen(l_bundleArray)) then 1 else 0) != 0)) then break
             l_bundle = jr_aget(l_bundleArray, l_index)
-            if (jexc != 0) then break
             jm_add_1__hS(l_vector, jm_getSymbolicName_0(l_bundle))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
     return l_vector
     return 0
     0
 InputAutomationNewBundleRunnable__m_isInstalled_1__pS = (this_v, p_symbolicName) ->
     l_symbolicName = p_symbolicName
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_symbolicName), this_v, jr_str(jr_lit("jls_6d5e716f3854dedf")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_symbolicName), this_v, jr_str(jr_lit("jls_6d5e716f3854dedf")))
     l_list = jm_getInstalledJarSymbolicNameBasicArrayList_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_nextSymbolicName = 0
     l_index = 0
-    jfirst_N76035 = 1
+    jfirst_N76493 = 1
     loop
-        if (!(jfirst_N76035 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N76035 = 0
+        if (!(jfirst_N76493 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76493 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_nextSymbolicName = jm_get_1__hI(l_list, l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(l_nextSymbolicName, l_symbolicName) == 0) then 1 else 0) != 0) then return 1
-    if (jexc != 0) then return 0
     return 0
     return 0
     0
 InputAutomationNewBundleRunnable__m_findNewModules_0 = (this_v) ->
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0c10f63f64d2ec2f")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_0c10f63f64d2ec2f")))
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_hashMap = jm_getAllJarSymbolicNameHashMap_0(this_v)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_040f65f9939cb7fb")), jr_strOf(l_hashMap)), this_v, jr_str(jr_lit("jls_0c10f63f64d2ec2f")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_040f65f9939cb7fb")), jr_strOf(l_hashMap)), this_v, jr_str(jr_lit("jls_0c10f63f64d2ec2f")))
     l_set = jm_keySet_0(l_hashMap)
-    if (jexc != 0) then return 0
     l_symbolicNameArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_symbolicNameArray)
     l_index = 0
-    jfirst_N76608 = 1
+    jfirst_N77066 = 1
     loop
-        if (!(jfirst_N76608 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N76608 = 0
+        if (!(jfirst_N77066 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N77066 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_symbolicName = jr_aget(l_symbolicNameArray, l_index)
-        if (jexc != 0) then break
-        if (jnot(jm_isInstalled_1__hS(this_v, l_symbolicName)) != 0)
-            jm_add_1__hU(l_vector, jm_get_1__hS(l_hashMap, l_symbolicName))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        if (jnot(jm_isInstalled_1__hS(this_v, l_symbolicName)) != 0) then jm_add_1__hO__xObject(l_vector, jm_get_1__hS(l_hashMap, l_symbolicName))
     return l_vector
     return 0
     0
-InputAutomationNewBundleRunnable__m_install_1__pO = (this_v, p_url) ->
+InputAutomationNewBundleRunnable__m_install_1__pO__xURL = (this_v, p_url) ->
     l_url = p_url
-    jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jr_strOf(l_url)), this_v, jr_str(jr_lit("jls_75d6bff3d496373f")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), jr_strOf(l_url)), this_v, jr_str(jr_lit("jls_75d6bff3d496373f")))
     l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0()
-    if (jexc != 0) then return 0
     return jm_installBundle_1__hS(l_bundleContext, jm_toString_0(l_url))
     return 0
     0
 InputAutomationNewBundleRunnable__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_setRunning_1__hZ(this_v, 1)
-        if (jexc != 0) then break
-        l_timeHelper = TimeDelayHelper__new_1(1000)
-        if (jexc != 0) then break
-        while (jm_isRunning_0(this_v) != 0)
-            jm_setStartTimeTNT_0(l_timeHelper)
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-            jm_updateModules_0(this_v)
-            if (jexc != 0) then break
+    try
+        loop
+            jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
+            jm_setRunning_1__hZ(this_v, 1)
+            l_timeHelper = TimeDelayHelper__new_1(1000)
+            while (jm_isRunning_0(this_v) != 0)
+                jm_setStartTimeTNT_0(l_timeHelper)
+                jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
+                jm_updateModules_0(this_v)
+                break
+            jm_putF_3__hSOS__xString_InputAutomationNewBundleRunnable_String(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_END(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
             break
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_END(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    catch jx_N77553
+        jr_caught(jx_N77553)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_InputAutomationNewBundleRunnable_String_Exception(InputAutomationNewBundleRunnable__uget_logUtil(this_v), jgetf_EXCEPTION(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), this_v, jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

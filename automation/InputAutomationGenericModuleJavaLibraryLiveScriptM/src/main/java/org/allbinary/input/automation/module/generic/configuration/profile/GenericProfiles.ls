@@ -48,88 +48,69 @@ GenericProfiles__sset_DEFAULT_FILE = (v) ->
     return v
     0
 GenericProfiles__clinit = ->
+    if (GenericProfiles__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfiles)
     if (GenericProfiles__sinit != 0) then return 0
     GenericProfiles__sinit := 1
-    Object__clinit()
-    GenericProfiles__sv_DEFAULT_PROFILES_PATH := jr_str(jr_lit("jls_e97ccf5b5b719f42"))
-    GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_ca8c80ebcce374a2")))
-    GenericProfiles__sv_DEFAULT_FILE := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_995a5a0d91057c73")))
+    try
+        Object__clinit()
+        GenericProfiles__sv_DEFAULT_PROFILES_PATH := jr_str(jr_lit("jls_e97ccf5b5b719f42"))
+        GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_ca8c80ebcce374a2")))
+        GenericProfiles__sv_DEFAULT_FILE := jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str(jr_lit("jls_995a5a0d91057c73")))
+    catch jx_clinit
+        GenericProfiles__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfiles__initFields = (this_v) ->
     GenericProfiles__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfiles__init_1 = (this_v, p_fileName) ->
     l_fileName = p_fileName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfiles__initFields(this_v)
     GenericProfiles__uset_fileName(this_v, l_fileName)
     GenericProfiles__uset_profilesDefaultListModelHelper(this_v, DefaultListModelHelper__new_0())
-    if (jexc != 0) then return 0
     GenericProfiles__uset_hashMap(this_v, jm_createHashMap_0(StdUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     if (jm_isFile_0(File__new_1(l_fileName)) != 0)
         l_bytes = jr_newArray(100000)
-        if (jexc != 0) then return 0
         l_idFile = FileInputStream__new_1(l_fileName)
-        if (jexc != 0) then return 0
-        l_length = jm_read_1__hA(l_idFile, l_bytes)
-        if (jexc != 0) then return 0
+        l_length = jm_read_1__hA__xbyteA(l_idFile, l_bytes)
         l_data = jr_newString1(l_bytes)
-        if (jexc != 0) then return 0
         l_endIndex = String__m_lastIndexOfChar_1(l_data, 62)
-        if (jexc != 0) then return 0
         l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji((l_endIndex + 1))))
-        if (jexc != 0) then return 0
         l_nodeList = jm_getElementsByTagName_1__hS(l_document, GenericProfilesData__sget_NAME())
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c9378410b9b7330b")), jr_strOf(jm_getLength_0(l_nodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericProfiles_String(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_c9378410b9b7330b")), jr_strOf(jm_getLength_0(l_nodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
         if ((if (l_nodeList != 0) then 1 else 0) != 0)
             jm_initProfiles_1__hU(this_v, jm_item_1__hI(l_nodeList, 0))
-            if (jexc != 0) then return 0
         else
             jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(jr_lit("jls_ecf23e197836945b")))))
-            if (jexc != 0) then return 0
-        jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_ee807fff3fb46ebd")), jr_strOfLong(jm_size_0(GenericProfiles__uget_hashMap(this_v)))), jr_str(jr_lit("jls_796c54553e7109be"))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericProfiles_String(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_concat(jr_str(jr_lit("jls_ee807fff3fb46ebd")), jr_strOfLong(jm_size_0(GenericProfiles__uget_hashMap(this_v)))), jr_str(jr_lit("jls_796c54553e7109be"))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     else
-        jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b68635dd9542051b")), l_fileName), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericProfiles_String(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b68635dd9542051b")), l_fileName), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfiles__new_1 = (p_fileName) ->
     GenericProfiles__clinit()
     this_v = jnew(jcid_GenericProfiles, jsize_GenericProfiles)
     GenericProfiles__init_1(this_v, p_fileName)
-    if (jexc != 0) then return 0
     return this_v
     0
-GenericProfiles__m_initProfiles_1__pO = (this_v, p_node) ->
+GenericProfiles__m_initProfiles_1__pO__xNode = (this_v, p_node) ->
     l_node = p_node
     l_nodeList = jm_getChildNodes_0(l_node)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N71762 = 1
+    jfirst_N73518 = 1
     loop
-        if (!(jfirst_N71762 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N71762 = 0
+        if (!(jfirst_N73518 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73518 = 0
         if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
         l_profileNameNode = jm_item_1__hI(l_nodeList, l_index)
-        if (jexc != 0) then break
         if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_profileNameNode), GenericProfileData__sget_NAME()) == 0) then 1 else 0) != 0)
             l_genericProfile = GenericProfile__new_1(l_profileNameNode)
-            if (jexc != 0) then break
-            jm_put_2__hSO(GenericProfiles__uget_hashMap(this_v), jm_getName_0(l_genericProfile), l_genericProfile)
-            if (jexc != 0) then break
+            jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap(this_v), jm_getName_0(l_genericProfile), l_genericProfile)
             jm_add_1__hS(jm_getDefaultListModelHelper_0(this_v), jm_getName_0(l_genericProfile))
-            if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfiles__m_getDefaultListModelHelper_0 = (this_v) ->
@@ -139,81 +120,57 @@ GenericProfiles__m_getDefaultListModelHelper_0 = (this_v) ->
 GenericProfiles__m_get_1__pS = (this_v, p_name) ->
     l_name = p_name
     l_genericProfile = jm_get_1__hS(GenericProfiles__uget_hashMap(this_v), l_name)
-    if (jexc != 0) then return 0
     if ((if (l_genericProfile == 0) then 1 else 0) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_3bfbda082861183a")), l_name), jr_str(jr_lit("jls_07e1f18d0bca6eb1"))), jr_strOf(GenericProfiles__uget_hashMap(this_v))), this_v, jgetf_GET(l_commonStrings))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_GenericProfiles_String(GenericProfiles__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_3bfbda082861183a")), l_name), jr_str(jr_lit("jls_07e1f18d0bca6eb1"))), jr_strOf(GenericProfiles__uget_hashMap(this_v))), this_v, jgetf_GET(l_commonStrings))
     return l_genericProfile
     return 0
     0
 GenericProfiles__m_add_1__pS = (this_v, p_name) ->
     l_name = p_name
-    jm_put_2__hSO(GenericProfiles__uget_hashMap(this_v), l_name, GenericProfile__new_1(l_name))
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap(this_v), l_name, GenericProfile__new_b_1(l_name))
     jm_add_1__hS(jm_getDefaultListModelHelper_0(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     jm_save_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GenericProfiles__m_remove_1__pS = (this_v, p_name) ->
     l_name = p_name
     jm_remove_1__hS(GenericProfiles__uget_hashMap(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_remove_1__hS(jm_getDefaultListModelHelper_0(this_v), l_name)
-    if (jexc != 0) then return 0
     jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this_v))
-    if (jexc != 0) then return 0
     jm_save_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-GenericProfiles__m_toXmlNode_1__pO = (this_v, p_document) ->
+GenericProfiles__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_node = jm_createElement_1__hS(l_document, GenericProfilesData__sget_NAME())
-    if (jexc != 0) then return 0
     l_set = jm_keySet_0(GenericProfiles__uget_hashMap(this_v))
-    if (jexc != 0) then return 0
     l_nameArray = jm_toArray_0(l_set)
-    if (jexc != 0) then return 0
     l_size = jr_alen(l_nameArray)
     l_index = 0
-    jfirst_N73066 = 1
+    jfirst_N74822 = 1
     loop
-        if (!(jfirst_N73066 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73066 = 0
+        if (!(jfirst_N74822 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N74822 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-        l_genericProfile = jm_get_1__hO(GenericProfiles__uget_hashMap(this_v), jr_aget(l_nameArray, l_index))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_genericProfile, l_document))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        l_genericProfile = jm_get_1__hS(GenericProfiles__uget_hashMap(this_v), jr_aget(l_nameArray, l_index))
+        jm_appendChild_1__hO__xNode(l_node, jm_toXmlNode_1__hO__xDocument(l_genericProfile, l_document))
     return l_node
     return 0
     0
 GenericProfiles__m_toXmlDoc_0 = (this_v) ->
     l_document = DomDocumentHelper__s_create_0()
-    if (jexc != 0) then return 0
-    l_node = jm_toXmlNode_1__hO(this_v, l_document)
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hO(l_document, l_node)
-    if (jexc != 0) then return 0
+    l_node = jm_toXmlNode_1__hO__xDocument(this_v, l_document)
+    jm_appendChild_1__hO__xNode(l_document, l_node)
     return l_document
     return 0
     0
 GenericProfiles__m_save_0 = (this_v) ->
     l_idFile = FileOutputStream__new_1(GenericProfiles__uget_fileName(this_v))
-    if (jexc != 0) then return 0
     l_idOutData = DataOutputStream__new_1(l_idFile)
-    if (jexc != 0) then return 0
-    l_documentString = XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this_v))
-    if (jexc != 0) then return 0
+    l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument(jm_toXmlDoc_0(this_v))
     jm_writeBytes_1__hS(l_idOutData, l_documentString)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

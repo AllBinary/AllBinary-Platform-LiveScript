@@ -27,10 +27,15 @@ AboutCommandProcessor__sset_instance = (v) ->
     return v
     0
 AboutCommandProcessor__clinit = ->
+    if (AboutCommandProcessor__sinit == 2) then return jr_clinitErroneous(jcid_AboutCommandProcessor)
     if (AboutCommandProcessor__sinit != 0) then return 0
     AboutCommandProcessor__sinit := 1
-    Object__clinit()
-    AboutCommandProcessor__sv_instance := AboutCommandProcessor__new_0()
+    try
+        Object__clinit()
+        AboutCommandProcessor__sv_instance := AboutCommandProcessor__new_0()
+    catch jx_clinit
+        AboutCommandProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AboutCommandProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AboutCommandProcessor__initFields = (this_v) ->
     0
 AboutCommandProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AboutCommandProcessor__initFields(this_v)
     0
 AboutCommandProcessor__new_0 = ->
     AboutCommandProcessor__clinit()
     this_v = jnew(jcid_AboutCommandProcessor, jsize_AboutCommandProcessor)
     AboutCommandProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AboutCommandProcessor__s_getInstance_0 = ->
@@ -53,12 +56,11 @@ AboutCommandProcessor__s_getInstance_0 = ->
     return AboutCommandProcessor__sget_instance()
     return 0
     0
-AboutCommandProcessor__m_process_3__pOOO = (this_v, p_midletCommandListener, p_command, p_canvas) ->
+AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = (this_v, p_midletCommandListener, p_command, p_canvas) ->
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-    jm_commandAction_2__hOO(l_midletCommandListener, l_command, l_canvas)
-    if (jexc != 0) then return 0
+    jm_commandAction_2__hOO__xCommand_Canvas(l_midletCommandListener, l_command, l_canvas)
     return 0
     0
 

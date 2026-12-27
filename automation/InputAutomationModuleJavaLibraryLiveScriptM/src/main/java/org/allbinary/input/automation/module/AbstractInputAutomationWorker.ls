@@ -18,22 +18,24 @@
 # jfield AbstractInputAutomationWorker logUtil commonStrings index running inputAutomationActionInterface captureWorkerInterface imageComparisonWorker motionRectanglesWorker captureThread
 AbstractInputAutomationWorker__sinit = 0
 AbstractInputAutomationWorker__clinit = ->
+    if (AbstractInputAutomationWorker__sinit == 2) then return jr_clinitErroneous(jcid_AbstractInputAutomationWorker)
     if (AbstractInputAutomationWorker__sinit != 0) then return 0
     AbstractInputAutomationWorker__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AbstractInputAutomationWorker__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbstractInputAutomationWorker__initFields = (this_v) ->
     AbstractInputAutomationWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     AbstractInputAutomationWorker__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbstractInputAutomationWorker__init_1 = (this_v, p_inputAutomationActionInterface) ->
     l_inputAutomationActionInterface = p_inputAutomationActionInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AbstractInputAutomationWorker__initFields(this_v)
     return 0
     0
@@ -41,10 +43,9 @@ AbstractInputAutomationWorker__new_1 = (p_inputAutomationActionInterface) ->
     AbstractInputAutomationWorker__clinit()
     this_v = jnew(jcid_AbstractInputAutomationWorker, jsize_AbstractInputAutomationWorker)
     AbstractInputAutomationWorker__init_1(this_v, p_inputAutomationActionInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-AbstractInputAutomationWorker__m_setThread_1__pO = (this_v, p_thread) ->
+AbstractInputAutomationWorker__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     return 0
     0
@@ -65,69 +66,53 @@ AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 = (this_v) ->
 AbstractInputAutomationWorker__m_startDataWorkers_0 = (this_v) ->
     if (jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v)) != 0)
         AbstractInputAutomationWorker__uset_captureThread(this_v, Thread__new_1(jm_getCaptureWorker_0(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_177a9bddd8cb1980")), jm_toString_0(jm_getState_0(AbstractInputAutomationWorker__uget_captureThread(this_v)))), this_v, jr_str(jr_lit("jls_00902c407ee2580f")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_AbstractInputAutomationWorker_String(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_177a9bddd8cb1980")), jm_toString_0(jm_getState_0(AbstractInputAutomationWorker__uget_captureThread(this_v)))), this_v, jr_str(jr_lit("jls_00902c407ee2580f")))
         jm_start_0(AbstractInputAutomationWorker__uget_captureThread(this_v))
-        if (jexc != 0) then return 0
     return 0
     0
 AbstractInputAutomationWorker__m_waitForDataWorkers_0 = (this_v) ->
     while (AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0(this_v) != 0)
-        jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_dc8d0944b401f619")), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
+        jm_putF_3__hSOS__xString_AbstractInputAutomationWorker_String(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_str(jr_lit("jls_dc8d0944b401f619")), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
         Thread__s_sleep_1__hI(250)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 AbstractInputAutomationWorker__m_stopDataWorkers_0 = (this_v) ->
     jm_setRunning_1__hZ(jm_getCaptureWorker_0(this_v), 0)
-    if (jexc != 0) then return 0
     return 0
     0
 AbstractInputAutomationWorker__m_process_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AbstractInputAutomationWorker__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_START(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_setRunning_1__hZ(this_v, 1)
-        if (jexc != 0) then break
-        l_timeHelper = TimeDelayHelper__new_1(1000)
-        if (jexc != 0) then break
-        while (jm_isRunning_0(this_v) != 0)
-            jm_setStartTimeTNT_0(l_timeHelper)
-            if (jexc != 0) then break
-            jm_process_0(this_v)
-            if (jexc != 0) then break
-            AbstractInputAutomationWorker__uset_index(this_v, jladd(AbstractInputAutomationWorker__uget_index(this_v), 1))
-            jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), jr_str(jr_lit("jls_4f54b576601ef4a0"))), jr_strOfLong(AbstractInputAutomationWorker__uget_index(this_v))), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_stopDataWorkers_0(this_v)
-        if (jexc != 0) then break
-        jm_waitForDataWorkers_0(this_v)
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_END(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_AbstractInputAutomationWorker_String(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_START(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
+            jm_setRunning_1__hZ(this_v, 1)
+            l_timeHelper = TimeDelayHelper__new_1(1000)
+            while (jm_isRunning_0(this_v) != 0)
+                jm_setStartTimeTNT_0(l_timeHelper)
+                jm_process_0(this_v)
+                AbstractInputAutomationWorker__uset_index(this_v, jladd(AbstractInputAutomationWorker__uget_index(this_v), 1))
+                jm_putF_3__hSOS__xString_AbstractInputAutomationWorker_String(AbstractInputAutomationWorker__uget_logUtil(this_v), jr_concat(jr_concat(jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), jr_str(jr_lit("jls_4f54b576601ef4a0"))), jr_strOfLong(AbstractInputAutomationWorker__uget_index(this_v))), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
+            jm_stopDataWorkers_0(this_v)
+            jm_waitForDataWorkers_0(this_v)
+            jm_putF_3__hSOS__xString_AbstractInputAutomationWorker_String(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_END(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)))
+            break
+    catch jx_N71208
+        jr_caught(jx_N71208)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_EXCEPTION(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_AbstractInputAutomationWorker_String_Exception(AbstractInputAutomationWorker__uget_logUtil(this_v), jgetf_EXCEPTION(AbstractInputAutomationWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0 = (this_v) ->
     return AbstractInputAutomationWorker__uget_inputAutomationActionInterface(this_v)
     return 0
     0
-AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO = (this_v, p_inputAutomationActionInterface) ->
+AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO__xInputAutomationActionInterface = (this_v, p_inputAutomationActionInterface) ->
     l_inputAutomationActionInterface = p_inputAutomationActionInterface
     AbstractInputAutomationWorker__uset_inputAutomationActionInterface(this_v, l_inputAutomationActionInterface)
     return 0
@@ -136,7 +121,7 @@ AbstractInputAutomationWorker__m_getCaptureWorker_0 = (this_v) ->
     return AbstractInputAutomationWorker__uget_captureWorkerInterface(this_v)
     return 0
     0
-AbstractInputAutomationWorker__m_setCaptureWorker_1__pO = (this_v, p_captureWorkerInterface) ->
+AbstractInputAutomationWorker__m_setCaptureWorker_1__pO__xCaptureWorkerInterface = (this_v, p_captureWorkerInterface) ->
     l_captureWorkerInterface = p_captureWorkerInterface
     AbstractInputAutomationWorker__uset_captureWorkerInterface(this_v, l_captureWorkerInterface)
     return 0
@@ -145,7 +130,7 @@ AbstractInputAutomationWorker__m_getImageComparisonWorker_0 = (this_v) ->
     return AbstractInputAutomationWorker__uget_imageComparisonWorker(this_v)
     return 0
     0
-AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO = (this_v, p_imageComparisonWorker) ->
+AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO__xImageComparisonWorker = (this_v, p_imageComparisonWorker) ->
     l_imageComparisonWorker = p_imageComparisonWorker
     AbstractInputAutomationWorker__uset_imageComparisonWorker(this_v, l_imageComparisonWorker)
     return 0
@@ -154,7 +139,7 @@ AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0 = (this_v) ->
     return AbstractInputAutomationWorker__uget_motionRectanglesWorker(this_v)
     return 0
     0
-AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO = (this_v, p_motionRectanglesWorker) ->
+AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO__xMotionRectanglesWorker = (this_v, p_motionRectanglesWorker) ->
     l_motionRectanglesWorker = p_motionRectanglesWorker
     AbstractInputAutomationWorker__uset_motionRectanglesWorker(this_v, l_motionRectanglesWorker)
     return 0

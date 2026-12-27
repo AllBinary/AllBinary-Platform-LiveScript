@@ -29,8 +29,14 @@
 # jabstract RTSInterface upgrade_0
 RTSInterface__sinit = 0
 RTSInterface__clinit = ->
+    if (RTSInterface__sinit == 2) then return jr_clinitErroneous(jcid_RTSInterface)
     if (RTSInterface__sinit != 0) then return 0
     RTSInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RTSInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,8 +18,14 @@
 # jabstract ProceduralAnimationInterfaceFactoryInterface getInstanceAnimation_1
 ProceduralAnimationInterfaceFactoryInterface__sinit = 0
 ProceduralAnimationInterfaceFactoryInterface__clinit = ->
+    if (ProceduralAnimationInterfaceFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_ProceduralAnimationInterfaceFactoryInterface)
     if (ProceduralAnimationInterfaceFactoryInterface__sinit != 0) then return 0
     ProceduralAnimationInterfaceFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ProceduralAnimationInterfaceFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,19 +18,22 @@
 # jfield SpecialItemsRequestHelperFactory logUtil
 SpecialItemsRequestHelperFactory__sinit = 0
 SpecialItemsRequestHelperFactory__clinit = ->
+    if (SpecialItemsRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_SpecialItemsRequestHelperFactory)
     if (SpecialItemsRequestHelperFactory__sinit != 0) then return 0
     SpecialItemsRequestHelperFactory__sinit := 1
-    TagHelperFactory__clinit()
+    try
+        TagHelperFactory__clinit()
+    catch jx_clinit
+        SpecialItemsRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialItemsRequestHelperFactory__initFields = (this_v) ->
     SpecialItemsRequestHelperFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SpecialItemsRequestHelperFactory__init_0 = (this_v) ->
     TagHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     SpecialItemsRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -38,23 +41,23 @@ SpecialItemsRequestHelperFactory__new_0 = ->
     SpecialItemsRequestHelperFactory__clinit()
     this_v = jnew(jcid_SpecialItemsRequestHelperFactory, jsize_SpecialItemsRequestHelperFactory)
     SpecialItemsRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialItemsRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+SpecialItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    loop
-        return SpecialItemsRequestHelper__new_2(l_hashMap, l_pageContext)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return SpecialItemsRequestHelper__new_2(l_hashMap, l_pageContext)
+            break
+    catch jx_N68885
+        jr_caught(jx_N68885)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(SpecialItemsRequestHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(SpecialItemsRequestHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(SpecialItemsRequestHelperFactory__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_SpecialItemsRequestHelperFactory_String_Exception(SpecialItemsRequestHelperFactory__uget_logUtil(this_v), jgetf_EXCEPTION(SpecialItemsRequestHelperFactory__uget_commonStrings(this_v)), this_v, jgetf_GET_INSTANCE(SpecialItemsRequestHelperFactory__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

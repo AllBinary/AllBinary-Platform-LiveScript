@@ -27,10 +27,15 @@ SpecialAnimation__sset_NULL_SPECIAL_ANIMATION = (v) ->
     return v
     0
 SpecialAnimation__clinit = ->
+    if (SpecialAnimation__sinit == 2) then return jr_clinitErroneous(jcid_SpecialAnimation)
     if (SpecialAnimation__sinit != 0) then return 0
     SpecialAnimation__sinit := 1
-    IndexedAnimation__clinit()
-    SpecialAnimation__sv_NULL_SPECIAL_ANIMATION := SpecialAnimation__new_1(IndexedAnimationBehavior__new_2(1, 250))
+    try
+        IndexedAnimation__clinit()
+        SpecialAnimation__sv_NULL_SPECIAL_ANIMATION := SpecialAnimation__new_1(IndexedAnimationBehavior__new_2(1, 250))
+    catch jx_clinit
+        SpecialAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialAnimation__initFields = (this_v) ->
@@ -44,7 +49,6 @@ SpecialAnimation__s_getInstance_0 = ->
 SpecialAnimation__init_1 = (this_v, p_animationBehavior) ->
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     SpecialAnimation__initFields(this_v)
     return 0
     0
@@ -52,7 +56,6 @@ SpecialAnimation__new_1 = (p_animationBehavior) ->
     SpecialAnimation__clinit()
     this_v = jnew(jcid_SpecialAnimation, jsize_SpecialAnimation)
     SpecialAnimation__init_1(this_v, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpecialAnimation__m_nextFrame_0 = (this_v) ->

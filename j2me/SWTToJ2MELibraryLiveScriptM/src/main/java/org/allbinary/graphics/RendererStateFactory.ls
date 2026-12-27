@@ -28,29 +28,30 @@ RendererStateFactory__sset_instance = (v) ->
     return v
     0
 RendererStateFactory__clinit = ->
+    if (RendererStateFactory__sinit == 2) then return jr_clinitErroneous(jcid_RendererStateFactory)
     if (RendererStateFactory__sinit != 0) then return 0
     RendererStateFactory__sinit := 1
-    Object__clinit()
-    RendererStateFactory__sv_instance := RendererStateFactory__new_0()
+    try
+        Object__clinit()
+        RendererStateFactory__sv_instance := RendererStateFactory__new_0()
+    catch jx_clinit
+        RendererStateFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RendererStateFactory__initFields = (this_v) ->
     RendererStateFactory__uset_loaded(this_v, 0)
-    if (jexc != 0) then return 0
     RendererStateFactory__uset_surfaceChanged(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 RendererStateFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return RendererStateFactory__initFields(this_v)
     0
 RendererStateFactory__new_0 = ->
     RendererStateFactory__clinit()
     this_v = jnew(jcid_RendererStateFactory, jsize_RendererStateFactory)
     RendererStateFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RendererStateFactory__s_getInstance_0 = ->

@@ -27,10 +27,15 @@ SpecialGameInputFactory__sset_NO_SPECIAL_GAME_INPUT = (v) ->
     return v
     0
 SpecialGameInputFactory__clinit = ->
+    if (SpecialGameInputFactory__sinit == 2) then return jr_clinitErroneous(jcid_SpecialGameInputFactory)
     if (SpecialGameInputFactory__sinit != 0) then return 0
     SpecialGameInputFactory__sinit := 1
-    Object__clinit()
-    SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT := SpecialGameInput__new_0()
+    try
+        Object__clinit()
+        SpecialGameInputFactory__sv_NO_SPECIAL_GAME_INPUT := SpecialGameInput__new_0()
+    catch jx_clinit
+        SpecialGameInputFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialGameInputFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SpecialGameInputFactory__initFields = (this_v) ->
     0
 SpecialGameInputFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SpecialGameInputFactory__initFields(this_v)
     0
 SpecialGameInputFactory__new_0 = ->
     SpecialGameInputFactory__clinit()
     this_v = jnew(jcid_SpecialGameInputFactory, jsize_SpecialGameInputFactory)
     SpecialGameInputFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

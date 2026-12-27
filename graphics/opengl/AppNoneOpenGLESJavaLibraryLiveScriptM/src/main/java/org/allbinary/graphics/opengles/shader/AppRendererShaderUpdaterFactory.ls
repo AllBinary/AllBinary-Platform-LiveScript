@@ -28,31 +28,31 @@ AppRendererShaderUpdaterFactory__sset_instanceC = (v) ->
     return v
     0
 AppRendererShaderUpdaterFactory__clinit = ->
+    if (AppRendererShaderUpdaterFactory__sinit == 2) then return jr_clinitErroneous(jcid_AppRendererShaderUpdaterFactory)
     if (AppRendererShaderUpdaterFactory__sinit != 0) then return 0
     AppRendererShaderUpdaterFactory__sinit := 1
-    ShaderUpdater__clinit()
-    AppRendererShaderUpdaterFactory__sv_instanceC := AppRendererShaderUpdaterFactory__new_0()
+    try
+        ShaderUpdater__clinit()
+        AppRendererShaderUpdaterFactory__sv_instanceC := AppRendererShaderUpdaterFactory__new_0()
+    catch jx_clinit
+        AppRendererShaderUpdaterFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AppRendererShaderUpdaterFactory__initFields = (this_v) ->
     AppRendererShaderUpdaterFactory__uset_NULL_SHADER_COMPOSITE_ARRAY(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     AppRendererShaderUpdaterFactory__uset_shaderCompositeArray(this_v, AppRendererShaderUpdaterFactory__uget_NULL_SHADER_COMPOSITE_ARRAY(this_v))
-    if (jexc != 0) then return 0
     AppRendererShaderUpdaterFactory__uset_shaderOpenGLProcessorArray(this_v, jr_newArray(0))
-    if (jexc != 0) then return 0
     return 0
     0
 AppRendererShaderUpdaterFactory__init_0 = (this_v) ->
     ShaderUpdater__init_0(this_v)
-    if (jexc != 0) then return 0
     return AppRendererShaderUpdaterFactory__initFields(this_v)
     0
 AppRendererShaderUpdaterFactory__new_0 = ->
     AppRendererShaderUpdaterFactory__clinit()
     this_v = jnew(jcid_AppRendererShaderUpdaterFactory, jsize_AppRendererShaderUpdaterFactory)
     AppRendererShaderUpdaterFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AppRendererShaderUpdaterFactory__s_getInstance_0 = ->
@@ -64,7 +64,7 @@ AppRendererShaderUpdaterFactory__m_getTestShaders_0 = (this_v) ->
     return AppRendererShaderUpdaterFactory__uget_shaderOpenGLProcessorArray(this_v)
     return 0
     0
-AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO = (this_v, p_object3d) ->
+AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO__xAny = (this_v, p_object3d) ->
     l_object3d = p_object3d
     return 0
     0

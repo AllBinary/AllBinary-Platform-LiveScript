@@ -17,9 +17,14 @@
 # jclass RectangleCollisionUtil extends Object
 RectangleCollisionUtil__sinit = 0
 RectangleCollisionUtil__clinit = ->
+    if (RectangleCollisionUtil__sinit == 2) then return jr_clinitErroneous(jcid_RectangleCollisionUtil)
     if (RectangleCollisionUtil__sinit != 0) then return 0
     RectangleCollisionUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        RectangleCollisionUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RectangleCollisionUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ RectangleCollisionUtil__initFields = (this_v) ->
     0
 RectangleCollisionUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     RectangleCollisionUtil__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ RectangleCollisionUtil__new_0 = ->
     RectangleCollisionUtil__clinit()
     this_v = jnew(jcid_RectangleCollisionUtil, jsize_RectangleCollisionUtil)
     RectangleCollisionUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RectangleCollisionUtil__s_isCollision_2__pOO = (p_rectangle, p_point) ->
+RectangleCollisionUtil__s_isCollision_2__pOO__xRectangle_GPoint = (p_rectangle, p_point) ->
     RectangleCollisionUtil__clinit()
     l_rectangle = p_rectangle
     l_point = p_point
@@ -48,7 +51,7 @@ RectangleCollisionUtil__s_isCollision_2__pOO = (p_rectangle, p_point) ->
         return 1
     return 0
     0
-RectangleCollisionUtil__s_isCollision_2__pOO = (p_rectangle1, p_rectangle2) ->
+RectangleCollisionUtil__s_isCollision_2__pOO__xRectangle_Rectangle = (p_rectangle1, p_rectangle2) ->
     RectangleCollisionUtil__clinit()
     l_rectangle1 = p_rectangle1
     l_rectangle2 = p_rectangle2

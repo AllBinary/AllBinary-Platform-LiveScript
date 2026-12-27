@@ -27,10 +27,15 @@ AdvertisementsEntityFactory__sset_CLASSNAME = (v) ->
     return v
     0
 AdvertisementsEntityFactory__clinit = ->
+    if (AdvertisementsEntityFactory__sinit == 2) then return jr_clinitErroneous(jcid_AdvertisementsEntityFactory)
     if (AdvertisementsEntityFactory__sinit != 0) then return 0
     AdvertisementsEntityFactory__sinit := 1
-    Object__clinit()
-    AdvertisementsEntityFactory__sv_CLASSNAME := jr_str(jr_lit("jls_e39f0545b02e6b06"))
+    try
+        Object__clinit()
+        AdvertisementsEntityFactory__sv_CLASSNAME := jr_str(jr_lit("jls_e39f0545b02e6b06"))
+    catch jx_clinit
+        AdvertisementsEntityFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvertisementsEntityFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ AdvertisementsEntityFactory__initFields = (this_v) ->
     0
 AdvertisementsEntityFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvertisementsEntityFactory__initFields(this_v)
     return 0
     0
@@ -46,26 +50,25 @@ AdvertisementsEntityFactory__new_0 = ->
     AdvertisementsEntityFactory__clinit()
     this_v = jnew(jcid_AdvertisementsEntityFactory, jsize_AdvertisementsEntityFactory)
     AdvertisementsEntityFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AdvertisementsEntityFactory__s_getInstance_0 = ->
     AdvertisementsEntityFactory__clinit()
     l_logUtil = LogUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    loop
-        return AdvertisementsEntity__new_0()
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return AdvertisementsEntity__new_0()
+            break
+    catch jx_N72236
+        jr_caught(jx_N72236)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
             l_commonStrings = CommonStrings__s_getInstance_0()
-            if (jexc != 0) then return 0
-            jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_a1415199c16008c8")), jgetf_GET_INSTANCE(l_commonStrings), l_e)
-            if (jexc != 0) then return 0
+            jm_put_4__hSSSO__xString_String_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str(jr_lit("jls_a1415199c16008c8")), jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

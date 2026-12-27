@@ -19,8 +19,14 @@
 # jabstract TimeBaseInterface setTimeBase_1
 TimeBaseInterface__sinit = 0
 TimeBaseInterface__clinit = ->
+    if (TimeBaseInterface__sinit == 2) then return jr_clinitErroneous(jcid_TimeBaseInterface)
     if (TimeBaseInterface__sinit != 0) then return 0
     TimeBaseInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TimeBaseInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

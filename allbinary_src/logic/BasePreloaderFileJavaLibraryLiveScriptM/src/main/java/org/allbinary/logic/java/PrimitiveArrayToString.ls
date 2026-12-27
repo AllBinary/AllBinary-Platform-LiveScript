@@ -17,9 +17,14 @@
 # jclass PrimitiveArrayToString extends Object
 PrimitiveArrayToString__sinit = 0
 PrimitiveArrayToString__clinit = ->
+    if (PrimitiveArrayToString__sinit == 2) then return jr_clinitErroneous(jcid_PrimitiveArrayToString)
     if (PrimitiveArrayToString__sinit != 0) then return 0
     PrimitiveArrayToString__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PrimitiveArrayToString__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimitiveArrayToString__initFields = (this_v) ->
@@ -27,21 +32,18 @@ PrimitiveArrayToString__initFields = (this_v) ->
     0
 PrimitiveArrayToString__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PrimitiveArrayToString__initFields(this_v)
     0
 PrimitiveArrayToString__new_0 = ->
     PrimitiveArrayToString__clinit()
     this_v = jnew(jcid_PrimitiveArrayToString, jsize_PrimitiveArrayToString)
     PrimitiveArrayToString__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimitiveArrayToString__s_toString_1__pA = (p_floats) ->
     PrimitiveArrayToString__clinit()
     l_floats = p_floats
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_index = 0
     jfirst_N66068 = 1
     loop
@@ -49,8 +51,6 @@ PrimitiveArrayToString__s_toString_1__pA = (p_floats) ->
         jfirst_N66068 = 0
         if (!((if (l_index < jr_alen(l_floats)) then 1 else 0) != 0)) then break
         jm_appendfloat_1__hD(l_stringBuffer, jr_aget(l_floats, l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -18,9 +18,14 @@
 # jfield MotionRectangleConstraints minDimension maxDimension maxMotionRectangles minArea
 MotionRectangleConstraints__sinit = 0
 MotionRectangleConstraints__clinit = ->
+    if (MotionRectangleConstraints__sinit == 2) then return jr_clinitErroneous(jcid_MotionRectangleConstraints)
     if (MotionRectangleConstraints__sinit != 0) then return 0
     MotionRectangleConstraints__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MotionRectangleConstraints__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MotionRectangleConstraints__initFields = (this_v) ->
@@ -28,7 +33,6 @@ MotionRectangleConstraints__initFields = (this_v) ->
     0
 MotionRectangleConstraints__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MotionRectangleConstraints__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ MotionRectangleConstraints__new_0 = ->
     MotionRectangleConstraints__clinit()
     this_v = jnew(jcid_MotionRectangleConstraints, jsize_MotionRectangleConstraints)
     MotionRectangleConstraints__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MotionRectangleConstraints__m_getMinDimension_0 = (this_v) ->
@@ -47,7 +50,7 @@ MotionRectangleConstraints__m_getMaxDimension_0 = (this_v) ->
     return MotionRectangleConstraints__uget_maxDimension(this_v)
     return 0
     0
-MotionRectangleConstraints__m_isTooSmall_1__pO = (this_v, p_rectangle) ->
+MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     if ((if (((if (jgetf_width(l_rectangle) < jgetf_width(jm_getMinDimension_0(this_v))) then 1 else 0) != 0) || ((if (jgetf_height(l_rectangle) < jgetf_height(jm_getMinDimension_0(this_v))) then 1 else 0) != 0)) then 1 else 0) != 0)
         return 1
@@ -55,7 +58,7 @@ MotionRectangleConstraints__m_isTooSmall_1__pO = (this_v, p_rectangle) ->
         return 0
     return 0
     0
-MotionRectangleConstraints__m_isAreaTooSmall_1__pO = (this_v, p_rectangle) ->
+MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     if ((if (ji(jr_imul(jgetf_width(l_rectangle), jgetf_height(l_rectangle))) < jm_getMinArea_0(this_v)) then 1 else 0) != 0)
         return 1
@@ -63,7 +66,7 @@ MotionRectangleConstraints__m_isAreaTooSmall_1__pO = (this_v, p_rectangle) ->
         return 0
     return 0
     0
-MotionRectangleConstraints__m_isTooBig_1__pO = (this_v, p_rectangle) ->
+MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     if ((if (((if (jgetf_width(l_rectangle) > jgetf_width(jm_getMaxDimension_0(this_v))) then 1 else 0) != 0) || ((if (jgetf_height(l_rectangle) > jgetf_height(jm_getMaxDimension_0(this_v))) then 1 else 0) != 0)) then 1 else 0) != 0)
         return 1
@@ -71,20 +74,19 @@ MotionRectangleConstraints__m_isTooBig_1__pO = (this_v, p_rectangle) ->
         return 0
     return 0
     0
-MotionRectangleConstraints__m_isValid_3__pOOO = (this_v, p_frame, p_bufferedImage, p_rectangle) ->
+MotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle = (this_v, p_frame, p_bufferedImage, p_rectangle) ->
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     l_rectangle = p_rectangle
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-MotionRectangleConstraints__m_setMinDimension_1__pO = (this_v, p_minDimension) ->
+MotionRectangleConstraints__m_setMinDimension_1__pO__xDimension = (this_v, p_minDimension) ->
     l_minDimension = p_minDimension
     MotionRectangleConstraints__uset_minDimension(this_v, l_minDimension)
     return 0
     0
-MotionRectangleConstraints__m_setMaxDimension_1__pO = (this_v, p_maxDimension) ->
+MotionRectangleConstraints__m_setMaxDimension_1__pO__xDimension = (this_v, p_maxDimension) ->
     l_maxDimension = p_maxDimension
     MotionRectangleConstraints__uset_maxDimension(this_v, l_maxDimension)
     return 0

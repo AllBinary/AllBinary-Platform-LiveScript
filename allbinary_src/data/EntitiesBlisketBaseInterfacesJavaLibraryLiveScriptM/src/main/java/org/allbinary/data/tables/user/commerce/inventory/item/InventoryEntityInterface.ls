@@ -23,8 +23,14 @@
 # jabstract InventoryEntityInterface update_1
 InventoryEntityInterface__sinit = 0
 InventoryEntityInterface__clinit = ->
+    if (InventoryEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_InventoryEntityInterface)
     if (InventoryEntityInterface__sinit != 0) then return 0
     InventoryEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InventoryEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

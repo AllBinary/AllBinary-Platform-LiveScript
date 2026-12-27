@@ -28,15 +28,19 @@ SubDirectory__sset_instance = (v) ->
     return v
     0
 SubDirectory__clinit = ->
+    if (SubDirectory__sinit == 2) then return jr_clinitErroneous(jcid_SubDirectory)
     if (SubDirectory__sinit != 0) then return 0
     SubDirectory__sinit := 1
-    Object__clinit()
-    SubDirectory__sv_instance := SubDirectory__new_0()
+    try
+        Object__clinit()
+        SubDirectory__sv_instance := SubDirectory__new_0()
+    catch jx_clinit
+        SubDirectory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SubDirectory__initFields = (this_v) ->
     SubDirectory__uset_directory(this_v, Directory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 SubDirectory__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ SubDirectory__s_getInstance_0 = ->
     0
 SubDirectory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SubDirectory__initFields(this_v)
     return 0
     0
@@ -54,54 +57,46 @@ SubDirectory__new_0 = ->
     SubDirectory__clinit()
     this_v = jnew(jcid_SubDirectory, jsize_SubDirectory)
     SubDirectory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-SubDirectory__m_search_2__pOO = (this_v, p_fileFilter, p_file) ->
+SubDirectory__m_search_2__pOO__xFileFilter_AbFile = (this_v, p_fileFilter, p_file) ->
     l_fileFilter = p_fileFilter
     l_file = p_file
-    return jm_search_3__hOOZ(SubDirectory__uget_directory(this_v), l_fileFilter, l_file, 1)
+    return jm_search_3__hOOZ__xFileFilter_AbFile_boolean(SubDirectory__uget_directory(this_v), l_fileFilter, l_file, 1)
     return 0
     0
-SubDirectory__m_search_1__pO = (this_v, p_file) ->
+SubDirectory__m_search_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
-    return jm_search_2__hOZ(SubDirectory__uget_directory(this_v), l_file, 1)
+    return jm_search_2__hOZ__xAbFile_boolean(SubDirectory__uget_directory(this_v), l_file, 1)
     return 0
     0
-SubDirectory__m_search_2__pSO = (this_v, p_searchValue, p_file) ->
+SubDirectory__m_search_2__pSO__xString_AbFile = (this_v, p_searchValue, p_file) ->
     l_searchValue = p_searchValue
     l_file = p_file
-    return jm_search_3__hSOZ(SubDirectory__uget_directory(this_v), l_searchValue, l_file, 1)
+    return jm_search_3__hSOZ__xString_AbFile_boolean(SubDirectory__uget_directory(this_v), l_searchValue, l_file, 1)
     return 0
     0
-SubDirectory__m_search_2__pIO = (this_v, p_level, p_file) ->
+SubDirectory__m_search_2__pIO__xint_AbFile = (this_v, p_level, p_file) ->
     l_level = p_level
     l_file = p_file
-    return jm_search_3__hIOZ(SubDirectory__uget_directory(this_v), l_level, l_file, 1)
+    return jm_search_3__hIOZ__xint_AbFile_boolean(SubDirectory__uget_directory(this_v), l_level, l_file, 1)
     return 0
     0
 SubDirectory__s_toString_1__pO = (p_files) ->
     SubDirectory__clinit()
     l_files = p_files
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_files)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N68567 = 1
+    jfirst_N68581 = 1
     loop
-        if (!(jfirst_N68567 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N68567 = 0
+        if (!(jfirst_N68581 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N68581 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_file = jm_get_1__hI(l_files, l_index)
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, l_NEW_LINE)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -28,27 +28,29 @@ PathData__sset_instance = (v) ->
     return v
     0
 PathData__clinit = ->
+    if (PathData__sinit == 2) then return jr_clinitErroneous(jcid_PathData)
     if (PathData__sinit != 0) then return 0
     PathData__sinit := 1
-    Object__clinit()
-    PathData__sv_instance := PathData__new_0()
+    try
+        Object__clinit()
+        PathData__sv_instance := PathData__new_0()
+    catch jx_clinit
+        PathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathData__initFields = (this_v) ->
     PathData__uset_OFFSET(this_v, 400)
-    if (jexc != 0) then return 0
     return 0
     0
 PathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PathData__initFields(this_v)
     0
 PathData__new_0 = ->
     PathData__clinit()
     this_v = jnew(jcid_PathData, jsize_PathData)
     PathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PathData__s_getInstance_0 = ->

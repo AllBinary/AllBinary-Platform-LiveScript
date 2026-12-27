@@ -19,8 +19,14 @@
 # jabstract BaseMotionGestureEventListener onScrolledMotionGestureEvent_1
 BaseMotionGestureEventListener__sinit = 0
 BaseMotionGestureEventListener__clinit = ->
+    if (BaseMotionGestureEventListener__sinit == 2) then return jr_clinitErroneous(jcid_BaseMotionGestureEventListener)
     if (BaseMotionGestureEventListener__sinit != 0) then return 0
     BaseMotionGestureEventListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BaseMotionGestureEventListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

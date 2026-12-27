@@ -18,8 +18,14 @@
 # jabstract ArtificialIntelligenceCompositeInterface getArtificialIntelligenceInterface_0
 ArtificialIntelligenceCompositeInterface__sinit = 0
 ArtificialIntelligenceCompositeInterface__clinit = ->
+    if (ArtificialIntelligenceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligenceCompositeInterface)
     if (ArtificialIntelligenceCompositeInterface__sinit != 0) then return 0
     ArtificialIntelligenceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ArtificialIntelligenceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

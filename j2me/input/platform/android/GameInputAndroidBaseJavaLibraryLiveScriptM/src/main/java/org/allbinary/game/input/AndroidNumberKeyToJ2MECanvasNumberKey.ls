@@ -13,10 +13,15 @@ AndroidNumberKeyToJ2MECanvasNumberKey__sset_androidtoJavaMicroEditionKeyMap = (v
     return v
     0
 AndroidNumberKeyToJ2MECanvasNumberKey__clinit = ->
+    if (AndroidNumberKeyToJ2MECanvasNumberKey__sinit == 2) then return jr_clinitErroneous(jcid_AndroidNumberKeyToJ2MECanvasNumberKey)
     if (AndroidNumberKeyToJ2MECanvasNumberKey__sinit != 0) then return 0
     AndroidNumberKeyToJ2MECanvasNumberKey__sinit := 1
-    Object__clinit()
-    AndroidNumberKeyToJ2MECanvasNumberKey__sv_androidtoJavaMicroEditionKeyMap := jr_newArray(17)
+    try
+        Object__clinit()
+        AndroidNumberKeyToJ2MECanvasNumberKey__sv_androidtoJavaMicroEditionKeyMap := jr_newArray(17)
+    catch jx_clinit
+        AndroidNumberKeyToJ2MECanvasNumberKey__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidNumberKeyToJ2MECanvasNumberKey__initFields = (this_v) ->
@@ -25,30 +30,19 @@ AndroidNumberKeyToJ2MECanvasNumberKey__initFields = (this_v) ->
 AndroidNumberKeyToJ2MECanvasNumberKey__s_init_0 = ->
     AndroidNumberKeyToJ2MECanvasNumberKey__clinit()
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_0(), Canvas__sget_KEY_NUM0())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_1(), Canvas__sget_KEY_NUM1())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_2(), Canvas__sget_KEY_NUM2())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_3(), Canvas__sget_KEY_NUM3())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_4(), Canvas__sget_KEY_NUM4())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_5(), Canvas__sget_KEY_NUM5())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_6(), Canvas__sget_KEY_NUM6())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_7(), Canvas__sget_KEY_NUM7())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_8(), Canvas__sget_KEY_NUM8())
-    if (jexc != 0) then return 0
     jr_aset(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), KeyEvent__sget_KEYCODE_9(), Canvas__sget_KEY_NUM9())
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidNumberKeyToJ2MECanvasNumberKey__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AndroidNumberKeyToJ2MECanvasNumberKey__initFields(this_v)
     return 0
     0
@@ -56,7 +50,6 @@ AndroidNumberKeyToJ2MECanvasNumberKey__new_0 = ->
     AndroidNumberKeyToJ2MECanvasNumberKey__clinit()
     this_v = jnew(jcid_AndroidNumberKeyToJ2MECanvasNumberKey, jsize_AndroidNumberKeyToJ2MECanvasNumberKey)
     AndroidNumberKeyToJ2MECanvasNumberKey__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = (p_key) ->
@@ -64,7 +57,6 @@ AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = (p_key) ->
     l_key = p_key
     if ((if (l_key < jr_alen(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap())) then 1 else 0) != 0)
         l_value = jr_aget(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap(), l_key)
-        if (jexc != 0) then return 0
         if ((if (l_value != 0) then 1 else 0) != 0) then return l_value
     return l_key
     return 0

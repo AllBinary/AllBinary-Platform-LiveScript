@@ -27,10 +27,15 @@ LastDisplayChangeEventHandler__sset_SINGLETON = (v) ->
     return v
     0
 LastDisplayChangeEventHandler__clinit = ->
+    if (LastDisplayChangeEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_LastDisplayChangeEventHandler)
     if (LastDisplayChangeEventHandler__sinit != 0) then return 0
     LastDisplayChangeEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    LastDisplayChangeEventHandler__sv_SINGLETON := LastDisplayChangeEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        LastDisplayChangeEventHandler__sv_SINGLETON := LastDisplayChangeEventHandler__new_0()
+    catch jx_clinit
+        LastDisplayChangeEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LastDisplayChangeEventHandler__initFields = (this_v) ->
@@ -43,7 +48,6 @@ LastDisplayChangeEventHandler__s_getInstance_0 = ->
     0
 LastDisplayChangeEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     LastDisplayChangeEventHandler__initFields(this_v)
     return 0
     0
@@ -51,15 +55,13 @@ LastDisplayChangeEventHandler__new_0 = ->
     LastDisplayChangeEventHandler__clinit()
     this_v = jnew(jcid_LastDisplayChangeEventHandler, jsize_LastDisplayChangeEventHandler)
     LastDisplayChangeEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-LastDisplayChangeEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+LastDisplayChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_displayChangeEventListener = (l_eventListenerInterface)
-    jm_onDisplayChangeEvent_1__hO(l_displayChangeEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onDisplayChangeEvent_1__hO__xDisplayChangeEvent(l_displayChangeEventListener, l_eventObject)
     return 0
     0
 

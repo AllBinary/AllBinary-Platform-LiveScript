@@ -17,9 +17,14 @@
 # jclass GameLayerBehavior extends Object
 GameLayerBehavior__sinit = 0
 GameLayerBehavior__clinit = ->
+    if (GameLayerBehavior__sinit == 2) then return jr_clinitErroneous(jcid_GameLayerBehavior)
     if (GameLayerBehavior__sinit != 0) then return 0
     GameLayerBehavior__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameLayerBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameLayerBehavior__initFields = (this_v) ->
@@ -27,14 +32,12 @@ GameLayerBehavior__initFields = (this_v) ->
     0
 GameLayerBehavior__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameLayerBehavior__initFields(this_v)
     0
 GameLayerBehavior__new_0 = ->
     GameLayerBehavior__clinit()
     this_v = jnew(jcid_GameLayerBehavior, jsize_GameLayerBehavior)
     GameLayerBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

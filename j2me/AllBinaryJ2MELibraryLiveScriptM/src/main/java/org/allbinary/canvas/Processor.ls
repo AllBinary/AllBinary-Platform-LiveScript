@@ -27,10 +27,15 @@ Processor__sset_SINGLETON = (v) ->
     return v
     0
 Processor__clinit = ->
+    if (Processor__sinit == 2) then return jr_clinitErroneous(jcid_Processor)
     if (Processor__sinit != 0) then return 0
     Processor__sinit := 1
-    Object__clinit()
-    Processor__sv_SINGLETON := Processor__new_0()
+    try
+        Object__clinit()
+        Processor__sv_SINGLETON := Processor__new_0()
+    catch jx_clinit
+        Processor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Processor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ Processor__initFields = (this_v) ->
     0
 Processor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Processor__initFields(this_v)
     0
 Processor__new_0 = ->
     Processor__clinit()
     this_v = jnew(jcid_Processor, jsize_Processor)
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Processor__s_getInstance_0 = ->

@@ -18,46 +18,44 @@
 # jfield BasicTable commonStrings
 BasicTable__sinit = 0
 BasicTable__clinit = ->
+    if (BasicTable__sinit == 2) then return jr_clinitErroneous(jcid_BasicTable)
     if (BasicTable__sinit != 0) then return 0
     BasicTable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicTable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicTable__initFields = (this_v) ->
     BasicTable__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTable__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BasicTable__initFields(this_v)
     0
 BasicTable__new_0 = ->
     BasicTable__clinit()
     this_v = jnew(jcid_BasicTable, jsize_BasicTable)
     BasicTable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicTable__m_drop_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTable__m_create_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTable__m_restore_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicTable__m_backup_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

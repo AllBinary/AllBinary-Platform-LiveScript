@@ -27,10 +27,15 @@ UserEmailEventsConfigurationData__sset_NAME = (v) ->
     return v
     0
 UserEmailEventsConfigurationData__clinit = ->
+    if (UserEmailEventsConfigurationData__sinit == 2) then return jr_clinitErroneous(jcid_UserEmailEventsConfigurationData)
     if (UserEmailEventsConfigurationData__sinit != 0) then return 0
     UserEmailEventsConfigurationData__sinit := 1
-    Object__clinit()
-    UserEmailEventsConfigurationData__sv_NAME := jr_str(jr_lit("jls_5dd46dcc56dee40b"))
+    try
+        Object__clinit()
+        UserEmailEventsConfigurationData__sv_NAME := jr_str(jr_lit("jls_5dd46dcc56dee40b"))
+    catch jx_clinit
+        UserEmailEventsConfigurationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserEmailEventsConfigurationData__initFields = (this_v) ->
@@ -38,7 +43,6 @@ UserEmailEventsConfigurationData__initFields = (this_v) ->
     0
 UserEmailEventsConfigurationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserEmailEventsConfigurationData__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ UserEmailEventsConfigurationData__new_0 = ->
     UserEmailEventsConfigurationData__clinit()
     this_v = jnew(jcid_UserEmailEventsConfigurationData, jsize_UserEmailEventsConfigurationData)
     UserEmailEventsConfigurationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

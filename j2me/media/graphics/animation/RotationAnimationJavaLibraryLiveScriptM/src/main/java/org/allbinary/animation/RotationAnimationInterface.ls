@@ -20,8 +20,14 @@
 # jabstract RotationAnimationInterface previousRotation_0
 RotationAnimationInterface__sinit = 0
 RotationAnimationInterface__clinit = ->
+    if (RotationAnimationInterface__sinit == 2) then return jr_clinitErroneous(jcid_RotationAnimationInterface)
     if (RotationAnimationInterface__sinit != 0) then return 0
     RotationAnimationInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RotationAnimationInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

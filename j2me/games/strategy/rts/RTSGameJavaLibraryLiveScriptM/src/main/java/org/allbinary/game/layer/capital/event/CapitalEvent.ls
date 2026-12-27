@@ -17,9 +17,14 @@
 # jfield CapitalEvent value
 CapitalEvent__sinit = 0
 CapitalEvent__clinit = ->
+    if (CapitalEvent__sinit == 2) then return jr_clinitErroneous(jcid_CapitalEvent)
     if (CapitalEvent__sinit != 0) then return 0
     CapitalEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        CapitalEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CapitalEvent__initFields = (this_v) ->
@@ -28,7 +33,6 @@ CapitalEvent__initFields = (this_v) ->
 CapitalEvent__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     AllBinaryEventObject__init_1(this_v, l_anyType)
-    if (jexc != 0) then return 0
     CapitalEvent__initFields(this_v)
     return 0
     0
@@ -36,16 +40,12 @@ CapitalEvent__new_1 = (p_anyType) ->
     CapitalEvent__clinit()
     this_v = jnew(jcid_CapitalEvent, jsize_CapitalEvent)
     CapitalEvent__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 CapitalEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_49922379b07078f1")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_getValue_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

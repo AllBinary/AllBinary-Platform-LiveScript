@@ -27,10 +27,15 @@ OpenGLESImageProcessor__sset_instance = (v) ->
     return v
     0
 OpenGLESImageProcessor__clinit = ->
+    if (OpenGLESImageProcessor__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESImageProcessor)
     if (OpenGLESImageProcessor__sinit != 0) then return 0
     OpenGLESImageProcessor__sinit := 1
-    Object__clinit()
-    OpenGLESImageProcessor__sv_instance := OpenGLESImageProcessor__new_0()
+    try
+        Object__clinit()
+        OpenGLESImageProcessor__sv_instance := OpenGLESImageProcessor__new_0()
+    catch jx_clinit
+        OpenGLESImageProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESImageProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ OpenGLESImageProcessor__initFields = (this_v) ->
     0
 OpenGLESImageProcessor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return OpenGLESImageProcessor__initFields(this_v)
     0
 OpenGLESImageProcessor__new_0 = ->
     OpenGLESImageProcessor__clinit()
     this_v = jnew(jcid_OpenGLESImageProcessor, jsize_OpenGLESImageProcessor)
     OpenGLESImageProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLESImageProcessor__s_getInstance_0 = ->
@@ -53,24 +56,24 @@ OpenGLESImageProcessor__s_getInstance_0 = ->
     return OpenGLESImageProcessor__sget_instance()
     return 0
     0
-OpenGLESImageProcessor__m_translate_3__pODD = (this_v, p_gl, p_translateX, p_translateY) ->
+OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float = (this_v, p_gl, p_translateX, p_translateY) ->
     l_gl = p_gl
     l_translateX = p_translateX
     l_translateY = p_translateY
     return 0
     0
-OpenGLESImageProcessor__m_rotate_2__pOD = (this_v, p_gl, p_angle) ->
+OpenGLESImageProcessor__m_rotate_2__pOD__xGL10_float = (this_v, p_gl, p_angle) ->
     l_gl = p_gl
     l_angle = p_angle
     return 0
     0
-OpenGLESImageProcessor__m_scale_3__pODD = (this_v, p_gl, p_scaleX, p_scaleY) ->
+OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float = (this_v, p_gl, p_scaleX, p_scaleY) ->
     l_gl = p_gl
     l_scaleX = p_scaleX
     l_scaleY = p_scaleY
     return 0
     0
-OpenGLESImageProcessor__m_colorMask_5__pODDDD = (this_v, p_gl, p_red, p_green, p_blue, p_alpha) ->
+OpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float = (this_v, p_gl, p_red, p_green, p_blue, p_alpha) ->
     l_gl = p_gl
     l_red = p_red
     l_green = p_green

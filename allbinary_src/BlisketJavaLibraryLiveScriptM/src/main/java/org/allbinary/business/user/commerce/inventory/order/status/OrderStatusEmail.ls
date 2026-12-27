@@ -18,114 +18,89 @@
 # jfield OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
 OrderStatusEmail__sinit = 0
 OrderStatusEmail__clinit = ->
+    if (OrderStatusEmail__sinit == 2) then return jr_clinitErroneous(jcid_OrderStatusEmail)
     if (OrderStatusEmail__sinit != 0) then return 0
     OrderStatusEmail__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        OrderStatusEmail__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrderStatusEmail__initFields = (this_v) ->
     OrderStatusEmail__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     OrderStatusEmail__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OrderStatusEmail__init_2 = (this_v, p_abeClientInformation, p_orderHistory) ->
     l_abeClientInformation = p_abeClientInformation
     l_orderHistory = p_orderHistory
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OrderStatusEmail__initFields(this_v)
     OrderStatusEmail__uset_abeClientInformation(this_v, l_abeClientInformation)
     OrderStatusEmail__uset_orderHistory(this_v, l_orderHistory)
     l_storeName = jm_getStoreName_0(l_orderHistory)
-    if (jexc != 0) then return 0
     OrderStatusEmail__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
-    if (jexc != 0) then return 0
     OrderStatusEmail__uset_user(this_v, jm_getUser_1__hS(UserEntityFactory__s_getInstance_0(), jm_getUserName_0(l_orderHistory)))
-    if (jexc != 0) then return 0
     return 0
     0
 OrderStatusEmail__new_2 = (p_abeClientInformation, p_orderHistory) ->
     OrderStatusEmail__clinit()
     this_v = jnew(jcid_OrderStatusEmail, jsize_OrderStatusEmail)
     OrderStatusEmail__init_2(this_v, p_abeClientInformation, p_orderHistory)
-    if (jexc != 0) then return 0
     return this_v
     0
 OrderStatusEmail__m_process_0 = (this_v) ->
     jm_notifyStoreAdmin_0(this_v)
-    if (jexc != 0) then return 0
     jm_notifyUser_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 OrderStatusEmail__m_notifyStoreAdmin_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this_v), jr_str(jr_lit("jls_a0e00ba3888335a7")), this_v, jr_str(jr_lit("jls_02ecc14895fbb90f")))
-            if (jexc != 0) then break
-        l_adminEmailSubject = jr_concat(jr_concat(jr_str(jr_lit("jls_fa91f47b739a66f7")), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_d5d33964cfccf2d9")))
-        if (jexc != 0) then break
-        l_adminEmailTextBody = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_6262693a6b8567a1")), jm_getId_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_aa24cdf3453487cb"))), jm_getUserName_0(OrderStatusEmail__uget_user(this_v)))
-        if (jexc != 0) then break
-        l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
-        if (jexc != 0) then break
-        l_storeAdminBasicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this_v), l_adminEmailSubject, l_adminEmailTextBody)
-        if (jexc != 0) then break
-        l_storeAdminEmailInfo = EmailInfo__new_1(l_storeAdminBasicEmailInfo)
-        if (jexc != 0) then break
-        l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo)
-        if (jexc != 0) then break
-        l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v)))
-        if (jexc != 0) then break
-        l_adminUserEmailEventHandler = jm_getInstance_2__hOO(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this_v), l_userEmailEventNameData)
-        if (jexc != 0) then break
-        l_storeAdminUserEmailEventHandler = jm_getInstance_3__hOOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), l_userEmailEventNameData, OrderStatusEmail__uget_abeClientInformation(this_v), OrderStatusEmail__uget_storeFrontInterface(this_v))
-        if (jexc != 0) then break
-        jm_receiveEmailInfo_2__hOO(l_storeAdminUserEmailEventHandler, l_userEmailEventNameData, l_storeAdminEmailInfo)
-        if (jexc != 0) then break
-        jm_receiveEmailInfo_2__hOO(l_adminUserEmailEventHandler, l_userEmailEventNameData, l_adminEmailInfo)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_OrderStatusEmail_String(OrderStatusEmail__uget_logUtil(this_v), jr_str(jr_lit("jls_a0e00ba3888335a7")), this_v, jr_str(jr_lit("jls_02ecc14895fbb90f")))
+            l_adminEmailSubject = jr_concat(jr_concat(jr_str(jr_lit("jls_fa91f47b739a66f7")), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_d5d33964cfccf2d9")))
+            l_adminEmailTextBody = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_6262693a6b8567a1")), jm_getId_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_aa24cdf3453487cb"))), jm_getUserName_0(OrderStatusEmail__uget_user(this_v)))
+            l_adminBasicEmailInfo = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminBasicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this_v), l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminEmailInfo = EmailInfo__new_1(l_storeAdminBasicEmailInfo)
+            l_adminEmailInfo = EmailInfo__new_1(l_adminBasicEmailInfo)
+            l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v)))
+            l_adminUserEmailEventHandler = jm_getInstance_2__hOO__xAbeClientInformationInterface_UserEmailEventNameData(AdminUserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this_v), l_userEmailEventNameData)
+            l_storeAdminUserEmailEventHandler = jm_getInstance_3__hOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0(), l_userEmailEventNameData, OrderStatusEmail__uget_abeClientInformation(this_v), OrderStatusEmail__uget_storeFrontInterface(this_v))
+            jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo(l_storeAdminUserEmailEventHandler, l_userEmailEventNameData, l_storeAdminEmailInfo)
+            jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo(l_adminUserEmailEventHandler, l_userEmailEventNameData, l_adminEmailInfo)
+            break
+    catch jx_N74773
+        jr_caught(jx_N74773)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hUOSU(OrderStatusEmail__uget_logUtil(this_v), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c88b6b5c55adaa02")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_OrderStatusEmail_String_Exception(OrderStatusEmail__uget_logUtil(this_v), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_c88b6b5c55adaa02")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 OrderStatusEmail__m_notifyUser_0 = (this_v) ->
-    loop
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this_v), jr_str(jr_lit("jls_078dbd110742c542")), this_v, jr_str(jr_lit("jls_bc143f796158b15d")))
-            if (jexc != 0) then break
-        l_subject = jr_concat(jr_concat(jr_str(jr_lit("jls_fa91f47b739a66f7")), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_d5d33964cfccf2d9")))
-        if (jexc != 0) then break
-        l_textBody = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_6262693a6b8567a1")), jm_getId_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_aa24cdf3453487cb"))), jm_getUserName_0(OrderStatusEmail__uget_user(this_v)))
-        if (jexc != 0) then break
-        l_basicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this_v), l_subject, l_textBody)
-        if (jexc != 0) then break
-        l_emailInfo = EmailInfo__new_1(l_basicEmailInfo)
-        if (jexc != 0) then break
-        l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v)))
-        if (jexc != 0) then break
-        l_userEmailEventHandler = jm_getInstance_3__hOOO(UserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this_v), l_userEmailEventNameData, OrderStatusEmail__uget_user(this_v))
-        if (jexc != 0) then break
-        jm_receiveEmailInfo_2__hOO(l_userEmailEventHandler, l_userEmailEventNameData, l_emailInfo)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_OrderStatusEmail_String(OrderStatusEmail__uget_logUtil(this_v), jr_str(jr_lit("jls_078dbd110742c542")), this_v, jr_str(jr_lit("jls_bc143f796158b15d")))
+            l_subject = jr_concat(jr_concat(jr_str(jr_lit("jls_fa91f47b739a66f7")), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_d5d33964cfccf2d9")))
+            l_textBody = jr_concat(jr_concat(jr_concat(jr_str(jr_lit("jls_6262693a6b8567a1")), jm_getId_0(OrderStatusEmail__uget_orderHistory(this_v))), jr_str(jr_lit("jls_aa24cdf3453487cb"))), jm_getUserName_0(OrderStatusEmail__uget_user(this_v)))
+            l_basicEmailInfo = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this_v), l_subject, l_textBody)
+            l_emailInfo = EmailInfo__new_1(l_basicEmailInfo)
+            l_userEmailEventNameData = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this_v)))
+            l_userEmailEventHandler = jm_getInstance_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface(UserEmailEventHandlerSingletons__s_getInstance_0(), OrderStatusEmail__uget_abeClientInformation(this_v), l_userEmailEventNameData, OrderStatusEmail__uget_user(this_v))
+            jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo(l_userEmailEventHandler, l_userEmailEventNameData, l_emailInfo)
+            break
+    catch jx_N75779
+        jr_caught(jx_N75779)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hUOSU(OrderStatusEmail__uget_logUtil(this_v), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b0bb67df0f805b54")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_OrderStatusEmail_String_Exception(OrderStatusEmail__uget_logUtil(this_v), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_b0bb67df0f805b54")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

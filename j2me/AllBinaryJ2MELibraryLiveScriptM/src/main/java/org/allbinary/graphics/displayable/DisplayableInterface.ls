@@ -22,8 +22,14 @@
 # jabstract DisplayableInterface setCommandListener_1
 DisplayableInterface__sinit = 0
 DisplayableInterface__clinit = ->
+    if (DisplayableInterface__sinit == 2) then return jr_clinitErroneous(jcid_DisplayableInterface)
     if (DisplayableInterface__sinit != 0) then return 0
     DisplayableInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        DisplayableInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -28,27 +28,25 @@ FREEBLISKET_PATH_GLOBALS__sset_instance = (v) ->
     return v
     0
 FREEBLISKET_PATH_GLOBALS__clinit = ->
+    if (FREEBLISKET_PATH_GLOBALS__sinit == 2) then return jr_clinitErroneous(jcid_FREEBLISKET_PATH_GLOBALS)
     if (FREEBLISKET_PATH_GLOBALS__sinit != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__sinit := 1
-    Object__clinit()
-    FREEBLISKET_PATH_GLOBALS__sv_instance := FREEBLISKET_PATH_GLOBALS__new_0()
+    try
+        Object__clinit()
+        FREEBLISKET_PATH_GLOBALS__sv_instance := FREEBLISKET_PATH_GLOBALS__new_0()
+    catch jx_clinit
+        FREEBLISKET_PATH_GLOBALS__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FREEBLISKET_PATH_GLOBALS__initFields = (this_v) ->
     FREEBLISKET_PATH_GLOBALS__uset_TEMPLATEPATH(this_v, jr_concat(jr_str(jr_lit("jls_ccd387b76014223d")), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_STYLEPATH(this_v, jr_concat(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_TEMPLATEPATH(this_v), jr_str(jr_lit("jls_2460b91bb9dc3781"))), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_THEMEPATH(this_v, jr_concat(jr_concat(FREEBLISKET_PATH_GLOBALS__uget_STYLEPATH(this_v), jr_str(jr_lit("jls_8b25dbfd0bdbfba2"))), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_DBINITPATH(this_v, jr_concat(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str(jr_lit("jls_240013cc84f4ace5"))), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_LINEDATAPATH(this_v, jr_concat(jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str(jr_lit("jls_88a3c02a0e1a5aa1"))), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_LICENSEERRORPAGE(this_v, jr_str(jr_lit("jls_dd4845b3492a249a")))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_ERRORPAGE(this_v, jr_str(jr_lit("jls_1ac27363e0307fbe")))
-    if (jexc != 0) then return 0
     return 0
     0
 FREEBLISKET_PATH_GLOBALS__s_getInstance_0 = ->
@@ -58,65 +56,38 @@ FREEBLISKET_PATH_GLOBALS__s_getInstance_0 = ->
     0
 FREEBLISKET_PATH_GLOBALS__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__initFields(this_v)
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_75d6bff3d496373f")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_INSTALLPATH(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_81e88dc64ea0c332")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_XSLPATH(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_XSLPATH(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b5d6c9dc45ea226c")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_CONFIGURATIONPATH(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_267b6c5bb4183b61")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_USERCONFIGURATIONPATH(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7e719a7ddff2c23d")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
-    if (jexc != 0) then return 0
     FREEBLISKET_PATH_GLOBALS__uset_CONTEXTCONFIGURATIONPATH(this_v, jm_toString_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
-    if (jexc != 0) then return 0
     return 0
     0
 FREEBLISKET_PATH_GLOBALS__new_0 = ->
     FREEBLISKET_PATH_GLOBALS__clinit()
     this_v = jnew(jcid_FREEBLISKET_PATH_GLOBALS, jsize_FREEBLISKET_PATH_GLOBALS)
     FREEBLISKET_PATH_GLOBALS__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

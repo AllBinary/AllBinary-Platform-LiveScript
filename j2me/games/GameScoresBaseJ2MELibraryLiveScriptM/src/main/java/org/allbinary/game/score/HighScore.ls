@@ -18,9 +18,14 @@
 # jfield HighScore id name gameInfo score scoreString
 HighScore__sinit = 0
 HighScore__clinit = ->
+    if (HighScore__sinit == 2) then return jr_clinitErroneous(jcid_HighScore)
     if (HighScore__sinit != 0) then return 0
     HighScore__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HighScore__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScore__initFields = (this_v) ->
@@ -32,21 +37,18 @@ HighScore__init_4 = (this_v, p_id, p_name, p_gameInfo, p_score) ->
     l_gameInfo = p_gameInfo
     l_score = p_score
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HighScore__initFields(this_v)
     HighScore__uset_id(this_v, l_id)
     HighScore__uset_name(this_v, l_name)
     HighScore__uset_gameInfo(this_v, l_gameInfo)
     HighScore__uset_score(this_v, l_score)
     HighScore__uset_scoreString(this_v, jr_strOfLong(HighScore__uget_score(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 HighScore__new_4 = (p_id, p_name, p_gameInfo, p_score) ->
     HighScore__clinit()
     this_v = jnew(jcid_HighScore, jsize_HighScore)
     HighScore__init_4(this_v, p_id, p_name, p_gameInfo, p_score)
-    if (jexc != 0) then return 0
     return this_v
     0
 HighScore__m_getId_0 = (this_v) ->
@@ -63,13 +65,9 @@ HighScore__m_getScore_0 = (this_v) ->
     0
 HighScore__m_getAsBytes_0 = (this_v) ->
     l_byteArrayOutputStream = ByteArrayOutputStream__new_0()
-    if (jexc != 0) then return 0
     l_outputStream = DataOutputStream__new_1(l_byteArrayOutputStream)
-    if (jexc != 0) then return 0
     jm_writeUTF_1__hS(l_outputStream, jm_getName_0(this_v))
-    if (jexc != 0) then return 0
     jm_writeLong_1__hL(l_outputStream, jm_getScore_0(this_v))
-    if (jexc != 0) then return 0
     return jm_toByteArray_0(l_byteArrayOutputStream)
     return 0
     0
@@ -88,7 +86,6 @@ HighScore__m_setName_1__pS = (this_v, p_name) ->
     0
 HighScore__m_toString_0 = (this_v) ->
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), HighScore__uget_name(this_v)), jgetf_COLON(l_commonSeps)), HighScore__uget_score(this_v)), jgetf_FORWARD_SLASH(l_commonSeps)), HighScore__uget_scoreString(this_v)))
     return 0
     0

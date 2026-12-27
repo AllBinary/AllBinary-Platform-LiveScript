@@ -18,31 +18,31 @@
 # jfield PaymentEntity logUtil tableName
 PaymentEntity__sinit = 0
 PaymentEntity__clinit = ->
+    if (PaymentEntity__sinit == 2) then return jr_clinitErroneous(jcid_PaymentEntity)
     if (PaymentEntity__sinit != 0) then return 0
     PaymentEntity__sinit := 1
-    AbSqlBean__clinit()
+    try
+        AbSqlBean__clinit()
+    catch jx_clinit
+        PaymentEntity__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentEntity__initFields = (this_v) ->
     PaymentEntity__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PaymentEntity__uset_tableName(this_v, jr_str(jr_lit("jls_eb8f28c30e90d42f")))
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentEntity__init_0 = (this_v) ->
     AbSqlBean__init_1(this_v, UserDbInitInfo__new_0())
-    if (jexc != 0) then return 0
     PaymentEntity__initFields(this_v)
     jm_setTableName_1__hS(this_v, PaymentEntity__uget_tableName(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 PaymentEntity__new_0 = ->
     PaymentEntity__clinit()
     this_v = jnew(jcid_PaymentEntity, jsize_PaymentEntity)
     PaymentEntity__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentEntity__m_getLastId_1__pS = (this_v, p_userName) ->
@@ -50,208 +50,157 @@ PaymentEntity__m_getLastId_1__pS = (this_v, p_userName) ->
     return AbSqlBean__m_getLargestIntegerInColumnWhere_3__hSSS(this_v, PaymentData__sget_ID(), UserData__sget_USERNAME(), l_userName)
     return 0
     0
-PaymentEntity__m_setDefault_2__pSO = (this_v, p_userName, p_index) ->
+PaymentEntity__m_setDefault_2__pSO__xString_Integer = (this_v, p_userName, p_index) ->
     l_userName = p_userName
     l_index = p_index
-    loop
-        l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_whereKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyAndValue, UserData__sget_USERNAME(), l_userName)
-        if (jexc != 0) then break
-        l_paymentInterface = jm_getDefault_1__hS(this_v, l_userName)
-        if (jexc != 0) then break
-        if ((if (l_paymentInterface != 0) then 1 else 0) != 0)
-            jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-            if (jexc != 0) then break
-            jm_put_2__hSS(l_whereKeyAndValue, PaymentData__sget_ID(), jm_getId_0(l_paymentInterface))
-            if (jexc != 0) then break
-            AbSqlBean__m_updateWhere_2__hOO(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
-            if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_DEFAULT(EntryData__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereKeyAndValue, PaymentData__sget_ID(), jm_toString_0(l_index))
-        if (jexc != 0) then break
-        AbSqlBean__m_updateWhere_2__hOO(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            l_whereKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_whereKeyAndValue, UserData__sget_USERNAME(), l_userName)
+            l_paymentInterface = jm_getDefault_1__hS(this_v, l_userName)
+            if ((if (l_paymentInterface != 0) then 1 else 0) != 0)
+                jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+                jm_put_2__hSS(l_whereKeyAndValue, PaymentData__sget_ID(), jm_getId_0(l_paymentInterface))
+                AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
+            jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_DEFAULT(EntryData__s_getInstance_0()))
+            jm_put_2__hSS(l_whereKeyAndValue, PaymentData__sget_ID(), jm_toString_0(l_index))
+            AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap(this_v, l_whereKeyAndValue, l_updateKeyAndValue)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentEntity_String(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")))
+            break
+    catch jx_N77408
+        jr_caught(jx_N77408)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentEntity_String_Exception(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_26316a850ab6d1b9")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentEntity__m_get_1__pS = (this_v, p_userName) ->
     l_userName = p_userName
-    loop
-        l_paymentVector = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), l_userName)
-        if (jexc != 0) then break
-        l_paymentList = AbSqlBean__m_getRows_1__hO(this_v, l_keyAndValue)
-        if (jexc != 0) then break
-        l_size = jm_size_0(l_paymentList)
-        if (jexc != 0) then break
-        l_index = 0
-        jfirst_N76910 = 1
+    try
         loop
-            if (!(jfirst_N76910 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N76910 = 0
-            if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
-            l_paymentHashMap = jm_get_1__hI(l_paymentList, l_index)
-            if (jexc != 0) then break
-            l_payment = Payment__new_1(l_paymentHashMap)
-            if (jexc != 0) then break
-            if ((if (l_payment != 0) then 1 else 0) != 0)
-                jm_add_1__hO(l_paymentVector, l_payment)
-                if (jexc != 0) then break
-        if (jexc != 0) then break
-        return l_paymentVector
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+            l_paymentVector = BasicArrayListD__new_0()
+            l_keyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_keyAndValue, UserData__sget_USERNAME(), l_userName)
+            l_paymentList = AbSqlBean__m_getRows_1__hO__xHashMap(this_v, l_keyAndValue)
+            l_size = jm_size_0(l_paymentList)
+            l_index = 0
+            jfirst_N78537 = 1
+            loop
+                if (!(jfirst_N78537 != 0)) then l_index = ji((l_index + 1))
+                jfirst_N78537 = 0
+                if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
+                l_paymentHashMap = jm_get_1__hI(l_paymentList, l_index)
+                l_payment = Payment__new_1(l_paymentHashMap)
+                if ((if (l_payment != 0) then 1 else 0) != 0) then jm_add_1__hO__xPayment(l_paymentVector, l_payment)
+            return l_paymentVector
+            break
+    catch jx_N78297
+        jr_caught(jx_N78297)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(PaymentEntity__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentEntity_String_Exception(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jgetf_GET(PaymentEntity__uget_commonStrings(this_v)), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentEntity__m_getDefault_1__pS = (this_v, p_userName) ->
     l_userName = p_userName
-    loop
-        l_paymentHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_DEFAULT(EntryData__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_updateKeyAndValue, UserData__sget_USERNAME(), l_userName)
-        if (jexc != 0) then break
-        l_paymentHashMap = AbSqlBean__m_getRow_1__hO(this_v, l_updateKeyAndValue)
-        if (jexc != 0) then break
-        if ((if (l_paymentHashMap != 0) then 1 else 0) != 0)
-            l_payment = Payment__new_1(l_paymentHashMap)
-            if (jexc != 0) then break
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")))
-                if (jexc != 0) then break
-            return l_payment
-        else
-            return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_paymentHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            l_updateKeyAndValue = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_updateKeyAndValue, jgetf_DEFAULT(EntryData__s_getInstance_0()), jgetf_DEFAULT(EntryData__s_getInstance_0()))
+            jm_put_2__hSS(l_updateKeyAndValue, UserData__sget_USERNAME(), l_userName)
+            l_paymentHashMap = AbSqlBean__m_getRow_1__hO__xHashMap(this_v, l_updateKeyAndValue)
+            if ((if (l_paymentHashMap != 0) then 1 else 0) != 0)
+                l_payment = Payment__new_1(l_paymentHashMap)
+                if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentEntity_String(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")))
+                return l_payment
+            else
+                return 0
+            break
+    catch jx_N79025
+        jr_caught(jx_N79025)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentEntity_String_Exception(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_282e694791965893")), l_e)
         return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-PaymentEntity__m_remove_2__pSO = (this_v, p_userName, p_index) ->
+PaymentEntity__m_remove_2__pSO__xString_Integer = (this_v, p_userName, p_index) ->
     l_userName = p_userName
     l_index = p_index
-    loop
-        l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        jm_put_2__hSS(l_whereHashMap, UserData__sget_USERNAME(), l_userName)
-        if (jexc != 0) then break
-        jm_put_2__hSO(l_whereHashMap, PaymentData__sget_ID(), jm_toString_0(l_index))
-        if (jexc != 0) then break
-        AbSqlBean__m_deleteWhere_1__hO(this_v, l_whereHashMap)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+            jm_put_2__hSS(l_whereHashMap, UserData__sget_USERNAME(), l_userName)
+            jm_put_2__hSS(l_whereHashMap, PaymentData__sget_ID(), jm_toString_0(l_index))
+            AbSqlBean__m_deleteWhere_1__hO__xHashMap(this_v, l_whereHashMap)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentEntity_String(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")))
+            break
+    catch jx_N79734
+        jr_caught(jx_N79734)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentEntity_String_Exception(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4c644a517cef73f9")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-PaymentEntity__m_add_2__pSO = (this_v, p_userName, p_paymentInterface) ->
+PaymentEntity__m_add_2__pSO__xString_PaymentInterface = (this_v, p_userName, p_paymentInterface) ->
     l_userName = p_userName
     l_paymentInterface = p_paymentInterface
-    loop
-        l_vector = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, jm_getNext_0(PaymentIdGenerator__new_0()))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, l_userName)
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, jm_getName_0(l_paymentInterface))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, jm_getType_0(l_paymentInterface))
-        if (jexc != 0) then break
-        jm_add_1__hU(l_vector, jm_getExpiration_0(l_paymentInterface))
-        if (jexc != 0) then break
-        l_random = jm_nextInt_1__hI(Random__new_0(), SuperCrypt__sget_KEYMAX())
-        if (jexc != 0) then break
-        jm_add_1__hU(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, jm_toString_0(Integer__new_1(l_random)))
-        if (jexc != 0) then break
-        l_calendar = Calendar__s_getInstance_0()
-        if (jexc != 0) then break
-        l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
-        if (jexc != 0) then break
-        jm_add_1__hS(l_vector, l_time)
-        if (jexc != 0) then break
-        AbSqlBean__m_insert_1__hO(this_v, l_vector)
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
-            if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_vector = BasicArrayListD__new_0()
+            jm_add_1__hS(l_vector, jm_getNext_0(PaymentIdGenerator__new_0()))
+            jm_add_1__hS(l_vector, l_userName)
+            jm_add_1__hS(l_vector, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            jm_add_1__hS(l_vector, jm_getName_0(l_paymentInterface))
+            jm_add_1__hS(l_vector, jm_getType_0(l_paymentInterface))
+            jm_add_1__hS(l_vector, jm_getExpiration_0(l_paymentInterface))
+            l_random = jm_nextInt_1__hI(Random__new_0(), SuperCrypt__sget_KEYMAX())
+            jm_add_1__hS(l_vector, jm_encrypt_1__hS(SuperCrypt__new_1(l_random), jm_getNumber_0(l_paymentInterface)))
+            jm_add_1__hS(l_vector, jm_toString_0(Integer__new_1(l_random)))
+            l_calendar = Calendar__s_getInstance_0()
+            l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+            jm_add_1__hS(l_vector, l_time)
+            AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_vector)
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_PaymentEntity_String(PaymentEntity__uget_logUtil(this_v), jgetf_SUCCESS(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")))
+            break
+    catch jx_N80265
+        jr_caught(jx_N80265)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
-            if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_PaymentEntity_String_Exception(PaymentEntity__uget_logUtil(this_v), jgetf_FAILURE(PaymentEntity__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca677246a9cde1b0")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 PaymentEntity__m_createTableStatement_0 = (this_v) ->
     l_entryData = EntryData__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(PaymentEntity__uget_sqlStrings(this_v))), PaymentEntity__uget_tableName(this_v)), jgetf_START(PaymentEntity__uget_sqlStrings(this_v))), PaymentData__sget_ID()), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), UserData__sget_USERNAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), jgetf_DEFAULT(l_entryData)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), PaymentData__sget_NAME()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), PaymentData__sget_TYPE()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), PaymentData__sget_EXPIRATION()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), PaymentData__sget_NUMBER()), jgetf_MAX_CHAR_COLUMN_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), jgetf_ENCRYPTION(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), jgetf_TIMECREATED(l_entryData)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(PaymentEntity__uget_sqlTypeStrings(this_v))), jgetf_PRIMARY_KEY(PaymentEntity__uget_sqlStrings(this_v))), PaymentData__sget_ID()), jgetf_END(PaymentEntity__uget_sqlStrings(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
 PaymentEntity__m_createTable_0 = (this_v) ->
-    return AbSqlBean__m_createTable_1__hO(this_v, jm_createTableStatement_0(this_v))
+    return AbSqlBean__m_createTable_1__hS(this_v, jm_createTableStatement_0(this_v))
     return 0
     0
 PaymentEntity__m_drop_0 = (this_v) ->
     return AbSqlBean__m_dropTable_0(this_v)
     return 0
     0
-PaymentEntity__m_insert_1__pO = (this_v, p_values) ->
+PaymentEntity__m_insert_1__pO__xBasicArrayList = (this_v, p_values) ->
     l_values = p_values
-    AbSqlBean__m_insert_1__hO(this_v, l_values)
-    if (jexc != 0) then return 0
+    AbSqlBean__m_insert_1__hO__xBasicArrayList(this_v, l_values)
     return 0
     0
 PaymentEntity__m_dropTable_0 = (this_v) ->

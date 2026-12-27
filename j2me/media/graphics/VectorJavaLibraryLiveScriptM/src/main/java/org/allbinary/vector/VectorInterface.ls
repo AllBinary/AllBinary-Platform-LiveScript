@@ -19,8 +19,14 @@
 # jabstract VectorInterface setPoints_1
 VectorInterface__sinit = 0
 VectorInterface__clinit = ->
+    if (VectorInterface__sinit == 2) then return jr_clinitErroneous(jcid_VectorInterface)
     if (VectorInterface__sinit != 0) then return 0
     VectorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        VectorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

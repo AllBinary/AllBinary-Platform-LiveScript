@@ -17,9 +17,14 @@
 # jclass SpecialAnalogLeftTriggerGameInputProcessor extends SpecialGameInputProcessor
 SpecialAnalogLeftTriggerGameInputProcessor__sinit = 0
 SpecialAnalogLeftTriggerGameInputProcessor__clinit = ->
+    if (SpecialAnalogLeftTriggerGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialAnalogLeftTriggerGameInputProcessor)
     if (SpecialAnalogLeftTriggerGameInputProcessor__sinit != 0) then return 0
     SpecialAnalogLeftTriggerGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialAnalogLeftTriggerGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialAnalogLeftTriggerGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialAnalogLeftTriggerGameInputProcessor__initFields = (this_v) ->
 SpecialAnalogLeftTriggerGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialAnalogLeftTriggerGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,15 +40,13 @@ SpecialAnalogLeftTriggerGameInputProcessor__new_1 = (p_collidableDestroyableDama
     SpecialAnalogLeftTriggerGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialAnalogLeftTriggerGameInputProcessor, jsize_SpecialAnalogLeftTriggerGameInputProcessor)
     SpecialAnalogLeftTriggerGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialAnalogLeftTriggerGameInputProcessor__m_processAnalog_3__pOOI = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) ->
+SpecialAnalogLeftTriggerGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = (this_v, p_allbinaryLayerManager, p_gameKeyEvent, p_yAnalogValue) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_yAnalogValue = p_yAnalogValue
-    jm_leftTrigger_3__hOOI(SpecialAnalogLeftTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_allbinaryLayerManager, l_gameKeyEvent, l_yAnalogValue)
-    if (jexc != 0) then return 0
+    jm_leftTrigger_3__hOOI__xAllBinaryLayerManager_GameKeyEvent_int(SpecialAnalogLeftTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v), l_allbinaryLayerManager, l_gameKeyEvent, l_yAnalogValue)
     return 0
     0
 

@@ -18,42 +18,40 @@
 # jfield BaseGameInputMotionEventProcessor commonStrings gameMotionGestureListener
 BaseGameInputMotionEventProcessor__sinit = 0
 BaseGameInputMotionEventProcessor__clinit = ->
+    if (BaseGameInputMotionEventProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BaseGameInputMotionEventProcessor)
     if (BaseGameInputMotionEventProcessor__sinit != 0) then return 0
     BaseGameInputMotionEventProcessor__sinit := 1
-    MotionEventProcessor__clinit()
+    try
+        MotionEventProcessor__clinit()
+    catch jx_clinit
+        BaseGameInputMotionEventProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BaseGameInputMotionEventProcessor__initFields = (this_v) ->
     BaseGameInputMotionEventProcessor__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BaseGameInputMotionEventProcessor__init_0 = (this_v) ->
     MotionEventProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     BaseGameInputMotionEventProcessor__initFields(this_v)
     BaseGameInputMotionEventProcessor__uset_gameMotionGestureListener(this_v, GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_addListener_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BaseGameInputMotionEventProcessor__new_0 = ->
     BaseGameInputMotionEventProcessor__clinit()
     this_v = jnew(jcid_BaseGameInputMotionEventProcessor, jsize_BaseGameInputMotionEventProcessor)
     BaseGameInputMotionEventProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BaseGameInputMotionEventProcessor__m_process_1__pO = (this_v, p_motionEvent) ->
+BaseGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent = (this_v, p_motionEvent) ->
     l_motionEvent = p_motionEvent
     return 0
     0
 BaseGameInputMotionEventProcessor__m_addListener_0 = (this_v) ->
     l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_addListenerInterface_1__hO(l_motionGesturesHandler, BaseGameInputMotionEventProcessor__uget_gameMotionGestureListener(this_v))
-    if (jexc != 0) then return 0
+    jm_addListenerInterface_1__hO__xGameMotionGestureListener(l_motionGesturesHandler, BaseGameInputMotionEventProcessor__uget_gameMotionGestureListener(this_v))
     return 0
     0
 

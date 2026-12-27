@@ -17,9 +17,14 @@
 # jclass XmlOptionItemsTag extends TableTag
 XmlOptionItemsTag__sinit = 0
 XmlOptionItemsTag__clinit = ->
+    if (XmlOptionItemsTag__sinit == 2) then return jr_clinitErroneous(jcid_XmlOptionItemsTag)
     if (XmlOptionItemsTag__sinit != 0) then return 0
     XmlOptionItemsTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        XmlOptionItemsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlOptionItemsTag__initFields = (this_v) ->
@@ -27,19 +32,15 @@ XmlOptionItemsTag__initFields = (this_v) ->
     0
 XmlOptionItemsTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     XmlOptionItemsTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, XmlOptionItemsHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, XmlOptionItemsRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xXmlOptionItemsHelperFactory(this_v, XmlOptionItemsHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xXmlOptionItemsRequestHelperFactory(this_v, XmlOptionItemsRequestHelperFactory__new_0())
     return 0
     0
 XmlOptionItemsTag__new_0 = ->
     XmlOptionItemsTag__clinit()
     this_v = jnew(jcid_XmlOptionItemsTag, jsize_XmlOptionItemsTag)
     XmlOptionItemsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

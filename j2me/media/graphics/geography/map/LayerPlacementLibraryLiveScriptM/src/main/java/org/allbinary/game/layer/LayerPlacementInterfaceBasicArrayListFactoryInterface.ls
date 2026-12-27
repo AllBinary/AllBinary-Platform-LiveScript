@@ -19,8 +19,14 @@
 # jabstract LayerPlacementInterfaceBasicArrayListFactoryInterface getOnDemandResources_0
 LayerPlacementInterfaceBasicArrayListFactoryInterface__sinit = 0
 LayerPlacementInterfaceBasicArrayListFactoryInterface__clinit = ->
+    if (LayerPlacementInterfaceBasicArrayListFactoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerPlacementInterfaceBasicArrayListFactoryInterface)
     if (LayerPlacementInterfaceBasicArrayListFactoryInterface__sinit != 0) then return 0
     LayerPlacementInterfaceBasicArrayListFactoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerPlacementInterfaceBasicArrayListFactoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield ColorCacheable key color
 ColorCacheable__sinit = 0
 ColorCacheable__clinit = ->
+    if (ColorCacheable__sinit == 2) then return jr_clinitErroneous(jcid_ColorCacheable)
     if (ColorCacheable__sinit != 0) then return 0
     ColorCacheable__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ColorCacheable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorCacheable__initFields = (this_v) ->
@@ -29,18 +34,15 @@ ColorCacheable__initFields = (this_v) ->
 ColorCacheable__init_1 = (this_v, p_key) ->
     l_key = p_key
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorCacheable__initFields(this_v)
     ColorCacheable__uset_key(this_v, l_key)
     ColorCacheable__uset_color(this_v, Color__new_1(jm_intValue_0((l_key))))
-    if (jexc != 0) then return 0
     return 0
     0
 ColorCacheable__new_1 = (p_key) ->
     ColorCacheable__clinit()
     this_v = jnew(jcid_ColorCacheable, jsize_ColorCacheable)
     ColorCacheable__init_1(this_v, p_key)
-    if (jexc != 0) then return 0
     return this_v
     0
 ColorCacheable__m_getKey_0 = (this_v) ->
@@ -51,7 +53,7 @@ ColorCacheable__m_getColor_0 = (this_v) ->
     return ColorCacheable__uget_color(this_v)
     return 0
     0
-ColorCacheable__m_setColor_1__pO = (this_v, p_color) ->
+ColorCacheable__m_setColor_1__pO__xColor = (this_v, p_color) ->
     l_color = p_color
     ColorCacheable__uset_color(this_v, l_color)
     return 0

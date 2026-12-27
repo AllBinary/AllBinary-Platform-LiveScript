@@ -198,27 +198,32 @@ CpuInfo__sset_BOGOMIPS = (v) ->
     return v
     0
 CpuInfo__clinit = ->
+    if (CpuInfo__sinit == 2) then return jr_clinitErroneous(jcid_CpuInfo)
     if (CpuInfo__sinit != 0) then return 0
     CpuInfo__sinit := 1
-    Object__clinit()
-    CpuInfo__sv_PROCESSOR := CpuInfo__new_1(jr_str(jr_lit("jls_cdc6507ffb1b757b")))
-    CpuInfo__sv_VENDORID := CpuInfo__new_1(jr_str(jr_lit("jls_bd42b1397723de12")))
-    CpuInfo__sv_CPUFAMILY := CpuInfo__new_1(jr_str(jr_lit("jls_7e068621b582f4e2")))
-    CpuInfo__sv_MODEL := CpuInfo__new_1(jr_str(jr_lit("jls_a21485df61f442c2")))
-    CpuInfo__sv_MODELNAME := CpuInfo__new_1(jr_str(jr_lit("jls_ba2134432ff738cc")))
-    CpuInfo__sv_STEPPING := CpuInfo__new_1(jr_str(jr_lit("jls_7de22bfdb127a5da")))
-    CpuInfo__sv_CPUMHZ := CpuInfo__new_1(jr_str(jr_lit("jls_f5dc2ac594cf407d")))
-    CpuInfo__sv_CACHESIZE := CpuInfo__new_1(jr_str(jr_lit("jls_25e4b4d58de1203e")))
-    CpuInfo__sv_FDIVBUG := CpuInfo__new_1(jr_str(jr_lit("jls_311226505a962925")))
-    CpuInfo__sv_HLTBUG := CpuInfo__new_1(jr_str(jr_lit("jls_98517335ce93f043")))
-    CpuInfo__sv_F00FBUG := CpuInfo__new_1(jr_str(jr_lit("jls_b73895979b914f4f")))
-    CpuInfo__sv_COMABUG := CpuInfo__new_1(jr_str(jr_lit("jls_29fc5fc6d525c297")))
-    CpuInfo__sv_FPU := CpuInfo__new_1(jr_str(jr_lit("jls_0d34ced1ff65e81d")))
-    CpuInfo__sv_FPUEXCEPTION := CpuInfo__new_1(jr_str(jr_lit("jls_29d2baff3e9827c9")))
-    CpuInfo__sv_CPUIDLEVEL := CpuInfo__new_1(jr_str(jr_lit("jls_25e4b4d58de1203e")))
-    CpuInfo__sv_WP := CpuInfo__new_1(jr_str(jr_lit("jls_228ba5e0f938357f")))
-    CpuInfo__sv_FLAGS := CpuInfo__new_1(jr_str(jr_lit("jls_b0065623cc6388a4")))
-    CpuInfo__sv_BOGOMIPS := CpuInfo__new_1(jr_str(jr_lit("jls_2b6e1213f679298c")))
+    try
+        Object__clinit()
+        CpuInfo__sv_PROCESSOR := CpuInfo__new_1(jr_str(jr_lit("jls_cdc6507ffb1b757b")))
+        CpuInfo__sv_VENDORID := CpuInfo__new_1(jr_str(jr_lit("jls_bd42b1397723de12")))
+        CpuInfo__sv_CPUFAMILY := CpuInfo__new_1(jr_str(jr_lit("jls_7e068621b582f4e2")))
+        CpuInfo__sv_MODEL := CpuInfo__new_1(jr_str(jr_lit("jls_a21485df61f442c2")))
+        CpuInfo__sv_MODELNAME := CpuInfo__new_1(jr_str(jr_lit("jls_ba2134432ff738cc")))
+        CpuInfo__sv_STEPPING := CpuInfo__new_1(jr_str(jr_lit("jls_7de22bfdb127a5da")))
+        CpuInfo__sv_CPUMHZ := CpuInfo__new_1(jr_str(jr_lit("jls_f5dc2ac594cf407d")))
+        CpuInfo__sv_CACHESIZE := CpuInfo__new_1(jr_str(jr_lit("jls_25e4b4d58de1203e")))
+        CpuInfo__sv_FDIVBUG := CpuInfo__new_1(jr_str(jr_lit("jls_311226505a962925")))
+        CpuInfo__sv_HLTBUG := CpuInfo__new_1(jr_str(jr_lit("jls_98517335ce93f043")))
+        CpuInfo__sv_F00FBUG := CpuInfo__new_1(jr_str(jr_lit("jls_b73895979b914f4f")))
+        CpuInfo__sv_COMABUG := CpuInfo__new_1(jr_str(jr_lit("jls_29fc5fc6d525c297")))
+        CpuInfo__sv_FPU := CpuInfo__new_1(jr_str(jr_lit("jls_0d34ced1ff65e81d")))
+        CpuInfo__sv_FPUEXCEPTION := CpuInfo__new_1(jr_str(jr_lit("jls_29d2baff3e9827c9")))
+        CpuInfo__sv_CPUIDLEVEL := CpuInfo__new_1(jr_str(jr_lit("jls_25e4b4d58de1203e")))
+        CpuInfo__sv_WP := CpuInfo__new_1(jr_str(jr_lit("jls_228ba5e0f938357f")))
+        CpuInfo__sv_FLAGS := CpuInfo__new_1(jr_str(jr_lit("jls_b0065623cc6388a4")))
+        CpuInfo__sv_BOGOMIPS := CpuInfo__new_1(jr_str(jr_lit("jls_2b6e1213f679298c")))
+    catch jx_clinit
+        CpuInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CpuInfo__initFields = (this_v) ->
@@ -227,7 +232,6 @@ CpuInfo__initFields = (this_v) ->
 CpuInfo__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CpuInfo__initFields(this_v)
     CpuInfo__uset_name(this_v, l_name)
     return 0
@@ -236,7 +240,6 @@ CpuInfo__new_1 = (p_name) ->
     CpuInfo__clinit()
     this_v = jnew(jcid_CpuInfo, jsize_CpuInfo)
     CpuInfo__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 CpuInfo__m_toString_0 = (this_v) ->

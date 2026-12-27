@@ -18,24 +18,26 @@
 # jfield RemoveActionScriptItemJPanel logUtil genericProfileActionJPanel profileActionScriptConditionInterface removeJButton
 RemoveActionScriptItemJPanel__sinit = 0
 RemoveActionScriptItemJPanel__clinit = ->
+    if (RemoveActionScriptItemJPanel__sinit == 2) then return jr_clinitErroneous(jcid_RemoveActionScriptItemJPanel)
     if (RemoveActionScriptItemJPanel__sinit != 0) then return 0
     RemoveActionScriptItemJPanel__sinit := 1
-    Panel__clinit()
+    try
+        Panel__clinit()
+    catch jx_clinit
+        RemoveActionScriptItemJPanel__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RemoveActionScriptItemJPanel__initFields = (this_v) ->
     RemoveActionScriptItemJPanel__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 RemoveActionScriptItemJPanel__init_2 = (this_v, p_genericProfileActionJPanel, p_profileActionScriptConditionInterface) ->
     l_genericProfileActionJPanel = p_genericProfileActionJPanel
     l_profileActionScriptConditionInterface = p_profileActionScriptConditionInterface
     Panel__init_0(this_v)
-    if (jexc != 0) then return 0
     RemoveActionScriptItemJPanel__initFields(this_v)
     jm_initComponents_0(this_v)
-    if (jexc != 0) then return 0
     RemoveActionScriptItemJPanel__uset_genericProfileActionJPanel(this_v, l_genericProfileActionJPanel)
     RemoveActionScriptItemJPanel__uset_profileActionScriptConditionInterface(this_v, l_profileActionScriptConditionInterface)
     return 0
@@ -44,34 +46,24 @@ RemoveActionScriptItemJPanel__new_2 = (p_genericProfileActionJPanel, p_profileAc
     RemoveActionScriptItemJPanel__clinit()
     this_v = jnew(jcid_RemoveActionScriptItemJPanel, jsize_RemoveActionScriptItemJPanel)
     RemoveActionScriptItemJPanel__init_2(this_v, p_genericProfileActionJPanel, p_profileActionScriptConditionInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 RemoveActionScriptItemJPanel__m_initComponents_0 = (this_v) ->
     RemoveActionScriptItemJPanel__uset_removeJButton(this_v, JButton__new_0())
-    if (jexc != 0) then return 0
-    RemoveActionScriptItemJPanel__u_setLayout_1__hO(this_v, GridLayout__new_0())
-    if (jexc != 0) then return 0
+    RemoveActionScriptItemJPanel__u_setLayout_1__hO__xGridLayout(this_v, GridLayout__new_0())
     jm_setText_1__hS(RemoveActionScriptItemJPanel__uget_removeJButton(this_v), jr_str(jr_lit("jls_e9a4157a6256a29e")))
-    if (jexc != 0) then return 0
-    jm_addActionListener_1__hO(RemoveActionScriptItemJPanel__uget_removeJButton(this_v), RemoveActionScriptItemJPanel_1__new_1(this_v))
-    if (jexc != 0) then return 0
-    RemoveActionScriptItemJPanel__u_add_1__hO(this_v, RemoveActionScriptItemJPanel__uget_removeJButton(this_v))
-    if (jexc != 0) then return 0
+    jm_addActionListener_1__hO__xActionListener(RemoveActionScriptItemJPanel__uget_removeJButton(this_v), RemoveActionScriptItemJPanel_1__new_1(this_v))
+    RemoveActionScriptItemJPanel__u_add_1__hO__xJButton(this_v, RemoveActionScriptItemJPanel__uget_removeJButton(this_v))
     return 0
     0
-RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = (this_v, p_evt) ->
+RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
     l_genericProfileAction = jm_getGenericProfileAction_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel(this_v))
-    if (jexc != 0) then return 0
     if ((if (l_genericProfileAction == 0) then 1 else 0) != 0)
-        jm_putF_3__hSOS(RemoveActionScriptItemJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_0d55421521acc18b")), this_v, jr_str(jr_lit("jls_592386a8cd757bd9")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_RemoveActionScriptItemJPanel_String(RemoveActionScriptItemJPanel__uget_logUtil(this_v), jr_str(jr_lit("jls_0d55421521acc18b")), this_v, jr_str(jr_lit("jls_592386a8cd757bd9")))
         return 0
-    jm_removeCondition_1__hO(jm_getGenericProfileActionScript_0(l_genericProfileAction), RemoveActionScriptItemJPanel__uget_profileActionScriptConditionInterface(this_v))
-    if (jexc != 0) then return 0
+    jm_removeCondition_1__hO__xProfileActionScriptConditionInterface(jm_getGenericProfileActionScript_0(l_genericProfileAction), RemoveActionScriptItemJPanel__uget_profileActionScriptConditionInterface(this_v))
     jm_updateProfileActionUI_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 # jclass RemoveActionScriptItemJPanel_1 extends ActionListener
@@ -87,15 +79,12 @@ RemoveActionScriptItemJPanel_1__new_1 = (p_jouter) ->
     this_v = jnew(jcid_RemoveActionScriptItemJPanel_1, jsize_RemoveActionScriptItemJPanel_1)
     RemoveActionScriptItemJPanel_1__uset_jouter(this_v, p_jouter)
     ActionListener__init_0(this_v)
-    if (jexc != 0) then return 0
     RemoveActionScriptItemJPanel_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO = (this_v, p_evt) ->
+RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO__xActionEvent = (this_v, p_evt) ->
     l_evt = p_evt
-    RemoveActionScriptItemJPanel_1__u_removeJButtonActionPerformed_1__hU(this_v, l_evt)
-    if (jexc != 0) then return 0
+    RemoveActionScriptItemJPanel_1__u_removeJButtonActionPerformed_1__hO__xActionEvent(this_v, l_evt)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

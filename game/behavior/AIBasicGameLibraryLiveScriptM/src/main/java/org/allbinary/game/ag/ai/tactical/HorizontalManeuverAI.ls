@@ -18,21 +18,24 @@
 # jfield HorizontalManeuverAI currentRelativeAngle currentSpeed
 HorizontalManeuverAI__sinit = 0
 HorizontalManeuverAI__clinit = ->
+    if (HorizontalManeuverAI__sinit == 2) then return jr_clinitErroneous(jcid_HorizontalManeuverAI)
     if (HorizontalManeuverAI__sinit != 0) then return 0
     HorizontalManeuverAI__sinit := 1
-    BasicAI__clinit()
+    try
+        BasicAI__clinit()
+    catch jx_clinit
+        HorizontalManeuverAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HorizontalManeuverAI__initFields = (this_v) ->
     HorizontalManeuverAI__uset_currentRelativeAngle(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 HorizontalManeuverAI__init_2 = (this_v, p_ownerLayerInterface, p_gameInput) ->
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     BasicAI__init_2(this_v, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     HorizontalManeuverAI__initFields(this_v)
     HorizontalManeuverAI__uset_currentSpeed(this_v, 5)
     return 0
@@ -41,39 +44,28 @@ HorizontalManeuverAI__new_2 = (p_ownerLayerInterface, p_gameInput) ->
     HorizontalManeuverAI__clinit()
     this_v = jnew(jcid_HorizontalManeuverAI, jsize_HorizontalManeuverAI)
     HorizontalManeuverAI__init_2(this_v, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-HorizontalManeuverAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v)
-    if (jexc != 0) then return 0
     l_x = jm_getXP_0(l_ownerLayerInterface)
-    if (jexc != 0) then return 0
     if ((if (ji((jm_getXP_0(l_ownerLayerInterface) - HorizontalManeuverAI__uget_currentSpeed(this_v))) <= 0) then 1 else 0) != 0)
         jm_reverse_0(this_v)
-        if (jexc != 0) then return 0
         jm_drop_0(this_v)
-        if (jexc != 0) then return 0
     if ((if (ji((jm_getX2_0(l_ownerLayerInterface) + HorizontalManeuverAI__uget_currentSpeed(this_v))) > jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0())) then 1 else 0) != 0)
         jm_reverse_0(this_v)
-        if (jexc != 0) then return 0
         jm_accelerate_0(this_v)
-        if (jexc != 0) then return 0
         jm_drop_0(this_v)
-        if (jexc != 0) then return 0
     if ((if (HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 0) then 1 else 0) != 0)
         l_x = ji((l_x + HorizontalManeuverAI__uget_currentSpeed(this_v)))
     else if ((if (HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 180) then 1 else 0) != 0)
         l_x = ji((l_x - HorizontalManeuverAI__uget_currentSpeed(this_v)))
     jm_setPosition_3__hIII(l_ownerLayerInterface, l_x, jm_getYP_0(l_ownerLayerInterface), jm_getZP_0(l_ownerLayerInterface))
-    if (jexc != 0) then return 0
     if ((if (HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 0) then 1 else 0) != 0)
         BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM0())
-        if (jexc != 0) then return 0
     else if ((if (HorizontalManeuverAI__uget_currentRelativeAngle(this_v) == 180) then 1 else 0) != 0)
         BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_POUND())
-        if (jexc != 0) then return 0
     return 0
     0
 HorizontalManeuverAI__m_reverse_0 = (this_v) ->
@@ -89,16 +81,12 @@ HorizontalManeuverAI__m_accelerate_0 = (this_v) ->
     0
 HorizontalManeuverAI__m_drop_0 = (this_v) ->
     l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this_v)
-    if (jexc != 0) then return 0
     l_y = jm_getYP_0(l_ownerLayerInterface)
-    if (jexc != 0) then return 0
     if ((if (ji((jm_getY2_0(l_ownerLayerInterface) + jm_getHeight_0(l_ownerLayerInterface))) > jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0())) then 1 else 0) != 0)
         l_y = 0
     else
         l_y = ji((l_y + ji((jm_getHeight_0(l_ownerLayerInterface) + 1))))
-        if (jexc != 0) then return 0
     jm_setPosition_3__hIII(l_ownerLayerInterface, jm_getXP_0(l_ownerLayerInterface), l_y, jm_getZP_0(l_ownerLayerInterface))
-    if (jexc != 0) then return 0
     return 0
     0
 

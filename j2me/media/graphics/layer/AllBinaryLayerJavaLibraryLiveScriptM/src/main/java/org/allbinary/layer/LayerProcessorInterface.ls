@@ -20,8 +20,14 @@
 # jabstract LayerProcessorInterface isProcessorLayer_1
 LayerProcessorInterface__sinit = 0
 LayerProcessorInterface__clinit = ->
+    if (LayerProcessorInterface__sinit == 2) then return jr_clinitErroneous(jcid_LayerProcessorInterface)
     if (LayerProcessorInterface__sinit != 0) then return 0
     LayerProcessorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        LayerProcessorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

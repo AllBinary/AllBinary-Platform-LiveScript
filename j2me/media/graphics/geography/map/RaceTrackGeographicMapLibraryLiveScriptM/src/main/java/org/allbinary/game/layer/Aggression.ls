@@ -18,18 +18,20 @@
 # jfield Aggression ram projectile drops
 Aggression__sinit = 0
 Aggression__clinit = ->
+    if (Aggression__sinit == 2) then return jr_clinitErroneous(jcid_Aggression)
     if (Aggression__sinit != 0) then return 0
     Aggression__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Aggression__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Aggression__initFields = (this_v) ->
     Aggression__uset_ram(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0))
-    if (jexc != 0) then return 0
     Aggression__uset_projectile(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0))
-    if (jexc != 0) then return 0
     Aggression__uset_drops(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0))
-    if (jexc != 0) then return 0
     return 0
     0
 Aggression__init_3 = (this_v, p_ram, p_projectile, p_drops) ->
@@ -37,28 +39,23 @@ Aggression__init_3 = (this_v, p_ram, p_projectile, p_drops) ->
     l_projectile = p_projectile
     l_drops = p_drops
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Aggression__initFields(this_v)
-    jm_setRam_1__hO(this_v, l_ram)
-    if (jexc != 0) then return 0
-    jm_setProjectile_1__hO(this_v, l_projectile)
-    if (jexc != 0) then return 0
-    jm_setDrops_1__hO(this_v, l_drops)
-    if (jexc != 0) then return 0
+    jm_setRam_1__hO__xInteger(this_v, l_ram)
+    jm_setProjectile_1__hO__xInteger(this_v, l_projectile)
+    jm_setDrops_1__hO__xInteger(this_v, l_drops)
     return 0
     0
 Aggression__new_3 = (p_ram, p_projectile, p_drops) ->
     Aggression__clinit()
     this_v = jnew(jcid_Aggression, jsize_Aggression)
     Aggression__init_3(this_v, p_ram, p_projectile, p_drops)
-    if (jexc != 0) then return 0
     return this_v
     0
 Aggression__m_getRam_0 = (this_v) ->
     return Aggression__uget_ram(this_v)
     return 0
     0
-Aggression__m_setRam_1__pO = (this_v, p_ram) ->
+Aggression__m_setRam_1__pO__xInteger = (this_v, p_ram) ->
     l_ram = p_ram
     Aggression__uset_ram(this_v, l_ram)
     return 0
@@ -67,7 +64,7 @@ Aggression__m_getProjectile_0 = (this_v) ->
     return Aggression__uget_projectile(this_v)
     return 0
     0
-Aggression__m_setProjectile_1__pO = (this_v, p_projectile) ->
+Aggression__m_setProjectile_1__pO__xInteger = (this_v, p_projectile) ->
     l_projectile = p_projectile
     Aggression__uset_projectile(this_v, l_projectile)
     return 0
@@ -76,7 +73,7 @@ Aggression__m_getDrops_0 = (this_v) ->
     return Aggression__uget_drops(this_v)
     return 0
     0
-Aggression__m_setDrops_1__pO = (this_v, p_drops) ->
+Aggression__m_setDrops_1__pO__xInteger = (this_v, p_drops) ->
     l_drops = p_drops
     Aggression__uset_drops(this_v, l_drops)
     return 0

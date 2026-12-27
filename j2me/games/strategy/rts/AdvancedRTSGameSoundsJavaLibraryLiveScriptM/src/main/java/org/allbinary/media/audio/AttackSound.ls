@@ -26,10 +26,15 @@ AttackSound__sset_soundInterface = (v) ->
     return v
     0
 AttackSound__clinit = ->
+    if (AttackSound__sinit == 2) then return jr_clinitErroneous(jcid_AttackSound)
     if (AttackSound__sinit != 0) then return 0
     AttackSound__sinit := 1
-    CompositeSound__clinit()
-    AttackSound__sv_soundInterface := AttackSound__new_0()
+    try
+        CompositeSound__clinit()
+        AttackSound__sv_soundInterface := AttackSound__new_0()
+    catch jx_clinit
+        AttackSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AttackSound__initFields = (this_v) ->
@@ -37,7 +42,6 @@ AttackSound__initFields = (this_v) ->
     0
 AttackSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_4008e151f1220347")))
-    if (jexc != 0) then return 0
     AttackSound__initFields(this_v)
     return 0
     0
@@ -45,7 +49,6 @@ AttackSound__new_0 = ->
     AttackSound__clinit()
     this_v = jnew(jcid_AttackSound, jsize_AttackSound)
     AttackSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AttackSound__s_getInstance_0 = ->

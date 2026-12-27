@@ -17,9 +17,14 @@
 # jclass PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor
 PathFinderGraphHackVisitor__sinit = 0
 PathFinderGraphHackVisitor__clinit = ->
+    if (PathFinderGraphHackVisitor__sinit == 2) then return jr_clinitErroneous(jcid_PathFinderGraphHackVisitor)
     if (PathFinderGraphHackVisitor__sinit != 0) then return 0
     PathFinderGraphHackVisitor__sinit := 1
-    BasePathFinderGraphVisitor__clinit()
+    try
+        BasePathFinderGraphVisitor__clinit()
+    catch jx_clinit
+        PathFinderGraphHackVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFinderGraphHackVisitor__initFields = (this_v) ->
@@ -31,7 +36,6 @@ PathFinderGraphHackVisitor__init_4 = (this_v, p_geographicMapInterface, p_edgeMi
     l_minPathWeight = p_minPathWeight
     l_maxPathWeight = p_maxPathWeight
     BasePathFinderGraphVisitor__init_4(this_v, l_geographicMapInterface, l_edgeMinimum, l_minPathWeight, l_maxPathWeight)
-    if (jexc != 0) then return 0
     PathFinderGraphHackVisitor__initFields(this_v)
     return 0
     0
@@ -39,46 +43,42 @@ PathFinderGraphHackVisitor__new_4 = (p_geographicMapInterface, p_edgeMinimum, p_
     PathFinderGraphHackVisitor__clinit()
     this_v = jnew(jcid_PathFinderGraphHackVisitor, jsize_PathFinderGraphHackVisitor)
     PathFinderGraphHackVisitor__init_4(this_v, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
-    if (jexc != 0) then return 0
     return this_v
     0
-PathFinderGraphHackVisitor__m_visit_3__pOOO = (this_v, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) ->
+PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = (this_v, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) ->
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-    jm_fixStart_2__hOO(this_v, l_graph, l_startPathFindingNodeList)
-    if (jexc != 0) then return 0
-    jm_fixEnd_2__hOO(this_v, l_graph, l_endPathFindingNodeList)
-    if (jexc != 0) then return 0
-    jm_fixOverPassEdges_1__hO(this_v, l_graph)
-    if (jexc != 0) then return 0
+    jm_fixStart_2__hOO__xAny_BasicArrayList(this_v, l_graph, l_startPathFindingNodeList)
+    jm_fixEnd_2__hOO__xAny_BasicArrayList(this_v, l_graph, l_endPathFindingNodeList)
+    jm_fixOverPassEdges_1__hO__xAny(this_v, l_graph)
     return 0
     0
-PathFinderGraphHackVisitor__m_fixStart_2__pOO = (this_v, p_graph, p_startPathFindingNodeList) ->
+PathFinderGraphHackVisitor__m_fixStart_2__pOO__xAny_BasicArrayList = (this_v, p_graph, p_startPathFindingNodeList) ->
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     return 0
     0
-PathFinderGraphHackVisitor__m_fixEnd_2__pOO = (this_v, p_graph, p_endPathFindingNodeList) ->
+PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xAny_BasicArrayList = (this_v, p_graph, p_endPathFindingNodeList) ->
     l_graph = p_graph
     l_endPathFindingNodeList = p_endPathFindingNodeList
     return 0
     0
-PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = (this_v, p_graph) ->
+PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xAny = (this_v, p_graph) ->
     l_graph = p_graph
     return 0
     0
-PathFinderGraphHackVisitor__m_fixPath_3__pOOO = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) ->
+PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = (this_v, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) ->
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_pathList = p_pathList
     return 0
     0
-PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = (this_v, p_pathList) ->
+PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = (this_v, p_pathList) ->
     l_pathList = p_pathList
     return 0
     0
-PathFinderGraphHackVisitor__m_isValid_1__pO = (this_v, p_graphPath) ->
+PathFinderGraphHackVisitor__m_isValid_1__pO__xAny = (this_v, p_graphPath) ->
     l_graphPath = p_graphPath
     return 0
     return 0

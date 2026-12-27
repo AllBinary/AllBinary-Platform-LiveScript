@@ -29,8 +29,14 @@
 # jabstract ThirdPartyInApplicationPurchaseInterface isEnabled_0
 ThirdPartyInApplicationPurchaseInterface__sinit = 0
 ThirdPartyInApplicationPurchaseInterface__clinit = ->
+    if (ThirdPartyInApplicationPurchaseInterface__sinit == 2) then return jr_clinitErroneous(jcid_ThirdPartyInApplicationPurchaseInterface)
     if (ThirdPartyInApplicationPurchaseInterface__sinit != 0) then return 0
     ThirdPartyInApplicationPurchaseInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ThirdPartyInApplicationPurchaseInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

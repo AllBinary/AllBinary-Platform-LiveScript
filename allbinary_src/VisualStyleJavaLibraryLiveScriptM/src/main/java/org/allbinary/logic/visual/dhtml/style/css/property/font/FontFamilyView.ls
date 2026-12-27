@@ -17,9 +17,14 @@
 # jclass FontFamilyView extends CssPropertyView
 FontFamilyView__sinit = 0
 FontFamilyView__clinit = ->
+    if (FontFamilyView__sinit == 2) then return jr_clinitErroneous(jcid_FontFamilyView)
     if (FontFamilyView__sinit != 0) then return 0
     FontFamilyView__sinit := 1
-    CssPropertyView__clinit()
+    try
+        CssPropertyView__clinit()
+    catch jx_clinit
+        FontFamilyView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FontFamilyView__initFields = (this_v) ->
@@ -27,7 +32,6 @@ FontFamilyView__initFields = (this_v) ->
     0
 FontFamilyView__init_0 = (this_v) ->
     CssPropertyView__init_1(this_v, CssProperty__new_1(jgetf_VALUE(FontFamilyData__s_getInstance_0())))
-    if (jexc != 0) then return 0
     FontFamilyView__initFields(this_v)
     return 0
     0
@@ -35,13 +39,11 @@ FontFamilyView__new_0 = ->
     FontFamilyView__clinit()
     this_v = jnew(jcid_FontFamilyView, jsize_FontFamilyView)
     FontFamilyView__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FontFamilyView__init_1 = (this_v, p_node) ->
     l_node = p_node
-    CssPropertyView__init_1(this_v, CssProperty__new_1(l_node))
-    if (jexc != 0) then return 0
+    CssPropertyView__init_1(this_v, CssProperty__new_b_1(l_node))
     FontFamilyView__initFields(this_v)
     return 0
     0
@@ -49,7 +51,6 @@ FontFamilyView__new_1 = (p_node) ->
     FontFamilyView__clinit()
     this_v = jnew(jcid_FontFamilyView, jsize_FontFamilyView)
     FontFamilyView__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 

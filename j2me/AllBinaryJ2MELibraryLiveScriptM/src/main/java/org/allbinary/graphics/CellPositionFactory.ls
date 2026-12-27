@@ -28,19 +28,21 @@ CellPositionFactory__sset_SINGLETON = (v) ->
     return v
     0
 CellPositionFactory__clinit = ->
+    if (CellPositionFactory__sinit == 2) then return jr_clinitErroneous(jcid_CellPositionFactory)
     if (CellPositionFactory__sinit != 0) then return 0
     CellPositionFactory__sinit := 1
-    Object__clinit()
-    CellPositionFactory__sv_SINGLETON := CellPositionFactory__new_0()
+    try
+        Object__clinit()
+        CellPositionFactory__sv_SINGLETON := CellPositionFactory__new_0()
+    catch jx_clinit
+        CellPositionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CellPositionFactory__initFields = (this_v) ->
     CellPositionFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    CellPositionFactory__uset_NONE(this_v, CellPosition__new_4(((0 - 1)), ((0 - 1)), ((0 - 1)), ((0 - 1))))
-    if (jexc != 0) then return 0
+    CellPositionFactory__uset_NONE(this_v, CellPosition__new_4((0 - 1), (0 - 1), (0 - 1), (0 - 1)))
     CellPositionFactory__uset_cellPositionArray(this_v, jr_newArray2(0, 0))
-    if (jexc != 0) then return 0
     return 0
     0
 CellPositionFactory__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ CellPositionFactory__s_getInstance_0 = ->
     0
 CellPositionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CellPositionFactory__initFields(this_v)
     return 0
     0
@@ -58,28 +59,19 @@ CellPositionFactory__new_0 = ->
     CellPositionFactory__clinit()
     this_v = jnew(jcid_CellPositionFactory, jsize_CellPositionFactory)
     CellPositionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CellPositionFactory__m_init_2__pII = (this_v, p_columns, p_rows) ->
     l_columns = p_columns
     l_rows = p_rows
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_05a600dca59bdfda")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_columns)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_d4442b5167763a74")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_rows)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(CellPositionFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_CellPositionFactory_String(CellPositionFactory__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jgetf_INIT(l_commonStrings))
     CellPositionFactory__uset_cellPositionArray(this_v, jr_newArray2(l_columns, l_rows))
-    if (jexc != 0) then return 0
     CellPositionFactory__uset_columns(this_v, l_columns)
     CellPositionFactory__uset_rows(this_v, l_rows)
     l_column = 0
@@ -95,38 +87,33 @@ CellPositionFactory__m_init_2__pII = (this_v, p_columns, p_rows) ->
             jfirst_N68161 = 0
             if (!((if (l_row < l_rows) then 1 else 0) != 0)) then break
             jm_createInstance_2__hII(this_v, l_column, l_row)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 CellPositionFactory__m_getInstanceColRow_2__pII = (this_v, p_i_column, p_i_row) ->
     l_i_column = p_i_column
     l_i_row = p_i_row
-    loop
-        return jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this_v), l_i_column), l_i_row)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this_v), l_i_column), l_i_row)
+            break
+    catch jx_N68397
+        jr_caught(jx_N68397)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(CellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_e455e957a99b2e0b"))), jm_getColumns_0(this_v)), jr_str(jr_lit("jls_d4442b5167763a74"))), jm_getRows_0(this_v)), jr_str(jr_lit("jls_87e800504a261dc8"))), l_i_column), jr_str(jr_lit("jls_09ff4134381263eb"))), l_i_row)), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_CellPositionFactory_String_Exception(CellPositionFactory__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_e455e957a99b2e0b"))), jm_getColumns_0(this_v)), jr_str(jr_lit("jls_d4442b5167763a74"))), jm_getRows_0(this_v)), jr_str(jr_lit("jls_87e800504a261dc8"))), l_i_column), jr_str(jr_lit("jls_09ff4134381263eb"))), l_i_row)), this_v, jgetf_GET_INSTANCE(l_commonStrings), l_e)
         return CellPositionFactory__uget_NONE(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 CellPositionFactory__m_createInstance_2__pII = (this_v, p_i_column, p_i_row) ->
     l_i_column = p_i_column
     l_i_row = p_i_row
     l_cellPositionCanBeNull = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray(this_v), l_i_column), l_i_row)
-    if (jexc != 0) then return 0
     if ((if (l_cellPositionCanBeNull == 0) then 1 else 0) != 0)
         l_cellPositionCanBeNull = CellPosition__new_4(l_i_column, l_i_row, CellPositionFactory__uget_columns(this_v), CellPositionFactory__uget_rows(this_v))
-        if (jexc != 0) then return 0
         jr_aset(jr_aget(CellPositionFactory__uget_cellPositionArray(this_v), l_i_column), l_i_row, l_cellPositionCanBeNull)
-        if (jexc != 0) then return 0
     return l_cellPositionCanBeNull
     return 0
     0

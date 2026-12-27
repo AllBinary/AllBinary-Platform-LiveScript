@@ -28,15 +28,19 @@ ImageJ2MEScaleUtil__sset_instance = (v) ->
     return v
     0
 ImageJ2MEScaleUtil__clinit = ->
+    if (ImageJ2MEScaleUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageJ2MEScaleUtil)
     if (ImageJ2MEScaleUtil__sinit != 0) then return 0
     ImageJ2MEScaleUtil__sinit := 1
-    Object__clinit()
-    ImageJ2MEScaleUtil__sv_instance := ImageJ2MEScaleUtil__new_0()
+    try
+        Object__clinit()
+        ImageJ2MEScaleUtil__sv_instance := ImageJ2MEScaleUtil__new_0()
+    catch jx_clinit
+        ImageJ2MEScaleUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageJ2MEScaleUtil__initFields = (this_v) ->
     ImageJ2MEScaleUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageJ2MEScaleUtil__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ ImageJ2MEScaleUtil__s_getInstance_0 = ->
     0
 ImageJ2MEScaleUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageJ2MEScaleUtil__initFields(this_v)
     return 0
     0
@@ -54,27 +57,23 @@ ImageJ2MEScaleUtil__new_0 = ->
     ImageJ2MEScaleUtil__clinit()
     this_v = jnew(jcid_ImageJ2MEScaleUtil, jsize_ImageJ2MEScaleUtil)
     ImageJ2MEScaleUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageJ2MEScaleUtil__m_scaleArray_3__pAII = (this_v, p_images, p_width, p_height) ->
+ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = (this_v, p_images, p_width, p_height) ->
     l_images = p_images
     l_width = p_width
     l_height = p_height
     l_scaledImages = jr_newArray(jr_alen(l_images))
-    if (jexc != 0) then return 0
     l_index = jr_alen(l_images)
-    jfirst_N77083 = 1
+    jfirst_N72141 = 1
     loop
-        jfirst_N77083 = 0
+        jfirst_N72141 = 0
         if (!((if ((l_index = ji(l_index - 1)) >= 0) then 1 else 0) != 0)) then break
-        jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this_v, jr_aget(l_images, l_index), l_width, l_height))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jr_aset(l_scaledImages, l_index, jm_scale_3__hOII__xImage_int_int(this_v, jr_aget(l_images, l_index), l_width, l_height))
     return l_scaledImages
     return 0
     0
-ImageJ2MEScaleUtil__m_scale_3__pOII = (this_v, p_image, p_width, p_height) ->
+ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = (this_v, p_image, p_width, p_height) ->
     l_image = p_image
     l_width = p_width
     l_height = p_height
@@ -82,20 +81,14 @@ ImageJ2MEScaleUtil__m_scale_3__pOII = (this_v, p_image, p_width, p_height) ->
     if (jm_isMutable_0(l_image) != 0)
         l_originalHTMLImage = l_image
         l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
-        if (jexc != 0) then return 0
     else
         l_originalHTMLImage = l_image
         l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
-        if (jexc != 0) then return 0
     l_scaledImage = Image__s_createImageWH_2__hII(l_width, l_height)
-    if (jexc != 0) then return 0
     l_htmlImage = l_scaledImage
     l_scaledPlayNImage = jm_getImage_0(l_htmlImage)
-    if (jexc != 0) then return 0
-    l_canvas = jm_get_1__hO((jm_graphics_0(PlayN__s_getInstance_0())), l_scaledPlayNImage)
-    if (jexc != 0) then return 0
-    jm_drawScale_9__hOIIIIIIII(l_canvas, l_originalPlayNImage, 0, 0, jm_getWidth_0(l_scaledImage), jm_getHeight_0(l_scaledImage), 0, 0, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
-    if (jexc != 0) then return 0
+    l_canvas = jm_get_1__hO__xHtmlImage((jm_graphics_0(PlayN__s_getInstance_0())), l_scaledPlayNImage)
+    jm_drawScale_9__hOIIIIIIII__xCoreImage_int_int_int_int_int_int_int_int(l_canvas, l_originalPlayNImage, 0, 0, jm_getWidth_0(l_scaledImage), jm_getHeight_0(l_scaledImage), 0, 0, jm_getWidth_0(l_image), jm_getHeight_0(l_image))
     return l_scaledImage
     return 0
     0

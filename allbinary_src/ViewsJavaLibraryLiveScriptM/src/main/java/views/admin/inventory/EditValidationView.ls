@@ -18,9 +18,14 @@
 # jfield EditValidationView id
 EditValidationView__sinit = 0
 EditValidationView__clinit = ->
+    if (EditValidationView__sinit == 2) then return jr_clinitErroneous(jcid_EditValidationView)
     if (EditValidationView__sinit != 0) then return 0
     EditValidationView__sinit := 1
-    InventoryItemView__clinit()
+    try
+        InventoryItemView__clinit()
+    catch jx_clinit
+        EditValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 EditValidationView__initFields = (this_v) ->
@@ -29,41 +34,30 @@ EditValidationView__initFields = (this_v) ->
 EditValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     InventoryItemView__init_2(this_v, l_transformInfoInterface, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     EditValidationView__initFields(this_v)
     jm_getFormData_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 EditValidationView__new_1 = (p_transformInfoInterface) ->
     EditValidationView__clinit()
     this_v = jnew(jcid_EditValidationView, jsize_EditValidationView)
     EditValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 EditValidationView__m_getFormData_0 = (this_v) ->
     l_hashMap = jm_toHashMap_0(RequestParams__new_1(EditValidationView__uget_request(this_v)))
-    if (jexc != 0) then return 0
-    if ((if (l_hashMap == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_704423c7acbbc636"))))
-        if (jexc != 0) then return 0
+    if ((if (l_hashMap == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_704423c7acbbc636"))))
     EditValidationView__uset_id(this_v, jm_get_1__hS(l_hashMap, jgetf_ID(EditValidationView__uget_basicItemData(this_v))))
-    if (jexc != 0) then return 0
     return 0
     0
 EditValidationView__m_isValid_0 = (this_v) ->
     if ((if (((if (EditValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), EditValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0) then return 0
     EditValidationView__uset_itemInterface(this_v, jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), EditValidationView__uget_id(this_v)))
-    if (jexc != 0) then return 0
     if ((if (EditValidationView__uget_itemInterface(this_v) == 0) then 1 else 0) != 0) then return 0
     l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface(this_v)))
-    if (jexc != 0) then return 0
     if ((if (l_downloadable != 0) then 1 else 0) != 0)
         l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0())
-        if (jexc != 0) then return 0
         EditValidationView__uset_downloadableItemVector(this_v, jm_getForItem_1__hS(l_downloadItemsEntity, jm_getId_0(EditValidationView__uget_itemInterface(this_v))))
-        if (jexc != 0) then return 0
     return 1
     return 0
     0
@@ -71,20 +65,15 @@ EditValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-EditValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+EditValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0
     0
 EditValidationView__m_validationInfo_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
-    if ((if (((if (EditValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), EditValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0)
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a4fe8e98c6cc97f")))
-        if (jexc != 0) then return 0
-    if ((if (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), EditValidationView__uget_id(this_v)) == 0) then 1 else 0) != 0)
-        jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cec479ff5852a886")))
-        if (jexc != 0) then return 0
+    if ((if (((if (EditValidationView__uget_id(this_v) == 0) then 1 else 0) != 0) || (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), EditValidationView__uget_id(this_v))) != 0)) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5a4fe8e98c6cc97f")))
+    if ((if (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()), EditValidationView__uget_id(this_v)) == 0) then 1 else 0) != 0) then jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_cec479ff5852a886")))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

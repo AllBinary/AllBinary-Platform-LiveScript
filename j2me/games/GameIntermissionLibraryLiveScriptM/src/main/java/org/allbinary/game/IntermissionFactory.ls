@@ -28,33 +28,32 @@ IntermissionFactory__sset_instance = (v) ->
     return v
     0
 IntermissionFactory__clinit = ->
+    if (IntermissionFactory__sinit == 2) then return jr_clinitErroneous(jcid_IntermissionFactory)
     if (IntermissionFactory__sinit != 0) then return 0
     IntermissionFactory__sinit := 1
-    Object__clinit()
-    IntermissionFactory__sv_instance := IntermissionFactory__new_0()
+    try
+        Object__clinit()
+        IntermissionFactory__sv_instance := IntermissionFactory__new_0()
+    catch jx_clinit
+        IntermissionFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IntermissionFactory__initFields = (this_v) ->
     IntermissionFactory__uset_START_LEVEL_INTERMISSION_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_faab206937b6fc61"))))
-    if (jexc != 0) then return 0
     IntermissionFactory__uset_WAIT_LEVEL_INTERMISSION_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_2525bd431abf41a7"))))
-    if (jexc != 0) then return 0
     IntermissionFactory__uset_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_c305290ba32843cc"))))
-    if (jexc != 0) then return 0
     IntermissionFactory__uset_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE(this_v, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str(jr_lit("jls_0bd66c5515ba32e0"))))
-    if (jexc != 0) then return 0
     return 0
     0
 IntermissionFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return IntermissionFactory__initFields(this_v)
     0
 IntermissionFactory__new_0 = ->
     IntermissionFactory__clinit()
     this_v = jnew(jcid_IntermissionFactory, jsize_IntermissionFactory)
     IntermissionFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 IntermissionFactory__s_getInstance_0 = ->

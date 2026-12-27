@@ -28,15 +28,19 @@ PathFindingNodeCost__sset_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = (v) ->
     return v
     0
 PathFindingNodeCost__clinit = ->
+    if (PathFindingNodeCost__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingNodeCost)
     if (PathFindingNodeCost__sinit != 0) then return 0
     PathFindingNodeCost__sinit := 1
-    PathFindingNode__clinit()
-    PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY := jr_newArray2(0, 0)
+    try
+        PathFindingNode__clinit()
+        PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY := jr_newArray2(0, 0)
+    catch jx_clinit
+        PathFindingNodeCost__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PathFindingNodeCost__initFields = (this_v) ->
     PathFindingNodeCost__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PathFindingNodeCost__init_3 = (this_v, p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo) ->
@@ -44,59 +48,44 @@ PathFindingNodeCost__init_3 = (this_v, p_parent, p_geographicMapCellPosition, p_
     l_geographicMapCellPosition = p_geographicMapCellPosition
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
     PathFindingNode__init_2(this_v, l_parent, l_geographicMapCellPosition)
-    if (jexc != 0) then return 0
     PathFindingNodeCost__initFields(this_v)
     PathFindingNodeCost__uset_pathFindingNodeCostInfoP(this_v, l_pathFindingNodeCostInfo)
-    if ((if (PathFindingNodeCost__uget_geographicMapCellPosition(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_c316e1f1c9bf2236"))))
-        if (jexc != 0) then return 0
-    if ((if (jm_getPathFindingNodeCostInfo_0(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_99446d78f0fb79b0"))))
-        if (jexc != 0) then return 0
+    if ((if (PathFindingNodeCost__uget_geographicMapCellPosition(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_c316e1f1c9bf2236"))))
+    if ((if (jm_getPathFindingNodeCostInfo_0(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_99446d78f0fb79b0"))))
     return 0
     0
 PathFindingNodeCost__new_3 = (p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo) ->
     PathFindingNodeCost__clinit()
     this_v = jnew(jcid_PathFindingNodeCost, jsize_PathFindingNodeCost)
     PathFindingNodeCost__init_3(this_v, p_parent, p_geographicMapCellPosition, p_pathFindingNodeCostInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 PathFindingNodeCost__m_getPathFindingNodeCostInfo_0 = (this_v) ->
     return PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this_v)
     return 0
     0
-PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO = (this_v, p_pathFindingNodeCostInfo) ->
+PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo = (this_v, p_pathFindingNodeCostInfo) ->
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
     PathFindingNodeCost__uset_pathFindingNodeCostInfoP(this_v, l_pathFindingNodeCostInfo)
     return 0
     0
-PathFindingNodeCost__m_compareTo_1__pO = (this_v, p_pathFindingNodeCost) ->
+PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost = (this_v, p_pathFindingNodeCost) ->
     l_pathFindingNodeCost = p_pathFindingNodeCost
-    return jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this_v), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost))
+    return jm_compareTo_1__hO__xPathFindingNodeCostInfo(PathFindingNodeCost__uget_pathFindingNodeCostInfoP(this_v), jgetf_pathFindingNodeCostInfoP(l_pathFindingNodeCost))
     return 0
     0
 PathFindingNodeCost__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_classNameOf(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getPathFindingNodeCostInfo_0(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bf45ed4a3343f8cb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(PathFindingNodeCost__uget_geographicMapCellPosition(this_v)))
-    if (jexc != 0) then return 0
     l_pathFindingNode = PathFindingNodeCost__uget_parent(this_v)
     while ((if (l_pathFindingNode != 0) then 1 else 0) != 0)
         jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_geographicMapCellPosition(l_pathFindingNode)))
-        if (jexc != 0) then break
         jm_append_1__hS(l_stringBuffer, jgetf_SPACE(PathFindingNodeCost__uget_commonSeps(this_v)))
-        if (jexc != 0) then break
         l_pathFindingNode = jgetf_parent(l_pathFindingNode)
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

@@ -18,81 +18,72 @@
 # jfield ImageServlet logUtil commonStrings
 ImageServlet__sinit = 0
 ImageServlet__clinit = ->
+    if (ImageServlet__sinit == 2) then return jr_clinitErroneous(jcid_ImageServlet)
     if (ImageServlet__sinit != 0) then return 0
     ImageServlet__sinit := 1
-    HttpServlet__clinit()
+    try
+        HttpServlet__clinit()
+    catch jx_clinit
+        ImageServlet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageServlet__initFields = (this_v) ->
     ImageServlet__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageServlet__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageServlet__init_0 = (this_v) ->
     HttpServlet__init_0(this_v)
-    if (jexc != 0) then return 0
     return ImageServlet__initFields(this_v)
     0
 ImageServlet__new_0 = ->
     ImageServlet__clinit()
     this_v = jnew(jcid_ImageServlet, jsize_ImageServlet)
     ImageServlet__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageServlet__m_processRequest_2__pOO = (this_v, p_request, p_response) ->
+ImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
     l_inputStream = 0
-    loop
-        jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request)
-        if (jexc != 0) then break
-        l_requestURI = jm_getRequestURI_0(l_request)
-        if (jexc != 0) then break
-        l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI))
-        if (jexc != 0) then break
-        l_inputStream = jm_getFileLocal_1__hO(CloudStreamUtil__s_getInstance_0(), l_file)
-        if (jexc != 0) then break
-        l_outputStream = ByteArrayOutputStream__new_1(8000)
-        if (jexc != 0) then break
-        l_byteArray = jm_getByteArray_3__hOOA(StreamUtil__s_getInstance_0(), l_inputStream, l_outputStream, jr_newArray(16384))
-        if (jexc != 0) then break
-        jm_setContentType_1__hS(l_response, jr_str(jr_lit("jls_8e56bb046200aa7f")))
-        if (jexc != 0) then break
-        jm_write_1__hA(jm_getOutputStream_0(l_response), l_byteArray)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
-        l_e = jexc
+    try
+        try
+            loop
+                jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0(), l_request)
+                l_requestURI = jm_getRequestURI_0(l_request)
+                l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI))
+                l_inputStream = jm_getFileLocal_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0(), l_file)
+                l_outputStream = ByteArrayOutputStream__new_1(8000)
+                l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(StreamUtil__s_getInstance_0(), l_inputStream, l_outputStream, jr_newArray(16384))
+                jm_setContentType_1__hS(l_response, jr_str(jr_lit("jls_8e56bb046200aa7f")))
+                jm_write_1__hA__xbyteA(jm_getOutputStream_0(l_response), l_byteArray)
+                break
+        catch jx_N71293
+            jr_caught(jx_N71293)
+        if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
+            l_e = jexc
+            jexc := 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_ImageServlet_String_Exception(ImageServlet__uget_logUtil(this_v), jgetf_EXCEPTION(ImageServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
+    finally
+        jsave_N71293 = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(ImageServlet__uget_logUtil(this_v), jgetf_EXCEPTION(ImageServlet__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_d391f95661861f72")), l_e)
-            if (jexc != 0) then return 0
-    jsave_N71279 = jexc
-    jexc := 0
-    jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
-    if (jexc != 0) then return 0
-    if (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream)) != 0)
-        jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
-        if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N71279
-    if (jexc != 0) then return 0
+        jm_close_1__hU(StreamUtil__s_getInstance_0(), jm_getOutputStream_0(l_response))
+        if (jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0(), l_inputStream)) != 0) then jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+        if (jexc == 0) then jexc := jsave_N71293
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-ImageServlet__m_doGet_2__pOO = (this_v, p_request, p_response) ->
+ImageServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
-ImageServlet__m_doPost_2__pOO = (this_v, p_request, p_response) ->
+ImageServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = (this_v, p_request, p_response) ->
     l_request = p_request
     l_response = p_response
-    jm_processRequest_2__hOO(this_v, l_request, l_response)
-    if (jexc != 0) then return 0
+    jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse(this_v, l_request, l_response)
     return 0
     0
 ImageServlet__m_getServletInfo_0 = (this_v) ->

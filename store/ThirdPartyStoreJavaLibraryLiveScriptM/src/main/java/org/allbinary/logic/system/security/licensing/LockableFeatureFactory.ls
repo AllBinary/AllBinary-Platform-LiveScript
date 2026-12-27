@@ -28,27 +28,29 @@ LockableFeatureFactory__sset_instance = (v) ->
     return v
     0
 LockableFeatureFactory__clinit = ->
+    if (LockableFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_LockableFeatureFactory)
     if (LockableFeatureFactory__sinit != 0) then return 0
     LockableFeatureFactory__sinit := 1
-    Object__clinit()
-    LockableFeatureFactory__sv_instance := LockableFeatureFactory__new_0()
+    try
+        Object__clinit()
+        LockableFeatureFactory__sv_instance := LockableFeatureFactory__new_0()
+    catch jx_clinit
+        LockableFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LockableFeatureFactory__initFields = (this_v) ->
     LockableFeatureFactory__uset_list(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 LockableFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LockableFeatureFactory__initFields(this_v)
     0
 LockableFeatureFactory__new_0 = ->
     LockableFeatureFactory__clinit()
     this_v = jnew(jcid_LockableFeatureFactory, jsize_LockableFeatureFactory)
     LockableFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LockableFeatureFactory__s_getInstance_0 = ->

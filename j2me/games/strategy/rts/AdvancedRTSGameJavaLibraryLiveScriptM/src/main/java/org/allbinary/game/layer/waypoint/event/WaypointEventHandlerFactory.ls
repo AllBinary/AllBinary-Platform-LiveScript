@@ -27,10 +27,15 @@ WaypointEventHandlerFactory__sset_eventHandlerArray = (v) ->
     return v
     0
 WaypointEventHandlerFactory__clinit = ->
+    if (WaypointEventHandlerFactory__sinit == 2) then return jr_clinitErroneous(jcid_WaypointEventHandlerFactory)
     if (WaypointEventHandlerFactory__sinit != 0) then return 0
     WaypointEventHandlerFactory__sinit := 1
-    Object__clinit()
-    WaypointEventHandlerFactory__sv_eventHandlerArray := jr_arrayOfL([WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0()])
+    try
+        Object__clinit()
+        WaypointEventHandlerFactory__sv_eventHandlerArray := jr_arrayOfL([WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0(), WaypointEventHandler__new_0()])
+    catch jx_clinit
+        WaypointEventHandlerFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WaypointEventHandlerFactory__initFields = (this_v) ->
@@ -38,35 +43,30 @@ WaypointEventHandlerFactory__initFields = (this_v) ->
     0
 WaypointEventHandlerFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return WaypointEventHandlerFactory__initFields(this_v)
     0
 WaypointEventHandlerFactory__new_0 = ->
     WaypointEventHandlerFactory__clinit()
     this_v = jnew(jcid_WaypointEventHandlerFactory, jsize_WaypointEventHandlerFactory)
     WaypointEventHandlerFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WaypointEventHandlerFactory__s_getInstance_1__pO = (p_groupInterface) ->
     WaypointEventHandlerFactory__clinit()
     l_groupInterface = p_groupInterface
     l_groupId = jm_getGroupId_0(l_groupInterface)
-    if (jexc != 0) then return 0
     return jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_groupId)
     return 0
     0
 WaypointEventHandlerFactory__s_removeAll_0 = ->
     WaypointEventHandlerFactory__clinit()
     l_index = ji((jr_alen(WaypointEventHandlerFactory__sget_eventHandlerArray()) - 1))
-    jfirst_N67895 = 1
+    jfirst_N69105 = 1
     loop
-        if (!(jfirst_N67895 != 0)) then l_index = ji((l_index - 1))
-        jfirst_N67895 = 0
+        if (!(jfirst_N69105 != 0)) then l_index = ji((l_index - 1))
+        jfirst_N69105 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
         jm_removeAllListeners_0(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_index))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return 0
     0
 

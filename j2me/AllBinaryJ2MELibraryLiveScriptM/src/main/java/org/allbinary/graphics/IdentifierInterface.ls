@@ -18,8 +18,14 @@
 # jabstract IdentifierInterface getId_0
 IdentifierInterface__sinit = 0
 IdentifierInterface__clinit = ->
+    if (IdentifierInterface__sinit == 2) then return jr_clinitErroneous(jcid_IdentifierInterface)
     if (IdentifierInterface__sinit != 0) then return 0
     IdentifierInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        IdentifierInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

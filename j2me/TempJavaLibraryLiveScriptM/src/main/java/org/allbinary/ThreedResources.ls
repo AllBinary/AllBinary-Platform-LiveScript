@@ -27,10 +27,15 @@ ThreedResources__sset_threedResources = (v) ->
     return v
     0
 ThreedResources__clinit = ->
+    if (ThreedResources__sinit == 2) then return jr_clinitErroneous(jcid_ThreedResources)
     if (ThreedResources__sinit != 0) then return 0
     ThreedResources__sinit := 1
-    Object__clinit()
-    ThreedResources__sv_threedResources := ThreedResources__new_0()
+    try
+        Object__clinit()
+        ThreedResources__sv_threedResources := ThreedResources__new_0()
+    catch jx_clinit
+        ThreedResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThreedResources__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ThreedResources__initFields = (this_v) ->
     0
 ThreedResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ThreedResources__initFields(this_v)
     0
 ThreedResources__new_0 = ->
     ThreedResources__clinit()
     this_v = jnew(jcid_ThreedResources, jsize_ThreedResources)
     ThreedResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ThreedResources__s_getThreedResources_0 = ->

@@ -37,11 +37,16 @@ ValidatedViewHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 ValidatedViewHelperFactory__clinit = ->
+    if (ValidatedViewHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_ValidatedViewHelperFactory)
     if (ValidatedViewHelperFactory__sinit != 0) then return 0
     ValidatedViewHelperFactory__sinit := 1
-    Object__clinit()
-    ValidatedViewHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_70c6ec828a77e3f0"))
-    ValidatedViewHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_37a0753802eef277"))
+    try
+        Object__clinit()
+        ValidatedViewHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_70c6ec828a77e3f0"))
+        ValidatedViewHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_37a0753802eef277"))
+    catch jx_clinit
+        ValidatedViewHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidatedViewHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ ValidatedViewHelperFactory__initFields = (this_v) ->
     0
 ValidatedViewHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ValidatedViewHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ ValidatedViewHelperFactory__new_0 = ->
     ValidatedViewHelperFactory__clinit()
     this_v = jnew(jcid_ValidatedViewHelperFactory, jsize_ValidatedViewHelperFactory)
     ValidatedViewHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ValidatedViewHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+ValidatedViewHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(ValidatedViewHelperFactory__uget_FACTORYNAME(this_v), ValidatedViewHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(ValidatedViewHelperFactory__uget_FACTORYNAME(this_v), ValidatedViewHelperFactory__uget_CLASSNAME(this_v), l_hashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

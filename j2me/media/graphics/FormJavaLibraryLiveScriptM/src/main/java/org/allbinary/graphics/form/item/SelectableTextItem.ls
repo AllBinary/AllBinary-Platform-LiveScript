@@ -17,9 +17,14 @@
 # jclass SelectableTextItem extends ABTextItem
 SelectableTextItem__sinit = 0
 SelectableTextItem__clinit = ->
+    if (SelectableTextItem__sinit == 2) then return jr_clinitErroneous(jcid_SelectableTextItem)
     if (SelectableTextItem__sinit != 0) then return 0
     SelectableTextItem__sinit := 1
-    ABTextItem__clinit()
+    try
+        ABTextItem__clinit()
+    catch jx_clinit
+        SelectableTextItem__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SelectableTextItem__initFields = (this_v) ->
@@ -32,7 +37,6 @@ SelectableTextItem__init_5 = (this_v, p_label, p_layout, p_altText, p_background
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ABTextItem__init_5(this_v, l_label, l_layout, l_altText, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     SelectableTextItem__initFields(this_v)
     return 0
     0
@@ -40,26 +44,20 @@ SelectableTextItem__new_5 = (p_label, p_layout, p_altText, p_backgroundBasicColo
     SelectableTextItem__clinit()
     this_v = jnew(jcid_SelectableTextItem, jsize_SelectableTextItem)
     SelectableTextItem__init_5(this_v, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
 SelectableTextItem__m_isFocusable_0 = (this_v) ->
     return 1
     return 0
     0
-SelectableTextItem__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jm_process_1__hO(SelectableTextItem__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(SelectableTextItem__uget_myFontProcessor(this_v), l_graphics)
     l_stringComponent = jm_getLabelStringComponent_0(this_v)
-    if (jexc != 0) then return 0
-    if ((if (l_stringComponent != 0) then 1 else 0) != 0)
-        jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getForegroundBasicColor_0(l_stringComponent)))
-        if (jexc != 0) then return 0
-    jm_drawString_4__hUIII(l_graphics, jm_getLabel_0(this_v), ji((l_x + 2)), l_y, 0)
-    if (jexc != 0) then return 0
+    if ((if (l_stringComponent != 0) then 1 else 0) != 0) then jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getForegroundBasicColor_0(l_stringComponent)))
+    jm_drawString_4__hSIII(l_graphics, jm_getLabel_0(this_v), ji((l_x + 2)), l_y, 0)
     return 0
     0
 

@@ -18,23 +18,24 @@
 # jfield PickUpShippingModule commonStrings name description
 PickUpShippingModule__sinit = 0
 PickUpShippingModule__clinit = ->
+    if (PickUpShippingModule__sinit == 2) then return jr_clinitErroneous(jcid_PickUpShippingModule)
     if (PickUpShippingModule__sinit != 0) then return 0
     PickUpShippingModule__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PickUpShippingModule__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PickUpShippingModule__initFields = (this_v) ->
     PickUpShippingModule__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     PickUpShippingModule__uset_name(this_v, jr_str(jr_lit("jls_8e214b0efce5fe03")))
-    if (jexc != 0) then return 0
     PickUpShippingModule__uset_description(this_v, jr_str(jr_lit("jls_b6585223f54b9261")))
-    if (jexc != 0) then return 0
     return 0
     0
 PickUpShippingModule__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PickUpShippingModule__initFields(this_v)
     return 0
     0
@@ -42,10 +43,9 @@ PickUpShippingModule__new_0 = ->
     PickUpShippingModule__clinit()
     this_v = jnew(jcid_PickUpShippingModule, jsize_PickUpShippingModule)
     PickUpShippingModule__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PickUpShippingModule__m_getCost_1__pO = (this_v, p_order) ->
+PickUpShippingModule__m_getCost_1__pO__xOrderInterface = (this_v, p_order) ->
     l_order = p_order
     return Money__new_0()
     return 0

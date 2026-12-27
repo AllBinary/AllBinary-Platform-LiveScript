@@ -17,9 +17,14 @@
 # jclass BasicFileFilterUtil extends Object
 BasicFileFilterUtil__sinit = 0
 BasicFileFilterUtil__clinit = ->
+    if (BasicFileFilterUtil__sinit == 2) then return jr_clinitErroneous(jcid_BasicFileFilterUtil)
     if (BasicFileFilterUtil__sinit != 0) then return 0
     BasicFileFilterUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicFileFilterUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicFileFilterUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ BasicFileFilterUtil__initFields = (this_v) ->
     0
 BasicFileFilterUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicFileFilterUtil__initFields(this_v)
     return 0
     0
@@ -35,18 +39,14 @@ BasicFileFilterUtil__new_0 = ->
     BasicFileFilterUtil__clinit()
     this_v = jnew(jcid_BasicFileFilterUtil, jsize_BasicFileFilterUtil)
     BasicFileFilterUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicFileFilterUtil__s_getInstance_1__pS = (p_extension) ->
     BasicFileFilterUtil__clinit()
     l_extension = p_extension
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     jm_add_1__hS(l_vector, l_extension)
-    if (jexc != 0) then return 0
     l_includeFileExtensionsBooleanFileVisitor = IncludeFileExtensionsBooleanFileVisitor__new_1(l_vector)
-    if (jexc != 0) then return 0
     return VisitorFileFilter__new_1(l_includeFileExtensionsBooleanFileVisitor)
     return 0
     0

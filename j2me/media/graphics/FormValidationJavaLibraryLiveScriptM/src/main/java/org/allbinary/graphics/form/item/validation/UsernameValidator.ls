@@ -17,9 +17,14 @@
 # jclass UsernameValidator extends TextFieldItemValidator
 UsernameValidator__sinit = 0
 UsernameValidator__clinit = ->
+    if (UsernameValidator__sinit == 2) then return jr_clinitErroneous(jcid_UsernameValidator)
     if (UsernameValidator__sinit != 0) then return 0
     UsernameValidator__sinit := 1
-    TextFieldItemValidator__clinit()
+    try
+        TextFieldItemValidator__clinit()
+    catch jx_clinit
+        UsernameValidator__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UsernameValidator__initFields = (this_v) ->
@@ -31,7 +36,6 @@ UsernameValidator__init_4 = (this_v, p_textFieldItem, p_min, p_max, p_allowOnEmp
     l_max = p_max
     l_allowOnEmpty = p_allowOnEmpty
     TextFieldItemValidator__init_4(this_v, l_textFieldItem, l_min, l_max, l_allowOnEmpty)
-    if (jexc != 0) then return 0
     UsernameValidator__initFields(this_v)
     return 0
     0
@@ -39,7 +43,6 @@ UsernameValidator__new_4 = (p_textFieldItem, p_min, p_max, p_allowOnEmpty) ->
     UsernameValidator__clinit()
     this_v = jnew(jcid_UsernameValidator, jsize_UsernameValidator)
     UsernameValidator__init_4(this_v, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
-    if (jexc != 0) then return 0
     return this_v
     0
 

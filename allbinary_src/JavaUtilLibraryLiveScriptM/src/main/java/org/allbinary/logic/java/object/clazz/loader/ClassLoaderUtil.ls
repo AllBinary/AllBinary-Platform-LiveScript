@@ -17,9 +17,14 @@
 # jclass ClassLoaderUtil extends Object
 ClassLoaderUtil__sinit = 0
 ClassLoaderUtil__clinit = ->
+    if (ClassLoaderUtil__sinit == 2) then return jr_clinitErroneous(jcid_ClassLoaderUtil)
     if (ClassLoaderUtil__sinit != 0) then return 0
     ClassLoaderUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ClassLoaderUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ClassLoaderUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ ClassLoaderUtil__initFields = (this_v) ->
     0
 ClassLoaderUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ClassLoaderUtil__initFields(this_v)
     return 0
     0
@@ -35,17 +39,14 @@ ClassLoaderUtil__new_0 = ->
     ClassLoaderUtil__clinit()
     this_v = jnew(jcid_ClassLoaderUtil, jsize_ClassLoaderUtil)
     ClassLoaderUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ClassLoaderUtil__s_getName_1__pO = (p_anyType) ->
     ClassLoaderUtil__clinit()
     l_anyType = p_anyType
     l_classLoader = jm_getClassLoader_0(jr_classNameOf(l_anyType))
-    if (jexc != 0) then return 0
     if ((if (l_classLoader != 0) then 1 else 0) != 0) then return jr_concat(jr_str(jr_lit("jls_a07eacf02e7d63fb")), jr_classNameOf(l_classLoader))
     jthrow(Exception__new_1(jr_str(jr_lit("jls_c2520600ac961a95"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

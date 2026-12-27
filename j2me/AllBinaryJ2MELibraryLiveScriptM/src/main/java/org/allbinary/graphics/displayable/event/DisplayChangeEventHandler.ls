@@ -27,10 +27,15 @@ DisplayChangeEventHandler__sset_SINGLETON = (v) ->
     return v
     0
 DisplayChangeEventHandler__clinit = ->
+    if (DisplayChangeEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_DisplayChangeEventHandler)
     if (DisplayChangeEventHandler__sinit != 0) then return 0
     DisplayChangeEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    DisplayChangeEventHandler__sv_SINGLETON := DisplayChangeEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        DisplayChangeEventHandler__sv_SINGLETON := DisplayChangeEventHandler__new_0()
+    catch jx_clinit
+        DisplayChangeEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DisplayChangeEventHandler__initFields = (this_v) ->
@@ -43,7 +48,6 @@ DisplayChangeEventHandler__s_getInstance_0 = ->
     0
 DisplayChangeEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     DisplayChangeEventHandler__initFields(this_v)
     return 0
     0
@@ -51,15 +55,13 @@ DisplayChangeEventHandler__new_0 = ->
     DisplayChangeEventHandler__clinit()
     this_v = jnew(jcid_DisplayChangeEventHandler, jsize_DisplayChangeEventHandler)
     DisplayChangeEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-DisplayChangeEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+DisplayChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_displayChangeEventListener = (l_eventListenerInterface)
-    jm_onDisplayChangeEvent_1__hO(l_displayChangeEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onDisplayChangeEvent_1__hO__xDisplayChangeEvent(l_displayChangeEventListener, l_eventObject)
     return 0
     0
 

@@ -20,8 +20,14 @@
 # jabstract ShippingMethodsInterface getDefault_0
 ShippingMethodsInterface__sinit = 0
 ShippingMethodsInterface__clinit = ->
+    if (ShippingMethodsInterface__sinit == 2) then return jr_clinitErroneous(jcid_ShippingMethodsInterface)
     if (ShippingMethodsInterface__sinit != 0) then return 0
     ShippingMethodsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ShippingMethodsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

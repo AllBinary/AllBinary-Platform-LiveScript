@@ -17,9 +17,14 @@
 # jclass TransformInfoHttpStoreNoManipulation extends TransformInfoHttpStore
 TransformInfoHttpStoreNoManipulation__sinit = 0
 TransformInfoHttpStoreNoManipulation__clinit = ->
+    if (TransformInfoHttpStoreNoManipulation__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoHttpStoreNoManipulation)
     if (TransformInfoHttpStoreNoManipulation__sinit != 0) then return 0
     TransformInfoHttpStoreNoManipulation__sinit := 1
-    TransformInfoHttpStore__clinit()
+    try
+        TransformInfoHttpStore__clinit()
+    catch jx_clinit
+        TransformInfoHttpStoreNoManipulation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoHttpStoreNoManipulation__initFields = (this_v) ->
@@ -29,7 +34,6 @@ TransformInfoHttpStoreNoManipulation__init_2 = (this_v, p_propertiesHashMap, p_p
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
     TransformInfoHttpStore__init_2(this_v, l_propertiesHashMap, l_pageContext)
-    if (jexc != 0) then return 0
     TransformInfoHttpStoreNoManipulation__initFields(this_v)
     return 0
     0
@@ -37,21 +41,17 @@ TransformInfoHttpStoreNoManipulation__new_2 = (p_propertiesHashMap, p_pageContex
     TransformInfoHttpStoreNoManipulation__clinit()
     this_v = jnew(jcid_TransformInfoHttpStoreNoManipulation, jsize_TransformInfoHttpStoreNoManipulation)
     TransformInfoHttpStoreNoManipulation__init_2(this_v, p_propertiesHashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoHttpStoreNoManipulation__m_setObjectConfigFile_1__pS = (this_v, p_value) ->
     l_value = p_value
     jm_setObjectConfigFileName_1__hS(this_v, l_value)
-    if (jexc != 0) then return 0
-    jm_setObjectConfigInterface_1__hU(this_v, jm_getInstance_2__hOU(TransformInfoObjectConfigNoManipulationFactory__s_getInstance_0(), this_v, jm_getObjectConfigFilePath_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfigInterface(this_v, jm_getInstance_2__hOO__xTransformInfoHttpStoreNoManipulation_AbPath(TransformInfoObjectConfigNoManipulationFactory__s_getInstance_0(), this_v, jm_getObjectConfigFilePath_0(this_v)))
     return 0
     0
 TransformInfoHttpStoreNoManipulation__m_setObjectConfig_1__pS = (this_v, p_value) ->
     l_value = p_value
     jthrow(Exception__new_1(jr_str(jr_lit("jls_bcdbd559a0779632"))))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

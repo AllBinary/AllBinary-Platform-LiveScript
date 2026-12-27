@@ -27,10 +27,15 @@ AlphaProcessor__sset_instanceC = (v) ->
     return v
     0
 AlphaProcessor__clinit = ->
+    if (AlphaProcessor__sinit == 2) then return jr_clinitErroneous(jcid_AlphaProcessor)
     if (AlphaProcessor__sinit != 0) then return 0
     AlphaProcessor__sinit := 1
-    ModifierBaseProcessor__clinit()
-    AlphaProcessor__sv_instanceC := AlphaProcessor__new_0()
+    try
+        ModifierBaseProcessor__clinit()
+        AlphaProcessor__sv_instanceC := AlphaProcessor__new_0()
+    catch jx_clinit
+        AlphaProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AlphaProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ AlphaProcessor__initFields = (this_v) ->
     0
 AlphaProcessor__init_0 = (this_v) ->
     ModifierBaseProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return AlphaProcessor__initFields(this_v)
     0
 AlphaProcessor__new_0 = ->
     AlphaProcessor__clinit()
     this_v = jnew(jcid_AlphaProcessor, jsize_AlphaProcessor)
     AlphaProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AlphaProcessor__s_getInstance_0 = ->
@@ -53,14 +56,13 @@ AlphaProcessor__s_getInstance_0 = ->
     return AlphaProcessor__sget_instanceC()
     return 0
     0
-AlphaProcessor__m_updateAlpha_5__pOOOII = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_alpha) ->
+AlphaProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Image_int_int = (this_v, p_imageModifierUtil, p_originalImage, p_imageToShow, p_index, p_alpha) ->
     l_imageModifierUtil = p_imageModifierUtil
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_alpha = p_alpha
-    jm_setAlpha_4__hOOII(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_alpha)
-    if (jexc != 0) then return 0
+    jm_setAlpha_4__hOOII__xImage_Image_int_int(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_alpha)
     return 0
     0
 

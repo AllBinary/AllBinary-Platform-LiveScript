@@ -18,14 +18,18 @@
 # jfield HtmlRadioInput CHECKED
 HtmlRadioInput__sinit = 0
 HtmlRadioInput__clinit = ->
+    if (HtmlRadioInput__sinit == 2) then return jr_clinitErroneous(jcid_HtmlRadioInput)
     if (HtmlRadioInput__sinit != 0) then return 0
     HtmlRadioInput__sinit := 1
-    HtmlValueInput__clinit()
+    try
+        HtmlValueInput__clinit()
+    catch jx_clinit
+        HtmlRadioInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlRadioInput__initFields = (this_v) ->
     HtmlRadioInput__uset_CHECKED(this_v, jr_str(jr_lit("jls_27dc9e789bb1d1fd")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlRadioInput__init_4 = (this_v, p_before, p_name, p_value, p_after) ->
@@ -34,7 +38,6 @@ HtmlRadioInput__init_4 = (this_v, p_before, p_name, p_value, p_after) ->
     l_value = p_value
     l_after = p_after
     HtmlValueInput__init_5(this_v, l_before, jgetf_RADIO(HtmlInputData__s_getInstance_0()), l_name, l_value, l_after)
-    if (jexc != 0) then return 0
     HtmlRadioInput__initFields(this_v)
     return 0
     0
@@ -42,12 +45,10 @@ HtmlRadioInput__new_4 = (p_before, p_name, p_value, p_after) ->
     HtmlRadioInput__clinit()
     this_v = jnew(jcid_HtmlRadioInput, jsize_HtmlRadioInput)
     HtmlRadioInput__init_4(this_v, p_before, p_name, p_value, p_after)
-    if (jexc != 0) then return 0
     return this_v
     0
 HtmlRadioInput__m_setSelected_0 = (this_v) ->
     HtmlValueInput__m_addAttribute_2__hSS(this_v, HtmlRadioInput__uget_CHECKED(this_v), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -17,9 +17,14 @@
 # jclass LogFactory extends Object
 LogFactory__sinit = 0
 LogFactory__clinit = ->
+    if (LogFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogFactory)
     if (LogFactory__sinit != 0) then return 0
     LogFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFactory__initFields = (this_v) ->
@@ -27,22 +32,18 @@ LogFactory__initFields = (this_v) ->
     0
 LogFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogFactory__initFields(this_v)
     0
 LogFactory__new_0 = ->
     LogFactory__clinit()
     this_v = jnew(jcid_LogFactory, jsize_LogFactory)
     LogFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogFactory__s_getInstanceD_0 = ->
     LogFactory__clinit()
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_nullUtil = NullUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     return Log__new_4(jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil), jgetf_EMPTY_STRING(l_stringUtil), jgetf_NULL_OBJECT(l_nullUtil))
     return 0
     0
@@ -69,7 +70,6 @@ LogFactory__s_getInstanceF_3__pSOS = (p_specialMessage, p_anyType, p_functionNam
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_nullUtil = NullUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     return Log__new_4(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(l_nullUtil))
     return 0
     0

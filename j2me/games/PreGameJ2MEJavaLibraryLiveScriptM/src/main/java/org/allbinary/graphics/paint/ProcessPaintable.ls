@@ -17,9 +17,14 @@
 # jclass ProcessPaintable extends Paintable
 ProcessPaintable__sinit = 0
 ProcessPaintable__clinit = ->
+    if (ProcessPaintable__sinit == 2) then return jr_clinitErroneous(jcid_ProcessPaintable)
     if (ProcessPaintable__sinit != 0) then return 0
     ProcessPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        ProcessPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ProcessPaintable__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ProcessPaintable__initFields = (this_v) ->
     0
 ProcessPaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return ProcessPaintable__initFields(this_v)
     0
 ProcessPaintable__new_0 = ->
     ProcessPaintable__clinit()
     this_v = jnew(jcid_ProcessPaintable, jsize_ProcessPaintable)
     ProcessPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ProcessPaintable__m_process_0 = (this_v) ->

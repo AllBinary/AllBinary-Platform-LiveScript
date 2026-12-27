@@ -28,17 +28,20 @@ StringValidationUtil__sset_instance = (v) ->
     return v
     0
 StringValidationUtil__clinit = ->
+    if (StringValidationUtil__sinit == 2) then return jr_clinitErroneous(jcid_StringValidationUtil)
     if (StringValidationUtil__sinit != 0) then return 0
     StringValidationUtil__sinit := 1
-    Object__clinit()
-    StringValidationUtil__sv_instance := StringValidationUtil__new_0()
+    try
+        Object__clinit()
+        StringValidationUtil__sv_instance := StringValidationUtil__new_0()
+    catch jx_clinit
+        StringValidationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StringValidationUtil__initFields = (this_v) ->
     StringValidationUtil__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     StringValidationUtil__uset_tsUtil(this_v, TsUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StringValidationUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ StringValidationUtil__s_getInstance_0 = ->
     0
 StringValidationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StringValidationUtil__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ StringValidationUtil__new_0 = ->
     StringValidationUtil__clinit()
     this_v = jnew(jcid_StringValidationUtil, jsize_StringValidationUtil)
     StringValidationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StringValidationUtil__m_containsSpaces_1__pS = (this_v, p_value) ->
@@ -75,12 +76,10 @@ StringValidationUtil__m_isNumber_1__pS = (this_v, p_value) ->
         jfirst_N66526 = 0
         if (!((if (l_index < jm_length_0(l_value)) then 1 else 0) != 0)) then break
         l_digit = jm_charAt_1__hI(l_value, l_index)
-        if (jexc != 0) then break
         if ((if ((jnot(jm_isNumberFromChar_1__hC(this_v, l_digit)) != 0) && ((if (l_digit != 46) then 1 else 0) != 0)) then 1 else 0) != 0) then return 0
         if ((if (l_digit == 46) then 1 else 0) != 0)
             l_numberOfDecimalPoints = ji((l_numberOfDecimalPoints + 1))
             if ((if (l_numberOfDecimalPoints > 1) then 1 else 0) != 0) then return 0
-    if (jexc != 0) then return 0
     return 1
     return 0
     0

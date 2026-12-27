@@ -28,151 +28,87 @@ LogConfigTypeFactory__sset_instance = (v) ->
     return v
     0
 LogConfigTypeFactory__clinit = ->
+    if (LogConfigTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogConfigTypeFactory)
     if (LogConfigTypeFactory__sinit != 0) then return 0
     LogConfigTypeFactory__sinit := 1
-    Object__clinit()
-    LogConfigTypeFactory__sv_instance := LogConfigTypeFactory__new_0()
+    try
+        Object__clinit()
+        LogConfigTypeFactory__sv_instance := LogConfigTypeFactory__new_0()
+    catch jx_clinit
+        LogConfigTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogConfigTypeFactory__initFields = (this_v) ->
     LogConfigTypeFactory__uset_NO_DESCRIPTION(this_v, jr_str(jr_lit("jls_caa4e339b75b30f8")))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_AUTHENTICATION(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_d06aec9f9d25dade")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_AUTHENTICATIONERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_4f29659852f38d80")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_CATEGORY(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_7ff36c7aeab13bf7")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_CATEGORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_aeee1f6fdfae001e")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_CRYPT(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_e1dae242df5ea677")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_CRYPTERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_b2e121c350a3531c")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_EMAILLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_c30f9b07b01181e7")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_EMAILLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_60d6d809ba565412")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_ENTITYFACTORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_1195df334249a390")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_NETBEANS_MODULE(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_6dfeb395d56f0df1")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_NETBEANS_MODULE_ERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_51d52d9f5c4fa6af")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_FACTORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_154bcd20e5bc3c34")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_FILE(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_adc549d00c267f13")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_FILEERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_79973147ea5f8d1e")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_HTTP(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_172a93787e213904")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_HTTPERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_669244a6b58d9c9e")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_HTTPREQUEST(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_50f5e236b322cf50")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_HTTPREQUESTERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_1c2eb82a93f2d81c")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_IDLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_b81fc79ccf353118")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_JSPEXTRAOUTPUT(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_0d689090d551152e")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_JSPTAGEXTRAOUTPUT(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_001a30535567db71")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_JSPTAG(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_726ba102a932f6ab")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_JSPTAGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_e07b8bca4cb8b378")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_LICENSING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_d29e2b34c8796e87")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_LICENSINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_fd4556aa6c589e0a")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_LOADER(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_8400adc6afe18f22")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_LOADERERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_aa0300952d55ec4d")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_OS(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_27eab087ca5e24f9")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_OSERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_f4078ca3862a86f1")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PAYMENT(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_1883afcc42727142")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PAYMENTERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_886b122fabe6acd6")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PRELOADER(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_943fd50054459bd1")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PRELOADERERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_d17942e74afaa6e4")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PRODUCTSEARCHLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_f6bbad98beb40842")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_PRODUCTSEARCHLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_18aad29b82345869")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SERVLET(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_b56b383322631ad6")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SERVLETERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_12b80c4cbbc54378")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SHIPPINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_dea6a6c3d3f99457")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_9adc2fc859b398cc")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_b6045b3c7fee298d")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLTAGS(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_fa31ac0395b15cd1")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLTAGSERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_17abbe54d6a59092")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_STYLE(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_12db43d16bc71685")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_STYLEERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_edad18b9e8cdb4de")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAGHELPER(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_39c5ee63e26d766f")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAGHELPERERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_5f41f863dc06a620")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAGHELPERFACTORY(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_888c823cdfa50254")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAGHELPERFACTORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_82b940237bf3cca7")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAX(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_699bc1c34d41b718")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_TAXERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_544f3301112704df")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_VALIDATION(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_9e9321fbacc05c82")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_VALIDATIONERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_94fc38a37f015036")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_VIEW(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_93821a63eb0bedee")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_VIEWERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_0dbe5ddff5587d4a")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_VIEWFACTORYERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_b6b0e6da570d720b")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_WORKFLOW(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_889e620bff4abd60")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_WORKFLOWERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_fb141471a4265090")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_XMLLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_a1465f38d3b2e0e5")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_XMLLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_dda121f0a7270ae9")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_XSLLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_bf2edcbaba493adc")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_XSLLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_712f4b31f0d43a2d")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_REPLACE(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_e9182b4390a99a32")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_REPLACE_INFO(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_76ed19de045e0271")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_REPLACEERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_a379ba009095c521")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLLOGGINGPOOL(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_3c3c8b89a20f4d41")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_SQLLOGGINGPOOLERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_7767ed86d10cbbff")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_STATICPAGEGENERATIONLOGGING(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_a71e35a8666c72bb")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__uset_STATICPAGEGENERATIONLOGGINGERROR(this_v, LogConfigType__new_2(jr_str(jr_lit("jls_bffa3035719515e3")), LogConfigTypeFactory__uget_NO_DESCRIPTION(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 LogConfigTypeFactory__s_getInstance_0 = ->
@@ -182,17 +118,14 @@ LogConfigTypeFactory__s_getInstance_0 = ->
     0
 LogConfigTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LogConfigTypeFactory__initFields(this_v)
-    PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_d84d2c660908e734")), this_v, jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_LogConfigTypeFactory_String(jr_str(jr_lit("jls_d84d2c660908e734")), this_v, jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0()))
     return 0
     0
 LogConfigTypeFactory__new_0 = ->
     LogConfigTypeFactory__clinit()
     this_v = jnew(jcid_LogConfigTypeFactory, jsize_LogConfigTypeFactory)
     LogConfigTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

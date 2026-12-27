@@ -28,20 +28,23 @@ FeaturedResourceRelativeRelationshipFactory__sset_INSTANCE = (v) ->
     return v
     0
 FeaturedResourceRelativeRelationshipFactory__clinit = ->
+    if (FeaturedResourceRelativeRelationshipFactory__sinit == 2) then return jr_clinitErroneous(jcid_FeaturedResourceRelativeRelationshipFactory)
     if (FeaturedResourceRelativeRelationshipFactory__sinit != 0) then return 0
     FeaturedResourceRelativeRelationshipFactory__sinit := 1
-    FeaturedResourceFactory__clinit()
-    FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE := FeaturedResourceRelativeRelationshipFactory__new_0()
+    try
+        FeaturedResourceFactory__clinit()
+        FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE := FeaturedResourceRelativeRelationshipFactory__new_0()
+    catch jx_clinit
+        FeaturedResourceRelativeRelationshipFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FeaturedResourceRelativeRelationshipFactory__initFields = (this_v) ->
     FeaturedResourceRelativeRelationshipFactory__uset_basicArrayListUtil(this_v, BasicArrayListUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 FeaturedResourceRelativeRelationshipFactory__init_0 = (this_v) ->
     FeaturedResourceFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     FeaturedResourceRelativeRelationshipFactory__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ FeaturedResourceRelativeRelationshipFactory__new_0 = ->
     FeaturedResourceRelativeRelationshipFactory__clinit()
     this_v = jnew(jcid_FeaturedResourceRelativeRelationshipFactory, jsize_FeaturedResourceRelativeRelationshipFactory)
     FeaturedResourceRelativeRelationshipFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = ->
@@ -57,50 +59,38 @@ FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = ->
     return FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE()
     return 0
     0
-FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = (this_v, p_resource, p_layer) ->
+FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = (this_v, p_resource, p_layer) ->
     l_resource = p_resource
     l_layer = p_layer
     l_featureReleaseList = jm_getList_0(this_v)
-    if (jexc != 0) then return 0
     l_size = jm_size_0(jm_getList_0(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N69844 = 1
+    jfirst_N70178 = 1
     loop
-        if (!(jfirst_N69844 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N69844 = 0
+        if (!(jfirst_N70178 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70178 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_featureInterface = jr_aget(jgetf_objectArray(l_featureReleaseList), l_index)
-        if (jexc != 0) then break
         if (jm_isFeature_0(l_featureInterface) != 0)
             l_list = jm_getResourceRelativeRelationshipList_1__hS(l_featureInterface, l_resource)
-            if (jexc != 0) then break
-            if ((if (l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this_v))) then 1 else 0) != 0) then return jm_duplicate_2__hOO(this_v, l_list, l_layer)
-    if (jexc != 0) then return 0
+            if ((if (l_list != jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this_v))) then 1 else 0) != 0) then return jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer(this_v, l_list, l_layer)
     jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str(jr_lit("jls_da5f35821bdf37e5"))), l_resource))))
-    if (jexc != 0) then return 0
     return 0
     0
-FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = (this_v, p_list, p_layer) ->
+FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = (this_v, p_list, p_layer) ->
     l_list = p_list
     l_layer = p_layer
     l_pointFactory = PointFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_newList = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(l_list)
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N70436 = 1
+    jfirst_N70770 = 1
     loop
-        if (!(jfirst_N70436 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70436 = 0
+        if (!(jfirst_N70770 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N70770 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_relativeRelationship = jr_aget(jgetf_objectArray(l_list), l_index)
-        if (jexc != 0) then break
-        jm_add_1__hO(l_newList, RelativeLayerRelationship__new_3(l_layer, jm_createXY_2__hII(l_pointFactory, jm_getX_0(l_relativeRelationship), jm_getY_0(l_relativeRelationship)), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_add_1__hO__xRelativeLayerRelationship(l_newList, RelativeLayerRelationship__new_3(l_layer, jm_createXY_2__hII(l_pointFactory, jm_getX_0(l_relativeRelationship), jm_getY_0(l_relativeRelationship)), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())))
     return l_newList
     return 0
     0

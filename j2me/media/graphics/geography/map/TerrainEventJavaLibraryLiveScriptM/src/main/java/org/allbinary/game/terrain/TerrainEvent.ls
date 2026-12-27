@@ -18,41 +18,38 @@
 # jfield TerrainEvent basicTerrainInfo
 TerrainEvent__sinit = 0
 TerrainEvent__clinit = ->
+    if (TerrainEvent__sinit == 2) then return jr_clinitErroneous(jcid_TerrainEvent)
     if (TerrainEvent__sinit != 0) then return 0
     TerrainEvent__sinit := 1
-    AllBinaryEventObject__clinit()
+    try
+        AllBinaryEventObject__clinit()
+    catch jx_clinit
+        TerrainEvent__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TerrainEvent__initFields = (this_v) ->
     TerrainEvent__uset_basicTerrainInfo(this_v, BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO())
-    if (jexc != 0) then return 0
     return 0
     0
 TerrainEvent__init_1 = (this_v, p_basicTerrainInfo) ->
     l_basicTerrainInfo = p_basicTerrainInfo
     AllBinaryEventObject__init_1(this_v, l_basicTerrainInfo)
-    if (jexc != 0) then return 0
     TerrainEvent__initFields(this_v)
-    jm_setBasicTerrainInfo_1__hO(this_v, TerrainEvent__uget_basicTerrainInfo(this_v))
-    if (jexc != 0) then return 0
+    jm_setBasicTerrainInfo_1__hO__xBasicTerrainInfo(this_v, TerrainEvent__uget_basicTerrainInfo(this_v))
     return 0
     0
 TerrainEvent__new_1 = (p_basicTerrainInfo) ->
     TerrainEvent__clinit()
     this_v = jnew(jcid_TerrainEvent, jsize_TerrainEvent)
     TerrainEvent__init_1(this_v, p_basicTerrainInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
 TerrainEvent__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_6262a9557176bbeb")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_5b15767b3f1437dd")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_toString_0(TerrainEvent__uget_basicTerrainInfo(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0
@@ -60,12 +57,12 @@ TerrainEvent__m_getBasicTerrainInfo_0 = (this_v) ->
     return TerrainEvent__uget_basicTerrainInfo(this_v)
     return 0
     0
-TerrainEvent__m_setBasicTerrainInfo_1__pO = (this_v, p_basicTerrainInfo) ->
+TerrainEvent__m_setBasicTerrainInfo_1__pO__xBasicTerrainInfo = (this_v, p_basicTerrainInfo) ->
     l_basicTerrainInfo = p_basicTerrainInfo
     TerrainEvent__uset_basicTerrainInfo(this_v, l_basicTerrainInfo)
     return 0
     0
-TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO = (this_v, p_basicTerrainInfo) ->
+TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO__xBasicTerrainInfo = (this_v, p_basicTerrainInfo) ->
     l_basicTerrainInfo = p_basicTerrainInfo
     TerrainEvent__uset_basicTerrainInfo(this_v, l_basicTerrainInfo)
     return 0

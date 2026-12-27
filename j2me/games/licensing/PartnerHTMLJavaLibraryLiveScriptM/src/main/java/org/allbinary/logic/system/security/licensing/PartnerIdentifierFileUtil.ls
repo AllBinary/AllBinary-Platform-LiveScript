@@ -28,29 +28,30 @@ PartnerIdentifierFileUtil__sset_instance = (v) ->
     return v
     0
 PartnerIdentifierFileUtil__clinit = ->
+    if (PartnerIdentifierFileUtil__sinit == 2) then return jr_clinitErroneous(jcid_PartnerIdentifierFileUtil)
     if (PartnerIdentifierFileUtil__sinit != 0) then return 0
     PartnerIdentifierFileUtil__sinit := 1
-    Object__clinit()
-    PartnerIdentifierFileUtil__sv_instance := PartnerIdentifierFileUtil__new_0()
+    try
+        Object__clinit()
+        PartnerIdentifierFileUtil__sv_instance := PartnerIdentifierFileUtil__new_0()
+    catch jx_clinit
+        PartnerIdentifierFileUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PartnerIdentifierFileUtil__initFields = (this_v) ->
     PartnerIdentifierFileUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PartnerIdentifierFileUtil__uset_FILE_NAME(this_v, jr_str(jr_lit("jls_d68f4dbb109061ca")))
-    if (jexc != 0) then return 0
     return 0
     0
 PartnerIdentifierFileUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PartnerIdentifierFileUtil__initFields(this_v)
     0
 PartnerIdentifierFileUtil__new_0 = ->
     PartnerIdentifierFileUtil__clinit()
     this_v = jnew(jcid_PartnerIdentifierFileUtil, jsize_PartnerIdentifierFileUtil)
     PartnerIdentifierFileUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PartnerIdentifierFileUtil__s_getInstance_0 = ->
@@ -59,22 +60,21 @@ PartnerIdentifierFileUtil__s_getInstance_0 = ->
     return 0
     0
 PartnerIdentifierFileUtil__m_get_0 = (this_v) ->
-    loop
-        l_resourceUtil = ResourceUtil__s_getInstance_0()
-        if (jexc != 0) then break
-        l_partnerString = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        if (jexc != 0) then break
-        return l_partnerString
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_resourceUtil = ResourceUtil__s_getInstance_0()
+            l_partnerString = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            return l_partnerString
+            break
+    catch jx_N68678
+        jr_caught(jx_N68678)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSU(PartnerIdentifierFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET(l_commonStrings), l_e)
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PartnerIdentifierFileUtil_String_Exception(PartnerIdentifierFileUtil__uget_logUtil(this_v), jgetf_EXCEPTION(l_commonStrings), this_v, jgetf_GET(l_commonStrings), l_e)
         return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

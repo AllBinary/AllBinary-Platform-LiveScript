@@ -18,9 +18,14 @@
 # jfield SecuredNativeLibraryHelperWrapper securedNativeLibraryInterface
 SecuredNativeLibraryHelperWrapper__sinit = 0
 SecuredNativeLibraryHelperWrapper__clinit = ->
+    if (SecuredNativeLibraryHelperWrapper__sinit == 2) then return jr_clinitErroneous(jcid_SecuredNativeLibraryHelperWrapper)
     if (SecuredNativeLibraryHelperWrapper__sinit != 0) then return 0
     SecuredNativeLibraryHelperWrapper__sinit := 1
-    NativeLibraryHelperWrapper__clinit()
+    try
+        NativeLibraryHelperWrapper__clinit()
+    catch jx_clinit
+        SecuredNativeLibraryHelperWrapper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SecuredNativeLibraryHelperWrapper__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SecuredNativeLibraryHelperWrapper__initFields = (this_v) ->
 SecuredNativeLibraryHelperWrapper__init_1 = (this_v, p_securedNativeLibraryInterface) ->
     l_securedNativeLibraryInterface = p_securedNativeLibraryInterface
     NativeLibraryHelperWrapper__init_1(this_v, jm_getLibraryName_0(l_securedNativeLibraryInterface))
-    if (jexc != 0) then return 0
     SecuredNativeLibraryHelperWrapper__initFields(this_v)
     SecuredNativeLibraryHelperWrapper__uset_securedNativeLibraryInterface(this_v, l_securedNativeLibraryInterface)
     return 0
@@ -38,12 +42,11 @@ SecuredNativeLibraryHelperWrapper__new_1 = (p_securedNativeLibraryInterface) ->
     SecuredNativeLibraryHelperWrapper__clinit()
     this_v = jnew(jcid_SecuredNativeLibraryHelperWrapper, jsize_SecuredNativeLibraryHelperWrapper)
     SecuredNativeLibraryHelperWrapper__init_1(this_v, p_securedNativeLibraryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-SecuredNativeLibraryHelperWrapper__m_unlock_1__pO = (this_v, p_abeClientInformation) ->
+SecuredNativeLibraryHelperWrapper__m_unlock_1__pO__xAbeClientInformationInterface = (this_v, p_abeClientInformation) ->
     l_abeClientInformation = p_abeClientInformation
-    return jm_unlock_1__hS(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this_v), jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this_v))))
+    return jm_unlock_1__hS(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this_v), jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0(), l_abeClientInformation, jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface(this_v))))
     return 0
     0
 

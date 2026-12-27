@@ -17,9 +17,14 @@
 # jclass AbFileItemFactory extends DefaultFileItemFactory
 AbFileItemFactory__sinit = 0
 AbFileItemFactory__clinit = ->
+    if (AbFileItemFactory__sinit == 2) then return jr_clinitErroneous(jcid_AbFileItemFactory)
     if (AbFileItemFactory__sinit != 0) then return 0
     AbFileItemFactory__sinit := 1
-    DefaultFileItemFactory__clinit()
+    try
+        DefaultFileItemFactory__clinit()
+    catch jx_clinit
+        AbFileItemFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbFileItemFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AbFileItemFactory__initFields = (this_v) ->
     0
 AbFileItemFactory__init_0 = (this_v) ->
     DefaultFileItemFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     AbFileItemFactory__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ AbFileItemFactory__new_0 = ->
     AbFileItemFactory__clinit()
     this_v = jnew(jcid_AbFileItemFactory, jsize_AbFileItemFactory)
     AbFileItemFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

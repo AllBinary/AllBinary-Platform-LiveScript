@@ -17,9 +17,14 @@
 # jclass JNDIUtil extends Object
 JNDIUtil__sinit = 0
 JNDIUtil__clinit = ->
+    if (JNDIUtil__sinit == 2) then return jr_clinitErroneous(jcid_JNDIUtil)
     if (JNDIUtil__sinit != 0) then return 0
     JNDIUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        JNDIUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 JNDIUtil__initFields = (this_v) ->
@@ -27,14 +32,12 @@ JNDIUtil__initFields = (this_v) ->
     0
 JNDIUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return JNDIUtil__initFields(this_v)
     0
 JNDIUtil__new_0 = ->
     JNDIUtil__clinit()
     this_v = jnew(jcid_JNDIUtil, jsize_JNDIUtil)
     JNDIUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

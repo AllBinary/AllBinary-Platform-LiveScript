@@ -37,11 +37,16 @@ StoreTagWorkFlowHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 StoreTagWorkFlowHelperFactory__clinit = ->
+    if (StoreTagWorkFlowHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_StoreTagWorkFlowHelperFactory)
     if (StoreTagWorkFlowHelperFactory__sinit != 0) then return 0
     StoreTagWorkFlowHelperFactory__sinit := 1
-    Object__clinit()
-    StoreTagWorkFlowHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_7eae6018518ce876"))
-    StoreTagWorkFlowHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7f1bf2d9572a6d1a"))
+    try
+        Object__clinit()
+        StoreTagWorkFlowHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_7eae6018518ce876"))
+        StoreTagWorkFlowHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_7f1bf2d9572a6d1a"))
+    catch jx_clinit
+        StoreTagWorkFlowHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreTagWorkFlowHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StoreTagWorkFlowHelperFactory__initFields = (this_v) ->
     0
 StoreTagWorkFlowHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreTagWorkFlowHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,13 +61,12 @@ StoreTagWorkFlowHelperFactory__new_0 = ->
     StoreTagWorkFlowHelperFactory__clinit()
     this_v = jnew(jcid_StoreTagWorkFlowHelperFactory, jsize_StoreTagWorkFlowHelperFactory)
     StoreTagWorkFlowHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = (this_v, p_propertiesHashMap, p_pageContext) ->
+StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_propertiesHashMap, p_pageContext) ->
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME(this_v), StoreTagWorkFlowHelperFactory__uget_CLASSNAME(this_v), l_propertiesHashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME(this_v), StoreTagWorkFlowHelperFactory__uget_CLASSNAME(this_v), l_propertiesHashMap, l_pageContext)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

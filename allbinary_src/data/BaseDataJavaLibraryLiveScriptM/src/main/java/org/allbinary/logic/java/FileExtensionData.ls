@@ -28,17 +28,20 @@ FileExtensionData__sset_instance = (v) ->
     return v
     0
 FileExtensionData__clinit = ->
+    if (FileExtensionData__sinit == 2) then return jr_clinitErroneous(jcid_FileExtensionData)
     if (FileExtensionData__sinit != 0) then return 0
     FileExtensionData__sinit := 1
-    Object__clinit()
-    FileExtensionData__sv_instance := FileExtensionData__new_0()
+    try
+        Object__clinit()
+        FileExtensionData__sv_instance := FileExtensionData__new_0()
+    catch jx_clinit
+        FileExtensionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FileExtensionData__initFields = (this_v) ->
     FileExtensionData__uset_DOT_JAVA_SOURCE(this_v, jr_str(jr_lit("jls_9276f6e90c8cb264")))
-    if (jexc != 0) then return 0
     FileExtensionData__uset_JAVA_SOURCE(this_v, jr_str(jr_lit("jls_2019a092cb3e0a06")))
-    if (jexc != 0) then return 0
     return 0
     0
 FileExtensionData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ FileExtensionData__s_getInstance_0 = ->
     0
 FileExtensionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FileExtensionData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ FileExtensionData__new_0 = ->
     FileExtensionData__clinit()
     this_v = jnew(jcid_FileExtensionData, jsize_FileExtensionData)
     FileExtensionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

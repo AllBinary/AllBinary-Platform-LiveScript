@@ -18,20 +18,23 @@
 # jfield NativeLibraryClassLoader message
 NativeLibraryClassLoader__sinit = 0
 NativeLibraryClassLoader__clinit = ->
+    if (NativeLibraryClassLoader__sinit == 2) then return jr_clinitErroneous(jcid_NativeLibraryClassLoader)
     if (NativeLibraryClassLoader__sinit != 0) then return 0
     NativeLibraryClassLoader__sinit := 1
-    ClassLoader__clinit()
+    try
+        ClassLoader__clinit()
+    catch jx_clinit
+        NativeLibraryClassLoader__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NativeLibraryClassLoader__initFields = (this_v) ->
     NativeLibraryClassLoader__uset_message(this_v, jr_str(jr_lit("jls_116f47ace1f3169c")))
-    if (jexc != 0) then return 0
     return 0
     0
 NativeLibraryClassLoader__init_1 = (this_v, p_parent) ->
     l_parent = p_parent
     ClassLoader__init_1(this_v, l_parent)
-    if (jexc != 0) then return 0
     NativeLibraryClassLoader__initFields(this_v)
     return 0
     0
@@ -39,7 +42,6 @@ NativeLibraryClassLoader__new_1 = (p_parent) ->
     NativeLibraryClassLoader__clinit()
     this_v = jnew(jcid_NativeLibraryClassLoader, jsize_NativeLibraryClassLoader)
     NativeLibraryClassLoader__init_1(this_v, p_parent)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

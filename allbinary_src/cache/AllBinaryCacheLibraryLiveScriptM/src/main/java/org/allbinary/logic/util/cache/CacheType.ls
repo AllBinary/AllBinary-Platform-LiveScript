@@ -18,9 +18,14 @@
 # jfield CacheType vendor type
 CacheType__sinit = 0
 CacheType__clinit = ->
+    if (CacheType__sinit == 2) then return jr_clinitErroneous(jcid_CacheType)
     if (CacheType__sinit != 0) then return 0
     CacheType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CacheType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CacheType__initFields = (this_v) ->
@@ -30,7 +35,6 @@ CacheType__init_2 = (this_v, p_vendor, p_type) ->
     l_vendor = p_vendor
     l_type = p_type
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CacheType__initFields(this_v)
     CacheType__uset_vendor(this_v, l_vendor)
     CacheType__uset_type(this_v, l_type)
@@ -40,7 +44,6 @@ CacheType__new_2 = (p_vendor, p_type) ->
     CacheType__clinit()
     this_v = jnew(jcid_CacheType, jsize_CacheType)
     CacheType__init_2(this_v, p_vendor, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
 CacheType__m_getVendor_0 = (this_v) ->
@@ -53,15 +56,10 @@ CacheType__m_getType_0 = (this_v) ->
     0
 CacheType__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_fd3a0b9b387cdf1c")))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getVendor_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getVendor_0(this_v))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0af29f8e15d2fad5")))
-    if (jexc != 0) then return 0
-    jm_append_1(l_stringBuffer, jr_strOf(jm_getType_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_getType_0(this_v))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

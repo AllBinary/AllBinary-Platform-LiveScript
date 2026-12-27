@@ -27,10 +27,15 @@ TouchButtonsBuilderFactory__sset_NO_TOUCH_BUTTON_BUILDER_FACTORY = (v) ->
     return v
     0
 TouchButtonsBuilderFactory__clinit = ->
+    if (TouchButtonsBuilderFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonsBuilderFactory)
     if (TouchButtonsBuilderFactory__sinit != 0) then return 0
     TouchButtonsBuilderFactory__sinit := 1
-    Object__clinit()
-    TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY := TouchButtonsBuilderFactory__new_0()
+    try
+        Object__clinit()
+        TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY := TouchButtonsBuilderFactory__new_0()
+    catch jx_clinit
+        TouchButtonsBuilderFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonsBuilderFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ TouchButtonsBuilderFactory__initFields = (this_v) ->
     0
 TouchButtonsBuilderFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TouchButtonsBuilderFactory__initFields(this_v)
     0
 TouchButtonsBuilderFactory__new_0 = ->
     TouchButtonsBuilderFactory__clinit()
     this_v = jnew(jcid_TouchButtonsBuilderFactory, jsize_TouchButtonsBuilderFactory)
     TouchButtonsBuilderFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TouchButtonsBuilderFactory__m_getInstance_0 = (this_v) ->

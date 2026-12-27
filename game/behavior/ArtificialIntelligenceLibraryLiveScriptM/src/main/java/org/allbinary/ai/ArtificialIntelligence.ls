@@ -37,11 +37,16 @@ ArtificialIntelligence__sset_instance = (v) ->
     return v
     0
 ArtificialIntelligence__clinit = ->
+    if (ArtificialIntelligence__sinit == 2) then return jr_clinitErroneous(jcid_ArtificialIntelligence)
     if (ArtificialIntelligence__sinit != 0) then return 0
     ArtificialIntelligence__sinit := 1
-    Object__clinit()
-    ArtificialIntelligence__sv_AI_ID := 2
-    ArtificialIntelligence__sv_instance := ArtificialIntelligence__new_0()
+    try
+        Object__clinit()
+        ArtificialIntelligence__sv_AI_ID := 2
+        ArtificialIntelligence__sv_instance := ArtificialIntelligence__new_0()
+    catch jx_clinit
+        ArtificialIntelligence__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ArtificialIntelligence__initFields = (this_v) ->
@@ -54,7 +59,6 @@ ArtificialIntelligence__s_getInstance_0 = ->
     0
 ArtificialIntelligence__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ArtificialIntelligence__initFields(this_v)
     return 0
     0
@@ -62,10 +66,9 @@ ArtificialIntelligence__new_0 = ->
     ArtificialIntelligence__clinit()
     this_v = jnew(jcid_ArtificialIntelligence, jsize_ArtificialIntelligence)
     ArtificialIntelligence__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ArtificialIntelligence__m_processAI_1__pO = (this_v, p_layerManager) ->
+ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_layerManager) ->
     l_layerManager = p_layerManager
     return 0
     0

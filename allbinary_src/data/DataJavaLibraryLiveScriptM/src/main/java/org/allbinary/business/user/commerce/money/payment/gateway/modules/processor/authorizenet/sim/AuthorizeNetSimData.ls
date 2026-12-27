@@ -177,25 +177,30 @@ AuthorizeNetSimData__sset_X_RELAY_URL = (v) ->
     return v
     0
 AuthorizeNetSimData__clinit = ->
+    if (AuthorizeNetSimData__sinit == 2) then return jr_clinitErroneous(jcid_AuthorizeNetSimData)
     if (AuthorizeNetSimData__sinit != 0) then return 0
     AuthorizeNetSimData__sinit := 1
-    Object__clinit()
-    AuthorizeNetSimData__sv_X_FP_HASH := jr_str(jr_lit("jls_391068cd5f87834c"))
-    AuthorizeNetSimData__sv_X_FP_SEQUENCE := jr_str(jr_lit("jls_438a206a5ce77ddd"))
-    AuthorizeNetSimData__sv_X_FP_TIMESTAMP := jr_str(jr_lit("jls_76e352b8ab93d54c"))
-    AuthorizeNetSimData__sv_X_SHOW_FORM := jr_str(jr_lit("jls_524c4864586b8cc0"))
-    AuthorizeNetSimData__sv_X_HEADER_HTML_PAYMENT_FORM := jr_str(jr_lit("jls_f9eba166393c367e"))
-    AuthorizeNetSimData__sv_X_FOOTER_HTML_PAYMENT_FORM := jr_str(jr_lit("jls_a14e8e3a12f6ac8f"))
-    AuthorizeNetSimData__sv_X_HEADER_HTML_RECEIPT := jr_str(jr_lit("jls_5102e6201d950b10"))
-    AuthorizeNetSimData__sv_X_FOOTER_HTML_RECEIPT := jr_str(jr_lit("jls_82e4fd1d44e63569"))
-    AuthorizeNetSimData__sv_X_RECEIPT_LINK_TEXT := jr_str(jr_lit("jls_8828dfcc199de67f"))
-    AuthorizeNetSimData__sv_X_RECEIPT_LINK_URL := jr_str(jr_lit("jls_e8686a3d4f32b7c0"))
-    AuthorizeNetSimData__sv_X_LOGO_URL := jr_str(jr_lit("jls_3fc4427b2957f3f8"))
-    AuthorizeNetSimData__sv_X_BACKGROUND_URL := jr_str(jr_lit("jls_48723fdcb9a380e4"))
-    AuthorizeNetSimData__sv_X_COLOR_BACKGROUND := jr_str(jr_lit("jls_13100d5974f1d280"))
-    AuthorizeNetSimData__sv_X_COLOR_LINK := jr_str(jr_lit("jls_1326bb011bc37c07"))
-    AuthorizeNetSimData__sv_X_COLOR_TEXT := jr_str(jr_lit("jls_6cc591e40f5b2120"))
-    AuthorizeNetSimData__sv_X_RELAY_URL := jr_str(jr_lit("jls_818d7f2846ea6196"))
+    try
+        Object__clinit()
+        AuthorizeNetSimData__sv_X_FP_HASH := jr_str(jr_lit("jls_391068cd5f87834c"))
+        AuthorizeNetSimData__sv_X_FP_SEQUENCE := jr_str(jr_lit("jls_438a206a5ce77ddd"))
+        AuthorizeNetSimData__sv_X_FP_TIMESTAMP := jr_str(jr_lit("jls_76e352b8ab93d54c"))
+        AuthorizeNetSimData__sv_X_SHOW_FORM := jr_str(jr_lit("jls_524c4864586b8cc0"))
+        AuthorizeNetSimData__sv_X_HEADER_HTML_PAYMENT_FORM := jr_str(jr_lit("jls_f9eba166393c367e"))
+        AuthorizeNetSimData__sv_X_FOOTER_HTML_PAYMENT_FORM := jr_str(jr_lit("jls_a14e8e3a12f6ac8f"))
+        AuthorizeNetSimData__sv_X_HEADER_HTML_RECEIPT := jr_str(jr_lit("jls_5102e6201d950b10"))
+        AuthorizeNetSimData__sv_X_FOOTER_HTML_RECEIPT := jr_str(jr_lit("jls_82e4fd1d44e63569"))
+        AuthorizeNetSimData__sv_X_RECEIPT_LINK_TEXT := jr_str(jr_lit("jls_8828dfcc199de67f"))
+        AuthorizeNetSimData__sv_X_RECEIPT_LINK_URL := jr_str(jr_lit("jls_e8686a3d4f32b7c0"))
+        AuthorizeNetSimData__sv_X_LOGO_URL := jr_str(jr_lit("jls_3fc4427b2957f3f8"))
+        AuthorizeNetSimData__sv_X_BACKGROUND_URL := jr_str(jr_lit("jls_48723fdcb9a380e4"))
+        AuthorizeNetSimData__sv_X_COLOR_BACKGROUND := jr_str(jr_lit("jls_13100d5974f1d280"))
+        AuthorizeNetSimData__sv_X_COLOR_LINK := jr_str(jr_lit("jls_1326bb011bc37c07"))
+        AuthorizeNetSimData__sv_X_COLOR_TEXT := jr_str(jr_lit("jls_6cc591e40f5b2120"))
+        AuthorizeNetSimData__sv_X_RELAY_URL := jr_str(jr_lit("jls_818d7f2846ea6196"))
+    catch jx_clinit
+        AuthorizeNetSimData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthorizeNetSimData__initFields = (this_v) ->
@@ -203,7 +208,6 @@ AuthorizeNetSimData__initFields = (this_v) ->
     0
 AuthorizeNetSimData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthorizeNetSimData__initFields(this_v)
     return 0
     0
@@ -211,7 +215,6 @@ AuthorizeNetSimData__new_0 = ->
     AuthorizeNetSimData__clinit()
     this_v = jnew(jcid_AuthorizeNetSimData, jsize_AuthorizeNetSimData)
     AuthorizeNetSimData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

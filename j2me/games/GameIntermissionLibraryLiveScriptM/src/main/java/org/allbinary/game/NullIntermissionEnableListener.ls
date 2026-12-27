@@ -27,10 +27,15 @@ NullIntermissionEnableListener__sset_SINGLETON = (v) ->
     return v
     0
 NullIntermissionEnableListener__clinit = ->
+    if (NullIntermissionEnableListener__sinit == 2) then return jr_clinitErroneous(jcid_NullIntermissionEnableListener)
     if (NullIntermissionEnableListener__sinit != 0) then return 0
     NullIntermissionEnableListener__sinit := 1
-    Object__clinit()
-    NullIntermissionEnableListener__sv_SINGLETON := NullIntermissionEnableListener__new_0()
+    try
+        Object__clinit()
+        NullIntermissionEnableListener__sv_SINGLETON := NullIntermissionEnableListener__new_0()
+    catch jx_clinit
+        NullIntermissionEnableListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullIntermissionEnableListener__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NullIntermissionEnableListener__s_getInstance_0 = ->
     0
 NullIntermissionEnableListener__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     NullIntermissionEnableListener__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ NullIntermissionEnableListener__new_0 = ->
     NullIntermissionEnableListener__clinit()
     this_v = jnew(jcid_NullIntermissionEnableListener, jsize_NullIntermissionEnableListener)
     NullIntermissionEnableListener__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullIntermissionEnableListener__m_notifyIntermission_1__pZ = (this_v, p_enable) ->

@@ -47,12 +47,17 @@ GenericProfileActionScriptInputData__sset_DELAY = (v) ->
     return v
     0
 GenericProfileActionScriptInputData__clinit = ->
+    if (GenericProfileActionScriptInputData__sinit == 2) then return jr_clinitErroneous(jcid_GenericProfileActionScriptInputData)
     if (GenericProfileActionScriptInputData__sinit != 0) then return 0
     GenericProfileActionScriptInputData__sinit := 1
-    Object__clinit()
-    GenericProfileActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_6eee8519e9266a31"))
-    GenericProfileActionScriptInputData__sv_TYPE := jr_str(jr_lit("jls_d31965eeb2d40acd"))
-    GenericProfileActionScriptInputData__sv_DELAY := jr_str(jr_lit("jls_a70ffaaf7fcfcb02"))
+    try
+        Object__clinit()
+        GenericProfileActionScriptInputData__sv_NAME := jr_str(jr_lit("jls_6eee8519e9266a31"))
+        GenericProfileActionScriptInputData__sv_TYPE := jr_str(jr_lit("jls_d31965eeb2d40acd"))
+        GenericProfileActionScriptInputData__sv_DELAY := jr_str(jr_lit("jls_a70ffaaf7fcfcb02"))
+    catch jx_clinit
+        GenericProfileActionScriptInputData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GenericProfileActionScriptInputData__initFields = (this_v) ->
@@ -60,7 +65,6 @@ GenericProfileActionScriptInputData__initFields = (this_v) ->
     0
 GenericProfileActionScriptInputData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GenericProfileActionScriptInputData__initFields(this_v)
     return 0
     0
@@ -68,7 +72,6 @@ GenericProfileActionScriptInputData__new_0 = ->
     GenericProfileActionScriptInputData__clinit()
     this_v = jnew(jcid_GenericProfileActionScriptInputData, jsize_GenericProfileActionScriptInputData)
     GenericProfileActionScriptInputData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

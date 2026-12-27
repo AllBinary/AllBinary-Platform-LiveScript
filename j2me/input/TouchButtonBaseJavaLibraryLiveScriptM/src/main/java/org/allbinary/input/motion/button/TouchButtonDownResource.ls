@@ -27,10 +27,15 @@ TouchButtonDownResource__sset_instance = (v) ->
     return v
     0
 TouchButtonDownResource__clinit = ->
+    if (TouchButtonDownResource__sinit == 2) then return jr_clinitErroneous(jcid_TouchButtonDownResource)
     if (TouchButtonDownResource__sinit != 0) then return 0
     TouchButtonDownResource__sinit := 1
-    TouchButtonResource__clinit()
-    TouchButtonDownResource__sv_instance := TouchButtonDownResource__new_0()
+    try
+        TouchButtonResource__clinit()
+        TouchButtonDownResource__sv_instance := TouchButtonDownResource__new_0()
+    catch jx_clinit
+        TouchButtonDownResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchButtonDownResource__initFields = (this_v) ->
@@ -43,7 +48,6 @@ TouchButtonDownResource__s_getInstance_0 = ->
     0
 TouchButtonDownResource__init_0 = (this_v) ->
     TouchButtonResource__init_2(this_v, jr_str(jr_lit("jls_8dd6f4f89a6afefd")), jr_str(jr_lit("jls_f8aca134de99d619")))
-    if (jexc != 0) then return 0
     TouchButtonDownResource__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ TouchButtonDownResource__new_0 = ->
     TouchButtonDownResource__clinit()
     this_v = jnew(jcid_TouchButtonDownResource, jsize_TouchButtonDownResource)
     TouchButtonDownResource__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,9 +18,14 @@
 # jfield StoreFrontOrdersHistoryStatisticsView storeFrontOrdersHistoryStatisticsInterface
 StoreFrontOrdersHistoryStatisticsView__sinit = 0
 StoreFrontOrdersHistoryStatisticsView__clinit = ->
+    if (StoreFrontOrdersHistoryStatisticsView__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontOrdersHistoryStatisticsView)
     if (StoreFrontOrdersHistoryStatisticsView__sinit != 0) then return 0
     StoreFrontOrdersHistoryStatisticsView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        StoreFrontOrdersHistoryStatisticsView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontOrdersHistoryStatisticsView__initFields = (this_v) ->
@@ -29,7 +34,6 @@ StoreFrontOrdersHistoryStatisticsView__initFields = (this_v) ->
 StoreFrontOrdersHistoryStatisticsView__init_1 = (this_v, p_storeFrontOrdersHistoryStatisticsInterface) ->
     l_storeFrontOrdersHistoryStatisticsInterface = p_storeFrontOrdersHistoryStatisticsInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontOrdersHistoryStatisticsView__initFields(this_v)
     StoreFrontOrdersHistoryStatisticsView__uset_storeFrontOrdersHistoryStatisticsInterface(this_v, l_storeFrontOrdersHistoryStatisticsInterface)
     return 0
@@ -38,15 +42,12 @@ StoreFrontOrdersHistoryStatisticsView__new_1 = (p_storeFrontOrdersHistoryStatist
     StoreFrontOrdersHistoryStatisticsView__clinit()
     this_v = jnew(jcid_StoreFrontOrdersHistoryStatisticsView, jsize_StoreFrontOrdersHistoryStatisticsView)
     StoreFrontOrdersHistoryStatisticsView__init_1(this_v, p_storeFrontOrdersHistoryStatisticsInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = (this_v, p_document) ->
+StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     l_hashMap = jm_toHashMap_0(StoreFrontOrdersHistoryStatisticsView__uget_storeFrontOrdersHistoryStatisticsInterface(this_v))
-    if (jexc != 0) then return 0
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(StoreFrontOrdersHistoryStatisticsData__s_getInstance_0()), l_hashMap)
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(StoreFrontOrdersHistoryStatisticsData__s_getInstance_0()), l_hashMap)
     return l_node
     return 0
     0

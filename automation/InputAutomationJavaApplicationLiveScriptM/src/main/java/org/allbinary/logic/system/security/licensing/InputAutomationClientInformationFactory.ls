@@ -27,10 +27,15 @@ InputAutomationClientInformationFactory__sset_instance = (v) ->
     return v
     0
 InputAutomationClientInformationFactory__clinit = ->
+    if (InputAutomationClientInformationFactory__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationClientInformationFactory)
     if (InputAutomationClientInformationFactory__sinit != 0) then return 0
     InputAutomationClientInformationFactory__sinit := 1
-    Object__clinit()
-    InputAutomationClientInformationFactory__sv_instance := InputAutomationClientInformation__new_0()
+    try
+        Object__clinit()
+        InputAutomationClientInformationFactory__sv_instance := InputAutomationClientInformation__new_0()
+    catch jx_clinit
+        InputAutomationClientInformationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationClientInformationFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ InputAutomationClientInformationFactory__initFields = (this_v) ->
     0
 InputAutomationClientInformationFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InputAutomationClientInformationFactory__initFields(this_v)
     0
 InputAutomationClientInformationFactory__new_0 = ->
     InputAutomationClientInformationFactory__clinit()
     this_v = jnew(jcid_InputAutomationClientInformationFactory, jsize_InputAutomationClientInformationFactory)
     InputAutomationClientInformationFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationClientInformationFactory__s_getInstance_0 = ->

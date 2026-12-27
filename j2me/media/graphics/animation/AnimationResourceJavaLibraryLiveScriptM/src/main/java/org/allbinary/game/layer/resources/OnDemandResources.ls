@@ -28,20 +28,23 @@ OnDemandResources__sset_NULL_ON_DEMAND_RESOURCES = (v) ->
     return v
     0
 OnDemandResources__clinit = ->
+    if (OnDemandResources__sinit == 2) then return jr_clinitErroneous(jcid_OnDemandResources)
     if (OnDemandResources__sinit != 0) then return 0
     OnDemandResources__sinit := 1
-    Object__clinit()
-    OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES := OnDemandResources__new_0()
+    try
+        Object__clinit()
+        OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES := OnDemandResources__new_0()
+    catch jx_clinit
+        OnDemandResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OnDemandResources__initFields = (this_v) ->
     OnDemandResources__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 OnDemandResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OnDemandResources__initFields(this_v)
     return 0
     0
@@ -49,7 +52,6 @@ OnDemandResources__new_0 = ->
     OnDemandResources__clinit()
     this_v = jnew(jcid_OnDemandResources, jsize_OnDemandResources)
     OnDemandResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OnDemandResources__m_waitFor_0 = (this_v) ->
@@ -58,7 +60,7 @@ OnDemandResources__m_waitFor_0 = (this_v) ->
 OnDemandResources__m_init_0 = (this_v) ->
     return 0
     0
-OnDemandResources__m_initAt_5__pOOISI = (this_v, p_imageCache, p_resourceAnimationInterfaceFactoryInterfaceFactory, p_portion, p_loadingString, p_index) ->
+OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int = (this_v, p_imageCache, p_resourceAnimationInterfaceFactoryInterfaceFactory, p_portion, p_loadingString, p_index) ->
     l_imageCache = p_imageCache
     l_resourceAnimationInterfaceFactoryInterfaceFactory = p_resourceAnimationInterfaceFactoryInterfaceFactory
     l_portion = p_portion

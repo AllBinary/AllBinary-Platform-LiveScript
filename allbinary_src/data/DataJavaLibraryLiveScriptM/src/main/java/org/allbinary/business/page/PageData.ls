@@ -28,15 +28,19 @@ PageData__sset_instance = (v) ->
     return v
     0
 PageData__clinit = ->
+    if (PageData__sinit == 2) then return jr_clinitErroneous(jcid_PageData)
     if (PageData__sinit != 0) then return 0
     PageData__sinit := 1
-    Object__clinit()
-    PageData__sv_instance := PageData__new_0()
+    try
+        Object__clinit()
+        PageData__sv_instance := PageData__new_0()
+    catch jx_clinit
+        PageData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PageData__initFields = (this_v) ->
     PageData__uset_NAME(this_v, jr_str(jr_lit("jls_d0c219b36941e386")))
-    if (jexc != 0) then return 0
     return 0
     0
 PageData__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ PageData__s_getInstance_0 = ->
     0
 PageData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PageData__initFields(this_v)
     return 0
     0
@@ -54,7 +57,6 @@ PageData__new_0 = ->
     PageData__clinit()
     this_v = jnew(jcid_PageData, jsize_PageData)
     PageData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ VertexAttributePointerVBOOpenGLProcessor__sset_instance = (v) ->
     return v
     0
 VertexAttributePointerVBOOpenGLProcessor__clinit = ->
+    if (VertexAttributePointerVBOOpenGLProcessor__sinit == 2) then return jr_clinitErroneous(jcid_VertexAttributePointerVBOOpenGLProcessor)
     if (VertexAttributePointerVBOOpenGLProcessor__sinit != 0) then return 0
     VertexAttributePointerVBOOpenGLProcessor__sinit := 1
-    ObjectThreedOpenGLProcessor__clinit()
-    VertexAttributePointerVBOOpenGLProcessor__sv_instance := VertexAttributePointerVBOOpenGLProcessor__new_0()
+    try
+        ObjectThreedOpenGLProcessor__clinit()
+        VertexAttributePointerVBOOpenGLProcessor__sv_instance := VertexAttributePointerVBOOpenGLProcessor__new_0()
+    catch jx_clinit
+        VertexAttributePointerVBOOpenGLProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 VertexAttributePointerVBOOpenGLProcessor__initFields = (this_v) ->
@@ -43,7 +48,6 @@ VertexAttributePointerVBOOpenGLProcessor__s_getInstance_0 = ->
     0
 VertexAttributePointerVBOOpenGLProcessor__init_0 = (this_v) ->
     ObjectThreedOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     VertexAttributePointerVBOOpenGLProcessor__initFields(this_v)
     return 0
     0
@@ -51,14 +55,12 @@ VertexAttributePointerVBOOpenGLProcessor__new_0 = ->
     VertexAttributePointerVBOOpenGLProcessor__clinit()
     this_v = jnew(jcid_VertexAttributePointerVBOOpenGLProcessor, jsize_VertexAttributePointerVBOOpenGLProcessor)
     VertexAttributePointerVBOOpenGLProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-VertexAttributePointerVBOOpenGLProcessor__m_process_2__pOO = (this_v, p_gl, p_anyType) ->
+VertexAttributePointerVBOOpenGLProcessor__m_process_2__pOO__xGL10_Any = (this_v, p_gl, p_anyType) ->
     l_gl = p_gl
     l_anyType = p_anyType
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

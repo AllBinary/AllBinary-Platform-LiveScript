@@ -28,42 +28,34 @@ OperatingSystems__sset_instance = (v) ->
     return v
     0
 OperatingSystems__clinit = ->
+    if (OperatingSystems__sinit == 2) then return jr_clinitErroneous(jcid_OperatingSystems)
     if (OperatingSystems__sinit != 0) then return 0
     OperatingSystems__sinit := 1
-    Object__clinit()
-    OperatingSystems__sv_instance := OperatingSystems__new_0()
+    try
+        Object__clinit()
+        OperatingSystems__sv_instance := OperatingSystems__new_0()
+    catch jx_clinit
+        OperatingSystems__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OperatingSystems__initFields = (this_v) ->
     OperatingSystems__uset_LINUX(this_v, jr_str(jr_lit("jls_e462e5208e7cbfcf")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS(this_v, jr_str(jr_lit("jls_edead761558370b1")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_SOLARIS(this_v, jr_str(jr_lit("jls_5fbef70094db99b8")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS2000(this_v, jr_str(jr_lit("jls_62674873b8b6ecd8")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS_NT(this_v, jr_str(jr_lit("jls_39266cb9950a5522")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS_10(this_v, jr_str(jr_lit("jls_90f89ff073f67adf")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS_11(this_v, jr_str(jr_lit("jls_bbe1811726b489be")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS_VISTA(this_v, jr_str(jr_lit("jls_4a27c7e631486205")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_WINDOWS_XP(this_v, jr_str(jr_lit("jls_bd4b7b0001d49616")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_ANDROID(this_v, OperatingSystems__uget_LINUX(this_v))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_HARMONY(this_v, jr_str(jr_lit("jls_2ebecd26f64bb8f2")))
-    if (jexc != 0) then return 0
     OperatingSystems__uset_unknownSpecificOSAllowed(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 OperatingSystems__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OperatingSystems__initFields(this_v)
     return 0
     0
@@ -71,7 +63,6 @@ OperatingSystems__new_0 = ->
     OperatingSystems__clinit()
     this_v = jnew(jcid_OperatingSystems, jsize_OperatingSystems)
     OperatingSystems__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OperatingSystems__m_isUnknownSpecificOSAllowed_0 = (this_v) ->

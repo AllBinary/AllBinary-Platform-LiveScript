@@ -37,11 +37,16 @@ StaticTileLayerIntoPositionViewPosition__sset_layer = (v) ->
     return v
     0
 StaticTileLayerIntoPositionViewPosition__clinit = ->
+    if (StaticTileLayerIntoPositionViewPosition__sinit == 2) then return jr_clinitErroneous(jcid_StaticTileLayerIntoPositionViewPosition)
     if (StaticTileLayerIntoPositionViewPosition__sinit != 0) then return 0
     StaticTileLayerIntoPositionViewPosition__sinit := 1
-    ViewPosition__clinit()
-    StaticTileLayerIntoPositionViewPosition__sv_tiledLayer := NullLayer__s_getInstance_0()
-    StaticTileLayerIntoPositionViewPosition__sv_layer := AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+    try
+        ViewPosition__clinit()
+        StaticTileLayerIntoPositionViewPosition__sv_tiledLayer := NullLayer__s_getInstance_0()
+        StaticTileLayerIntoPositionViewPosition__sv_layer := AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+    catch jx_clinit
+        StaticTileLayerIntoPositionViewPosition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StaticTileLayerIntoPositionViewPosition__initFields = (this_v) ->
@@ -49,7 +54,6 @@ StaticTileLayerIntoPositionViewPosition__initFields = (this_v) ->
     0
 StaticTileLayerIntoPositionViewPosition__init_0 = (this_v) ->
     ViewPosition__init_3(this_v, 0, 0, 0)
-    if (jexc != 0) then return 0
     StaticTileLayerIntoPositionViewPosition__initFields(this_v)
     return 0
     0
@@ -57,7 +61,6 @@ StaticTileLayerIntoPositionViewPosition__new_0 = ->
     StaticTileLayerIntoPositionViewPosition__clinit()
     this_v = jnew(jcid_StaticTileLayerIntoPositionViewPosition, jsize_StaticTileLayerIntoPositionViewPosition)
     StaticTileLayerIntoPositionViewPosition__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StaticTileLayerIntoPositionViewPosition__m_getX_0 = (this_v) ->

@@ -28,31 +28,31 @@ TextNotificationUtil__sset_instance = (v) ->
     return v
     0
 TextNotificationUtil__clinit = ->
+    if (TextNotificationUtil__sinit == 2) then return jr_clinitErroneous(jcid_TextNotificationUtil)
     if (TextNotificationUtil__sinit != 0) then return 0
     TextNotificationUtil__sinit := 1
-    Object__clinit()
-    TextNotificationUtil__sv_instance := TextNotificationUtil__new_0()
+    try
+        Object__clinit()
+        TextNotificationUtil__sv_instance := TextNotificationUtil__new_0()
+    catch jx_clinit
+        TextNotificationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TextNotificationUtil__initFields = (this_v) ->
     TextNotificationUtil__uset_TWO(this_v, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2))
-    if (jexc != 0) then return 0
     TextNotificationUtil__uset_FALSE(this_v, jgetf_FALSE(BooleanFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     TextNotificationUtil__uset_gameNotificationEventHandler(this_v, GameNotificationEventHandler__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TextNotificationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return TextNotificationUtil__initFields(this_v)
     0
 TextNotificationUtil__new_0 = ->
     TextNotificationUtil__clinit()
     this_v = jnew(jcid_TextNotificationUtil, jsize_TextNotificationUtil)
     TextNotificationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TextNotificationUtil__s_getInstance_0 = ->
@@ -62,34 +62,26 @@ TextNotificationUtil__s_getInstance_0 = ->
     0
 TextNotificationUtil__m_fireError_1__pS = (this_v, p_message) ->
     l_message = p_message
-    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xSound(PrimaryPlayerQueueFactory__s_getInstance_0(), ErrorSound__s_getInstance_0())
     jm_fire_1__hS(this_v, l_message)
-    if (jexc != 0) then return 0
     return 0
     0
 TextNotificationUtil__m_fireNew_1__pS = (this_v, p_message) ->
     l_message = p_message
-    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xSound(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
     jm_fire_1__hS(this_v, l_message)
-    if (jexc != 0) then return 0
     return 0
     0
 TextNotificationUtil__m_fireSuccess_1__pS = (this_v, p_message) ->
     l_message = p_message
-    jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xSound(PrimaryPlayerQueueFactory__s_getInstance_0(), SelectSound__s_getInstance_0())
     jm_fire_1__hS(this_v, l_message)
-    if (jexc != 0) then return 0
     return 0
     0
 TextNotificationUtil__m_fire_1__pS = (this_v, p_message) ->
     l_message = p_message
     l_gameNotificationEvent = GameNotificationEvent__new_5(this_v, l_message, TextNotificationUtil__uget_TWO(this_v), jgetf_RED(BasicColorFactory__s_getInstance_0()), TextNotificationUtil__uget_FALSE(this_v))
-    if (jexc != 0) then return 0
-    jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler(this_v), l_gameNotificationEvent)
-    if (jexc != 0) then return 0
+    jm_fireEvent_1__hO__xGameNotificationEvent(TextNotificationUtil__uget_gameNotificationEventHandler(this_v), l_gameNotificationEvent)
     return 0
     0
 

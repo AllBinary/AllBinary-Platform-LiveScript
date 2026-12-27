@@ -18,9 +18,14 @@
 # jfield BasicPaintablesCanvas paintableArray colorFillPaintable
 BasicPaintablesCanvas__sinit = 0
 BasicPaintablesCanvas__clinit = ->
+    if (BasicPaintablesCanvas__sinit == 2) then return jr_clinitErroneous(jcid_BasicPaintablesCanvas)
     if (BasicPaintablesCanvas__sinit != 0) then return 0
     BasicPaintablesCanvas__sinit := 1
-    GameCommandCanvas__clinit()
+    try
+        GameCommandCanvas__clinit()
+    catch jx_clinit
+        BasicPaintablesCanvas__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicPaintablesCanvas__initFields = (this_v) ->
@@ -32,37 +37,29 @@ BasicPaintablesCanvas__init_4 = (this_v, p_cmdListener, p_name, p_allBinaryGameL
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_paintableArray = p_paintableArray
     GameCommandCanvas__init_4(this_v, l_cmdListener, l_name, jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), jm_getForegroundBasicColor_0(l_allBinaryGameLayerManager))
-    if (jexc != 0) then return 0
     BasicPaintablesCanvas__initFields(this_v)
     BasicPaintablesCanvas__uset_paintableArray(this_v, l_paintableArray)
-    BasicPaintablesCanvas__uset_colorFillPaintable(this_v, jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0))
-    if (jexc != 0) then return 0
+    BasicPaintablesCanvas__uset_colorFillPaintable(this_v, jm_getInstance_2__hOZ__xBasicColor_boolean(ColorFillPaintableFactory__s_getInstance_0(), jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager), 0))
     return 0
     0
 BasicPaintablesCanvas__new_4 = (p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray) ->
     BasicPaintablesCanvas__clinit()
     this_v = jnew(jcid_BasicPaintablesCanvas, jsize_BasicPaintablesCanvas)
     BasicPaintablesCanvas__init_4(this_v, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicPaintablesCanvas__m_paint_1__pO = (this_v, p_graphics) ->
+BasicPaintablesCanvas__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable(this_v), l_graphics)
-    if (jexc != 0) then return 0
-    jm_setColor_1__hU(l_graphics, BasicPaintablesCanvas__uget_foregroundColor(this_v))
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(BasicPaintablesCanvas__uget_colorFillPaintable(this_v), l_graphics)
+    jm_setColor_1__hI(l_graphics, BasicPaintablesCanvas__uget_foregroundColor(this_v))
     l_index = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray(this_v)) - 1))
-    jfirst_N78999 = 1
+    jfirst_N79215 = 1
     loop
-        if (!(jfirst_N78999 != 0)) then l_index = ji((l_index - 1))
-        jfirst_N78999 = 0
+        if (!(jfirst_N79215 != 0)) then l_index = ji((l_index - 1))
+        jfirst_N79215 = 0
         if (!((if (l_index >= 0) then 1 else 0) != 0)) then break
-        jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray(this_v), l_index), l_graphics)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    GameCommandCanvas__m_paint_1__hO(this_v, l_graphics)
-    if (jexc != 0) then return 0
+        jm_paint_1__hO__xGraphics(jr_aget(BasicPaintablesCanvas__uget_paintableArray(this_v), l_index), l_graphics)
+    GameCommandCanvas__m_paint_1__hO__xGraphics(this_v, l_graphics)
     return 0
     0
 

@@ -107,18 +107,23 @@ ColorAtActionScriptConditionData__sset_MAX_BLUE = (v) ->
     return v
     0
 ColorAtActionScriptConditionData__clinit = ->
+    if (ColorAtActionScriptConditionData__sinit == 2) then return jr_clinitErroneous(jcid_ColorAtActionScriptConditionData)
     if (ColorAtActionScriptConditionData__sinit != 0) then return 0
     ColorAtActionScriptConditionData__sinit := 1
-    Object__clinit()
-    ColorAtActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_99169b9aa0fb0797"))
-    ColorAtActionScriptConditionData__sv_LOCATION_X := jr_str(jr_lit("jls_3afecb6d8a7824d1"))
-    ColorAtActionScriptConditionData__sv_LOCATION_Y := jr_str(jr_lit("jls_d9c9ac86f54c1aaf"))
-    ColorAtActionScriptConditionData__sv_MIN_RED := jr_str(jr_lit("jls_ac08c50dfc013f05"))
-    ColorAtActionScriptConditionData__sv_MAX_RED := jr_str(jr_lit("jls_3ea4cfac80d00915"))
-    ColorAtActionScriptConditionData__sv_MIN_GREEN := jr_str(jr_lit("jls_545b25c29c5bddad"))
-    ColorAtActionScriptConditionData__sv_MAX_GREEN := jr_str(jr_lit("jls_534548e3fab8ba27"))
-    ColorAtActionScriptConditionData__sv_MIN_BLUE := jr_str(jr_lit("jls_ba042f5da7943ecc"))
-    ColorAtActionScriptConditionData__sv_MAX_BLUE := jr_str(jr_lit("jls_3d820a5c52f21604"))
+    try
+        Object__clinit()
+        ColorAtActionScriptConditionData__sv_NAME := jr_str(jr_lit("jls_99169b9aa0fb0797"))
+        ColorAtActionScriptConditionData__sv_LOCATION_X := jr_str(jr_lit("jls_3afecb6d8a7824d1"))
+        ColorAtActionScriptConditionData__sv_LOCATION_Y := jr_str(jr_lit("jls_d9c9ac86f54c1aaf"))
+        ColorAtActionScriptConditionData__sv_MIN_RED := jr_str(jr_lit("jls_ac08c50dfc013f05"))
+        ColorAtActionScriptConditionData__sv_MAX_RED := jr_str(jr_lit("jls_3ea4cfac80d00915"))
+        ColorAtActionScriptConditionData__sv_MIN_GREEN := jr_str(jr_lit("jls_545b25c29c5bddad"))
+        ColorAtActionScriptConditionData__sv_MAX_GREEN := jr_str(jr_lit("jls_534548e3fab8ba27"))
+        ColorAtActionScriptConditionData__sv_MIN_BLUE := jr_str(jr_lit("jls_ba042f5da7943ecc"))
+        ColorAtActionScriptConditionData__sv_MAX_BLUE := jr_str(jr_lit("jls_3d820a5c52f21604"))
+    catch jx_clinit
+        ColorAtActionScriptConditionData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ColorAtActionScriptConditionData__initFields = (this_v) ->
@@ -126,7 +131,6 @@ ColorAtActionScriptConditionData__initFields = (this_v) ->
     0
 ColorAtActionScriptConditionData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ColorAtActionScriptConditionData__initFields(this_v)
     return 0
     0
@@ -134,7 +138,6 @@ ColorAtActionScriptConditionData__new_0 = ->
     ColorAtActionScriptConditionData__clinit()
     this_v = jnew(jcid_ColorAtActionScriptConditionData, jsize_ColorAtActionScriptConditionData)
     ColorAtActionScriptConditionData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

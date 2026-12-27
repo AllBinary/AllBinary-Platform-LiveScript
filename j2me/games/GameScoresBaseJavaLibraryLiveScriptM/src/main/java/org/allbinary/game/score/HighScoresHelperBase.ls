@@ -18,42 +18,39 @@
 # jfield HighScoresHelperBase logUtil highScoresArrayP
 HighScoresHelperBase__sinit = 0
 HighScoresHelperBase__clinit = ->
+    if (HighScoresHelperBase__sinit == 2) then return jr_clinitErroneous(jcid_HighScoresHelperBase)
     if (HighScoresHelperBase__sinit != 0) then return 0
     HighScoresHelperBase__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HighScoresHelperBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HighScoresHelperBase__initFields = (this_v) ->
     HighScoresHelperBase__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     HighScoresHelperBase__uset_highScoresArrayP(this_v, jgetf_highScoresArray(LastFetchHighScoresFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 HighScoresHelperBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HighScoresHelperBase__initFields(this_v)
     0
 HighScoresHelperBase__new_0 = ->
     HighScoresHelperBase__clinit()
     this_v = jnew(jcid_HighScoresHelperBase, jsize_HighScoresHelperBase)
     HighScoresHelperBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-HighScoresHelperBase__m_setHighScoresArray_1__pA = (this_v, p_highScoresArrayP) ->
+HighScoresHelperBase__m_setHighScoresArray_1__pA__xHighScoresA = (this_v, p_highScoresArrayP) ->
     l_highScoresArrayP = p_highScoresArrayP
     if ((if (l_highScoresArrayP != 0) then 1 else 0) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(HighScoresHelperBase__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonStrings)), jr_alen(l_highScoresArrayP))), this_v, jr_str(jr_lit("jls_5ad080838834e5db")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_HighScoresHelperBase_String(HighScoresHelperBase__uget_logUtil(this_v), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonStrings)), jr_alen(l_highScoresArrayP))), this_v, jr_str(jr_lit("jls_5ad080838834e5db")))
     else
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(HighScoresHelperBase__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_5ad080838834e5db")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_HighScoresHelperBase_String(HighScoresHelperBase__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_5ad080838834e5db")))
     HighScoresHelperBase__uset_highScoresArrayP(this_v, l_highScoresArrayP)
     return 0
     0
@@ -63,10 +60,9 @@ HighScoresHelperBase__m_getNextHighScores_0 = (this_v) ->
     0
 HighScoresHelperBase__m_isAnyHighScores_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-HighScoresHelperBase__m_setSelectedHighScores_1__pO = (this_v, p_selectedHighScores) ->
+HighScoresHelperBase__m_setSelectedHighScores_1__pO__xHighScores = (this_v, p_selectedHighScores) ->
     l_selectedHighScores = p_selectedHighScores
     return 0
     0

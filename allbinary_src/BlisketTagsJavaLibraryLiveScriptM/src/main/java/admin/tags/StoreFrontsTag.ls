@@ -18,148 +18,134 @@
 # jfield StoreFrontsTag logUtil
 StoreFrontsTag__sinit = 0
 StoreFrontsTag__clinit = ->
+    if (StoreFrontsTag__sinit == 2) then return jr_clinitErroneous(jcid_StoreFrontsTag)
     if (StoreFrontsTag__sinit != 0) then return 0
     StoreFrontsTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        StoreFrontsTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 StoreFrontsTag__initFields = (this_v) ->
     StoreFrontsTag__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 StoreFrontsTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     StoreFrontsTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, StoreFrontsHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, StoreFrontsRequestHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xStoreFrontsHelperFactory(this_v, StoreFrontsHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xStoreFrontsRequestHelperFactory(this_v, StoreFrontsRequestHelperFactory__new_0())
     return 0
     0
 StoreFrontsTag__new_0 = ->
     StoreFrontsTag__clinit()
     this_v = jnew(jcid_StoreFrontsTag, jsize_StoreFrontsTag)
     StoreFrontsTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 StoreFrontsTag__m_generateSelect_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hUU(jm_getTagHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_927db673006642d7")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(jm_getTagHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
+            l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_927db673006642d7")), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N69835
+        jr_caught(jx_N69835)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9d95357f6e5e7630"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_215aa7a7d76c65c1")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFrontsTag_String_Exception(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_215aa7a7d76c65c1")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreFrontsTag__m_install_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hUU(jm_getTagRequestHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_75d6bff3d496373f")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(jm_getTagRequestHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
+            l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_75d6bff3d496373f")), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N70333
+        jr_caught(jx_N70333)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9d95357f6e5e7630"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_215aa7a7d76c65c1")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFrontsTag_String_Exception(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_215aa7a7d76c65c1")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreFrontsTag__m_sendStoreCreatedEmails_0 = (this_v) ->
-    loop
-        l_anyType = jm_getInstance_2__hUU(jm_getTagRequestHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
-        if (jexc != 0) then break
-        l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_5117019f6c3e9c7b")), 0)
-        if (jexc != 0) then break
-        l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            l_anyType = jm_getInstance_2__hOU(jm_getTagRequestHelperFactoryInterface_0(this_v), jm_getPropertiesHashMap_0(this_v), StoreFrontsTag__uget_pageContext(this_v))
+            l_method = jm_getMethod_2__hSN(jr_classNameOf(l_anyType), jr_str(jr_lit("jls_5117019f6c3e9c7b")), 0)
+            l_result = jm_invoke_2__hON(l_method, l_anyType, 0)
+            return l_result
+            break
+    catch jx_N70831
+        jr_caught(jx_N70831)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_d5037afa3376564b"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4882f8327f2c8ef6")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_StoreFrontsTag_String_Exception(StoreFrontsTag__uget_logUtil(this_v), jgetf_EXCEPTION(StoreFrontsTag__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_4882f8327f2c8ef6")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 StoreFrontsTag__m_doStartTag_0 = (this_v) ->
-    loop
-        if (jm_isEnabled_0(this_v) != 0)
-            if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
-                l_storeFrontData = StoreFrontData__s_getInstance_0()
-                if (jexc != 0) then break
-                if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_SELECT(l_storeFrontData)) == 0) then 1 else 0) != 0)
-                    jm_print_1(jm_getOut_0(StoreFrontsTag__uget_pageContext(this_v)), jr_strOf(jm_generateSelect_0(this_v)))
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSTALL(l_storeFrontData)) == 0) then 1 else 0) != 0)
-                    jm_put_2__hSU(jm_getPropertiesHashMap_0(this_v), jr_str(jr_lit("jls_ce8687863a7e9163")), jm_getCurrent_0(this_v))
-                    if (jexc != 0) then break
-                    jm_put_2__hSU(jm_getPropertiesHashMap_0(this_v), jr_str(jr_lit("jls_83e9748d5fd7eb3d")), jm_getTotal_0(this_v))
-                    if (jexc != 0) then break
-                    if ((if (jm_intValue_0(jm_getCurrent_0(this_v)) == jm_intValue_0(jm_getTotal_0(this_v))) then 1 else 0) != 0) then return TagSupport__sget_EVAL_BODY_INCLUDE()
-                    jm_install_0(this_v)
-                    if (jexc != 0) then break
-                else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSTALL_COMPLETE(l_storeFrontData)) == 0) then 1 else 0) != 0)
-                    jm_sendStoreCreatedEmails_0(this_v)
-                    if (jexc != 0) then break
-                else
-                    return TableTag__m_doStartTag_0(this_v)
-        return StoreFrontsTag__uget_SKIP_BODY(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_LicensingException)) != 0))
+    try
+        loop
+            if (jm_isEnabled_0(this_v) != 0)
+                if ((if (jm_getCommand_0(this_v) != 0) then 1 else 0) != 0)
+                    l_storeFrontData = StoreFrontData__s_getInstance_0()
+                    if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_SELECT(l_storeFrontData)) == 0) then 1 else 0) != 0)
+                        jm_print_1__hS(jm_getOut_0(StoreFrontsTag__uget_pageContext(this_v)), jm_generateSelect_0(this_v))
+                    else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSTALL(l_storeFrontData)) == 0) then 1 else 0) != 0)
+                        jm_put_2__hSO__xString_Integer(jm_getPropertiesHashMap_0(this_v), jr_str(jr_lit("jls_ce8687863a7e9163")), jm_getCurrent_0(this_v))
+                        jm_put_2__hSO__xString_Integer(jm_getPropertiesHashMap_0(this_v), jr_str(jr_lit("jls_83e9748d5fd7eb3d")), jm_getTotal_0(this_v))
+                        if ((if (jm_intValue_0(jm_getCurrent_0(this_v)) == jm_intValue_0(jm_getTotal_0(this_v))) then 1 else 0) != 0) then return TagSupport__sget_EVAL_BODY_INCLUDE()
+                        jm_install_0(this_v)
+                    else if ((if (jm_compareTo_1__hS(jm_getCommand_0(this_v), jgetf_INSTALL_COMPLETE(l_storeFrontData)) == 0) then 1 else 0) != 0)
+                        jm_sendStoreCreatedEmails_0(this_v)
+                    else
+                        return TableTag__m_doStartTag_0(this_v)
+            return StoreFrontsTag__uget_SKIP_BODY(this_v)
+            break
+    catch jx_N71329
+        jr_caught(jx_N71329)
+    if ((jexc != 0) && ((jr_catch(jcid_LicensingException) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(StoreFrontsTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUO(StoreFrontsTag__uget_pageContext(this_v), l_e)
         return StoreFrontsTag__uget_SKIP_BODY(this_v)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        AbResponseHandler__s_sendJspTagRedirect_2__hUU(StoreFrontsTag__uget_pageContext(this_v), l_e)
-        if (jexc != 0) then return 0
+        AbResponseHandler__s_sendJspTagRedirect_2__hUO(StoreFrontsTag__uget_pageContext(this_v), l_e)
         return StoreFrontsTag__uget_SKIP_BODY(this_v)
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

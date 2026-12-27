@@ -18,9 +18,14 @@
 # jfield ThemePropertiesView themeInterface
 ThemePropertiesView__sinit = 0
 ThemePropertiesView__clinit = ->
+    if (ThemePropertiesView__sinit == 2) then return jr_clinitErroneous(jcid_ThemePropertiesView)
     if (ThemePropertiesView__sinit != 0) then return 0
     ThemePropertiesView__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ThemePropertiesView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ThemePropertiesView__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ThemePropertiesView__initFields = (this_v) ->
 ThemePropertiesView__init_1 = (this_v, p_themeInterface) ->
     l_themeInterface = p_themeInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ThemePropertiesView__initFields(this_v)
     ThemePropertiesView__uset_themeInterface(this_v, l_themeInterface)
     return 0
@@ -38,13 +42,11 @@ ThemePropertiesView__new_1 = (p_themeInterface) ->
     ThemePropertiesView__clinit()
     this_v = jnew(jcid_ThemePropertiesView, jsize_ThemePropertiesView)
     ThemePropertiesView__init_1(this_v, p_themeInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-ThemePropertiesView__m_toXmlNode_1__pO = (this_v, p_document) ->
+ThemePropertiesView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSU(l_document, jgetf_NAME(ThemeData__s_getInstance_0()), jm_toHashMap_0(ThemePropertiesView__uget_themeInterface(this_v)))
-    if (jexc != 0) then return 0
+    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap(l_document, jgetf_NAME(ThemeData__s_getInstance_0()), jm_toHashMap_0(ThemePropertiesView__uget_themeInterface(this_v)))
     return l_node
     return 0
     0

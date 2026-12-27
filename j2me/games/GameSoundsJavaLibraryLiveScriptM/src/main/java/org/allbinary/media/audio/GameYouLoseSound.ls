@@ -27,10 +27,15 @@ GameYouLoseSound__sset_soundInterface = (v) ->
     return v
     0
 GameYouLoseSound__clinit = ->
+    if (GameYouLoseSound__sinit == 2) then return jr_clinitErroneous(jcid_GameYouLoseSound)
     if (GameYouLoseSound__sinit != 0) then return 0
     GameYouLoseSound__sinit := 1
-    CompositeSound__clinit()
-    GameYouLoseSound__sv_soundInterface := GameYouLoseSound__new_0()
+    try
+        CompositeSound__clinit()
+        GameYouLoseSound__sv_soundInterface := GameYouLoseSound__new_0()
+    catch jx_clinit
+        GameYouLoseSound__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameYouLoseSound__initFields = (this_v) ->
@@ -38,7 +43,6 @@ GameYouLoseSound__initFields = (this_v) ->
     0
 GameYouLoseSound__init_0 = (this_v) ->
     CompositeSound__init_1(this_v, jr_str(jr_lit("jls_c67e953b951445c0")))
-    if (jexc != 0) then return 0
     GameYouLoseSound__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ GameYouLoseSound__new_0 = ->
     GameYouLoseSound__clinit()
     this_v = jnew(jcid_GameYouLoseSound, jsize_GameYouLoseSound)
     GameYouLoseSound__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameYouLoseSound__s_getInstance_0 = ->

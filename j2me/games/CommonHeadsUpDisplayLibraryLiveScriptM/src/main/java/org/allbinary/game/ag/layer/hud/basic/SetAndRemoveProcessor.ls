@@ -18,9 +18,14 @@
 # jfield SetAndRemoveProcessor updateMeasurementProcessor
 SetAndRemoveProcessor__sinit = 0
 SetAndRemoveProcessor__clinit = ->
+    if (SetAndRemoveProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SetAndRemoveProcessor)
     if (SetAndRemoveProcessor__sinit != 0) then return 0
     SetAndRemoveProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        SetAndRemoveProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SetAndRemoveProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ SetAndRemoveProcessor__initFields = (this_v) ->
 SetAndRemoveProcessor__init_1 = (this_v, p_updateMeasurementProcessor) ->
     l_updateMeasurementProcessor = p_updateMeasurementProcessor
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     SetAndRemoveProcessor__initFields(this_v)
     SetAndRemoveProcessor__uset_updateMeasurementProcessor(this_v, l_updateMeasurementProcessor)
     return 0
@@ -38,12 +42,10 @@ SetAndRemoveProcessor__new_1 = (p_updateMeasurementProcessor) ->
     SetAndRemoveProcessor__clinit()
     this_v = jnew(jcid_SetAndRemoveProcessor, jsize_SetAndRemoveProcessor)
     SetAndRemoveProcessor__init_1(this_v, p_updateMeasurementProcessor)
-    if (jexc != 0) then return 0
     return this_v
     0
 SetAndRemoveProcessor__m_process_0 = (this_v) ->
     jm_setAndRemoveProcess_0(SetAndRemoveProcessor__uget_updateMeasurementProcessor(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

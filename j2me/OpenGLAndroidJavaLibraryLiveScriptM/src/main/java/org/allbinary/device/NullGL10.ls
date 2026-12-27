@@ -27,10 +27,15 @@ NullGL10__sset_NULL_GL10 = (v) ->
     return v
     0
 NullGL10__clinit = ->
+    if (NullGL10__sinit == 2) then return jr_clinitErroneous(jcid_NullGL10)
     if (NullGL10__sinit != 0) then return 0
     NullGL10__sinit := 1
-    Object__clinit()
-    NullGL10__sv_NULL_GL10 := NullGL10__new_0()
+    try
+        Object__clinit()
+        NullGL10__sv_NULL_GL10 := NullGL10__new_0()
+    catch jx_clinit
+        NullGL10__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullGL10__initFields = (this_v) ->
@@ -38,14 +43,12 @@ NullGL10__initFields = (this_v) ->
     0
 NullGL10__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullGL10__initFields(this_v)
     0
 NullGL10__new_0 = ->
     NullGL10__clinit()
     this_v = jnew(jcid_NullGL10, jsize_NullGL10)
     NullGL10__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullGL10__m_glActiveTexture_1__pI = (this_v, p_texture) ->
@@ -138,7 +141,7 @@ NullGL10__m_glColorMask_4__pZZZZ = (this_v, p_red, p_green, p_blue, p_alpha) ->
     return 0
     return 0
     0
-NullGL10__m_glColorPointer_4__pIIIO = (this_v, p_size, p_type, p_stride, p_pointer) ->
+NullGL10__m_glColorPointer_4__pIIIO__xint_int_int_Buffer = (this_v, p_size, p_type, p_stride, p_pointer) ->
     l_size = p_size
     l_type = p_type
     l_stride = p_stride
@@ -146,7 +149,7 @@ NullGL10__m_glColorPointer_4__pIIIO = (this_v, p_size, p_type, p_stride, p_point
     return 0
     return 0
     0
-NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO = (this_v, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data) ->
+NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO__xint_int_int_int_int_int_int_Buffer = (this_v, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data) ->
     l_target = p_target
     l_level = p_level
     l_internalformat = p_internalformat
@@ -158,7 +161,7 @@ NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO = (this_v, p_target, p_level, p_
     return 0
     return 0
     0
-NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO = (this_v, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data) ->
+NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = (this_v, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data) ->
     l_target = p_target
     l_level = p_level
     l_xoffset = p_xoffset
@@ -200,14 +203,14 @@ NullGL10__m_glCullFace_1__pI = (this_v, p_mode) ->
     return 0
     return 0
     0
-NullGL10__m_glDeleteTextures_3__pIAI = (this_v, p_n, p_textures, p_offset) ->
+NullGL10__m_glDeleteTextures_3__pIAI__xint_intA_int = (this_v, p_n, p_textures, p_offset) ->
     l_n = p_n
     l_textures = p_textures
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glDeleteTextures_2__pIO = (this_v, p_n, p_textures) ->
+NullGL10__m_glDeleteTextures_2__pIO__xint_IntBuffer = (this_v, p_n, p_textures) ->
     l_n = p_n
     l_textures = p_textures
     return 0
@@ -251,7 +254,7 @@ NullGL10__m_glDrawArrays_3__pIII = (this_v, p_mode, p_first, p_count) ->
     return 0
     return 0
     0
-NullGL10__m_glDrawElements_4__pIIIO = (this_v, p_mode, p_count, p_type, p_indices) ->
+NullGL10__m_glDrawElements_4__pIIIO__xint_int_int_Buffer = (this_v, p_mode, p_count, p_type, p_indices) ->
     l_mode = p_mode
     l_count = p_count
     l_type = p_type
@@ -283,14 +286,14 @@ NullGL10__m_glFogf_2__pID = (this_v, p_pname, p_param) ->
     return 0
     return 0
     0
-NullGL10__m_glFogfv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+NullGL10__m_glFogfv_3__pIAI__xint_floatA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glFogfv_2__pIO = (this_v, p_pname, p_params) ->
+NullGL10__m_glFogfv_2__pIO__xint_FloatBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
     return 0
@@ -301,13 +304,13 @@ NullGL10__m_glFogx_2__pII = (this_v, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glFogxv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+NullGL10__m_glFogxv_3__pIAI__xint_intA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glFogxv_2__pIO = (this_v, p_pname, p_params) ->
+NullGL10__m_glFogxv_2__pIO__xint_IntBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
     return 0
@@ -336,14 +339,14 @@ NullGL10__m_glFrustumx_6__pIIIIII = (this_v, p_left, p_right, p_bottom, p_top, p
     l_zFar = p_zFar
     return 0
     0
-NullGL10__m_glGenTextures_3__pIAI = (this_v, p_n, p_textures, p_offset) ->
+NullGL10__m_glGenTextures_3__pIAI__xint_intA_int = (this_v, p_n, p_textures, p_offset) ->
     l_n = p_n
     l_textures = p_textures
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glGenTextures_2__pIO = (this_v, p_n, p_textures) ->
+NullGL10__m_glGenTextures_2__pIO__xint_IntBuffer = (this_v, p_n, p_textures) ->
     l_n = p_n
     l_textures = p_textures
     return 0
@@ -353,14 +356,14 @@ NullGL10__m_glGetError_0 = (this_v) ->
     return 0
     return 0
     0
-NullGL10__m_glGetIntegerv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+NullGL10__m_glGetIntegerv_3__pIAI__xint_intA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glGetIntegerv_2__pIO = (this_v, p_pname, p_params) ->
+NullGL10__m_glGetIntegerv_2__pIO__xint_IntBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
     return 0
@@ -383,14 +386,14 @@ NullGL10__m_glLightModelf_2__pID = (this_v, p_pname, p_param) ->
     return 0
     return 0
     0
-NullGL10__m_glLightModelfv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+NullGL10__m_glLightModelfv_3__pIAI__xint_floatA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glLightModelfv_2__pIO = (this_v, p_pname, p_params) ->
+NullGL10__m_glLightModelfv_2__pIO__xint_FloatBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
     return 0
@@ -401,13 +404,13 @@ NullGL10__m_glLightModelx_2__pII = (this_v, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glLightModelxv_3__pIAI = (this_v, p_pname, p_params, p_offset) ->
+NullGL10__m_glLightModelxv_3__pIAI__xint_intA_int = (this_v, p_pname, p_params, p_offset) ->
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glLightModelxv_2__pIO = (this_v, p_pname, p_params) ->
+NullGL10__m_glLightModelxv_2__pIO__xint_IntBuffer = (this_v, p_pname, p_params) ->
     l_pname = p_pname
     l_params = p_params
     return 0
@@ -419,7 +422,7 @@ NullGL10__m_glLightf_3__pIID = (this_v, p_light, p_pname, p_param) ->
     return 0
     return 0
     0
-NullGL10__m_glLightfv_4__pIIAI = (this_v, p_light, p_pname, p_params, p_offset) ->
+NullGL10__m_glLightfv_4__pIIAI__xint_int_floatA_int = (this_v, p_light, p_pname, p_params, p_offset) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
@@ -427,7 +430,7 @@ NullGL10__m_glLightfv_4__pIIAI = (this_v, p_light, p_pname, p_params, p_offset) 
     return 0
     return 0
     0
-NullGL10__m_glLightfv_3__pIIO = (this_v, p_light, p_pname, p_params) ->
+NullGL10__m_glLightfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_light, p_pname, p_params) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
@@ -440,14 +443,14 @@ NullGL10__m_glLightx_3__pIII = (this_v, p_light, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glLightxv_4__pIIAI = (this_v, p_light, p_pname, p_params, p_offset) ->
+NullGL10__m_glLightxv_4__pIIAI__xint_int_intA_int = (this_v, p_light, p_pname, p_params, p_offset) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glLightxv_3__pIIO = (this_v, p_light, p_pname, p_params) ->
+NullGL10__m_glLightxv_3__pIIO__xint_int_IntBuffer = (this_v, p_light, p_pname, p_params) ->
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
@@ -466,23 +469,23 @@ NullGL10__m_glLoadIdentity_0 = (this_v) ->
     return 0
     return 0
     0
-NullGL10__m_glLoadMatrixf_2__pAI = (this_v, p_m, p_offset) ->
+NullGL10__m_glLoadMatrixf_2__pAI__xfloatA_int = (this_v, p_m, p_offset) ->
     l_m = p_m
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glLoadMatrixf_1__pO = (this_v, p_m) ->
+NullGL10__m_glLoadMatrixf_1__pO__xFloatBuffer = (this_v, p_m) ->
     l_m = p_m
     return 0
     return 0
     0
-NullGL10__m_glLoadMatrixx_2__pAI = (this_v, p_m, p_offset) ->
+NullGL10__m_glLoadMatrixx_2__pAI__xintA_int = (this_v, p_m, p_offset) ->
     l_m = p_m
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glLoadMatrixx_1__pO = (this_v, p_m) ->
+NullGL10__m_glLoadMatrixx_1__pO__xIntBuffer = (this_v, p_m) ->
     l_m = p_m
     return 0
     0
@@ -498,7 +501,7 @@ NullGL10__m_glMaterialf_3__pIID = (this_v, p_face, p_pname, p_param) ->
     return 0
     return 0
     0
-NullGL10__m_glMaterialfv_4__pIIAI = (this_v, p_face, p_pname, p_params, p_offset) ->
+NullGL10__m_glMaterialfv_4__pIIAI__xint_int_floatA_int = (this_v, p_face, p_pname, p_params, p_offset) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
@@ -506,7 +509,7 @@ NullGL10__m_glMaterialfv_4__pIIAI = (this_v, p_face, p_pname, p_params, p_offset
     return 0
     return 0
     0
-NullGL10__m_glMaterialfv_3__pIIO = (this_v, p_face, p_pname, p_params) ->
+NullGL10__m_glMaterialfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_face, p_pname, p_params) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
@@ -519,14 +522,14 @@ NullGL10__m_glMaterialx_3__pIII = (this_v, p_face, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glMaterialxv_4__pIIAI = (this_v, p_face, p_pname, p_params, p_offset) ->
+NullGL10__m_glMaterialxv_4__pIIAI__xint_int_intA_int = (this_v, p_face, p_pname, p_params, p_offset) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glMaterialxv_3__pIIO = (this_v, p_face, p_pname, p_params) ->
+NullGL10__m_glMaterialxv_3__pIIO__xint_int_IntBuffer = (this_v, p_face, p_pname, p_params) ->
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
@@ -537,23 +540,23 @@ NullGL10__m_glMatrixMode_1__pI = (this_v, p_mode) ->
     return 0
     return 0
     0
-NullGL10__m_glMultMatrixf_2__pAI = (this_v, p_m, p_offset) ->
+NullGL10__m_glMultMatrixf_2__pAI__xfloatA_int = (this_v, p_m, p_offset) ->
     l_m = p_m
     l_offset = p_offset
     return 0
     return 0
     0
-NullGL10__m_glMultMatrixf_1__pO = (this_v, p_m) ->
+NullGL10__m_glMultMatrixf_1__pO__xFloatBuffer = (this_v, p_m) ->
     l_m = p_m
     return 0
     return 0
     0
-NullGL10__m_glMultMatrixx_2__pAI = (this_v, p_m, p_offset) ->
+NullGL10__m_glMultMatrixx_2__pAI__xintA_int = (this_v, p_m, p_offset) ->
     l_m = p_m
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glMultMatrixx_1__pO = (this_v, p_m) ->
+NullGL10__m_glMultMatrixx_1__pO__xIntBuffer = (this_v, p_m) ->
     l_m = p_m
     return 0
     0
@@ -587,7 +590,7 @@ NullGL10__m_glNormal3x_3__pIII = (this_v, p_nx, p_ny, p_nz) ->
     l_nz = p_nz
     return 0
     0
-NullGL10__m_glNormalPointer_3__pIIO = (this_v, p_type, p_stride, p_pointer) ->
+NullGL10__m_glNormalPointer_3__pIIO__xint_int_Buffer = (this_v, p_type, p_stride, p_pointer) ->
     l_type = p_type
     l_stride = p_stride
     l_pointer = p_pointer
@@ -647,7 +650,7 @@ NullGL10__m_glPushMatrix_0 = (this_v) ->
     return 0
     return 0
     0
-NullGL10__m_glReadPixels_7__pIIIIIIO = (this_v, p_x, p_y, p_width, p_height, p_format, p_type, p_pixels) ->
+NullGL10__m_glReadPixels_7__pIIIIIIO__xint_int_int_int_int_int_Buffer = (this_v, p_x, p_y, p_width, p_height, p_format, p_type, p_pixels) ->
     l_x = p_x
     l_y = p_y
     l_width = p_width
@@ -731,7 +734,7 @@ NullGL10__m_glStencilOp_3__pIII = (this_v, p_fail, p_zfail, p_zpass) ->
     return 0
     return 0
     0
-NullGL10__m_glTexCoordPointer_4__pIIIO = (this_v, p_size, p_type, p_stride, p_pointer) ->
+NullGL10__m_glTexCoordPointer_4__pIIIO__xint_int_int_Buffer = (this_v, p_size, p_type, p_stride, p_pointer) ->
     l_size = p_size
     l_type = p_type
     l_stride = p_stride
@@ -746,7 +749,7 @@ NullGL10__m_glTexEnvf_3__pIID = (this_v, p_target, p_pname, p_param) ->
     return 0
     return 0
     0
-NullGL10__m_glTexEnvfv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+NullGL10__m_glTexEnvfv_4__pIIAI__xint_int_floatA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
@@ -754,7 +757,7 @@ NullGL10__m_glTexEnvfv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset
     return 0
     return 0
     0
-NullGL10__m_glTexEnvfv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+NullGL10__m_glTexEnvfv_3__pIIO__xint_int_FloatBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
@@ -767,20 +770,20 @@ NullGL10__m_glTexEnvx_3__pIII = (this_v, p_target, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glTexEnvxv_4__pIIAI = (this_v, p_target, p_pname, p_params, p_offset) ->
+NullGL10__m_glTexEnvxv_4__pIIAI__xint_int_intA_int = (this_v, p_target, p_pname, p_params, p_offset) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
     return 0
     0
-NullGL10__m_glTexEnvxv_3__pIIO = (this_v, p_target, p_pname, p_params) ->
+NullGL10__m_glTexEnvxv_3__pIIO__xint_int_IntBuffer = (this_v, p_target, p_pname, p_params) ->
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
     return 0
     0
-NullGL10__m_glTexImage2D_9__pIIIIIIIIO = (this_v, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels) ->
+NullGL10__m_glTexImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = (this_v, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels) ->
     l_target = p_target
     l_level = p_level
     l_internalformat = p_internalformat
@@ -806,7 +809,7 @@ NullGL10__m_glTexParameterx_3__pIII = (this_v, p_target, p_pname, p_param) ->
     l_param = p_param
     return 0
     0
-NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO = (this_v, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels) ->
+NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = (this_v, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels) ->
     l_target = p_target
     l_level = p_level
     l_xoffset = p_xoffset
@@ -832,7 +835,7 @@ NullGL10__m_glTranslatex_3__pIII = (this_v, p_x, p_y, p_z) ->
     l_z = p_z
     return 0
     0
-NullGL10__m_glVertexPointer_4__pIIIO = (this_v, p_size, p_type, p_stride, p_pointer) ->
+NullGL10__m_glVertexPointer_4__pIIIO__xint_int_int_Buffer = (this_v, p_size, p_type, p_stride, p_pointer) ->
     l_size = p_size
     l_type = p_type
     l_stride = p_stride

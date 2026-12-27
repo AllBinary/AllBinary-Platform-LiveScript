@@ -37,11 +37,16 @@ RaceTrackGameFeature__sset_AUTO_FINISH_AI = (v) ->
     return v
     0
 RaceTrackGameFeature__clinit = ->
+    if (RaceTrackGameFeature__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackGameFeature)
     if (RaceTrackGameFeature__sinit != 0) then return 0
     RaceTrackGameFeature__sinit := 1
-    GameFeature__clinit()
-    RaceTrackGameFeature__sv_MINI_MAP := RaceTrackGameFeature__new_1(jr_str(jr_lit("jls_e0afa234270ca3f1")))
-    RaceTrackGameFeature__sv_AUTO_FINISH_AI := RaceTrackGameFeature__new_1(jr_str(jr_lit("jls_e086810e7ffee7b0")))
+    try
+        GameFeature__clinit()
+        RaceTrackGameFeature__sv_MINI_MAP := RaceTrackGameFeature__new_1(jr_str(jr_lit("jls_e0afa234270ca3f1")))
+        RaceTrackGameFeature__sv_AUTO_FINISH_AI := RaceTrackGameFeature__new_1(jr_str(jr_lit("jls_e086810e7ffee7b0")))
+    catch jx_clinit
+        RaceTrackGameFeature__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RaceTrackGameFeature__initFields = (this_v) ->
@@ -50,7 +55,6 @@ RaceTrackGameFeature__initFields = (this_v) ->
 RaceTrackGameFeature__init_1 = (this_v, p_name) ->
     l_name = p_name
     GameFeature__init_1(this_v, l_name)
-    if (jexc != 0) then return 0
     RaceTrackGameFeature__initFields(this_v)
     return 0
     0
@@ -58,7 +62,6 @@ RaceTrackGameFeature__new_1 = (p_name) ->
     RaceTrackGameFeature__clinit()
     this_v = jnew(jcid_RaceTrackGameFeature, jsize_RaceTrackGameFeature)
     RaceTrackGameFeature__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

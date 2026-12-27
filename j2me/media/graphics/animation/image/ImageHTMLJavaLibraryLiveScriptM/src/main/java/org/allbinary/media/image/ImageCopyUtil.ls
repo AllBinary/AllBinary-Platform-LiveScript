@@ -28,19 +28,21 @@ ImageCopyUtil__sset_instance = (v) ->
     return v
     0
 ImageCopyUtil__clinit = ->
+    if (ImageCopyUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageCopyUtil)
     if (ImageCopyUtil__sinit != 0) then return 0
     ImageCopyUtil__sinit := 1
-    Object__clinit()
-    ImageCopyUtil__sv_instance := ImageCopyUtil__new_0()
+    try
+        Object__clinit()
+        ImageCopyUtil__sv_instance := ImageCopyUtil__new_0()
+    catch jx_clinit
+        ImageCopyUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageCopyUtil__initFields = (this_v) ->
     ImageCopyUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageCopyUtil__uset_imageCreationUtil(this_v, ImageCreationUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ImageCopyUtil__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageCopyUtil__s_getInstance_0 = ->
@@ -50,7 +52,6 @@ ImageCopyUtil__s_getInstance_0 = ->
     0
 ImageCopyUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageCopyUtil__initFields(this_v)
     return 0
     0
@@ -58,53 +59,41 @@ ImageCopyUtil__new_0 = ->
     ImageCopyUtil__clinit()
     this_v = jnew(jcid_ImageCopyUtil, jsize_ImageCopyUtil)
     ImageCopyUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageCopyUtil__m_createImageForRotation_1__pO = (this_v, p_originalImage) ->
+ImageCopyUtil__m_createImageForRotation_1__pO__xImage = (this_v, p_originalImage) ->
     l_originalImage = p_originalImage
-    return jm_createImage_1__hO(this_v, l_originalImage)
+    return jm_createImage_1__hO__xImage(this_v, l_originalImage)
     return 0
     0
-ImageCopyUtil__m_createImage_1__pO = (this_v, p_originalImage) ->
+ImageCopyUtil__m_createImage_1__pO__xImage = (this_v, p_originalImage) ->
     l_originalImage = p_originalImage
     l_image = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this_v), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
-    if (jexc != 0) then return 0
     if (jm_isMutable_0(l_image) != 0)
-        jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this_v))
-        if (jexc != 0) then return 0
+        jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageCopyUtil__uget_anchor(this_v))
         return l_image
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))))
-        if (jexc != 0) then return 0
     return 0
     0
-ImageCopyUtil__m_createImageScale_3__pODZ = (this_v, p_originalImage, p_canvasScale, p_resize) ->
+ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = (this_v, p_originalImage, p_canvasScale, p_resize) ->
     l_originalImage = p_originalImage
     l_canvasScale = p_canvasScale
     l_resize = p_resize
     l_newWidth = jr_d2i((jr_f32((jr_f32(jm_getWidth_0(l_originalImage)) * l_canvasScale))))
-    if (jexc != 0) then return 0
     l_newHeight = jr_d2i((jr_f32((jr_f32(jm_getHeight_0(l_originalImage)) * l_canvasScale))))
-    if (jexc != 0) then return 0
     if (l_resize != 0)
         if ((if (l_newWidth < l_newHeight) then 1 else 0) != 0) then l_newWidth = l_newHeight
         if ((if (l_newHeight < l_newWidth) then 1 else 0) != 0) then l_newHeight = l_newWidth
     l_image = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil(this_v), l_newWidth, l_newHeight)
-    if (jexc != 0) then return 0
     if (jm_isMutable_0(l_image) != 0)
         l_halfWidthDelta = jidiv((ji((l_newWidth - jm_getWidth_0(l_originalImage)))), 2)
-        if (jexc != 0) then return 0
         l_halfHeightDelta = jidiv((ji((l_newHeight - jm_getHeight_0(l_originalImage)))), 2)
-        if (jexc != 0) then return 0
         l_graphics = jm_getGraphics_0(l_image)
-        if (jexc != 0) then return 0
-        jm_drawImage_4__hOIII(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this_v))
-        if (jexc != 0) then return 0
+        jm_drawImage_4__hOIII__xImage_int_int_int(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this_v))
         return l_image
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

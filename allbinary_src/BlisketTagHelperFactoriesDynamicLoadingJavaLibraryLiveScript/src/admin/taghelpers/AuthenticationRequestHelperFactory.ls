@@ -37,11 +37,16 @@ AuthenticationRequestHelperFactory__sset_FACTORYNAME = (v) ->
     return v
     0
 AuthenticationRequestHelperFactory__clinit = ->
+    if (AuthenticationRequestHelperFactory__sinit == 2) then return jr_clinitErroneous(jcid_AuthenticationRequestHelperFactory)
     if (AuthenticationRequestHelperFactory__sinit != 0) then return 0
     AuthenticationRequestHelperFactory__sinit := 1
-    Object__clinit()
-    AuthenticationRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9b7644b902d5eb9d"))
-    AuthenticationRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_a685455abcc81ab7"))
+    try
+        Object__clinit()
+        AuthenticationRequestHelperFactory__sv_CLASSNAME := jr_str(jr_lit("jls_9b7644b902d5eb9d"))
+        AuthenticationRequestHelperFactory__sv_FACTORYNAME := jr_str(jr_lit("jls_a685455abcc81ab7"))
+    catch jx_clinit
+        AuthenticationRequestHelperFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AuthenticationRequestHelperFactory__initFields = (this_v) ->
@@ -49,7 +54,6 @@ AuthenticationRequestHelperFactory__initFields = (this_v) ->
     0
 AuthenticationRequestHelperFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AuthenticationRequestHelperFactory__initFields(this_v)
     return 0
     0
@@ -57,19 +61,18 @@ AuthenticationRequestHelperFactory__new_0 = ->
     AuthenticationRequestHelperFactory__clinit()
     this_v = jnew(jcid_AuthenticationRequestHelperFactory, jsize_AuthenticationRequestHelperFactory)
     AuthenticationRequestHelperFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-AuthenticationRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_pageContext) ->
+AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    return HelperFactory__s_getInstance_4__hSSOO(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_pageContext)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_pageContext)
     return 0
     0
-AuthenticationRequestHelperFactory__m_getInstance_2__pOO = (this_v, p_hashMap, p_httpServletRequest) ->
+AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = (this_v, p_hashMap, p_httpServletRequest) ->
     l_hashMap = p_hashMap
     l_httpServletRequest = p_httpServletRequest
-    return HelperFactory__s_getInstance_4__hSSOO(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_httpServletRequest)
+    return HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_HttpServletRequest(AuthenticationRequestHelperFactory__sget_FACTORYNAME(), AuthenticationRequestHelperFactory__sget_CLASSNAME(), l_hashMap, l_httpServletRequest)
     return 0
     0
 # The String literals (UTF-16 code units) of this file

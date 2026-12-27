@@ -21,8 +21,14 @@
 # jabstract IdGeneratorEntityInterface update_1
 IdGeneratorEntityInterface__sinit = 0
 IdGeneratorEntityInterface__clinit = ->
+    if (IdGeneratorEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_IdGeneratorEntityInterface)
     if (IdGeneratorEntityInterface__sinit != 0) then return 0
     IdGeneratorEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        IdGeneratorEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,8 +18,14 @@
 # jabstract AnimationInterfaceCompositeInterface getAnimationInterface_0
 AnimationInterfaceCompositeInterface__sinit = 0
 AnimationInterfaceCompositeInterface__clinit = ->
+    if (AnimationInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_AnimationInterfaceCompositeInterface)
     if (AnimationInterfaceCompositeInterface__sinit != 0) then return 0
     AnimationInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        AnimationInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

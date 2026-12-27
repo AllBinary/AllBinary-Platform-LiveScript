@@ -17,9 +17,14 @@
 # jclass TopULayerBounds extends LayerBounds
 TopULayerBounds__sinit = 0
 TopULayerBounds__clinit = ->
+    if (TopULayerBounds__sinit == 2) then return jr_clinitErroneous(jcid_TopULayerBounds)
     if (TopULayerBounds__sinit != 0) then return 0
     TopULayerBounds__sinit := 1
-    LayerBounds__clinit()
+    try
+        LayerBounds__clinit()
+    catch jx_clinit
+        TopULayerBounds__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TopULayerBounds__initFields = (this_v) ->
@@ -28,7 +33,6 @@ TopULayerBounds__initFields = (this_v) ->
 TopULayerBounds__init_1 = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
     LayerBounds__init_1(this_v, l_rectangle)
-    if (jexc != 0) then return 0
     TopULayerBounds__initFields(this_v)
     return 0
     0
@@ -36,20 +40,13 @@ TopULayerBounds__new_1 = (p_rectangle) ->
     TopULayerBounds__clinit()
     this_v = jnew(jcid_TopULayerBounds, jsize_TopULayerBounds)
     TopULayerBounds__init_1(this_v, p_rectangle)
-    if (jexc != 0) then return 0
     return this_v
     0
-TopULayerBounds__m_visit_1__pO = (this_v, p_boundsVisitorInterface) ->
+TopULayerBounds__m_visit_1__pO__xBoundsVisitorInterface = (this_v, p_boundsVisitorInterface) ->
     l_boundsVisitorInterface = p_boundsVisitorInterface
-    if ((if (jm_getX_0(l_boundsVisitorInterface) > jm_getMaxX_0(TopULayerBounds__uget_rectangle(this_v))) then 1 else 0) != 0)
-        jm_maxX_0(l_boundsVisitorInterface)
-        if (jexc != 0) then return 0
-    if ((if (jm_getX_0(l_boundsVisitorInterface) < jm_getX_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(this_v)))) then 1 else 0) != 0)
-        jm_minX_0(l_boundsVisitorInterface)
-        if (jexc != 0) then return 0
-    if ((if (jm_getY_0(l_boundsVisitorInterface) < jm_getY_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(this_v)))) then 1 else 0) != 0)
-        jm_minY_0(l_boundsVisitorInterface)
-        if (jexc != 0) then return 0
+    if ((if (jm_getX_0(l_boundsVisitorInterface) > jm_getMaxX_0(TopULayerBounds__uget_rectangle(this_v))) then 1 else 0) != 0) then jm_maxX_0(l_boundsVisitorInterface)
+    if ((if (jm_getX_0(l_boundsVisitorInterface) < jm_getX_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(this_v)))) then 1 else 0) != 0) then jm_minX_0(l_boundsVisitorInterface)
+    if ((if (jm_getY_0(l_boundsVisitorInterface) < jm_getY_0(jm_getPoint_0(TopULayerBounds__uget_rectangle(this_v)))) then 1 else 0) != 0) then jm_minY_0(l_boundsVisitorInterface)
     return 0
     0
 

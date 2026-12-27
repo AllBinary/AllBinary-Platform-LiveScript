@@ -18,59 +18,56 @@
 # jfield BasketHelper logUtil weblisketSession storeFrontInterface propertiesHashMap pageContext MAX
 BasketHelper__sinit = 0
 BasketHelper__clinit = ->
+    if (BasketHelper__sinit == 2) then return jr_clinitErroneous(jcid_BasketHelper)
     if (BasketHelper__sinit != 0) then return 0
     BasketHelper__sinit := 1
-    TagHelper__clinit()
+    try
+        TagHelper__clinit()
+    catch jx_clinit
+        BasketHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasketHelper__initFields = (this_v) ->
     BasketHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BasketHelper__uset_MAX(this_v, 200)
-    if (jexc != 0) then return 0
     return 0
     0
 BasketHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     TagHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     BasketHelper__initFields(this_v)
     BasketHelper__uset_propertiesHashMap(this_v, l_hashMap)
     BasketHelper__uset_pageContext(this_v, l_pageContext)
     l_storeName = jm_get_1__hS(BasketHelper__uget_propertiesHashMap(this_v), jgetf_NAME(StoreFrontData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    if ((if (l_storeName != 0) then 1 else 0) != 0)
-        BasketHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
-        if (jexc != 0) then return 0
+    if ((if (l_storeName != 0) then 1 else 0) != 0) then BasketHelper__uset_storeFrontInterface(this_v, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
     BasketHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
     return 0
     0
 BasketHelper__new_2 = (p_hashMap, p_pageContext) ->
     BasketHelper__clinit()
     this_v = jnew(jcid_BasketHelper, jsize_BasketHelper)
     BasketHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasketHelper__m_isBasketEmpty_0 = (this_v) ->
-    loop
-        l_basket = jm_getBasket_0(jm_getOrder_0(BasketHelper__uget_weblisketSession(this_v)))
-        if (jexc != 0) then break
-        if ((if (jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0) then 1 else 0) != 0)
-            return 1
-        else
-            return 0
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_basket = jm_getBasket_0(jm_getOrder_0(BasketHelper__uget_weblisketSession(this_v)))
+            if ((if (jm_intValue_0(jm_getNumberOfItems_0(l_basket)) <= 0) then 1 else 0) != 0)
+                return 1
+            else
+                return 0
+            break
+    catch jx_N71229
+        jr_caught(jx_N71229)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BasketHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1574b9f78af2ea7e")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BasketHelper_String_Exception(BasketHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BasketHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1574b9f78af2ea7e")), l_e)
         return 1
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

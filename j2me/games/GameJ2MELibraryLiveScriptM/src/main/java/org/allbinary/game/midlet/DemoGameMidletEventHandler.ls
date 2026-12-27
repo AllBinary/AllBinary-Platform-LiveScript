@@ -27,10 +27,15 @@ DemoGameMidletEventHandler__sset_gameKeyEventHandler = (v) ->
     return v
     0
 DemoGameMidletEventHandler__clinit = ->
+    if (DemoGameMidletEventHandler__sinit == 2) then return jr_clinitErroneous(jcid_DemoGameMidletEventHandler)
     if (DemoGameMidletEventHandler__sinit != 0) then return 0
     DemoGameMidletEventHandler__sinit := 1
-    BasicEventHandler__clinit()
-    DemoGameMidletEventHandler__sv_gameKeyEventHandler := DemoGameMidletEventHandler__new_0()
+    try
+        BasicEventHandler__clinit()
+        DemoGameMidletEventHandler__sv_gameKeyEventHandler := DemoGameMidletEventHandler__new_0()
+    catch jx_clinit
+        DemoGameMidletEventHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DemoGameMidletEventHandler__initFields = (this_v) ->
@@ -38,7 +43,6 @@ DemoGameMidletEventHandler__initFields = (this_v) ->
     0
 DemoGameMidletEventHandler__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     DemoGameMidletEventHandler__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ DemoGameMidletEventHandler__new_0 = ->
     DemoGameMidletEventHandler__clinit()
     this_v = jnew(jcid_DemoGameMidletEventHandler, jsize_DemoGameMidletEventHandler)
     DemoGameMidletEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DemoGameMidletEventHandler__s_getInstance_0 = ->
@@ -54,12 +57,11 @@ DemoGameMidletEventHandler__s_getInstance_0 = ->
     return DemoGameMidletEventHandler__sget_gameKeyEventHandler()
     return 0
     0
-DemoGameMidletEventHandler__m_process_2__pOO = (this_v, p_eventObject, p_eventListenerInterface) ->
+DemoGameMidletEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = (this_v, p_eventObject, p_eventListenerInterface) ->
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
     l_demoGameMidletEventListener = l_eventListenerInterface
-    jm_onDemoGameMidletEvent_1__hO(l_demoGameMidletEventListener, l_eventObject)
-    if (jexc != 0) then return 0
+    jm_onDemoGameMidletEvent_1__hO__xDemoGameMidletEvent(l_demoGameMidletEventListener, l_eventObject)
     return 0
     0
 

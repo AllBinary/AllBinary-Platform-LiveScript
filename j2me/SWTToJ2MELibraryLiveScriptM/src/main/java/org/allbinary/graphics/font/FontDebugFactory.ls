@@ -27,10 +27,15 @@ FontDebugFactory__sset_instance = (v) ->
     return v
     0
 FontDebugFactory__clinit = ->
+    if (FontDebugFactory__sinit == 2) then return jr_clinitErroneous(jcid_FontDebugFactory)
     if (FontDebugFactory__sinit != 0) then return 0
     FontDebugFactory__sinit := 1
-    Object__clinit()
-    FontDebugFactory__sv_instance := FontDebugFactory__new_0()
+    try
+        Object__clinit()
+        FontDebugFactory__sv_instance := FontDebugFactory__new_0()
+    catch jx_clinit
+        FontDebugFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FontDebugFactory__initFields = (this_v) ->
@@ -38,14 +43,12 @@ FontDebugFactory__initFields = (this_v) ->
     0
 FontDebugFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return FontDebugFactory__initFields(this_v)
     0
 FontDebugFactory__new_0 = ->
     FontDebugFactory__clinit()
     this_v = jnew(jcid_FontDebugFactory, jsize_FontDebugFactory)
     FontDebugFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FontDebugFactory__s_getInstance_0 = ->
@@ -53,11 +56,10 @@ FontDebugFactory__s_getInstance_0 = ->
     return FontDebugFactory__sget_instance()
     return 0
     0
-FontDebugFactory__m_setFont_2__pOO = (this_v, p_font, p_graphics) ->
+FontDebugFactory__m_setFont_2__pOO__xFont_Graphics = (this_v, p_font, p_graphics) ->
     l_font = p_font
     l_graphics = p_graphics
-    jm_setFont_1__hO(l_graphics, l_font)
-    if (jexc != 0) then return 0
+    jm_setFont_1__hO__xFont(l_graphics, l_font)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield DirectoryOrIncludeFileExtensionBooleanFileVisitor includesString
 DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit = 0
 DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit = ->
+    if (DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit == 2) then return jr_clinitErroneous(jcid_DirectoryOrIncludeFileExtensionBooleanFileVisitor)
     if (DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit != 0) then return 0
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit := 1
-    IncludeFileExtensionsBooleanFileVisitor__clinit()
+    try
+        IncludeFileExtensionsBooleanFileVisitor__clinit()
+    catch jx_clinit
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields = (this_v) ->
 DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_1 = (this_v, p_filterStringBasicArrayList) ->
     l_filterStringBasicArrayList = p_filterStringBasicArrayList
     IncludeFileExtensionsBooleanFileVisitor__init_1(this_v, l_filterStringBasicArrayList)
-    if (jexc != 0) then return 0
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this_v)
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__uset_includesString(this_v, 0)
     return 0
@@ -38,14 +42,12 @@ DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1 = (p_filterStringBasicA
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit()
     this_v = jnew(jcid_DirectoryOrIncludeFileExtensionBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionBooleanFileVisitor)
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_1(this_v, p_filterStringBasicArrayList)
-    if (jexc != 0) then return 0
     return this_v
     0
 DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_2 = (this_v, p_filterStringBasicArrayList, p_includesString) ->
     l_filterStringBasicArrayList = p_filterStringBasicArrayList
     l_includesString = p_includesString
     IncludeFileExtensionsBooleanFileVisitor__init_1(this_v, l_filterStringBasicArrayList)
-    if (jexc != 0) then return 0
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__initFields(this_v)
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__uset_includesString(this_v, l_includesString)
     return 0
@@ -54,14 +56,13 @@ DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2 = (p_filterStringBasicA
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__clinit()
     this_v = jnew(jcid_DirectoryOrIncludeFileExtensionBooleanFileVisitor, jsize_DirectoryOrIncludeFileExtensionBooleanFileVisitor)
     DirectoryOrIncludeFileExtensionBooleanFileVisitor__init_2(this_v, p_filterStringBasicArrayList, p_includesString)
-    if (jexc != 0) then return 0
     return this_v
     0
-DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO = (this_v, p_file) ->
+DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = (this_v, p_file) ->
     l_file = p_file
     if (jm_isDirectory_0(l_file) != 0) then return 1
     if ((if (((if (DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v) == 0) then 1 else 0) != 0) || ((if (jm_indexOf_1__hS(jm_getAbsolutePath_0(l_file), DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString(this_v)) >= 0) then 1 else 0) != 0)) then 1 else 0) != 0)
-        return IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO(this_v, l_file)
+        return IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO__xAbFile(this_v, l_file)
     else
         return 0
     return 0

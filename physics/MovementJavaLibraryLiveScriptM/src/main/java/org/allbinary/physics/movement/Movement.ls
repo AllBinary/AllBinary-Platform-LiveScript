@@ -17,9 +17,14 @@
 # jclass Movement extends Object implements MovementInterface
 Movement__sinit = 0
 Movement__clinit = ->
+    if (Movement__sinit == 2) then return jr_clinitErroneous(jcid_Movement)
     if (Movement__sinit != 0) then return 0
     Movement__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Movement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Movement__initFields = (this_v) ->
@@ -27,7 +32,6 @@ Movement__initFields = (this_v) ->
     0
 Movement__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Movement__initFields(this_v)
     return 0
     0
@@ -35,16 +39,15 @@ Movement__new_0 = ->
     Movement__clinit()
     this_v = jnew(jcid_Movement, jsize_Movement)
     Movement__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-Movement__m_init_3__pOII = (this_v, p_speedBasicDecimal, p_angle, p_otherAngle) ->
+Movement__m_init_3__pOII__xBasicDecimal_int_int = (this_v, p_speedBasicDecimal, p_angle, p_otherAngle) ->
     l_speedBasicDecimal = p_speedBasicDecimal
     l_angle = p_angle
     l_otherAngle = p_otherAngle
     return 0
     0
-Movement__m_process_1__pO = (this_v, p_layer) ->
+Movement__m_process_1__pO__xAllBinaryGameLayer = (this_v, p_layer) ->
     l_layer = p_layer
     return 0
     0

@@ -27,10 +27,15 @@ SWTRunnableProcessor__sset_instanceR = (v) ->
     return v
     0
 SWTRunnableProcessor__clinit = ->
+    if (SWTRunnableProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SWTRunnableProcessor)
     if (SWTRunnableProcessor__sinit != 0) then return 0
     SWTRunnableProcessor__sinit := 1
-    SWTProcessor__clinit()
-    SWTRunnableProcessor__sv_instanceR := SWTRunnableProcessor__new_0()
+    try
+        SWTProcessor__clinit()
+        SWTRunnableProcessor__sv_instanceR := SWTRunnableProcessor__new_0()
+    catch jx_clinit
+        SWTRunnableProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SWTRunnableProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ SWTRunnableProcessor__initFields = (this_v) ->
     0
 SWTRunnableProcessor__init_0 = (this_v) ->
     SWTProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return SWTRunnableProcessor__initFields(this_v)
     0
 SWTRunnableProcessor__new_0 = ->
     SWTRunnableProcessor__clinit()
     this_v = jnew(jcid_SWTRunnableProcessor, jsize_SWTRunnableProcessor)
     SWTRunnableProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SWTRunnableProcessor__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ SWTRunnableProcessor__s_getInstance_0 = ->
     return SWTRunnableProcessor__sget_instanceR()
     return 0
     0
-SWTRunnableProcessor__m_process_1__pO = (this_v, p_display) ->
+SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay = (this_v, p_display) ->
     l_display = p_display
     return 0
     0

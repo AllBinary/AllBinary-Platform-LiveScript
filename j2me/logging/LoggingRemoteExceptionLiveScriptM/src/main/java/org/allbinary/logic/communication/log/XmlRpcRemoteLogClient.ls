@@ -18,20 +18,23 @@
 # jfield XmlRpcRemoteLogClient noCrypt
 XmlRpcRemoteLogClient__sinit = 0
 XmlRpcRemoteLogClient__clinit = ->
+    if (XmlRpcRemoteLogClient__sinit == 2) then return jr_clinitErroneous(jcid_XmlRpcRemoteLogClient)
     if (XmlRpcRemoteLogClient__sinit != 0) then return 0
     XmlRpcRemoteLogClient__sinit := 1
-    XmlRpcAbeClient__clinit()
+    try
+        XmlRpcAbeClient__clinit()
+    catch jx_clinit
+        XmlRpcRemoteLogClient__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 XmlRpcRemoteLogClient__initFields = (this_v) ->
     XmlRpcRemoteLogClient__uset_noCrypt(this_v, NoCrypt__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 XmlRpcRemoteLogClient__init_1 = (this_v, p_clientInfo) ->
     l_clientInfo = p_clientInfo
     XmlRpcAbeClient__init_2(this_v, l_clientInfo, jr_str(jr_lit("jls_1307f9f02ad9182f")))
-    if (jexc != 0) then return 0
     XmlRpcRemoteLogClient__initFields(this_v)
     return 0
     0
@@ -39,54 +42,44 @@ XmlRpcRemoteLogClient__new_1 = (p_clientInfo) ->
     XmlRpcRemoteLogClient__clinit()
     this_v = jnew(jcid_XmlRpcRemoteLogClient, jsize_XmlRpcRemoteLogClient)
     XmlRpcRemoteLogClient__init_1(this_v, p_clientInfo)
-    if (jexc != 0) then return 0
     return this_v
     0
-XmlRpcRemoteLogClient__m_get_1__pO = (this_v, p_anyType) ->
+XmlRpcRemoteLogClient__m_get_1__pO__xAny = (this_v, p_anyType) ->
     l_anyType = p_anyType
-    loop
-        l_param = BasicArrayListD__new_0()
-        if (jexc != 0) then break
-        l_serverUrl = jm_getLicenseServer_1__hI(XmlRpcRemoteLogClient__u_getClientInfo_0(this_v), jm_getServer_0(this_v))
-        if (jexc != 0) then break
-        l_index = jm_lastIndexOf_1__hS(l_serverUrl, jr_str(jr_lit("jls_885bf69dc0168f36")))
-        if (jexc != 0) then break
-        l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji((l_index + 1))), jr_str(jr_lit("jls_ae3821ee5cdd6b8b")))
-        if (jexc != 0) then break
-        l_xmlRpcClient = XmlRpcClient__new_1(l_serverUrl)
-        if (jexc != 0) then break
-        jm_setClient_1__hO(this_v, l_xmlRpcClient)
-        if (jexc != 0) then break
-        jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_hashtable = l_anyType
-        jm_add_1__hO(l_param, l_hashtable)
-        if (jexc != 0) then break
-        l_result = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this_v), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this_v))
-        if (jexc != 0) then break
-        jr_println(jr_concat(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result)))
-        if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_IOException)) != 0))
+    try
+        loop
+            l_param = BasicArrayListD__new_0()
+            l_serverUrl = jm_getLicenseServer_1__hI(XmlRpcRemoteLogClient__u_getClientInfo_0(this_v), jm_getServer_0(this_v))
+            l_index = jm_lastIndexOf_1__hS(l_serverUrl, jr_str(jr_lit("jls_885bf69dc0168f36")))
+            l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji((l_index + 1))), jr_str(jr_lit("jls_ae3821ee5cdd6b8b")))
+            l_xmlRpcClient = XmlRpcClient__new_1(l_serverUrl)
+            jm_setClient_1__hO__xXmlRpcClient(this_v, l_xmlRpcClient)
+            jm_setBasicAuthentication_2__hSS(l_xmlRpcClient, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            l_hashtable = l_anyType
+            jm_add_1__hO__xABHashtable(l_param, l_hashtable)
+            l_result = jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_NoCrypt(l_xmlRpcClient, jm_getRemoteMethod_0(this_v), l_param, XmlRpcRemoteLogClient__uget_noCrypt(this_v))
+            jr_println(jr_concat(jr_concat(jgetf_RESULT_(CommonLabels__s_getInstance_0()), jgetf_NEW_LINE(CommonSeps__s_getInstance_0())), jm_toString_0(l_result)))
+            return l_result
+            break
+    catch jx_N70262
+        jr_caught(jx_N70262)
+    if ((jexc != 0) && ((jr_catch(jcid_IOException) != 0)))
         l_e = jexc
         jexc := 0
         jr_println(jr_str(jr_lit("jls_1790bec878515247")))
-        if (jexc != 0) then return 0
-        if (jnot(jm_startsWith_1__hU(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this_v))) != 0)
-            return jm_tryAnother_1__hO(this_v, l_anyType)
+        if (jnot(jm_startsWith_1__hS(jm_getMessage_0(l_e), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this_v))) != 0)
+            return jm_tryAnother_1__hO__xAny(this_v, l_anyType)
         else
             jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this_v)))
-            if (jexc != 0) then return 0
-    else if ((jexc != 0) && ((jr_catch(jcid_XmlRpcException)) != 0))
+    else if ((jexc != 0) && ((jr_catch(jcid_XmlRpcException) != 0)))
         l_e = jexc
         jexc := 0
-        return jm_tryAnother_1__hO(this_v, l_anyType)
-    else if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+        return jm_tryAnother_1__hO__xAny(this_v, l_anyType)
+    else if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        return jm_tryAnother_1__hO(this_v, l_anyType)
-    if (jexc != 0) then return 0
+        return jm_tryAnother_1__hO__xAny(this_v, l_anyType)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -27,10 +27,15 @@ MESSAGES__sset_CONTACTADMIN = (v) ->
     return v
     0
 MESSAGES__clinit = ->
+    if (MESSAGES__sinit == 2) then return jr_clinitErroneous(jcid_MESSAGES)
     if (MESSAGES__sinit != 0) then return 0
     MESSAGES__sinit := 1
-    Object__clinit()
-    MESSAGES__sv_CONTACTADMIN := jr_str(jr_lit("jls_398f2bdae55b1769"))
+    try
+        Object__clinit()
+        MESSAGES__sv_CONTACTADMIN := jr_str(jr_lit("jls_398f2bdae55b1769"))
+    catch jx_clinit
+        MESSAGES__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MESSAGES__initFields = (this_v) ->
@@ -38,7 +43,6 @@ MESSAGES__initFields = (this_v) ->
     0
 MESSAGES__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MESSAGES__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ MESSAGES__new_0 = ->
     MESSAGES__clinit()
     this_v = jnew(jcid_MESSAGES, jsize_MESSAGES)
     MESSAGES__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

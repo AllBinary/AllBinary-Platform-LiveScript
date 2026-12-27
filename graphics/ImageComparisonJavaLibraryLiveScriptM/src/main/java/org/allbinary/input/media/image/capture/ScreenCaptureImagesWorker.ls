@@ -28,33 +28,32 @@ ScreenCaptureImagesWorker__sset_index = (v) ->
     return v
     0
 ScreenCaptureImagesWorker__clinit = ->
+    if (ScreenCaptureImagesWorker__sinit == 2) then return jr_clinitErroneous(jcid_ScreenCaptureImagesWorker)
     if (ScreenCaptureImagesWorker__sinit != 0) then return 0
     ScreenCaptureImagesWorker__sinit := 1
-    BasicEventHandler__clinit()
+    try
+        BasicEventHandler__clinit()
+    catch jx_clinit
+        ScreenCaptureImagesWorker__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenCaptureImagesWorker__initFields = (this_v) ->
     ScreenCaptureImagesWorker__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ScreenCaptureImagesWorker__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ScreenCaptureImagesWorker__init_0 = (this_v) ->
     BasicEventHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     ScreenCaptureImagesWorker__initFields(this_v)
     ScreenCaptureImagesWorker__uset_screenScavangerRobot(this_v, ScreenScavangerRobot__new_0())
-    if (jexc != 0) then return 0
     ScreenCaptureImagesWorker__sset_index(ProcessingFrameIndexFactory__s_next_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ScreenCaptureImagesWorker__new_0 = ->
     ScreenCaptureImagesWorker__clinit()
     this_v = jnew(jcid_ScreenCaptureImagesWorker, jsize_ScreenCaptureImagesWorker)
     ScreenCaptureImagesWorker__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ScreenCaptureImagesWorker__m_isRunning_0 = (this_v) ->
@@ -66,46 +65,35 @@ ScreenCaptureImagesWorker__m_setRunning_1__pZ = (this_v, p_running) ->
     ScreenCaptureImagesWorker__uset_running(this_v, l_running)
     return 0
     0
-ScreenCaptureImagesWorker__m_setThread_1__pO = (this_v, p_thread) ->
+ScreenCaptureImagesWorker__m_setThread_1__pO__xThread = (this_v, p_thread) ->
     l_thread = p_thread
     return 0
     0
 ScreenCaptureImagesWorker__m_run_0 = (this_v) ->
-    loop
-        jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_START(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        jm_setRunning_1__hZ(this_v, 1)
-        if (jexc != 0) then break
-        l_timeHelper = TimeDelayHelper__new_1(1000)
-        if (jexc != 0) then break
-        while (ScreenCaptureImagesWorker__u_isRunning_0(this_v) != 0)
-            jm_setStartTimeTNT_0(l_timeHelper)
-            if (jexc != 0) then break
-            l_bufferedImage = jr_aget(jm_getScreenAsBufferedImages_0(ScreenCaptureImagesWorker__uget_screenScavangerRobot(this_v)), 0)
-            if (jexc != 0) then break
-            l_frame = Long__new_1(ScreenCaptureImagesWorker__uget_index(this_v))
-            if (jexc != 0) then break
-            ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index(), 1))
-            jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame))
-            if (jexc != 0) then break
-            l_capturedImageEvent = CapturedImageWorkerResultsEvent__new_3(this_v, l_frame, l_bufferedImage)
-            if (jexc != 0) then break
-            ScreenCaptureImagesWorker__u_fireEvent_1__hO(this_v, l_capturedImageEvent)
-            if (jexc != 0) then break
-            jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-            jm_setRunning_1__hZ(this_v, 0)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-        jm_putF_3__hSOS(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_END(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_putF_3__hSOS__xString_ScreenCaptureImagesWorker_String(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_START(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
+            jm_setRunning_1__hZ(this_v, 1)
+            l_timeHelper = TimeDelayHelper__new_1(1000)
+            while (ScreenCaptureImagesWorker__u_isRunning_0(this_v) != 0)
+                jm_setStartTimeTNT_0(l_timeHelper)
+                l_bufferedImage = jr_aget(jm_getScreenAsBufferedImages_0(ScreenCaptureImagesWorker__uget_screenScavangerRobot(this_v)), 0)
+                l_frame = Long__new_1(ScreenCaptureImagesWorker__uget_index(this_v))
+                ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index(), 1))
+                jm_add_1__hO__xBufferedImageFrameCacheable(CapturedBufferedImagesCacheSingleton__s_getInstance_0(), BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame))
+                l_capturedImageEvent = CapturedImageWorkerResultsEvent__new_3(this_v, l_frame, l_bufferedImage)
+                ScreenCaptureImagesWorker__u_fireEvent_1__hO__xCapturedImageWorkerResultsEvent(this_v, l_capturedImageEvent)
+                jm_putF_3__hSOS__xString_ScreenCaptureImagesWorker_String(ScreenCaptureImagesWorker__uget_logUtil(this_v), jr_concat(jgetf_ELAPSED(CommonLabels__s_getInstance_0()), jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper))), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
+                jm_setRunning_1__hZ(this_v, 0)
+            jm_putF_3__hSOS__xString_ScreenCaptureImagesWorker_String(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_END(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)))
+            break
+    catch jx_N70674
+        jr_caught(jx_N70674)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_EXCEPTION(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ScreenCaptureImagesWorker_String_Exception(ScreenCaptureImagesWorker__uget_logUtil(this_v), jgetf_EXCEPTION(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), this_v, jgetf_RUN(ScreenCaptureImagesWorker__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 

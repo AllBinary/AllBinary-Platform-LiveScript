@@ -18,9 +18,14 @@
 # jfield DamageTechnology level maxLevel
 DamageTechnology__sinit = 0
 DamageTechnology__clinit = ->
+    if (DamageTechnology__sinit == 2) then return jr_clinitErroneous(jcid_DamageTechnology)
     if (DamageTechnology__sinit != 0) then return 0
     DamageTechnology__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        DamageTechnology__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DamageTechnology__initFields = (this_v) ->
@@ -29,7 +34,6 @@ DamageTechnology__initFields = (this_v) ->
 DamageTechnology__init_1 = (this_v, p_maxLevel) ->
     l_maxLevel = p_maxLevel
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     DamageTechnology__initFields(this_v)
     DamageTechnology__uset_maxLevel(this_v, l_maxLevel)
     return 0
@@ -38,7 +42,6 @@ DamageTechnology__new_1 = (p_maxLevel) ->
     DamageTechnology__clinit()
     this_v = jnew(jcid_DamageTechnology, jsize_DamageTechnology)
     DamageTechnology__init_1(this_v, p_maxLevel)
-    if (jexc != 0) then return 0
     return this_v
     0
 DamageTechnology__m_isCompleted_0 = (this_v) ->
@@ -86,9 +89,7 @@ DamageTechnology__m_isUpgradeable_0 = (this_v) ->
 DamageTechnology__m_upgrade_0 = (this_v) ->
     DamageTechnology__uset_level(this_v, ji((DamageTechnology__uget_level(this_v) + 1)))
     l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setDamage_1__hI(l_unitTechnologySingletonFactory, ji((jm_getDamage_0(l_unitTechnologySingletonFactory) + (ji(jr_imul(jm_getLevel_0(this_v), 100))))))
-    if (jexc != 0) then return 0
     return 0
     0
 DamageTechnology__m_isSelfUpgradeable_0 = (this_v) ->

@@ -18,8 +18,14 @@
 # jabstract InputMappingEventListenerInterface onInputMappingEvent_1
 InputMappingEventListenerInterface__sinit = 0
 InputMappingEventListenerInterface__clinit = ->
+    if (InputMappingEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_InputMappingEventListenerInterface)
     if (InputMappingEventListenerInterface__sinit != 0) then return 0
     InputMappingEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        InputMappingEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

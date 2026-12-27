@@ -28,17 +28,20 @@ ImageRotationUtil__sset_instance = (v) ->
     return v
     0
 ImageRotationUtil__clinit = ->
+    if (ImageRotationUtil__sinit == 2) then return jr_clinitErroneous(jcid_ImageRotationUtil)
     if (ImageRotationUtil__sinit != 0) then return 0
     ImageRotationUtil__sinit := 1
-    Object__clinit()
-    ImageRotationUtil__sv_instance := ImageRotationUtil__new_0()
+    try
+        Object__clinit()
+        ImageRotationUtil__sv_instance := ImageRotationUtil__new_0()
+    catch jx_clinit
+        ImageRotationUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageRotationUtil__initFields = (this_v) ->
     ImageRotationUtil__uset_matrix(this_v, Matrix__new_0())
-    if (jexc != 0) then return 0
     ImageRotationUtil__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageRotationUtil__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ ImageRotationUtil__s_getInstance_0 = ->
     0
 ImageRotationUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageRotationUtil__initFields(this_v)
     return 0
     0
@@ -56,33 +58,23 @@ ImageRotationUtil__new_0 = ->
     ImageRotationUtil__clinit()
     this_v = jnew(jcid_ImageRotationUtil, jsize_ImageRotationUtil)
     ImageRotationUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ImageRotationUtil__m_createRotatedImage_2__pOI = (this_v, p_originalImage, p_rotationInDegrees) ->
+ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = (this_v, p_originalImage, p_rotationInDegrees) ->
     l_originalImage = p_originalImage
     l_rotationInDegrees = p_rotationInDegrees
     l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0(), jm_getWidth_0(l_originalImage), jm_getHeight_0(l_originalImage))
-    if (jexc != 0) then return 0
     if (jm_isMutable_0(l_image) != 0)
         l_bitmap = jm_getBitmap_0((l_image))
-        if (jexc != 0) then return 0
         l_width = jm_getWidth_0(l_bitmap)
-        if (jexc != 0) then return 0
         l_height = jm_getHeight_0(l_bitmap)
-        if (jexc != 0) then return 0
         jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix(this_v), jr_f32(l_rotationInDegrees), jr_f32((jishr(l_width, 1))), jr_f32((jishr(l_height, 1))))
-        if (jexc != 0) then return 0
         l_canvas = jm_getCanvas_0((l_image))
-        if (jexc != 0) then return 0
-        jm_concat_1__hO(l_canvas, ImageRotationUtil__uget_matrix(this_v))
-        if (jexc != 0) then return 0
-        jm_drawImage_4__hOIII(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageRotationUtil__uget_anchor(this_v))
-        if (jexc != 0) then return 0
+        jm_concat_1__hO__xMatrix(l_canvas, ImageRotationUtil__uget_matrix(this_v))
+        jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0(l_image), l_originalImage, 0, 0, ImageRotationUtil__uget_anchor(this_v))
         return l_image
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_dea9fd9f3fc99b3a"))))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

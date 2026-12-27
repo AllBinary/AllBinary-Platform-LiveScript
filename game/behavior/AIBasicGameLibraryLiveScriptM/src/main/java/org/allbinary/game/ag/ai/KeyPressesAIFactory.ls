@@ -17,9 +17,14 @@
 # jclass KeyPressesAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
 KeyPressesAIFactory__sinit = 0
 KeyPressesAIFactory__clinit = ->
+    if (KeyPressesAIFactory__sinit == 2) then return jr_clinitErroneous(jcid_KeyPressesAIFactory)
     if (KeyPressesAIFactory__sinit != 0) then return 0
     KeyPressesAIFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        KeyPressesAIFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 KeyPressesAIFactory__initFields = (this_v) ->
@@ -27,22 +32,19 @@ KeyPressesAIFactory__initFields = (this_v) ->
     0
 KeyPressesAIFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return KeyPressesAIFactory__initFields(this_v)
     0
 KeyPressesAIFactory__new_0 = ->
     KeyPressesAIFactory__clinit()
     this_v = jnew(jcid_KeyPressesAIFactory, jsize_KeyPressesAIFactory)
     KeyPressesAIFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-KeyPressesAIFactory__m_getInstance_3__pOOO = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
+KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = (this_v, p_hashtable, p_ownerLayerInterface, p_gameInput) ->
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     l_isSingleKeyProcessing = jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     if (l_isSingleKeyProcessing != 0)
         return KeyPressesAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput)
     else

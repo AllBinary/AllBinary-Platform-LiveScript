@@ -27,10 +27,15 @@ ResizableListenerHandler__sset_instance = (v) ->
     return v
     0
 ResizableListenerHandler__clinit = ->
+    if (ResizableListenerHandler__sinit == 2) then return jr_clinitErroneous(jcid_ResizableListenerHandler)
     if (ResizableListenerHandler__sinit != 0) then return 0
     ResizableListenerHandler__sinit := 1
-    Object__clinit()
-    ResizableListenerHandler__sv_instance := ResizableListenerHandler__new_0()
+    try
+        Object__clinit()
+        ResizableListenerHandler__sv_instance := ResizableListenerHandler__new_0()
+    catch jx_clinit
+        ResizableListenerHandler__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ResizableListenerHandler__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ResizableListenerHandler__initFields = (this_v) ->
     0
 ResizableListenerHandler__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ResizableListenerHandler__initFields(this_v)
     0
 ResizableListenerHandler__new_0 = ->
     ResizableListenerHandler__clinit()
     this_v = jnew(jcid_ResizableListenerHandler, jsize_ResizableListenerHandler)
     ResizableListenerHandler__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ResizableListenerHandler__s_getInstance_0 = ->
@@ -53,7 +56,7 @@ ResizableListenerHandler__s_getInstance_0 = ->
     return ResizableListenerHandler__sget_instance()
     return 0
     0
-ResizableListenerHandler__m_setListener_1__pO = (this_v, p_resizableListenerInterface) ->
+ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface = (this_v, p_resizableListenerInterface) ->
     l_resizableListenerInterface = p_resizableListenerInterface
     return 0
     0

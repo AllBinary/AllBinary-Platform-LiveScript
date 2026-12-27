@@ -18,26 +18,27 @@
 # jfield CategoryPrivateTree logUtil categoryFactoryInterface
 CategoryPrivateTree__sinit = 0
 CategoryPrivateTree__clinit = ->
+    if (CategoryPrivateTree__sinit == 2) then return jr_clinitErroneous(jcid_CategoryPrivateTree)
     if (CategoryPrivateTree__sinit != 0) then return 0
     CategoryPrivateTree__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CategoryPrivateTree__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CategoryPrivateTree__initFields = (this_v) ->
     CategoryPrivateTree__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CategoryPrivateTree__init_1 = (this_v, p_categoryFactoryInterface) ->
     l_categoryFactoryInterface = p_categoryFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CategoryPrivateTree__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0())) != 0)
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_f1b80fc23bcb8de5")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_CategoryPrivateTree_String(CategoryPrivateTree__uget_logUtil(this_v), jgetf_START(l_commonStrings), this_v, jr_str(jr_lit("jls_f1b80fc23bcb8de5")))
     CategoryPrivateTree__uset_categoryFactoryInterface(this_v, l_categoryFactoryInterface)
     return 0
     0
@@ -45,38 +46,25 @@ CategoryPrivateTree__new_1 = (p_categoryFactoryInterface) ->
     CategoryPrivateTree__clinit()
     this_v = jnew(jcid_CategoryPrivateTree, jsize_CategoryPrivateTree)
     CategoryPrivateTree__init_1(this_v, p_categoryFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-CategoryPrivateTree__m_save_1__pO = (this_v, p_categoryInterface) ->
+CategoryPrivateTree__m_save_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_475d624d2deb2f08")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), this_v, jr_str(jr_lit("jls_c0fbc819745b042b")))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CategoryPrivateTree_String(CategoryPrivateTree__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_475d624d2deb2f08")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), this_v, jr_str(jr_lit("jls_c0fbc819745b042b")))
     l_document = jm_toXmlDoc_0(CategoryComponent__new_1(l_categoryInterface))
-    if (jexc != 0) then return 0
     l_cryptFileWriter = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()), jgetf_ENCRYPTED_EXTENSION(CategoryData__s_getInstance_0()))
-    if (jexc != 0) then return 0
-    jm_write_2__hUO(l_cryptFileWriter, jm_getFilePath_0(l_categoryInterface), l_document)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(this_v), jr_str(jr_lit("jls_d32ca846902aba3c")), this_v, jr_str(jr_lit("jls_c0fbc819745b042b")))
-        if (jexc != 0) then return 0
+    jm_write_2__hOO__xAbPath_Document(l_cryptFileWriter, jm_getFilePath_0(l_categoryInterface), l_document)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CategoryPrivateTree_String(CategoryPrivateTree__uget_logUtil(this_v), jr_str(jr_lit("jls_d32ca846902aba3c")), this_v, jr_str(jr_lit("jls_c0fbc819745b042b")))
     return 0
     0
-CategoryPrivateTree__m_delete_1__pO = (this_v, p_categoryInterface) ->
+CategoryPrivateTree__m_delete_1__pO__xCategoryInterface = (this_v, p_categoryInterface) ->
     l_categoryInterface = p_categoryInterface
     if (jm_isLeaf_0(l_categoryInterface) != 0)
-        l_categoryFile = AbFile__s_createAbFileFromAbPath_1__hU(jm_getFilePath_0(l_categoryInterface))
-        if (jexc != 0) then return 0
+        l_categoryFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(jm_getFilePath_0(l_categoryInterface))
         if (jm_delete_0(l_categoryFile) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_369d7b4b413e51f6")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), this_v, jr_str(jr_lit("jls_6a0b506051629d10")))
-                if (jexc != 0) then return 0
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CategoryPrivateTree_String(CategoryPrivateTree__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_369d7b4b413e51f6")), jr_strOf(jm_getFilePath_0(l_categoryInterface))), this_v, jr_str(jr_lit("jls_6a0b506051629d10")))
     else
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil(this_v), jr_str(jr_lit("jls_e26a78a9e2efd738")), this_v, jr_str(jr_lit("jls_6a0b506051629d10")))
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_CategoryPrivateTree_String(CategoryPrivateTree__uget_logUtil(this_v), jr_str(jr_lit("jls_e26a78a9e2efd738")), this_v, jr_str(jr_lit("jls_6a0b506051629d10")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

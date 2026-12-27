@@ -28,10 +28,15 @@ SequenceAI__sset_SEQUENCE_AI = (v) ->
     return v
     0
 SequenceAI__clinit = ->
+    if (SequenceAI__sinit == 2) then return jr_clinitErroneous(jcid_SequenceAI)
     if (SequenceAI__sinit != 0) then return 0
     SequenceAI__sinit := 1
-    ArrayAI__clinit()
-    SequenceAI__sv_SEQUENCE_AI := jr_str(jr_lit("jls_8df516a130dff7ac"))
+    try
+        ArrayAI__clinit()
+        SequenceAI__sv_SEQUENCE_AI := jr_str(jr_lit("jls_8df516a130dff7ac"))
+    catch jx_clinit
+        SequenceAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SequenceAI__initFields = (this_v) ->
@@ -42,7 +47,6 @@ SequenceAI__init_3 = (this_v, p_artificialIntelligenceInterfaceArray, p_ownerLay
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     ArrayAI__init_3(this_v, l_artificialIntelligenceInterfaceArray, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     SequenceAI__initFields(this_v)
     return 0
     0
@@ -50,23 +54,19 @@ SequenceAI__new_3 = (p_artificialIntelligenceInterfaceArray, p_ownerLayerInterfa
     SequenceAI__clinit()
     this_v = jnew(jcid_SequenceAI, jsize_SequenceAI)
     SequenceAI__init_3(this_v, p_artificialIntelligenceInterfaceArray, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-SequenceAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    jm_processAI_1__hO(jr_aget(jm_getArtificialIntelligenceInterface_0(this_v), SequenceAI__uget_index(this_v)), l_allBinaryLayerManager)
-    if (jexc != 0) then return 0
+    jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(jm_getArtificialIntelligenceInterface_0(this_v), SequenceAI__uget_index(this_v)), l_allBinaryLayerManager)
     return 0
     0
 SequenceAI__m_next_0 = (this_v) ->
     SequenceAI__uset_index(this_v, ji((SequenceAI__uget_index(this_v) + 1)))
     l_artificialIntelligenceInterface = jm_getSelectedArtificialIntelligenceInterface_0(this_v)
-    if (jexc != 0) then return 0
     if ((if (jm_getId_0(l_artificialIntelligenceInterface) == ArtificialIntelligence__sget_AI_ID()) then 1 else 0) != 0)
         l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface
         jm_transition_0(l_artificialIntelligenceTransitionInterface)
-        if (jexc != 0) then return 0
     return 0
     0
 SequenceAI__m_getIndex_0 = (this_v) ->
@@ -88,13 +88,9 @@ SequenceAI__m_getName_0 = (this_v) ->
     0
 SequenceAI__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, ArrayAI__m_toString_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_32b3643e564ba240")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), jm_getSelectedArtificialIntelligenceInterface_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xArtificialIntelligenceInterface(StringUtil__s_getInstance_0(), jm_getSelectedArtificialIntelligenceInterface_0(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

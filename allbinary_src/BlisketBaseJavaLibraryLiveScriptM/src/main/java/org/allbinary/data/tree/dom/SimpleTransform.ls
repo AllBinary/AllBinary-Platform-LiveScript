@@ -18,9 +18,14 @@
 # jfield SimpleTransform xsltFilePath dataFilePath
 SimpleTransform__sinit = 0
 SimpleTransform__clinit = ->
+    if (SimpleTransform__sinit == 2) then return jr_clinitErroneous(jcid_SimpleTransform)
     if (SimpleTransform__sinit != 0) then return 0
     SimpleTransform__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        SimpleTransform__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SimpleTransform__initFields = (this_v) ->
@@ -30,7 +35,6 @@ SimpleTransform__init_2 = (this_v, p_xsltFilePath, p_dataFilePath) ->
     l_xsltFilePath = p_xsltFilePath
     l_dataFilePath = p_dataFilePath
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     SimpleTransform__initFields(this_v)
     SimpleTransform__uset_xsltFilePath(this_v, l_xsltFilePath)
     SimpleTransform__uset_dataFilePath(this_v, l_dataFilePath)
@@ -40,16 +44,12 @@ SimpleTransform__new_2 = (p_xsltFilePath, p_dataFilePath) ->
     SimpleTransform__clinit()
     this_v = jnew(jcid_SimpleTransform, jsize_SimpleTransform)
     SimpleTransform__init_2(this_v, p_xsltFilePath, p_dataFilePath)
-    if (jexc != 0) then return 0
     return this_v
     0
 SimpleTransform__m_transform_0 = (this_v) ->
-    l_inputStream = AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_xsltFilePath(this_v)))
-    if (jexc != 0) then return 0
-    l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath(this_v))))
-    if (jexc != 0) then return 0
-    l_result = jm_translate_2__hOO(XslHelper__s_getInstance_0(), StreamSource__new_1(l_inputStream), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO(l_document))))
-    if (jexc != 0) then return 0
+    l_inputStream = AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(SimpleTransform__uget_xsltFilePath(this_v)))
+    l_document = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(SimpleTransform__uget_dataFilePath(this_v))))
+    l_result = jm_translate_2__hOO__xStreamSource_StreamSource(XslHelper__s_getInstance_0(), StreamSource__new_1(l_inputStream), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument(l_document))))
     return l_result
     return 0
     0

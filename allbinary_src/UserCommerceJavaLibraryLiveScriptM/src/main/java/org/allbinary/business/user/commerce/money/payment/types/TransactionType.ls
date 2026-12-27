@@ -18,9 +18,14 @@
 # jfield TransactionType name
 TransactionType__sinit = 0
 TransactionType__clinit = ->
+    if (TransactionType__sinit == 2) then return jr_clinitErroneous(jcid_TransactionType)
     if (TransactionType__sinit != 0) then return 0
     TransactionType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransactionType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransactionType__initFields = (this_v) ->
@@ -29,7 +34,6 @@ TransactionType__initFields = (this_v) ->
 TransactionType__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransactionType__initFields(this_v)
     TransactionType__uset_name(this_v, l_name)
     return 0
@@ -38,10 +42,9 @@ TransactionType__new_1 = (p_name) ->
     TransactionType__clinit()
     this_v = jnew(jcid_TransactionType, jsize_TransactionType)
     TransactionType__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
-TransactionType__m_isEqual_1__pO = (this_v, p_transactionType) ->
+TransactionType__m_isEqual_1__pO__xTransactionType = (this_v, p_transactionType) ->
     l_transactionType = p_transactionType
     if ((if (jm_compareTo_1__hS(jm_toString_0(this_v), jm_toString_0(l_transactionType)) == 0) then 1 else 0) != 0)
         return 1

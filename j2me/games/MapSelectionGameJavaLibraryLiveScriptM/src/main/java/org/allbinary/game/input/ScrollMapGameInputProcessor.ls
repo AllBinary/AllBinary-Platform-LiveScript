@@ -18,9 +18,14 @@
 # jfield ScrollMapGameInputProcessor scrollMapPlayerGameInput
 ScrollMapGameInputProcessor__sinit = 0
 ScrollMapGameInputProcessor__clinit = ->
+    if (ScrollMapGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ScrollMapGameInputProcessor)
     if (ScrollMapGameInputProcessor__sinit != 0) then return 0
     ScrollMapGameInputProcessor__sinit := 1
-    GameInputProcessor__clinit()
+    try
+        GameInputProcessor__clinit()
+    catch jx_clinit
+        ScrollMapGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScrollMapGameInputProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ ScrollMapGameInputProcessor__initFields = (this_v) ->
 ScrollMapGameInputProcessor__init_1 = (this_v, p_scrollMapPlayerGameInput) ->
     l_scrollMapPlayerGameInput = p_scrollMapPlayerGameInput
     GameInputProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     ScrollMapGameInputProcessor__initFields(this_v)
     ScrollMapGameInputProcessor__uset_scrollMapPlayerGameInput(this_v, l_scrollMapPlayerGameInput)
     return 0
@@ -38,7 +42,6 @@ ScrollMapGameInputProcessor__new_1 = (p_scrollMapPlayerGameInput) ->
     ScrollMapGameInputProcessor__clinit()
     this_v = jnew(jcid_ScrollMapGameInputProcessor, jsize_ScrollMapGameInputProcessor)
     ScrollMapGameInputProcessor__init_1(this_v, p_scrollMapPlayerGameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
 

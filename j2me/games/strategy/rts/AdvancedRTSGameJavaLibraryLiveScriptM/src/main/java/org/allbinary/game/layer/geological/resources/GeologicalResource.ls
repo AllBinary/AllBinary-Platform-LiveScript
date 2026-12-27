@@ -18,9 +18,14 @@
 # jfield GeologicalResource total initTotal
 GeologicalResource__sinit = 0
 GeologicalResource__clinit = ->
+    if (GeologicalResource__sinit == 2) then return jr_clinitErroneous(jcid_GeologicalResource)
     if (GeologicalResource__sinit != 0) then return 0
     GeologicalResource__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GeologicalResource__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeologicalResource__initFields = (this_v) ->
@@ -29,23 +34,19 @@ GeologicalResource__initFields = (this_v) ->
 GeologicalResource__init_1 = (this_v, p_initTotal) ->
     l_initTotal = p_initTotal
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GeologicalResource__initFields(this_v)
     GeologicalResource__uset_initTotal(this_v, l_initTotal)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 GeologicalResource__new_1 = (p_initTotal) ->
     GeologicalResource__clinit()
     this_v = jnew(jcid_GeologicalResource, jsize_GeologicalResource)
     GeologicalResource__init_1(this_v, p_initTotal)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeologicalResource__m_init_0 = (this_v) ->
     jm_setTotal_1__hI(this_v, GeologicalResource__uget_initTotal(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 GeologicalResource__m_add_1__pI = (this_v, p_value) ->
@@ -53,20 +54,16 @@ GeologicalResource__m_add_1__pI = (this_v, p_value) ->
     l_max = Integer__sget_MAX_VALUE()
     if ((if (ji((jm_getTotal_0(this_v) + l_value)) > l_max) then 1 else 0) != 0)
         jm_setTotal_1__hI(this_v, l_max)
-        if (jexc != 0) then return 0
     else
         jm_setTotal_1__hI(this_v, ji((jm_getTotal_0(this_v) + l_value)))
-        if (jexc != 0) then return 0
     return 0
     0
 GeologicalResource__m_remove_1__pI = (this_v, p_value) ->
     l_value = p_value
     if ((if (ji((jm_getTotal_0(this_v) - l_value)) < 0) then 1 else 0) != 0)
         jm_setTotal_1__hI(this_v, 0)
-        if (jexc != 0) then return 0
     else
         jm_setTotal_1__hI(this_v, ji((jm_getTotal_0(this_v) - l_value)))
-        if (jexc != 0) then return 0
     return 0
     0
 GeologicalResource__m_getTotal_0 = (this_v) ->

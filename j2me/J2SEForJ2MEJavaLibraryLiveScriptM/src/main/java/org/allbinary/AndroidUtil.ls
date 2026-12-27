@@ -17,9 +17,14 @@
 # jclass AndroidUtil extends Object
 AndroidUtil__sinit = 0
 AndroidUtil__clinit = ->
+    if (AndroidUtil__sinit == 2) then return jr_clinitErroneous(jcid_AndroidUtil)
     if (AndroidUtil__sinit != 0) then return 0
     AndroidUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AndroidUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AndroidUtil__initFields = (this_v) ->
     0
 AndroidUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AndroidUtil__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ AndroidUtil__new_0 = ->
     AndroidUtil__clinit()
     this_v = jnew(jcid_AndroidUtil, jsize_AndroidUtil)
     AndroidUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidUtil__s_isMemoryRestrictive_0 = ->

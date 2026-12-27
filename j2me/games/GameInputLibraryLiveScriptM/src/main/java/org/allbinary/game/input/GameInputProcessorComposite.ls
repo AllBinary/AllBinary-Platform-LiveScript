@@ -18,21 +18,24 @@
 # jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
 GameInputProcessorComposite__sinit = 0
 GameInputProcessorComposite__clinit = ->
+    if (GameInputProcessorComposite__sinit == 2) then return jr_clinitErroneous(jcid_GameInputProcessorComposite)
     if (GameInputProcessorComposite__sinit != 0) then return 0
     GameInputProcessorComposite__sinit := 1
-    PlayerGameInput__clinit()
+    try
+        PlayerGameInput__clinit()
+    catch jx_clinit
+        GameInputProcessorComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputProcessorComposite__initFields = (this_v) ->
     GameInputProcessorComposite__uset_NAME_LABEL(this_v, jr_str(jr_lit("jls_8768b51c4ef89b64")))
-    if (jexc != 0) then return 0
     return 0
     0
 GameInputProcessorComposite__init_2 = (this_v, p_name, p_gameInputProcessorInterface) ->
     l_name = p_name
     l_gameInputProcessorInterface = p_gameInputProcessorInterface
-    PlayerGameInput__init_3(this_v, BasicArrayListD__new_0(), BasicArrayListD__new_0(), ((0 - 1)))
-    if (jexc != 0) then return 0
+    PlayerGameInput__init_3(this_v, BasicArrayListD__new_0(), BasicArrayListD__new_0(), (0 - 1))
     GameInputProcessorComposite__initFields(this_v)
     GameInputProcessorComposite__uset_name(this_v, l_name)
     GameInputProcessorComposite__uset_gameInputProcessorInterface(this_v, l_gameInputProcessorInterface)
@@ -42,22 +45,21 @@ GameInputProcessorComposite__new_2 = (p_name, p_gameInputProcessorInterface) ->
     GameInputProcessorComposite__clinit()
     this_v = jnew(jcid_GameInputProcessorComposite, jsize_GameInputProcessorComposite)
     GameInputProcessorComposite__init_2(this_v, p_name, p_gameInputProcessorInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameInputProcessorComposite__m_update_0 = (this_v) ->
-    loop
-        l_list = jm_getGameKeyEventList_0(this_v)
-        if (jexc != 0) then break
-        jm_onInput_1__hO(GameInputProcessorComposite__uget_gameInputProcessorInterface(this_v), l_list)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_list = jm_getGameKeyEventList_0(this_v)
+            jm_onInput_1__hO__xBasicArrayList(GameInputProcessorComposite__uget_gameInputProcessorInterface(this_v), l_list)
+            break
+    catch jx_N68230
+        jr_caught(jx_N68230)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(GameInputProcessorComposite__uget_logUtil(this_v), jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(this_v)), this_v, jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(this_v)), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_GameInputProcessorComposite_String_Exception(GameInputProcessorComposite__uget_logUtil(this_v), jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(this_v)), this_v, jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(this_v)), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 GameInputProcessorComposite__m_toString_0 = (this_v) ->

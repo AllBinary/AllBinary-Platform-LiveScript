@@ -18,37 +18,33 @@
 # jfield PressStartMenuPaintable displayInfo PRESS_START KEY_START MENU_START myFontProcessor startString timeDelayHelper flash anchor beginWidth line
 PressStartMenuPaintable__sinit = 0
 PressStartMenuPaintable__clinit = ->
+    if (PressStartMenuPaintable__sinit == 2) then return jr_clinitErroneous(jcid_PressStartMenuPaintable)
     if (PressStartMenuPaintable__sinit != 0) then return 0
     PressStartMenuPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        PressStartMenuPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PressStartMenuPaintable__initFields = (this_v) ->
     PressStartMenuPaintable__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_PRESS_START(this_v, jr_str(jr_lit("jls_1a52e5be42a076ff")))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_KEY_START(this_v, jr_str(jr_lit("jls_14fb631325457bd5")))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_MENU_START(this_v, jr_str(jr_lit("jls_6de6aede8ab65735")))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_startString(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_timeDelayHelper(this_v, TimeDelayHelper__new_1(1100))
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 PressStartMenuPaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__initFields(this_v)
     if (jm_isTouch_0(TouchScreenFactory__s_getInstance_0()) != 0)
         PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_PRESS_START(this_v))
-    else if (AppletUtil__s_isAppletLoader_1__hO(this_v) != 0)
+    else if (AppletUtil__s_isAppletLoader_1__hO__xPressStartMenuPaintable(this_v) != 0)
         PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_KEY_START(this_v))
     else
         PressStartMenuPaintable__uset_startString(this_v, PressStartMenuPaintable__uget_MENU_START(this_v))
@@ -58,35 +54,26 @@ PressStartMenuPaintable__new_0 = ->
     PressStartMenuPaintable__clinit()
     this_v = jnew(jcid_PressStartMenuPaintable, jsize_PressStartMenuPaintable)
     PressStartMenuPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-PressStartMenuPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+PressStartMenuPaintable__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     PressStartMenuPaintable__uset_beginWidth(this_v, (jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), PressStartMenuPaintable__uget_startString(this_v)), 1)))
-    if (jexc != 0) then return 0
-    PressStartMenuPaintable__uset_line(this_v, ji(((ji(jr_imul(4, MyFontProcessor__s_defaultCharWidth_1__hO(l_font)))) + (jishr(jm_getHeight_0(l_font), 1)))))
-    if (jexc != 0) then return 0
+    PressStartMenuPaintable__uset_line(this_v, ji(((ji(jr_imul(4, MyFontProcessor__s_defaultCharWidth_1__hO__xFont(l_font)))) + (jishr(jm_getHeight_0(l_font), 1)))))
     PressStartMenuPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-PressStartMenuPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+PressStartMenuPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     if (jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper(this_v)) != 0)
         if (jm_isFlash_0(this_v) != 0)
             jm_setFlash_1__hZ(this_v, 0)
-            if (jexc != 0) then return 0
         else
             jm_setFlash_1__hZ(this_v, 1)
-            if (jexc != 0) then return 0
     if (jm_isFlash_0(this_v) != 0)
-        jm_process_1__hO(PressStartMenuPaintable__uget_myFontProcessor(this_v), l_graphics)
-        if (jexc != 0) then return 0
+        jm_process_1__hO__xGraphics(PressStartMenuPaintable__uget_myFontProcessor(this_v), l_graphics)
         jm_drawString_4__hSIII(l_graphics, PressStartMenuPaintable__uget_startString(this_v), ji((jm_getLastHalfWidth_0(PressStartMenuPaintable__uget_displayInfo(this_v)) - PressStartMenuPaintable__uget_beginWidth(this_v))), ji((jm_getLastHeight_0(PressStartMenuPaintable__uget_displayInfo(this_v)) - PressStartMenuPaintable__uget_line(this_v))), PressStartMenuPaintable__uget_anchor(this_v))
-        if (jexc != 0) then return 0
     return 0
     0
 PressStartMenuPaintable__m_setFlash_1__pZ = (this_v, p_flash) ->

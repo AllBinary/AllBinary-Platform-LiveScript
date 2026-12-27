@@ -28,27 +28,29 @@ AppUrlGlobals__sset_NULL_APP_URL_GLOBALS = (v) ->
     return v
     0
 AppUrlGlobals__clinit = ->
+    if (AppUrlGlobals__sinit == 2) then return jr_clinitErroneous(jcid_AppUrlGlobals)
     if (AppUrlGlobals__sinit != 0) then return 0
     AppUrlGlobals__sinit := 1
-    UrlGlobalsInterface__clinit()
-    AppUrlGlobals__sv_NULL_APP_URL_GLOBALS := AppUrlGlobals__new_0()
+    try
+        UrlGlobalsInterface__clinit()
+        AppUrlGlobals__sv_NULL_APP_URL_GLOBALS := AppUrlGlobals__new_0()
+    catch jx_clinit
+        AppUrlGlobals__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AppUrlGlobals__initFields = (this_v) ->
     AppUrlGlobals__uset_path(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 AppUrlGlobals__init_0 = (this_v) ->
     UrlGlobalsInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     return AppUrlGlobals__initFields(this_v)
     0
 AppUrlGlobals__new_0 = ->
     AppUrlGlobals__clinit()
     this_v = jnew(jcid_AppUrlGlobals, jsize_AppUrlGlobals)
     AppUrlGlobals__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AppUrlGlobals__m_isTestingMode_0 = (this_v) ->

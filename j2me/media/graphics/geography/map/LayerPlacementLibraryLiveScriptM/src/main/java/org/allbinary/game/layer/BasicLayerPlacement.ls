@@ -18,9 +18,14 @@
 # jfield BasicLayerPlacement layerType width height
 BasicLayerPlacement__sinit = 0
 BasicLayerPlacement__clinit = ->
+    if (BasicLayerPlacement__sinit == 2) then return jr_clinitErroneous(jcid_BasicLayerPlacement)
     if (BasicLayerPlacement__sinit != 0) then return 0
     BasicLayerPlacement__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicLayerPlacement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicLayerPlacement__initFields = (this_v) ->
@@ -31,7 +36,6 @@ BasicLayerPlacement__init_3 = (this_v, p_layerType, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicLayerPlacement__initFields(this_v)
     BasicLayerPlacement__uset_layerType(this_v, l_layerType)
     BasicLayerPlacement__uset_width(this_v, l_width)
@@ -42,7 +46,6 @@ BasicLayerPlacement__new_3 = (p_layerType, p_width, p_height) ->
     BasicLayerPlacement__clinit()
     this_v = jnew(jcid_BasicLayerPlacement, jsize_BasicLayerPlacement)
     BasicLayerPlacement__init_3(this_v, p_layerType, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicLayerPlacement__m_getWidth_0 = (this_v) ->
@@ -57,7 +60,7 @@ BasicLayerPlacement__m_getLayerType_0 = (this_v) ->
     return BasicLayerPlacement__uget_layerType(this_v)
     return 0
     0
-BasicLayerPlacement__m_setLayerType_1__pO = (this_v, p_layerType) ->
+BasicLayerPlacement__m_setLayerType_1__pO__xLayerPlacementType = (this_v, p_layerType) ->
     l_layerType = p_layerType
     BasicLayerPlacement__uset_layerType(this_v, l_layerType)
     return 0

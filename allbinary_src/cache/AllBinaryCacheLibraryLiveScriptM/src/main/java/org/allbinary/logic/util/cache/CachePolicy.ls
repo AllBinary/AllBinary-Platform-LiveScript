@@ -18,9 +18,14 @@
 # jfield CachePolicy name maxTime maxSize
 CachePolicy__sinit = 0
 CachePolicy__clinit = ->
+    if (CachePolicy__sinit == 2) then return jr_clinitErroneous(jcid_CachePolicy)
     if (CachePolicy__sinit != 0) then return 0
     CachePolicy__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        CachePolicy__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CachePolicy__initFields = (this_v) ->
@@ -31,20 +36,16 @@ CachePolicy__init_3 = (this_v, p_name, p_maxTime, p_maxSize) ->
     l_maxTime = p_maxTime
     l_maxSize = p_maxSize
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     CachePolicy__initFields(this_v)
     CachePolicy__uset_name(this_v, l_name)
     jm_setMaxTime_1__hL(this_v, l_maxTime)
-    if (jexc != 0) then return 0
     jm_setMaxSize_1__hL(this_v, l_maxSize)
-    if (jexc != 0) then return 0
     return 0
     0
 CachePolicy__new_3 = (p_name, p_maxTime, p_maxSize) ->
     CachePolicy__clinit()
     this_v = jnew(jcid_CachePolicy, jsize_CachePolicy)
     CachePolicy__init_3(this_v, p_name, p_maxTime, p_maxSize)
-    if (jexc != 0) then return 0
     return this_v
     0
 CachePolicy__m_getMaxTime_0 = (this_v) ->

@@ -18,8 +18,14 @@
 # jabstract ScoreableInterfaceCompositeInterface getScoreableInterface_0
 ScoreableInterfaceCompositeInterface__sinit = 0
 ScoreableInterfaceCompositeInterface__clinit = ->
+    if (ScoreableInterfaceCompositeInterface__sinit == 2) then return jr_clinitErroneous(jcid_ScoreableInterfaceCompositeInterface)
     if (ScoreableInterfaceCompositeInterface__sinit != 0) then return 0
     ScoreableInterfaceCompositeInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ScoreableInterfaceCompositeInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,26 +18,28 @@
 # jfield WebAppUrlGlobals path isWebappPathSet
 WebAppUrlGlobals__sinit = 0
 WebAppUrlGlobals__clinit = ->
+    if (WebAppUrlGlobals__sinit == 2) then return jr_clinitErroneous(jcid_WebAppUrlGlobals)
     if (WebAppUrlGlobals__sinit != 0) then return 0
     WebAppUrlGlobals__sinit := 1
-    UrlGlobalsInterface__clinit()
+    try
+        UrlGlobalsInterface__clinit()
+    catch jx_clinit
+        WebAppUrlGlobals__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 WebAppUrlGlobals__initFields = (this_v) ->
     WebAppUrlGlobals__uset_isWebappPathSet(this_v, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 WebAppUrlGlobals__init_0 = (this_v) ->
     UrlGlobalsInterface__init_0(this_v)
-    if (jexc != 0) then return 0
     return WebAppUrlGlobals__initFields(this_v)
     0
 WebAppUrlGlobals__new_0 = ->
     WebAppUrlGlobals__clinit()
     this_v = jnew(jcid_WebAppUrlGlobals, jsize_WebAppUrlGlobals)
     WebAppUrlGlobals__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 WebAppUrlGlobals__m_isTestingMode_0 = (this_v) ->
@@ -60,14 +62,12 @@ WebAppUrlGlobals__m_getTestHtmlPath_0 = (this_v) ->
     0
 WebAppUrlGlobals__m_getMainPath_0 = (this_v) ->
     l_mainPath = jm_getMainPath_0(InitInfo__s_getInstance_0())
-    if (jexc != 0) then return 0
     if (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mainPath)) != 0)
         return l_mainPath
     else if (WebAppUrlGlobals__uget_isWebappPathSet(this_v) != 0)
         return jm_getWebappPath_0(this_v)
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_9c9a01a79eab6122"))))
-        if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

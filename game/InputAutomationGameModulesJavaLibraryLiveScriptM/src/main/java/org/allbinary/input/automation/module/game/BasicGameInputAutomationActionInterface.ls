@@ -19,8 +19,14 @@
 # jabstract BasicGameInputAutomationActionInterface target_1
 BasicGameInputAutomationActionInterface__sinit = 0
 BasicGameInputAutomationActionInterface__clinit = ->
+    if (BasicGameInputAutomationActionInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicGameInputAutomationActionInterface)
     if (BasicGameInputAutomationActionInterface__sinit != 0) then return 0
     BasicGameInputAutomationActionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicGameInputAutomationActionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

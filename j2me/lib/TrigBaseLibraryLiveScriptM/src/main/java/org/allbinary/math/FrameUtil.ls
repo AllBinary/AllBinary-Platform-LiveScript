@@ -27,10 +27,15 @@ FrameUtil__sset_instance = (v) ->
     return v
     0
 FrameUtil__clinit = ->
+    if (FrameUtil__sinit == 2) then return jr_clinitErroneous(jcid_FrameUtil)
     if (FrameUtil__sinit != 0) then return 0
     FrameUtil__sinit := 1
-    Object__clinit()
-    FrameUtil__sv_instance := FrameUtil__new_0()
+    try
+        Object__clinit()
+        FrameUtil__sv_instance := FrameUtil__new_0()
+    catch jx_clinit
+        FrameUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 FrameUtil__initFields = (this_v) ->
@@ -43,7 +48,6 @@ FrameUtil__s_getInstance_0 = ->
     0
 FrameUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     FrameUtil__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ FrameUtil__new_0 = ->
     FrameUtil__clinit()
     this_v = jnew(jcid_FrameUtil, jsize_FrameUtil)
     FrameUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 FrameUtil__m_getFrameForAngle_2__pII = (this_v, p_angle, p_angleIncrement) ->
@@ -70,7 +73,6 @@ FrameUtil__m_getFrameAngle_2__pII = (this_v, p_frame, p_angleIncrement) ->
 FrameUtil__m_adjustAngleToFrameAngle_1__pI = (this_v, p_currentAngle) ->
     l_currentAngle = p_currentAngle
     l_angleFactory = AngleFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     if ((if (l_currentAngle > 359) then 1 else 0) != 0)
         l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE(l_angleFactory))))
         while ((if (l_currentAngle > 359) then 1 else 0) != 0)

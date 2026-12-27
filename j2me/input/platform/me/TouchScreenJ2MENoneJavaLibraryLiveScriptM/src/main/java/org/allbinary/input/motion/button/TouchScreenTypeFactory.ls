@@ -27,10 +27,15 @@ TouchScreenTypeFactory__sset_instance = (v) ->
     return v
     0
 TouchScreenTypeFactory__clinit = ->
+    if (TouchScreenTypeFactory__sinit == 2) then return jr_clinitErroneous(jcid_TouchScreenTypeFactory)
     if (TouchScreenTypeFactory__sinit != 0) then return 0
     TouchScreenTypeFactory__sinit := 1
-    Object__clinit()
-    TouchScreenTypeFactory__sv_instance := TouchScreenTypeFactory__new_0()
+    try
+        Object__clinit()
+        TouchScreenTypeFactory__sv_instance := TouchScreenTypeFactory__new_0()
+    catch jx_clinit
+        TouchScreenTypeFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TouchScreenTypeFactory__initFields = (this_v) ->
@@ -43,19 +48,15 @@ TouchScreenTypeFactory__s_getInstance_0 = ->
     0
 TouchScreenTypeFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TouchScreenTypeFactory__initFields(this_v)
     l_touchScreenFactory = TouchScreenFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_setTouch_1__hZ(l_touchScreenFactory, 0)
-    if (jexc != 0) then return 0
     return 0
     0
 TouchScreenTypeFactory__new_0 = ->
     TouchScreenTypeFactory__clinit()
     this_v = jnew(jcid_TouchScreenTypeFactory, jsize_TouchScreenTypeFactory)
     TouchScreenTypeFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

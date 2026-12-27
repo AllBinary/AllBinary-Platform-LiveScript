@@ -44,8 +44,14 @@
 # jabstract OrderHistoryInterface getPaymentMethod_0
 OrderHistoryInterface__sinit = 0
 OrderHistoryInterface__clinit = ->
+    if (OrderHistoryInterface__sinit == 2) then return jr_clinitErroneous(jcid_OrderHistoryInterface)
     if (OrderHistoryInterface__sinit != 0) then return 0
     OrderHistoryInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        OrderHistoryInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

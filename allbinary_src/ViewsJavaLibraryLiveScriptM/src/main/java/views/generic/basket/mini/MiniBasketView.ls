@@ -18,20 +18,23 @@
 # jfield MiniBasketView logUtil
 MiniBasketView__sinit = 0
 MiniBasketView__clinit = ->
+    if (MiniBasketView__sinit == 2) then return jr_clinitErroneous(jcid_MiniBasketView)
     if (MiniBasketView__sinit != 0) then return 0
     MiniBasketView__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        MiniBasketView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MiniBasketView__initFields = (this_v) ->
     MiniBasketView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 MiniBasketView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     MiniBasketView__initFields(this_v)
     return 0
     0
@@ -39,73 +42,56 @@ MiniBasketView__new_1 = (p_transformInfoInterface) ->
     MiniBasketView__clinit()
     this_v = jnew(jcid_MiniBasketView, jsize_MiniBasketView)
     MiniBasketView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
-MiniBasketView__m_toXmlNode_1__pO = (this_v, p_document) ->
+MiniBasketView__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    loop
-        l_basketInterface = jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this_v)))
-        if (jexc != 0) then break
-        l_basketNode = jm_createElement_1__hS(l_document, BasketData__sget_BASKET())
-        if (jexc != 0) then break
-        l_totalNumberNode = jm_createElement_1__hS(l_document, SearchData__sget_TOTAL_NUMBER_ITEMS())
-        if (jexc != 0) then break
-        l_totalNumberTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getNumberOfItems_0(l_basketInterface)))
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_totalNumberNode, l_totalNumberTextNode)
-        if (jexc != 0) then break
-        l_totalWeightNode = jm_createElement_1__hS(l_document, BasketData__sget_TOTALWEIGHT())
-        if (jexc != 0) then break
-        l_totalWeightTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getTotalWeight_0(l_basketInterface)))
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_totalWeightNode, l_totalWeightTextNode)
-        if (jexc != 0) then break
-        l_subTotalNode = jm_createElement_1__hS(l_document, BasketData__sget_SUBTOTAL())
-        if (jexc != 0) then break
-        l_subTotalTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getSubTotal_0(l_basketInterface)))
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_subTotalNode, l_subTotalTextNode)
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_basketNode, l_totalNumberNode)
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_basketNode, l_totalWeightNode)
-        if (jexc != 0) then break
-        jm_appendChild_1__hO(l_basketNode, l_subTotalNode)
-        if (jexc != 0) then break
-        return l_basketNode
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_basketInterface = jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this_v)))
+            l_basketNode = jm_createElement_1__hS(l_document, BasketData__sget_BASKET())
+            l_totalNumberNode = jm_createElement_1__hS(l_document, SearchData__sget_TOTAL_NUMBER_ITEMS())
+            l_totalNumberTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getNumberOfItems_0(l_basketInterface)))
+            jm_appendChild_1__hO__xNode(l_totalNumberNode, l_totalNumberTextNode)
+            l_totalWeightNode = jm_createElement_1__hS(l_document, BasketData__sget_TOTALWEIGHT())
+            l_totalWeightTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getTotalWeight_0(l_basketInterface)))
+            jm_appendChild_1__hO__xNode(l_totalWeightNode, l_totalWeightTextNode)
+            l_subTotalNode = jm_createElement_1__hS(l_document, BasketData__sget_SUBTOTAL())
+            l_subTotalTextNode = jm_createTextNode_1__hS(l_document, jm_toString_0(jm_getSubTotal_0(l_basketInterface)))
+            jm_appendChild_1__hO__xNode(l_subTotalNode, l_subTotalTextNode)
+            jm_appendChild_1__hO__xNode(l_basketNode, l_totalNumberNode)
+            jm_appendChild_1__hO__xNode(l_basketNode, l_totalWeightNode)
+            jm_appendChild_1__hO__xNode(l_basketNode, l_subTotalNode)
+            return l_basketNode
+            break
+    catch jx_N71845
+        jr_caught(jx_N71845)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(MiniBasketView__uget_logUtil(this_v), jgetf_FAILURE(MiniBasketView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_MiniBasketView_String_Exception(MiniBasketView__uget_logUtil(this_v), jgetf_FAILURE(MiniBasketView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_54c2c814e0bd60a8")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 MiniBasketView__m_addDomNodeInterfaces_0 = (this_v) ->
-    jm_addDomNodeInterface_1__hO(this_v, this_v)
-    if (jexc != 0) then return 0
+    jm_addDomNodeInterface_1__hO__xDomNodeInterface(this_v, this_v)
     return 0
     0
 MiniBasketView__m_view_0 = (this_v) ->
-    loop
-        jm_addDomNodeInterfaces_0(this_v)
-        if (jexc != 0) then break
-        return HttpStoreComponentView__m_view_0(this_v)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_addDomNodeInterfaces_0(this_v)
+            return HttpStoreComponentView__m_view_0(this_v)
+            break
+    catch jx_N72854
+        jr_caught(jx_N72854)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(MiniBasketView__uget_logUtil(this_v), jgetf_EXCEPTION(MiniBasketView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_MiniBasketView_String_Exception(MiniBasketView__uget_logUtil(this_v), jgetf_EXCEPTION(MiniBasketView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

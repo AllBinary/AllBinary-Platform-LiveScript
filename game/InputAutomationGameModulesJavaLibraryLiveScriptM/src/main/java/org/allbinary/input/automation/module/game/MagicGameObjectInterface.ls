@@ -17,8 +17,14 @@
 # jinterface MagicGameObjectInterface extends MeteredGameObjectInterface
 MagicGameObjectInterface__sinit = 0
 MagicGameObjectInterface__clinit = ->
+    if (MagicGameObjectInterface__sinit == 2) then return jr_clinitErroneous(jcid_MagicGameObjectInterface)
     if (MagicGameObjectInterface__sinit != 0) then return 0
     MagicGameObjectInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        MagicGameObjectInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

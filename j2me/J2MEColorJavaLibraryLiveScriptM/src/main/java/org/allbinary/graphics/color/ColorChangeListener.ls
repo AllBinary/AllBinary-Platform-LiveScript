@@ -17,8 +17,14 @@
 # jinterface ColorChangeListener extends EventListenerInterface
 ColorChangeListener__sinit = 0
 ColorChangeListener__clinit = ->
+    if (ColorChangeListener__sinit == 2) then return jr_clinitErroneous(jcid_ColorChangeListener)
     if (ColorChangeListener__sinit != 0) then return 0
     ColorChangeListener__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ColorChangeListener__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

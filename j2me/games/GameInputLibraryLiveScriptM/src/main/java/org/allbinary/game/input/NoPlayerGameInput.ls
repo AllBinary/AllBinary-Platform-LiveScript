@@ -27,10 +27,15 @@ NoPlayerGameInput__sset_SINGLETON = (v) ->
     return v
     0
 NoPlayerGameInput__clinit = ->
+    if (NoPlayerGameInput__sinit == 2) then return jr_clinitErroneous(jcid_NoPlayerGameInput)
     if (NoPlayerGameInput__sinit != 0) then return 0
     NoPlayerGameInput__sinit := 1
-    PlayerGameInput__clinit()
-    NoPlayerGameInput__sv_SINGLETON := NoPlayerGameInput__new_0()
+    try
+        PlayerGameInput__clinit()
+        NoPlayerGameInput__sv_SINGLETON := NoPlayerGameInput__new_0()
+    catch jx_clinit
+        NoPlayerGameInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoPlayerGameInput__initFields = (this_v) ->
@@ -42,8 +47,7 @@ NoPlayerGameInput__s_getInstance_0 = ->
     return 0
     0
 NoPlayerGameInput__init_0 = (this_v) ->
-    PlayerGameInput__init_3(this_v, BasicArrayListD__new_0(), BasicArrayListD__new_0(), ((0 - 1)))
-    if (jexc != 0) then return 0
+    PlayerGameInput__init_3(this_v, BasicArrayListD__new_0(), BasicArrayListD__new_0(), (0 - 1))
     NoPlayerGameInput__initFields(this_v)
     return 0
     0
@@ -51,14 +55,13 @@ NoPlayerGameInput__new_0 = ->
     NoPlayerGameInput__clinit()
     this_v = jnew(jcid_NoPlayerGameInput, jsize_NoPlayerGameInput)
     NoPlayerGameInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NoPlayerGameInput__m_onDownGameKeyEvent_1__pO = (this_v, p_gameKeyEvent) ->
+NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0
-NoPlayerGameInput__m_onUpGameKeyEvent_1__pO = (this_v, p_gameKeyEvent) ->
+NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = (this_v, p_gameKeyEvent) ->
     l_gameKeyEvent = p_gameKeyEvent
     return 0
     0

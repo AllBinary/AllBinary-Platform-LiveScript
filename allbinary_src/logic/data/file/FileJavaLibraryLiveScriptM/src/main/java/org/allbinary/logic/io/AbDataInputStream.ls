@@ -17,9 +17,14 @@
 # jclass AbDataInputStream extends DataInputStream
 AbDataInputStream__sinit = 0
 AbDataInputStream__clinit = ->
+    if (AbDataInputStream__sinit == 2) then return jr_clinitErroneous(jcid_AbDataInputStream)
     if (AbDataInputStream__sinit != 0) then return 0
     AbDataInputStream__sinit := 1
-    DataInputStream__clinit()
+    try
+        DataInputStream__clinit()
+    catch jx_clinit
+        AbDataInputStream__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AbDataInputStream__initFields = (this_v) ->
@@ -28,7 +33,6 @@ AbDataInputStream__initFields = (this_v) ->
 AbDataInputStream__init_1 = (this_v, p_out) ->
     l_out = p_out
     DataInputStream__init_1(this_v, l_out)
-    if (jexc != 0) then return 0
     AbDataInputStream__initFields(this_v)
     return 0
     0
@@ -36,7 +40,6 @@ AbDataInputStream__new_1 = (p_out) ->
     AbDataInputStream__clinit()
     this_v = jnew(jcid_AbDataInputStream, jsize_AbDataInputStream)
     AbDataInputStream__init_1(this_v, p_out)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,9 +18,14 @@
 # jfield Advertisement artist artistLink title dateAdded directory framedLink rank listPrice ourPrice image product thumbnail displayInBrowserContraintsInterface
 Advertisement__sinit = 0
 Advertisement__clinit = ->
+    if (Advertisement__sinit == 2) then return jr_clinitErroneous(jcid_Advertisement)
     if (Advertisement__sinit != 0) then return 0
     Advertisement__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Advertisement__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Advertisement__initFields = (this_v) ->
@@ -28,7 +33,6 @@ Advertisement__initFields = (this_v) ->
     0
 Advertisement__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Advertisement__initFields(this_v)
     Advertisement__uset_displayInBrowserContraintsInterface(this_v, 0)
     return 0
@@ -37,7 +41,6 @@ Advertisement__new_0 = ->
     Advertisement__clinit()
     this_v = jnew(jcid_Advertisement, jsize_Advertisement)
     Advertisement__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Advertisement__m_getArtist_0 = (this_v) ->
@@ -98,7 +101,7 @@ Advertisement__m_getListPrice_0 = (this_v) ->
     return Advertisement__uget_listPrice(this_v)
     return 0
     0
-Advertisement__m_setListPrice_1__pO = (this_v, p_listPrice) ->
+Advertisement__m_setListPrice_1__pO__xMoney = (this_v, p_listPrice) ->
     l_listPrice = p_listPrice
     Advertisement__uset_listPrice(this_v, l_listPrice)
     return 0
@@ -107,7 +110,7 @@ Advertisement__m_getOurPrice_0 = (this_v) ->
     return Advertisement__uget_ourPrice(this_v)
     return 0
     0
-Advertisement__m_setOurPrice_1__pO = (this_v, p_ourPrice) ->
+Advertisement__m_setOurPrice_1__pO__xMoney = (this_v, p_ourPrice) ->
     l_ourPrice = p_ourPrice
     Advertisement__uset_ourPrice(this_v, l_ourPrice)
     return 0
@@ -125,7 +128,7 @@ Advertisement__m_getImage_0 = (this_v) ->
     return Advertisement__uget_image(this_v)
     return 0
     0
-Advertisement__m_setImage_1__pO = (this_v, p_image) ->
+Advertisement__m_setImage_1__pO__xAdvertisementImageInterface = (this_v, p_image) ->
     l_image = p_image
     Advertisement__uset_image(this_v, l_image)
     return 0
@@ -134,7 +137,7 @@ Advertisement__m_getProduct_0 = (this_v) ->
     return Advertisement__uget_product(this_v)
     return 0
     0
-Advertisement__m_setProduct_1__pO = (this_v, p_product) ->
+Advertisement__m_setProduct_1__pO__xAdvertisementProductInterface = (this_v, p_product) ->
     l_product = p_product
     Advertisement__uset_product(this_v, l_product)
     return 0
@@ -143,7 +146,7 @@ Advertisement__m_getThumbnail_0 = (this_v) ->
     return Advertisement__uget_thumbnail(this_v)
     return 0
     0
-Advertisement__m_setThumbnail_1__pO = (this_v, p_thumbnail) ->
+Advertisement__m_setThumbnail_1__pO__xAdvertisementThumbnailInterface = (this_v, p_thumbnail) ->
     l_thumbnail = p_thumbnail
     Advertisement__uset_thumbnail(this_v, l_thumbnail)
     return 0

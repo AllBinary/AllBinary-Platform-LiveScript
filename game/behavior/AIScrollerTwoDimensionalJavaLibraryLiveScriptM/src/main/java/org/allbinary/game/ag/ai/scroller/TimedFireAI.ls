@@ -28,15 +28,19 @@ TimedFireAI__sset_TIME = (v) ->
     return v
     0
 TimedFireAI__clinit = ->
+    if (TimedFireAI__sinit == 2) then return jr_clinitErroneous(jcid_TimedFireAI)
     if (TimedFireAI__sinit != 0) then return 0
     TimedFireAI__sinit := 1
-    BasicAI__clinit()
-    TimedFireAI__sv_TIME := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+    try
+        BasicAI__clinit()
+        TimedFireAI__sv_TIME := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+    catch jx_clinit
+        TimedFireAI__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimedFireAI__initFields = (this_v) ->
     TimedFireAI__uset_maxFireDelayTimeHelper(this_v, TimeDelayHelper__new_1(0))
-    if (jexc != 0) then return 0
     return 0
     0
 TimedFireAI__init_3 = (this_v, p_delay, p_ownerLayerInterface, p_gameInput) ->
@@ -44,7 +48,6 @@ TimedFireAI__init_3 = (this_v, p_delay, p_ownerLayerInterface, p_gameInput) ->
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
     BasicAI__init_2(this_v, l_ownerLayerInterface, l_gameInput)
-    if (jexc != 0) then return 0
     TimedFireAI__initFields(this_v)
     TimedFireAI__uset_delay(this_v, l_delay)
     return 0
@@ -53,16 +56,13 @@ TimedFireAI__new_3 = (p_delay, p_ownerLayerInterface, p_gameInput) ->
     TimedFireAI__clinit()
     this_v = jnew(jcid_TimedFireAI, jsize_TimedFireAI)
     TimedFireAI__init_3(this_v, p_delay, p_ownerLayerInterface, p_gameInput)
-    if (jexc != 0) then return 0
     return this_v
     0
-TimedFireAI__m_processAI_1__pO = (this_v, p_allBinaryLayerManager) ->
+TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = (this_v, p_allBinaryLayerManager) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_timeFiredInterface = jm_getOwnerLayerInterface_0(this_v)
-    if (jexc != 0) then return 0
     if ((if ((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper(this_v), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0())) != 0) && ((if (jladd(jm_getLastFireTime_0(l_timeFiredInterface), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper(this_v))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper(this_v))) then 1 else 0) != 0)) then 1 else 0) != 0)
         BasicAI__m_processKeyAI_1__hI(this_v, Canvas__sget_KEY_NUM1())
-        if (jexc != 0) then return 0
         jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper(this_v), TimedFireAI__uget_delay(this_v))
     return 0
     0

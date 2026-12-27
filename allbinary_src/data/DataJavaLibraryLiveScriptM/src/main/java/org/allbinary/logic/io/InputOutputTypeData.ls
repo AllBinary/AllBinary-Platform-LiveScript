@@ -28,35 +28,29 @@ InputOutputTypeData__sset_instance = (v) ->
     return v
     0
 InputOutputTypeData__clinit = ->
+    if (InputOutputTypeData__sinit == 2) then return jr_clinitErroneous(jcid_InputOutputTypeData)
     if (InputOutputTypeData__sinit != 0) then return 0
     InputOutputTypeData__sinit := 1
-    Object__clinit()
-    InputOutputTypeData__sv_instance := InputOutputTypeData__new_0()
+    try
+        Object__clinit()
+        InputOutputTypeData__sv_instance := InputOutputTypeData__new_0()
+    catch jx_clinit
+        InputOutputTypeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputOutputTypeData__initFields = (this_v) ->
     InputOutputTypeData__uset_NAME(this_v, jr_str(jr_lit("jls_27079b1e9683d04d")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_FILE(this_v, jr_str(jr_lit("jls_47e8a6afdf39195f")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_RESPONSE(this_v, jr_str(jr_lit("jls_d80bddf022d24080")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_DB(this_v, jr_str(jr_lit("jls_37cb2424a5002fd9")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_JSP(this_v, jr_str(jr_lit("jls_66390c504ca3c8a8")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_JSP_FRAGMENT(this_v, jr_str(jr_lit("jls_bc69bbda921d9e84")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_PHP(this_v, jr_str(jr_lit("jls_d0b5aff75eb4f3d4")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_ASP(this_v, jr_str(jr_lit("jls_c6f66fa959c92730")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_PL(this_v, jr_str(jr_lit("jls_8a2260350ca9d2c9")))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_DEFAULT(this_v, InputOutputTypeData__uget_JSP(this_v))
-    if (jexc != 0) then return 0
     InputOutputTypeData__uset_DEFAULT_FRAGMENT(this_v, InputOutputTypeData__uget_JSP_FRAGMENT(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 InputOutputTypeData__s_getInstance_0 = ->
@@ -66,7 +60,6 @@ InputOutputTypeData__s_getInstance_0 = ->
     0
 InputOutputTypeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputOutputTypeData__initFields(this_v)
     return 0
     0
@@ -74,7 +67,6 @@ InputOutputTypeData__new_0 = ->
     InputOutputTypeData__clinit()
     this_v = jnew(jcid_InputOutputTypeData, jsize_InputOutputTypeData)
     InputOutputTypeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

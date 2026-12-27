@@ -28,31 +28,31 @@ GameGlobalsFactory__sset_instance = (v) ->
     return v
     0
 GameGlobalsFactory__clinit = ->
+    if (GameGlobalsFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameGlobalsFactory)
     if (GameGlobalsFactory__sinit != 0) then return 0
     GameGlobalsFactory__sinit := 1
-    Object__clinit()
-    GameGlobalsFactory__sv_instance := GameGlobalsFactory__new_0()
+    try
+        Object__clinit()
+        GameGlobalsFactory__sv_instance := GameGlobalsFactory__new_0()
+    catch jx_clinit
+        GameGlobalsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameGlobalsFactory__initFields = (this_v) ->
     GameGlobalsFactory__uset_newCanvas(this_v, 1)
-    if (jexc != 0) then return 0
     GameGlobalsFactory__uset_newDisplaybleTime(this_v, Integer__sget_MIN_VALUE())
-    if (jexc != 0) then return 0
     GameGlobalsFactory__uset_point(this_v, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameGlobalsFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameGlobalsFactory__initFields(this_v)
     0
 GameGlobalsFactory__new_0 = ->
     GameGlobalsFactory__clinit()
     this_v = jnew(jcid_GameGlobalsFactory, jsize_GameGlobalsFactory)
     GameGlobalsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameGlobalsFactory__s_getInstance_0 = ->

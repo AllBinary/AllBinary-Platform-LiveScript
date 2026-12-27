@@ -237,31 +237,36 @@ UserData__sset_CONFIGURATION = (v) ->
     return v
     0
 UserData__clinit = ->
+    if (UserData__sinit == 2) then return jr_clinitErroneous(jcid_UserData)
     if (UserData__sinit != 0) then return 0
     UserData__sinit := 1
-    Object__clinit()
-    UserData__sv_MAXLEN := 250
-    UserData__sv_NAME := jr_str(jr_lit("jls_23ebc886703398b5"))
-    UserData__sv_USERNAME := jr_str(jr_lit("jls_6df791c755189bc4"))
-    UserData__sv_PASSWORD := jr_str(jr_lit("jls_98c1063bca2bd300"))
-    UserData__sv_PREFIXNAME := jr_str(jr_lit("jls_22adc35c195972a6"))
-    UserData__sv_FIRSTNAME := jr_str(jr_lit("jls_9e6a198529844350"))
-    UserData__sv_LASTNAME := jr_str(jr_lit("jls_1fe667db112a5f90"))
-    UserData__sv_MIDDLENAME := jr_str(jr_lit("jls_37ab05088183d319"))
-    UserData__sv_SUFFIXNAME := jr_str(jr_lit("jls_8c32d9c6c3b14e11"))
-    UserData__sv_COMPANY := jr_str(jr_lit("jls_dec21b047c61b1b8"))
-    UserData__sv_POSITIONATCOMPANY := jr_str(jr_lit("jls_bc9ca3d2c1126e1c"))
-    UserData__sv_MAINEMAIL := jr_str(jr_lit("jls_d438a436f20a602c"))
-    UserData__sv_SECONDARYEMAIL := jr_str(jr_lit("jls_c0922c3a3a90e1ab"))
-    UserData__sv_HOMEPHONE := jr_str(jr_lit("jls_699f87e8972fa3d5"))
-    UserData__sv_CELLPHONE := jr_str(jr_lit("jls_14033514ce646b3a"))
-    UserData__sv_WORKPHONE := jr_str(jr_lit("jls_99304b4cf7b5f039"))
-    UserData__sv_OTHERCONTACT := jr_str(jr_lit("jls_5051f5bc6dbfa6f1"))
-    UserData__sv_ELECTRONICDEVICE := jr_str(jr_lit("jls_3fb27aa19ec5e6f7"))
-    UserData__sv_FAX := jr_str(jr_lit("jls_3f7a27d76edf5fae"))
-    UserData__sv_SECRET := jr_str(jr_lit("jls_d27a4bccaa386516"))
-    UserData__sv_PERMISSIONS := jr_str(jr_lit("jls_a9ad9fe5eccb4d3a"))
-    UserData__sv_CONFIGURATION := jr_str(jr_lit("jls_b33299f5db68f9bd"))
+    try
+        Object__clinit()
+        UserData__sv_MAXLEN := 250
+        UserData__sv_NAME := jr_str(jr_lit("jls_23ebc886703398b5"))
+        UserData__sv_USERNAME := jr_str(jr_lit("jls_6df791c755189bc4"))
+        UserData__sv_PASSWORD := jr_str(jr_lit("jls_98c1063bca2bd300"))
+        UserData__sv_PREFIXNAME := jr_str(jr_lit("jls_22adc35c195972a6"))
+        UserData__sv_FIRSTNAME := jr_str(jr_lit("jls_9e6a198529844350"))
+        UserData__sv_LASTNAME := jr_str(jr_lit("jls_1fe667db112a5f90"))
+        UserData__sv_MIDDLENAME := jr_str(jr_lit("jls_37ab05088183d319"))
+        UserData__sv_SUFFIXNAME := jr_str(jr_lit("jls_8c32d9c6c3b14e11"))
+        UserData__sv_COMPANY := jr_str(jr_lit("jls_dec21b047c61b1b8"))
+        UserData__sv_POSITIONATCOMPANY := jr_str(jr_lit("jls_bc9ca3d2c1126e1c"))
+        UserData__sv_MAINEMAIL := jr_str(jr_lit("jls_d438a436f20a602c"))
+        UserData__sv_SECONDARYEMAIL := jr_str(jr_lit("jls_c0922c3a3a90e1ab"))
+        UserData__sv_HOMEPHONE := jr_str(jr_lit("jls_699f87e8972fa3d5"))
+        UserData__sv_CELLPHONE := jr_str(jr_lit("jls_14033514ce646b3a"))
+        UserData__sv_WORKPHONE := jr_str(jr_lit("jls_99304b4cf7b5f039"))
+        UserData__sv_OTHERCONTACT := jr_str(jr_lit("jls_5051f5bc6dbfa6f1"))
+        UserData__sv_ELECTRONICDEVICE := jr_str(jr_lit("jls_3fb27aa19ec5e6f7"))
+        UserData__sv_FAX := jr_str(jr_lit("jls_3f7a27d76edf5fae"))
+        UserData__sv_SECRET := jr_str(jr_lit("jls_d27a4bccaa386516"))
+        UserData__sv_PERMISSIONS := jr_str(jr_lit("jls_a9ad9fe5eccb4d3a"))
+        UserData__sv_CONFIGURATION := jr_str(jr_lit("jls_b33299f5db68f9bd"))
+    catch jx_clinit
+        UserData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 UserData__initFields = (this_v) ->
@@ -269,7 +274,6 @@ UserData__initFields = (this_v) ->
     0
 UserData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     UserData__initFields(this_v)
     return 0
     0
@@ -277,7 +281,6 @@ UserData__new_0 = ->
     UserData__clinit()
     this_v = jnew(jcid_UserData, jsize_UserData)
     UserData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

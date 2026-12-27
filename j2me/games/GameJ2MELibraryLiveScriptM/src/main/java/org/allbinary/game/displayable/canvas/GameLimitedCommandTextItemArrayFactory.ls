@@ -28,27 +28,29 @@ GameLimitedCommandTextItemArrayFactory__sset_instance = (v) ->
     return v
     0
 GameLimitedCommandTextItemArrayFactory__clinit = ->
+    if (GameLimitedCommandTextItemArrayFactory__sinit == 2) then return jr_clinitErroneous(jcid_GameLimitedCommandTextItemArrayFactory)
     if (GameLimitedCommandTextItemArrayFactory__sinit != 0) then return 0
     GameLimitedCommandTextItemArrayFactory__sinit := 1
-    Object__clinit()
-    GameLimitedCommandTextItemArrayFactory__sv_instance := GameLimitedCommandTextItemArrayFactory__new_0()
+    try
+        Object__clinit()
+        GameLimitedCommandTextItemArrayFactory__sv_instance := GameLimitedCommandTextItemArrayFactory__new_0()
+    catch jx_clinit
+        GameLimitedCommandTextItemArrayFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameLimitedCommandTextItemArrayFactory__initFields = (this_v) ->
     GameLimitedCommandTextItemArrayFactory__uset_commandTextItemArrayFactory(this_v, CommandTextItemArrayFactory__new_1(LimitCommandsVisitor__new_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameLimitedCommandTextItemArrayFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GameLimitedCommandTextItemArrayFactory__initFields(this_v)
     0
 GameLimitedCommandTextItemArrayFactory__new_0 = ->
     GameLimitedCommandTextItemArrayFactory__clinit()
     this_v = jnew(jcid_GameLimitedCommandTextItemArrayFactory, jsize_GameLimitedCommandTextItemArrayFactory)
     GameLimitedCommandTextItemArrayFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameLimitedCommandTextItemArrayFactory__s_getInstance_0 = ->

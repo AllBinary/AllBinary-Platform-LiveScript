@@ -21,8 +21,14 @@
 # jabstract RaceTrackGeographicMapInterface setRaceTrackData_1
 RaceTrackGeographicMapInterface__sinit = 0
 RaceTrackGeographicMapInterface__clinit = ->
+    if (RaceTrackGeographicMapInterface__sinit == 2) then return jr_clinitErroneous(jcid_RaceTrackGeographicMapInterface)
     if (RaceTrackGeographicMapInterface__sinit != 0) then return 0
     RaceTrackGeographicMapInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        RaceTrackGeographicMapInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

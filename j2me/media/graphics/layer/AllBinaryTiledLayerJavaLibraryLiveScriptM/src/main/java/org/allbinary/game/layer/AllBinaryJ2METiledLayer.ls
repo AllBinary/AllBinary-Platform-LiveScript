@@ -18,14 +18,18 @@
 # jfield AllBinaryJ2METiledLayer tiledLayerP debugColor font2
 AllBinaryJ2METiledLayer__sinit = 0
 AllBinaryJ2METiledLayer__clinit = ->
+    if (AllBinaryJ2METiledLayer__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryJ2METiledLayer)
     if (AllBinaryJ2METiledLayer__sinit != 0) then return 0
     AllBinaryJ2METiledLayer__sinit := 1
-    AllBinaryTiledLayer__clinit()
+    try
+        AllBinaryTiledLayer__clinit()
+    catch jx_clinit
+        AllBinaryJ2METiledLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryJ2METiledLayer__initFields = (this_v) ->
     AllBinaryJ2METiledLayer__uset_font2(this_v, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), 4))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryJ2METiledLayer__init_4 = (this_v, p_dataId, p_tiledLayer, p_mapTwoDArray, p_debugColor) ->
@@ -34,96 +38,71 @@ AllBinaryJ2METiledLayer__init_4 = (this_v, p_dataId, p_tiledLayer, p_mapTwoDArra
     l_mapTwoDArray = p_mapTwoDArray
     l_debugColor = p_debugColor
     AllBinaryTiledLayer__init_5(this_v, l_dataId, jm_getWidth_0(l_tiledLayer), jm_getHeight_0(l_tiledLayer), jm_getCellWidth_0(l_tiledLayer), jm_getCellHeight_0(l_tiledLayer))
-    if (jexc != 0) then return 0
     AllBinaryJ2METiledLayer__initFields(this_v)
     AllBinaryJ2METiledLayer__uset_tiledLayerP(this_v, l_tiledLayer)
     AllBinaryJ2METiledLayer__uset_debugColor(this_v, l_debugColor)
-    jm_setCells_1__hA(this_v, l_mapTwoDArray)
-    if (jexc != 0) then return 0
+    jm_setCells_1__hA__xintAA(this_v, l_mapTwoDArray)
     return 0
     0
 AllBinaryJ2METiledLayer__new_4 = (p_dataId, p_tiledLayer, p_mapTwoDArray, p_debugColor) ->
     AllBinaryJ2METiledLayer__clinit()
     this_v = jnew(jcid_AllBinaryJ2METiledLayer, jsize_AllBinaryJ2METiledLayer)
     AllBinaryJ2METiledLayer__init_4(this_v, p_dataId, p_tiledLayer, p_mapTwoDArray, p_debugColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-AllBinaryJ2METiledLayer__m_paint_1__pO = (this_v, p_graphics) ->
+AllBinaryJ2METiledLayer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_graphics)
     return 0
     0
-AllBinaryJ2METiledLayer__m_paintDebug_1__pO = (this_v, p_graphics) ->
+AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(l_graphics, AllBinaryJ2METiledLayer__uget_font2(this_v))
-    if (jexc != 0) then return 0
+    jm_setFont_1__hO__xFont(l_graphics, AllBinaryJ2METiledLayer__uget_font2(this_v))
     jm_setColor_1__hI(l_graphics, AllBinaryJ2METiledLayer__uget_debugColor(this_v))
-    if (jexc != 0) then return 0
     l_x = jm_getX_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_y = jm_getY_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_firstColumn = 0
     l_firstRow = 0
     l_totalColumns = jm_getColumns_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_totalRows = jm_getRows_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_x0 = l_x
     l_tile = 0
     l_tileHeight = jm_getCellHeight_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_tileWidth = jm_getCellWidth_0(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v))
-    if (jexc != 0) then return 0
     l_commonSeps = CommonSeps__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_stringMaker = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_rowIndex = l_firstRow
-    jfirst_N70553 = 1
+    jfirst_N70614 = 1
     loop
-        if (!(jfirst_N70553 != 0))
+        if (!(jfirst_N70614 != 0))
             l_rowIndex = ji((l_rowIndex + 1))
             l_y = ji((l_y + l_tileHeight))
-        jfirst_N70553 = 0
+        jfirst_N70614 = 0
         if (!((if (l_rowIndex < l_totalRows) then 1 else 0) != 0)) then break
         l_x = l_x0
         l_columnIndex = l_firstColumn
-        jfirst_N70586 = 1
+        jfirst_N70647 = 1
         loop
-            if (!(jfirst_N70586 != 0))
+            if (!(jfirst_N70647 != 0))
                 l_columnIndex = ji((l_columnIndex + 1))
                 l_x = ji((l_x + l_tileWidth))
-            jfirst_N70586 = 0
+            jfirst_N70647 = 0
             if (!((if (l_columnIndex < l_totalColumns) then 1 else 0) != 0)) then break
             l_tile = jm_getCell_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_columnIndex, l_rowIndex)
-            if (jexc != 0) then break
-            if ((if (l_tile < 0) then 1 else 0) != 0)
-                l_tile = jm_getAnimatedTile_1__hI(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_tile)
-                if (jexc != 0) then break
+            if ((if (l_tile < 0) then 1 else 0) != 0) then l_tile = jm_getAnimatedTile_1__hI(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_tile)
             if ((if (l_tile == 0) then 1 else 0) != 0) then continue
             l_tile = ji((l_tile - 1))
             jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-            if (jexc != 0) then break
             jm_drawString_4__hSIII(l_graphics, jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(l_stringMaker, l_columnIndex), jgetf_COMMA(l_commonSeps)), l_rowIndex), jgetf_COLON(l_commonSeps)), l_tile)), ji((l_x + 5)), ji((l_y + 10)), 0)
-            if (jexc != 0) then break
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
-    jm_setFont_1__hO(l_graphics, l_font)
-    if (jexc != 0) then return 0
+    jm_setFont_1__hO__xFont(l_graphics, l_font)
     return 0
     0
 AllBinaryJ2METiledLayer__m_moveDXY_2__pII = (this_v, p_dx, p_dy) ->
     l_dx = p_dx
     l_dy = p_dy
     jm_move_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_dx, l_dy)
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__m_moveDXY_2__hII(this_v, ji((0 - l_dx)), ji((0 - l_dy)))
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryJ2METiledLayer__m_setPosition_3__pIII = (this_v, p_x, p_y, p_z) ->
@@ -131,9 +110,7 @@ AllBinaryJ2METiledLayer__m_setPosition_3__pIII = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     jm_setPosition_2__hII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
     AllBinaryTiledLayer__m_setPosition_3__hIII(this_v, ji((0 - l_x)), ji((0 - l_y)), l_z)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryJ2METiledLayer__m_getTiledLayer_0 = (this_v) ->
@@ -167,7 +144,6 @@ AllBinaryJ2METiledLayer__m_setCell_3__pIII = (this_v, p_col, p_row, p_index) ->
     l_row = p_row
     l_index = p_index
     jm_setCell_3__hIII(AllBinaryJ2METiledLayer__uget_tiledLayerP(this_v), l_col, l_row, l_index)
-    if (jexc != 0) then return 0
     return 0
     0
 AllBinaryJ2METiledLayer__m_getAnimatedTile_1__pI = (this_v, p_animationTileIndex) ->

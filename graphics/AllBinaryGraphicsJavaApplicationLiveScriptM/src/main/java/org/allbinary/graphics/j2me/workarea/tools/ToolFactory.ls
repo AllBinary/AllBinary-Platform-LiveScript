@@ -28,35 +28,33 @@ ToolFactory__sset_instance = (v) ->
     return v
     0
 ToolFactory__clinit = ->
+    if (ToolFactory__sinit == 2) then return jr_clinitErroneous(jcid_ToolFactory)
     if (ToolFactory__sinit != 0) then return 0
     ToolFactory__sinit := 1
-    Object__clinit()
-    ToolFactory__sv_instance := ToolFactory__new_0()
+    try
+        Object__clinit()
+        ToolFactory__sv_instance := ToolFactory__new_0()
+    catch jx_clinit
+        ToolFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ToolFactory__initFields = (this_v) ->
     ToolFactory__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     ToolFactory__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     ToolFactory__uset_selectedTool(this_v, 0)
-    if (jexc != 0) then return 0
     ToolFactory__uset_tool(this_v, 0)
-    if (jexc != 0) then return 0
     ToolFactory__uset_SELECTED_LABEL(this_v, jr_str(jr_lit("jls_a5a314adbf53e9f5")))
-    if (jexc != 0) then return 0
     return 0
     0
 ToolFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ToolFactory__initFields(this_v)
     0
 ToolFactory__new_0 = ->
     ToolFactory__clinit()
     this_v = jnew(jcid_ToolFactory, jsize_ToolFactory)
     ToolFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ToolFactory__s_getInstance_0 = ->
@@ -66,27 +64,25 @@ ToolFactory__s_getInstance_0 = ->
     0
 ToolFactory__m_setSelectedTool_1__pS = (this_v, p_tool) ->
     l_tool = p_tool
-    loop
-        jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(ToolFactory__uget_SELECTED_LABEL(this_v), l_tool))
-        if (jexc != 0) then break
-        ToolFactory__uset_tool(this_v, l_tool)
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(ToolFactory__uget_SELECTED_LABEL(this_v), l_tool))
+            ToolFactory__uset_tool(this_v, l_tool)
+            break
+    catch jx_N67921
+        jr_caught(jx_N67921)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        jm_put_4__hSOSU(ToolFactory__uget_logUtil(this_v), jgetf_EXCEPTION(ToolFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f6f84a9c2bf5bda2")), l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_ToolFactory_String_Exception(ToolFactory__uget_logUtil(this_v), jgetf_EXCEPTION(ToolFactory__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_f6f84a9c2bf5bda2")), l_e)
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 ToolFactory__m_getSelectedToolFactory_0 = (this_v) ->
     jm_setStatus_1__hS(StatusFactory__s_getInstance_0(), jr_concat(jr_str(jr_lit("jls_a77379b36f390231")), ToolFactory__uget_tool(this_v)))
-    if (jexc != 0) then return 0
     if ((if (ToolFactory__uget_tool(this_v) != 0) then 1 else 0) != 0)
         ToolFactory__uset_selectedTool(this_v, jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0(), ToolFactory__uget_tool(this_v)))
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(ToolFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a64e10ea1382f76f")), jr_strOf(ToolFactory__uget_selectedTool(this_v))), this_v, jr_str(jr_lit("jls_58484a7cb90b24bb")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_ToolFactory_String(ToolFactory__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_a64e10ea1382f76f")), jr_strOf(ToolFactory__uget_selectedTool(this_v))), this_v, jr_str(jr_lit("jls_58484a7cb90b24bb")))
         return ToolFactory__uget_selectedTool(this_v)
     else
         return 0

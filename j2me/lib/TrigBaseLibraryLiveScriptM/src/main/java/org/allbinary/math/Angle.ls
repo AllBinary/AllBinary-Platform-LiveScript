@@ -18,9 +18,14 @@
 # jfield Angle value
 Angle__sinit = 0
 Angle__clinit = ->
+    if (Angle__sinit == 2) then return jr_clinitErroneous(jcid_Angle)
     if (Angle__sinit != 0) then return 0
     Angle__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Angle__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Angle__initFields = (this_v) ->
@@ -29,7 +34,6 @@ Angle__initFields = (this_v) ->
 Angle__init_1 = (this_v, p_angle) ->
     l_angle = p_angle
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Angle__initFields(this_v)
     Angle__uset_value(this_v, l_angle)
     return 0
@@ -38,7 +42,6 @@ Angle__new_1 = (p_angle) ->
     Angle__clinit()
     this_v = jnew(jcid_Angle, jsize_Angle)
     Angle__init_1(this_v, p_angle)
-    if (jexc != 0) then return 0
     return this_v
     0
 Angle__m_getValue_0 = (this_v) ->

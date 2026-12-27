@@ -17,9 +17,14 @@
 # jclass LogFactory extends Object
 LogFactory__sinit = 0
 LogFactory__clinit = ->
+    if (LogFactory__sinit == 2) then return jr_clinitErroneous(jcid_LogFactory)
     if (LogFactory__sinit != 0) then return 0
     LogFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        LogFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LogFactory__initFields = (this_v) ->
@@ -27,14 +32,12 @@ LogFactory__initFields = (this_v) ->
     0
 LogFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LogFactory__initFields(this_v)
     0
 LogFactory__new_0 = ->
     LogFactory__clinit()
     this_v = jnew(jcid_LogFactory, jsize_LogFactory)
     LogFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LogFactory__s_getInstance_4__pSOSO = (p_specialMessage, p_anyType, p_functionName, p_exception) ->
@@ -60,7 +63,7 @@ LogFactory__s_getInstanceSE_4__pSSSO = (p_specialMessage, p_className, p_functio
     l_className = p_className
     l_functionName = p_functionName
     l_exception = p_exception
-    return LogFactory__s_getInstance_4__hSSSO(l_specialMessage, l_className, l_functionName, l_exception)
+    return LogFactory__s_getInstance_4__hSSSO__xString_String_String_Any(l_specialMessage, l_className, l_functionName, l_exception)
     return 0
     0
 

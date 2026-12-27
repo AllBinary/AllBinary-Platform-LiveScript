@@ -28,10 +28,15 @@ CustomGPoint__sset_NULL_CUSTOM_POINT = (v) ->
     return v
     0
 CustomGPoint__clinit = ->
+    if (CustomGPoint__sinit == 2) then return jr_clinitErroneous(jcid_CustomGPoint)
     if (CustomGPoint__sinit != 0) then return 0
     CustomGPoint__sinit := 1
-    GPoint__clinit()
-    CustomGPoint__sv_NULL_CUSTOM_POINT := CustomGPoint__new_3(0, 0, 0)
+    try
+        GPoint__clinit()
+        CustomGPoint__sv_NULL_CUSTOM_POINT := CustomGPoint__new_3(0, 0, 0)
+    catch jx_clinit
+        CustomGPoint__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CustomGPoint__initFields = (this_v) ->
@@ -55,7 +60,6 @@ CustomGPoint__init_3 = (this_v, p_x, p_y, p_z) ->
     l_y = p_y
     l_z = p_z
     GPoint__init_3(this_v, l_x, l_y, l_z)
-    if (jexc != 0) then return 0
     CustomGPoint__initFields(this_v)
     return 0
     0
@@ -63,7 +67,6 @@ CustomGPoint__new_3 = (p_x, p_y, p_z) ->
     CustomGPoint__clinit()
     this_v = jnew(jcid_CustomGPoint, jsize_CustomGPoint)
     CustomGPoint__init_3(this_v, p_x, p_y, p_z)
-    if (jexc != 0) then return 0
     return this_v
     0
 CustomGPoint__m_setX_1__pI = (this_v, p_x) ->

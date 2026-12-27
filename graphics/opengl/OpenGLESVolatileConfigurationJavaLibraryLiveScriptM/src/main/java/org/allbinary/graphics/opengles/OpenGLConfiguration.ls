@@ -28,40 +28,35 @@ OpenGLConfiguration__sset_instance = (v) ->
     return v
     0
 OpenGLConfiguration__clinit = ->
+    if (OpenGLConfiguration__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLConfiguration)
     if (OpenGLConfiguration__sinit != 0) then return 0
     OpenGLConfiguration__sinit := 1
-    Object__clinit()
-    OpenGLConfiguration__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    try
+        Object__clinit()
+        OpenGLConfiguration__sv_instance := jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    catch jx_clinit
+        OpenGLConfiguration__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLConfiguration__initFields = (this_v) ->
     OpenGLConfiguration__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_opengl(this_v, 0)
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_type(this_v, jgetf_OPENGL_AS_GAME_THREAD(OpenGLFeatureFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_imageColor(this_v, jgetf_IMAGE_COLOR_DEPTH_4444(OpenGLFeatureFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_color(this_v, jgetf_IMAGE_COLOR_DEPTH_4444(OpenGLFeatureFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OpenGLConfiguration__uset_versionSelector(this_v, jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLConfiguration__s_getInstance_0 = ->
     OpenGLConfiguration__clinit()
-    if ((if (OpenGLConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0)
-        OpenGLConfiguration__sset_instance(OpenGLConfiguration__new_0())
-        if (jexc != 0) then return 0
+    if ((if (OpenGLConfiguration__sget_instance() == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) then 1 else 0) != 0) then OpenGLConfiguration__sset_instance(OpenGLConfiguration__new_0())
     return OpenGLConfiguration__sget_instance()
     return 0
     0
 OpenGLConfiguration__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLConfiguration__initFields(this_v)
     return 0
     0
@@ -69,7 +64,6 @@ OpenGLConfiguration__new_0 = ->
     OpenGLConfiguration__clinit()
     this_v = jnew(jcid_OpenGLConfiguration, jsize_OpenGLConfiguration)
     OpenGLConfiguration__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OpenGLConfiguration__m_write_0 = (this_v) ->
@@ -77,92 +71,65 @@ OpenGLConfiguration__m_write_0 = (this_v) ->
     0
 OpenGLConfiguration__m_init_0 = (this_v) ->
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
-    if (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0)
+    if (jm_isChangedFeature_1__hO__xFeature(ChangedGameFeatureListener__s_getInstance_0(), jgetf_STATIC(MainFeatureFactory__s_getInstance_0())) != 0)
         if (jm_isOpenGL_0(this_v) != 0)
-            if (jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0)
-                jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_3cb4096b9ffe0bed")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-                if (jexc != 0) then return 0
-                jm_addDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))
-                if (jexc != 0) then return 0
-                jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4fc99dc565211bbd")), jr_strOf(jm_getType_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-                if (jexc != 0) then return 0
-                jm_addDefault_1__hO(l_features, jm_getType_0(this_v))
-                if (jexc != 0) then return 0
-                jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_87510ef5ac1770d4")), jr_strOf(jm_getImageColor_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-                if (jexc != 0) then return 0
-                jm_addDefault_1__hO(l_features, jm_getImageColor_0(this_v))
-                if (jexc != 0) then return 0
-                jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f6f579f4f296ecd9")), jr_strOf(jm_getColor_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-                if (jexc != 0) then return 0
-                jm_addDefault_1__hO(l_features, jm_getColor_0(this_v))
-                if (jexc != 0) then return 0
-                jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_aef1a59685aeaf29")), jr_strOf(jm_getVersionSelector_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-                if (jexc != 0) then return 0
-                jm_addDefault_1__hO(l_features, jm_getVersionSelector_0(this_v))
-                if (jexc != 0) then return 0
+            if (jnot(jm_isDefault_1__hO__xOpenGLFeature(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0)
+                jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_3cb4096b9ffe0bed")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+                jm_addDefault_1__hO__xOpenGLFeature(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))
+                jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4fc99dc565211bbd")), jr_strOf(jm_getType_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+                jm_addDefault_1__hO__xOpenGLFeature(l_features, jm_getType_0(this_v))
+                jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_87510ef5ac1770d4")), jr_strOf(jm_getImageColor_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+                jm_addDefault_1__hO__xOpenGLFeature(l_features, jm_getImageColor_0(this_v))
+                jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f6f579f4f296ecd9")), jr_strOf(jm_getColor_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+                jm_addDefault_1__hO__xOpenGLFeature(l_features, jm_getColor_0(this_v))
+                jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_aef1a59685aeaf29")), jr_strOf(jm_getVersionSelector_0(this_v))), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+                jm_addDefault_1__hO__xOpenGLFeature(l_features, jm_getVersionSelector_0(this_v))
         else
-            jm_putF_3__hSOS(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_ea8407dfccbe1ee5")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_OpenGLConfiguration_String(OpenGLConfiguration__uget_logUtil(this_v), jr_str(jr_lit("jls_ea8407dfccbe1ee5")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
     else
-        if ((if ((jm_isOpenGL_0(this_v) != 0) && (jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0)) then 1 else 0) != 0)
-            PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_6fb45148bf9aa3ea")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
-    PreLogUtil__s_put_3__hSOS(jm_toString_0(this_v), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+        if ((if ((jm_isOpenGL_0(this_v) != 0) && (jnot(jm_isDefault_1__hO__xOpenGLFeature(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))) != 0)) then 1 else 0) != 0) then PreLogUtil__s_put_3__hSOS__xString_OpenGLConfiguration_String(jr_str(jr_lit("jls_6fb45148bf9aa3ea")), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
+    PreLogUtil__s_put_3__hSOS__xString_OpenGLConfiguration_String(jm_toString_0(this_v), this_v, jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this_v)))
     return 0
     0
-OpenGLConfiguration__m_update_2__pOZ = (this_v, p_gameFeature, p_colorLocked) ->
+OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = (this_v, p_gameFeature, p_colorLocked) ->
     l_gameFeature = p_gameFeature
     l_colorLocked = p_colorLocked
     l_features = Features__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_modified = 0
     if ((if (l_gameFeature == jgetf_OPENGL(l_openGLFeatureFactory)) then 1 else 0) != 0)
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0)
             if (jnot(jm_isOpenGL_0(this_v)) != 0)
                 jm_setOpenGL_1__hZ(this_v, 1)
-                if (jexc != 0) then return 0
                 l_modified = 1
         else
             if (jm_isOpenGL_0(this_v) != 0)
                 jm_setOpenGL_1__hZ(this_v, 0)
-                if (jexc != 0) then return 0
                 l_modified = 1
     if ((if (((if (l_gameFeature == jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0)
             if ((if (l_gameFeature != jm_getType_0(this_v)) then 1 else 0) != 0)
-                jm_setType_1__hO(this_v, l_gameFeature)
-                if (jexc != 0) then return 0
+                jm_setType_1__hO__xOpenGLFeature(this_v, l_gameFeature)
                 l_modified = 1
     if ((if (((if (((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0)
             if ((if (jm_getImageColor_0(this_v) != l_gameFeature) then 1 else 0) != 0)
-                jm_setImageColor_1__hO(this_v, l_gameFeature)
-                if (jexc != 0) then return 0
+                jm_setImageColor_1__hO__xOpenGLFeature(this_v, l_gameFeature)
                 if (l_colorLocked != 0)
                     if ((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) then 1 else 0) != 0)
-                        jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory))
-                        if (jexc != 0) then return 0
+                        jm_setColor_1__hO__xOpenGLFeature(this_v, jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory))
                     else if ((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_565(l_openGLFeatureFactory)) then 1 else 0) != 0)
-                        jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory))
-                        if (jexc != 0) then return 0
+                        jm_setColor_1__hO__xOpenGLFeature(this_v, jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory))
                     else if ((if (l_gameFeature == jgetf_IMAGE_COLOR_DEPTH_8888(l_openGLFeatureFactory)) then 1 else 0) != 0)
-                        jm_setColor_1__hU(this_v, jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory))
-                        if (jexc != 0) then return 0
+                        jm_setColor_1__hO__xOpenGLFeature(this_v, jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory))
                 l_modified = 1
     if ((if (((if (((if (l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0)
             if ((if (jm_getColor_0(this_v) != l_gameFeature) then 1 else 0) != 0)
-                jm_setColor_1__hO(this_v, l_gameFeature)
-                if (jexc != 0) then return 0
+                jm_setColor_1__hO__xOpenGLFeature(this_v, l_gameFeature)
                 l_modified = 1
     if ((if (((if (l_gameFeature == jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) then 1 else 0) != 0) || ((if (l_gameFeature == jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        if (jm_isFeature_1__hO(l_features, l_gameFeature) != 0)
-            jm_setVersionSelector_1__hO(this_v, l_gameFeature)
-            if (jexc != 0) then return 0
+        if (jm_isFeature_1__hO__xFeature(l_features, l_gameFeature) != 0) then jm_setVersionSelector_1__hO__xOpenGLFeature(this_v, l_gameFeature)
         l_modified = 1
     return 0
     0
@@ -175,7 +142,7 @@ OpenGLConfiguration__m_isOpenGL_0 = (this_v) ->
     return OpenGLConfiguration__uget_opengl(this_v)
     return 0
     0
-OpenGLConfiguration__m_setImageColor_1__pO = (this_v, p_imageColor) ->
+OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature = (this_v, p_imageColor) ->
     l_imageColor = p_imageColor
     OpenGLConfiguration__uset_imageColor(this_v, l_imageColor)
     return 0
@@ -184,7 +151,7 @@ OpenGLConfiguration__m_getImageColor_0 = (this_v) ->
     return OpenGLConfiguration__uget_imageColor(this_v)
     return 0
     0
-OpenGLConfiguration__m_setColor_1__pO = (this_v, p_color) ->
+OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature = (this_v, p_color) ->
     l_color = p_color
     OpenGLConfiguration__uset_color(this_v, l_color)
     return 0
@@ -193,7 +160,7 @@ OpenGLConfiguration__m_getColor_0 = (this_v) ->
     return OpenGLConfiguration__uget_color(this_v)
     return 0
     0
-OpenGLConfiguration__m_setVersionSelector_1__pO = (this_v, p_versionSelector) ->
+OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature = (this_v, p_versionSelector) ->
     l_versionSelector = p_versionSelector
     OpenGLConfiguration__uset_versionSelector(this_v, l_versionSelector)
     return 0
@@ -202,7 +169,7 @@ OpenGLConfiguration__m_getVersionSelector_0 = (this_v) ->
     return OpenGLConfiguration__uget_versionSelector(this_v)
     return 0
     0
-OpenGLConfiguration__m_setType_1__pO = (this_v, p_type) ->
+OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature = (this_v, p_type) ->
     l_type = p_type
     OpenGLConfiguration__uset_type(this_v, l_type)
     return 0
@@ -213,29 +180,17 @@ OpenGLConfiguration__m_getType_0 = (this_v) ->
     0
 OpenGLConfiguration__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_7d106e27b8f8fd7b")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, jm_isOpenGL_0(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1f78c6635d21afd4")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, jm_getVersionSelector_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xOpenGLFeature(l_stringUtil, jm_getVersionSelector_0(this_v)))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0af29f8e15d2fad5")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, jm_getType_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xOpenGLFeature(l_stringUtil, jm_getType_0(this_v)))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_b06c947632b1f88a")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, jm_getImageColor_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xOpenGLFeature(l_stringUtil, jm_getImageColor_0(this_v)))
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_f5b919585d8abac2")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(l_stringUtil, jm_getColor_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xOpenGLFeature(l_stringUtil, jm_getColor_0(this_v)))
     return jm_toString_0(l_stringBuffer)
     return 0
     0

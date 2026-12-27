@@ -18,9 +18,14 @@
 # jfield SpriteIndexedAnimation sprite image basicColorArray
 SpriteIndexedAnimation__sinit = 0
 SpriteIndexedAnimation__clinit = ->
+    if (SpriteIndexedAnimation__sinit == 2) then return jr_clinitErroneous(jcid_SpriteIndexedAnimation)
     if (SpriteIndexedAnimation__sinit != 0) then return 0
     SpriteIndexedAnimation__sinit := 1
-    IndexedAnimation__clinit()
+    try
+        IndexedAnimation__clinit()
+    catch jx_clinit
+        SpriteIndexedAnimation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpriteIndexedAnimation__initFields = (this_v) ->
@@ -32,40 +37,34 @@ SpriteIndexedAnimation__init_4 = (this_v, p_sprite, p_image, p_basicColorArray, 
     l_basicColorArray = p_basicColorArray
     l_animationBehavior = p_animationBehavior
     IndexedAnimation__init_1(this_v, l_animationBehavior)
-    if (jexc != 0) then return 0
     SpriteIndexedAnimation__initFields(this_v)
     SpriteIndexedAnimation__uset_sprite(this_v, l_sprite)
     SpriteIndexedAnimation__uset_image(this_v, l_image)
     SpriteIndexedAnimation__uset_basicColorArray(this_v, l_basicColorArray)
-    if ((if (((if (jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) != 0) then 1 else 0) != 0) && ((if (jm_getSize_0(this_v) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jm_getSize_0(this_v)), jr_str(jr_lit("jls_e26b735b5bcf7977"))), jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))))))
-        if (jexc != 0) then return 0
+    if ((if (((if (jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v)) != 0) then 1 else 0) != 0) && ((if (jm_getSize_0(this_v) != jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) then 1 else 0) != 0)) then 1 else 0) != 0) then jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())), jm_getSize_0(this_v)), jr_str(jr_lit("jls_e26b735b5bcf7977"))), jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))))))
     return 0
     0
 SpriteIndexedAnimation__new_4 = (p_sprite, p_image, p_basicColorArray, p_animationBehavior) ->
     SpriteIndexedAnimation__clinit()
     this_v = jnew(jcid_SpriteIndexedAnimation, jsize_SpriteIndexedAnimation)
     SpriteIndexedAnimation__init_4(this_v, p_sprite, p_image, p_basicColorArray, p_animationBehavior)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpriteIndexedAnimation__m_getAnimationSize_0 = (this_v) ->
     return jm_getSize_0(this_v)
     return 0
     0
-SpriteIndexedAnimation__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+SpriteIndexedAnimation__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     l_index = 0
-    jfirst_N73762 = 1
+    jfirst_N73841 = 1
     loop
-        if (!(jfirst_N73762 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N73762 = 0
+        if (!(jfirst_N73841 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N73841 = 0
         if (!((if (l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this_v))) then 1 else 0) != 0)) then break
         if ((if (l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this_v), l_index)) then 1 else 0) != 0)
             jm_setFrame_1__hI(this_v, l_index)
-            if (jexc != 0) then break
             break
-    if (jexc != 0) then return 0
     return 0
     0
 SpriteIndexedAnimation__m_getBasicColorP_0 = (this_v) ->
@@ -75,43 +74,35 @@ SpriteIndexedAnimation__m_getBasicColorP_0 = (this_v) ->
         return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
     return 0
     0
-SpriteIndexedAnimation__m_paintFrame_4__pOIII = (this_v, p_graphics, p_frame, p_x, p_y) ->
+SpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_frame, p_x, p_y) ->
     l_graphics = p_graphics
     l_frame = p_frame
     l_x = p_x
     l_y = p_y
     jm_setFrame_1__hI(this_v, l_frame)
-    if (jexc != 0) then return 0
     jm_setPosition_2__hII(SpriteIndexedAnimation__uget_sprite(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
     return 0
     0
-SpriteIndexedAnimation__m_paintXY_3__pOII = (this_v, p_graphics, p_x, p_y) ->
+SpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = (this_v, p_graphics, p_x, p_y) ->
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     jm_setPosition_2__hII(SpriteIndexedAnimation__uget_sprite(this_v), l_x, l_y)
-    if (jexc != 0) then return 0
-    jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
     return 0
     0
-SpriteIndexedAnimation__m_paint_1__pO = (this_v, p_graphics) ->
+SpriteIndexedAnimation__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_paint_1__hO__xGraphics(SpriteIndexedAnimation__uget_sprite(this_v), l_graphics)
     return 0
     0
 SpriteIndexedAnimation__m_nextFrame_0 = (this_v) ->
     jm_nextFrame_0(SpriteIndexedAnimation__uget_sprite(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 SpriteIndexedAnimation__m_previousFrame_0 = (this_v) ->
     jm_prevFrame_0(SpriteIndexedAnimation__uget_sprite(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 SpriteIndexedAnimation__m_getSize_0 = (this_v) ->
@@ -121,7 +112,6 @@ SpriteIndexedAnimation__m_getSize_0 = (this_v) ->
 SpriteIndexedAnimation__m_setFrame_1__pI = (this_v, p_frame) ->
     l_frame = p_frame
     jm_setFrame_1__hI(SpriteIndexedAnimation__uget_sprite(this_v), l_frame)
-    if (jexc != 0) then return 0
     return 0
     0
 SpriteIndexedAnimation__m_getFrame_0 = (this_v) ->
@@ -139,7 +129,7 @@ SpriteIndexedAnimation__m_getLastFrame_0 = (this_v) ->
     return jm_getSize_0(this_v)
     return 0
     0
-SpriteIndexedAnimation__m_setSequence_1__pA = (this_v, p_sequence) ->
+SpriteIndexedAnimation__m_setSequence_1__pA__xintA = (this_v, p_sequence) ->
     l_sequence = p_sequence
     return 0
     0

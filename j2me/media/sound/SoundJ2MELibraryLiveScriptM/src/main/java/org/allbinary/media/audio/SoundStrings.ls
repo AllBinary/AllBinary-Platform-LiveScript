@@ -28,37 +28,34 @@ SoundStrings__sset_instance = (v) ->
     return v
     0
 SoundStrings__clinit = ->
+    if (SoundStrings__sinit == 2) then return jr_clinitErroneous(jcid_SoundStrings)
     if (SoundStrings__sinit != 0) then return 0
     SoundStrings__sinit := 1
-    Object__clinit()
-    SoundStrings__sv_instance := SoundStrings__new_0()
+    try
+        Object__clinit()
+        SoundStrings__sv_instance := SoundStrings__new_0()
+    catch jx_clinit
+        SoundStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SoundStrings__initFields = (this_v) ->
     SoundStrings__uset_STOP_ALL(this_v, jr_str(jr_lit("jls_6e14ebc0cad6e3c6")))
-    if (jexc != 0) then return 0
     SoundStrings__uset_CLOSE_ALL(this_v, jr_str(jr_lit("jls_62a5be9542f61e3a")))
-    if (jexc != 0) then return 0
     SoundStrings__uset_SOUND(this_v, jr_str(jr_lit("jls_492c9cb9bcc44e29")))
-    if (jexc != 0) then return 0
     SoundStrings__uset_INIT_SOUND(this_v, jr_str(jr_lit("jls_eb1a6a4cd8c771c4")))
-    if (jexc != 0) then return 0
     SoundStrings__uset_STOPPING_SOUND(this_v, jr_str(jr_lit("jls_f6258d49edf72c65")))
-    if (jexc != 0) then return 0
     SoundStrings__uset_CLOSING_SOUND(this_v, jr_str(jr_lit("jls_d3ba507b36575657")))
-    if (jexc != 0) then return 0
     return 0
     0
 SoundStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return SoundStrings__initFields(this_v)
     0
 SoundStrings__new_0 = ->
     SoundStrings__clinit()
     this_v = jnew(jcid_SoundStrings, jsize_SoundStrings)
     SoundStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 SoundStrings__s_getInstance_0 = ->

@@ -18,9 +18,14 @@
 # jfield PreGameLockablePaintable halfWidth paintableForm
 PreGameLockablePaintable__sinit = 0
 PreGameLockablePaintable__clinit = ->
+    if (PreGameLockablePaintable__sinit == 2) then return jr_clinitErroneous(jcid_PreGameLockablePaintable)
     if (PreGameLockablePaintable__sinit != 0) then return 0
     PreGameLockablePaintable__sinit := 1
-    LockablePaintable__clinit()
+    try
+        LockablePaintable__clinit()
+    catch jx_clinit
+        PreGameLockablePaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreGameLockablePaintable__initFields = (this_v) ->
@@ -30,28 +35,23 @@ PreGameLockablePaintable__init_2 = (this_v, p_paintableForm, p_lockedIndex) ->
     l_paintableForm = p_paintableForm
     l_lockedIndex = p_lockedIndex
     LockablePaintable__init_1(this_v, l_lockedIndex)
-    if (jexc != 0) then return 0
     PreGameLockablePaintable__initFields(this_v)
     PreGameLockablePaintable__uset_paintableForm(this_v, l_paintableForm)
     PreGameLockablePaintable__uset_halfWidth(this_v, jidiv(jm_getWidth_0(jm_getWithKey_1__hS(GameFeatureImageCacheFactory__s_getInstance_0(), jgetf_LOCKED_DEMO_GAME_FEATURE_RESOURCE(LockedResources__s_getInstance_0()))), 2))
-    if (jexc != 0) then return 0
     return 0
     0
 PreGameLockablePaintable__new_2 = (p_paintableForm, p_lockedIndex) ->
     PreGameLockablePaintable__clinit()
     this_v = jnew(jcid_PreGameLockablePaintable, jsize_PreGameLockablePaintable)
     PreGameLockablePaintable__init_2(this_v, p_paintableForm, p_lockedIndex)
-    if (jexc != 0) then return 0
     return this_v
     0
-PreGameLockablePaintable__m_paint_4__pOIII = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
+PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = (this_v, p_graphics, p_currentIndex, p_x, p_y) ->
     l_graphics = p_graphics
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-    if ((if ((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0) && ((if (jm_getSelectedIndex_0(jm_getPaintableForm_0(this_v)) >= jm_getLockedIndex_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0)
-        jm_paintXY_3__hOII(jm_getAnimation_0(this_v), l_graphics, ji((jm_getDx_0(jm_getPaintableForm_0(this_v)) - PreGameLockablePaintable__uget_halfWidth(this_v))), ji((jm_getDy_0(jm_getPaintableForm_0(this_v)) + 34)))
-        if (jexc != 0) then return 0
+    if ((if ((jm_isLocked_0(LockedUtil__s_getInstance_0()) != 0) && ((if (jm_getSelectedIndex_0(jm_getPaintableForm_0(this_v)) >= jm_getLockedIndex_0(this_v)) then 1 else 0) != 0)) then 1 else 0) != 0) then jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0(this_v), l_graphics, ji((jm_getDx_0(jm_getPaintableForm_0(this_v)) - PreGameLockablePaintable__uget_halfWidth(this_v))), ji((jm_getDy_0(jm_getPaintableForm_0(this_v)) + 34)))
     return 0
     0
 PreGameLockablePaintable__m_getPaintableForm_0 = (this_v) ->

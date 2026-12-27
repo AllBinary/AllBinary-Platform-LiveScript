@@ -27,10 +27,15 @@ NoScoreable__sset_SINGLETON = (v) ->
     return v
     0
 NoScoreable__clinit = ->
+    if (NoScoreable__sinit == 2) then return jr_clinitErroneous(jcid_NoScoreable)
     if (NoScoreable__sinit != 0) then return 0
     NoScoreable__sinit := 1
-    Scoreable__clinit()
-    NoScoreable__sv_SINGLETON := NoScoreable__new_0()
+    try
+        Scoreable__clinit()
+        NoScoreable__sv_SINGLETON := NoScoreable__new_0()
+    catch jx_clinit
+        NoScoreable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoScoreable__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NoScoreable__s_getInstance_0 = ->
     0
 NoScoreable__init_0 = (this_v) ->
     Scoreable__init_1(this_v, 0)
-    if (jexc != 0) then return 0
     NoScoreable__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ NoScoreable__new_0 = ->
     NoScoreable__clinit()
     this_v = jnew(jcid_NoScoreable, jsize_NoScoreable)
     NoScoreable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NoScoreable__m_addPoints_1__pI = (this_v, p_points) ->

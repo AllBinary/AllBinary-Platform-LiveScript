@@ -27,10 +27,15 @@ NullShaderComposite__sset_instance = (v) ->
     return v
     0
 NullShaderComposite__clinit = ->
+    if (NullShaderComposite__sinit == 2) then return jr_clinitErroneous(jcid_NullShaderComposite)
     if (NullShaderComposite__sinit != 0) then return 0
     NullShaderComposite__sinit := 1
-    ShaderComposite__clinit()
-    NullShaderComposite__sv_instance := NullShaderComposite_1__new_9(0, jgetf_VERSION_2_0(OpenGLCapabilities__s_getInstance_0()), jr_arrayOfL([Shader__new_0(), Shader__new_0()]), CompositeShaderUpdater__s_getInstance_0(), ShaderInitializer__s_getInstance_0(), ModelViewProjection__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0())
+    try
+        ShaderComposite__clinit()
+        NullShaderComposite__sv_instance := NullShaderComposite_1__new_9(0, jgetf_VERSION_2_0(OpenGLCapabilities__s_getInstance_0()), jr_arrayOfL([Shader__new_0(), Shader__new_0()]), CompositeShaderUpdater__s_getInstance_0(), ShaderInitializer__s_getInstance_0(), ModelViewProjection__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0(), NullOpenGLProcessorFactory__s_getInstance_0())
+    catch jx_clinit
+        NullShaderComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullShaderComposite__initFields = (this_v) ->
@@ -51,17 +56,14 @@ NullShaderComposite__init_8 = (this_v, p_requiresOpenGLVersion, p_shaderArray, p
     l_vertexOpenGLProcessor = p_vertexOpenGLProcessor
     l_disableProgramShaderOpenGLProcessor = p_disableProgramShaderOpenGLProcessor
     ShaderComposite__init_8(this_v, l_requiresOpenGLVersion, l_shaderArray, l_compositeShaderUpdater, l_shaderInitializer, l_modelViewProjection, l_colorOpenGLProcessor, l_vertexOpenGLProcessor, l_disableProgramShaderOpenGLProcessor)
-    if (jexc != 0) then return 0
     NullShaderComposite__initFields(this_v)
     NullShaderComposite__uset_useProgramShaderOpenGLProcessor(this_v, NullOpenGLProcessorFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 NullShaderComposite__new_8 = (p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor) ->
     NullShaderComposite__clinit()
     this_v = jnew(jcid_NullShaderComposite, jsize_NullShaderComposite)
     NullShaderComposite__init_8(this_v, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
-    if (jexc != 0) then return 0
     return this_v
     0
 # jclass NullShaderComposite_1 extends NullShaderComposite
@@ -77,12 +79,10 @@ NullShaderComposite_1__new_9 = (p_jouter, a1, a2, a3, a4, a5, a6, a7, a8) ->
     this_v = jnew(jcid_NullShaderComposite_1, jsize_NullShaderComposite_1)
     NullShaderComposite_1__uset_jouter(this_v, p_jouter)
     NullShaderComposite__init_8(this_v, a1, a2, a3, a4, a5, a6, a7, a8)
-    if (jexc != 0) then return 0
     NullShaderComposite_1__initFields(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-NullShaderComposite_1__m_init_1__pO = (this_v, p_gl) ->
+NullShaderComposite_1__m_init_1__pO__xGL10 = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0

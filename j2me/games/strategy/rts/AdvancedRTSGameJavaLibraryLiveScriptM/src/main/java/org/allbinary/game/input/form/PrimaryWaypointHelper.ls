@@ -28,15 +28,19 @@ PrimaryWaypointHelper__sset_instance = (v) ->
     return v
     0
 PrimaryWaypointHelper__clinit = ->
+    if (PrimaryWaypointHelper__sinit == 2) then return jr_clinitErroneous(jcid_PrimaryWaypointHelper)
     if (PrimaryWaypointHelper__sinit != 0) then return 0
     PrimaryWaypointHelper__sinit := 1
-    Object__clinit()
-    PrimaryWaypointHelper__sv_instance := PrimaryWaypointHelper__new_0()
+    try
+        Object__clinit()
+        PrimaryWaypointHelper__sv_instance := PrimaryWaypointHelper__new_0()
+    catch jx_clinit
+        PrimaryWaypointHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimaryWaypointHelper__initFields = (this_v) ->
     PrimaryWaypointHelper__uset_waypointLayer(this_v, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
-    if (jexc != 0) then return 0
     return 0
     0
 PrimaryWaypointHelper__s_getInstance_0 = ->
@@ -46,7 +50,6 @@ PrimaryWaypointHelper__s_getInstance_0 = ->
     0
 PrimaryWaypointHelper__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PrimaryWaypointHelper__initFields(this_v)
     return 0
     0
@@ -54,14 +57,13 @@ PrimaryWaypointHelper__new_0 = ->
     PrimaryWaypointHelper__clinit()
     this_v = jnew(jcid_PrimaryWaypointHelper, jsize_PrimaryWaypointHelper)
     PrimaryWaypointHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimaryWaypointHelper__m_getWaypointLayer_0 = (this_v) ->
     return PrimaryWaypointHelper__uget_waypointLayer(this_v)
     return 0
     0
-PrimaryWaypointHelper__m_setWaypointLayer_1__pO = (this_v, p_waypointLayer) ->
+PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer = (this_v, p_waypointLayer) ->
     l_waypointLayer = p_waypointLayer
     PrimaryWaypointHelper__uset_waypointLayer(this_v, l_waypointLayer)
     return 0

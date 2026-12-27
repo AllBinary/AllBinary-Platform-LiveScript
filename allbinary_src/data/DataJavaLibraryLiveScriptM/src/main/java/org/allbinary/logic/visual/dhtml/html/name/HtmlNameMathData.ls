@@ -28,23 +28,23 @@ HtmlNameMathData__sset_instance = (v) ->
     return v
     0
 HtmlNameMathData__clinit = ->
+    if (HtmlNameMathData__sinit == 2) then return jr_clinitErroneous(jcid_HtmlNameMathData)
     if (HtmlNameMathData__sinit != 0) then return 0
     HtmlNameMathData__sinit := 1
-    Object__clinit()
-    HtmlNameMathData__sv_instance := HtmlNameMathData__new_0()
+    try
+        Object__clinit()
+        HtmlNameMathData__sv_instance := HtmlNameMathData__new_0()
+    catch jx_clinit
+        HtmlNameMathData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlNameMathData__initFields = (this_v) ->
     HtmlNameMathData__uset_EQUALS(this_v, jr_str(jr_lit("jls_c250a4953cde249b")))
-    if (jexc != 0) then return 0
     HtmlNameMathData__uset_PLUS(this_v, jr_str(jr_lit("jls_7ed3e1086990e7bf")))
-    if (jexc != 0) then return 0
     HtmlNameMathData__uset_MINUS(this_v, jr_str(jr_lit("jls_daee3c84fa216c96")))
-    if (jexc != 0) then return 0
     HtmlNameMathData__uset_DIVIDE(this_v, jr_str(jr_lit("jls_39b871432a11f781")))
-    if (jexc != 0) then return 0
     HtmlNameMathData__uset_MULTIPLY(this_v, jr_str(jr_lit("jls_c47ecf2fdb6db311")))
-    if (jexc != 0) then return 0
     return 0
     0
 HtmlNameMathData__s_getInstance_0 = ->
@@ -54,7 +54,6 @@ HtmlNameMathData__s_getInstance_0 = ->
     0
 HtmlNameMathData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlNameMathData__initFields(this_v)
     return 0
     0
@@ -62,7 +61,6 @@ HtmlNameMathData__new_0 = ->
     HtmlNameMathData__clinit()
     this_v = jnew(jcid_HtmlNameMathData, jsize_HtmlNameMathData)
     HtmlNameMathData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

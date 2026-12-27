@@ -27,10 +27,15 @@ PointFactory__sset_pointArray = (v) ->
     return v
     0
 PointFactory__clinit = ->
+    if (PointFactory__sinit == 2) then return jr_clinitErroneous(jcid_PointFactory)
     if (PointFactory__sinit != 0) then return 0
     PointFactory__sinit := 1
-    Object__clinit()
-    PointFactory__sv_pointArray := jr_newArray2(3000, 3000)
+    try
+        Object__clinit()
+        PointFactory__sv_pointArray := jr_newArray2(3000, 3000)
+    catch jx_clinit
+        PointFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PointFactory__initFields = (this_v) ->
@@ -38,7 +43,6 @@ PointFactory__initFields = (this_v) ->
     0
 PointFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PointFactory__initFields(this_v)
     return 0
     0
@@ -46,7 +50,6 @@ PointFactory__new_0 = ->
     PointFactory__clinit()
     this_v = jnew(jcid_PointFactory, jsize_PointFactory)
     PointFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PointFactory__s_getInstance_2__pII = (p_x, p_y) ->
@@ -54,11 +57,7 @@ PointFactory__s_getInstance_2__pII = (p_x, p_y) ->
     l_x = p_x
     l_y = p_y
     l_point = jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y)
-    if (jexc != 0) then return 0
-    if ((if (l_point == 0) then 1 else 0) != 0)
-        jr_aset(jr_aget(PointFactory__sget_pointArray(), l_x), l_y, Point__new_2(l_x, l_y))
-        l_point = jr_aget(jr_aget(PointFactory__sget_pointArray(), l_x), l_y)
-        if (jexc != 0) then return 0
+    if ((if (l_point == 0) then 1 else 0) != 0) then l_point = jr_aset(jr_aget(PointFactory__sget_pointArray(), l_x), l_y, Point__new_2(l_x, l_y))
     return l_point
     return 0
     0

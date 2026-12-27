@@ -18,9 +18,14 @@
 # jfield GameInputMotionInfo MAX_API MAX_POINTERS
 GameInputMotionInfo__sinit = 0
 GameInputMotionInfo__clinit = ->
+    if (GameInputMotionInfo__sinit == 2) then return jr_clinitErroneous(jcid_GameInputMotionInfo)
     if (GameInputMotionInfo__sinit != 0) then return 0
     GameInputMotionInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GameInputMotionInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameInputMotionInfo__initFields = (this_v) ->
@@ -30,7 +35,6 @@ GameInputMotionInfo__init_2 = (this_v, p_maxApi, p_maxPointers) ->
     l_maxApi = p_maxApi
     l_maxPointers = p_maxPointers
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameInputMotionInfo__initFields(this_v)
     GameInputMotionInfo__uset_MAX_API(this_v, l_maxApi)
     GameInputMotionInfo__uset_MAX_POINTERS(this_v, l_maxPointers)
@@ -40,7 +44,6 @@ GameInputMotionInfo__new_2 = (p_maxApi, p_maxPointers) ->
     GameInputMotionInfo__clinit()
     this_v = jnew(jcid_GameInputMotionInfo, jsize_GameInputMotionInfo)
     GameInputMotionInfo__init_2(this_v, p_maxApi, p_maxPointers)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -18,61 +18,56 @@
 # jfield Table commonStrings
 Table__sinit = 0
 Table__clinit = ->
+    if (Table__sinit == 2) then return jr_clinitErroneous(jcid_Table)
     if (Table__sinit != 0) then return 0
     Table__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        Table__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Table__initFields = (this_v) ->
     Table__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return Table__initFields(this_v)
     0
 Table__new_0 = ->
     Table__clinit()
     this_v = jnew(jcid_Table, jsize_Table)
     Table__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 Table__m_drop_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_create_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_restore_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_backup_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_insert_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_delete_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 Table__m_update_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

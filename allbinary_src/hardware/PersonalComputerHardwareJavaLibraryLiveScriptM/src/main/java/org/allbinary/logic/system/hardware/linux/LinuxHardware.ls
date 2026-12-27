@@ -28,182 +28,130 @@ LinuxHardware__sset_PCIFILE = (v) ->
     return v
     0
 LinuxHardware__clinit = ->
+    if (LinuxHardware__sinit == 2) then return jr_clinitErroneous(jcid_LinuxHardware)
     if (LinuxHardware__sinit != 0) then return 0
     LinuxHardware__sinit := 1
-    Object__clinit()
-    LinuxHardware__sv_PCIFILE := jr_str(jr_lit("jls_3c07571b8be2fde5"))
+    try
+        Object__clinit()
+        LinuxHardware__sv_PCIFILE := jr_str(jr_lit("jls_3c07571b8be2fde5"))
+    catch jx_clinit
+        LinuxHardware__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LinuxHardware__initFields = (this_v) ->
     LinuxHardware__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     LinuxHardware__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     LinuxHardware__uset_NAME(this_v, jr_str(jr_lit("jls_806c32394d4db996")))
-    if (jexc != 0) then return 0
     LinuxHardware__uset_MINHARDWARE(this_v, 5)
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__init_1 = (this_v, p_path) ->
     l_path = p_path
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LinuxHardware__initFields(this_v)
     jm_init_1__hS(this_v, l_path)
-    if (jexc != 0) then return 0
     return 0
     0
 LinuxHardware__new_1 = (p_path) ->
     LinuxHardware__clinit()
     this_v = jnew(jcid_LinuxHardware, jsize_LinuxHardware)
     LinuxHardware__init_1(this_v, p_path)
-    if (jexc != 0) then return 0
     return this_v
     0
 LinuxHardware__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     LinuxHardware__initFields(this_v)
     jm_init_1__hS(this_v, LinuxHardware__uget_PCIFILE(this_v))
-    if (jexc != 0) then return 0
-    if ((if (jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)) < LinuxHardware__uget_MINHARDWARE(this_v)) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_d829a1fa991e3ba0"))))
-        if (jexc != 0) then return 0
+    if ((if (jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)) < LinuxHardware__uget_MINHARDWARE(this_v)) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_d829a1fa991e3ba0"))))
     l_cpu = Cpu__new_0()
-    if (jexc != 0) then return 0
     if ((if (l_cpu != 0) then 1 else 0) != 0)
-        jm_add_1__hO(LinuxHardware__uget_cpuInterfaceVector(this_v), l_cpu)
-        if (jexc != 0) then return 0
-        jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this_v), l_cpu)
-        if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7e225b679b94743")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_add_1__hO__xCpu(LinuxHardware__uget_cpuInterfaceVector(this_v), l_cpu)
+        jm_add_1__hO__xCpu(LinuxHardware__uget_componentInterfaceVector(this_v), l_cpu)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_LinuxHardware_String(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7e225b679b94743")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
     return 0
     0
 LinuxHardware__new_0 = ->
     LinuxHardware__clinit()
     this_v = jnew(jcid_LinuxHardware, jsize_LinuxHardware)
     LinuxHardware__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LinuxHardware__m_init_1__pS = (this_v, p_filePath) ->
     l_filePath = p_filePath
     l_lineNumberReader = 0
-    loop
-        jm_init_2__hOS(this_v, l_lineNumberReader, l_filePath)
-        if (jexc != 0) then break
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            jm_init_2__hOS__xLineNumberReader_String(this_v, l_lineNumberReader, l_filePath)
+            break
+    catch jx_N91085
+        jr_caught(jx_N91085)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7e225b679b94743")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_LinuxHardware_String_Exception(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_f7e225b679b94743")), jm_toString_0(this_v)), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
-LinuxHardware__m_init_2__pOS = (this_v, p_lineNumberReader, p_filePath) ->
+LinuxHardware__m_init_2__pOS__xLineNumberReader_String = (this_v, p_lineNumberReader, p_filePath) ->
     l_lineNumberReader = p_lineNumberReader
     l_filePath = p_filePath
-    loop
-        LinuxHardware__uset_componentInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_videoInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_hardDriveControllerInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_cpuInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_usbInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_ethernetInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_multimediaInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_fireWireInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_bridgeInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_hardDriveInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_macInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        LinuxHardware__uset_monitorInterfaceVector(this_v, BasicArrayListD__new_0())
-        if (jexc != 0) then break
-        l_pciFile = FileReader__new_1(l_filePath)
-        if (jexc != 0) then break
-        l_lineNumberReader = LineNumberReader__new_1(l_pciFile)
-        if (jexc != 0) then break
-        if ((if (l_lineNumberReader == 0) then 1 else 0) != 0)
-            l_fileVector = jm_search_2__hSU(SubDirectory__s_getInstance_0(), l_filePath, AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())))
-            if (jexc != 0) then break
-            if (jnot(jm_isEmpty_0(l_fileVector)) != 0)
-                l_file = jm_get_1__hI(l_fileVector, 0)
-                if (jexc != 0) then break
-                l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0(l_file)))
-                if (jexc != 0) then break
-            if ((if (l_lineNumberReader == 0) then 1 else 0) != 0)
-                jthrow(Exception__new_1(jr_str(jr_lit("jls_488714a1b377afd9"))))
-                if (jexc != 0) then break
-        if ((if (l_lineNumberReader != 0) then 1 else 0) != 0)
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_839cfb1b0e799645")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-            l_nextLine = jm_readLine_0(l_lineNumberReader)
-            if (jexc != 0) then break
-            while ((if (l_nextLine != 0) then 1 else 0) != 0)
-                if (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0) then break
-                l_nextLine = jm_readLine_0(l_lineNumberReader)
-                if (jexc != 0) then break
-            if (jexc != 0) then break
-            while (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0)
-                l_componentData = StringMaker__new_0()
-                if (jexc != 0) then break
-                if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                    jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4061eab97816f755")), jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)))), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
-                    if (jexc != 0) then break
-                jm_append_1__hS(l_componentData, l_nextLine)
-                if (jexc != 0) then break
-                jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-                if (jexc != 0) then break
-                l_nextLine = jm_readLine_0(l_lineNumberReader)
-                if (jexc != 0) then break
-                l_componentType = jm_getComponentType_1__hS(PCComponentFactory__s_getInstance_0(), l_nextLine)
-                if (jexc != 0) then break
-                while (1 != 0)
-                    jm_append_1__hS(l_componentData, l_nextLine)
-                    if (jexc != 0) then break
-                    jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-                    if (jexc != 0) then break
+    try
+        try
+            loop
+                LinuxHardware__uset_componentInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_videoInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_hardDriveControllerInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_cpuInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_usbInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_ethernetInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_multimediaInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_fireWireInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_bridgeInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_hardDriveInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_macInterfaceVector(this_v, BasicArrayListD__new_0())
+                LinuxHardware__uset_monitorInterfaceVector(this_v, BasicArrayListD__new_0())
+                l_pciFile = FileReader__new_1(l_filePath)
+                l_lineNumberReader = LineNumberReader__new_1(l_pciFile)
+                if ((if (l_lineNumberReader == 0) then 1 else 0) != 0)
+                    l_fileVector = jm_search_2__hSO__xString_AbFile(SubDirectory__s_getInstance_0(), l_filePath, AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())))
+                    if (jnot(jm_isEmpty_0(l_fileVector)) != 0)
+                        l_file = jm_get_1__hI(l_fileVector, 0)
+                        l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0(l_file)))
+                    if ((if (l_lineNumberReader == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_488714a1b377afd9"))))
+                if ((if (l_lineNumberReader != 0) then 1 else 0) != 0)
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_LinuxHardware_String(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_839cfb1b0e799645")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
                     l_nextLine = jm_readLine_0(l_lineNumberReader)
-                    if (jexc != 0) then break
-                    if ((if (((if (l_nextLine == 0) then 1 else 0) != 0) || (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0)) then 1 else 0) != 0) then break
-                if (jexc != 0) then break
-                l_componentInterface = jm_getInstance_2__hSS(PCComponentFactory__s_getInstance_0(), l_componentType, jm_toString_0(l_componentData))
-                if (jexc != 0) then break
-                if ((if (l_componentInterface != 0) then 1 else 0) != 0)
-                    jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this_v), l_componentInterface)
-                    if (jexc != 0) then break
-            if (jexc != 0) then break
-        else
-            if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-                jm_putF_3__hSOS(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_5f153675f11029e9")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
-                if (jexc != 0) then break
-        jm_close_0(l_lineNumberReader)
-        if (jexc != 0) then break
-        break
-    jsave_N91296 = jexc
-    jexc := 0
-    if ((if (l_lineNumberReader != 0) then 1 else 0) != 0)
-        jm_close_0(l_lineNumberReader)
-        if (jexc != 0) then return 0
-    if (jexc == 0) then jexc := jsave_N91296
-    if (jexc != 0) then return 0
+                    while ((if (l_nextLine != 0) then 1 else 0) != 0)
+                        if (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0) then break
+                        l_nextLine = jm_readLine_0(l_lineNumberReader)
+                    while (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0)
+                        l_componentData = StringMaker__new_0()
+                        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_LinuxHardware_String(LinuxHardware__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_4061eab97816f755")), jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v)))), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
+                        jm_append_1__hS(l_componentData, l_nextLine)
+                        jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+                        l_nextLine = jm_readLine_0(l_lineNumberReader)
+                        l_componentType = jm_getComponentType_1__hS(PCComponentFactory__s_getInstance_0(), l_nextLine)
+                        while (1 != 0)
+                            jm_append_1__hS(l_componentData, l_nextLine)
+                            jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+                            l_nextLine = jm_readLine_0(l_lineNumberReader)
+                            if ((if (((if (l_nextLine == 0) then 1 else 0) != 0) || (jm_isNextHardware_1__hS(this_v, l_nextLine) != 0)) then 1 else 0) != 0) then break
+                        l_componentInterface = jm_getInstance_2__hSS(PCComponentFactory__s_getInstance_0(), l_componentType, jm_toString_0(l_componentData))
+                        if ((if (l_componentInterface != 0) then 1 else 0) != 0) then jm_add_1__hO__xHardwareComponentInterface(LinuxHardware__uget_componentInterfaceVector(this_v), l_componentInterface)
+                else
+                    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_OS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_LinuxHardware_String(LinuxHardware__uget_logUtil(this_v), jr_str(jr_lit("jls_5f153675f11029e9")), this_v, jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this_v)))
+                jm_close_0(l_lineNumberReader)
+                break
+        catch jx_N91367
+            jr_caught(jx_N91367)
+    finally
+        jsave_N91367 = jexc
+        jexc := 0
+        if ((if (l_lineNumberReader != 0) then 1 else 0) != 0) then jm_close_0(l_lineNumberReader)
+        if (jexc == 0) then jexc := jsave_N91367
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 LinuxHardware__m_getMultimedia_1__pI = (this_v, p_index) ->
@@ -268,37 +216,28 @@ LinuxHardware__m_getComponent_1__pI = (this_v, p_index) ->
     0
 LinuxHardware__m_toString_0 = (this_v) ->
     l_hardwareBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     l_size = jm_size_0(LinuxHardware__uget_componentInterfaceVector(this_v))
-    if (jexc != 0) then return 0
     l_index = 0
-    jfirst_N94618 = 1
+    jfirst_N94689 = 1
     loop
-        if (!(jfirst_N94618 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N94618 = 0
+        if (!(jfirst_N94689 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N94689 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_componentInterface = jm_get_1__hI(LinuxHardware__uget_componentInterfaceVector(this_v), l_index)
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jr_str(jr_lit("jls_547255092ea987ce")))
-        if (jexc != 0) then break
         jm_appendint_1__hI(l_hardwareBuffer, l_index)
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jr_str(jr_lit("jls_c4206919abc21221")))
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jm_toString_0(l_componentInterface))
-        if (jexc != 0) then break
         jm_append_1__hS(l_hardwareBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
     return jm_toString_0(l_hardwareBuffer)
     return 0
     0
-LinuxHardware__m_compareTo_1__pO = (this_v, p_hardwareInterface) ->
+LinuxHardware__m_compareTo_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return 1
     return 0
     0
-LinuxHardware__m_difference_1__pO = (this_v, p_hardwareInterface) ->
+LinuxHardware__m_difference_1__pO__xHardwareInterface = (this_v, p_hardwareInterface) ->
     l_hardwareInterface = p_hardwareInterface
     return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
     return 0
@@ -307,7 +246,6 @@ LinuxHardware__m_isNextHardware_1__pS = (this_v, p_nextLine) ->
     l_nextLine = p_nextLine
     if ((if (l_nextLine != 0) then 1 else 0) != 0)
         l_index = jm_indexOf_1__hS(l_nextLine, jr_str(jr_lit("jls_387e97ab4f5e154c")))
-        if (jexc != 0) then return 0
         if ((if (((if (l_index >= 0) then 1 else 0) != 0) && ((if (l_index < 4) then 1 else 0) != 0)) then 1 else 0) != 0) then return 1
     return 0
     return 0

@@ -17,9 +17,14 @@
 # jclass PreGameScrollSelectionForm extends ScrollCurrentSelectionForm
 PreGameScrollSelectionForm__sinit = 0
 PreGameScrollSelectionForm__clinit = ->
+    if (PreGameScrollSelectionForm__sinit == 2) then return jr_clinitErroneous(jcid_PreGameScrollSelectionForm)
     if (PreGameScrollSelectionForm__sinit != 0) then return 0
     PreGameScrollSelectionForm__sinit := 1
-    ScrollCurrentSelectionForm__clinit()
+    try
+        ScrollCurrentSelectionForm__clinit()
+    catch jx_clinit
+        PreGameScrollSelectionForm__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreGameScrollSelectionForm__initFields = (this_v) ->
@@ -32,7 +37,6 @@ PreGameScrollSelectionForm__init_5 = (this_v, p_title, p_items, p_formPaintableF
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
     ScrollCurrentSelectionForm__init_8(this_v, l_title, l_items, l_formPaintableFactory, 0, 3, 0, l_backgroundBasicColor, l_foregroundBasicColor)
-    if (jexc != 0) then return 0
     PreGameScrollSelectionForm__initFields(this_v)
     return 0
     0
@@ -40,13 +44,11 @@ PreGameScrollSelectionForm__new_5 = (p_title, p_items, p_formPaintableFactory, p
     PreGameScrollSelectionForm__clinit()
     this_v = jnew(jcid_PreGameScrollSelectionForm, jsize_PreGameScrollSelectionForm)
     PreGameScrollSelectionForm__init_5(this_v, p_title, p_items, p_formPaintableFactory, p_backgroundBasicColor, p_foregroundBasicColor)
-    if (jexc != 0) then return 0
     return this_v
     0
-PreGameScrollSelectionForm__m_init_1__pO = (this_v, p_rectangle) ->
+PreGameScrollSelectionForm__m_init_1__pO__xRectangle = (this_v, p_rectangle) ->
     l_rectangle = p_rectangle
-    ScrollCurrentSelectionForm__m_init_2__hOU(this_v, l_rectangle, jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
+    ScrollCurrentSelectionForm__m_init_2__hOO__xRectangle_FormType(this_v, l_rectangle, jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()))
     return 0
     0
 

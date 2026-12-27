@@ -27,10 +27,15 @@ HttpFilePermissionsUtil__sset_instance = (v) ->
     return v
     0
 HttpFilePermissionsUtil__clinit = ->
+    if (HttpFilePermissionsUtil__sinit == 2) then return jr_clinitErroneous(jcid_HttpFilePermissionsUtil)
     if (HttpFilePermissionsUtil__sinit != 0) then return 0
     HttpFilePermissionsUtil__sinit := 1
-    Object__clinit()
-    HttpFilePermissionsUtil__sv_instance := HttpFilePermissionsUtil__new_0()
+    try
+        Object__clinit()
+        HttpFilePermissionsUtil__sv_instance := HttpFilePermissionsUtil__new_0()
+    catch jx_clinit
+        HttpFilePermissionsUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HttpFilePermissionsUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ HttpFilePermissionsUtil__initFields = (this_v) ->
     0
 HttpFilePermissionsUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return HttpFilePermissionsUtil__initFields(this_v)
     0
 HttpFilePermissionsUtil__new_0 = ->
     HttpFilePermissionsUtil__clinit()
     this_v = jnew(jcid_HttpFilePermissionsUtil, jsize_HttpFilePermissionsUtil)
     HttpFilePermissionsUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 HttpFilePermissionsUtil__s_getInstance_0 = ->
@@ -53,13 +56,10 @@ HttpFilePermissionsUtil__s_getInstance_0 = ->
     return HttpFilePermissionsUtil__sget_instance()
     return 0
     0
-HttpFilePermissionsUtil__m_create_1__pO = (this_v, p_path) ->
+HttpFilePermissionsUtil__m_create_1__pO__xAbPath = (this_v, p_path) ->
     l_path = p_path
-    l_file = AbFile__s_createAbFileFromAbPath_1__hO(l_path)
-    if (jexc != 0) then return 0
-    if (jnot(jm_isFile_0(l_file)) != 0)
-        jm_createNewFile_0(l_file)
-        if (jexc != 0) then return 0
+    l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(l_path)
+    if (jnot(jm_isFile_0(l_file)) != 0) then jm_createNewFile_0(l_file)
     return 0
     0
 

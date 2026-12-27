@@ -17,9 +17,14 @@
 # jclass MultiPlayerGameLayer extends CollidableDestroyableDamageableLayer implements MultiPlayerGameLayerInterface
 MultiPlayerGameLayer__sinit = 0
 MultiPlayerGameLayer__clinit = ->
+    if (MultiPlayerGameLayer__sinit == 2) then return jr_clinitErroneous(jcid_MultiPlayerGameLayer)
     if (MultiPlayerGameLayer__sinit != 0) then return 0
     MultiPlayerGameLayer__sinit := 1
-    CollidableDestroyableDamageableLayer__clinit()
+    try
+        CollidableDestroyableDamageableLayer__clinit()
+    catch jx_clinit
+        MultiPlayerGameLayer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MultiPlayerGameLayer__initFields = (this_v) ->
@@ -32,7 +37,6 @@ MultiPlayerGameLayer__init_5 = (this_v, p_remoteInfo, p_groupInterface, p_name, 
     l_layerInfo = p_layerInfo
     l_viewPosition = p_viewPosition
     CollidableDestroyableDamageableLayer__init_4(this_v, l_groupInterface, l_name, l_layerInfo, l_viewPosition)
-    if (jexc != 0) then return 0
     MultiPlayerGameLayer__initFields(this_v)
     return 0
     0
@@ -40,7 +44,6 @@ MultiPlayerGameLayer__new_5 = (p_remoteInfo, p_groupInterface, p_name, p_layerIn
     MultiPlayerGameLayer__clinit()
     this_v = jnew(jcid_MultiPlayerGameLayer, jsize_MultiPlayerGameLayer)
     MultiPlayerGameLayer__init_5(this_v, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
-    if (jexc != 0) then return 0
     return this_v
     0
 MultiPlayerGameLayer__m_getMultiplayerBehavior_0 = (this_v) ->

@@ -17,8 +17,14 @@
 # jinterface CompleteMotionGestureInputInterface extends NamedInterface
 CompleteMotionGestureInputInterface__sinit = 0
 CompleteMotionGestureInputInterface__clinit = ->
+    if (CompleteMotionGestureInputInterface__sinit == 2) then return jr_clinitErroneous(jcid_CompleteMotionGestureInputInterface)
     if (CompleteMotionGestureInputInterface__sinit != 0) then return 0
     CompleteMotionGestureInputInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        CompleteMotionGestureInputInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

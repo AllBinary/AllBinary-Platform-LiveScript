@@ -17,9 +17,14 @@
 # jclass SpecialRightGameInputProcessor extends SpecialGameInputProcessor
 SpecialRightGameInputProcessor__sinit = 0
 SpecialRightGameInputProcessor__clinit = ->
+    if (SpecialRightGameInputProcessor__sinit == 2) then return jr_clinitErroneous(jcid_SpecialRightGameInputProcessor)
     if (SpecialRightGameInputProcessor__sinit != 0) then return 0
     SpecialRightGameInputProcessor__sinit := 1
-    SpecialGameInputProcessor__clinit()
+    try
+        SpecialGameInputProcessor__clinit()
+    catch jx_clinit
+        SpecialRightGameInputProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialRightGameInputProcessor__initFields = (this_v) ->
@@ -28,7 +33,6 @@ SpecialRightGameInputProcessor__initFields = (this_v) ->
 SpecialRightGameInputProcessor__init_1 = (this_v, p_collidableDestroyableDamageableLayer) ->
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     SpecialGameInputProcessor__init_1(this_v, l_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     SpecialRightGameInputProcessor__initFields(this_v)
     return 0
     0
@@ -36,14 +40,12 @@ SpecialRightGameInputProcessor__new_1 = (p_collidableDestroyableDamageableLayer)
     SpecialRightGameInputProcessor__clinit()
     this_v = jnew(jcid_SpecialRightGameInputProcessor, jsize_SpecialRightGameInputProcessor)
     SpecialRightGameInputProcessor__init_1(this_v, p_collidableDestroyableDamageableLayer)
-    if (jexc != 0) then return 0
     return this_v
     0
-SpecialRightGameInputProcessor__m_processEvent_2__pOO = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
+SpecialRightGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = (this_v, p_allbinaryLayerManager, p_gameKeyEvent) ->
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     jm_right_0(SpecialRightGameInputProcessor__uget_collidableDestroyableDamageableLayer(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

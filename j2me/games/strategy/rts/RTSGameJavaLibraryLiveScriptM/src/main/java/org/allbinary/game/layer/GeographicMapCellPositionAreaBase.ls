@@ -27,10 +27,15 @@ GeographicMapCellPositionAreaBase__sset_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE =
     return v
     0
 GeographicMapCellPositionAreaBase__clinit = ->
+    if (GeographicMapCellPositionAreaBase__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapCellPositionAreaBase)
     if (GeographicMapCellPositionAreaBase__sinit != 0) then return 0
     GeographicMapCellPositionAreaBase__sinit := 1
-    Object__clinit()
-    GeographicMapCellPositionAreaBase__sv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE := GeographicMapCellPositionAreaBase__new_0()
+    try
+        Object__clinit()
+        GeographicMapCellPositionAreaBase__sv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE := GeographicMapCellPositionAreaBase__new_0()
+    catch jx_clinit
+        GeographicMapCellPositionAreaBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeographicMapCellPositionAreaBase__initFields = (this_v) ->
@@ -38,35 +43,29 @@ GeographicMapCellPositionAreaBase__initFields = (this_v) ->
     0
 GeographicMapCellPositionAreaBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GeographicMapCellPositionAreaBase__initFields(this_v)
     0
 GeographicMapCellPositionAreaBase__new_0 = ->
     GeographicMapCellPositionAreaBase__clinit()
     this_v = jnew(jcid_GeographicMapCellPositionAreaBase, jsize_GeographicMapCellPositionAreaBase)
     GeographicMapCellPositionAreaBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeographicMapCellPositionAreaBase__m_getNextSurroundingGeographicMapCellPosition_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellPositionAreaBase__m_getOccupyingGeographicMapCellPositionList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeographicMapCellPositionAreaBase__m_getSurroundingGeographicMapCellPositionList_0 = (this_v) ->
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
-GeographicMapCellPositionAreaBase__m_update_1__pO = (this_v, p_geographicMapInterface) ->
+GeographicMapCellPositionAreaBase__m_update_1__pO__xBasicGeographicMap = (this_v, p_geographicMapInterface) ->
     l_geographicMapInterface = p_geographicMapInterface
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

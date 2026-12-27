@@ -28,35 +28,33 @@ MainFeatureFactory__sset_instance = (v) ->
     return v
     0
 MainFeatureFactory__clinit = ->
+    if (MainFeatureFactory__sinit == 2) then return jr_clinitErroneous(jcid_MainFeatureFactory)
     if (MainFeatureFactory__sinit != 0) then return 0
     MainFeatureFactory__sinit := 1
-    Object__clinit()
-    MainFeatureFactory__sv_instance := MainFeatureFactory__new_0()
+    try
+        Object__clinit()
+        MainFeatureFactory__sv_instance := MainFeatureFactory__new_0()
+    catch jx_clinit
+        MainFeatureFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MainFeatureFactory__initFields = (this_v) ->
     MainFeatureFactory__uset_FULL_SCREEN(this_v, Feature__new_1(jr_str(jr_lit("jls_5f23dd628b85a062"))))
-    if (jexc != 0) then return 0
     MainFeatureFactory__uset_TITLE_BAR(this_v, Feature__new_1(jr_str(jr_lit("jls_7f0d4f959fae1a42"))))
-    if (jexc != 0) then return 0
     MainFeatureFactory__uset_STATIC(this_v, Feature__new_1(jr_str(jr_lit("jls_0b1dc94618526143"))))
-    if (jexc != 0) then return 0
     MainFeatureFactory__uset_LOAD_ONDEMAND(this_v, Feature__new_1(jr_str(jr_lit("jls_20d370a03da76bc6"))))
-    if (jexc != 0) then return 0
     MainFeatureFactory__uset_LOAD_ALL(this_v, Feature__new_1(jr_str(jr_lit("jls_f79ae13fb6127ed6"))))
-    if (jexc != 0) then return 0
     return 0
     0
 MainFeatureFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return MainFeatureFactory__initFields(this_v)
     0
 MainFeatureFactory__new_0 = ->
     MainFeatureFactory__clinit()
     this_v = jnew(jcid_MainFeatureFactory, jsize_MainFeatureFactory)
     MainFeatureFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 MainFeatureFactory__s_getInstance_0 = ->

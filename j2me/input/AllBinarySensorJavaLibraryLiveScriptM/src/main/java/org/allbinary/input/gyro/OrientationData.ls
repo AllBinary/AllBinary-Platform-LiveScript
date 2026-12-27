@@ -28,22 +28,24 @@ OrientationData__sset_SINGLETON = (v) ->
     return v
     0
 OrientationData__clinit = ->
+    if (OrientationData__sinit == 2) then return jr_clinitErroneous(jcid_OrientationData)
     if (OrientationData__sinit != 0) then return 0
     OrientationData__sinit := 1
-    Object__clinit()
-    OrientationData__sv_SINGLETON := OrientationData__new_0()
+    try
+        Object__clinit()
+        OrientationData__sv_SINGLETON := OrientationData__new_0()
+    catch jx_clinit
+        OrientationData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OrientationData__initFields = (this_v) ->
     OrientationData__uset_ORIENTATION_SENSOR_INPUT(this_v, jr_str(jr_lit("jls_a220a80275855881")))
-    if (jexc != 0) then return 0
     OrientationData__uset_ORIENTATION_TYPE(this_v, jr_str(jr_lit("jls_500acaf3a6207e95")))
-    if (jexc != 0) then return 0
     return 0
     0
 OrientationData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     OrientationData__initFields(this_v)
     return 0
     0
@@ -51,7 +53,6 @@ OrientationData__new_0 = ->
     OrientationData__clinit()
     this_v = jnew(jcid_OrientationData, jsize_OrientationData)
     OrientationData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 OrientationData__s_getInstance_0 = ->

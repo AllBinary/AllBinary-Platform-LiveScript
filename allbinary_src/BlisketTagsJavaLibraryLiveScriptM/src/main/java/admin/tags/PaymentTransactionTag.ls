@@ -17,9 +17,14 @@
 # jclass PaymentTransactionTag extends TableTag
 PaymentTransactionTag__sinit = 0
 PaymentTransactionTag__clinit = ->
+    if (PaymentTransactionTag__sinit == 2) then return jr_clinitErroneous(jcid_PaymentTransactionTag)
     if (PaymentTransactionTag__sinit != 0) then return 0
     PaymentTransactionTag__sinit := 1
-    TableTag__clinit()
+    try
+        TableTag__clinit()
+    catch jx_clinit
+        PaymentTransactionTag__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentTransactionTag__initFields = (this_v) ->
@@ -27,19 +32,15 @@ PaymentTransactionTag__initFields = (this_v) ->
     0
 PaymentTransactionTag__init_0 = (this_v) ->
     TableTag__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentTransactionTag__initFields(this_v)
-    jm_setTagHelperFactory_1__hO(this_v, PaymentTransactionHelperFactory__new_0())
-    if (jexc != 0) then return 0
-    jm_setTagRequestHelperFactory_1__hO(this_v, PaymentTransactionHelperFactory__new_0())
-    if (jexc != 0) then return 0
+    jm_setTagHelperFactory_1__hO__xPaymentTransactionHelperFactory(this_v, PaymentTransactionHelperFactory__new_0())
+    jm_setTagRequestHelperFactory_1__hO__xPaymentTransactionHelperFactory(this_v, PaymentTransactionHelperFactory__new_0())
     return 0
     0
 PaymentTransactionTag__new_0 = ->
     PaymentTransactionTag__clinit()
     this_v = jnew(jcid_PaymentTransactionTag, jsize_PaymentTransactionTag)
     PaymentTransactionTag__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

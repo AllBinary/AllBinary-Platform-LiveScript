@@ -31,8 +31,14 @@
 # jabstract GeographicMapInterface getBackgroundBasicColor_0
 GeographicMapInterface__sinit = 0
 GeographicMapInterface__clinit = ->
+    if (GeographicMapInterface__sinit == 2) then return jr_clinitErroneous(jcid_GeographicMapInterface)
     if (GeographicMapInterface__sinit != 0) then return 0
     GeographicMapInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        GeographicMapInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

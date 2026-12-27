@@ -18,8 +18,14 @@
 # jabstract TerrainEventListenerInterface onTerrainEvent_1
 TerrainEventListenerInterface__sinit = 0
 TerrainEventListenerInterface__clinit = ->
+    if (TerrainEventListenerInterface__sinit == 2) then return jr_clinitErroneous(jcid_TerrainEventListenerInterface)
     if (TerrainEventListenerInterface__sinit != 0) then return 0
     TerrainEventListenerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        TerrainEventListenerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

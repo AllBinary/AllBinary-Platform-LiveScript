@@ -4,21 +4,23 @@
 # jfield OpenGLESGraphics commonStrings gl
 OpenGLESGraphics__sinit = 0
 OpenGLESGraphics__clinit = ->
+    if (OpenGLESGraphics__sinit == 2) then return jr_clinitErroneous(jcid_OpenGLESGraphics)
     if (OpenGLESGraphics__sinit != 0) then return 0
     OpenGLESGraphics__sinit := 1
-    Graphics__clinit()
+    try
+        Graphics__clinit()
+    catch jx_clinit
+        OpenGLESGraphics__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OpenGLESGraphics__initFields = (this_v) ->
     OpenGLESGraphics__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     OpenGLESGraphics__uset_gl(this_v, NullGL10__sget_NULL_GL10())
-    if (jexc != 0) then return 0
     return 0
     0
 OpenGLESGraphics__init_0 = (this_v) ->
     Graphics__init_0(this_v)
-    if (jexc != 0) then return 0
     OpenGLESGraphics__initFields(this_v)
     return 0
     0
@@ -26,14 +28,13 @@ OpenGLESGraphics__new_0 = ->
     OpenGLESGraphics__clinit()
     this_v = jnew(jcid_OpenGLESGraphics, jsize_OpenGLESGraphics)
     OpenGLESGraphics__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OpenGLESGraphics__m_updateGL_1__pO = (this_v, p_gl) ->
+OpenGLESGraphics__m_updateGL_1__pO__xGL = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0
-OpenGLESGraphics__m_set_1__pO = (this_v, p_gl) ->
+OpenGLESGraphics__m_set_1__pO__xGL = (this_v, p_gl) ->
     l_gl = p_gl
     return 0
     0
@@ -53,11 +54,10 @@ OpenGLESGraphics__m_getGl10_0 = (this_v) ->
     return OpenGLESGraphics__uget_gl(this_v)
     return 0
     0
-OpenGLESGraphics__m_setFontDebug_2__pOO = (this_v, p_font, p_fontDebug) ->
+OpenGLESGraphics__m_setFontDebug_2__pOO__xFont_FontDebugBase = (this_v, p_font, p_fontDebug) ->
     l_font = p_font
     l_fontDebug = p_fontDebug
     jthrow(RuntimeException__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

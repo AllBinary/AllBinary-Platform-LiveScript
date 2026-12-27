@@ -28,33 +28,32 @@ BufferedWriterUtil__sset_instance = (v) ->
     return v
     0
 BufferedWriterUtil__clinit = ->
+    if (BufferedWriterUtil__sinit == 2) then return jr_clinitErroneous(jcid_BufferedWriterUtil)
     if (BufferedWriterUtil__sinit != 0) then return 0
     BufferedWriterUtil__sinit := 1
-    Object__clinit()
-    BufferedWriterUtil__sv_instance := BufferedWriterUtil__new_0()
+    try
+        Object__clinit()
+        BufferedWriterUtil__sv_instance := BufferedWriterUtil__new_0()
+    catch jx_clinit
+        BufferedWriterUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedWriterUtil__initFields = (this_v) ->
     BufferedWriterUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BufferedWriterUtil__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     BufferedWriterUtil__uset_commonLabels(this_v, CommonLabels__s_getInstance_0())
-    if (jexc != 0) then return 0
     BufferedWriterUtil__uset_REMOVING_OLD(this_v, jr_str(jr_lit("jls_9c94ef180cc17162")))
-    if (jexc != 0) then return 0
     return 0
     0
 BufferedWriterUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return BufferedWriterUtil__initFields(this_v)
     0
 BufferedWriterUtil__new_0 = ->
     BufferedWriterUtil__clinit()
     this_v = jnew(jcid_BufferedWriterUtil, jsize_BufferedWriterUtil)
     BufferedWriterUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BufferedWriterUtil__s_getInstance_0 = ->
@@ -66,75 +65,50 @@ BufferedWriterUtil__m_overwrite_2__pSS = (this_v, p_path, p_data) ->
     l_path = p_path
     l_data = p_data
     l_abFile = AbFile__s_createAbFile_1__hS(l_path)
-    if (jexc != 0) then return 0
     if (jm_exists_0(l_abFile) != 0)
-        jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), l_path), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), l_path), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
         jm_delete_0(l_abFile)
-        if (jexc != 0) then return 0
     else
         l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), l_path)
-        if (jexc != 0) then return 0
         l_abFileDirectory = AbFile__s_createAbFile_1__hS(l_name)
-        if (jexc != 0) then return 0
         if (jm_exists_0(l_abFileDirectory) != 0)
             0
         else
             l_stringBuilder = StringMaker__new_0()
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this_v))), l_name)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this_v))), l_name)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
             l_result = jm_mkdirs_0(l_abFileDirectory)
-            if (jexc != 0) then return 0
             jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this_v))), l_result)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
-    jm_write_2__hOS(this_v, l_abFile, l_data)
-    if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this_v))), l_result)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
+    jm_write_2__hOS__xAbFile_String(this_v, l_abFile, l_data)
     return 0
     0
-BufferedWriterUtil__m_overwrite_2__pOS = (this_v, p_abFile, p_data) ->
+BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = (this_v, p_abFile, p_data) ->
     l_abFile = p_abFile
     l_data = p_data
     if (jm_exists_0(l_abFile) != 0)
-        jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), jm_getPath_0(l_abFile)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this_v), jm_getPath_0(l_abFile)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
         jm_delete_0(l_abFile)
-        if (jexc != 0) then return 0
     else
         l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), jm_getAbsolutePath_0(l_abFile))
-        if (jexc != 0) then return 0
         l_abFileDirectory = AbFile__s_createAbFile_1__hS(l_name)
-        if (jexc != 0) then return 0
         if (jm_exists_0(l_abFileDirectory) != 0)
             0
         else
             l_stringBuilder = StringMaker__new_0()
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this_v))), l_name)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v))), jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this_v))), l_name)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
             l_result = jm_mkdirs_0(l_abFileDirectory)
-            if (jexc != 0) then return 0
             jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
-            if (jexc != 0) then return 0
-            jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this_v))), l_result)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
-            if (jexc != 0) then return 0
-    jm_write_2__hOS(this_v, l_abFile, l_data)
-    if (jexc != 0) then return 0
+            jm_putF_3__hSOS__xString_BufferedWriterUtil_String(BufferedWriterUtil__uget_logUtil(this_v), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this_v))), l_result)), this_v, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this_v)))
+    jm_write_2__hOS__xAbFile_String(this_v, l_abFile, l_data)
     return 0
     0
-BufferedWriterUtil__m_write_2__pOS = (this_v, p_abFile, p_data) ->
+BufferedWriterUtil__m_write_2__pOS__xAbFile_String = (this_v, p_abFile, p_data) ->
     l_abFile = p_abFile
     l_data = p_data
-    l_fileOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_abFile)))
-    if (jexc != 0) then return 0
+    l_fileOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile(l_abFile)))
     jm_write_3__hSII(l_fileOut, l_data, 0, jm_length_0(l_data))
-    if (jexc != 0) then return 0
     jm_newLine_0(l_fileOut)
-    if (jexc != 0) then return 0
     jm_flush_0(l_fileOut)
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

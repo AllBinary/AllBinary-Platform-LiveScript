@@ -17,9 +17,14 @@
 # jclass GeologicalGeographicMapCellPositionFactoryInitVisitor extends Object implements GeographicMapCellPositionFactoryInitVisitorInterface
 GeologicalGeographicMapCellPositionFactoryInitVisitor__sinit = 0
 GeologicalGeographicMapCellPositionFactoryInitVisitor__clinit = ->
+    if (GeologicalGeographicMapCellPositionFactoryInitVisitor__sinit == 2) then return jr_clinitErroneous(jcid_GeologicalGeographicMapCellPositionFactoryInitVisitor)
     if (GeologicalGeographicMapCellPositionFactoryInitVisitor__sinit != 0) then return 0
     GeologicalGeographicMapCellPositionFactoryInitVisitor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        GeologicalGeographicMapCellPositionFactoryInitVisitor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeologicalGeographicMapCellPositionFactoryInitVisitor__initFields = (this_v) ->
@@ -27,22 +32,19 @@ GeologicalGeographicMapCellPositionFactoryInitVisitor__initFields = (this_v) ->
     0
 GeologicalGeographicMapCellPositionFactoryInitVisitor__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return GeologicalGeographicMapCellPositionFactoryInitVisitor__initFields(this_v)
     0
 GeologicalGeographicMapCellPositionFactoryInitVisitor__new_0 = ->
     GeologicalGeographicMapCellPositionFactoryInitVisitor__clinit()
     this_v = jnew(jcid_GeologicalGeographicMapCellPositionFactoryInitVisitor, jsize_GeologicalGeographicMapCellPositionFactoryInitVisitor)
     GeologicalGeographicMapCellPositionFactoryInitVisitor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = (this_v, p_tiledLayer, p_cellPosition) ->
+GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__xAllBinaryTiledLayer_GeographicMapCellPosition = (this_v, p_tiledLayer, p_cellPosition) ->
     l_tiledLayer = p_tiledLayer
     l_cellPosition = p_cellPosition
     l_geologicalGeographicMapCellPosition = (l_cellPosition)
     jm_init_0(jm_getGeologicalResource_0(l_geologicalGeographicMapCellPosition))
-    if (jexc != 0) then return 0
     return 0
     0
 

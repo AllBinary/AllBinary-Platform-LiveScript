@@ -18,9 +18,14 @@
 # jfield NextUnremoveableProcessor updateMeasurementProcessor
 NextUnremoveableProcessor__sinit = 0
 NextUnremoveableProcessor__clinit = ->
+    if (NextUnremoveableProcessor__sinit == 2) then return jr_clinitErroneous(jcid_NextUnremoveableProcessor)
     if (NextUnremoveableProcessor__sinit != 0) then return 0
     NextUnremoveableProcessor__sinit := 1
-    Processor__clinit()
+    try
+        Processor__clinit()
+    catch jx_clinit
+        NextUnremoveableProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NextUnremoveableProcessor__initFields = (this_v) ->
@@ -29,7 +34,6 @@ NextUnremoveableProcessor__initFields = (this_v) ->
 NextUnremoveableProcessor__init_1 = (this_v, p_updateMeasurementProcessor) ->
     l_updateMeasurementProcessor = p_updateMeasurementProcessor
     Processor__init_0(this_v)
-    if (jexc != 0) then return 0
     NextUnremoveableProcessor__initFields(this_v)
     NextUnremoveableProcessor__uset_updateMeasurementProcessor(this_v, l_updateMeasurementProcessor)
     return 0
@@ -38,12 +42,10 @@ NextUnremoveableProcessor__new_1 = (p_updateMeasurementProcessor) ->
     NextUnremoveableProcessor__clinit()
     this_v = jnew(jcid_NextUnremoveableProcessor, jsize_NextUnremoveableProcessor)
     NextUnremoveableProcessor__init_1(this_v, p_updateMeasurementProcessor)
-    if (jexc != 0) then return 0
     return this_v
     0
 NextUnremoveableProcessor__m_process_0 = (this_v) ->
     jm_setNextUnremoveableProcess_0(NextUnremoveableProcessor__uget_updateMeasurementProcessor(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 

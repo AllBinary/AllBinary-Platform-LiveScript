@@ -18,35 +18,34 @@
 # jfield PlayerOwnedRTSLayers rtsLayerList
 PlayerOwnedRTSLayers__sinit = 0
 PlayerOwnedRTSLayers__clinit = ->
+    if (PlayerOwnedRTSLayers__sinit == 2) then return jr_clinitErroneous(jcid_PlayerOwnedRTSLayers)
     if (PlayerOwnedRTSLayers__sinit != 0) then return 0
     PlayerOwnedRTSLayers__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PlayerOwnedRTSLayers__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlayerOwnedRTSLayers__initFields = (this_v) ->
     PlayerOwnedRTSLayers__uset_rtsLayerList(this_v, BasicArrayListD__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PlayerOwnedRTSLayers__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlayerOwnedRTSLayers__initFields(this_v)
     0
 PlayerOwnedRTSLayers__new_0 = ->
     PlayerOwnedRTSLayers__clinit()
     this_v = jnew(jcid_PlayerOwnedRTSLayers, jsize_PlayerOwnedRTSLayers)
     PlayerOwnedRTSLayers__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlayerOwnedRTSLayers__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_040f65f9939cb7fb")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_size_0(PlayerOwnedRTSLayers__uget_rtsLayerList(this_v)))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

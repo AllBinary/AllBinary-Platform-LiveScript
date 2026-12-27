@@ -17,9 +17,14 @@
 # jclass PlatformShaderComposite extends ShaderComposite
 PlatformShaderComposite__sinit = 0
 PlatformShaderComposite__clinit = ->
+    if (PlatformShaderComposite__sinit == 2) then return jr_clinitErroneous(jcid_PlatformShaderComposite)
     if (PlatformShaderComposite__sinit != 0) then return 0
     PlatformShaderComposite__sinit := 1
-    ShaderComposite__clinit()
+    try
+        ShaderComposite__clinit()
+    catch jx_clinit
+        PlatformShaderComposite__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlatformShaderComposite__initFields = (this_v) ->
@@ -34,7 +39,6 @@ PlatformShaderComposite__init_7 = (this_v, p_requiresOpenGLVersion, p_shaderArra
     l_colorOpenGLProcessor = p_colorOpenGLProcessor
     l_vertexOpenGLProcessor = p_vertexOpenGLProcessor
     ShaderComposite__init_8(this_v, l_requiresOpenGLVersion, l_shaderArray, l_compositeShaderUpdater, l_shaderInitializer, l_modelViewProjection, l_colorOpenGLProcessor, l_vertexOpenGLProcessor, NullOpenGLProcessorFactory__s_getInstance_0())
-    if (jexc != 0) then return 0
     PlatformShaderComposite__initFields(this_v)
     return 0
     0
@@ -42,7 +46,6 @@ PlatformShaderComposite__new_7 = (p_requiresOpenGLVersion, p_shaderArray, p_comp
     PlatformShaderComposite__clinit()
     this_v = jnew(jcid_PlatformShaderComposite, jsize_PlatformShaderComposite)
     PlatformShaderComposite__init_7(this_v, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor)
-    if (jexc != 0) then return 0
     return this_v
     0
 

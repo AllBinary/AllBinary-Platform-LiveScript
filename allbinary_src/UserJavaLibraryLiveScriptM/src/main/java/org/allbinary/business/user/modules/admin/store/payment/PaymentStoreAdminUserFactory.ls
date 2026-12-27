@@ -17,9 +17,14 @@
 # jclass PaymentStoreAdminUserFactory extends Object implements UserFactoryInterface
 PaymentStoreAdminUserFactory__sinit = 0
 PaymentStoreAdminUserFactory__clinit = ->
+    if (PaymentStoreAdminUserFactory__sinit == 2) then return jr_clinitErroneous(jcid_PaymentStoreAdminUserFactory)
     if (PaymentStoreAdminUserFactory__sinit != 0) then return 0
     PaymentStoreAdminUserFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PaymentStoreAdminUserFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentStoreAdminUserFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ PaymentStoreAdminUserFactory__initFields = (this_v) ->
     0
 PaymentStoreAdminUserFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentStoreAdminUserFactory__initFields(this_v)
     return 0
     0
@@ -35,14 +39,13 @@ PaymentStoreAdminUserFactory__new_0 = ->
     PaymentStoreAdminUserFactory__clinit()
     this_v = jnew(jcid_PaymentStoreAdminUserFactory, jsize_PaymentStoreAdminUserFactory)
     PaymentStoreAdminUserFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentStoreAdminUserFactory__m_getInstance_0 = (this_v) ->
     return PaymentStoreAdminUser__new_0()
     return 0
     0
-PaymentStoreAdminUserFactory__m_getInstance_1__pO = (this_v, p_hashMap) ->
+PaymentStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     return PaymentStoreAdminUser__new_1(l_hashMap)
     return 0

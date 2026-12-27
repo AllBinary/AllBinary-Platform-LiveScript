@@ -17,9 +17,14 @@
 # jclass TestClientInformation extends AbeClientInformation
 TestClientInformation__sinit = 0
 TestClientInformation__clinit = ->
+    if (TestClientInformation__sinit == 2) then return jr_clinitErroneous(jcid_TestClientInformation)
     if (TestClientInformation__sinit != 0) then return 0
     TestClientInformation__sinit := 1
-    AbeClientInformation__clinit()
+    try
+        AbeClientInformation__clinit()
+    catch jx_clinit
+        TestClientInformation__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TestClientInformation__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TestClientInformation__initFields = (this_v) ->
     0
 TestClientInformation__init_0 = (this_v) ->
     AbeClientInformation__init_4(this_v, jr_str(jr_lit("jls_426bb9addb22d32f")), jr_str(jr_lit("jls_e9b7a6b370d950e1")), jr_str(jr_lit("jls_e1d2f0a70f0249d5")), jr_str(jr_lit("jls_8984bcfaae60008e")))
-    if (jexc != 0) then return 0
     TestClientInformation__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ TestClientInformation__new_0 = ->
     TestClientInformation__clinit()
     this_v = jnew(jcid_TestClientInformation, jsize_TestClientInformation)
     TestClientInformation__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

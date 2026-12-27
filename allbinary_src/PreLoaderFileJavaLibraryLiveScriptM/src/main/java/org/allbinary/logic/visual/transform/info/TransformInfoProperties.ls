@@ -18,9 +18,14 @@
 # jfield TransformInfoProperties name label description objectFileName objectConfigFileName templateFileName
 TransformInfoProperties__sinit = 0
 TransformInfoProperties__clinit = ->
+    if (TransformInfoProperties__sinit == 2) then return jr_clinitErroneous(jcid_TransformInfoProperties)
     if (TransformInfoProperties__sinit != 0) then return 0
     TransformInfoProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        TransformInfoProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TransformInfoProperties__initFields = (this_v) ->
@@ -34,7 +39,6 @@ TransformInfoProperties__init_6 = (this_v, p_name, p_label, p_description, p_obj
     l_objectConfigFileName = p_objectConfigFileName
     l_templateFileName = p_templateFileName
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     TransformInfoProperties__initFields(this_v)
     TransformInfoProperties__uset_name(this_v, l_name)
     TransformInfoProperties__uset_label(this_v, l_label)
@@ -48,7 +52,6 @@ TransformInfoProperties__new_6 = (p_name, p_label, p_description, p_objectFileNa
     TransformInfoProperties__clinit()
     this_v = jnew(jcid_TransformInfoProperties, jsize_TransformInfoProperties)
     TransformInfoProperties__init_6(this_v, p_name, p_label, p_description, p_objectFileName, p_objectConfigFileName, p_templateFileName)
-    if (jexc != 0) then return 0
     return this_v
     0
 TransformInfoProperties__m_setName_1__pS = (this_v, p_value) ->

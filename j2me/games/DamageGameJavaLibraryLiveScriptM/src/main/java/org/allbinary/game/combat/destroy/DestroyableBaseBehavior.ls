@@ -27,10 +27,15 @@ DestroyableBaseBehavior__sset_instance = (v) ->
     return v
     0
 DestroyableBaseBehavior__clinit = ->
+    if (DestroyableBaseBehavior__sinit == 2) then return jr_clinitErroneous(jcid_DestroyableBaseBehavior)
     if (DestroyableBaseBehavior__sinit != 0) then return 0
     DestroyableBaseBehavior__sinit := 1
-    Object__clinit()
-    DestroyableBaseBehavior__sv_instance := DestroyableBaseBehavior__new_0()
+    try
+        Object__clinit()
+        DestroyableBaseBehavior__sv_instance := DestroyableBaseBehavior__new_0()
+    catch jx_clinit
+        DestroyableBaseBehavior__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DestroyableBaseBehavior__initFields = (this_v) ->
@@ -38,14 +43,12 @@ DestroyableBaseBehavior__initFields = (this_v) ->
     0
 DestroyableBaseBehavior__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DestroyableBaseBehavior__initFields(this_v)
     0
 DestroyableBaseBehavior__new_0 = ->
     DestroyableBaseBehavior__clinit()
     this_v = jnew(jcid_DestroyableBaseBehavior, jsize_DestroyableBaseBehavior)
     DestroyableBaseBehavior__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DestroyableBaseBehavior__s_getInstance_0 = ->
@@ -59,7 +62,6 @@ DestroyableBaseBehavior__m_getName_0 = (this_v) ->
     0
 DestroyableBaseBehavior__m_isDestroyed_0 = (this_v) ->
     jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
-    if (jexc != 0) then return 0
     return 0
     0
 DestroyableBaseBehavior__m_setDestroyed_1__pZ = (this_v, p_destroyed) ->

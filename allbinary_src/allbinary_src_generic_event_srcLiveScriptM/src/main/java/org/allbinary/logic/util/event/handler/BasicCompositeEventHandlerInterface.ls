@@ -19,8 +19,14 @@
 # jabstract BasicCompositeEventHandlerInterface setEventHandler_1
 BasicCompositeEventHandlerInterface__sinit = 0
 BasicCompositeEventHandlerInterface__clinit = ->
+    if (BasicCompositeEventHandlerInterface__sinit == 2) then return jr_clinitErroneous(jcid_BasicCompositeEventHandlerInterface)
     if (BasicCompositeEventHandlerInterface__sinit != 0) then return 0
     BasicCompositeEventHandlerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        BasicCompositeEventHandlerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

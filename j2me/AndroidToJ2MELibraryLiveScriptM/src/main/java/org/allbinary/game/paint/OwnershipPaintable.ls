@@ -18,26 +18,24 @@
 # jfield OwnershipPaintable logUtil displayInfo myFontProcessor COPYRIGHT basicColor color anchor COPYRIGHT_Y beginWidth
 OwnershipPaintable__sinit = 0
 OwnershipPaintable__clinit = ->
+    if (OwnershipPaintable__sinit == 2) then return jr_clinitErroneous(jcid_OwnershipPaintable)
     if (OwnershipPaintable__sinit != 0) then return 0
     OwnershipPaintable__sinit := 1
-    Paintable__clinit()
+    try
+        Paintable__clinit()
+    catch jx_clinit
+        OwnershipPaintable__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OwnershipPaintable__initFields = (this_v) ->
     OwnershipPaintable__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_displayInfo(this_v, DisplayInfoSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_myFontProcessor(this_v, UpdateMyFontProcessor__new_1(this_v))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_COPYRIGHT(this_v, jr_str(jr_lit("jls_4ba1b8a3b3cc1519")))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_basicColor(this_v, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_color(this_v, jm_intValue_0(OwnershipPaintable__uget_basicColor(this_v)))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_anchor(this_v, Anchor__sget_TOP_LEFT())
-    if (jexc != 0) then return 0
     return 0
     0
 OwnershipPaintable__s_getInstance_0 = ->
@@ -47,7 +45,6 @@ OwnershipPaintable__s_getInstance_0 = ->
     0
 OwnershipPaintable__init_0 = (this_v) ->
     Paintable__init_0(this_v)
-    if (jexc != 0) then return 0
     OwnershipPaintable__initFields(this_v)
     return 0
     0
@@ -55,44 +52,33 @@ OwnershipPaintable__new_0 = ->
     OwnershipPaintable__clinit()
     this_v = jnew(jcid_OwnershipPaintable, jsize_OwnershipPaintable)
     OwnershipPaintable__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-OwnershipPaintable__m_updateMeasurement_1__pO = (this_v, p_graphics) ->
+OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_font = jm_getFont_0(l_graphics)
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_COPYRIGHT_Y(this_v, ji(jr_imul(2, jm_getHeight_0(l_font))))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_beginWidth(this_v, (jishr(jm_stringWidth_1__hS(l_font, OwnershipPaintable__uget_COPYRIGHT(this_v)), 1)))
-    if (jexc != 0) then return 0
     OwnershipPaintable__uset_myFontProcessor(this_v, MyFontProcessor__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
-OwnershipPaintable__m_setBasicColorP_1__pO = (this_v, p_basicColor) ->
+OwnershipPaintable__m_setBasicColorP_1__pO__xBasicColor = (this_v, p_basicColor) ->
     l_basicColor = p_basicColor
     OwnershipPaintable__uset_basicColor(this_v, l_basicColor)
     OwnershipPaintable__uset_color(this_v, jm_intValue_0(l_basicColor))
-    if (jexc != 0) then return 0
     return 0
     0
 OwnershipPaintable__m_getBasicColorP_0 = (this_v) ->
     return OwnershipPaintable__uget_basicColor(this_v)
     return 0
     0
-OwnershipPaintable__m_paint_1__pO = (this_v, p_graphics) ->
+OwnershipPaintable__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
-    jm_process_1__hO(OwnershipPaintable__uget_myFontProcessor(this_v), l_graphics)
-    if (jexc != 0) then return 0
+    jm_process_1__hO__xGraphics(OwnershipPaintable__uget_myFontProcessor(this_v), l_graphics)
     jm_setColor_1__hI(l_graphics, OwnershipPaintable__uget_color(this_v))
-    if (jexc != 0) then return 0
     l_halfWidth = jm_getLastHalfWidth_0(OwnershipPaintable__uget_displayInfo(this_v))
-    if (jexc != 0) then return 0
     l_height = jm_getLastHeight_0(OwnershipPaintable__uget_displayInfo(this_v))
-    if (jexc != 0) then return 0
     jm_drawString_4__hSIII(l_graphics, OwnershipPaintable__uget_COPYRIGHT(this_v), ji((l_halfWidth - OwnershipPaintable__uget_beginWidth(this_v))), ji((l_height - OwnershipPaintable__uget_COPYRIGHT_Y(this_v))), OwnershipPaintable__uget_anchor(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 # The String literals (UTF-16 code units) of this file

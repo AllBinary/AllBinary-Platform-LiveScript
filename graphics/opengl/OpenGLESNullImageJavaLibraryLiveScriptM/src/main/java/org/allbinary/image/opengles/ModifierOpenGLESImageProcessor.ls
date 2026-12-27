@@ -27,10 +27,15 @@ ModifierOpenGLESImageProcessor__sset_instanceC = (v) ->
     return v
     0
 ModifierOpenGLESImageProcessor__clinit = ->
+    if (ModifierOpenGLESImageProcessor__sinit == 2) then return jr_clinitErroneous(jcid_ModifierOpenGLESImageProcessor)
     if (ModifierOpenGLESImageProcessor__sinit != 0) then return 0
     ModifierOpenGLESImageProcessor__sinit := 1
-    OpenGLESImageProcessor__clinit()
-    ModifierOpenGLESImageProcessor__sv_instanceC := ModifierOpenGLESImageProcessor__new_0()
+    try
+        OpenGLESImageProcessor__clinit()
+        ModifierOpenGLESImageProcessor__sv_instanceC := ModifierOpenGLESImageProcessor__new_0()
+    catch jx_clinit
+        ModifierOpenGLESImageProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ModifierOpenGLESImageProcessor__initFields = (this_v) ->
@@ -38,14 +43,12 @@ ModifierOpenGLESImageProcessor__initFields = (this_v) ->
     0
 ModifierOpenGLESImageProcessor__init_0 = (this_v) ->
     OpenGLESImageProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return ModifierOpenGLESImageProcessor__initFields(this_v)
     0
 ModifierOpenGLESImageProcessor__new_0 = ->
     ModifierOpenGLESImageProcessor__clinit()
     this_v = jnew(jcid_ModifierOpenGLESImageProcessor, jsize_ModifierOpenGLESImageProcessor)
     ModifierOpenGLESImageProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ModifierOpenGLESImageProcessor__s_getInstance_0 = ->

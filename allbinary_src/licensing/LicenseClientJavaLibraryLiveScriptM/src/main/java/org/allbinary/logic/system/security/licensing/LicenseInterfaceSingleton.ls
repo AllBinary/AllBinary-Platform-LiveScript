@@ -27,10 +27,15 @@ LicenseInterfaceSingleton__sset_licenseInterface = (v) ->
     return v
     0
 LicenseInterfaceSingleton__clinit = ->
+    if (LicenseInterfaceSingleton__sinit == 2) then return jr_clinitErroneous(jcid_LicenseInterfaceSingleton)
     if (LicenseInterfaceSingleton__sinit != 0) then return 0
     LicenseInterfaceSingleton__sinit := 1
-    Object__clinit()
-    LicenseInterfaceSingleton__sv_licenseInterface := AbeNoLicense__s_getInstance_0()
+    try
+        Object__clinit()
+        LicenseInterfaceSingleton__sv_licenseInterface := AbeNoLicense__s_getInstance_0()
+    catch jx_clinit
+        LicenseInterfaceSingleton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LicenseInterfaceSingleton__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LicenseInterfaceSingleton__initFields = (this_v) ->
     0
 LicenseInterfaceSingleton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return LicenseInterfaceSingleton__initFields(this_v)
     0
 LicenseInterfaceSingleton__new_0 = ->
     LicenseInterfaceSingleton__clinit()
     this_v = jnew(jcid_LicenseInterfaceSingleton, jsize_LicenseInterfaceSingleton)
     LicenseInterfaceSingleton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LicenseInterfaceSingleton__s_getInstance_0 = ->

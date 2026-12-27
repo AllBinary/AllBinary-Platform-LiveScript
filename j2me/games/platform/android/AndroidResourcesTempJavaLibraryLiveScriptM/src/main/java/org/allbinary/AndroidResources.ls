@@ -14,35 +14,33 @@ AndroidResources__sset_instance = (v) ->
     return v
     0
 AndroidResources__clinit = ->
+    if (AndroidResources__sinit == 2) then return jr_clinitErroneous(jcid_AndroidResources)
     if (AndroidResources__sinit != 0) then return 0
     AndroidResources__sinit := 1
-    Object__clinit()
-    AndroidResources__sv_instance := AndroidResources__new_0()
+    try
+        Object__clinit()
+        AndroidResources__sv_instance := AndroidResources__new_0()
+    catch jx_clinit
+        AndroidResources__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AndroidResources__initFields = (this_v) ->
     AndroidResources__uset_drawable(this_v, drawable__new_0())
-    if (jexc != 0) then return 0
     AndroidResources__uset_id(this_v, id__new_0())
-    if (jexc != 0) then return 0
     AndroidResources__uset_layout(this_v, layout__new_0())
-    if (jexc != 0) then return 0
     AndroidResources__uset_raw(this_v, raw__new_0())
-    if (jexc != 0) then return 0
     AndroidResources__uset_string(this_v, string__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 AndroidResources__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return AndroidResources__initFields(this_v)
     0
 AndroidResources__new_0 = ->
     AndroidResources__clinit()
     this_v = jnew(jcid_AndroidResources, jsize_AndroidResources)
     AndroidResources__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AndroidResources__s_getInstance_0 = ->

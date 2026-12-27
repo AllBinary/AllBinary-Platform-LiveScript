@@ -28,126 +28,105 @@ TimeIntervalActionScriptCondition__sset_NAME = (v) ->
     return v
     0
 TimeIntervalActionScriptCondition__clinit = ->
+    if (TimeIntervalActionScriptCondition__sinit == 2) then return jr_clinitErroneous(jcid_TimeIntervalActionScriptCondition)
     if (TimeIntervalActionScriptCondition__sinit != 0) then return 0
     TimeIntervalActionScriptCondition__sinit := 1
-    BasicProfileActionScriptCondition__clinit()
-    TimeIntervalActionScriptCondition__sv_NAME := jr_str(jr_lit("jls_c83670e45545a236"))
+    try
+        BasicProfileActionScriptCondition__clinit()
+        TimeIntervalActionScriptCondition__sv_NAME := jr_str(jr_lit("jls_c83670e45545a236"))
+    catch jx_clinit
+        TimeIntervalActionScriptCondition__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TimeIntervalActionScriptCondition__initFields = (this_v) ->
     TimeIntervalActionScriptCondition__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 TimeIntervalActionScriptCondition__init_1 = (this_v, p_node) ->
     l_node = p_node
     BasicProfileActionScriptCondition__init_2(this_v, TimeIntervalActionScriptCondition__sget_NAME(), l_node)
-    if (jexc != 0) then return 0
     TimeIntervalActionScriptCondition__initFields(this_v)
     l_actionNode = DomSearchHelper__s_getNode_2__hSU(TimeIntervalActionScriptConditionData__sget_NAME(), jm_getChildNodes_0(l_node))
-    if (jexc != 0) then return 0
     if ((if (l_actionNode != 0) then 1 else 0) != 0)
         l_nodeList = jm_getChildNodes_0(l_actionNode)
-        if (jexc != 0) then return 0
         l_index = 0
-        jfirst_N70347 = 1
+        jfirst_N71820 = 1
         loop
-            if (!(jfirst_N70347 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N70347 = 0
+            if (!(jfirst_N71820 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N71820 = 0
             if (!((if (l_index < jm_getLength_0(l_nodeList)) then 1 else 0) != 0)) then break
             l_childNode = jm_item_1__hI(l_nodeList, l_index)
-            if (jexc != 0) then break
             if ((if (jm_compareTo_1__hS(jm_getNodeName_0(l_childNode), TimeIntervalActionScriptConditionData__sget_TIME()) == 0) then 1 else 0) != 0)
-                l_interval = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
-                if (jexc != 0) then break
-                jm_setTimeDelayHelper_1__hO(this_v, TimeDelayHelper__new_1(Integer__s_valueOfString_1(l_interval)))
-                if (jexc != 0) then break
+                l_interval = DomNodeHelper__s_getTextNodeValue_1__hO__xNode(l_childNode)
+                jm_setTimeDelayHelper_1__hO__xTimeDelayHelper(this_v, TimeDelayHelper__new_1(Integer__s_valueOfString_1(l_interval)))
             else
                 jthrow(Exception__new_1(jr_str(jr_lit("jls_8cdfcf2d2f8be76f"))))
-                if (jexc != 0) then break
-        if (jexc != 0) then return 0
     else
         jthrow(Exception__new_1(jr_str(jr_lit("jls_892fb44a3382435f"))))
-        if (jexc != 0) then return 0
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 TimeIntervalActionScriptCondition__new_1 = (p_node) ->
     TimeIntervalActionScriptCondition__clinit()
     this_v = jnew(jcid_TimeIntervalActionScriptCondition, jsize_TimeIntervalActionScriptCondition)
     TimeIntervalActionScriptCondition__init_1(this_v, p_node)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeIntervalActionScriptCondition__init_0 = (this_v) ->
     BasicProfileActionScriptCondition__init_1(this_v, TimeIntervalActionScriptCondition__sget_NAME())
-    if (jexc != 0) then return 0
     TimeIntervalActionScriptCondition__initFields(this_v)
-    jm_setTimeDelayHelper_1__hO(this_v, TimeDelayHelper__new_1(0))
-    if (jexc != 0) then return 0
+    jm_setTimeDelayHelper_1__hO__xTimeDelayHelper(this_v, TimeDelayHelper__new_1(0))
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 TimeIntervalActionScriptCondition__new_0 = ->
     TimeIntervalActionScriptCondition__clinit()
     this_v = jnew(jcid_TimeIntervalActionScriptCondition, jsize_TimeIntervalActionScriptCondition)
     TimeIntervalActionScriptCondition__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 TimeIntervalActionScriptCondition__m_init_0 = (this_v) ->
     TimeIntervalActionScriptCondition__uset_timeIntervalActionScriptConditionJPanel(this_v, TimeIntervalActionScriptConditionJPanel__new_1(this_v))
-    if (jexc != 0) then return 0
     return 0
     0
 TimeIntervalActionScriptCondition__m_showDialog_0 = (this_v) ->
     jm_setVisible_1__hZ(jm_getTimeIntervalActionJDialog_0(TimeIntervalActionScriptCondition__uget_timeIntervalActionScriptConditionJPanel(this_v)), 1)
-    if (jexc != 0) then return 0
     return 0
     0
 TimeIntervalActionScriptCondition__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     jm_put_2__hSS(l_hashMap, TimeIntervalActionScriptConditionData__sget_TIME(), jr_strOfLong(jgetf_delay(TimeIntervalActionScriptCondition__uget_timeHelper(this_v))))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(TimeIntervalActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_TimeIntervalActionScriptCondition_String(TimeIntervalActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_b46d3375aab62504")), jm_toString_0(l_hashMap)), this_v, jr_str(jr_lit("jls_d33dc81abebc5a3e")))
     return l_hashMap
     return 0
     0
-TimeIntervalActionScriptCondition__m_toXmlNode_1__pO = (this_v, p_document) ->
+TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
-    l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO(this_v, l_document)
-    if (jexc != 0) then return 0
-    jm_appendChild_1__hU(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, TimeIntervalActionScriptConditionData__sget_NAME(), jm_toHashMap_0(this_v)))
-    if (jexc != 0) then return 0
+    l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument(this_v, l_document)
+    jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap(l_document, TimeIntervalActionScriptConditionData__sget_NAME(), jm_toHashMap_0(this_v)))
     return l_node
     return 0
     0
 TimeIntervalActionScriptCondition__m_log_0 = (this_v) ->
-    jm_putF_3__hSOS(TimeIntervalActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_1509b7a2524e60fd")), jr_strOfLong(jgetf_delay(TimeIntervalActionScriptCondition__uget_timeHelper(this_v)))), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_TimeIntervalActionScriptCondition_String(TimeIntervalActionScriptCondition__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_1509b7a2524e60fd")), jr_strOfLong(jgetf_delay(TimeIntervalActionScriptCondition__uget_timeHelper(this_v)))), this_v, jr_str(jr_lit("jls_1e40a02eb4fde725")))
     return 0
     0
 TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0 = (this_v) ->
     return TimeIntervalActionScriptCondition__uget_timeHelper(this_v)
     return 0
     0
-TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO = (this_v, p_timeHelper) ->
+TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO__xTimeDelayHelper = (this_v, p_timeHelper) ->
     l_timeHelper = p_timeHelper
     TimeIntervalActionScriptCondition__uset_timeHelper(this_v, l_timeHelper)
     return 0
     0
-TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = (this_v, p_frame) ->
+TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = (this_v, p_frame) ->
     l_frame = p_frame
     l_timeHelper = jm_getTimeDelayHelper_0(this_v)
-    if (jexc != 0) then return 0
     if (jm_isTimeTNT_0(l_timeHelper) != 0)
         jm_setStartTimeTNT_0(l_timeHelper)
-        if (jexc != 0) then return 0
-        return BasicProfileActionScriptCondition__m_shouldProcess_1__hO(this_v, l_frame)
+        return BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong(this_v, l_frame)
     return 0
     return 0
     0

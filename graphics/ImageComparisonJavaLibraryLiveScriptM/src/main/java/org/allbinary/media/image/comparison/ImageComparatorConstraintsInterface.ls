@@ -23,8 +23,14 @@
 # jabstract ImageComparatorConstraintsInterface isFrameAllowed_1
 ImageComparatorConstraintsInterface__sinit = 0
 ImageComparatorConstraintsInterface__clinit = ->
+    if (ImageComparatorConstraintsInterface__sinit == 2) then return jr_clinitErroneous(jcid_ImageComparatorConstraintsInterface)
     if (ImageComparatorConstraintsInterface__sinit != 0) then return 0
     ImageComparatorConstraintsInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        ImageComparatorConstraintsInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

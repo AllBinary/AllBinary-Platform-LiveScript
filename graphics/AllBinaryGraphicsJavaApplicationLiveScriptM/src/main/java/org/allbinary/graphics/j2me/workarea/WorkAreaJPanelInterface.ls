@@ -29,8 +29,14 @@
 # jabstract WorkAreaJPanelInterface toDocument_0
 WorkAreaJPanelInterface__sinit = 0
 WorkAreaJPanelInterface__clinit = ->
+    if (WorkAreaJPanelInterface__sinit == 2) then return jr_clinitErroneous(jcid_WorkAreaJPanelInterface)
     if (WorkAreaJPanelInterface__sinit != 0) then return 0
     WorkAreaJPanelInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        WorkAreaJPanelInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

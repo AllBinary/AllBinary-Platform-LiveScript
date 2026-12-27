@@ -25,8 +25,14 @@
 # jabstract PathFindingLayerInterface setTarget_1
 PathFindingLayerInterface__sinit = 0
 PathFindingLayerInterface__clinit = ->
+    if (PathFindingLayerInterface__sinit == 2) then return jr_clinitErroneous(jcid_PathFindingLayerInterface)
     if (PathFindingLayerInterface__sinit != 0) then return 0
     PathFindingLayerInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PathFindingLayerInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

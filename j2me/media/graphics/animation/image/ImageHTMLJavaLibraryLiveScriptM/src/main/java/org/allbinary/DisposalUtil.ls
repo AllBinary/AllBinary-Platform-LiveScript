@@ -27,10 +27,15 @@ DisposalUtil__sset_instance = (v) ->
     return v
     0
 DisposalUtil__clinit = ->
+    if (DisposalUtil__sinit == 2) then return jr_clinitErroneous(jcid_DisposalUtil)
     if (DisposalUtil__sinit != 0) then return 0
     DisposalUtil__sinit := 1
-    Object__clinit()
-    DisposalUtil__sv_instance := DisposalUtil__new_0()
+    try
+        Object__clinit()
+        DisposalUtil__sv_instance := DisposalUtil__new_0()
+    catch jx_clinit
+        DisposalUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 DisposalUtil__initFields = (this_v) ->
@@ -38,14 +43,12 @@ DisposalUtil__initFields = (this_v) ->
     0
 DisposalUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return DisposalUtil__initFields(this_v)
     0
 DisposalUtil__new_0 = ->
     DisposalUtil__clinit()
     this_v = jnew(jcid_DisposalUtil, jsize_DisposalUtil)
     DisposalUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 DisposalUtil__s_getInstance_0 = ->
@@ -53,11 +56,9 @@ DisposalUtil__s_getInstance_0 = ->
     return DisposalUtil__sget_instance()
     return 0
     0
-DisposalUtil__m_dispose_1__pO = (this_v, p_resource) ->
+DisposalUtil__m_dispose_1__pO__xResource = (this_v, p_resource) ->
     l_resource = p_resource
-    if (jnot(jm_isDisposed_0(l_resource)) != 0)
-        jm_dispose_0(l_resource)
-        if (jexc != 0) then return 0
+    if (jnot(jm_isDisposed_0(l_resource)) != 0) then jm_dispose_0(l_resource)
     return 0
     0
 

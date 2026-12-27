@@ -17,9 +17,14 @@
 # jclass TickableLayerProcessor extends LayerProcessor
 TickableLayerProcessor__sinit = 0
 TickableLayerProcessor__clinit = ->
+    if (TickableLayerProcessor__sinit == 2) then return jr_clinitErroneous(jcid_TickableLayerProcessor)
     if (TickableLayerProcessor__sinit != 0) then return 0
     TickableLayerProcessor__sinit := 1
-    LayerProcessor__clinit()
+    try
+        LayerProcessor__clinit()
+    catch jx_clinit
+        TickableLayerProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 TickableLayerProcessor__initFields = (this_v) ->
@@ -27,7 +32,6 @@ TickableLayerProcessor__initFields = (this_v) ->
     0
 TickableLayerProcessor__init_0 = (this_v) ->
     LayerProcessor__init_1(this_v, TickableLayerManager__new_0())
-    if (jexc != 0) then return 0
     TickableLayerProcessor__initFields(this_v)
     return 0
     0
@@ -35,19 +39,17 @@ TickableLayerProcessor__new_0 = ->
     TickableLayerProcessor__clinit()
     this_v = jnew(jcid_TickableLayerProcessor, jsize_TickableLayerProcessor)
     TickableLayerProcessor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-TickableLayerProcessor__m_processAt_3__pOOI = (this_v, p_allBinaryLayerManager, p_layerInterface, p_index) ->
+TickableLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = (this_v, p_allBinaryLayerManager, p_layerInterface, p_index) ->
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_index = p_index
     l_tickableInterface = l_layerInterface
-    jm_processTick_1__hO(l_tickableInterface, l_allBinaryLayerManager)
-    if (jexc != 0) then return 0
+    jm_processTick_1__hO__xAllBinaryLayerManager(l_tickableInterface, l_allBinaryLayerManager)
     return 0
     0
-TickableLayerProcessor__m_isProcessorLayer_1__pO = (this_v, p_layerInterface) ->
+TickableLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = (this_v, p_layerInterface) ->
     l_layerInterface = p_layerInterface
     if (jm_implmentsTickableInterface_0(l_layerInterface) != 0)
         return 1

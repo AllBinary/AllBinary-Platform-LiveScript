@@ -27,10 +27,15 @@ NoAllBinarySensor__sset_instance = (v) ->
     return v
     0
 NoAllBinarySensor__clinit = ->
+    if (NoAllBinarySensor__sinit == 2) then return jr_clinitErroneous(jcid_NoAllBinarySensor)
     if (NoAllBinarySensor__sinit != 0) then return 0
     NoAllBinarySensor__sinit := 1
-    AllBinarySensor__clinit()
-    NoAllBinarySensor__sv_instance := NoAllBinarySensor__new_0()
+    try
+        AllBinarySensor__clinit()
+        NoAllBinarySensor__sv_instance := NoAllBinarySensor__new_0()
+    catch jx_clinit
+        NoAllBinarySensor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NoAllBinarySensor__initFields = (this_v) ->
@@ -43,7 +48,6 @@ NoAllBinarySensor__s_getInstance_0 = ->
     0
 NoAllBinarySensor__init_0 = (this_v) ->
     AllBinarySensor__init_0(this_v)
-    if (jexc != 0) then return 0
     NoAllBinarySensor__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ NoAllBinarySensor__new_0 = ->
     NoAllBinarySensor__clinit()
     this_v = jnew(jcid_NoAllBinarySensor, jsize_NoAllBinarySensor)
     NoAllBinarySensor__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

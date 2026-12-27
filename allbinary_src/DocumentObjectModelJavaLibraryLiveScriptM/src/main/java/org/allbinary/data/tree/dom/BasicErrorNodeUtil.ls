@@ -17,9 +17,14 @@
 # jclass BasicErrorNodeUtil extends Object
 BasicErrorNodeUtil__sinit = 0
 BasicErrorNodeUtil__clinit = ->
+    if (BasicErrorNodeUtil__sinit == 2) then return jr_clinitErroneous(jcid_BasicErrorNodeUtil)
     if (BasicErrorNodeUtil__sinit != 0) then return 0
     BasicErrorNodeUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicErrorNodeUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicErrorNodeUtil__initFields = (this_v) ->
@@ -27,7 +32,6 @@ BasicErrorNodeUtil__initFields = (this_v) ->
     0
 BasicErrorNodeUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicErrorNodeUtil__initFields(this_v)
     return 0
     0
@@ -35,26 +39,25 @@ BasicErrorNodeUtil__new_0 = ->
     BasicErrorNodeUtil__clinit()
     this_v = jnew(jcid_BasicErrorNodeUtil, jsize_BasicErrorNodeUtil)
     BasicErrorNodeUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 BasicErrorNodeUtil__s_get_2__pOS = (p_document, p_errorText) ->
     BasicErrorNodeUtil__clinit()
     l_document = p_document
     l_errorText = p_errorText
-    loop
-        l_node = jm_createElement_1__hS(l_document, jgetf_NAME(ErrorData__s_getInstance_0()))
-        if (jexc != 0) then break
-        jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_TEXT(ErrorData__s_getInstance_0()), l_errorText))
-        if (jexc != 0) then break
-        return l_node
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_node = jm_createElement_1__hS(l_document, jgetf_NAME(ErrorData__s_getInstance_0()))
+            jm_appendChild_1__hO__xNode(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String(l_document, jgetf_TEXT(ErrorData__s_getInstance_0()), l_errorText))
+            return l_node
+            break
+    catch jx_N68029
+        jr_caught(jx_N68029)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         jthrow(Exception__new_1(jr_str(jr_lit("jls_5ddb5ccaef4141ed"))))
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

@@ -18,55 +18,44 @@
 # jfield InventorySearchLoopInfo lastPage currentPage numberOfResultsOnCurrentPage numberOfResults CURRENT NUM LAST
 InventorySearchLoopInfo__sinit = 0
 InventorySearchLoopInfo__clinit = ->
+    if (InventorySearchLoopInfo__sinit == 2) then return jr_clinitErroneous(jcid_InventorySearchLoopInfo)
     if (InventorySearchLoopInfo__sinit != 0) then return 0
     InventorySearchLoopInfo__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InventorySearchLoopInfo__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InventorySearchLoopInfo__initFields = (this_v) ->
-    InventorySearchLoopInfo__uset_lastPage(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
-    InventorySearchLoopInfo__uset_currentPage(this_v, ((0 - 1)))
-    if (jexc != 0) then return 0
+    InventorySearchLoopInfo__uset_lastPage(this_v, (0 - 1))
+    InventorySearchLoopInfo__uset_currentPage(this_v, (0 - 1))
     InventorySearchLoopInfo__uset_numberOfResultsOnCurrentPage(this_v, 0)
-    if (jexc != 0) then return 0
     InventorySearchLoopInfo__uset_numberOfResults(this_v, 0)
-    if (jexc != 0) then return 0
     InventorySearchLoopInfo__uset_CURRENT(this_v, jr_str(jr_lit("jls_568c57745d9c831b")))
-    if (jexc != 0) then return 0
     InventorySearchLoopInfo__uset_NUM(this_v, jr_str(jr_lit("jls_b418be7d591d439c")))
-    if (jexc != 0) then return 0
     InventorySearchLoopInfo__uset_LAST(this_v, jr_str(jr_lit("jls_15630cff80ad21d2")))
-    if (jexc != 0) then return 0
     return 0
     0
 InventorySearchLoopInfo__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return InventorySearchLoopInfo__initFields(this_v)
     0
 InventorySearchLoopInfo__new_0 = ->
     InventorySearchLoopInfo__clinit()
     this_v = jnew(jcid_InventorySearchLoopInfo, jsize_InventorySearchLoopInfo)
     InventorySearchLoopInfo__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 InventorySearchLoopInfo__m_toString_0 = (this_v) ->
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, InventorySearchLoopInfo__uget_CURRENT(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, InventorySearchLoopInfo__uget_currentPage(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, InventorySearchLoopInfo__uget_NUM(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, InventorySearchLoopInfo__uget_numberOfResults(this_v))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, InventorySearchLoopInfo__uget_LAST(this_v))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, InventorySearchLoopInfo__uget_lastPage(this_v))
-    if (jexc != 0) then return 0
     return jm_toString_0(l_stringBuffer)
     return 0
     0

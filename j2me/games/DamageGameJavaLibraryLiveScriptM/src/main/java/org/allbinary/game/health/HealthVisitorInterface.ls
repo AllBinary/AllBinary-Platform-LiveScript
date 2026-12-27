@@ -18,8 +18,14 @@
 # jabstract HealthVisitorInterface visit_1
 HealthVisitorInterface__sinit = 0
 HealthVisitorInterface__clinit = ->
+    if (HealthVisitorInterface__sinit == 2) then return jr_clinitErroneous(jcid_HealthVisitorInterface)
     if (HealthVisitorInterface__sinit != 0) then return 0
     HealthVisitorInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        HealthVisitorInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

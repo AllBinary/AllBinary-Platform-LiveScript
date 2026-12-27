@@ -18,9 +18,14 @@
 # jfield AdvancedRTSProperties shakeListener vibration duration waypointBehaviorBase
 AdvancedRTSProperties__sinit = 0
 AdvancedRTSProperties__clinit = ->
+    if (AdvancedRTSProperties__sinit == 2) then return jr_clinitErroneous(jcid_AdvancedRTSProperties)
     if (AdvancedRTSProperties__sinit != 0) then return 0
     AdvancedRTSProperties__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AdvancedRTSProperties__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AdvancedRTSProperties__initFields = (this_v) ->
@@ -42,7 +47,6 @@ AdvancedRTSProperties__init_4 = (this_v, p_shakeListener, p_vibration, p_duratio
     l_duration = p_duration
     l_waypointBehaviorBase = p_waypointBehaviorBase
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AdvancedRTSProperties__initFields(this_v)
     AdvancedRTSProperties__uset_shakeListener(this_v, l_shakeListener)
     AdvancedRTSProperties__uset_vibration(this_v, l_vibration)
@@ -54,7 +58,6 @@ AdvancedRTSProperties__new_4 = (p_shakeListener, p_vibration, p_duration, p_wayp
     AdvancedRTSProperties__clinit()
     this_v = jnew(jcid_AdvancedRTSProperties, jsize_AdvancedRTSProperties)
     AdvancedRTSProperties__init_4(this_v, p_shakeListener, p_vibration, p_duration, p_waypointBehaviorBase)
-    if (jexc != 0) then return 0
     return this_v
     0
 

@@ -28,27 +28,29 @@ PlatformRecordIdUtil__sset_instance = (v) ->
     return v
     0
 PlatformRecordIdUtil__clinit = ->
+    if (PlatformRecordIdUtil__sinit == 2) then return jr_clinitErroneous(jcid_PlatformRecordIdUtil)
     if (PlatformRecordIdUtil__sinit != 0) then return 0
     PlatformRecordIdUtil__sinit := 1
-    Object__clinit()
-    PlatformRecordIdUtil__sv_instance := PlatformRecordIdUtil__new_0()
+    try
+        Object__clinit()
+        PlatformRecordIdUtil__sv_instance := PlatformRecordIdUtil__new_0()
+    catch jx_clinit
+        PlatformRecordIdUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PlatformRecordIdUtil__initFields = (this_v) ->
     PlatformRecordIdUtil__uset_PLATFORM_SHORT_NAME(this_v, jr_str(jr_lit("jls_b86439b0e490d0d2")))
-    if (jexc != 0) then return 0
     return 0
     0
 PlatformRecordIdUtil__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return PlatformRecordIdUtil__initFields(this_v)
     0
 PlatformRecordIdUtil__new_0 = ->
     PlatformRecordIdUtil__clinit()
     this_v = jnew(jcid_PlatformRecordIdUtil, jsize_PlatformRecordIdUtil)
     PlatformRecordIdUtil__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 PlatformRecordIdUtil__s_getInstance_0 = ->
@@ -56,7 +58,7 @@ PlatformRecordIdUtil__s_getInstance_0 = ->
     return PlatformRecordIdUtil__sget_instance()
     return 0
     0
-PlatformRecordIdUtil__m_getRecordId_2__pOS = (this_v, p_abeClientInformation, p_baseRecordId) ->
+PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String = (this_v, p_abeClientInformation, p_baseRecordId) ->
     l_abeClientInformation = p_abeClientInformation
     l_baseRecordId = p_baseRecordId
     return jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_toShortString_0(l_abeClientInformation)), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0())), PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this_v)), l_baseRecordId))

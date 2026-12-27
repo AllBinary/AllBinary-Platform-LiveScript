@@ -17,9 +17,14 @@
 # jclass SpecialDemoGameMidlet extends DemoGameMidlet
 SpecialDemoGameMidlet__sinit = 0
 SpecialDemoGameMidlet__clinit = ->
+    if (SpecialDemoGameMidlet__sinit == 2) then return jr_clinitErroneous(jcid_SpecialDemoGameMidlet)
     if (SpecialDemoGameMidlet__sinit != 0) then return 0
     SpecialDemoGameMidlet__sinit := 1
-    DemoGameMidlet__clinit()
+    try
+        DemoGameMidlet__clinit()
+    catch jx_clinit
+        SpecialDemoGameMidlet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 SpecialDemoGameMidlet__initFields = (this_v) ->
@@ -31,7 +36,6 @@ SpecialDemoGameMidlet__init_4 = (this_v, p_clientInformationFactory, p_licenseLo
     l_demoSetupFactory = p_demoSetupFactory
     l_licenseCheckRunnableFactory = p_licenseCheckRunnableFactory
     DemoGameMidlet__init_1(this_v, l_clientInformationFactory)
-    if (jexc != 0) then return 0
     SpecialDemoGameMidlet__initFields(this_v)
     return 0
     0
@@ -39,7 +43,6 @@ SpecialDemoGameMidlet__new_4 = (p_clientInformationFactory, p_licenseLoadingType
     SpecialDemoGameMidlet__clinit()
     this_v = jnew(jcid_SpecialDemoGameMidlet, jsize_SpecialDemoGameMidlet)
     SpecialDemoGameMidlet__init_4(this_v, p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory)
-    if (jexc != 0) then return 0
     return this_v
     0
 SpecialDemoGameMidlet__m_initView_0 = (this_v) ->
@@ -47,7 +50,6 @@ SpecialDemoGameMidlet__m_initView_0 = (this_v) ->
     0
 SpecialDemoGameMidlet__m_preInit_0 = (this_v) ->
     jm_init_0(LicenseServerInitFileUtil__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 

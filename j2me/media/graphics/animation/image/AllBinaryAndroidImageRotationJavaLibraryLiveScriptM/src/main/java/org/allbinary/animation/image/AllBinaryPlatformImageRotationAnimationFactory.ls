@@ -17,9 +17,14 @@
 # jclass AllBinaryPlatformImageRotationAnimationFactory extends AllBinaryAndroidImageRotationAnimationFactory
 AllBinaryPlatformImageRotationAnimationFactory__sinit = 0
 AllBinaryPlatformImageRotationAnimationFactory__clinit = ->
+    if (AllBinaryPlatformImageRotationAnimationFactory__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryPlatformImageRotationAnimationFactory)
     if (AllBinaryPlatformImageRotationAnimationFactory__sinit != 0) then return 0
     AllBinaryPlatformImageRotationAnimationFactory__sinit := 1
-    AllBinaryAndroidImageRotationAnimationFactory__clinit()
+    try
+        AllBinaryAndroidImageRotationAnimationFactory__clinit()
+    catch jx_clinit
+        AllBinaryPlatformImageRotationAnimationFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryPlatformImageRotationAnimationFactory__initFields = (this_v) ->
@@ -33,7 +38,6 @@ AllBinaryPlatformImageRotationAnimationFactory__init_6 = (this_v, p_image, p_wid
     l_animationBehaviorFactory = p_animationBehaviorFactory
     l_resizeCanvasForRotation = p_resizeCanvasForRotation
     AllBinaryAndroidImageRotationAnimationFactory__init_6(this_v, l_image, l_width, l_height, l_angleIncrement, l_animationBehaviorFactory, l_resizeCanvasForRotation)
-    if (jexc != 0) then return 0
     AllBinaryPlatformImageRotationAnimationFactory__initFields(this_v)
     return 0
     0
@@ -41,7 +45,6 @@ AllBinaryPlatformImageRotationAnimationFactory__new_6 = (p_image, p_width, p_hei
     AllBinaryPlatformImageRotationAnimationFactory__clinit()
     this_v = jnew(jcid_AllBinaryPlatformImageRotationAnimationFactory, jsize_AllBinaryPlatformImageRotationAnimationFactory)
     AllBinaryPlatformImageRotationAnimationFactory__init_6(this_v, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation)
-    if (jexc != 0) then return 0
     return this_v
     0
 

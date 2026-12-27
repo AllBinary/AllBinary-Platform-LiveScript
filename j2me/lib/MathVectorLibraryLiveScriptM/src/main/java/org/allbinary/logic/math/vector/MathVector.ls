@@ -18,9 +18,14 @@
 # jfield MathVector magnitudeBasicDecimal direction resultBasicDecimal
 MathVector__sinit = 0
 MathVector__clinit = ->
+    if (MathVector__sinit == 2) then return jr_clinitErroneous(jcid_MathVector)
     if (MathVector__sinit != 0) then return 0
     MathVector__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        MathVector__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MathVector__initFields = (this_v) ->
@@ -30,7 +35,6 @@ MathVector__init_2 = (this_v, p_magnitudeBasicDecimal, p_direction) ->
     l_magnitudeBasicDecimal = p_magnitudeBasicDecimal
     l_direction = p_direction
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MathVector__initFields(this_v)
     MathVector__uset_magnitudeBasicDecimal(this_v, l_magnitudeBasicDecimal)
     MathVector__uset_direction(this_v, l_direction)
@@ -40,7 +44,6 @@ MathVector__new_2 = (p_magnitudeBasicDecimal, p_direction) ->
     MathVector__clinit()
     this_v = jnew(jcid_MathVector, jsize_MathVector)
     MathVector__init_2(this_v, p_magnitudeBasicDecimal, p_direction)
-    if (jexc != 0) then return 0
     return this_v
     0
 MathVector__m_getMagnitude_0 = (this_v) ->

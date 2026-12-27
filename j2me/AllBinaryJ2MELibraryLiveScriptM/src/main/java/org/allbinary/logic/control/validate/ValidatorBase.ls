@@ -27,10 +27,15 @@ ValidatorBase__sset_instance = (v) ->
     return v
     0
 ValidatorBase__clinit = ->
+    if (ValidatorBase__sinit == 2) then return jr_clinitErroneous(jcid_ValidatorBase)
     if (ValidatorBase__sinit != 0) then return 0
     ValidatorBase__sinit := 1
-    Object__clinit()
-    ValidatorBase__sv_instance := ValidatorBase__new_0()
+    try
+        Object__clinit()
+        ValidatorBase__sv_instance := ValidatorBase__new_0()
+    catch jx_clinit
+        ValidatorBase__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ValidatorBase__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ValidatorBase__s_getInstance_0 = ->
     0
 ValidatorBase__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ValidatorBase__initFields(this_v)
     return 0
     0
@@ -51,7 +55,6 @@ ValidatorBase__new_0 = ->
     ValidatorBase__clinit()
     this_v = jnew(jcid_ValidatorBase, jsize_ValidatorBase)
     ValidatorBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ValidatorBase__m_isValid_0 = (this_v) ->

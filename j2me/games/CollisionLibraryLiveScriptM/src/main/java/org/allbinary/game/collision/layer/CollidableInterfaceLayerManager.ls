@@ -17,9 +17,14 @@
 # jclass CollidableInterfaceLayerManager extends LayerManager
 CollidableInterfaceLayerManager__sinit = 0
 CollidableInterfaceLayerManager__clinit = ->
+    if (CollidableInterfaceLayerManager__sinit == 2) then return jr_clinitErroneous(jcid_CollidableInterfaceLayerManager)
     if (CollidableInterfaceLayerManager__sinit != 0) then return 0
     CollidableInterfaceLayerManager__sinit := 1
-    LayerManager__clinit()
+    try
+        LayerManager__clinit()
+    catch jx_clinit
+        CollidableInterfaceLayerManager__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CollidableInterfaceLayerManager__initFields = (this_v) ->
@@ -27,7 +32,6 @@ CollidableInterfaceLayerManager__initFields = (this_v) ->
     0
 CollidableInterfaceLayerManager__init_0 = (this_v) ->
     LayerManager__init_1(this_v, LayerManagerNoDebug__s_getInstance_0())
-    if (jexc != 0) then return 0
     CollidableInterfaceLayerManager__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ CollidableInterfaceLayerManager__new_0 = ->
     CollidableInterfaceLayerManager__clinit()
     this_v = jnew(jcid_CollidableInterfaceLayerManager, jsize_CollidableInterfaceLayerManager)
     CollidableInterfaceLayerManager__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

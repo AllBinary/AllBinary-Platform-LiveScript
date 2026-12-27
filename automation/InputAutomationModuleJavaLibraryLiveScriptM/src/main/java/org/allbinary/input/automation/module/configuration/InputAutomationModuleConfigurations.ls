@@ -18,157 +18,126 @@
 # jfield InputAutomationModuleConfigurations logUtil hashMap
 InputAutomationModuleConfigurations__sinit = 0
 InputAutomationModuleConfigurations__clinit = ->
+    if (InputAutomationModuleConfigurations__sinit == 2) then return jr_clinitErroneous(jcid_InputAutomationModuleConfigurations)
     if (InputAutomationModuleConfigurations__sinit != 0) then return 0
     InputAutomationModuleConfigurations__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        InputAutomationModuleConfigurations__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 InputAutomationModuleConfigurations__initFields = (this_v) ->
     InputAutomationModuleConfigurations__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationModuleConfigurations__init_2 = (this_v, p_abeClientInformation, p_file) ->
     l_abeClientInformation = p_abeClientInformation
     l_file = p_file
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModuleConfigurations__initFields(this_v)
-    jm_setHashMap_1__hO(this_v, HashMap__new_0())
-    if (jexc != 0) then return 0
+    jm_setHashMap_1__hO__xHashMap(this_v, HashMap__new_0())
     l_bytes = jr_newArray(100000)
-    if (jexc != 0) then return 0
     l_idFile = FileInputStream__new_1(l_file)
-    if (jexc != 0) then return 0
-    l_length = jm_read_1__hA(l_idFile, l_bytes)
-    if (jexc != 0) then return 0
+    l_length = jm_read_1__hA__xbyteA(l_idFile, l_bytes)
     l_data = jr_newString1(l_bytes)
-    if (jexc != 0) then return 0
     l_endIndex = String__m_lastIndexOfChar_1(l_data, 62)
-    if (jexc != 0) then return 0
     l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji((l_endIndex + 1))))
-    if (jexc != 0) then return 0
     l_nodeList = jm_getElementsByTagName_1__hS(l_document, NewInputAutomationModulesData__sget_NAME())
-    if (jexc != 0) then return 0
     if ((if (jm_getLength_0(l_nodeList) > 0) then 1 else 0) != 0)
         l_nameNodeList = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME())
-        if (jexc != 0) then return 0
-        jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_864b58f81fb9eb53")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-        if (jexc != 0) then return 0
+        jm_putF_3__hSOS__xString_InputAutomationModuleConfigurations_String(InputAutomationModuleConfigurations__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_864b58f81fb9eb53")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
         l_index = 0
-        jfirst_N78286 = 1
+        jfirst_N79347 = 1
         loop
-            if (!(jfirst_N78286 != 0)) then l_index = ji((l_index + 1))
-            jfirst_N78286 = 0
+            if (!(jfirst_N79347 != 0)) then l_index = ji((l_index + 1))
+            jfirst_N79347 = 0
             if (!((if (l_index < jm_getLength_0(l_nameNodeList)) then 1 else 0) != 0)) then break
             l_node = jm_item_1__hI(l_nameNodeList, l_index)
-            if (jexc != 0) then break
-            jm_add_1__hO(this_v, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
-            if (jexc != 0) then break
-        if (jexc != 0) then return 0
+            jm_add_1__hO__xInputAutomationModuleConfiguration(this_v, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
     return 0
     0
 InputAutomationModuleConfigurations__new_2 = (p_abeClientInformation, p_file) ->
     InputAutomationModuleConfigurations__clinit()
     this_v = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations)
     InputAutomationModuleConfigurations__init_2(this_v, p_abeClientInformation, p_file)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationModuleConfigurations__init_b_2 = (this_v, p_abeClientInformation, p_document) ->
     l_abeClientInformation = p_abeClientInformation
     l_document = p_document
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModuleConfigurations__initFields(this_v)
-    jm_setHashMap_1__hO(this_v, HashMap__new_0())
-    if (jexc != 0) then return 0
+    jm_setHashMap_1__hO__xHashMap(this_v, HashMap__new_0())
     l_nameNodeList = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME())
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_864b58f81fb9eb53")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_InputAutomationModuleConfigurations_String(InputAutomationModuleConfigurations__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_864b58f81fb9eb53")), jr_strOf(jm_getLength_0(l_nameNodeList))), this_v, jr_str(jr_lit("jls_2df6bd72b229b6d4")))
     l_index = 0
-    jfirst_N78722 = 1
+    jfirst_N79783 = 1
     loop
-        if (!(jfirst_N78722 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N78722 = 0
+        if (!(jfirst_N79783 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N79783 = 0
         if (!((if (l_index < jm_getLength_0(l_nameNodeList)) then 1 else 0) != 0)) then break
         l_node = jm_item_1__hI(l_nameNodeList, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hO(this_v, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_add_1__hO__xInputAutomationModuleConfiguration(this_v, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
     return 0
     0
 InputAutomationModuleConfigurations__new_b_2 = (p_abeClientInformation, p_document) ->
     InputAutomationModuleConfigurations__clinit()
     this_v = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations)
     InputAutomationModuleConfigurations__init_b_2(this_v, p_abeClientInformation, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationModuleConfigurations__init_1 = (this_v, p_inputAutomationModuleConfigurationList) ->
     l_inputAutomationModuleConfigurationList = p_inputAutomationModuleConfigurationList
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModuleConfigurations__initFields(this_v)
-    jm_setHashMap_1__hO(this_v, HashMap__new_0())
-    if (jexc != 0) then return 0
+    jm_setHashMap_1__hO__xHashMap(this_v, HashMap__new_0())
     l_size = jm_size_0(l_inputAutomationModuleConfigurationList)
-    if (jexc != 0) then return 0
     l_inputAutomationModuleConfiguration = 0
     l_index = 0
-    jfirst_N79094 = 1
+    jfirst_N80155 = 1
     loop
-        if (!(jfirst_N79094 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N79094 = 0
+        if (!(jfirst_N80155 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N80155 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_inputAutomationModuleConfiguration = jm_get_1__hI(l_inputAutomationModuleConfigurationList, l_index)
-        if (jexc != 0) then break
-        jm_add_1__hO(this_v, l_inputAutomationModuleConfiguration)
-        if (jexc != 0) then break
-    if (jexc != 0) then return 0
+        jm_add_1__hO__xInputAutomationModuleConfiguration(this_v, l_inputAutomationModuleConfiguration)
     return 0
     0
 InputAutomationModuleConfigurations__new_1 = (p_inputAutomationModuleConfigurationList) ->
     InputAutomationModuleConfigurations__clinit()
     this_v = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations)
     InputAutomationModuleConfigurations__init_1(this_v, p_inputAutomationModuleConfigurationList)
-    if (jexc != 0) then return 0
     return this_v
     0
 InputAutomationModuleConfigurations__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     InputAutomationModuleConfigurations__initFields(this_v)
-    jm_setHashMap_1__hO(this_v, HashMap__new_0())
-    if (jexc != 0) then return 0
+    jm_setHashMap_1__hO__xHashMap(this_v, HashMap__new_0())
     return 0
     0
 InputAutomationModuleConfigurations__new_0 = ->
     InputAutomationModuleConfigurations__clinit()
     this_v = jnew(jcid_InputAutomationModuleConfigurations, jsize_InputAutomationModuleConfigurations)
     InputAutomationModuleConfigurations__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-InputAutomationModuleConfigurations__m_add_1__pO = (this_v, p_inputAutomationModuleConfiguration) ->
+InputAutomationModuleConfigurations__m_add_1__pO__xInputAutomationModuleConfiguration = (this_v, p_inputAutomationModuleConfiguration) ->
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
-    jm_put_2__hSO(jm_getHashMap_0(this_v), jm_getClassName_0(l_inputAutomationModuleConfiguration), l_inputAutomationModuleConfiguration)
-    if (jexc != 0) then return 0
+    jm_put_2__hSO__xString_InputAutomationModuleConfiguration(jm_getHashMap_0(this_v), jm_getClassName_0(l_inputAutomationModuleConfiguration), l_inputAutomationModuleConfiguration)
     return 0
     0
-InputAutomationModuleConfigurations__m_remove_1__pO = (this_v, p_inputAutomationModuleConfiguration) ->
+InputAutomationModuleConfigurations__m_remove_1__pO__xInputAutomationModuleConfiguration = (this_v, p_inputAutomationModuleConfiguration) ->
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
     jm_remove_1__hS(jm_getHashMap_0(this_v), jm_getClassName_0(l_inputAutomationModuleConfiguration))
-    if (jexc != 0) then return 0
     return 0
     0
 InputAutomationModuleConfigurations__m_getHashMap_0 = (this_v) ->
     return InputAutomationModuleConfigurations__uget_hashMap(this_v)
     return 0
     0
-InputAutomationModuleConfigurations__m_setHashMap_1__pO = (this_v, p_hashMap) ->
+InputAutomationModuleConfigurations__m_setHashMap_1__pO__xHashMap = (this_v, p_hashMap) ->
     l_hashMap = p_hashMap
     InputAutomationModuleConfigurations__uset_hashMap(this_v, l_hashMap)
     return 0

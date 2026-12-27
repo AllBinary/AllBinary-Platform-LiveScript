@@ -17,9 +17,14 @@
 # jclass AffiliateSales extends Object
 AffiliateSales__sinit = 0
 AffiliateSales__clinit = ->
+    if (AffiliateSales__sinit == 2) then return jr_clinitErroneous(jcid_AffiliateSales)
     if (AffiliateSales__sinit != 0) then return 0
     AffiliateSales__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        AffiliateSales__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AffiliateSales__initFields = (this_v) ->
@@ -27,7 +32,6 @@ AffiliateSales__initFields = (this_v) ->
     0
 AffiliateSales__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AffiliateSales__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ AffiliateSales__new_0 = ->
     AffiliateSales__clinit()
     this_v = jnew(jcid_AffiliateSales, jsize_AffiliateSales)
     AffiliateSales__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 AffiliateSales__m_isValid_0 = (this_v) ->

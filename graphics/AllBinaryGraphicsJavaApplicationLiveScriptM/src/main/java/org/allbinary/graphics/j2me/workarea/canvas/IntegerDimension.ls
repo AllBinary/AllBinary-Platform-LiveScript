@@ -18,9 +18,14 @@
 # jfield IntegerDimension width height
 IntegerDimension__sinit = 0
 IntegerDimension__clinit = ->
+    if (IntegerDimension__sinit == 2) then return jr_clinitErroneous(jcid_IntegerDimension)
     if (IntegerDimension__sinit != 0) then return 0
     IntegerDimension__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        IntegerDimension__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 IntegerDimension__initFields = (this_v) ->
@@ -30,19 +35,15 @@ IntegerDimension__init_2 = (this_v, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     IntegerDimension__initFields(this_v)
     jm_setWidth_1__hI(this_v, l_width)
-    if (jexc != 0) then return 0
     jm_setHeight_1__hI(this_v, l_height)
-    if (jexc != 0) then return 0
     return 0
     0
 IntegerDimension__new_2 = (p_width, p_height) ->
     IntegerDimension__clinit()
     this_v = jnew(jcid_IntegerDimension, jsize_IntegerDimension)
     IntegerDimension__init_2(this_v, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
 IntegerDimension__m_getWidth_0 = (this_v) ->

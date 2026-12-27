@@ -17,9 +17,14 @@
 # jclass NewValidationView extends BillingAddressView implements ValidationComponentInterface
 NewValidationView__sinit = 0
 NewValidationView__clinit = ->
+    if (NewValidationView__sinit == 2) then return jr_clinitErroneous(jcid_NewValidationView)
     if (NewValidationView__sinit != 0) then return 0
     NewValidationView__sinit := 1
-    BillingAddressView__clinit()
+    try
+        BillingAddressView__clinit()
+    catch jx_clinit
+        NewValidationView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NewValidationView__initFields = (this_v) ->
@@ -28,7 +33,6 @@ NewValidationView__initFields = (this_v) ->
 NewValidationView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     BillingAddressView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     NewValidationView__initFields(this_v)
     return 0
     0
@@ -36,12 +40,10 @@ NewValidationView__new_1 = (p_transformInfoInterface) ->
     NewValidationView__clinit()
     this_v = jnew(jcid_NewValidationView, jsize_NewValidationView)
     NewValidationView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 NewValidationView__m_isValid_0 = (this_v) ->
     NewValidationView__uset_streetAddress(this_v, StreetAddress__new_0())
-    if (jexc != 0) then return 0
     return 1
     return 0
     0
@@ -53,7 +55,7 @@ NewValidationView__m_toValidationInfoDoc_0 = (this_v) ->
     return 0
     return 0
     0
-NewValidationView__m_toValidationInfoNode_1__pO = (this_v, p_document) ->
+NewValidationView__m_toValidationInfoNode_1__pO__xDocument = (this_v, p_document) ->
     l_document = p_document
     return 0
     return 0

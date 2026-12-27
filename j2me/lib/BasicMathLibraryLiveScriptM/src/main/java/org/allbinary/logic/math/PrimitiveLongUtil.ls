@@ -18,30 +18,29 @@
 # jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
 PrimitiveLongUtil__sinit = 0
 PrimitiveLongUtil__clinit = ->
+    if (PrimitiveLongUtil__sinit == 2) then return jr_clinitErroneous(jcid_PrimitiveLongUtil)
     if (PrimitiveLongUtil__sinit != 0) then return 0
     PrimitiveLongUtil__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PrimitiveLongUtil__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PrimitiveLongUtil__initFields = (this_v) ->
     PrimitiveLongUtil__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     PrimitiveLongUtil__uset_primitiveLongSingleton(this_v, PrimitiveLongSingleton__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 PrimitiveLongUtil__s_createPowerOfTen_1__pI = (p_powerOfTen) ->
     PrimitiveLongUtil__clinit()
     l_powerOfTen = p_powerOfTen
     l_primitiveLongUtil = PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     if ((if (jirem(l_powerOfTen, 10) != 0) then 1 else 0) != 0)
         l_logUtil = LogUtil__s_getInstance_0()
-        if (jexc != 0) then return 0
         l_commonStrings = CommonStrings__s_getInstance_0()
-        if (jexc != 0) then return 0
-        jm_put_4__hSOSO(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_primitiveLongUtil, jgetf_CONSTRUCTOR(l_commonStrings), Exception__new_1(jr_str(jr_lit("jls_5562642738f2d11f"))))
-        if (jexc != 0) then return 0
+        jm_put_4__hSOSO__xString_PrimitiveLongUtil_String_Exception(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_primitiveLongUtil, jgetf_CONSTRUCTOR(l_commonStrings), Exception__new_1(jr_str(jr_lit("jls_5562642738f2d11f"))))
     return l_primitiveLongUtil
     return 0
     0
@@ -49,32 +48,26 @@ PrimitiveLongUtil__init_2 = (this_v, p_powerOfTen, p_unused) ->
     l_powerOfTen = p_powerOfTen
     l_unused = p_unused
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PrimitiveLongUtil__initFields(this_v)
     PrimitiveLongUtil__uset_maxDigits(this_v, jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0(), l_powerOfTen))
-    if (jexc != 0) then return 0
     PrimitiveLongUtil__uset_powerOfTen(this_v, l_powerOfTen)
     PrimitiveLongUtil__uset_maxValue(this_v, ji(((ji(jr_imul(l_powerOfTen, 10))) - 1)))
     PrimitiveLongUtil__uset_charArray(this_v, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this_v)))
-    if (jexc != 0) then return 0
     return 0
     0
 PrimitiveLongUtil__new_2 = (p_powerOfTen, p_unused) ->
     PrimitiveLongUtil__clinit()
     this_v = jnew(jcid_PrimitiveLongUtil, jsize_PrimitiveLongUtil)
     PrimitiveLongUtil__init_2(this_v, p_powerOfTen, p_unused)
-    if (jexc != 0) then return 0
     return this_v
     0
 PrimitiveLongUtil__m_getCharArray_1__pI = (this_v, p_value) ->
     l_value = p_value
     if ((if (l_value < 10) then 1 else 0) != 0)
         jm_setCurrentTotalDigits_1__hI(this_v, 1)
-        if (jexc != 0) then return 0
         return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v)), l_value)
     if ((if (l_value > PrimitiveLongUtil__uget_maxValue(this_v)) then 1 else 0) != 0)
         jm_setCurrentTotalDigits_1__hI(this_v, 3)
-        if (jexc != 0) then return 0
         return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v))
     l_index = 0
     l_div = PrimitiveLongUtil__uget_powerOfTen(this_v)
@@ -86,12 +79,9 @@ PrimitiveLongUtil__m_getCharArray_1__pI = (this_v, p_value) ->
                 0
             else
                 jr_aset(PrimitiveLongUtil__uget_charArray(this_v), ji((l_index = ji(l_index + 1)) - 1), jr_aget(jgetf_NUMBER_CHAR_ARRAY(PrimitiveLongUtil__uget_primitiveLongSingleton(this_v)), l_digit))
-                if (jexc != 0) then break
             l_lastValue = ji((l_lastValue + ji(jr_imul(l_digit, l_div))))
         l_div = jidiv(l_div, 10)
-    if (jexc != 0) then return 0
     jm_setCurrentTotalDigits_1__hI(this_v, l_index)
-    if (jexc != 0) then return 0
     return PrimitiveLongUtil__uget_charArray(this_v)
     return 0
     0

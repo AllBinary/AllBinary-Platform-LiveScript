@@ -17,9 +17,14 @@
 # jclass HtmlButton extends Object
 HtmlButton__sinit = 0
 HtmlButton__clinit = ->
+    if (HtmlButton__sinit == 2) then return jr_clinitErroneous(jcid_HtmlButton)
     if (HtmlButton__sinit != 0) then return 0
     HtmlButton__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        HtmlButton__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 HtmlButton__initFields = (this_v) ->
@@ -27,7 +32,6 @@ HtmlButton__initFields = (this_v) ->
     0
 HtmlButton__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     HtmlButton__initFields(this_v)
     return 0
     0
@@ -35,7 +39,6 @@ HtmlButton__new_0 = ->
     HtmlButton__clinit()
     this_v = jnew(jcid_HtmlButton, jsize_HtmlButton)
     HtmlButton__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

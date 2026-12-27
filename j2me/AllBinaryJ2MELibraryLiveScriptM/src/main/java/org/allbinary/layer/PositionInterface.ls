@@ -18,8 +18,14 @@
 # jabstract PositionInterface setPosition_3
 PositionInterface__sinit = 0
 PositionInterface__clinit = ->
+    if (PositionInterface__sinit == 2) then return jr_clinitErroneous(jcid_PositionInterface)
     if (PositionInterface__sinit != 0) then return 0
     PositionInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        PositionInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

@@ -18,9 +18,14 @@
 # jfield PreGameLockableFormPaintableFactory lockedIndex
 PreGameLockableFormPaintableFactory__sinit = 0
 PreGameLockableFormPaintableFactory__clinit = ->
+    if (PreGameLockableFormPaintableFactory__sinit == 2) then return jr_clinitErroneous(jcid_PreGameLockableFormPaintableFactory)
     if (PreGameLockableFormPaintableFactory__sinit != 0) then return 0
     PreGameLockableFormPaintableFactory__sinit := 1
-    ItemPaintableFactory__clinit()
+    try
+        ItemPaintableFactory__clinit()
+    catch jx_clinit
+        PreGameLockableFormPaintableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PreGameLockableFormPaintableFactory__initFields = (this_v) ->
@@ -29,7 +34,6 @@ PreGameLockableFormPaintableFactory__initFields = (this_v) ->
 PreGameLockableFormPaintableFactory__init_1 = (this_v, p_lockedIndex) ->
     l_lockedIndex = p_lockedIndex
     ItemPaintableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     PreGameLockableFormPaintableFactory__initFields(this_v)
     PreGameLockableFormPaintableFactory__uset_lockedIndex(this_v, l_lockedIndex)
     return 0
@@ -38,10 +42,9 @@ PreGameLockableFormPaintableFactory__new_1 = (p_lockedIndex) ->
     PreGameLockableFormPaintableFactory__clinit()
     this_v = jnew(jcid_PreGameLockableFormPaintableFactory, jsize_PreGameLockableFormPaintableFactory)
     PreGameLockableFormPaintableFactory__init_1(this_v, p_lockedIndex)
-    if (jexc != 0) then return 0
     return this_v
     0
-PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = (this_v, p_paintableForm) ->
+PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = (this_v, p_paintableForm) ->
     l_paintableForm = p_paintableForm
     return PreGameLockablePaintable__new_2(l_paintableForm, PreGameLockableFormPaintableFactory__uget_lockedIndex(this_v))
     return 0

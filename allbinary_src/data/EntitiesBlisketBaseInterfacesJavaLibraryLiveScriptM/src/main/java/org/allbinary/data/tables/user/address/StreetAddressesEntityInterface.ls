@@ -23,8 +23,14 @@
 # jabstract StreetAddressesEntityInterface setDefault_1
 StreetAddressesEntityInterface__sinit = 0
 StreetAddressesEntityInterface__clinit = ->
+    if (StreetAddressesEntityInterface__sinit == 2) then return jr_clinitErroneous(jcid_StreetAddressesEntityInterface)
     if (StreetAddressesEntityInterface__sinit != 0) then return 0
     StreetAddressesEntityInterface__sinit := 1
+    try
+        0
+    catch jx_clinit
+        StreetAddressesEntityInterface__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 

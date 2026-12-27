@@ -18,9 +18,14 @@
 # jfield ImageAnalysisResults imageColorRangeResults imageColorResults averageAmbientLevel
 ImageAnalysisResults__sinit = 0
 ImageAnalysisResults__clinit = ->
+    if (ImageAnalysisResults__sinit == 2) then return jr_clinitErroneous(jcid_ImageAnalysisResults)
     if (ImageAnalysisResults__sinit != 0) then return 0
     ImageAnalysisResults__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        ImageAnalysisResults__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ImageAnalysisResults__initFields = (this_v) ->
@@ -28,26 +33,22 @@ ImageAnalysisResults__initFields = (this_v) ->
     0
 ImageAnalysisResults__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ImageAnalysisResults__initFields(this_v)
     ImageAnalysisResults__uset_imageColorRangeResults(this_v, ImageColorRangeResults__new_0())
-    if (jexc != 0) then return 0
     ImageAnalysisResults__uset_imageColorResults(this_v, ImageColorResults__new_0())
-    if (jexc != 0) then return 0
     return 0
     0
 ImageAnalysisResults__new_0 = ->
     ImageAnalysisResults__clinit()
     this_v = jnew(jcid_ImageAnalysisResults, jsize_ImageAnalysisResults)
     ImageAnalysisResults__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ImageAnalysisResults__m_getImageColorRangeResults_0 = (this_v) ->
     return ImageAnalysisResults__uget_imageColorRangeResults(this_v)
     return 0
     0
-ImageAnalysisResults__m_setImageColorRangeResults_1__pO = (this_v, p_imageColorRangeResults) ->
+ImageAnalysisResults__m_setImageColorRangeResults_1__pO__xImageColorRangeResults = (this_v, p_imageColorRangeResults) ->
     l_imageColorRangeResults = p_imageColorRangeResults
     ImageAnalysisResults__uset_imageColorRangeResults(this_v, l_imageColorRangeResults)
     return 0
@@ -65,7 +66,7 @@ ImageAnalysisResults__m_getImageColorResults_0 = (this_v) ->
     return ImageAnalysisResults__uget_imageColorResults(this_v)
     return 0
     0
-ImageAnalysisResults__m_setImageColorResults_1__pO = (this_v, p_imageColorResults) ->
+ImageAnalysisResults__m_setImageColorResults_1__pO__xImageColorResults = (this_v, p_imageColorResults) ->
     l_imageColorResults = p_imageColorResults
     ImageAnalysisResults__uset_imageColorResults(this_v, l_imageColorResults)
     return 0

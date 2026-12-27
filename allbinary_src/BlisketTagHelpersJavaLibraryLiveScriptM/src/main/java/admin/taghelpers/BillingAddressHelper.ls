@@ -18,241 +18,215 @@
 # jfield BillingAddressHelper logUtil stringUtil weblisketSession request userName streetAddress portion
 BillingAddressHelper__sinit = 0
 BillingAddressHelper__clinit = ->
+    if (BillingAddressHelper__sinit == 2) then return jr_clinitErroneous(jcid_BillingAddressHelper)
     if (BillingAddressHelper__sinit != 0) then return 0
     BillingAddressHelper__sinit := 1
-    Table__clinit()
+    try
+        Table__clinit()
+    catch jx_clinit
+        BillingAddressHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BillingAddressHelper__initFields = (this_v) ->
     BillingAddressHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     BillingAddressHelper__uset_stringUtil(this_v, StringUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BillingAddressHelper__init_2 = (this_v, p_hashMap, p_pageContext) ->
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
     Table__init_0(this_v)
-    if (jexc != 0) then return 0
     BillingAddressHelper__initFields(this_v)
     BillingAddressHelper__uset_request(this_v, jm_getRequest_0(l_pageContext))
-    if (jexc != 0) then return 0
     BillingAddressHelper__uset_weblisketSession(this_v, WeblisketSession__new_2(l_hashMap, l_pageContext))
-    if (jexc != 0) then return 0
     BillingAddressHelper__uset_portion(this_v, Portion__new_1(l_hashMap))
-    if (jexc != 0) then return 0
     jm_getAddressForm_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BillingAddressHelper__new_2 = (p_hashMap, p_pageContext) ->
     BillingAddressHelper__clinit()
     this_v = jnew(jcid_BillingAddressHelper, jsize_BillingAddressHelper)
     BillingAddressHelper__init_2(this_v, p_hashMap, p_pageContext)
-    if (jexc != 0) then return 0
     return this_v
     0
 BillingAddressHelper__m_getAddressForm_0 = (this_v) ->
     BillingAddressHelper__uset_userName(this_v, jm_getParameter_1__hS(BillingAddressHelper__uget_request(this_v), UserData__sget_USERNAME()))
-    if (jexc != 0) then return 0
-    if ((if (BillingAddressHelper__uget_userName(this_v) == 0) then 1 else 0) != 0)
-        BillingAddressHelper__uset_userName(this_v, jm_getParameter_1__hS(BillingAddressHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME()))
-        if (jexc != 0) then return 0
-    BillingAddressHelper__uset_streetAddress(this_v, StreetAddress__new_1(BillingAddressHelper__uget_request(this_v)))
-    if (jexc != 0) then return 0
+    if ((if (BillingAddressHelper__uget_userName(this_v) == 0) then 1 else 0) != 0) then BillingAddressHelper__uset_userName(this_v, jm_getParameter_1__hS(BillingAddressHelper__uget_request(this_v), WeblisketSessionData__sget_REMOVABLEUSERNAME()))
+    BillingAddressHelper__uset_streetAddress(this_v, StreetAddress__new_c_1(BillingAddressHelper__uget_request(this_v)))
     return 0
     0
 BillingAddressHelper__m_drop_0 = (this_v) ->
-    loop
-        l_success = jm_drop_0(BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(BillingAddressHelper__uget_stringUtil(this_v))))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jgetf_DROP(BillingAddressHelper__uget_commonStrings(this_v)))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jm_drop_0(BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(BillingAddressHelper__uget_stringUtil(this_v))))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jgetf_DROP(BillingAddressHelper__uget_commonStrings(this_v)))
+            return l_success
+            break
+    catch jx_N92739
+        jr_caught(jx_N92739)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9e165c5602dd867b"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jgetf_DROP(BillingAddressHelper__uget_commonStrings(this_v)), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jgetf_DROP(BillingAddressHelper__uget_commonStrings(this_v)), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_create_0 = (this_v) ->
-    loop
-        l_success = jm_createTable_0(BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(BillingAddressHelper__uget_stringUtil(this_v))))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jm_createTable_0(BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(BillingAddressHelper__uget_stringUtil(this_v))))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")))
+            return l_success
+            break
+    catch jx_N93190
+        jr_caught(jx_N93190)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_9948dbcb994cfbe8"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6e00c92b5a2a8939")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_restore_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
-        l_billingAddressesEntity = BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-        if (jexc != 0) then break
-        l_result = jm_restoreTable_2__hOO(AbSqlTableUtil__s_getInstance_0(), l_billingAddressesEntity, BillingAddressHelper__uget_portion(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_aa32c859dda1de03")))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_ed952f0208971c4d"))
+            l_billingAddressesEntity = BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+            l_result = jm_restoreTable_2__hOO__xBillingAddressesEntity_Portion(AbSqlTableUtil__s_getInstance_0(), l_billingAddressesEntity, BillingAddressHelper__uget_portion(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_aa32c859dda1de03")))
+            return l_result
+            break
+    catch jx_N93611
+        jr_caught(jx_N93611)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_03e4ac36192734cd"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa32c859dda1de03")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_aa32c859dda1de03")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_backup_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_343cbc7789356141"))
-        l_result = jm_backupTable_1__hO(AbSqlTableUtil__s_getInstance_0(), BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_7c746476ba822f24")))
-            if (jexc != 0) then break
-        return l_result
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_343cbc7789356141"))
+            l_result = jm_backupTable_1__hO__xBillingAddressesEntity(AbSqlTableUtil__s_getInstance_0(), BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_7c746476ba822f24")))
+            return l_result
+            break
+    catch jx_N94154
+        jr_caught(jx_N94154)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_fa89dadc7017dadf"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7c746476ba822f24")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_7c746476ba822f24")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_insert_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_34fb20195914bbfa"))
-        jm_add_1__hO(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), BillingAddressHelper__uget_streetAddress(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_1b2236730eb234f7")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_34fb20195914bbfa"))
+            jm_add_1__hO__xStreetAddress(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), BillingAddressHelper__uget_streetAddress(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_1b2236730eb234f7")))
+            return l_success
+            break
+    catch jx_N94644
+        jr_caught(jx_N94644)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_0ed114c267621698"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_1b2236730eb234f7")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_update_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_6a764785cd00c2b4"))
-        jm_update_1__hO(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), BillingAddressHelper__uget_streetAddress(this_v))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_2c3c004eb0d5ea2b")), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_6a764785cd00c2b4"))
+            jm_update_1__hO__xStreetAddress(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), BillingAddressHelper__uget_streetAddress(this_v))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), jr_str(jr_lit("jls_2c3c004eb0d5ea2b")), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")))
+            return l_success
+            break
+    catch jx_N95099
+        jr_caught(jx_N95099)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_a8a5a1a3a0d0d7fb"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8d46c0eba03b9e90")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_setToShippingAddress_0 = (this_v) ->
-    loop
-        l_shippingAddressesEntityFactory = ShippingAddressesEntityFactory__s_getInstance_0()
-        if (jexc != 0) then break
-        l_streetAddress = jm_getDefault_0(jm_getInstance_1__hS(l_shippingAddressesEntityFactory, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))))
-        if (jexc != 0) then break
-        if ((if (l_streetAddress != 0) then 1 else 0) != 0)
-            jm_add_1__hO(jm_getInstance_1__hS(l_shippingAddressesEntityFactory, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), l_streetAddress)
-            if (jexc != 0) then break
-        else
-            return jr_str(jr_lit("jls_e007ffc7b98ad804"))
-        return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_shippingAddressesEntityFactory = ShippingAddressesEntityFactory__s_getInstance_0()
+            l_streetAddress = jm_getDefault_0(jm_getInstance_1__hS(l_shippingAddressesEntityFactory, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))))
+            if ((if (l_streetAddress != 0) then 1 else 0) != 0)
+                jm_add_1__hO__xStreetAddress(jm_getInstance_1__hS(l_shippingAddressesEntityFactory, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), l_streetAddress)
+            else
+                return jr_str(jr_lit("jls_e007ffc7b98ad804"))
+            return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+            break
+    catch jx_N95550
+        jr_caught(jx_N95550)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_ea30da59cff5274c"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8aeebf9db11829ec")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_8aeebf9db11829ec")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_delete_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_34cecacfbd22b563"))
-        jm_remove_1__hO(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), Integer__new_1(jm_getId_0(BillingAddressHelper__uget_streetAddress(this_v))))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_34cecacfbd22b563"))
+            jm_remove_1__hO__xInteger(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), Integer__new_1(jm_getId_0(BillingAddressHelper__uget_streetAddress(this_v))))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")))
+            return l_success
+            break
+    catch jx_N96034
+        jr_caught(jx_N96034)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_26ecb4b9e286aa49"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_ca18c6b7ff7e0bf2")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 BillingAddressHelper__m_set_0 = (this_v) ->
-    loop
-        l_success = jr_str(jr_lit("jls_ce233d5be8ec1141"))
-        jm_setDefault_1__hS(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), jm_getId_0(BillingAddressHelper__uget_streetAddress(this_v)))
-        if (jexc != 0) then break
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_dd973e016f0a8067")))
-            if (jexc != 0) then break
-        return l_success
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            l_success = jr_str(jr_lit("jls_ce233d5be8ec1141"))
+            jm_setDefault_1__hS(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0(), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession(this_v))), jm_getId_0(BillingAddressHelper__uget_streetAddress(this_v)))
+            if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_BillingAddressHelper_String(BillingAddressHelper__uget_logUtil(this_v), l_success, this_v, jr_str(jr_lit("jls_dd973e016f0a8067")))
+            return l_success
+            break
+    catch jx_N96512
+        jr_caught(jx_N96512)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
         l_error = jr_str(jr_lit("jls_826b6703838ef741"))
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dd973e016f0a8067")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_BillingAddressHelper_String_Exception(BillingAddressHelper__uget_logUtil(this_v), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_dd973e016f0a8067")), l_e)
         return l_error
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

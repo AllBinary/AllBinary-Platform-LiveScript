@@ -17,9 +17,14 @@
 # jclass OverrideStoreTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig
 OverrideStoreTransformInfoObjectConfig__sinit = 0
 OverrideStoreTransformInfoObjectConfig__clinit = ->
+    if (OverrideStoreTransformInfoObjectConfig__sinit == 2) then return jr_clinitErroneous(jcid_OverrideStoreTransformInfoObjectConfig)
     if (OverrideStoreTransformInfoObjectConfig__sinit != 0) then return 0
     OverrideStoreTransformInfoObjectConfig__sinit := 1
-    GenericStoreTransformInfoObjectConfig__clinit()
+    try
+        GenericStoreTransformInfoObjectConfig__clinit()
+    catch jx_clinit
+        OverrideStoreTransformInfoObjectConfig__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 OverrideStoreTransformInfoObjectConfig__initFields = (this_v) ->
@@ -29,7 +34,6 @@ OverrideStoreTransformInfoObjectConfig__init_2 = (this_v, p_abeClientInformation
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     GenericStoreTransformInfoObjectConfig__init_2(this_v, l_abeClientInformation, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     OverrideStoreTransformInfoObjectConfig__initFields(this_v)
     return 0
     0
@@ -37,7 +41,6 @@ OverrideStoreTransformInfoObjectConfig__new_2 = (p_abeClientInformation, p_trans
     OverrideStoreTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_OverrideStoreTransformInfoObjectConfig, jsize_OverrideStoreTransformInfoObjectConfig)
     OverrideStoreTransformInfoObjectConfig__init_2(this_v, p_abeClientInformation, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 OverrideStoreTransformInfoObjectConfig__init_3 = (this_v, p_abeClientInformation, p_transformInfoInterface, p_document) ->
@@ -45,17 +48,14 @@ OverrideStoreTransformInfoObjectConfig__init_3 = (this_v, p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
     GenericStoreTransformInfoObjectConfig__init_3(this_v, l_abeClientInformation, l_transformInfoInterface, l_document)
-    if (jexc != 0) then return 0
     OverrideStoreTransformInfoObjectConfig__initFields(this_v)
-    jm_setDocument_1__hO(this_v, jm_generate_1__hU(this_v, jm_toXmlDoc_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setDocument_1__hO__xDocument(this_v, jm_generate_1__hO__xDocument(this_v, jm_toXmlDoc_0(this_v)))
     return 0
     0
 OverrideStoreTransformInfoObjectConfig__new_3 = (p_abeClientInformation, p_transformInfoInterface, p_document) ->
     OverrideStoreTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_OverrideStoreTransformInfoObjectConfig, jsize_OverrideStoreTransformInfoObjectConfig)
     OverrideStoreTransformInfoObjectConfig__init_3(this_v, p_abeClientInformation, p_transformInfoInterface, p_document)
-    if (jexc != 0) then return 0
     return this_v
     0
 OverrideStoreTransformInfoObjectConfig__init_4 = (this_v, p_abeClientInformation, p_transformInfoInterface, p_name, p_type) ->
@@ -64,23 +64,19 @@ OverrideStoreTransformInfoObjectConfig__init_4 = (this_v, p_abeClientInformation
     l_name = p_name
     l_type = p_type
     GenericStoreTransformInfoObjectConfig__init_4(this_v, l_abeClientInformation, l_transformInfoInterface, l_name, l_type)
-    if (jexc != 0) then return 0
     OverrideStoreTransformInfoObjectConfig__initFields(this_v)
-    jm_setDocument_1__hO(this_v, jm_generate_1__hU(this_v, jm_toXmlDoc_0(this_v)))
-    if (jexc != 0) then return 0
+    jm_setDocument_1__hO__xDocument(this_v, jm_generate_1__hO__xDocument(this_v, jm_toXmlDoc_0(this_v)))
     return 0
     0
 OverrideStoreTransformInfoObjectConfig__new_4 = (p_abeClientInformation, p_transformInfoInterface, p_name, p_type) ->
     OverrideStoreTransformInfoObjectConfig__clinit()
     this_v = jnew(jcid_OverrideStoreTransformInfoObjectConfig, jsize_OverrideStoreTransformInfoObjectConfig)
     OverrideStoreTransformInfoObjectConfig__init_4(this_v, p_abeClientInformation, p_transformInfoInterface, p_name, p_type)
-    if (jexc != 0) then return 0
     return this_v
     0
-OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = (this_v, p_objectConfigDocument) ->
+OverrideStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = (this_v, p_objectConfigDocument) ->
     l_objectConfigDocument = p_objectConfigDocument
-    l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO(this_v, l_objectConfigDocument)
-    if (jexc != 0) then return 0
+    l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO__xDocument(this_v, l_objectConfigDocument)
     return l_newObjectConfigDocument
     return 0
     0

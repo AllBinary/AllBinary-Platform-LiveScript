@@ -27,10 +27,15 @@ NullWriter__sset_NULL_WRITER = (v) ->
     return v
     0
 NullWriter__clinit = ->
+    if (NullWriter__sinit == 2) then return jr_clinitErroneous(jcid_NullWriter)
     if (NullWriter__sinit != 0) then return 0
     NullWriter__sinit := 1
-    Writer__clinit()
-    NullWriter__sv_NULL_WRITER := NullWriter__new_0()
+    try
+        Writer__clinit()
+        NullWriter__sv_NULL_WRITER := NullWriter__new_0()
+    catch jx_clinit
+        NullWriter__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 NullWriter__initFields = (this_v) ->
@@ -38,21 +43,19 @@ NullWriter__initFields = (this_v) ->
     0
 NullWriter__init_0 = (this_v) ->
     Writer__init_0(this_v)
-    if (jexc != 0) then return 0
     return NullWriter__initFields(this_v)
     0
 NullWriter__new_0 = ->
     NullWriter__clinit()
     this_v = jnew(jcid_NullWriter, jsize_NullWriter)
     NullWriter__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 NullWriter__m_write_1__pI = (this_v, p_c) ->
     l_c = p_c
     return 0
     0
-NullWriter__m_write_3__pAII = (this_v, p_cbuf, p_off, p_len) ->
+NullWriter__m_write_3__pAII__xcharA_int_int = (this_v, p_cbuf, p_off, p_len) ->
     l_cbuf = p_cbuf
     l_off = p_off
     l_len = p_len

@@ -28,27 +28,29 @@ CompleteMotionGestureInputToGameMotionGestureInput__sset_instance = (v) ->
     return v
     0
 CompleteMotionGestureInputToGameMotionGestureInput__clinit = ->
+    if (CompleteMotionGestureInputToGameMotionGestureInput__sinit == 2) then return jr_clinitErroneous(jcid_CompleteMotionGestureInputToGameMotionGestureInput)
     if (CompleteMotionGestureInputToGameMotionGestureInput__sinit != 0) then return 0
     CompleteMotionGestureInputToGameMotionGestureInput__sinit := 1
-    Object__clinit()
-    CompleteMotionGestureInputToGameMotionGestureInput__sv_instance := CompleteMotionGestureInputToGameMotionGestureInput__new_0()
+    try
+        Object__clinit()
+        CompleteMotionGestureInputToGameMotionGestureInput__sv_instance := CompleteMotionGestureInputToGameMotionGestureInput__new_0()
+    catch jx_clinit
+        CompleteMotionGestureInputToGameMotionGestureInput__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CompleteMotionGestureInputToGameMotionGestureInput__initFields = (this_v) ->
     CompleteMotionGestureInputToGameMotionGestureInput__uset_commonStrings(this_v, CommonStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 CompleteMotionGestureInputToGameMotionGestureInput__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CompleteMotionGestureInputToGameMotionGestureInput__initFields(this_v)
     0
 CompleteMotionGestureInputToGameMotionGestureInput__new_0 = ->
     CompleteMotionGestureInputToGameMotionGestureInput__clinit()
     this_v = jnew(jcid_CompleteMotionGestureInputToGameMotionGestureInput, jsize_CompleteMotionGestureInputToGameMotionGestureInput)
     CompleteMotionGestureInputToGameMotionGestureInput__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = ->
@@ -57,8 +59,7 @@ CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = ->
     return 0
     0
 CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = (this_v) ->
-    PreLogUtil__s_put_3__hSOS(jr_str(jr_lit("jls_366d5909d86472fa")), this_v, jgetf_INIT(CompleteMotionGestureInputToGameMotionGestureInput__uget_commonStrings(this_v)))
-    if (jexc != 0) then return 0
+    PreLogUtil__s_put_3__hSOS__xString_CompleteMotionGestureInputToGameMotionGestureInput_String(jr_str(jr_lit("jls_366d5909d86472fa")), this_v, jgetf_INIT(CompleteMotionGestureInputToGameMotionGestureInput__uget_commonStrings(this_v)))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

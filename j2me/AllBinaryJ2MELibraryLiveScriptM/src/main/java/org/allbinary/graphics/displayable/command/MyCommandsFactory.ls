@@ -28,23 +28,23 @@ MyCommandsFactory__sset_instance = (v) ->
     return v
     0
 MyCommandsFactory__clinit = ->
+    if (MyCommandsFactory__sinit == 2) then return jr_clinitErroneous(jcid_MyCommandsFactory)
     if (MyCommandsFactory__sinit != 0) then return 0
     MyCommandsFactory__sinit := 1
-    Object__clinit()
-    MyCommandsFactory__sv_instance := MyCommandsFactory__new_0()
+    try
+        Object__clinit()
+        MyCommandsFactory__sv_instance := MyCommandsFactory__new_0()
+    catch jx_clinit
+        MyCommandsFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MyCommandsFactory__initFields = (this_v) ->
-    MyCommandsFactory__uset_NO_COMMAND(this_v, Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), ((0 - 1)), ((0 - 1))))
-    if (jexc != 0) then return 0
+    MyCommandsFactory__uset_NO_COMMAND(this_v, Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), (0 - 1), (0 - 1)))
     MyCommandsFactory__uset_GAUGE_CHANGE(this_v, Command__new_4(jr_str(jr_lit("jls_18bda3749f9f1b99")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_ITEM(), 1))
-    if (jexc != 0) then return 0
     MyCommandsFactory__uset_SET_DISPLAYABLE(this_v, Command__new_4(jr_str(jr_lit("jls_9724627e5a0bf819")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 2))
-    if (jexc != 0) then return 0
     MyCommandsFactory__uset_PAUSE_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_f2f13a98b83963ab")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 0))
-    if (jexc != 0) then return 0
     MyCommandsFactory__uset_RESUME_COMMAND(this_v, Command__new_4(jr_str(jr_lit("jls_9b73bb021594bdba")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), Command__sget_SCREEN(), 0))
-    if (jexc != 0) then return 0
     return 0
     0
 MyCommandsFactory__s_getInstance_0 = ->
@@ -54,7 +54,6 @@ MyCommandsFactory__s_getInstance_0 = ->
     0
 MyCommandsFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MyCommandsFactory__initFields(this_v)
     return 0
     0
@@ -62,7 +61,6 @@ MyCommandsFactory__new_0 = ->
     MyCommandsFactory__clinit()
     this_v = jnew(jcid_MyCommandsFactory, jsize_MyCommandsFactory)
     MyCommandsFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

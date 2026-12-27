@@ -18,14 +18,18 @@
 # jfield BasicAIProcessor name geographicMapCellHistory geographicMapCellPositionBasicArrayList geographicMapCellPathHistoryInfo basicAI geographicMapDirectionUtil
 BasicAIProcessor__sinit = 0
 BasicAIProcessor__clinit = ->
+    if (BasicAIProcessor__sinit == 2) then return jr_clinitErroneous(jcid_BasicAIProcessor)
     if (BasicAIProcessor__sinit != 0) then return 0
     BasicAIProcessor__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BasicAIProcessor__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BasicAIProcessor__initFields = (this_v) ->
     BasicAIProcessor__uset_geographicMapDirectionUtil(this_v, GeographicMapDirectionUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 BasicAIProcessor__init_6 = (this_v, p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed) ->
@@ -36,84 +40,62 @@ BasicAIProcessor__init_6 = (this_v, p_name, p_geographicMapCellHistory, p_geogra
     l_angleInfo = p_angleInfo
     l_seed = p_seed
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BasicAIProcessor__initFields(this_v)
     BasicAIProcessor__uset_name(this_v, l_name)
     BasicAIProcessor__uset_geographicMapCellHistory(this_v, l_geographicMapCellHistory)
     BasicAIProcessor__uset_geographicMapCellPositionBasicArrayList(this_v, l_chosenPathList)
     BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this_v, l_geographicMapCellPathHistoryInfo)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
-    jm_setNewPath_2__hOO(this_v, l_geographicMapCellHistory, l_chosenPathList)
-    if (jexc != 0) then return 0
+    jm_setNewPath_2__hOO__xGeographicMapCellHistory_BasicArrayList(this_v, l_geographicMapCellHistory, l_chosenPathList)
     BasicAIProcessor__uset_basicAI(this_v, BasicDirectionAIHelper__new_2(jm_getName_0(this_v), l_angleInfo))
-    if (jexc != 0) then return 0
     return 0
     0
 BasicAIProcessor__new_6 = (p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed) ->
     BasicAIProcessor__clinit()
     this_v = jnew(jcid_BasicAIProcessor, jsize_BasicAIProcessor)
     BasicAIProcessor__init_6(this_v, p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed)
-    if (jexc != 0) then return 0
     return this_v
     0
-BasicAIProcessor__m_setNewPath_2__pOO = (this_v, p_geographicMapCellHistory, p_chosenPathList) ->
+BasicAIProcessor__m_setNewPath_2__pOO__xGeographicMapCellHistory_BasicArrayList = (this_v, p_geographicMapCellHistory, p_chosenPathList) ->
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_chosenPathList = p_chosenPathList
-    jm_setGeographicMapCellHistory_1__hO(this_v, l_geographicMapCellHistory)
-    if (jexc != 0) then return 0
+    jm_setGeographicMapCellHistory_1__hO__xGeographicMapCellHistory(this_v, l_geographicMapCellHistory)
     BasicAIProcessor__uset_geographicMapCellPositionBasicArrayList(this_v, l_chosenPathList)
     jm_init_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
 BasicAIProcessor__m_init_0 = (this_v) ->
     BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this_v, GeographicMapCellPathHistoryInfo__new_0())
-    if (jexc != 0) then return 0
-    jm_setPreviousOnPathGeographicMapCellPosition_1__hO(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_get_1__hI(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v)) - 1))))
-    if (jexc != 0) then return 0
-    jm_setNextOnPathGeographicMapCellPosition_1__hO(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_get_1__hI(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v)) - 1))))
-    if (jexc != 0) then return 0
+    jm_setPreviousOnPathGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_get_1__hI(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v)) - 1))))
+    jm_setNextOnPathGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_get_1__hI(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v)) - 1))))
     jm_update_0(this_v)
-    if (jexc != 0) then return 0
     return 0
     0
-BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO = (this_v, p_currentGeographicMapCellPosition) ->
+BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographicMapCellPosition = (this_v, p_currentGeographicMapCellPosition) ->
     l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition
-    l_keyDirection = ((0 - 1))
+    l_keyDirection = (0 - 1)
     l_goToGeographicMapCellPosition = jm_getNextChosenOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v))
-    if (jexc != 0) then return 0
-    l_geographicMapDirectionData = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO(BasicAIProcessor__uget_geographicMapDirectionUtil(this_v), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
-    if (jexc != 0) then return 0
-    if ((if (l_geographicMapDirectionData == jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0)
-        l_geographicMapDirectionData = jm_getDirectionFromCellPositionToCellPosition_2__hOO(BasicAIProcessor__uget_geographicMapDirectionUtil(this_v), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
-        if (jexc != 0) then return 0
-    l_keyDirection = jm_getAIKeyPressedFromDirection_1__hO(BasicAIProcessor__uget_basicAI(this_v), l_geographicMapDirectionData)
-    if (jexc != 0) then return 0
+    l_geographicMapDirectionData = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(BasicAIProcessor__uget_geographicMapDirectionUtil(this_v), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
+    if ((if (l_geographicMapDirectionData == jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0())) then 1 else 0) != 0) then l_geographicMapDirectionData = jm_getDirectionFromCellPositionToCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(BasicAIProcessor__uget_geographicMapDirectionUtil(this_v), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
+    l_keyDirection = jm_getAIKeyPressedFromDirection_1__hO__xDirection(BasicAIProcessor__uget_basicAI(this_v), l_geographicMapDirectionData)
     return l_keyDirection
     return 0
     0
 BasicAIProcessor__m_update_0 = (this_v) ->
-    jm_setNextUnvisitedOnPathGeographicMapCellPosition_1__hU(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_getFirstUnvisited_0(jm_getGeographicMapCellHistory_0(this_v)))
-    if (jexc != 0) then return 0
-    jm_setNextChosenOnPathGeographicMapCellPosition_1__hU(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_getNextUnvisitedOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v)))
-    if (jexc != 0) then return 0
+    jm_setNextUnvisitedOnPathGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_getFirstUnvisited_0(jm_getGeographicMapCellHistory_0(this_v)))
+    jm_setNextChosenOnPathGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), jm_getNextUnvisitedOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v)))
     return 0
     0
-BasicAIProcessor__m_processAI_2__pOO = (this_v, p_myManager, p_currentGeographicMapCellPosition) ->
+BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_GeographicMapCellPosition = (this_v, p_myManager, p_currentGeographicMapCellPosition) ->
     l_myManager = p_myManager
     l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition
-    l_keyDirection = ((0 - 1))
-    if (jm_contains_1__hO(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), l_currentGeographicMapCellPosition) != 0)
+    l_keyDirection = (0 - 1)
+    if (jm_contains_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this_v), l_currentGeographicMapCellPosition) != 0)
         jm_update_0(this_v)
-        if (jexc != 0) then return 0
-        l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO(this_v, l_currentGeographicMapCellPosition)
-        if (jexc != 0) then return 0
-        jm_setPreviousOnPathGeographicMapCellPosition_1__hO(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), l_currentGeographicMapCellPosition)
-        if (jexc != 0) then return 0
+        l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO__xGeographicMapCellPosition(this_v, l_currentGeographicMapCellPosition)
+        jm_setPreviousOnPathGeographicMapCellPosition_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v), l_currentGeographicMapCellPosition)
     else
-        l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO(this_v, l_currentGeographicMapCellPosition)
-        if (jexc != 0) then return 0
+        l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO__xGeographicMapCellPosition(this_v, l_currentGeographicMapCellPosition)
     return l_keyDirection
     return 0
     0
@@ -130,7 +112,7 @@ BasicAIProcessor__m_getGeographicMapCellPathHistoryInfo_0 = (this_v) ->
     return BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this_v)
     return 0
     0
-BasicAIProcessor__m_setGeographicMapCellPathHistoryInfo_1__pO = (this_v, p_geographicMapCellPathHistoryInfo) ->
+BasicAIProcessor__m_setGeographicMapCellPathHistoryInfo_1__pO__xGeographicMapCellPathHistoryInfo = (this_v, p_geographicMapCellPathHistoryInfo) ->
     l_geographicMapCellPathHistoryInfo = p_geographicMapCellPathHistoryInfo
     BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this_v, l_geographicMapCellPathHistoryInfo)
     return 0
@@ -139,7 +121,7 @@ BasicAIProcessor__m_getGeographicMapCellHistory_0 = (this_v) ->
     return BasicAIProcessor__uget_geographicMapCellHistory(this_v)
     return 0
     0
-BasicAIProcessor__m_setGeographicMapCellHistory_1__pO = (this_v, p_geographicMapCellHistory) ->
+BasicAIProcessor__m_setGeographicMapCellHistory_1__pO__xGeographicMapCellHistory = (this_v, p_geographicMapCellHistory) ->
     l_geographicMapCellHistory = p_geographicMapCellHistory
     BasicAIProcessor__uset_geographicMapCellHistory(this_v, l_geographicMapCellHistory)
     return 0

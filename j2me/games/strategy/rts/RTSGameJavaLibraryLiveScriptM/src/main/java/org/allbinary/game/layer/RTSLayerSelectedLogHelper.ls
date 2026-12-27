@@ -28,33 +28,32 @@ RTSLayerSelectedLogHelper__sset_instanceC = (v) ->
     return v
     0
 RTSLayerSelectedLogHelper__clinit = ->
+    if (RTSLayerSelectedLogHelper__sinit == 2) then return jr_clinitErroneous(jcid_RTSLayerSelectedLogHelper)
     if (RTSLayerSelectedLogHelper__sinit != 0) then return 0
     RTSLayerSelectedLogHelper__sinit := 1
-    RTSLayerLogHelper__clinit()
-    RTSLayerSelectedLogHelper__sv_instanceC := RTSLayerSelectedLogHelper__new_0()
+    try
+        RTSLayerLogHelper__clinit()
+        RTSLayerSelectedLogHelper__sv_instanceC := RTSLayerSelectedLogHelper__new_0()
+    catch jx_clinit
+        RTSLayerSelectedLogHelper__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 RTSLayerSelectedLogHelper__initFields = (this_v) ->
     RTSLayerSelectedLogHelper__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayerSelectedLogHelper__uset_commonSeps(this_v, CommonSeps__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayerSelectedLogHelper__uset_positionStrings(this_v, PositionStrings__s_getInstance_0())
-    if (jexc != 0) then return 0
     RTSLayerSelectedLogHelper__uset_TRACKTO_TURNTO(this_v, jr_str(jr_lit("jls_b6a94921c5bec367")))
-    if (jexc != 0) then return 0
     return 0
     0
 RTSLayerSelectedLogHelper__init_0 = (this_v) ->
     RTSLayerLogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return RTSLayerSelectedLogHelper__initFields(this_v)
     0
 RTSLayerSelectedLogHelper__new_0 = ->
     RTSLayerSelectedLogHelper__clinit()
     this_v = jnew(jcid_RTSLayerSelectedLogHelper, jsize_RTSLayerSelectedLogHelper)
     RTSLayerSelectedLogHelper__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 RTSLayerSelectedLogHelper__s_getInstance_0 = ->
@@ -62,60 +61,40 @@ RTSLayerSelectedLogHelper__s_getInstance_0 = ->
     return RTSLayerSelectedLogHelper__sget_instanceC()
     return 0
     0
-RTSLayerSelectedLogHelper__m_setClosestGeographicMapCellHistory_2__pOO = (this_v, p_associatedAdvancedRTSGameLayer, p_pathsList) ->
+RTSLayerSelectedLogHelper__m_setClosestGeographicMapCellHistory_2__pOO__xPathFindingLayerInterface_BasicArrayList = (this_v, p_associatedAdvancedRTSGameLayer, p_pathsList) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_pathsList = p_pathsList
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_START(CommonLabels__s_getInstance_0()))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_pathsList))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_18039b2621ea34e1")))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_pathsList))
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_bd1cc3f4aca80914")))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xBasicArrayList(StringUtil__s_getInstance_0(), l_pathsList))
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_bd1cc3f4aca80914")))
     return 0
     0
-RTSLayerSelectedLogHelper__m_trackTo_5__pOOIIS = (this_v, p_associatedAdvancedRTSGameLayer, p_nextUnvisitedPathGeographicMapCellPosition, p_dx, p_dy, p_reason) ->
+RTSLayerSelectedLogHelper__m_trackTo_5__pOOIIS__xPathFindingLayerInterface_GeographicMapCellPosition_int_int_String = (this_v, p_associatedAdvancedRTSGameLayer, p_nextUnvisitedPathGeographicMapCellPosition, p_dx, p_dy, p_reason) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_nextUnvisitedPathGeographicMapCellPosition = p_nextUnvisitedPathGeographicMapCellPosition
     l_dx = p_dx
     l_dy = p_dy
     l_reason = p_reason
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
-    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_nextUnvisitedPathGeographicMapCellPosition))
-    if (jexc != 0) then return 0
+    jm_append_1__hS(l_stringBuffer, jm_toString_1__hO__xGeographicMapCellPosition(StringUtil__s_getInstance_0(), l_nextUnvisitedPathGeographicMapCellPosition))
     jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_dx)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DY_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_dy)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, l_reason)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_7dc84bbc270db1d5")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, jr_str(jr_lit("jls_7dc84bbc270db1d5")))
     return 0
     0
-RTSLayerSelectedLogHelper__m_turnTo_8__pOIIOIOZI = (this_v, p_associatedAdvancedRTSGameLayer, p_dx, p_dy, p_angleInfo, p_angle, p_movementAngle, p_evading, p_targetAngle) ->
+RTSLayerSelectedLogHelper__m_turnTo_8__pOIIOIOZI__xPathFindingLayerInterface_int_int_AngleInfo_int_NamedAngle_boolean_int = (this_v, p_associatedAdvancedRTSGameLayer, p_dx, p_dy, p_angleInfo, p_angle, p_movementAngle, p_evading, p_targetAngle) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_dx = p_dx
     l_dy = p_dy
@@ -125,130 +104,96 @@ RTSLayerSelectedLogHelper__m_turnTo_8__pOIIOIOZI = (this_v, p_associatedAdvanced
     l_evading = p_evading
     l_targetAngle = p_targetAngle
     l_stringBuffer = StringMaker__new_0()
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_1bbac4d2b8930fc0")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_dx)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_DY_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this_v)))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_dy)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_0bba9a7214cab2af")))
-    if (jexc != 0) then return 0
     jm_appendint_1__hI(l_stringBuffer, l_angle)
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_bec195615dde74fc")))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_name(l_movementAngle))
-    if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jgetf_FORWARD_SLASH(RTSLayerSelectedLogHelper__uget_commonSeps(this_v)))
-    if (jexc != 0) then return 0
     jm_appendshort_1__hI(l_stringBuffer, jm_getValue_0(l_movementAngle))
-    if (jexc != 0) then return 0
     if ((if (l_angleInfo != 0) then 1 else 0) != 0)
         l_angleIncrement = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo))
-        if (jexc != 0) then return 0
         jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_56fc017ad4d150fb")))
-        if (jexc != 0) then return 0
         jm_appendshort_1__hI(l_stringBuffer, l_angleIncrement)
-        if (jexc != 0) then return 0
     jm_append_1__hS(l_stringBuffer, jr_str(jr_lit("jls_2d783fecb51a16b3")))
-    if (jexc != 0) then return 0
     jm_appendboolean_1__hZ(l_stringBuffer, l_evading)
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(l_stringBuffer), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_doneMoving_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_doneMoving_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_983aa5ec49f3967a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_983aa5ec49f3967a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_closeEnough_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_closeEnough_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_7e88fa3d5512fce6")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_7e88fa3d5512fce6")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_movingLeft_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_movingLeft_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_a54f7b4b40d2425a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_a54f7b4b40d2425a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_movingRight_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_movingRight_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_a1ffffb3aa61fb2c")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_a1ffffb3aa61fb2c")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_movingUp_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_movingUp_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_873333e02c35e8b9")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_873333e02c35e8b9")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_movingDown_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_movingDown_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_51b09bd395c41f6a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_51b09bd395c41f6a")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_currentMoveEnded_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_currentMoveEnded_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_466cade5b92aaddf")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_466cade5b92aaddf")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_evade_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_evade_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_d2cabb2138c3c739")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_d2cabb2138c3c739")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_rotateLeft_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_rotateLeft_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_ff7e978dedf910c5")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_ff7e978dedf910c5")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_rotateRight_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_rotateRight_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_d820d0b09039a667")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_d820d0b09039a667")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_handle_2__pOO = (this_v, p_associatedAdvancedRTSGameLayer, p_movementAngle) ->
+RTSLayerSelectedLogHelper__m_handle_2__pOO__xPathFindingLayerInterface_NamedAngle = (this_v, p_associatedAdvancedRTSGameLayer, p_movementAngle) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_movementAngle = p_movementAngle
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_appendshort_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_248ae37e2d4e7c4e"))), jgetf_name(l_movementAngle)), jgetf_FORWARD_SLASH(RTSLayerSelectedLogHelper__uget_commonSeps(this_v))), jm_getValue_0(l_movementAngle))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_appendshort_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_248ae37e2d4e7c4e"))), jgetf_name(l_movementAngle)), jgetf_FORWARD_SLASH(RTSLayerSelectedLogHelper__uget_commonSeps(this_v))), jm_getValue_0(l_movementAngle))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_noRotation_1__pO = (this_v, p_associatedAdvancedRTSGameLayer) ->
+RTSLayerSelectedLogHelper__m_noRotation_1__pO__xPathFindingLayerInterface = (this_v, p_associatedAdvancedRTSGameLayer) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_0ed61f6e0647fb8c")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jr_str(jr_lit("jls_0ed61f6e0647fb8c")))), this_v, RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this_v))
     return 0
     0
-RTSLayerSelectedLogHelper__m_notOnPath_4__pOOOO = (this_v, p_associatedAdvancedRTSGameLayer, p_geographicMapCellHistory, p_currentGeographicMapCellPosition, p_pathList) ->
+RTSLayerSelectedLogHelper__m_notOnPath_4__pOOOO__xPathFindingLayerInterface_GeographicMapCellHistory_GeographicMapCellPosition_BasicArrayList = (this_v, p_associatedAdvancedRTSGameLayer, p_geographicMapCellHistory, p_currentGeographicMapCellPosition, p_pathList) ->
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition
     l_pathList = p_pathList
     l_stringUtil = StringUtil__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_getTotalVisited_0(l_geographicMapCellHistory)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_toString_1__hO(l_stringUtil, l_currentGeographicMapCellPosition)), jr_str(jr_lit("jls_52346bfe7b4c3e31"))), jm_toString_1__hO(l_stringUtil, l_pathList))), this_v, jr_str(jr_lit("jls_735be1e9bbb4eb06")))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_RTSLayerSelectedLogHelper_String(RTSLayerSelectedLogHelper__uget_logUtil(this_v), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jm_getName_0(l_associatedAdvancedRTSGameLayer)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_getTotalVisited_0(l_geographicMapCellHistory)), jgetf_SPACE(CommonSeps__s_getInstance_0())), jm_toString_1__hO__xGeographicMapCellPosition(l_stringUtil, l_currentGeographicMapCellPosition)), jr_str(jr_lit("jls_52346bfe7b4c3e31"))), jm_toString_1__hO__xBasicArrayList(l_stringUtil, l_pathList))), this_v, jr_str(jr_lit("jls_735be1e9bbb4eb06")))
     return 0
     0
 # The String literals (UTF-16 code units) of this file

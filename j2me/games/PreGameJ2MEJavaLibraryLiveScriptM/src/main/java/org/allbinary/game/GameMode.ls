@@ -48,33 +48,34 @@ GameMode__sset_CLIENT = (v) ->
     return v
     0
 GameMode__clinit = ->
+    if (GameMode__sinit == 2) then return jr_clinitErroneous(jcid_GameMode)
     if (GameMode__sinit != 0) then return 0
     GameMode__sinit := 1
-    Object__clinit()
-    GameMode__sv_NONE := GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
-    GameMode__sv_SERVER := GameMode__new_1(jr_str(jr_lit("jls_07fd75c35aeb713c")))
-    GameMode__sv_CLIENT := GameMode__new_1(jr_str(jr_lit("jls_a52266148c79232c")))
+    try
+        Object__clinit()
+        GameMode__sv_NONE := GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+        GameMode__sv_SERVER := GameMode__new_1(jr_str(jr_lit("jls_07fd75c35aeb713c")))
+        GameMode__sv_CLIENT := GameMode__new_1(jr_str(jr_lit("jls_a52266148c79232c")))
+    catch jx_clinit
+        GameMode__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GameMode__initFields = (this_v) ->
     GameMode__uset_name(this_v, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
-    if (jexc != 0) then return 0
     return 0
     0
 GameMode__init_1 = (this_v, p_name) ->
     l_name = p_name
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     GameMode__initFields(this_v)
     jm_setName_1__hS(this_v, l_name)
-    if (jexc != 0) then return 0
     return 0
     0
 GameMode__new_1 = (p_name) ->
     GameMode__clinit()
     this_v = jnew(jcid_GameMode, jsize_GameMode)
     GameMode__init_1(this_v, p_name)
-    if (jexc != 0) then return 0
     return this_v
     0
 GameMode__m_setName_1__pS = (this_v, p_name) ->

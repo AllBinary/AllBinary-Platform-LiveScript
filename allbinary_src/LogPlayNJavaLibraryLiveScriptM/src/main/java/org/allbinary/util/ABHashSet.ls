@@ -17,9 +17,14 @@
 # jclass ABHashSet extends HashSet
 ABHashSet__sinit = 0
 ABHashSet__clinit = ->
+    if (ABHashSet__sinit == 2) then return jr_clinitErroneous(jcid_ABHashSet)
     if (ABHashSet__sinit != 0) then return 0
     ABHashSet__sinit := 1
-    HashSet__clinit()
+    try
+        HashSet__clinit()
+    catch jx_clinit
+        ABHashSet__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ABHashSet__initFields = (this_v) ->
@@ -27,14 +32,12 @@ ABHashSet__initFields = (this_v) ->
     0
 ABHashSet__init_0 = (this_v) ->
     HashSet__init_0(this_v)
-    if (jexc != 0) then return 0
     return ABHashSet__initFields(this_v)
     0
 ABHashSet__new_0 = ->
     ABHashSet__clinit()
     this_v = jnew(jcid_ABHashSet, jsize_ABHashSet)
     ABHashSet__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 

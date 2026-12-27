@@ -28,38 +28,36 @@ Layer__sset_ID = (v) ->
     return v
     0
 Layer__clinit = ->
+    if (Layer__sinit == 2) then return jr_clinitErroneous(jcid_Layer)
     if (Layer__sinit != 0) then return 0
     Layer__sinit := 1
-    Object__clinit()
-    Layer__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0)
+    try
+        Object__clinit()
+        Layer__sv_ID := jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 0)
+    catch jx_clinit
+        Layer__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 Layer__initFields = (this_v) ->
     Layer__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     Layer__uset_z(this_v, 3)
-    if (jexc != 0) then return 0
     Layer__uset_visible(this_v, 1)
-    if (jexc != 0) then return 0
     return 0
     0
 Layer__init_2 = (this_v, p_width, p_height) ->
     l_width = p_width
     l_height = p_height
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     Layer__initFields(this_v)
     jm_setLayerWidth_1__hI(this_v, l_width)
-    if (jexc != 0) then return 0
     jm_setLayerHeight_1__hI(this_v, l_height)
-    if (jexc != 0) then return 0
     return 0
     0
 Layer__new_2 = (p_width, p_height) ->
     Layer__clinit()
     this_v = jnew(jcid_Layer, jsize_Layer)
     Layer__init_2(this_v, p_width, p_height)
-    if (jexc != 0) then return 0
     return this_v
     0
 Layer__m_setPosition_3__pIII = (this_v, p_x, p_y, p_z) ->
@@ -120,33 +118,26 @@ Layer__m_isVisible_0 = (this_v) ->
     return Layer__uget_visible(this_v)
     return 0
     0
-Layer__m_paint_1__pO = (this_v, p_graphics) ->
+Layer__m_paint_1__pO__xGraphics = (this_v, p_graphics) ->
     l_graphics = p_graphics
     l_commonStrings = CommonStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
     l_canvasStrings = CanvasStrings__s_getInstance_0()
-    if (jexc != 0) then return 0
-    jm_putF_3__hSOS(Layer__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(l_commonStrings), this_v, jgetf_PAINT(l_canvasStrings))
-    if (jexc != 0) then return 0
+    jm_putF_3__hSOS__xString_Layer_String(Layer__uget_logUtil(this_v), jgetf_NOT_IMPLEMENTED(l_commonStrings), this_v, jgetf_PAINT(l_canvasStrings))
     return 0
     0
 Layer__m_setLayerWidth_1__pI = (this_v, p_width) ->
     l_width = p_width
-    if ((if (l_width < 0) then 1 else 0) != 0)
-        jthrow(IllegalArgumentException__new_0())
-        if (jexc != 0) then return 0
+    if ((if (l_width < 0) then 1 else 0) != 0) then jthrow(IllegalArgumentException__new_0())
     Layer__uset_width(this_v, l_width)
     return 0
     0
 Layer__m_setLayerHeight_1__pI = (this_v, p_height) ->
     l_height = p_height
-    if ((if (l_height < 0) then 1 else 0) != 0)
-        jthrow(IllegalArgumentException__new_0())
-        if (jexc != 0) then return 0
+    if ((if (l_height < 0) then 1 else 0) != 0) then jthrow(IllegalArgumentException__new_0())
     Layer__uset_height(this_v, l_height)
     return 0
     0
-Layer__m_toStringAppend_1__pO = (this_v, p_stringBuffer) ->
+Layer__m_toStringAppend_1__pO__xStringMaker = (this_v, p_stringBuffer) ->
     l_stringBuffer = p_stringBuffer
     return 0
     0

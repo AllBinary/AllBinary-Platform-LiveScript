@@ -27,10 +27,15 @@ LayerManagerNoDebug__sset_instance = (v) ->
     return v
     0
 LayerManagerNoDebug__clinit = ->
+    if (LayerManagerNoDebug__sinit == 2) then return jr_clinitErroneous(jcid_LayerManagerNoDebug)
     if (LayerManagerNoDebug__sinit != 0) then return 0
     LayerManagerNoDebug__sinit := 1
-    LayerManagerLoggingBase__clinit()
-    LayerManagerNoDebug__sv_instance := LayerManagerNoDebug__new_0()
+    try
+        LayerManagerLoggingBase__clinit()
+        LayerManagerNoDebug__sv_instance := LayerManagerNoDebug__new_0()
+    catch jx_clinit
+        LayerManagerNoDebug__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 LayerManagerNoDebug__initFields = (this_v) ->
@@ -38,14 +43,12 @@ LayerManagerNoDebug__initFields = (this_v) ->
     0
 LayerManagerNoDebug__init_0 = (this_v) ->
     LayerManagerLoggingBase__init_0(this_v)
-    if (jexc != 0) then return 0
     return LayerManagerNoDebug__initFields(this_v)
     0
 LayerManagerNoDebug__new_0 = ->
     LayerManagerNoDebug__clinit()
     this_v = jnew(jcid_LayerManagerNoDebug, jsize_LayerManagerNoDebug)
     LayerManagerNoDebug__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 LayerManagerNoDebug__s_getInstance_0 = ->

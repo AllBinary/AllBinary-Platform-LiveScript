@@ -27,10 +27,15 @@ ScreenRepaintProcessorFactory__sset_instance = (v) ->
     return v
     0
 ScreenRepaintProcessorFactory__clinit = ->
+    if (ScreenRepaintProcessorFactory__sinit == 2) then return jr_clinitErroneous(jcid_ScreenRepaintProcessorFactory)
     if (ScreenRepaintProcessorFactory__sinit != 0) then return 0
     ScreenRepaintProcessorFactory__sinit := 1
-    Object__clinit()
-    ScreenRepaintProcessorFactory__sv_instance := ScreenRepaintProcessorFactory__new_0()
+    try
+        Object__clinit()
+        ScreenRepaintProcessorFactory__sv_instance := ScreenRepaintProcessorFactory__new_0()
+    catch jx_clinit
+        ScreenRepaintProcessorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ScreenRepaintProcessorFactory__initFields = (this_v) ->
@@ -43,7 +48,6 @@ ScreenRepaintProcessorFactory__s_getInstance_0 = ->
     0
 ScreenRepaintProcessorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     ScreenRepaintProcessorFactory__initFields(this_v)
     return 0
     0
@@ -51,10 +55,9 @@ ScreenRepaintProcessorFactory__new_0 = ->
     ScreenRepaintProcessorFactory__clinit()
     this_v = jnew(jcid_ScreenRepaintProcessorFactory, jsize_ScreenRepaintProcessorFactory)
     ScreenRepaintProcessorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-ScreenRepaintProcessorFactory__m_create_1__pO = (this_v, p_displayable) ->
+ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable = (this_v, p_displayable) ->
     l_displayable = p_displayable
     if (jnot(J2MEUtil__s_isJ2ME_0()) != 0)
         return ScreenRepaintProcessor__new_1(l_displayable)

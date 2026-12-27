@@ -17,9 +17,14 @@
 # jclass BufferedImageCacheableFactory extends Object implements CacheableInterfaceFactoryInterface
 BufferedImageCacheableFactory__sinit = 0
 BufferedImageCacheableFactory__clinit = ->
+    if (BufferedImageCacheableFactory__sinit == 2) then return jr_clinitErroneous(jcid_BufferedImageCacheableFactory)
     if (BufferedImageCacheableFactory__sinit != 0) then return 0
     BufferedImageCacheableFactory__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        BufferedImageCacheableFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 BufferedImageCacheableFactory__initFields = (this_v) ->
@@ -27,7 +32,6 @@ BufferedImageCacheableFactory__initFields = (this_v) ->
     0
 BufferedImageCacheableFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     BufferedImageCacheableFactory__initFields(this_v)
     return 0
     0
@@ -35,10 +39,9 @@ BufferedImageCacheableFactory__new_0 = ->
     BufferedImageCacheableFactory__clinit()
     this_v = jnew(jcid_BufferedImageCacheableFactory, jsize_BufferedImageCacheableFactory)
     BufferedImageCacheableFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
-BufferedImageCacheableFactory__m_getInstance_1__pO = (this_v, p_key) ->
+BufferedImageCacheableFactory__m_getInstance_1__pO__xAny = (this_v, p_key) ->
     l_key = p_key
     return BufferedImageCacheable__new_1(l_key)
     return 0

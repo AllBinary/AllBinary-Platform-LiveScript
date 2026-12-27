@@ -28,17 +28,20 @@ MediaTypeData__sset_instance = (v) ->
     return v
     0
 MediaTypeData__clinit = ->
+    if (MediaTypeData__sinit == 2) then return jr_clinitErroneous(jcid_MediaTypeData)
     if (MediaTypeData__sinit != 0) then return 0
     MediaTypeData__sinit := 1
-    Object__clinit()
-    MediaTypeData__sv_instance := MediaTypeData__new_0()
+    try
+        Object__clinit()
+        MediaTypeData__sv_instance := MediaTypeData__new_0()
+    catch jx_clinit
+        MediaTypeData__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 MediaTypeData__initFields = (this_v) ->
     MediaTypeData__uset_RESIZABLE_MEDIA(this_v, jr_str(jr_lit("jls_7fa8f4ed0bb972a2")))
-    if (jexc != 0) then return 0
     MediaTypeData__uset_NOT_RESIZABLE_MEDIA(this_v, jr_str(jr_lit("jls_f5fb30a89e37c64f")))
-    if (jexc != 0) then return 0
     return 0
     0
 MediaTypeData__s_getInstance_0 = ->
@@ -48,7 +51,6 @@ MediaTypeData__s_getInstance_0 = ->
     0
 MediaTypeData__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     MediaTypeData__initFields(this_v)
     return 0
     0
@@ -56,7 +58,6 @@ MediaTypeData__new_0 = ->
     MediaTypeData__clinit()
     this_v = jnew(jcid_MediaTypeData, jsize_MediaTypeData)
     MediaTypeData__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 # The String literals (UTF-16 code units) of this file

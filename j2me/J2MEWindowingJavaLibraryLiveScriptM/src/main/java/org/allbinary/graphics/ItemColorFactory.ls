@@ -28,31 +28,31 @@ ItemColorFactory__sset_instance = (v) ->
     return v
     0
 ItemColorFactory__clinit = ->
+    if (ItemColorFactory__sinit == 2) then return jr_clinitErroneous(jcid_ItemColorFactory)
     if (ItemColorFactory__sinit != 0) then return 0
     ItemColorFactory__sinit := 1
-    Object__clinit()
-    ItemColorFactory__sv_instance := ItemColorFactory__new_0()
+    try
+        Object__clinit()
+        ItemColorFactory__sv_instance := ItemColorFactory__new_0()
+    catch jx_clinit
+        ItemColorFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 ItemColorFactory__initFields = (this_v) ->
     ItemColorFactory__uset_INVERT_PAINT(this_v, ji(4278190080))
-    if (jexc != 0) then return 0
     ItemColorFactory__uset_PAINT(this_v, ji(4292900632))
-    if (jexc != 0) then return 0
     ItemColorFactory__uset_TEXT_FIELD_NO_FOCUS(this_v, 8355711)
-    if (jexc != 0) then return 0
     return 0
     0
 ItemColorFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return ItemColorFactory__initFields(this_v)
     0
 ItemColorFactory__new_0 = ->
     ItemColorFactory__clinit()
     this_v = jnew(jcid_ItemColorFactory, jsize_ItemColorFactory)
     ItemColorFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 ItemColorFactory__s_getInstance_0 = ->

@@ -28,39 +28,35 @@ CachePolicyFactory__sset_instance = (v) ->
     return v
     0
 CachePolicyFactory__clinit = ->
+    if (CachePolicyFactory__sinit == 2) then return jr_clinitErroneous(jcid_CachePolicyFactory)
     if (CachePolicyFactory__sinit != 0) then return 0
     CachePolicyFactory__sinit := 1
-    Object__clinit()
-    CachePolicyFactory__sv_instance := CachePolicyFactory__new_0()
+    try
+        Object__clinit()
+        CachePolicyFactory__sv_instance := CachePolicyFactory__new_0()
+    catch jx_clinit
+        CachePolicyFactory__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CachePolicyFactory__initFields = (this_v) ->
     CachePolicyFactory__uset_NAME(this_v, jr_str(jr_lit("jls_afcc13295376fa61")))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_MAX_TIME_THOUSAND_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), Long__sget_MAX_VALUE(), 1000))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_THIRTY_MINUTES_TEN_THOUSAND_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), ji(jr_imul(ji(jr_imul(1000, 60)), 30)), 10000))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_THIRTY_MINUTES_FIFTY_THOUSAND_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), ji(jr_imul(ji(jr_imul(1000, 60)), 30)), 100000))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_ONE_MINUTE_FIVE_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), ji(jr_imul(ji(jr_imul(1000, 60)), 1)), 5))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_ONE_MINUTE_TEN_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), ji(jr_imul(ji(jr_imul(1000, 60)), 1)), 10))
-    if (jexc != 0) then return 0
     CachePolicyFactory__uset_ONE_MINUTE_ONE_HUNDRED_MAX(this_v, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this_v), ji(jr_imul(ji(jr_imul(1000, 60)), 1)), 100))
-    if (jexc != 0) then return 0
     return 0
     0
 CachePolicyFactory__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CachePolicyFactory__initFields(this_v)
     0
 CachePolicyFactory__new_0 = ->
     CachePolicyFactory__clinit()
     this_v = jnew(jcid_CachePolicyFactory, jsize_CachePolicyFactory)
     CachePolicyFactory__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CachePolicyFactory__s_getInstance_0 = ->

@@ -18,56 +18,55 @@
 # jfield GeneratorStoreFrontContextView logUtil
 GeneratorStoreFrontContextView__sinit = 0
 GeneratorStoreFrontContextView__clinit = ->
+    if (GeneratorStoreFrontContextView__sinit == 2) then return jr_clinitErroneous(jcid_GeneratorStoreFrontContextView)
     if (GeneratorStoreFrontContextView__sinit != 0) then return 0
     GeneratorStoreFrontContextView__sinit := 1
-    HttpStoreComponentView__clinit()
+    try
+        HttpStoreComponentView__clinit()
+    catch jx_clinit
+        GeneratorStoreFrontContextView__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 GeneratorStoreFrontContextView__initFields = (this_v) ->
     GeneratorStoreFrontContextView__uset_logUtil(this_v, LogUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
     return 0
     0
 GeneratorStoreFrontContextView__init_1 = (this_v, p_transformInfoInterface) ->
     l_transformInfoInterface = p_transformInfoInterface
     HttpStoreComponentView__init_1(this_v, l_transformInfoInterface)
-    if (jexc != 0) then return 0
     GeneratorStoreFrontContextView__initFields(this_v)
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0)
-        jm_putF_3__hSOS(GeneratorStoreFrontContextView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(GeneratorStoreFrontContextView__uget_commonStrings(this_v)))
-        if (jexc != 0) then return 0
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_putF_3__hSOS__xString_GeneratorStoreFrontContextView_String(GeneratorStoreFrontContextView__uget_logUtil(this_v), jr_concat(jr_str(jr_lit("jls_e4f46b16719eda3a")), jm_getName_0(l_transformInfoInterface)), this_v, jgetf_CONSTRUCTOR(GeneratorStoreFrontContextView__uget_commonStrings(this_v)))
     return 0
     0
 GeneratorStoreFrontContextView__new_1 = (p_transformInfoInterface) ->
     GeneratorStoreFrontContextView__clinit()
     this_v = jnew(jcid_GeneratorStoreFrontContextView, jsize_GeneratorStoreFrontContextView)
     GeneratorStoreFrontContextView__init_1(this_v, p_transformInfoInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 GeneratorStoreFrontContextView__m_view_1__pS = (this_v, p_group) ->
     l_group = p_group
-    l_result = jm_generateComponentsFromObjectConfig_3__hUUS(TransformsGeneratorUtil__s_getInstance_0(), GeneratorStoreFrontContextView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v), l_group)
-    if (jexc != 0) then return 0
-    if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_JSPEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0())) != 0)
+    l_result = jm_generateComponentsFromObjectConfig_3__hOOS__xAbeClientInformationInterface_TransformInfoInterface_String(TransformsGeneratorUtil__s_getInstance_0(), GeneratorStoreFrontContextView__uget_abeClientInformation(this_v), jm_getTransformInfoInterface_0(this_v), l_group)
+    if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_JSPEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0())) != 0)
         return l_result
     else
         return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
     return 0
     0
 GeneratorStoreFrontContextView__m_view_0 = (this_v) ->
-    loop
-        return jm_view_1__hS(this_v, jgetf_ALL(TransformInfosData__s_getInstance_0()))
-        break
-    if ((jexc != 0) && ((jr_catch(jcid_Exception)) != 0))
+    try
+        loop
+            return jm_view_1__hS(this_v, jgetf_ALL(TransformInfosData__s_getInstance_0()))
+            break
+    catch jx_N70283
+        jr_caught(jx_N70283)
+    if ((jexc != 0) && ((jr_catch(jcid_Exception) != 0)))
         l_e = jexc
         jexc := 0
-        if (jm_contains_1__hU(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0)
-            jm_put_4__hSOSU(GeneratorStoreFrontContextView__uget_logUtil(this_v), jgetf_EXCEPTION(GeneratorStoreFrontContextView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
-            if (jexc != 0) then return 0
+        if (jm_contains_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING(), jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0())) != 0) then jm_put_4__hSOSO__xString_GeneratorStoreFrontContextView_String_Exception(GeneratorStoreFrontContextView__uget_logUtil(this_v), jgetf_EXCEPTION(GeneratorStoreFrontContextView__uget_commonStrings(this_v)), this_v, jr_str(jr_lit("jls_6080306ba09febb0")), l_e)
         jthrow(l_e)
-        if (jexc != 0) then return 0
-    if (jexc != 0) then return 0
+    if (jexc != 0) then jr_rethrow()
     return 0
     0
 # The String literals (UTF-16 code units) of this file

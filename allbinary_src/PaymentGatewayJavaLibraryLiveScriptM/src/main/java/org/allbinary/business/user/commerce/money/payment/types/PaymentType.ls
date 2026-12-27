@@ -18,9 +18,14 @@
 # jfield PaymentType basicPaymentType paymentTransactionInterfaceFactoryInterface paymentProcessorInterfaceFactoryInterface
 PaymentType__sinit = 0
 PaymentType__clinit = ->
+    if (PaymentType__sinit == 2) then return jr_clinitErroneous(jcid_PaymentType)
     if (PaymentType__sinit != 0) then return 0
     PaymentType__sinit := 1
-    Object__clinit()
+    try
+        Object__clinit()
+    catch jx_clinit
+        PaymentType__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 PaymentType__initFields = (this_v) ->
@@ -29,20 +34,17 @@ PaymentType__initFields = (this_v) ->
 PaymentType__init_1 = (this_v, p_basicPaymentType) ->
     l_basicPaymentType = p_basicPaymentType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentType__initFields(this_v)
     PaymentType__uset_basicPaymentType(this_v, l_basicPaymentType)
     PaymentType__uset_paymentTransactionInterfaceFactoryInterface(this_v, 0)
     PaymentType__uset_paymentProcessorInterfaceFactoryInterface(this_v, 0)
-    jm_add_1__hO(PaymentTypeUtil__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPaymentType(PaymentTypeUtil__s_getInstance_0(), this_v)
     return 0
     0
 PaymentType__new_1 = (p_basicPaymentType) ->
     PaymentType__clinit()
     this_v = jnew(jcid_PaymentType, jsize_PaymentType)
     PaymentType__init_1(this_v, p_basicPaymentType)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentType__init_3 = (this_v, p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface) ->
@@ -50,61 +52,42 @@ PaymentType__init_3 = (this_v, p_basicPaymentType, p_paymentTransactionInterface
     l_paymentTransactionInterfaceFactoryInterface = p_paymentTransactionInterfaceFactoryInterface
     l_paymentProcessorInterfaceFactoryInterface = p_paymentProcessorInterfaceFactoryInterface
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     PaymentType__initFields(this_v)
     PaymentType__uset_basicPaymentType(this_v, l_basicPaymentType)
     PaymentType__uset_paymentTransactionInterfaceFactoryInterface(this_v, l_paymentTransactionInterfaceFactoryInterface)
     PaymentType__uset_paymentProcessorInterfaceFactoryInterface(this_v, l_paymentProcessorInterfaceFactoryInterface)
-    jm_add_1__hO(PaymentTypeUtil__s_getInstance_0(), this_v)
-    if (jexc != 0) then return 0
+    jm_add_1__hO__xPaymentType(PaymentTypeUtil__s_getInstance_0(), this_v)
     return 0
     0
 PaymentType__new_3 = (p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface) ->
     PaymentType__clinit()
     this_v = jnew(jcid_PaymentType, jsize_PaymentType)
     PaymentType__init_3(this_v, p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface)
-    if (jexc != 0) then return 0
     return this_v
     0
 PaymentType__m_getPaymentTransactionInterfaceFactoryInterface_0 = (this_v) ->
-    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_92aa15bdd980529b"))))
-        if (jexc != 0) then return 0
+    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_92aa15bdd980529b"))))
     return PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v)
     return 0
     0
 PaymentType__m_getPaymentProcessorInterfaceFactoryInterface_0 = (this_v) ->
-    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) == 0) then 1 else 0) != 0)
-        jthrow(Exception__new_1(jr_str(jr_lit("jls_d0683de3146bf3e9"))))
-        if (jexc != 0) then return 0
+    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) == 0) then 1 else 0) != 0) then jthrow(Exception__new_1(jr_str(jr_lit("jls_d0683de3146bf3e9"))))
     return PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v)
     return 0
     0
 PaymentType__m_toVector_0 = (this_v) ->
     l_vector = BasicArrayListD__new_0()
-    if (jexc != 0) then return 0
-    jm_addAllList_1__hU(l_vector, jm_toVector_0(jm_getBasicPaymentType_0(this_v)))
-    if (jexc != 0) then return 0
-    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0)
-        jm_add_1__hS(l_vector, jr_classNameOf(PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v)))
-        if (jexc != 0) then return 0
-    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0)
-        jm_add_1__hS(l_vector, jr_classNameOf(PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v)))
-        if (jexc != 0) then return 0
+    jm_addAllList_1__hO__xBasicArrayList(l_vector, jm_toVector_0(jm_getBasicPaymentType_0(this_v)))
+    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0) then jm_add_1__hS(l_vector, jr_classNameOf(PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v)))
+    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0) then jm_add_1__hS(l_vector, jr_classNameOf(PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v)))
     return l_vector
     return 0
     0
 PaymentType__m_toHashMap_0 = (this_v) ->
     l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
-    if (jexc != 0) then return 0
-    jm_putAll_1__hU(l_hashMap, jm_toHashMap_0(jm_getBasicPaymentType_0(this_v)))
-    if (jexc != 0) then return 0
-    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0)
-        jm_put_2__hSS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE()), jr_classNameOf(PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v)))
-        if (jexc != 0) then return 0
-    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0)
-        jm_put_2__hSS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE()), jr_classNameOf(PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v)))
-        if (jexc != 0) then return 0
+    jm_putAll_1__hO__xHashMap(l_hashMap, jm_toHashMap_0(jm_getBasicPaymentType_0(this_v)))
+    if ((if (PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0) then jm_put_2__hSS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE()), jr_classNameOf(PaymentType__uget_paymentTransactionInterfaceFactoryInterface(this_v)))
+    if ((if (PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v) != 0) then 1 else 0) != 0) then jm_put_2__hSS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE()), jr_classNameOf(PaymentType__uget_paymentProcessorInterfaceFactoryInterface(this_v)))
     return l_hashMap
     return 0
     0

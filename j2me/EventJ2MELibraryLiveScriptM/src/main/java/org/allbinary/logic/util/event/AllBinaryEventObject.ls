@@ -28,10 +28,15 @@ AllBinaryEventObject__sset_NULL_EVENT = (v) ->
     return v
     0
 AllBinaryEventObject__clinit = ->
+    if (AllBinaryEventObject__sinit == 2) then return jr_clinitErroneous(jcid_AllBinaryEventObject)
     if (AllBinaryEventObject__sinit != 0) then return 0
     AllBinaryEventObject__sinit := 1
-    Object__clinit()
-    AllBinaryEventObject__sv_NULL_EVENT := AllBinaryEventObject__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    try
+        Object__clinit()
+        AllBinaryEventObject__sv_NULL_EVENT := AllBinaryEventObject__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+    catch jx_clinit
+        AllBinaryEventObject__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 AllBinaryEventObject__initFields = (this_v) ->
@@ -40,7 +45,6 @@ AllBinaryEventObject__initFields = (this_v) ->
 AllBinaryEventObject__init_1 = (this_v, p_anyType) ->
     l_anyType = p_anyType
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     AllBinaryEventObject__initFields(this_v)
     AllBinaryEventObject__uset_source(this_v, l_anyType)
     return 0
@@ -49,14 +53,13 @@ AllBinaryEventObject__new_1 = (p_anyType) ->
     AllBinaryEventObject__clinit()
     this_v = jnew(jcid_AllBinaryEventObject, jsize_AllBinaryEventObject)
     AllBinaryEventObject__init_1(this_v, p_anyType)
-    if (jexc != 0) then return 0
     return this_v
     0
 AllBinaryEventObject__m_getSource_0 = (this_v) ->
     return AllBinaryEventObject__uget_source(this_v)
     return 0
     0
-AllBinaryEventObject__m_setSource_1__pO = (this_v, p_source) ->
+AllBinaryEventObject__m_setSource_1__pO__xAny = (this_v, p_source) ->
     l_source = p_source
     AllBinaryEventObject__uset_source(this_v, l_source)
     return 0

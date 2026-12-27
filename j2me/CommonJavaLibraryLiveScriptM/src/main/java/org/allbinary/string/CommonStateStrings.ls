@@ -28,49 +28,40 @@ CommonStateStrings__sset_instance = (v) ->
     return v
     0
 CommonStateStrings__clinit = ->
+    if (CommonStateStrings__sinit == 2) then return jr_clinitErroneous(jcid_CommonStateStrings)
     if (CommonStateStrings__sinit != 0) then return 0
     CommonStateStrings__sinit := 1
-    Object__clinit()
-    CommonStateStrings__sv_instance := CommonStateStrings__new_0()
+    try
+        Object__clinit()
+        CommonStateStrings__sv_instance := CommonStateStrings__new_0()
+    catch jx_clinit
+        CommonStateStrings__sinit := 2
+        jr_clinitFailed(jx_clinit)
     return 0
     0
 CommonStateStrings__initFields = (this_v) ->
     CommonStateStrings__uset_CONTEXT(this_v, jr_str(jr_lit("jls_128cd37b145b9bed")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_FINISH(this_v, jr_str(jr_lit("jls_3e815e302b96bbcf")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_CREATE(this_v, jr_str(jr_lit("jls_889bab46d42fcb42")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_START(this_v, jr_str(jr_lit("jls_3727884277472e9c")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_RESTART(this_v, jr_str(jr_lit("jls_2f84e7eb644d3e69")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_RESUME(this_v, jr_str(jr_lit("jls_75bd3e44434666fb")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_PAUSE(this_v, jr_str(jr_lit("jls_6261baa21af84fac")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_STOP(this_v, jr_str(jr_lit("jls_e7d21ee66e8efca8")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_DESTROY(this_v, jr_str(jr_lit("jls_3e307b77e0eb2d55")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_BIND(this_v, jr_str(jr_lit("jls_6ee5721e47e42638")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_ON_SAVE_INSTANCE_STATE(this_v, jr_str(jr_lit("jls_832e5152c9b8fc84")))
-    if (jexc != 0) then return 0
     CommonStateStrings__uset_ON_START_COMMAND(this_v, jr_str(jr_lit("jls_cde463836290087c")))
-    if (jexc != 0) then return 0
     return 0
     0
 CommonStateStrings__init_0 = (this_v) ->
     Object__init_0(this_v)
-    if (jexc != 0) then return 0
     return CommonStateStrings__initFields(this_v)
     0
 CommonStateStrings__new_0 = ->
     CommonStateStrings__clinit()
     this_v = jnew(jcid_CommonStateStrings, jsize_CommonStateStrings)
     CommonStateStrings__init_0(this_v)
-    if (jexc != 0) then return 0
     return this_v
     0
 CommonStateStrings__s_getInstance_0 = ->
