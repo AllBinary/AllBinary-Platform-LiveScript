@@ -51,4 +51,3 @@ PointsLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = (this_v, p_sourc
     jm_visit_1__hO__xScoreableInterface(l_pointsLayer, l_scoreableInterface)
     return 0
     0
-

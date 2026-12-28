@@ -63,7 +63,6 @@ BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_shor
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
     l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(BasicProjectileWeaponPart__uget_weaponLayerCircularStaticPool(this_v), jm_getOwnerLayerInterface_0(this_v), jm_getX_0(BasicProjectileWeaponPart__uget_relativeRelationship(this_v)), jm_getY_0(BasicProjectileWeaponPart__uget_relativeRelationship(this_v)), jm_getZ_0(BasicProjectileWeaponPart__uget_relativeRelationship(this_v)), l_angle, l_otherAngle, l_weaponProperties, l_scoreableInterface)
-    jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer))
+    jm_append_1__hO__xWeaponLayer(l_allbinaryLayerManager, l_weaponLayer)
     return 0
     0
-

@@ -50,4 +50,3 @@ LifeLayer__m_visit_1__pO__xLife = (this_v, p_lifeInterface) ->
     jm_add_1__hI(l_lifeInterface, jr_i16(1))
     return 0
     0
-

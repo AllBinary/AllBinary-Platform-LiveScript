@@ -73,4 +73,3 @@ Points20kPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = (this
     jm_visit_1__hO__xAllBinaryLayer(Points20kPickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
     return 0
     0
-

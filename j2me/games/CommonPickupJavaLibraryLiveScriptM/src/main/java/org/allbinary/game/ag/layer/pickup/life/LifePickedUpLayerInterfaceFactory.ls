@@ -73,4 +73,3 @@ LifePickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = (this_v, p
     jm_visit_1__hO__xAllBinaryLayer(LifePickedUpLayerInterfaceFactory__uget_pool(this_v), l_sourceLayerInterface)
     return 0
     0
-

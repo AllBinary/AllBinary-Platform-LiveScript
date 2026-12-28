@@ -52,4 +52,3 @@ HealLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = (this_v, p_sourceL
     jm_visit_1__hO__xHealthInterface(l_healLayer, l_healthInterface)
     return 0
     0
-

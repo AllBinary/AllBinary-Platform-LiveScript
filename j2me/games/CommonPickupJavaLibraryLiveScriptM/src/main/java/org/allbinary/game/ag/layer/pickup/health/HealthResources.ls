@@ -61,4 +61,3 @@ HealthResources__s_getInstance_0 = ->
     0
 # The String literals (UTF-16 code units) of this file
 jlsc["jls_7efb6ef8036a6f2f"] = [104, 101, 97, 108, 116, 104, 95, 100, 114, 111, 112, 95, 50, 48, 95, 98, 121, 95, 50, 48, 46, 112, 110, 103]
-

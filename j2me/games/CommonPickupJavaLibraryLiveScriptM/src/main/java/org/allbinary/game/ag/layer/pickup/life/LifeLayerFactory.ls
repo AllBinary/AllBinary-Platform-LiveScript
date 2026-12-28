@@ -44,4 +44,3 @@ LifeLayerFactory__m_getInstance_0 = (this_v) ->
     return LifeLayer__new_0()
     return 0
     0
-

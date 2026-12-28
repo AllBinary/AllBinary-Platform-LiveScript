@@ -56,4 +56,3 @@ HealLayer__m_visit_1__pO__xHealthInterface = (this_v, p_healthInterface) ->
 # The String literals (UTF-16 code units) of this file
 jlsc["jls_3aadde9aa20f07e2"] = [72, 101, 97, 108, 32, 97, 116, 116, 101, 109, 112, 116, 32, 111, 110, 32, 100, 101, 97, 100, 58, 32, 68, 111, 101, 115, 32, 110, 111, 116, 32, 99, 117, 114, 114, 101, 110, 116, 108, 121, 32, 111, 99, 99, 117, 114]
 jlsc["jls_e246c779473efd5b"] = [118, 105, 115, 105, 116]
-

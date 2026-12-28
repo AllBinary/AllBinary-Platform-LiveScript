@@ -68,11 +68,11 @@ OnDemandLoader__m_initAll_2__pOS__xImageCache_String = (this_v, p_imageCache, p_
     l_portion = 120
     l_onDemandResources = 0
     l_onDemandIndex = jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory(this_v))
-    jfirst_N70833 = 1
+    jfirst_N70232 = 1
     loop
-        jfirst_N70833 = 0
+        jfirst_N70232 = 0
         if (!((if ((l_onDemandIndex = ji(l_onDemandIndex - 1)) >= 0) then 1 else 0) != 0)) then break
-        l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(this_v), l_onDemandIndex)
+        l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(this_v), l_onDemandIndex)
         if ((if (l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) then 1 else 0) != 0) then l_index = jm_initAt_5__hOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v), l_portion, l_loadingString, l_index)
     return 0
     0
@@ -88,14 +88,13 @@ OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFact
     PreLogUtil__s_put_3__hSOS__xString_OnDemandLoader_String(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jgetf_START(l_commonStrings)), jr_alen(l_onDemandArray))), this_v, jr_str(jr_lit("jls_1116e61cc3e23b36")))
     l_onDemandResources = 0
     l_onDemandIndex = jr_alen(l_onDemandArray)
-    jfirst_N71457 = 1
+    jfirst_N70856 = 1
     loop
-        jfirst_N71457 = 0
+        jfirst_N70856 = 0
         if (!((if ((l_onDemandIndex = ji(l_onDemandIndex - 1)) >= 0) then 1 else 0) != 0)) then break
-        l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory(this_v), jr_aget(l_onDemandArray, l_onDemandIndex))
+        l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory(this_v), jr_aget(l_onDemandArray, l_onDemandIndex))
         if ((if (l_onDemandResources != OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES()) then 1 else 0) != 0) then l_index = jm_initAt_5__hOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int(l_onDemandResources, l_imageCache, OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory(this_v), l_portion, l_loadingString, l_index)
     return 0
     0
 # The String literals (UTF-16 code units) of this file
 jlsc["jls_1116e61cc3e23b36"] = [105, 110, 105, 116, 76, 101, 118, 101, 108]
-

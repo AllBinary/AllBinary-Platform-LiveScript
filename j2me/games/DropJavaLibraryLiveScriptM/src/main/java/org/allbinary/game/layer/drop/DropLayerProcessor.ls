@@ -64,16 +64,15 @@ DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = (this_v, p_allBina
     l_layerInterface = 0
     l_dropLayerInterface = 0
     l_index = 0
-    jfirst_N70152 = 1
+    jfirst_N72290 = 1
     loop
-        if (!(jfirst_N70152 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N70152 = 0
+        if (!(jfirst_N72290 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N72290 = 0
         if (!((if (l_index < l_size) then 1 else 0) != 0)) then break
         l_layerInterface = jr_aget(jgetf_objectArray(l_list), l_index)
         l_dropLayerInterface = l_layerInterface
         l_layerInterface = jm_getDroppedLayer_0(l_dropLayerInterface)
-        jm_append_1(l_allBinaryLayerManager, jr_strOf(l_layerInterface))
+        jm_append_1__hO__xAllBinaryLayer(l_allBinaryLayerManager, l_layerInterface)
     jm_clear_0(l_list)
     return 0
     0
-

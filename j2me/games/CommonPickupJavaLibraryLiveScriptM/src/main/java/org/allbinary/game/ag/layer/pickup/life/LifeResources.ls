@@ -61,4 +61,3 @@ LifeResources__s_getInstance_0 = ->
     0
 # The String literals (UTF-16 code units) of this file
 jlsc["jls_b6b5c4085b7229e6"] = [108, 105, 102, 101, 95, 100, 114, 111, 112, 95, 50, 48, 95, 98, 121, 95, 50, 48, 46, 112, 110, 103]
-

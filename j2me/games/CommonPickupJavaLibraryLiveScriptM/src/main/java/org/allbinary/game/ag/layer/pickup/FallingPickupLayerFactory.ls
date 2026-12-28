@@ -44,4 +44,3 @@ FallingPickupLayerFactory__m_getInstance_0 = (this_v) ->
     return FallingPickupLayer__new_1(RemoteInfo__sget_REMOTE_INFO())
     return 0
     0
-

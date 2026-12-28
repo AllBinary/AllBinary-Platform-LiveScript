@@ -78,18 +78,17 @@ StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerMana
     l_increment = jidiv(l_reducedWidth, (ji((StraightMultiProjectileWeaponPart__uget_total(this_v) - 1))))
     l_next = ji((0 - l_halfWidth))
     l_index = 0
-    jfirst_N74688 = 1
+    jfirst_N76436 = 1
     loop
-        if (!(jfirst_N74688 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74688 = 0
+        if (!(jfirst_N76436 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N76436 = 0
         if (!((if (l_index < StraightMultiProjectileWeaponPart__uget_total(this_v)) then 1 else 0) != 0)) then break
         l_sine = (jlmul(l_next, jm_sin_1__hI(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this_v), l_angle)))
         l_beamX = ji((jldiv(l_sine, jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this_v)))))
         l_cosine = (jlmul(l_next, jm_cos_1__hI(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this_v), l_angle)))
         l_beamY = ji((0 - ji((jldiv(l_cosine, jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable(this_v)))))))
         l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool(this_v), l_sourceLayerInterface, ji((l_x + l_beamX)), ji((l_y + l_beamY)), 0, l_angle, l_otherAngle, l_weaponProperties, l_scoreableInterface)
-        jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer))
+        jm_append_1__hO__xWeaponLayer(l_allbinaryLayerManager, l_weaponLayer)
         l_next = ji((l_next + l_increment))
     return 0
     0
-

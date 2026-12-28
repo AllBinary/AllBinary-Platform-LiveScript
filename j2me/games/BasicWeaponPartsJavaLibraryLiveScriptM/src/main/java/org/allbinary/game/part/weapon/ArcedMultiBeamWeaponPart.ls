@@ -63,14 +63,13 @@ ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short
     l_next = 0
     l_weaponLayer = 0
     l_index = 0
-    jfirst_N74181 = 1
+    jfirst_N75670 = 1
     loop
-        if (!(jfirst_N74181 != 0)) then l_index = ji((l_index + 1))
-        jfirst_N74181 = 0
+        if (!(jfirst_N75670 != 0)) then l_index = ji((l_index + 1))
+        jfirst_N75670 = 0
         if (!((if (l_index < ArcedMultiBeamWeaponPart__uget_total(this_v)) then 1 else 0) != 0)) then break
         l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this_v), jm_getOwnerLayerInterface_0(this_v), jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this_v)), jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this_v)), 0, (ji((l_minAngle + l_increment))), l_otherAngle, l_weaponProperties, l_scoreableInterface)
-        jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer))
+        jm_append_1__hO__xWeaponLayer(l_allbinaryLayerManager, l_weaponLayer)
         l_next = ji((l_next + l_increment))
     return 0
     0
-

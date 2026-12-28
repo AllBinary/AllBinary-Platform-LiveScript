@@ -52,4 +52,3 @@ LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = (this_v, p_sourceL
     jm_visit_1__hO__xLife(l_lifeLayer, l_lifeInterface)
     return 0
     0
-

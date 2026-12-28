@@ -48,4 +48,3 @@ PointsLayerFactory__m_getInstance_0 = (this_v) ->
     return PointsLayer__new_1(PointsLayerFactory__uget_points(this_v))
     return 0
     0
-

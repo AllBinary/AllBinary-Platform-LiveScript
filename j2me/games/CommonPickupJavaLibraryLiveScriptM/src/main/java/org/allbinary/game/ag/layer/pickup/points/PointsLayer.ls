@@ -53,4 +53,3 @@ PointsLayer__m_visit_1__pO__xScoreableInterface = (this_v, p_scoreableInterface)
     jm_addPoints_1__hI(l_scoreableInterface, PointsLayer__uget_points(this_v))
     return 0
     0
-

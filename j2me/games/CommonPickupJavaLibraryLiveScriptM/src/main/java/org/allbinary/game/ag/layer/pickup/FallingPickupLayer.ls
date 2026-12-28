@@ -64,4 +64,3 @@ FallingPickupLayer__m_implmentsTickableInterface_0 = (this_v) ->
     0
 # The String literals (UTF-16 code units) of this file
 jlsc["jls_b66c8632face3cbf"] = [70, 97, 108, 108, 105, 110, 103, 80, 105, 99, 107, 117, 112, 76, 97, 121, 101, 114]
-
